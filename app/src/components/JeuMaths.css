@@ -109,3 +109,17 @@
 .jm-probleme-notions { display: block; margin-top: .15rem; font-size: .75rem; font-weight: 600; line-height: 1.35; opacity: .95; }
 .jm-probleme-cours { display: block; padding: .65rem .9rem; border-top: 2px dashed var(--jm-bord); font-size: .9rem; font-weight: 700; color: var(--jm-accent-fort); text-align: center; }
 .dark .jm-probleme-cours { color: #5eead4; }
+
+/* Thème déroulant : ses chapitres au choix */
+.jm-theme { display: block; }
+.jm-theme-resume { display: block; cursor: pointer; list-style: none; }
+.jm-theme-resume::-webkit-details-marker { display: none; }
+.jm-theme-resume:focus-visible { outline: 3px solid #f59e0b; outline-offset: -3px; }
+.jm-theme[open] .jm-theme-fleche { transform: rotate(180deg); }
+.jm-theme-contenu { padding: .75rem .9rem .5rem; border-top: 2px dashed var(--jm-bord); display: flex; flex-direction: column; gap: .5rem; }
+.jm-theme-titre { font-size: .8rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; opacity: .85; }
+.jm-chapitres { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.jm-chapitre { display: flex; align-items: center; gap: .6rem; padding: .7rem .8rem; border-radius: .9rem; border: 2px solid var(--jm-bord); background: color-mix(in srgb, var(--jm-carte) 90%, var(--jm-accent) 10%); color: var(--jm-texte); }
+.jm-chapitre:focus-visible, .jm-theme-jouer:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.jm-theme-jouer { display: block; padding: .7rem; border-radius: .9rem; text-align: center; font-weight: 800; background: var(--jm-accent-fort); color: #fff; }
+.jm-theme-contenu .jm-probleme-cours { border-top: 0; padding: .5rem; }

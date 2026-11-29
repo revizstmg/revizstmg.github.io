@@ -83,9 +83,9 @@ const cle = (compte) => `stmg_jeu_maths:${compte || 'local'}`
 export function chargerJeu(compte) {
   try {
     const j = JSON.parse(localStorage.getItem(cle(compte)) || 'null')
-    if (j && typeof j === 'object') return { nom: j.nom || '', caisse: j.caisse ?? CAISSE_DEPART, gagne: j.gagne ?? 0, missions: j.missions || {}, badges: j.badges || {}, historique: Array.isArray(j.historique) ? j.historique : [], defis: j.defis || {} }
+    if (j && typeof j === 'object') return { nom: j.nom || '', caisse: j.caisse ?? CAISSE_DEPART, gagne: j.gagne ?? 0, missions: j.missions || {}, badges: j.badges || {}, chapitres: j.chapitres || {}, historique: Array.isArray(j.historique) ? j.historique : [], defis: j.defis || {} }
   } catch { /* stockage indisponible */ }
-  return { nom: '', caisse: CAISSE_DEPART, gagne: 0, missions: {}, badges: {}, historique: [], defis: {} }
+  return { nom: '', caisse: CAISSE_DEPART, gagne: 0, missions: {}, badges: {}, chapitres: {}, historique: [], defis: {} }
 }
 export function sauverJeu(compte, jeu) {
   try { localStorage.setItem(cle(compte), JSON.stringify(jeu)) } catch { /* stockage indisponible */ }
