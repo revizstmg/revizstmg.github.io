@@ -1,8 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from './store.jsx'
-import { JEUX, chargerJeu } from './data/jeuMaths.js'
-import { episodesPour, prochainEpisode } from './data/jeuHistoire.js'
+import { JEUX } from './data/jeuMaths.js'
 import { getChapter } from './data/index.js'
 import Layout from './components/Layout.jsx'
 import EcranSecours from './components/EcranSecours.jsx'
@@ -76,11 +75,7 @@ function MathsEnJeu({ page, children }) {
   const [sp] = useSearchParams()
   if (state.account?.role === 'prof' || sp.has('cours')) return children
   if (page === 'theme' && JEUX[tid] && getChapter(tid)?.subjectId === sid) return <Navigate to={`/jeu-maths/${tid}`} replace />
-  if (page === 'matiere' && ['maths', 'p1-maths'].includes(sid)) {
-    const jeu = chargerJeu(state.account?.id || null)
-    const suivant = prochainEpisode(episodesPour([sid], getChapter), jeu.missions)
-    return <Navigate to={suivant ? `/jeu-maths/${suivant}` : '/jeu-maths'} replace />
-  }
+  if (page === 'matiere' && ['maths', 'p1-maths'].includes(sid)) return <Navigate to="/jeu-maths" replace />
   return children
 }
 

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
-import { JEUX, PERSOS, NIVEAUX, niveauDe, chargerJeu, CAISSE_DEPART } from '../data/jeuMaths.js'
+import { JEUX, PERSOS, NIVEAUX, niveauDe, chargerJeu, sauverJeu, CAISSE_DEPART } from '../data/jeuMaths.js'
 import { EPISODES, episodesPour } from '../data/jeuHistoire.js'
 import { subjectsForTrack } from '../data/tracks.js'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse } from '../components/JeuIllustrations.jsx'
@@ -34,9 +34,24 @@ function MonEntreprise() {
   const liste = episodes.length ? episodes : EPISODES
   const faits = liste.filter((e) => jeu.missions[e.tid]?.fini).length
   const [copie, setCopie] = useState(false)
+  const [nom, setNom] = useState('')
+  const [, rafraichir] = useState(0)
   const bilan = texteBilan(jeu)
   const copier = async () => {
     try { await navigator.clipboard.writeText(bilan); setCopie(true); setTimeout(() => setCopie(false), 2500) } catch { setCopie('manuel') }
+  }
+  if (!jeu.nom) {
+    return (
+      <div data-no-translate lang="fr" className="jm">
+        <form className="jm-scene" onSubmit={(e) => { e.preventDefault(); sauverJeu(state.account?.id || null, { ...jeu, nom: nom.trim() || 'Ma Boutique' }); rafraichir((x) => x + 1) }}>
+          <p className="text-5xl" aria-hidden>🏪</p>
+          <h1 className="jm-question">Tu lances ton entreprise !</h1>
+          <p className="text-sm">Ton entreprise a des problèmes à résoudre, et chaque problème est un chapitre de maths. Chaque réponse juste remplit ta caisse. Comment s’appelle ta boutique ?</p>
+          <input value={nom} onChange={(e) => setNom(e.target.value)} maxLength={24} placeholder="Ex. : MiamBox" aria-label="Nom de ta boutique" className="jm-saisie" autoFocus />
+          <button type="submit" className="jm-bouton">C’est parti ▸</button>
+        </form>
+      </div>
+    )
   }
   return (
     <div data-no-translate lang="fr" className="jm">
@@ -49,8 +64,9 @@ function MonEntreprise() {
       </header>
       <div className="jm-scene">
         <h1 className="jm-question">Mon entreprise</h1>
+        <p className="text-center text-sm font-semibold">Choisis le problème de l’entreprise que tu veux résoudre : chaque problème est un chapitre de maths.</p>
         <BoutiqueSvg niveau={niveau} emoji="🍱" largeur={180} />
-        <p className="text-center text-sm font-semibold">{faits} épisode{faits > 1 ? 's' : ''} sur {liste.length} · {Object.keys(jeu.badges).length} badge{Object.keys(jeu.badges).length > 1 ? 's' : ''} de métier</p>
+        <p className="text-center text-sm font-semibold">{faits} problème{faits > 1 ? 's' : ''} résolu{faits > 1 ? 's' : ''} sur {liste.length} · {Object.keys(jeu.badges).length} badge{Object.keys(jeu.badges).length > 1 ? 's' : ''} de métier</p>
         <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
         <ol className="space-y-2">
           {liste.map((e, i) => {
@@ -58,16 +74,20 @@ function MonEntreprise() {
             const r = jeu.missions[e.tid]
             const perso = PERSOS[m?.metier?.perso]
             const d = jeu.defis?.[e.tid]?.meilleur
+            const theme = getChapter(e.tid)
             return (
               <li key={e.tid}>
-                <Link to={`/jeu-maths/${e.tid}`} className="flex items-center gap-3 rounded-2xl border-2 border-slate-300 bg-white p-3 dark:border-slate-600 dark:bg-slate-800">
-                  <span className="jm-avatar" style={{ background: `${perso?.couleur}22` }} aria-hidden><AvatarSvg id={m?.metier?.perso} taille={44} /></span>
-                  <span className="min-w-0 flex-1 text-sm">
-                    <b className="block">Épisode {i + 1} · {e.titre}</b>
-                    <span className="block opacity-80">{m?.metier?.poste} · {perso?.nom}</span>
-                    <span className="block font-semibold">{r?.fini ? `${'⭐'.repeat(r.etoiles || 1)} ${jeu.badges[e.tid]?.emoji || ''} ${jeu.badges[e.tid]?.nom || ''}` : 'À jouer'}{d !== undefined ? ` · défi ${d}/5` : ''}</span>
+                <Link to={`/jeu-maths/${e.tid}`} className="jm-probleme" data-probleme={e.tid}>
+                  <span className="jm-probleme-chapitre">{theme?.name || e.titre}</span>
+                  <span className="jm-probleme-corps">
+                    <span className="jm-avatar" style={{ background: `${perso?.couleur}22` }} aria-hidden><AvatarSvg id={m?.metier?.perso} taille={48} /></span>
+                    <span className="min-w-0 flex-1 text-sm">
+                      <b className="block text-base">Problème : {e.probleme}</b>
+                      <span className="block opacity-80">{perso?.nom}, {m?.metier?.poste?.toLowerCase()}</span>
+                      <span className="block font-semibold">{r?.fini ? `${'⭐'.repeat(r.etoiles || 1)} ${jeu.badges[e.tid]?.emoji || ''} ${jeu.badges[e.tid]?.nom || ''}` : 'À résoudre'}{d !== undefined ? ` · défi ${d}/5` : ''}</span>
+                    </span>
+                    <span aria-hidden>▸</span>
                   </span>
-                  <span aria-hidden>▸</span>
                 </Link>
               </li>
             )
