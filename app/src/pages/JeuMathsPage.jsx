@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
@@ -10,12 +11,29 @@ import '../components/JeuMaths.css'
 
 const euros = (n) => `${Math.round(n).toLocaleString('fr-FR')} €`
 
+// Bilan en clair que l'élève peut copier et donner à son professeur (rien n'est envoyé nulle part).
+function texteBilan(jeu) {
+  const lignes = EPISODES.map((e, i) => {
+    const r = jeu.missions[e.tid]
+    const m = JEUX[e.tid]
+    const d = jeu.defis?.[e.tid]?.meilleur
+    return `Épisode ${i + 1} · ${e.titre} (${m?.metier?.poste || ''}) : ${r?.fini ? `${r.etoiles || 1}/3 étoiles` : 'pas encore joué'}${d !== undefined ? ` · défi ${d}/5` : ''}`
+  })
+  const faits = EPISODES.filter((e) => jeu.missions[e.tid]?.fini).length
+  return `Bilan du jeu de maths — ${jeu.nom || 'ma boutique'}\nÉpisodes terminés : ${faits}/${EPISODES.length} · caisse : ${euros(jeu.caisse)} · badges : ${Object.keys(jeu.badges).length}\n${lignes.join('\n')}`
+}
+
 // « Mon entreprise » : la carte des 14 épisodes, les badges de métier, la caisse et les records de défi.
 function MonEntreprise() {
   const { state } = useStore()
   const jeu = chargerJeu(state.account?.id || null)
   const niveau = niveauDe(jeu.gagne)
   const faits = EPISODES.filter((e) => jeu.missions[e.tid]?.fini).length
+  const [copie, setCopie] = useState(false)
+  const bilan = texteBilan(jeu)
+  const copier = async () => {
+    try { await navigator.clipboard.writeText(bilan); setCopie(true); setTimeout(() => setCopie(false), 2500) } catch { setCopie('manuel') }
+  }
   return (
     <div data-no-translate lang="fr" className="jm">
       <header className="jm-entete">
@@ -51,6 +69,12 @@ function MonEntreprise() {
             )
           })}
         </ol>
+        <section className="rounded-2xl border-2 border-slate-300 p-3 dark:border-slate-600">
+          <p className="font-bold">📋 Mon bilan pour mon prof</p>
+          <p className="mt-1 text-sm">Un résumé en clair de ta progression. Rien n’est envoyé : tu le copies et tu le donnes à ton prof.</p>
+          <button type="button" className="jm-bouton mt-2" onClick={copier} data-copier-bilan>{copie === true ? 'Copié ✔' : 'Copier mon bilan'}</button>
+          {copie === 'manuel' && <textarea readOnly value={bilan} rows={8} aria-label="Bilan à copier" className="mt-2 w-full rounded-xl border-2 border-slate-300 p-2 text-sm dark:border-slate-600 dark:bg-slate-900" onFocus={(e) => e.target.select()} />}
+        </section>
       </div>
     </div>
   )

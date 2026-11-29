@@ -122,3 +122,143 @@ export function CourbeCaisse({ points, largeur = 280, hauteur = 90 }) {
     </svg>
   )
 }
+
+/* ───────── Visuels de scène : barres, courbe, nuage de points, arbre, tableau, code ─────────
+   Une scène peut avoir `visuel: { type, titre?, … }` : l'élève voit la situation au lieu de la lire. */
+const nbf = (n) => (Number.isFinite(n) ? n.toLocaleString('fr-FR', { maximumFractionDigits: 2 }).replace(/-/g, '−') : '')
+
+function Barres({ v }) {
+  const L = 300, H = 140, bas = 118, haut = 14
+  const vals = v.items.map((i) => i.v)
+  const max = Math.max(...vals, 0), min = Math.min(...vals, 0)
+  const echelle = (x) => ((x - min) / Math.max(1e-9, max - min)) * (bas - haut)
+  const zero = bas - echelle(0)
+  const w = L / v.items.length
+  return (
+    <svg viewBox={`0 0 ${L} ${H}`} width="100%" className="jm-visuel-svg" role="img" aria-label={`${v.titre ? `${v.titre} : ` : ''}${v.items.map((i) => `${i.l} ${nbf(i.v)}${v.unite ? ` ${v.unite}` : ''}`).join(', ')}`}>
+      <line x1="0" x2={L} y1={zero} y2={zero} stroke="currentColor" strokeWidth="1" opacity=".5" />
+      {v.items.map((i, k) => {
+        const y = bas - echelle(i.v)
+        return (
+          <g key={k}>
+            <rect x={k * w + w * 0.18} y={Math.min(y, zero)} width={w * 0.64} height={Math.max(2, Math.abs(zero - y))} rx="4" className="jm-barre" data-vedette={i.vedette ? '1' : undefined} />
+            <text x={k * w + w / 2} y={Math.min(y, zero) - 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">{nbf(i.v)}</text>
+            <text x={k * w + w / 2} y={H - 4} textAnchor="middle" fontSize="10" fill="currentColor">{i.l}</text>
+          </g>
+        )
+      })}
+    </svg>
+  )
+}
+
+function Courbe({ v }) {
+  const L = 300, H = 150, g = 34, b = 124, h = 12
+  const xs = v.points.map((p) => p.x), ys = v.points.map((p) => p.y)
+  const num = xs.every((x) => typeof x === 'number')
+  const x0 = num ? Math.min(...xs) : 0, x1 = num ? Math.max(...xs) : v.points.length - 1
+  const y0 = Math.min(...ys, 0), y1 = Math.max(...ys)
+  const X = (p, i) => g + (((num ? p.x : i) - x0) / Math.max(1e-9, x1 - x0)) * (L - g - 8)
+  const Y = (y) => b - ((y - y0) / Math.max(1e-9, y1 - y0)) * (b - h)
+  const d = v.points.map((p, i) => `${i ? 'L' : 'M'}${X(p, i).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ')
+  return (
+    <svg viewBox={`0 0 ${L} ${H}`} width="100%" className="jm-visuel-svg" role="img" aria-label={`${v.titre ? `${v.titre} : ` : ''}${v.points.map((p) => `${p.x} → ${nbf(p.y)}`).join(', ')}`}>
+      <line x1={g} x2={g} y1={h} y2={b} stroke="currentColor" opacity=".5" /><line x1={g} x2={L - 4} y1={Y(0)} y2={Y(0)} stroke="currentColor" opacity=".5" />
+      <path d={d} fill="none" className="jm-trait" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+      {v.points.map((p, i) => (
+        <g key={i}><circle cx={X(p, i)} cy={Y(p.y)} r="3.5" className="jm-point" />
+          {(v.points.length <= 8 || i % Math.ceil(v.points.length / 8) === 0) && <text x={X(p, i)} y={H - 6} textAnchor="middle" fontSize="9" fill="currentColor">{p.x}</text>}</g>
+      ))}
+      <text x="4" y={Y(y1) + 3} fontSize="9" fill="currentColor">{nbf(y1)}</text><text x="4" y={Y(y0) + 3} fontSize="9" fill="currentColor">{nbf(y0)}</text>
+    </svg>
+  )
+}
+
+function Nuage({ v }) {
+  const L = 300, H = 160, g = 34, b = 130, h = 12
+  const xs = v.points.map((p) => p[0]), ys = v.points.map((p) => p[1])
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys)
+  const X = (x) => g + ((x - x0) / Math.max(1e-9, x1 - x0)) * (L - g - 12)
+  const Y = (y) => b - ((y - y0) / Math.max(1e-9, y1 - y0)) * (b - h)
+  const dr = v.droite
+  return (
+    <svg viewBox={`0 0 ${L} ${H}`} width="100%" className="jm-visuel-svg" role="img" aria-label={`${v.titre ? `${v.titre} : ` : ''}nuage de ${v.points.length} points${dr ? ', avec une droite d’ajustement' : ''}`}>
+      <line x1={g} x2={g} y1={h} y2={b} stroke="currentColor" opacity=".5" /><line x1={g} x2={L - 6} y1={b} y2={b} stroke="currentColor" opacity=".5" />
+      {dr && <line x1={X(x0)} y1={Y(dr.a * x0 + dr.b)} x2={X(x1)} y2={Y(dr.a * x1 + dr.b)} className="jm-trait" strokeWidth="2.5" strokeDasharray="6 4" />}
+      {v.points.map((p, i) => <circle key={i} cx={X(p[0])} cy={Y(p[1])} r="4" className="jm-point" />)}
+      <text x={L / 2} y={H - 4} textAnchor="middle" fontSize="10" fill="currentColor">{v.xLabel || ''}</text>
+      <text x="6" y="10" fontSize="10" fill="currentColor">{v.yLabel || ''}</text>
+    </svg>
+  )
+}
+
+function Arbre({ v }) {
+  const L = 300, ligne = 30
+  const feuilles = v.branches.flatMap((b) => (b.enfants?.length ? b.enfants.map((e) => ({ b, e })) : [{ b, e: null }]))
+  const H = Math.max(110, feuilles.length * ligne + 20)
+  const yFeuille = (i) => 20 + i * ligne
+  let i = 0
+  const posB = v.branches.map((b) => {
+    const n = b.enfants?.length || 1
+    const ys = yFeuille(i) + ((n - 1) * ligne) / 2
+    i += n
+    return ys
+  })
+  const racineY = (posB[0] + posB[posB.length - 1]) / 2
+  let k = 0
+  return (
+    <svg viewBox={`0 0 ${L} ${H}`} width="100%" className="jm-visuel-svg" role="img" aria-label={`${v.titre ? `${v.titre} : ` : ''}arbre pondéré : ${v.branches.map((b) => `${b.l} (${b.p})${b.enfants ? ` puis ${b.enfants.map((e) => `${e.l} (${e.p})`).join(' ou ')}` : ''}`).join(' ; ')}`}>
+      <circle cx="14" cy={racineY} r="5" className="jm-point" />
+      {v.branches.map((b, j) => (
+        <g key={j}>
+          <line x1="14" y1={racineY} x2="110" y2={posB[j]} stroke="currentColor" strokeWidth="1.6" />
+          <text x="48" y={(racineY + posB[j]) / 2 - 4} fontSize="10" fontWeight="700" fill="currentColor">{b.p}</text>
+          <rect x="110" y={posB[j] - 10} width="60" height="20" rx="10" className="jm-noeud" /><text x="140" y={posB[j] + 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">{b.l}</text>
+          {(b.enfants || []).map((e, m) => {
+            const y = yFeuille(k++)
+            return (
+              <g key={m}>
+                <line x1="170" y1={posB[j]} x2="228" y2={y} stroke="currentColor" strokeWidth="1.6" />
+                <text x="190" y={(posB[j] + y) / 2 - 3} fontSize="10" fontWeight="700" fill="currentColor">{e.p}</text>
+                <rect x="228" y={y - 10} width="64" height="20" rx="10" className="jm-noeud" /><text x="260" y={y + 4} textAnchor="middle" fontSize="10" fontWeight="700" fill="currentColor">{e.l}</text>
+              </g>
+            )
+          })}
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+export function Visuel({ v }) {
+  if (!v) return null
+  return (
+    <figure className="jm-visuel">
+      {v.titre && <figcaption className="jm-visuel-titre">{v.titre}</figcaption>}
+      {v.type === 'barres' && <Barres v={v} />}
+      {v.type === 'courbe' && <Courbe v={v} />}
+      {v.type === 'nuage' && <Nuage v={v} />}
+      {v.type === 'arbre' && <Arbre v={v} />}
+      {v.type === 'tableau' && (
+        <div className="jm-visuel-tableau" role="table" aria-label={v.titre || 'Tableau'}>
+          <table>
+            <thead><tr>{v.entetes.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
+            <tbody>{v.lignes.map((l, i) => <tr key={i}>{l.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}</tr>)}</tbody>
+          </table>
+        </div>
+      )}
+      {v.type === 'code' && <pre className="jm-visuel-code" aria-label="Programme Python"><code>{v.lignes.join('\n')}</code></pre>}
+    </figure>
+  )
+}
+
+// Petite explosion de confettis quand la réponse est juste (coupée si l'élève préfère moins d'animations).
+export function Confettis() {
+  const couleurs = ['#f59e0b', '#14b8a6', '#ef4444', '#6366f1', '#22c55e', '#ec4899']
+  return (
+    <span className="jm-confettis" aria-hidden="true">
+      {Array.from({ length: 16 }, (_, i) => (
+        <i key={i} style={{ '--a': `${(i / 16) * 360}deg`, '--d': `${70 + (i % 4) * 22}px`, background: couleurs[i % couleurs.length], animationDelay: `${(i % 3) * 40}ms` }} />
+      ))}
+    </span>
+  )
+}
