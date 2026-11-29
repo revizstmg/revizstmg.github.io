@@ -49,6 +49,8 @@ test('bilan : la page annonce qu’elle est réservée à Premium et Ultimate, s
 })
 
 test('parcours : valeurs courantes signalées, heures lisibles, manque expliqué (B-07)',async({page})=>{
+ // Le plan dépend de la date du jour (les semaines avant les épreuves) : on fige l'horloge pour que le test ne vieillisse pas.
+ await page.clock.setFixedTime(new Date('2026-11-25T10:00:00Z'))
  const errors=await preparer(page,etatEleve(),{abonnement:'ultimate'})
  await page.goto('./#/parcours');await attendreAccueil(page)
  await expect(page.getByText('Les choix déjà cochés sont des valeurs courantes : ajuste-les.')).toBeVisible()
