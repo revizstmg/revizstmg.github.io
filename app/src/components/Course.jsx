@@ -10,7 +10,7 @@ import { useStore, useStoreOptional } from '../store.jsx'
 //
 // Les briques (Intro, CourseSection, Essentiel, Resources, Block) sont
 // exportées pour être réutilisées par les pages Thème et Chapitre.
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Rich } from './ui.jsx'
 import { useTermes } from './TermesContext.jsx'
@@ -129,7 +129,7 @@ function sectionToBlocks(sec) {
 // Découpe les blocs en « feuilles » BIEN REMPLIES : ~3 blocs par feuille, de sorte
 // que chaque feuille soit pleine. La feuille s'ajuste ensuite exactement à son
 // contenu (le lecteur n'impose pas de hauteur), donc aucun espace vide en bas.
-const BLOCK_WEIGHT = { p: 1, list: 1.4, example: 1.5, tip: 1.4, warning: 1.4, table: 2.2, figure: 2.2, frise: 2.2, formula: 1 }
+const BLOCK_WEIGHT = { lab: 2.6, p: 1, list: 1.4, example: 1.5, tip: 1.4, warning: 1.4, table: 2.2, figure: 2.2, frise: 2.2, formula: 1 }
 function paginateBlocks(blocks, max = 3.6) {
   const pages = []
   let cur = []
@@ -537,8 +537,13 @@ function DefiInteractif({ b, o }) {
   )
 }
 
+// Labos de maths interactifs : chargés à la demande (curseurs, schémas) pour ne pas alourdir les autres cours.
+const LabMaths = lazy(() => import('./LabMaths.jsx'))
+
 export function Block({ b, color }) {
   switch (b.t) {
+    case 'lab':
+      return <Suspense fallback={<p className="no-print text-sm" lang="fr" data-no-translate>Chargement de la maquette…</p>}><LabMaths name={b.name} params={b.params} /></Suspense>
     case 'p':
       return <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300"><CourseText text={b.c} /></p>
     case 'list':

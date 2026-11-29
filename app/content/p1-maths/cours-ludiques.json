@@ -12,6 +12,10 @@
       "c": "Un prix passe de 200 € à 250 €. Dis-moi en 10 secondes : de combien de % a-t-il augmenté ?"
      },
      {
+      "t": "lab",
+      "name": "evolution"
+     },
+     {
       "t": "p",
       "c": "Une **proportion** = partie / tout (× 100 pour un pourcentage). Ex. 15 filles sur 30 → 50 %."
      },
@@ -43,6 +47,10 @@
       "c": "+20 % puis −10 % : ça fait +10 % au total ? Spoiler : non."
      },
      {
+      "t": "lab",
+      "name": "successives"
+     },
+     {
       "t": "p",
       "c": "Pour enchaîner des évolutions, on **multiplie les CM** (jamais additionner les taux !). Ex. +20 % puis −10 % → 1,20 × 0,90 = 1,08 = **+8 %**."
      },
@@ -68,6 +76,13 @@
       "emoji": "📱",
       "h": "Mini-histoire",
       "c": "Ton forfait a augmenté de 58 % en 4 ans. Ton père dit : « Ça fait 14,5 % par an. » Toi, tu sens que la racine 4ᵉ a son mot à dire."
+     },
+     {
+      "t": "lab",
+      "name": "evolution",
+      "params": {
+       "t": -20
+      }
      },
      {
       "t": "p",
@@ -120,15 +135,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Filles** : 750 × 0,60 = **450 filles**.",
-       "**Filles en STMG** : 450 × 0,20 = **90 filles**.",
-       "**Prix final** : 40 × 1,05 × 0,95 = 40 × 0,9975 = **39,90 €** (hausse puis baisse du même taux ne se compensent pas)."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Filles** : 750 × 0,60 = **450 filles**.",
+        "**Filles en STMG** : 450 × 0,20 = **90 filles**.",
+        "**Prix final** : 40 × 1,05 × 0,95 = 40 × 0,9975 = **39,90 €** (hausse puis baisse du même taux ne se compensent pas)."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -157,6 +175,13 @@
       "emoji": "💼",
       "h": "Mini-histoire",
       "c": "Ton salaire de départ est de 1 500 €, avec +50 € garantis chaque année. Quel sera-t-il dans 4 ans ? Pas besoin de calculer chaque année."
+     },
+     {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "arith"
+      }
      },
      {
       "t": "p",
@@ -190,6 +215,14 @@
       "c": "Tu places 1 000 € à 3 % par an. Chaque année, tu gagnes plus que l’année précédente. Pourquoi ?"
      },
      {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "geo",
+       "q": 1.05
+      }
+     },
+     {
       "t": "p",
       "c": "Dans une suite **géométrique**, on passe d’un terme au suivant en **multipliant** toujours par le même nombre, la **raison q** : uₙ₊₁ = uₙ × q."
      },
@@ -221,21 +254,32 @@
       "c": "Tu places 2 000 € à 3 % par an, intérêts composés. Que vaut ton capital après 1 an, 2 ans, n années ?"
      },
      {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "geo",
+       "q": 1.03
+      }
+     },
+     {
       "t": "example",
       "h": "Énoncé",
       "c": "Un capital de 2 000 € est placé à 3 % par an (intérêts composés).\n1) Quelle est la nature de la suite (Cₙ) des capitaux ?\n2) Calcule C₁ et C₂.\n3) Exprime Cₙ."
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "Chaque année on **multiplie** par 1,03 → suite **géométrique** de raison q = 1,03, C₀ = 2 000.",
-       "C₁ = 2 000 × 1,03 = **2 060 €** ; C₂ = 2 060 × 1,03 = **2 121,80 €**.",
-       "Terme général : **Cₙ = 2 000 × 1,03ⁿ**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "Chaque année on **multiplie** par 1,03 → suite **géométrique** de raison q = 1,03, C₀ = 2 000.",
+        "C₁ = 2 000 × 1,03 = **2 060 €** ; C₂ = 2 060 × 1,03 = **2 121,80 €**.",
+        "Terme général : **Cₙ = 2 000 × 1,03ⁿ**."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -264,6 +308,10 @@
       "emoji": "⚽",
       "h": "Question qui pique",
       "c": "Un ballon lancé en l’air monte, atteint un sommet, puis redescend. Quelle courbe dessine-t-il, et comment savoir si elle est tournée vers le haut ou vers le bas ?"
+     },
+     {
+      "t": "lab",
+      "name": "parabole"
      },
      {
       "t": "p",
@@ -299,6 +347,15 @@
       "c": "Une boulangerie modélise son bénéfice par B(x) = −2x² + 12x. À quelle quantité x ce bénéfice est-il maximal ? Réponse sans formule compliquée."
      },
      {
+      "t": "lab",
+      "name": "parabole",
+      "params": {
+       "a": -1,
+       "b": 8,
+       "c": -7
+      }
+     },
+     {
       "t": "p",
       "c": "Le **sommet** de la parabole est le point où la fonction atteint son **extremum** (maximum si a < 0, minimum si a > 0)."
      },
@@ -332,6 +389,15 @@
       "emoji": "🗝️",
       "h": "Dialogue",
       "c": "— « Le produit vaut zéro. »\n— « Donc ?… »\n— « Donc l’un des facteurs vaut zéro ! »\nC’est LA phrase qui débloque les racines."
+     },
+     {
+      "t": "lab",
+      "name": "parabole",
+      "params": {
+       "a": 1,
+       "b": -5,
+       "c": 6
+      }
      },
      {
       "t": "p",
@@ -388,6 +454,10 @@
       "c": "Sur une route de montagne, un panneau indique « pente 8 % ». Le nombre dérivé fait pareil pour une courbe, mais en un point précis."
      },
      {
+      "t": "lab",
+      "name": "derivee"
+     },
+     {
       "t": "p",
       "c": "Le **nombre dérivé** f’(a) est le **coefficient directeur de la tangente** à la courbe au point d’abscisse a : il mesure la « pente » de la courbe en ce point."
      },
@@ -420,6 +490,13 @@
       "emoji": "📈",
       "h": "Défi lancé",
       "c": "Une fonction monte puis descend : où est son sommet ? Le signe de la dérivée te le dit sans dessiner la courbe."
+     },
+     {
+      "t": "lab",
+      "name": "derivee",
+      "params": {
+       "x0": 4
+      }
      },
      {
       "t": "list",
@@ -463,15 +540,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Dérivée** : f’(x) = 4x − 8.",
-       "**Signe** : f’(x) = 0 ⇔ x = 2 ; f’ < 0 avant 2, f’ > 0 après → f décroît puis croît.",
-       "**Minimum** en x = 2 : f(2) = 8 − 16 + 3 = **−5**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Dérivée** : f’(x) = 4x − 8.",
+        "**Signe** : f’(x) = 0 ⇔ x = 2 ; f’ < 0 avant 2, f’ > 0 après → f décroît puis croît.",
+        "**Minimum** en x = 2 : f(2) = 8 − 16 + 3 = **−5**."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -502,6 +582,10 @@
       "c": "Dans ta classe, la moyenne est 12. Est-ce que la moitié des élèves est au-dessus de 12 ? Pas forcément… et c’est la médiane qui le sait."
      },
      {
+      "t": "lab",
+      "name": "stats"
+     },
+     {
       "t": "p",
       "c": "Les indicateurs de **position** résument « où se situe » la série :"
      },
@@ -530,6 +614,10 @@
       "emoji": "📏",
       "h": "Défi lancé",
       "c": "Deux classes ont la même moyenne : 12. Dans l’une, tout le monde est proche de 12. Dans l’autre, les notes vont de 2 à 20. Comment le mesurer ?"
+     },
+     {
+      "t": "lab",
+      "name": "stats"
      },
      {
       "t": "p",
@@ -678,15 +766,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Moyenne** : (8+10+12+12+13+15+18) / 7 = 88 / 7 ≈ **12,6**.",
-       "**Médiane** : 7 valeurs ordonnées → la 4ᵉ valeur = **12**.",
-       "**Étendue** : 18 − 8 = **10** (écart entre la meilleure et la moins bonne note)."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Moyenne** : (8+10+12+12+13+15+18) / 7 = 88 / 7 ≈ **12,6**.",
+        "**Médiane** : 7 valeurs ordonnées → la 4ᵉ valeur = **12**.",
+        "**Étendue** : 18 − 8 = **10** (écart entre la meilleure et la moins bonne note)."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -715,6 +806,10 @@
       "emoji": "🌳",
       "h": "Mini-histoire",
       "c": "60 % des élèves font anglais ; parmi eux, 30 % font aussi espagnol. Quelle part de la classe fait les deux ? Un arbre dessine la réponse."
+     },
+     {
+      "t": "lab",
+      "name": "arbre"
      },
      {
       "t": "formula",
@@ -780,15 +875,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**P(A)** = 4/32 = 1/8 (4 rois) ; **P(B)** = 8/32 = 1/4 (8 cœurs).",
-       "**P(A ∩ B)** = 1/32 (un seul roi de cœur).",
-       "**P(A ∪ B)** = P(A) + P(B) − P(A ∩ B) = 4/32 + 8/32 − 1/32 = **11/32**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**P(A)** = 4/32 = 1/8 (4 rois) ; **P(B)** = 8/32 = 1/4 (8 cœurs).",
+        "**P(A ∩ B)** = 1/32 (un seul roi de cœur).",
+        "**P(A ∪ B)** = P(A) + P(B) − P(A ∩ B) = 4/32 + 8/32 − 1/32 = **11/32**."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -817,6 +915,10 @@
       "emoji": "💻",
       "h": "Défi lancé",
       "c": "Un programme doit répéter une action 10 fois, ou jusqu’à ce qu’une condition change. Quels outils choisir ?"
+     },
+     {
+      "t": "lab",
+      "name": "boucle"
      },
      {
       "t": "list",
@@ -877,6 +979,14 @@
       "emoji": "🐍",
       "h": "Chiffre fictif",
       "c": "Un capital de 2 000 € est placé à 3 % par an. Un petit programme Python peut te donner le résultat après n’importe quel nombre d’années."
+     },
+     {
+      "t": "lab",
+      "name": "boucle",
+      "params": {
+       "n": 5,
+       "taux": 3
+      }
      },
      {
       "t": "example",

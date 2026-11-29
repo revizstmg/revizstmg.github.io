@@ -6,7 +6,7 @@ import { chargerMatiere, ALL_CHAPTERS, SUBJECTS } from '../src/data/index.js'
 // Cours « ludiques » : chaque section réécrite commence par une accroche concrète et finit par un mini-défi, sans
 // perdre ses mots de vocabulaire ni changer de place. La version ludique n'est appliquée que si elle a exactement
 // autant de sections que le cours de base (sinon elle serait mal alignée avec les exercices) : ce test le vérifie.
-const AUTORISES = new Set(['p', 'list', 'formula', 'table', 'example', 'tip', 'warning', 'accroche', 'defi', 'figure', 'frise'])
+const AUTORISES = new Set(['lab', 'p', 'list', 'formula', 'table', 'example', 'tip', 'warning', 'accroche', 'defi', 'figure', 'frise'])
 const matieres = readdirSync(join(__dirname, '../content')).filter((m) => existsSync(join(__dirname, `../content/${m}/cours-ludiques.json`)))
 
 describe('cours ludiques', () => {
