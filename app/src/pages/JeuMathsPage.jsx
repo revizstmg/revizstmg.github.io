@@ -76,9 +76,12 @@ function MonEntreprise() {
             const d = jeu.defis?.[e.tid]?.meilleur
             const theme = getChapter(e.tid)
             return (
-              <li key={e.tid}>
-                <Link to={`/jeu-maths/${e.tid}`} className="jm-probleme" data-probleme={e.tid}>
-                  <span className="jm-probleme-chapitre">{theme?.name || e.titre}</span>
+              <li key={e.tid} className="jm-probleme">
+                <Link to={`/jeu-maths/${e.tid}`} className="jm-probleme-jeu" data-probleme={e.tid}>
+                  <span className="jm-probleme-chapitre">
+                    <span className="block">{theme?.name || e.titre}</span>
+                    <span className="jm-probleme-notions">{e.notions}</span>
+                  </span>
                   <span className="jm-probleme-corps">
                     <span className="jm-avatar" style={{ background: `${perso?.couleur}22` }} aria-hidden><AvatarSvg id={m?.metier?.perso} taille={48} /></span>
                     <span className="min-w-0 flex-1 text-sm">
@@ -89,6 +92,7 @@ function MonEntreprise() {
                     <span aria-hidden>▸</span>
                   </span>
                 </Link>
+                <Link to={`/subject/${theme?.subjectId}/theme/${e.tid}?cours=1`} className="jm-probleme-cours" data-cours={e.tid}>📘 Cours et exercices du chapitre</Link>
               </li>
             )
           })}
