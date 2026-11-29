@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse, Visuel, Confettis } from './JeuIllustrations.jsx'
-import { EPISODES, indexEpisode, episodesPour, liaison } from '../data/jeuHistoire.js'
+import { createPortal } from 'react-dom'
+import { EPISODES, indexEpisode, episodesPour } from '../data/jeuHistoire.js'
 import { subjectsForTrack } from '../data/tracks.js'
 import { getChapter } from '../data/index.js'
 import { JEUX, PERSOS, NIVEAUX, PALIER, CAISSE_DEPART, niveauDe, chargerJeu, sauverJeu, evalExpr, reponseJuste } from '../data/jeuMaths.js'
@@ -49,7 +50,8 @@ function Perso({ id }) {
 }
 
 function FicheAide({ fiche, mis, onFermer }) {
-  return (
+  // Rendue dans <body> : un ancêtre animé (transform) ferait « flotter » le tiroir au milieu de la page au lieu de le coller à l'écran.
+  return createPortal(
     <div data-no-translate lang="fr" className="jm-tiroir" role="dialog" aria-modal="true" aria-label="Fiche d’aide">
       <div className="jm-tiroir-fond" onClick={onFermer} />
       <div className="jm-tiroir-corps">
@@ -72,7 +74,8 @@ function FicheAide({ fiche, mis, onFermer }) {
           ))}
         </ul>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 
@@ -252,7 +255,7 @@ export default function JeuMaths({ tid, retour }) {
   const mesMatieres = subjectsForTrack(store?.state?.track).map((x) => x.id)
   const liste = (() => { const l = episodesPour(mesMatieres, getChapter); return l.some((e) => e.tid === tid) ? l : EPISODES })()
   const numero = liste.findIndex((e) => e.tid === tid)
-  const suivant = liste[numero + 1] || null
+  const suivant = liste.find((e) => e.tid !== tid && !jeu.missions[e.tid]?.fini) || null
   const jeuRef = useRef(jeu)
   jeuRef.current = jeu
   const total = mission?.scenes.length || 0
@@ -300,10 +303,9 @@ export default function JeuMaths({ tid, retour }) {
       <div data-no-translate lang="fr" className="jm">
         <Entete jeu={jeu} titre="Épisode" />
         <div className="jm-scene text-center">
-          <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">Épisode {numero + 1} sur {liste.length}</p>
+          <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">{getChapter(tid)?.name || `Chapitre ${numero + 1}`}</p>
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
-          <h1 className="jm-question">{ep.titre}</h1>
-          <p className="text-sm leading-relaxed">{liaison(tid, jeu.missions, JEUX, PERSOS)}</p>
+          <h1 className="jm-question">Problème : {ep.probleme}</h1>
           <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm leading-relaxed"><Gras texte={ep.evenement} /></p>
           <button type="button" className="jm-bouton" onClick={() => setEcran('metier')} autoFocus>Continuer ▸</button>
         </div>
@@ -380,10 +382,10 @@ export default function JeuMaths({ tid, retour }) {
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
           <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
           {suivant && (
-            <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Prochain épisode : {suivant.titre}.</b> {suivant.evenement}</p>
+            <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Autre problème à résoudre : {suivant.probleme}</b> ({getChapter(suivant.tid)?.name})</p>
           )}
           <div className="flex flex-wrap justify-center gap-2">
-            {suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Épisode suivant ▸</Link>}
+            {suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Autre problème ▸</Link>}
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('defi')}>⚡ Défi 3 minutes</button>
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
             <button type="button" className="jm-bouton-secondaire" onClick={recommencer}>Rejouer</button>
