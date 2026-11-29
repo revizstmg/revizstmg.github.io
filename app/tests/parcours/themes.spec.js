@@ -20,7 +20,7 @@ for (const matiere of SUBJECTS) {
     const erreurs = await preparer(page, etatEleve({ track }))
     await page.goto('./')
     await attendreAccueil(page)
-    await page.goto(`./#/subject/${matiere.id}`)
+    await page.goto(`./#/subject/${matiere.id}?cours=1`) // ?cours : en maths, le jeu est imposé sans ce paramètre
     if (['langues','p1-langues'].includes(matiere.id)) {
       await expect(page.getByRole('heading', { name: 'Ose prendre la parole.' })).toBeVisible()
       for (const theme of themes) {
@@ -36,7 +36,7 @@ for (const matiere of SUBJECTS) {
     }
     await expect(page.locator('main')).toContainText(cleanCopy(titreSansNumero(themes[0].name)))
     for (const t of themes) {
-      await page.goto(`./#/subject/${matiere.id}/theme/${t.id}`)
+      await page.goto(`./#/subject/${matiere.id}/theme/${t.id}?cours=1`)
       await expect(page.locator('main'), `page du thème ${t.id}`).toContainText(cleanCopy(t.name))
       await page.goto(`./#/subject/${matiere.id}/theme/${t.id}/chapter/0`)
       await expect(page.getByRole('heading', { level: 1 }), `chapitre 1 de ${t.id}`).toBeVisible()

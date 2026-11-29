@@ -17,6 +17,6 @@ test('le programme bac de Première ne propose que français et maths, même apr
   const progress = page.locator('section').filter({ hasText: 'Avancement global' })
   await expect(progress).toContainText(/0 \/ \d+ thèmes/)
   await buttons.first().click()
-  await expect(page).toHaveURL(/subject\/p1-(francais|maths)\/theme\//)
+  await expect(page).toHaveURL(/subject\/p1-francais\/theme\/|jeu-maths\/p1-math-c/) // en maths, le jeu est imposé
   expect(erreurs).toEqual([])
 })

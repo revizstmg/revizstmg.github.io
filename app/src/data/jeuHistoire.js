@@ -18,6 +18,10 @@ export const EPISODES = [
   { tid: 'math-c8', titre: 'Vers la chaîne nationale', evenement: 'Dernière étape : un gros prêt pour devenir une chaîne nationale. La banquière veut des calculs de croissance solides.' },
 ]
 
+// L'élève ne joue que les épisodes de SON niveau (Première ou Terminale) : ceux dont le chapitre appartient à ses matières.
+export const episodesPour = (idsMatieres, getChapterFn) => EPISODES.filter((e) => idsMatieres.includes(getChapterFn(e.tid)?.subjectId))
+export const prochainEpisode = (episodes, missions) => (episodes.find((e) => !missions?.[e.tid]?.fini) || null)?.tid || null
+
 export const indexEpisode = (tid) => EPISODES.findIndex((e) => e.tid === tid)
 export const episodeSuivant = (tid) => EPISODES[indexEpisode(tid) + 1] || null
 
@@ -27,6 +31,7 @@ export function liaison(tid, missions, jeux, persos) {
   if (i <= 0) return 'Ton aventure commence. À toi de faire grandir la boutique, chapitre après chapitre.'
   const prec = EPISODES[i - 1].tid
   const m = missions?.[prec]
+  if (!m?.fini && prec.startsWith('p1-') !== tid.startsWith('p1-')) return 'Ton entreprise a déjà bien grandi depuis ses débuts au marché. Place à la suite !'
   const mission = jeux[prec]
   const prenom = persos[mission?.metier?.perso]?.nom || 'ton équipe'
   if (!m?.fini) return `Tu n’as pas encore joué l’épisode « ${EPISODES[i - 1].titre } » avec ${prenom} : pas grave, on avance et tu pourras y revenir.`
