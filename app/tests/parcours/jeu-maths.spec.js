@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 import { JEUX } from '../../src/data/jeuMaths.js'
+import { CHAPITRES } from '../../src/data/jeuChapitres.js'
 
 // Jeu de maths : une entreprise qui grandit. Un seul geste par scène, de l'argent virtuel, des fiches d'aide puis de révision.
 const caisse = (page) => page.locator('.jm-caisse')
@@ -173,25 +174,54 @@ test('jeu de maths : imposé à l’élève (matière et chapitre), le cours res
   await page.getByLabel('Nom de ta boutique').fill('MiamBox')
   await page.getByRole('button', { name: /C’est parti/ }).click()
   await expect(page.getByRole('heading', { name: 'Mon entreprise' })).toBeVisible()
-  await expect(page.locator('[data-probleme]')).toHaveCount(7)
-  await expect(page.locator('[data-probleme="math-c4"]')).toContainText('Chapitre 4')
-  await expect(page.locator('[data-probleme="math-c4"]')).toContainText('Problème :')
+  await expect(page.locator('[data-theme-resume]')).toHaveCount(7)
+  await expect(page.locator('[data-theme-resume="math-c4"]')).toContainText('Chapitre 4')
+  await expect(page.locator('[data-theme-resume="math-c4"]')).toContainText('Problème :')
+  await expect(page.locator('[data-theme-resume="math-c4"]')).toContainText('Statistiques à deux variables')
+  // on déplie un thème : ses chapitres s'affichent, chacun avec son problème, et on choisit celui qu'on veut
+  await page.locator('[data-theme-resume="math-c4"]').click()
+  await expect(page.locator('[data-chapitre^="math-c4::"]')).toHaveCount(CHAPITRES['math-c4'].length)
   await attendreCalme(page)
   await audit(page)
-  await expect(page.locator('[data-probleme="math-c4"]')).toContainText('Statistiques à deux variables')
-  // l'ancienne page du chapitre (cours, exercices…) reste accessible depuis la carte
+  // l'ancienne page du thème (cours, exercices…) reste accessible
   await page.locator('[data-cours="math-c4"]').click()
   await expect(page).toHaveURL(/subject\/maths\/theme\/math-c4/)
   await expect(page.locator('main')).toContainText('Statistiques à deux variables')
   await page.goBack()
-  await page.locator('[data-probleme="math-c4"]').click()
-  await expect(page.getByText(/Chapitre 4/)).toBeVisible()
-  await expect(page.getByRole('button', { name: /Continuer/ })).toBeVisible()
+  await page.locator('[data-theme-resume="math-c4"]').click()
+  await page.locator('[data-chapitre="math-c4::2"]').click()
+  await expect(page.getByText(CHAPITRES['math-c4'][2].probleme)).toBeVisible()
+  await expect(page.getByRole('button', { name: /Rencontrer/ })).toBeVisible()
   await page.goto('./#/subject/maths')
-  await expect(page.locator('[data-probleme]')).toHaveCount(7) // une fois la boutique nommée, on arrive directement à la liste
+  await expect(page.locator('[data-theme-resume]')).toHaveCount(7) // une fois la boutique nommée, on arrive directement à la liste
   await page.goto('./#/subject/maths/theme/math-c2') // un chapitre précis ouvre directement sa mission
   await expect(page.getByRole('button', { name: /Continuer/ })).toBeVisible()
   await page.goto('./#/subject/maths/theme/math-c2?cours=1')
   await expect(page.locator('[data-jeu-maths-entree]')).toContainText('Responsable logistique')
+  expect(erreurs).toEqual([])
+})
+
+// Jouer les chapitres un par un : chaque chapitre est une tranche de la mission, le badge arrive quand tous sont faits.
+test('jeu de maths : on choisit ses chapitres un par un, le badge arrive au dernier', async ({ page }) => {
+  test.setTimeout(150000)
+  const tid = 'p1-math-c3'
+  const erreurs = await preparer(page, etatEleve({ track: { level: 'premiere-stmg' } }))
+  await page.goto('./')
+  await attendreAccueil(page)
+  await page.goto(`./#/jeu-maths/${tid}/0`)
+  await page.getByLabel('Nom de ta boutique').fill('MiamBox')
+  await page.getByRole('button', { name: /C’est parti/ }).click()
+  const parties = CHAPITRES[tid]
+  for (const [k, p] of parties.entries()) {
+    if (k > 0) await page.getByRole('link', { name: /Chapitre suivant/ }).click()
+    await expect(page.getByText(p.probleme)).toBeVisible()
+    await page.getByRole('button', { name: /Rencontrer/ }).click()
+    for (const scene of JEUX[tid].scenes.slice(p.debut, p.fin)) await jouerScene(page, scene)
+    await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+    if (k < parties.length - 1) await expect(page.getByText(/Chapitre suivant :/)).toBeVisible()
+  }
+  await expect(page.getByText(new RegExp(`Badge obtenu : « ${JEUX[tid].metier.badge.nom}`))).toBeVisible()
+  await page.goto('./#/jeu-maths')
+  await expect(page.locator('[data-theme-resume]')).toHaveCount(7)
   expect(erreurs).toEqual([])
 })

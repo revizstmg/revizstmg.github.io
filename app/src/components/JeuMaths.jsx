@@ -2,6 +2,7 @@ import './JeuMaths.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
+import { CHAPITRES, partieDe } from '../data/jeuChapitres.js'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse, Visuel, Confettis } from './JeuIllustrations.jsx'
 import { createPortal } from 'react-dom'
 import { EPISODES, indexEpisode, episodesPour } from '../data/jeuHistoire.js'
@@ -184,7 +185,7 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
 }
 
 // Défi de 3 minutes : 5 questions tirées de la mission, le chrono tourne, chaque bonne réponse rapporte 100 €.
-function Defi({ mission, jeu, maj, jeuRef, tid, store, retour, onFin }) {
+function Defi({ mission, scenes, jeu, maj, jeuRef, tid, store, retour, onFin }) {
   const [duree] = useState(180)
   const [reste, setReste] = useState(180)
   const [k, setK] = useState(0)
@@ -192,10 +193,10 @@ function Defi({ mission, jeu, maj, jeuRef, tid, store, retour, onFin }) {
   const [fin, setFin] = useState(false)
   const [aide, setAide] = useState(null)
   const questions = useMemo(() => {
-    const pool = mission.scenes.filter((s) => s.type !== 'dialogue').map((s) => ({ ...s, gain: 100 }))
+    const pool = scenes.filter((s) => s.type !== 'dialogue').map((s) => ({ ...s, gain: 100 }))
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
     return pool.slice(0, 5)
-  }, [mission])
+  }, [scenes])
   useEffect(() => {
     if (fin) return undefined
     const id = setInterval(() => setReste((r) => r - 1), 1000)
@@ -241,13 +242,16 @@ function Defi({ mission, jeu, maj, jeuRef, tid, store, retour, onFin }) {
   )
 }
 
-export default function JeuMaths({ tid, retour }) {
+export default function JeuMaths({ tid, retour, partie }) {
   const mission = JEUX[tid]
+  // Un chapitre = une tranche de scènes de la mission du thème (voir data/jeuChapitres.js)
+  const tranche = partie !== undefined && partie !== null ? partieDe(tid, partie) : null
+  const scenes = useMemo(() => (tranche ? (mission?.scenes || []).slice(tranche.debut, tranche.fin) : mission?.scenes || []), [mission, tranche])
   const store = useStoreOptional()
   const compte = store?.state?.account?.id || null
   const [jeu, setJeu] = useState(() => chargerJeu(compte))
   const [i, setI] = useState(0)
-  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? 'episode' : 'nom'))
+  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? (tranche ? 'metier' : 'episode') : 'nom'))
   const [aide, setAide] = useState(null) // null = fermée ; '' ou id = ouverte
   const [nomSaisi, setNomSaisi] = useState('')
   const [gains, setGains] = useState({ gagne: 0, max: 0, flash: null })
@@ -255,11 +259,12 @@ export default function JeuMaths({ tid, retour }) {
   const mesMatieres = subjectsForTrack(store?.state?.track).map((x) => x.id)
   const liste = (() => { const l = episodesPour(mesMatieres, getChapter); return l.some((e) => e.tid === tid) ? l : EPISODES })()
   const numero = liste.findIndex((e) => e.tid === tid)
+  const chapitreSuivant = tranche ? partieDe(tid, partie + 1) : null
   const suivant = liste.find((e) => e.tid !== tid && !jeu.missions[e.tid]?.fini) || null
   const jeuRef = useRef(jeu)
   jeuRef.current = jeu
-  const total = mission?.scenes.length || 0
-  const maxGains = useMemo(() => (mission ? mission.scenes.reduce((s, sc) => s + (sc.gain || 0), 0) : 0), [mission])
+  const total = scenes.length
+  const maxGains = useMemo(() => scenes.reduce((a, sc) => a + (sc.gain || 0), 0), [scenes])
   if (!mission) return null
 
   const maj = (patch) => { const next = { ...jeuRef.current, ...patch }; jeuRef.current = next; setJeu(next); sauverJeu(compte, next); return next }
@@ -276,7 +281,20 @@ export default function JeuMaths({ tid, retour }) {
       const part = maxGains ? gains.gagne / maxGains : 0
       const etoiles = part >= 0.85 ? 3 : part >= 0.6 ? 2 : 1
       const m = jeuRef.current.missions[tid]
-      maj({ missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(etoiles, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges, historique: [...jeuRef.current.historique.filter((h) => h.tid !== tid), { tid, caisse: jeuRef.current.caisse }] })
+      const hist = (cle) => [...jeuRef.current.historique.filter((h) => h.tid !== cle), { tid: cle, caisse: jeuRef.current.caisse }]
+      if (tranche) {
+        const cle = `${tid}::${partie}`
+        const chapitres = { ...jeuRef.current.chapitres, [cle]: { fini: true, etoiles: Math.max(etoiles, jeuRef.current.chapitres?.[cle]?.etoiles || 0) } }
+        const tous = CHAPITRES[tid].every((_, k) => chapitres[`${tid}::${k}`]?.fini)
+        const moy = tous ? Math.max(1, Math.round(CHAPITRES[tid].reduce((acc, _, k) => acc + chapitres[`${tid}::${k}`].etoiles, 0) / CHAPITRES[tid].length)) : 0
+        maj({
+          chapitres,
+          historique: hist(cle),
+          ...(tous ? { missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(moy, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges } : {}),
+        })
+      } else {
+        maj({ missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(etoiles, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges, historique: hist(tid) })
+      }
       setEcran('bilan')
     } else setI(i + 1)
   }
@@ -286,7 +304,7 @@ export default function JeuMaths({ tid, retour }) {
     return (
       <div data-no-translate lang="fr" className="jm">
         <Entete jeu={jeu} titre="Création" />
-        <form className="jm-scene" onSubmit={(e) => { e.preventDefault(); maj({ nom: nomSaisi.trim() || 'Ma Boutique' }); setEcran('episode') }}>
+        <form className="jm-scene" onSubmit={(e) => { e.preventDefault(); maj({ nom: nomSaisi.trim() || 'Ma Boutique' }); setEcran(tranche ? 'metier' : 'episode') }}>
           <p className="text-5xl" aria-hidden>🏪</p>
           <h1 className="jm-question">Tu lances ton entreprise !</h1>
           <p className="text-sm">Chaque réponse juste remplit ta caisse. À toi de la faire grossir, chapitre après chapitre. Comment s’appelle ta boutique ?</p>
@@ -314,7 +332,7 @@ export default function JeuMaths({ tid, retour }) {
   }
 
   if (ecran === 'defi') {
-    return <Defi mission={mission} jeu={jeu} maj={maj} jeuRef={jeuRef} tid={tid} store={store} retour={retour} onFin={() => setEcran('bilan')} />
+    return <Defi mission={mission} scenes={scenes} jeu={jeu} maj={maj} jeuRef={jeuRef} tid={tid} store={store} retour={retour} onFin={() => setEcran('bilan')} />
   }
 
   if ((ecran === 'metier' || ecran === 'episode') && mission.metier) {
@@ -324,6 +342,13 @@ export default function JeuMaths({ tid, retour }) {
       <div data-no-translate lang="fr" className="jm">
         <Entete jeu={jeu} titre="Nouveau poste" />
         <div className="jm-scene text-center">
+          {tranche && (
+            <div className="rounded-2xl border-2 border-amber-500 p-3 text-left text-sm">
+              <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">{getChapter(tid)?.name}</p>
+              <p className="mt-1 font-bold">{tranche.titre}</p>
+              <p className="mt-1">Problème : {tranche.probleme}</p>
+            </div>
+          )}
           <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">Nouveau poste dans ton entreprise</p>
           <span className="jm-avatar mx-auto !h-24 !w-24" style={{ background: `${p?.couleur}22` }} aria-hidden><AvatarSvg id={m.perso} taille={88} /></span>
           <h1 className="jm-question">{m.poste} · {p?.nom}</h1>
@@ -370,8 +395,9 @@ export default function JeuMaths({ tid, retour }) {
         <Entete jeu={jeu} titre="Bilan" />
         <div className="jm-scene text-center">
           <p className="text-5xl" aria-hidden>{'⭐'.repeat(etoiles)}</p>
-          <h1 className="jm-question">Mission réussie !</h1>
-          {mission.metier && (
+          <h1 className="jm-question">{tranche ? 'Chapitre terminé !' : 'Mission réussie !'}</h1>
+          {tranche && <p className="text-sm font-semibold">{tranche.titre}</p>}
+          {mission.metier && (!tranche || jeu.badges[tid]) && (
             <div className="rounded-2xl border-2 border-teal-600 p-3 text-sm">
               <p className="text-4xl" aria-hidden>{mission.metier.badge.emoji}</p>
               <p className="mt-1 font-bold">Badge obtenu : « {mission.metier.badge.nom} »</p>
@@ -381,11 +407,15 @@ export default function JeuMaths({ tid, retour }) {
           <p className="text-sm">Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles. Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
           <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
-          {suivant && (
+          {chapitreSuivant && (
+            <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Chapitre suivant : {chapitreSuivant.titre}</b> — {chapitreSuivant.probleme}</p>
+          )}
+          {!chapitreSuivant && suivant && (
             <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Autre problème à résoudre : {suivant.probleme}</b> ({getChapter(suivant.tid)?.name})</p>
           )}
           <div className="flex flex-wrap justify-center gap-2">
-            {suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Autre problème ▸</Link>}
+            {chapitreSuivant && <Link to={`/jeu-maths/${tid}/${partie + 1}`} className="jm-bouton" data-prochain-chapitre>Chapitre suivant ▸</Link>}
+            {!chapitreSuivant && suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Autre problème ▸</Link>}
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('defi')}>⚡ Défi 3 minutes</button>
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
             <button type="button" className="jm-bouton-secondaire" onClick={recommencer}>Rejouer</button>
@@ -396,7 +426,7 @@ export default function JeuMaths({ tid, retour }) {
     )
   }
 
-  const scene = mission.scenes[i]
+  const scene = scenes[i]
   return (
     <div data-no-translate lang="fr" className="jm" data-jeu-maths>
       <Entete jeu={jeu} titre={mission.titre} progression={i / total} onAide={() => setAide(scene.aide || '')} />

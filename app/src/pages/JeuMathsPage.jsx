@@ -4,6 +4,7 @@ import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
 import { JEUX, PERSOS, NIVEAUX, niveauDe, chargerJeu, sauverJeu, CAISSE_DEPART } from '../data/jeuMaths.js'
 import { EPISODES, episodesPour } from '../data/jeuHistoire.js'
+import { CHAPITRES } from '../data/jeuChapitres.js'
 import { subjectsForTrack } from '../data/tracks.js'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse } from '../components/JeuIllustrations.jsx'
 import JeuMaths from '../components/JeuMaths.jsx'
@@ -77,22 +78,44 @@ function MonEntreprise() {
             const theme = getChapter(e.tid)
             return (
               <li key={e.tid} className="jm-probleme">
-                <Link to={`/jeu-maths/${e.tid}`} className="jm-probleme-jeu" data-probleme={e.tid}>
-                  <span className="jm-probleme-chapitre">
-                    <span className="block">{theme?.name || e.titre}</span>
-                    <span className="jm-probleme-notions">{e.notions}</span>
-                  </span>
-                  <span className="jm-probleme-corps">
-                    <span className="jm-avatar" style={{ background: `${perso?.couleur}22` }} aria-hidden><AvatarSvg id={m?.metier?.perso} taille={48} /></span>
-                    <span className="min-w-0 flex-1 text-sm">
-                      <b className="block text-base">Problème : {e.probleme}</b>
-                      <span className="block opacity-80">{perso?.nom}, {m?.metier?.poste?.toLowerCase()}</span>
-                      <span className="block font-semibold">{r?.fini ? `${'⭐'.repeat(r.etoiles || 1)} ${jeu.badges[e.tid]?.emoji || ''} ${jeu.badges[e.tid]?.nom || ''}` : 'À résoudre'}{d !== undefined ? ` · défi ${d}/5` : ''}</span>
+                <details className="jm-theme" open={liste.length <= 1 || undefined}>
+                  <summary className="jm-theme-resume" data-theme-resume={e.tid}>
+                    <span className="jm-probleme-chapitre">
+                      <span className="block">{theme?.name || e.titre}</span>
+                      <span className="jm-probleme-notions">{e.notions}</span>
                     </span>
-                    <span aria-hidden>▸</span>
-                  </span>
-                </Link>
-                <Link to={`/subject/${theme?.subjectId}/theme/${e.tid}?cours=1`} className="jm-probleme-cours" data-cours={e.tid}>📘 Cours et exercices du chapitre</Link>
+                    <span className="jm-probleme-corps">
+                      <span className="jm-avatar" style={{ background: `${perso?.couleur}22` }} aria-hidden><AvatarSvg id={m?.metier?.perso} taille={48} /></span>
+                      <span className="min-w-0 flex-1 text-sm">
+                        <b className="block text-base">Problème : {e.probleme}</b>
+                        <span className="block opacity-80">{perso?.nom}, {m?.metier?.poste?.toLowerCase()}</span>
+                        <span className="block font-semibold">{r?.fini ? `${'⭐'.repeat(r.etoiles || 1)} ${jeu.badges[e.tid]?.emoji || ''} ${jeu.badges[e.tid]?.nom || ''}` : `${(CHAPITRES[e.tid] || []).filter((_, k) => jeu.chapitres?.[`${e.tid}::${k}`]?.fini).length} / ${(CHAPITRES[e.tid] || []).length} chapitres jou\u00e9s`}{d !== undefined ? ` · défi ${d}/5` : ''}</span>
+                      </span>
+                      <span aria-hidden className="jm-theme-fleche">▾</span>
+                    </span>
+                  </summary>
+                  <div className="jm-theme-contenu">
+                    <p className="jm-theme-titre">Choisis ton chapitre</p>
+                    <ul className="jm-chapitres">
+                      {(CHAPITRES[e.tid] || []).map((c, k) => {
+                        const rc = jeu.chapitres?.[`${e.tid}::${k}`]
+                        return (
+                          <li key={k}>
+                            <Link to={`/jeu-maths/${e.tid}/${k}`} className="jm-chapitre" data-chapitre={`${e.tid}::${k}`}>
+                              <span className="min-w-0 flex-1">
+                                <b className="block text-sm">{c.titre}</b>
+                                <span className="block text-sm opacity-90">Problème : {c.probleme}</span>
+                              </span>
+                              <span className="text-sm font-semibold">{rc?.fini ? '⭐'.repeat(rc.etoiles || 1) : '▸'}</span>
+                            </Link>
+                          </li>
+                        )
+                      })}
+                    </ul>
+                    <Link to={`/jeu-maths/${e.tid}`} className="jm-theme-jouer" data-probleme={e.tid}>▶ Jouer tout le thème d’un coup</Link>
+                    <Link to={`/subject/${theme?.subjectId}/theme/${e.tid}?cours=1`} className="jm-probleme-cours" data-cours={e.tid}>📘 Cours et exercices du thème</Link>
+                  </div>
+                </details>
               </li>
             )
           })}
@@ -110,11 +133,13 @@ function MonEntreprise() {
 
 // Mission de maths : le jeu d'entreprise d'un thème (voir data/jeuMaths.js).
 export default function JeuMathsPage() {
-  const { tid } = useParams()
+  const { tid, cidx } = useParams()
   const { state } = useStore()
   if (!state.track) return <Navigate to="/" replace />
   if (!tid) return <MonEntreprise />
   const theme = getChapter(tid)
   if (!theme || !JEUX[tid]) return <Introuvable />
-  return <JeuMaths tid={tid} retour="/jeu-maths" />
+  const partie = cidx === undefined ? undefined : Number(cidx)
+  if (partie !== undefined && !CHAPITRES[tid]?.[partie]) return <Introuvable />
+  return <JeuMaths key={`${tid}/${cidx ?? ''}`} tid={tid} partie={partie} retour="/jeu-maths" />
 }
