@@ -2144,3 +2144,9 @@ Prochaine action :
 - Les maths s'apprennent aussi en **jouant** : une seule entreprise (nom, caisse, niveaux) que l'élève fait grandir de thème en thème. Chaque thème est une « mission » = suite de scènes (dialogue, choix, calcul) écrite dans `app/src/data/jeuMaths.js` (objet `JEUX`) ; moteur et interface dans `components/JeuMaths.jsx`, page `pages/JeuMathsPage.jsx`, route `/jeu-maths/:tid`, carte d'entrée en tête de la page du thème (`pages/Theme.jsx`).
 - Un seul geste par scène ; les calculs se tapent en clair (« 92000/80000-1 » est évalué par `evalExpr`, jamais d'`eval`) ; le cours n'est qu'une fiche d'aide (ampoule) puis une fiche de révision.
 - Sauvegarde sur l'appareil par compte (`stmg_jeu_maths:<compte>`). Pilote : `math-c1` (taux d'évolution). Pour un nouveau thème, ajouter une entrée dans `JEUX` : le test `tests/jeu-maths.test.js` vérifie que chaque corrigé est juste.
+
+
+## Jeu de maths : un chapitre = un métier
+- Une mission par chapitre de maths dans `app/src/data/jeux/<id>.js` (14 chapitres : Terminale `math-c1..c6,c8`, Première `p1-math-c1..c7`), assemblées dans `data/jeuMaths.js`.
+- Chaque mission a un `metier` (personnage de `PERSOS` + poste, outil de maths, enjeu, bilan, badge), affiché sur une carte « Nouveau poste » avant le jeu, dans la fiche d’aide/révision (`fiche.metier`) et au bilan (badge sauvegardé dans `jeu.badges`).
+- Les saisies portent un `verif` (expression de contrôle) vérifié par `tests/jeu-maths.test.js`. `tests/parcours/jeu-maths.spec.js` joue toutes les missions.

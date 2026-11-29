@@ -23,33 +23,72 @@ describe('jeu de maths : calculatrice intégrée', () => {
   })
 })
 
-describe('jeu de maths : scénario', () => {
-  const m = JEUX['math-c1']
-  it('chaque scène est complète et son corrigé est juste', () => {
-    for (const [k, s] of m.scenes.entries()) {
-      expect(PERSOS[s.perso], `scène ${k}`).toBeTruthy()
-      if (s.type === 'choix') {
-        expect(s.cartes.filter((c) => c.ok), `scène ${k}`).toHaveLength(1)
-        expect(s.gain).toBeGreaterThan(0)
-      }
-      if (s.type === 'saisie') {
-        expect(reponseJuste(s, String(s.reponse)), `scène ${k}`).toBe(true)
-        expect(m.fiche.aide.some((a) => a.id === s.aide), `aide scène ${k}`).toBe(true)
-        expect(s.explication && s.indice).toBeTruthy()
-      }
-    }
+const MISSIONS = Object.entries(JEUX)
+describe('jeu de maths : toutes les missions', () => {
+  it('chaque chapitre de maths a sa mission', () => {
+    expect(Object.keys(JEUX).sort()).toEqual(['math-c1', 'math-c2', 'math-c3', 'math-c4', 'math-c5', 'math-c6', 'math-c8', 'p1-math-c1', 'p1-math-c2', 'p1-math-c3', 'p1-math-c4', 'p1-math-c5', 'p1-math-c6', 'p1-math-c7'])
   })
-  it('les calculs du scénario sont exacts', () => {
-    const v = (id) => m.scenes.find((s) => s.type === 'saisie' && s.aide === id)
-    expect(((92000 - 80000) / 80000) * 100).toBeCloseTo(15)
-    expect(1 - 0.2).toBeCloseTo(0.8)
-    expect((1.15 * 1.15 - 1) * 100).toBeCloseTo(32.25, 2)
-    expect((1 / 0.8 - 1) * 100).toBeCloseTo(25)
-    expect((104000 / 80000) * 100).toBe(130)
-    expect((1.4 / 1.2 - 1) * 100).toBeCloseTo(16.667, 2)
-    expect(0.7 * 0.9).toBeCloseTo(0.63)
-    expect(v('indice').reponse).toBe(130)
-  })
+  for (const [tid, m] of MISSIONS) {
+    describe(tid, () => {
+      it('a un métier complet, un personnage et un badge', () => {
+        const mt = m.metier
+        expect(m.titre && m.sousTitre).toBeTruthy()
+        expect(PERSOS[mt.perso], 'perso du métier').toBeTruthy()
+        expect(PERSOS[mt.perso].role.length).toBeGreaterThan(3)
+        for (const k of ['poste', 'emoji', 'mission', 'outil', 'enjeu', 'bilan']) expect(mt[k], k).toBeTruthy()
+        expect(mt.badge.nom && mt.badge.emoji).toBeTruthy()
+        expect(m.fiche.metier.length).toBeGreaterThanOrEqual(2)
+        expect(m.fiche.revision.length).toBeGreaterThanOrEqual(4)
+      })
+      it('chaque scène est complète et son corrigé est juste', () => {
+        expect(m.scenes.length).toBeGreaterThanOrEqual(16)
+        expect(m.scenes.length).toBeLessThanOrEqual(26)
+        const ids = new Set(m.fiche.aide.map((a) => a.id))
+        expect(ids.size).toBe(m.fiche.aide.length)
+        for (const [k, s] of m.scenes.entries()) {
+          expect(PERSOS[s.perso], `scène ${k}`).toBeTruthy()
+          expect(['dialogue', 'choix', 'saisie']).toContain(s.type)
+          if (s.type === 'dialogue') expect(s.texte.length, `scène ${k}`).toBeGreaterThan(10)
+          if (s.type === 'choix') {
+            expect(s.cartes.filter((c) => c.ok), `scène ${k}`).toHaveLength(1)
+            expect(s.cartes.length).toBeGreaterThanOrEqual(2)
+            expect(s.cartes.length).toBeLessThanOrEqual(4)
+            expect(s.cartes.every((c) => c.t && c.retour), `scène ${k}`).toBe(true)
+            expect(s.gain).toBeGreaterThan(0)
+            if (s.aide) expect(ids.has(s.aide), `aide scène ${k}`).toBe(true)
+          }
+          if (s.type === 'saisie') {
+            expect(reponseJuste(s, String(s.reponse)), `scène ${k}`).toBe(true)
+            expect(ids.has(s.aide), `aide scène ${k}`).toBe(true)
+            expect(s.explication && s.indice && s.question).toBeTruthy()
+            expect(s.gain).toBeGreaterThan(0)
+            // le calcul de contrôle donne bien la réponse attendue
+            expect(typeof s.verif, `verif scène ${k}`).toBe('string')
+            expect(Math.abs(evalExpr(s.verif) - s.reponse), `verif scène ${k}`).toBeLessThanOrEqual(s.tolerance ?? 0.01)
+          }
+        }
+        const saisies = m.scenes.filter((s) => s.type === 'saisie').length
+        const choix = m.scenes.filter((s) => s.type === 'choix').length
+        expect(saisies).toBeGreaterThanOrEqual(6)
+        expect(choix).toBeGreaterThanOrEqual(4)
+        // les deux premières scènes sont des dialogues (Léa puis le métier), la bonne carte n'est pas toujours la première
+        expect(m.scenes[0].type).toBe('dialogue')
+        expect(m.scenes.filter((s) => s.type === 'choix').some((s, _, a) => a.findIndex((x) => x === s) >= 0 && s.cartes.findIndex((c) => c.ok) > 0)).toBe(true)
+      })
+      it('le métier est présent dans les scènes', () => {
+        const parlent = m.scenes.filter((s) => s.perso === m.metier.perso).length
+        expect(parlent).toBeGreaterThanOrEqual(6)
+      })
+      it('le total des gains est raisonnable', () => {
+        const tot = m.scenes.reduce((a, s) => a + (s.gain || 0), 0)
+        expect(tot).toBeGreaterThanOrEqual(2500)
+        expect(tot).toBeLessThanOrEqual(5000)
+      })
+    })
+  }
+})
+
+describe('jeu de maths : niveaux', () => {
   it('les niveaux montent avec l’argent gagné', () => {
     expect(niveauDe(0)).toBe(0)
     expect(niveauDe(1500)).toBe(1)

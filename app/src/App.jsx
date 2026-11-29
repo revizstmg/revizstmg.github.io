@@ -98,6 +98,7 @@ export default function App() {
         <Route path="/accueil" element={<Home />} />
         <Route path="/cours" element={<Cours />} />
         <Route path="/missions/:sid/:tid/:cidx" element={<ContenuMatiere><Missions /></ContenuMatiere>} />
+        <Route path="/jeu-maths" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/seance" element={<ContenuFiliere><Seance /></ContenuFiliere>} />
         <Route path="/vacances" element={<Vacances />} />

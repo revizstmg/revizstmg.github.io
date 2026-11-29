@@ -56,3 +56,9 @@
 @keyframes jm-entree { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes jm-flash { 0% { opacity: 0; transform: translateY(8px) scale(.9); } 20% { opacity: 1; transform: translateY(0) scale(1.1); } 100% { opacity: 0; transform: translateY(-26px); } }
 @media (prefers-reduced-motion: reduce) { .jm-scene { animation: none; } .jm-flash { display: none; } }
+.jm-avatar-svg { display: block; border-radius: 999px; }
+.jm-avatar { overflow: hidden; }
+.jm-boutique-svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.jm-courbe { color: #0f766e; max-width: 22rem; margin: 0 auto; }
+.dark .jm-courbe { color: #2dd4bf; }
+.jm-chrono { text-align: center; font-weight: 800; font-size: .9rem; padding: .4rem; }
