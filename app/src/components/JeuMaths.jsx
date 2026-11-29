@@ -2,7 +2,9 @@ import './JeuMaths.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
-import { JEUX, PERSOS, NIVEAUX, PALIER, niveauDe, chargerJeu, sauverJeu, evalExpr, reponseJuste } from '../data/jeuMaths.js'
+import { AvatarSvg, BoutiqueSvg, CourbeCaisse } from './JeuIllustrations.jsx'
+import { EPISODES, indexEpisode, episodeSuivant, liaison } from '../data/jeuHistoire.js'
+import { JEUX, PERSOS, NIVEAUX, PALIER, CAISSE_DEPART, niveauDe, chargerJeu, sauverJeu, evalExpr, reponseJuste } from '../data/jeuMaths.js'
 
 // Jeu de maths : une entreprise qui grandit, des personnages, un seul geste par scène.
 // Le cours n'apparaît que comme fiche d'aide (ampoule) pendant le jeu, puis comme fiche de révision à la fin.
@@ -38,7 +40,7 @@ function Perso({ id }) {
   if (!p) return null
   return (
     <div data-no-translate lang="fr" className="flex items-center gap-3">
-      <span className="jm-avatar" style={{ background: p.couleur }} aria-hidden>{p.emoji}</span>
+      <span className="jm-avatar" style={{ background: `${p.couleur}22` }} aria-hidden><AvatarSvg id={id} taille={54} /></span>
       <p className="text-sm font-bold leading-tight">{p.nom}<span className="block text-xs font-medium opacity-80">{p.role}</span></p>
     </div>
   )
@@ -54,6 +56,12 @@ function FicheAide({ fiche, mis, onFermer }) {
           <button type="button" onClick={onFermer} className="jm-bouton-secondaire" autoFocus>Fermer</button>
         </div>
         <ul className="mt-3 space-y-3">
+          {fiche.metier && (
+            <li className="rounded-2xl border-2 border-teal-600 bg-teal-50 p-3 dark:bg-teal-950/30">
+              <p className="font-bold">💼 Le métier du chapitre</p>
+              {fiche.metier.map((l, i) => <p key={i} className="mt-1 text-sm leading-relaxed"><Gras texte={l} /></p>)}
+            </li>
+          )}
           {fiche.aide.map((a) => (
             <li key={a.id} className={`rounded-2xl border-2 p-3 ${a.id === mis ? 'border-amber-500 bg-amber-50 dark:bg-amber-950/30' : 'border-slate-300 dark:border-slate-600'}`}>
               <p className="font-bold">{a.id === mis ? '👉 ' : ''}{a.titre}</p>
@@ -147,13 +155,71 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
   )
 }
 
+// Défi de 3 minutes : 5 questions tirées de la mission, le chrono tourne, chaque bonne réponse rapporte 100 €.
+function Defi({ mission, jeu, maj, jeuRef, tid, store, retour, onFin }) {
+  const [duree] = useState(180)
+  const [reste, setReste] = useState(180)
+  const [k, setK] = useState(0)
+  const [bonnes, setBonnes] = useState(0)
+  const [fin, setFin] = useState(false)
+  const [aide, setAide] = useState(null)
+  const questions = useMemo(() => {
+    const pool = mission.scenes.filter((s) => s.type !== 'dialogue').map((s) => ({ ...s, gain: 100 }))
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
+    return pool.slice(0, 5)
+  }, [mission])
+  useEffect(() => {
+    if (fin) return undefined
+    const id = setInterval(() => setReste((r) => r - 1), 1000)
+    return () => clearInterval(id)
+  }, [fin])
+  useEffect(() => { if (reste <= 0 && !fin) terminer(bonnes) }) // eslint-disable-line react-hooks/exhaustive-deps
+  const terminer = (b) => {
+    setFin(true)
+    const meilleur = Math.max(b, jeuRef.current.defis?.[tid]?.meilleur || 0)
+    maj({ defis: { ...(jeuRef.current.defis || {}), [tid]: { meilleur } } })
+  }
+  const gain = (n) => { maj({ caisse: jeuRef.current.caisse + n, gagne: jeuRef.current.gagne + n }); store?.addXp?.(1) }
+  const suite = (score) => {
+    const b = bonnes + (score > 0 ? 1 : 0)
+    setBonnes(b)
+    if (k + 1 >= questions.length) terminer(b)
+    else setK(k + 1)
+  }
+  const chrono = `${Math.floor(Math.max(0, reste) / 60)}:${String(Math.max(0, reste) % 60).padStart(2, '0')}`
+  if (fin) {
+    return (
+      <div data-no-translate lang="fr" className="jm">
+        <Entete jeu={jeu} titre="Défi" />
+        <div className="jm-scene text-center">
+          <p className="text-5xl" aria-hidden>⚡</p>
+          <h1 className="jm-question">Défi terminé : {bonnes} sur {questions.length}</h1>
+          <p className="text-sm">Chaque bonne réponse t’a rapporté 100 €. Ton record sur ce chapitre : <b>{Math.max(bonnes, jeu.defis?.[tid]?.meilleur || 0)} sur {questions.length}</b>.</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <button type="button" className="jm-bouton" onClick={onFin}>◂ Retour au bilan</button>
+            {retour && <Link to={retour} className="jm-bouton-secondaire">Retour au thème</Link>}
+          </div>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div data-no-translate lang="fr" className="jm" data-jeu-defi>
+      <Entete jeu={jeu} titre="Défi 3 minutes" progression={(duree - reste) / duree} />
+      <p className="jm-chrono" role="timer" aria-label={`Temps restant : ${chrono}`}>⏱ {chrono} · question {k + 1} sur {questions.length}</p>
+      <Scene key={k} scene={questions[k]} nom={jeu.nom} onFini={suite} onGain={gain} onAide={(id) => setAide(id || '')} />
+      {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
+    </div>
+  )
+}
+
 export default function JeuMaths({ tid, retour }) {
   const mission = JEUX[tid]
   const store = useStoreOptional()
   const compte = store?.state?.account?.id || null
   const [jeu, setJeu] = useState(() => chargerJeu(compte))
   const [i, setI] = useState(0)
-  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? 'jeu' : 'nom'))
+  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? 'episode' : 'nom'))
   const [aide, setAide] = useState(null) // null = fermée ; '' ou id = ouverte
   const [nomSaisi, setNomSaisi] = useState('')
   const [gains, setGains] = useState({ gagne: 0, max: 0, flash: null })
@@ -175,7 +241,7 @@ export default function JeuMaths({ tid, retour }) {
       const part = maxGains ? gains.gagne / maxGains : 0
       const etoiles = part >= 0.85 ? 3 : part >= 0.6 ? 2 : 1
       const m = jeuRef.current.missions[tid]
-      maj({ missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(etoiles, m?.etoiles || 0) } } })
+      maj({ missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(etoiles, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges, historique: [...jeuRef.current.historique.filter((h) => h.tid !== tid), { tid, caisse: jeuRef.current.caisse }] })
       setEcran('bilan')
     } else setI(i + 1)
   }
@@ -185,7 +251,7 @@ export default function JeuMaths({ tid, retour }) {
     return (
       <div data-no-translate lang="fr" className="jm">
         <Entete jeu={jeu} titre="Création" />
-        <form className="jm-scene" onSubmit={(e) => { e.preventDefault(); maj({ nom: nomSaisi.trim() || 'Ma Boutique' }); setEcran('jeu') }}>
+        <form className="jm-scene" onSubmit={(e) => { e.preventDefault(); maj({ nom: nomSaisi.trim() || 'Ma Boutique' }); setEcran('episode') }}>
           <p className="text-5xl" aria-hidden>🏪</p>
           <h1 className="jm-question">Tu lances ton entreprise !</h1>
           <p className="text-sm">Chaque réponse juste remplit ta caisse. À toi de la faire grossir, chapitre après chapitre. Comment s’appelle ta boutique ?</p>
@@ -196,12 +262,59 @@ export default function JeuMaths({ tid, retour }) {
     )
   }
 
+  if (ecran === 'episode' && indexEpisode(tid) >= 0) {
+    const ep = EPISODES[indexEpisode(tid)]
+    return (
+      <div data-no-translate lang="fr" className="jm">
+        <Entete jeu={jeu} titre="Épisode" />
+        <div className="jm-scene text-center">
+          <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">Épisode {indexEpisode(tid) + 1} sur {EPISODES.length}</p>
+          <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
+          <h1 className="jm-question">{ep.titre}</h1>
+          <p className="text-sm leading-relaxed">{liaison(tid, jeu.missions, JEUX, PERSOS)}</p>
+          <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm leading-relaxed"><Gras texte={ep.evenement} /></p>
+          <button type="button" className="jm-bouton" onClick={() => setEcran('metier')} autoFocus>Continuer ▸</button>
+        </div>
+      </div>
+    )
+  }
+
+  if (ecran === 'defi') {
+    return <Defi mission={mission} jeu={jeu} maj={maj} jeuRef={jeuRef} tid={tid} store={store} retour={retour} onFin={() => setEcran('bilan')} />
+  }
+
+  if ((ecran === 'metier' || ecran === 'episode') && mission.metier) {
+    const m = mission.metier
+    const p = PERSOS[m.perso]
+    return (
+      <div data-no-translate lang="fr" className="jm">
+        <Entete jeu={jeu} titre="Nouveau poste" />
+        <div className="jm-scene text-center">
+          <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">Nouveau poste dans ton entreprise</p>
+          <span className="jm-avatar mx-auto !h-24 !w-24" style={{ background: `${p?.couleur}22` }} aria-hidden><AvatarSvg id={m.perso} taille={88} /></span>
+          <h1 className="jm-question">{m.poste} · {p?.nom}</h1>
+          <p className="text-sm leading-relaxed"><Gras texte={m.mission} /></p>
+          <p className="rounded-2xl border-2 border-teal-600 p-3 text-sm"><b>Son outil de maths :</b> {m.outil}</p>
+          <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Pourquoi c’est crucial :</b> {m.enjeu}</p>
+          <p className="text-sm font-semibold">{m.badge.emoji} Badge à gagner : « {m.badge.nom} »</p>
+          <button type="button" className="jm-bouton" onClick={() => setEcran('jeu')} autoFocus>Rencontrer {p?.nom} ▸</button>
+        </div>
+      </div>
+    )
+  }
+
   if (ecran === 'revision') {
     return (
       <div data-no-translate lang="fr" className="jm">
         <Entete jeu={jeu} titre="Fiche de révision" />
         <div className="jm-scene">
           <h1 className="jm-question">📝 Ta fiche de révision</h1>
+          {mission.fiche.metier && (
+            <section className="rounded-2xl border-2 border-teal-600 p-3">
+              <p className="font-bold">💼 Le métier du chapitre</p>
+              {mission.fiche.metier.map((l, k) => <p key={k} className="mt-1 text-sm"><Gras texte={l} /></p>)}
+            </section>
+          )}
           <ul className="space-y-2">{mission.fiche.revision.map((l, k) => <li key={k} className="rounded-2xl border-2 border-slate-300 p-3 text-sm font-medium dark:border-slate-600">{l}</li>)}</ul>
           {mission.fiche.aide.map((a) => (
             <section key={a.id} className="rounded-2xl bg-white p-3 dark:bg-slate-800">
@@ -224,9 +337,23 @@ export default function JeuMaths({ tid, retour }) {
         <div className="jm-scene text-center">
           <p className="text-5xl" aria-hidden>{'⭐'.repeat(etoiles)}</p>
           <h1 className="jm-question">Mission réussie !</h1>
+          {mission.metier && (
+            <div className="rounded-2xl border-2 border-teal-600 p-3 text-sm">
+              <p className="text-4xl" aria-hidden>{mission.metier.badge.emoji}</p>
+              <p className="mt-1 font-bold">Badge obtenu : « {mission.metier.badge.nom} »</p>
+              <p className="mt-1"><Gras texte={mission.metier.bilan} /></p>
+            </div>
+          )}
           <p className="text-sm">Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles. Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
+          <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
+          <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
+          {episodeSuivant(tid) && (
+            <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Prochain épisode : {episodeSuivant(tid).titre}.</b> {episodeSuivant(tid).evenement}</p>
+          )}
           <div className="flex flex-wrap justify-center gap-2">
-            <button type="button" className="jm-bouton" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
+            {episodeSuivant(tid) && JEUX[episodeSuivant(tid).tid] && <Link to={`/jeu-maths/${episodeSuivant(tid).tid}`} className="jm-bouton" data-prochain>Épisode suivant ▸</Link>}
+            <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('defi')}>⚡ Défi 3 minutes</button>
+            <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
             <button type="button" className="jm-bouton-secondaire" onClick={recommencer}>Rejouer</button>
             {retour && <Link to={retour} className="jm-bouton-secondaire">Retour au thème</Link>}
           </div>

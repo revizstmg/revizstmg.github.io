@@ -116,7 +116,7 @@ export default function Theme() {
           <Link to={`/jeu-maths/${tid}`} data-no-translate lang="fr" data-jeu-maths-entree className="no-print flex items-center gap-4 rounded-3xl p-4 text-white shadow-lg" style={{ background: 'linear-gradient(135deg,#115e59,#0f766e 60%,#0d9488)' }}>
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-3xl" aria-hidden>🎮</span>
             <span className="min-w-0 flex-1">
-              <span className="block text-xs font-bold uppercase tracking-wide opacity-90">Mission · fais grandir ta boutique</span>
+              <span className="block text-xs font-bold uppercase tracking-wide opacity-90">{JEUX[tid].metier ? `Métier : ${JEUX[tid].metier.poste} · fais grandir ta boutique` : 'Mission · fais grandir ta boutique'}</span>
               <span className="block font-display text-xl font-semibold leading-tight">{JEUX[tid].titre}</span>
               <span className="mt-1 block text-sm opacity-90">{m?.fini ? `${'⭐'.repeat(m.etoiles || 1)} Mission réussie · rejouer` : 'Apprends en jouant : 5 à 10 minutes, sans cours à lire.'}</span>
             </span>
@@ -124,6 +124,9 @@ export default function Theme() {
           </Link>
         )
       })()}
+      {JEUX[tid] && (
+        <Link to="/jeu-maths" data-no-translate lang="fr" className="no-print -mt-2 inline-block text-sm font-semibold text-teal-800 underline dark:text-teal-300">🏪 Mon entreprise · carte des épisodes et badges</Link>
+      )}
 
       <div className="study-tabs no-print sticky top-[52px] z-30 -mx-4 border-b border-slate-200 bg-slate-50/90 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
         <div className="flex gap-1">
