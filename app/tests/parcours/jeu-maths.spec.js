@@ -178,6 +178,12 @@ test('jeu de maths : imposé à l’élève (matière et chapitre), le cours res
   await expect(page.locator('[data-probleme="math-c4"]')).toContainText('Problème :')
   await attendreCalme(page)
   await audit(page)
+  await expect(page.locator('[data-probleme="math-c4"]')).toContainText('Statistiques à deux variables')
+  // l'ancienne page du chapitre (cours, exercices…) reste accessible depuis la carte
+  await page.locator('[data-cours="math-c4"]').click()
+  await expect(page).toHaveURL(/subject\/maths\/theme\/math-c4/)
+  await expect(page.locator('main')).toContainText('Statistiques à deux variables')
+  await page.goBack()
   await page.locator('[data-probleme="math-c4"]').click()
   await expect(page.getByText(/Chapitre 4/)).toBeVisible()
   await expect(page.getByRole('button', { name: /Continuer/ })).toBeVisible()

@@ -100,7 +100,12 @@
 @media (prefers-reduced-motion: reduce) { .jm-confettis i, .jm-caisse, .jm-montee, .jm-avatar-svg { animation: none !important; } .jm-confettis { display: none; } }
 
 /* Liste des problèmes de l'entreprise : le chapitre reste bien visible */
-.jm-probleme { display: block; overflow: hidden; border-radius: 1.1rem; border: 2px solid var(--jm-bord); background: var(--jm-carte); color: var(--jm-texte); }
+.jm-probleme { display: block; overflow: hidden; list-style: none; border-radius: 1.1rem; border: 2px solid var(--jm-bord); background: var(--jm-carte); color: var(--jm-texte); }
 .jm-probleme-chapitre { display: block; padding: .4rem .9rem; font-size: .8rem; font-weight: 800; letter-spacing: .02em; background: var(--jm-accent-fort); color: #fff; }
 .jm-probleme-corps { display: flex; align-items: center; gap: .75rem; padding: .75rem .9rem; }
 .jm-probleme:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.jm-probleme-jeu { display: block; color: inherit; }
+.jm-probleme-jeu:focus-visible, .jm-probleme-cours:focus-visible { outline: 3px solid #f59e0b; outline-offset: -3px; }
+.jm-probleme-notions { display: block; margin-top: .15rem; font-size: .75rem; font-weight: 600; line-height: 1.35; opacity: .95; }
+.jm-probleme-cours { display: block; padding: .65rem .9rem; border-top: 2px dashed var(--jm-bord); font-size: .9rem; font-weight: 700; color: var(--jm-accent-fort); text-align: center; }
+.dark .jm-probleme-cours { color: #5eead4; }
