@@ -206,6 +206,12 @@ function Arbre({ params = {} }) {
       <Curseur label="P(A)" value={pa} set={setPa} min={5} max={95} step={5} unit=" %" fmt={(v) => f(v, 0)} />
       <Curseur label="P(B | A)" value={pbA} set={setPbA} min={5} max={95} step={5} unit=" %" fmt={(v) => f(v, 0)} />
       <Curseur label="P(B | non A)" value={pbN} set={setPbN} min={5} max={95} step={5} unit=" %" fmt={(v) => f(v, 0)} />
+      <svg viewBox="0 0 300 120" role="img" aria-label={`Arbre pondéré : P(A) = ${f(A, 2)}, P(B sachant A) = ${f(bA, 2)}, P(B sachant non A) = ${f(bN, 2)}`} className="w-full">
+        {[[40, 60, 130, 30, `A  ${f(A, 2)}`], [40, 60, 130, 90, `Ā  ${f(1 - A, 2)}`], [160, 30, 250, 14, `B  ${f(bA, 2)}`], [160, 30, 250, 46, `B̄  ${f(1 - bA, 2)}`], [160, 90, 250, 74, `B  ${f(bN, 2)}`], [160, 90, 250, 106, `B̄  ${f(1 - bN, 2)}`]].map(([x1, y1, x2, y2, label], i) => (
+          <g key={i}><line x1={x1} y1={y1} x2={x2 > 200 ? x2 - 36 : x2 - 30} y2={y2} stroke="currentColor" opacity=".55" strokeWidth="2" /><text x={x2 > 200 ? x2 - 34 : x2 - 28} y={y2 + 4} fontSize="11" fontWeight="700" fill="currentColor">{label}</text></g>
+        ))}
+        <circle cx="40" cy="60" r="4" fill="currentColor" />
+      </svg>
       <svg viewBox="0 0 300 70" role="img" aria-label={`200 personnes : ${compte[0]} A et B, ${compte[1]} A sans B, ${compte[2]} non A et B, ${compte[3]} ni A ni B`} className="w-full">
         {carres.map((c, i) => <rect key={i} x={6 + (i % 40) * 7.2} y={6 + Math.floor(i / 40) * 12} width="6" height="10" rx="1.5" fill={c.c} />)}
       </svg>
@@ -359,7 +365,67 @@ for i in range(${n}):
   )
 }
 
-const LABOS = { evolution: Evolution, successives: Successives, suites: Suites, derivee: Derivee, nuage: Nuage, arbre: Arbre, binomiale: Binomiale, exponentielle: Exponentielle, parabole: Parabole, stats: Stats, boucle: Boucle }
+/* ───────── Résolution pas à pas : on dévoile chaque étape après avoir essayé ───────── */
+const gras = (txt) => String(txt).split(/(\*\*[^*]+\*\*)/g).map((m, i) => (m.startsWith('**') ? <b key={i}>{m.slice(2, -2)}</b> : m))
+function Pas({ params = {} }) {
+  const etapes = params.etapes || []
+  const [vues, setVues] = useState(0)
+  return (
+    <Boite data-no-translate titre="Étape par étape" consigne="Essaie de trouver chaque étape de tête (ou sur ton brouillon), puis dévoile-la pour vérifier.">
+      <ol className="space-y-2">
+        {etapes.map((e, i) => (
+          <li key={i} className={`rounded-xl border-2 px-3 py-2 text-sm ${i < vues ? 'border-emerald-500 bg-white dark:bg-slate-800' : 'border-dashed border-sky-300 bg-transparent'}`}>
+            <span className="font-bold">Étape {i + 1}{i < vues ? '' : ' — à toi !'}</span>
+            {i < vues ? <p className="mt-1 leading-relaxed">{gras(e)}</p> : null}
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center gap-2">
+        {vues < etapes.length ? <Bouton onClick={() => setVues((v) => v + 1)}>Dévoiler l’étape {vues + 1} ▶</Bouton> : <Verdict ok>✅ Résolution complète : tu peux la refaire sans regarder.</Verdict>}
+        {vues > 0 && <Bouton onClick={() => setVues(0)}>Recommencer</Bouton>}
+        <span className="text-sm font-semibold">{vues} / {etapes.length}</span>
+      </div>
+    </Boite>
+  )
+}
+
+/* ───────── Remettre les étapes dans l'ordre (boutons ↑ ↓, accessible au clavier) ───────── */
+function Remettre({ params = {} }) {
+  const etapes = params.etapes || []
+  const melange = () => {
+    const idx = etapes.map((_, i) => i)
+    // mélange déterministe pour un rendu stable, jamais l'ordre d'origine
+    const m = [...idx].sort((a, b) => ((a * 7 + 3) % 11) - ((b * 7 + 3) % 11))
+    return m.every((v, i) => v === i) ? [...m].reverse() : m
+  }
+  const [ordre, setOrdre] = useState(melange)
+  const [verifie, setVerifie] = useState(false)
+  const bouge = (i, d) => { const j = i + d; if (j < 0 || j >= ordre.length) return; const o = [...ordre]; [o[i], o[j]] = [o[j], o[i]]; setOrdre(o); setVerifie(false) }
+  const bien = ordre.filter((v, i) => v === i).length
+  return (
+    <Boite data-no-translate titre="À toi : remets dans l’ordre" consigne={params.consigne || 'Les étapes de la méthode sont mélangées. Remets-les dans le bon ordre avec les flèches.'}>
+      <ol className="space-y-2">
+        {ordre.map((v, i) => (
+          <li key={v} className={`flex items-center gap-2 rounded-xl border-2 px-2 py-2 text-sm ${verifie ? (v === i ? 'border-emerald-500 bg-white dark:bg-slate-800' : 'border-rose-500 bg-white dark:bg-slate-800') : 'border-sky-300 bg-white dark:border-slate-600 dark:bg-slate-800'}`}>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-700 text-xs font-bold text-white">{i + 1}</span>
+            <span className="min-w-0 flex-1 leading-snug">{gras(etapes[v])}</span>
+            <span className="flex shrink-0 flex-col">
+              <button type="button" aria-label={`Monter l’étape « ${String(etapes[v]).replace(/\*\*/g, '').slice(0, 30)} »`} onClick={() => bouge(i, -1)} disabled={i === 0} className="h-8 w-9 rounded-lg text-base font-bold disabled:opacity-30">▲</button>
+              <button type="button" aria-label={`Descendre l’étape « ${String(etapes[v]).replace(/\*\*/g, '').slice(0, 30)} »`} onClick={() => bouge(i, 1)} disabled={i === ordre.length - 1} className="h-8 w-9 rounded-lg text-base font-bold disabled:opacity-30">▼</button>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="flex flex-wrap items-center gap-2">
+        <Bouton onClick={() => setVerifie(true)}>Vérifier</Bouton>
+        <Bouton onClick={() => { setOrdre(melange()); setVerifie(false) }}>Mélanger</Bouton>
+      </div>
+      {verifie && <Verdict ok={bien === etapes.length}>{bien === etapes.length ? '✅ Parfait : tu connais la méthode dans l’ordre.' : `${bien} étape${bien > 1 ? 's' : ''} sur ${etapes.length} bien placée${bien > 1 ? 's' : ''} (bord vert). Corrige les autres.`}</Verdict>}
+    </Boite>
+  )
+}
+
+const LABOS = { remettre: Remettre, pas: Pas, evolution: Evolution, successives: Successives, suites: Suites, derivee: Derivee, nuage: Nuage, arbre: Arbre, binomiale: Binomiale, exponentielle: Exponentielle, parabole: Parabole, stats: Stats, boucle: Boucle }
 export const NOMS_LABOS = Object.keys(LABOS)
 
 export default function LabMaths({ name, params }) {

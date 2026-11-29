@@ -135,15 +135,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Filles** : 750 × 0,60 = **450 filles**.",
-       "**Filles en STMG** : 450 × 0,20 = **90 filles**.",
-       "**Prix final** : 40 × 1,05 × 0,95 = 40 × 0,9975 = **39,90 €** (hausse puis baisse du même taux ne se compensent pas)."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Filles** : 750 × 0,60 = **450 filles**.",
+        "**Filles en STMG** : 450 × 0,20 = **90 filles**.",
+        "**Prix final** : 40 × 1,05 × 0,95 = 40 × 0,9975 = **39,90 €** (hausse puis baisse du même taux ne se compensent pas)."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -265,15 +268,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "Chaque année on **multiplie** par 1,03 → suite **géométrique** de raison q = 1,03, C₀ = 2 000.",
-       "C₁ = 2 000 × 1,03 = **2 060 €** ; C₂ = 2 060 × 1,03 = **2 121,80 €**.",
-       "Terme général : **Cₙ = 2 000 × 1,03ⁿ**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "Chaque année on **multiplie** par 1,03 → suite **géométrique** de raison q = 1,03, C₀ = 2 000.",
+        "C₁ = 2 000 × 1,03 = **2 060 €** ; C₂ = 2 060 × 1,03 = **2 121,80 €**.",
+        "Terme général : **Cₙ = 2 000 × 1,03ⁿ**."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -534,15 +540,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Dérivée** : f’(x) = 4x − 8.",
-       "**Signe** : f’(x) = 0 ⇔ x = 2 ; f’ < 0 avant 2, f’ > 0 après → f décroît puis croît.",
-       "**Minimum** en x = 2 : f(2) = 8 − 16 + 3 = **−5**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Dérivée** : f’(x) = 4x − 8.",
+        "**Signe** : f’(x) = 0 ⇔ x = 2 ; f’ < 0 avant 2, f’ > 0 après → f décroît puis croît.",
+        "**Minimum** en x = 2 : f(2) = 8 − 16 + 3 = **−5**."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -757,15 +766,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Moyenne** : (8+10+12+12+13+15+18) / 7 = 88 / 7 ≈ **12,6**.",
-       "**Médiane** : 7 valeurs ordonnées → la 4ᵉ valeur = **12**.",
-       "**Étendue** : 18 − 8 = **10** (écart entre la meilleure et la moins bonne note)."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Moyenne** : (8+10+12+12+13+15+18) / 7 = 88 / 7 ≈ **12,6**.",
+        "**Médiane** : 7 valeurs ordonnées → la 4ᵉ valeur = **12**.",
+        "**Étendue** : 18 − 8 = **10** (écart entre la meilleure et la moins bonne note)."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -863,15 +875,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**P(A)** = 4/32 = 1/8 (4 rois) ; **P(B)** = 8/32 = 1/4 (8 cœurs).",
-       "**P(A ∩ B)** = 1/32 (un seul roi de cœur).",
-       "**P(A ∪ B)** = P(A) + P(B) − P(A ∩ B) = 4/32 + 8/32 − 1/32 = **11/32**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**P(A)** = 4/32 = 1/8 (4 rois) ; **P(B)** = 8/32 = 1/4 (8 cœurs).",
+        "**P(A ∩ B)** = 1/32 (un seul roi de cœur).",
+        "**P(A ∪ B)** = P(A) + P(B) − P(A ∩ B) = 4/32 + 8/32 − 1/32 = **11/32**."
+       ]
+      }
      },
      {
       "t": "tip",

@@ -55,3 +55,34 @@ test('labos de maths Première : parabole, statistiques et boucle', async ({ pag
   }
   expect(erreurs).toEqual([])
 })
+
+// Résolution pas à pas et remise en ordre : on dévoile / on réordonne, avec un retour immédiat.
+for (const theme of ['light', 'dark']) {
+  test(`maths : étape par étape et remise en ordre (${theme})`, async ({ page }) => {
+    test.setTimeout(90000)
+    const erreurs = await preparer(page, etatEleve({ theme }))
+    await page.goto('./')
+    await attendreAccueil(page)
+    // « Exemple traité » : on dévoile les étapes une à une
+    await page.goto('./#/subject/maths/theme/math-c1/chapter/3')
+    const pas = page.locator('[data-lab]:visible').filter({ hasText: 'Étape par étape' }).first()
+    await page.waitForSelector('.reader')
+    for (let i = 0; i < 8 && !(await pas.count()); i++) await page.getByRole('button', { name: /Suivant/ }).first().click()
+    await expect(pas).toBeVisible({ timeout: 15000 })
+    await pas.getByRole('button', { name: /Dévoiler l’étape 1/ }).click()
+    await expect(pas).toContainText('Étape 1')
+    await expect(pas.getByRole('button', { name: /Dévoiler l’étape 2/ })).toBeVisible()
+    // Méthode d'étude d'une fonction : remettre dans l'ordre
+    await page.goto('./#/subject/maths/theme/math-c3/chapter/4')
+    const ordre = page.locator('[data-lab]:visible').filter({ hasText: 'remets dans l’ordre' }).first()
+    await page.waitForSelector('.reader')
+    for (let i = 0; i < 8 && !(await ordre.count()); i++) await page.getByRole('button', { name: /Suivant/ }).first().click()
+    await expect(ordre).toBeVisible({ timeout: 15000 })
+    await ordre.getByRole('button', { name: 'Vérifier' }).click()
+    await expect(ordre.getByRole('status')).toContainText(/bien placée|Parfait/)
+    await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity))
+    const audit = await new AxeBuilder({ page }).include('[data-lab]').withTags(['wcag2a', 'wcag2aa']).analyze()
+    expect(audit.violations).toEqual([])
+    expect(erreurs).toEqual([])
+  })
+}

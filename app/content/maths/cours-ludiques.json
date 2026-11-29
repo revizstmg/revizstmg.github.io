@@ -207,16 +207,19 @@
      },
      {
       "t": "p",
-      "c": "**Résolution, étape par étape :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Taux** : t = (92 000 − 80 000) / 80 000 = **0,15 = +15 %**.",
-       "**Coefficient multiplicateur** : CM = 1 + 0,15 = **1,15**.",
-       "**Évolution globale** : CM global = 1,15 × 1,15 = **1,3225**, soit **+32,25 %** (et pas +30 %).",
-       "**Indice** : (92 000 / 80 000) × 100 = **115**, ce qui confirme +15 %."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Taux** : t = (92 000 − 80 000) / 80 000 = **0,15 = +15 %**.",
+        "**Coefficient multiplicateur** : CM = 1 + 0,15 = **1,15**.",
+        "**Évolution globale** : CM global = 1,15 × 1,15 = **1,3225**, soit **+32,25 %** (et pas +30 %).",
+        "**Indice** : (92 000 / 80 000) × 100 = **115**, ce qui confirme +15 %."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -527,15 +530,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Scénario A — suite arithmétique** de premier terme u₀ = 500 et de raison r = 40 : uₙ = 500 + 40n. Pour n = 5 : u₅ = 500 + 40 × 5 = **700 membres**.",
-       "**Scénario B — suite géométrique** de raison q = 1,06 : uₙ = 500 × 1,06ⁿ. Pour n = 5 : u₅ = 500 × 1,06⁵ = 500 × 1,3382 ≈ **669 membres**.",
-       "Après 5 ans A (700) dépasse B (669), mais la suite **géométrique**, de premier terme positif et de raison supérieure à 1, finit par dépasser l’arithmétique : B₁₀ ≈ 895 < A₁₀ = 900 ; B₁₁ ≈ 949 > A₁₁ = 940, donc dès n = 11."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Scénario A — suite arithmétique** de premier terme u₀ = 500 et de raison r = 40 : uₙ = 500 + 40n. Pour n = 5 : u₅ = 500 + 40 × 5 = **700 membres**.",
+        "**Scénario B — suite géométrique** de raison q = 1,06 : uₙ = 500 × 1,06ⁿ. Pour n = 5 : u₅ = 500 × 1,06⁵ = 500 × 1,3382 ≈ **669 membres**.",
+        "Après 5 ans A (700) dépasse B (669), mais la suite **géométrique**, de premier terme positif et de raison supérieure à 1, finit par dépasser l’arithmétique : B₁₀ ≈ 895 < A₁₀ = 900 ; B₁₁ ≈ 949 > A₁₁ = 940, donc dès n = 11."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -693,6 +699,19 @@
      {
       "t": "p",
       "c": "**Étape 3 — Interprétation.** Sur 10 ans, B dépasse légèrement A. Surtout, l’écart **s’accentue avec le temps** : la croissance en pourcentage finit par l’emporter. C’est la puissance des **intérêts composés**."
+     },
+     {
+      "t": "lab",
+      "name": "remettre",
+      "params": {
+       "etapes": [
+        "**Identifier** le type.",
+        "Écrire la **récurrence** et le **terme général**.",
+        "Calculer avec la formule.",
+        "**Comparer/interpréter** en une phrase."
+       ],
+       "consigne": "Remets dans l’ordre la méthode « suites » (identifier, écrire, calculer, interpréter)."
+      }
      },
      {
       "t": "tip",
@@ -1032,15 +1051,18 @@
      },
      {
       "t": "p",
-      "c": "**Résolution :**"
+      "c": "**Résolution** — dévoile chaque **étape** après avoir essayé :"
      },
      {
-      "t": "list",
-      "c": [
-       "**Dérivée** : f’(x) = 2x − 6.",
-       "**Variations** : f’(x) = 0 ⇔ x = 3. f’ < 0 avant 3, f’ > 0 après → **minimum en x = 3**, avec f(3) = 9 − 18 + 10 = **1** (soit 1 000 €).",
-       "**Tangente en x = 1** : f’(1) = 2 − 6 = −4 et f(1) = 1 − 6 + 10 = 5, donc y = −4(x − 1) + 5 = **−4x + 9**."
-      ]
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**Dérivée** : f’(x) = 2x − 6.",
+        "**Variations** : f’(x) = 0 ⇔ x = 3. f’ < 0 avant 3, f’ > 0 après → **minimum en x = 3**, avec f(3) = 9 − 18 + 10 = **1** (soit 1 000 €).",
+        "**Tangente en x = 1** : f’(1) = 2 − 6 = −4 et f(1) = 1 − 6 + 10 = 5, donc y = −4(x − 1) + 5 = **−4x + 9**."
+       ]
+      }
      },
      {
       "t": "tip",
@@ -1144,13 +1166,29 @@
       "c": "Étudier les variations d’une fonction suit toujours les mêmes étapes."
      },
      {
-      "t": "list",
-      "c": [
-       "**1.** Calculer f ′(x).",
-       "**2.** Résoudre f ′(x) = 0 et étudier son **signe**.",
-       "**3.** En déduire le **tableau de variations** (f croît quand f ′ > 0).",
-       "**4.** Repérer les **extremums** (là où f ′ change de signe)."
-      ]
+      "t": "lab",
+      "name": "remettre",
+      "params": {
+       "etapes": [
+        "**1.** Calculer f ′(x).",
+        "**2.** Résoudre f ′(x) = 0 et étudier son **signe**.",
+        "**3.** En déduire le **tableau de variations** (f croît quand f ′ > 0).",
+        "**4.** Repérer les **extremums** (là où f ′ change de signe)."
+       ],
+       "consigne": "Les 4 étapes pour étudier une fonction sont mélangées : remets-les dans l’ordre."
+      }
+     },
+     {
+      "t": "lab",
+      "name": "pas",
+      "params": {
+       "etapes": [
+        "**1.** Calculer f ′(x).",
+        "**2.** Résoudre f ′(x) = 0 et étudier son **signe**.",
+        "**3.** En déduire le **tableau de variations** (f croît quand f ′ > 0).",
+        "**4.** Repérer les **extremums** (là où f ′ change de signe)."
+       ]
+      }
      },
      {
       "t": "example",
