@@ -1,6 +1,6 @@
 {
- "date": "2026-11-28",
- "heure": "2026-11-28T13:52:26.068Z",
+ "date": "2026-11-29",
+ "heure": "2026-11-29T13:58:06.398Z",
  "utilisation": {
   "erreur": "Supabase injoignable (Le serveur ne répond pas. Vérifie ta connexion puis réessaie.)"
  },
@@ -10,8 +10,8 @@
   "premiere": 8,
   "themes": 110,
   "chapitres": 862,
-  "series": 5359,
-  "questions": 25459,
+  "series": 5354,
+  "questions": 25445,
   "flashcards": 2430
  },
  "publication": {
@@ -21,13 +21,13 @@
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-11-28T12:55:11Z"
+   "date": "2026-11-29T13:53:35Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-11-28T12:55:11Z"
+   "date": "2026-11-29T13:53:35Z"
   },
-  "modifications7j": 46
+  "modifications7j": 49
  },
  "tests": "success"
 }

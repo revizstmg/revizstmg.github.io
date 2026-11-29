@@ -1,6 +1,6 @@
 # 📊 Statistiques de RévizSTMG
 
-Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mise à jour : **28 novembre 2026 à 14:52**.
+Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mise à jour : **29 novembre 2026 à 14:58**.
 
 ## 👥 Utilisation
 
@@ -13,20 +13,21 @@ Indisponible aujourd'hui : Supabase injoignable (Le serveur ne répond pas. Vér
 | Matières | 19 (11 en Terminale, 8 en Première) |
 | Thèmes | 110 |
 | Chapitres de cours | 862 |
-| Séries d'exercices | 5 359 (25 459 questions) |
+| Séries d'exercices | 5 354 (25 445 questions) |
 | Flashcards | 2 430 |
 
 ## ✅ Qualité et mise en ligne
 
 - Tests du contenu et de la logique : ✅ réussis
 - Dernière CI sur main : ❌ —
-- Dernière mise en ligne réussie : ✅ 28 novembre 2026 à 13:55
-- Modifications de l'app ces 7 derniers jours : 46
+- Dernière mise en ligne réussie : ✅ 29 novembre 2026 à 14:53
+- Modifications de l'app ces 7 derniers jours : 49
 
 ## 📈 Évolution (14 derniers jours)
 
 | Date | Comptes | Actifs 7 j | Nouveaux 7 j | Visites la veille | Chapitres | Questions |
 |---|---|---|---|---|---|---|
+| 29 nov. | — | — | — | — | 862 | 25 445 |
 | 28 nov. | — | — | — | — | 862 | 25 459 |
 | 27 nov. | — | — | — | — | 862 | 25 459 |
 | 26 nov. | — | — | — | — | 862 | 27 524 |
@@ -40,5 +41,4 @@ Indisponible aujourd'hui : Supabase injoignable (Le serveur ne répond pas. Vér
 | 18 nov. | — | — | — | — | 861 | 18 848 |
 | 17 nov. | — | — | — | — | 861 | 18 848 |
 | 16 nov. | — | — | — | — | 861 | 18 848 |
-| 15 nov. | — | — | — | — | 861 | 18 848 |
 
