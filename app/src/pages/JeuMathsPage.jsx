@@ -3,7 +3,8 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
 import { JEUX, PERSOS, NIVEAUX, niveauDe, chargerJeu, CAISSE_DEPART } from '../data/jeuMaths.js'
-import { EPISODES } from '../data/jeuHistoire.js'
+import { EPISODES, episodesPour } from '../data/jeuHistoire.js'
+import { subjectsForTrack } from '../data/tracks.js'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse } from '../components/JeuIllustrations.jsx'
 import JeuMaths from '../components/JeuMaths.jsx'
 import Introuvable from './Introuvable.jsx'
@@ -28,7 +29,10 @@ function MonEntreprise() {
   const { state } = useStore()
   const jeu = chargerJeu(state.account?.id || null)
   const niveau = niveauDe(jeu.gagne)
-  const faits = EPISODES.filter((e) => jeu.missions[e.tid]?.fini).length
+  const mesMatieres = subjectsForTrack(state.track).map((x) => x.id)
+  const episodes = state.account?.role === 'prof' ? EPISODES : episodesPour(mesMatieres, getChapter)
+  const liste = episodes.length ? episodes : EPISODES
+  const faits = liste.filter((e) => jeu.missions[e.tid]?.fini).length
   const [copie, setCopie] = useState(false)
   const bilan = texteBilan(jeu)
   const copier = async () => {
@@ -46,10 +50,10 @@ function MonEntreprise() {
       <div className="jm-scene">
         <h1 className="jm-question">Mon entreprise</h1>
         <BoutiqueSvg niveau={niveau} emoji="🍱" largeur={180} />
-        <p className="text-center text-sm font-semibold">{faits} épisode{faits > 1 ? 's' : ''} sur {EPISODES.length} · {Object.keys(jeu.badges).length} badge{Object.keys(jeu.badges).length > 1 ? 's' : ''} de métier</p>
+        <p className="text-center text-sm font-semibold">{faits} épisode{faits > 1 ? 's' : ''} sur {liste.length} · {Object.keys(jeu.badges).length} badge{Object.keys(jeu.badges).length > 1 ? 's' : ''} de métier</p>
         <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
         <ol className="space-y-2">
-          {EPISODES.map((e, i) => {
+          {liste.map((e, i) => {
             const m = JEUX[e.tid]
             const r = jeu.missions[e.tid]
             const perso = PERSOS[m?.metier?.perso]
@@ -88,5 +92,5 @@ export default function JeuMathsPage() {
   if (!tid) return <MonEntreprise />
   const theme = getChapter(tid)
   if (!theme || !JEUX[tid]) return <Introuvable />
-  return <JeuMaths tid={tid} retour={`/subject/${theme.subjectId}/theme/${tid}`} />
+  return <JeuMaths tid={tid} retour="/jeu-maths" />
 }

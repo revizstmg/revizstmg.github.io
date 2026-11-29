@@ -3,7 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse, Visuel, Confettis } from './JeuIllustrations.jsx'
-import { EPISODES, indexEpisode, episodeSuivant, liaison } from '../data/jeuHistoire.js'
+import { EPISODES, indexEpisode, episodesPour, liaison } from '../data/jeuHistoire.js'
+import { subjectsForTrack } from '../data/tracks.js'
+import { getChapter } from '../data/index.js'
 import { JEUX, PERSOS, NIVEAUX, PALIER, CAISSE_DEPART, niveauDe, chargerJeu, sauverJeu, evalExpr, reponseJuste } from '../data/jeuMaths.js'
 
 // Jeu de maths : une entreprise qui grandit, des personnages, un seul geste par scène.
@@ -220,7 +222,7 @@ function Defi({ mission, jeu, maj, jeuRef, tid, store, retour, onFin }) {
           <p className="text-sm">Chaque bonne réponse t’a rapporté 100 €. Ton record sur ce chapitre : <b>{Math.max(bonnes, jeu.defis?.[tid]?.meilleur || 0)} sur {questions.length}</b>.</p>
           <div className="flex flex-wrap justify-center gap-2">
             <button type="button" className="jm-bouton" onClick={onFin}>◂ Retour au bilan</button>
-            {retour && <Link to={retour} className="jm-bouton-secondaire">Retour au thème</Link>}
+            {retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}
           </div>
         </div>
       </div>
@@ -247,6 +249,10 @@ export default function JeuMaths({ tid, retour }) {
   const [nomSaisi, setNomSaisi] = useState('')
   const [gains, setGains] = useState({ gagne: 0, max: 0, flash: null })
   const [montee, setMontee] = useState(null)
+  const mesMatieres = subjectsForTrack(store?.state?.track).map((x) => x.id)
+  const liste = (() => { const l = episodesPour(mesMatieres, getChapter); return l.some((e) => e.tid === tid) ? l : EPISODES })()
+  const numero = liste.findIndex((e) => e.tid === tid)
+  const suivant = liste[numero + 1] || null
   const jeuRef = useRef(jeu)
   jeuRef.current = jeu
   const total = mission?.scenes.length || 0
@@ -294,7 +300,7 @@ export default function JeuMaths({ tid, retour }) {
       <div data-no-translate lang="fr" className="jm">
         <Entete jeu={jeu} titre="Épisode" />
         <div className="jm-scene text-center">
-          <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">Épisode {indexEpisode(tid) + 1} sur {EPISODES.length}</p>
+          <p className="text-xs font-extrabold uppercase tracking-wide opacity-80">Épisode {numero + 1} sur {liste.length}</p>
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
           <h1 className="jm-question">{ep.titre}</h1>
           <p className="text-sm leading-relaxed">{liaison(tid, jeu.missions, JEUX, PERSOS)}</p>
@@ -348,7 +354,7 @@ export default function JeuMaths({ tid, retour }) {
               {a.lignes.map((l, k) => <p key={k} className="mt-1 text-sm"><Gras texte={l} /></p>)}
             </section>
           ))}
-          <div className="flex flex-wrap gap-2"><button type="button" className="jm-bouton" onClick={() => setEcran('bilan')}>◂ Retour</button>{retour && <Link to={retour} className="jm-bouton-secondaire">Retour au thème</Link>}</div>
+          <div className="flex flex-wrap gap-2"><button type="button" className="jm-bouton" onClick={() => setEcran('bilan')}>◂ Retour</button>{retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}</div>
         </div>
       </div>
     )
@@ -373,15 +379,15 @@ export default function JeuMaths({ tid, retour }) {
           <p className="text-sm">Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles. Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
           <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
-          {episodeSuivant(tid) && (
-            <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Prochain épisode : {episodeSuivant(tid).titre}.</b> {episodeSuivant(tid).evenement}</p>
+          {suivant && (
+            <p className="rounded-2xl border-2 border-amber-500 p-3 text-sm"><b>Prochain épisode : {suivant.titre}.</b> {suivant.evenement}</p>
           )}
           <div className="flex flex-wrap justify-center gap-2">
-            {episodeSuivant(tid) && JEUX[episodeSuivant(tid).tid] && <Link to={`/jeu-maths/${episodeSuivant(tid).tid}`} className="jm-bouton" data-prochain>Épisode suivant ▸</Link>}
+            {suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Épisode suivant ▸</Link>}
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('defi')}>⚡ Défi 3 minutes</button>
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
             <button type="button" className="jm-bouton-secondaire" onClick={recommencer}>Rejouer</button>
-            {retour && <Link to={retour} className="jm-bouton-secondaire">Retour au thème</Link>}
+            {retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}
           </div>
         </div>
       </div>

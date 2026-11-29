@@ -1,6 +1,9 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from './store.jsx'
+import { JEUX, chargerJeu } from './data/jeuMaths.js'
+import { episodesPour, prochainEpisode } from './data/jeuHistoire.js'
+import { getChapter } from './data/index.js'
 import Layout from './components/Layout.jsx'
 import EcranSecours from './components/EcranSecours.jsx'
 import Introuvable from './pages/Introuvable.jsx'
@@ -65,6 +68,22 @@ function LanguageResources({ children }) {
   return ['langues', 'p1-langues'].includes(sid) ? <Languages /> : children
 }
 
+// Maths : le jeu est imposé. Ouvrir la matière ou un chapitre de maths mène directement à la prochaine mission
+// de l'élève (le cours reste visible pour les profs, ou avec ?cours dans l'adresse).
+function MathsEnJeu({ page, children }) {
+  const { sid, tid } = useParams()
+  const { state } = useStore()
+  const [sp] = useSearchParams()
+  if (state.account?.role === 'prof' || sp.has('cours')) return children
+  if (page === 'theme' && JEUX[tid] && getChapter(tid)?.subjectId === sid) return <Navigate to={`/jeu-maths/${tid}`} replace />
+  if (page === 'matiere' && ['maths', 'p1-maths'].includes(sid)) {
+    const jeu = chargerJeu(state.account?.id || null)
+    const suivant = prochainEpisode(episodesPour([sid], getChapter), jeu.missions)
+    return <Navigate to={suivant ? `/jeu-maths/${suivant}` : '/jeu-maths'} replace />
+  }
+  return children
+}
+
 function OldChapterRedirect() {
   const { sid, cid } = useParams()
   return <Navigate to={`/subject/${sid}/theme/${cid}`} replace />
@@ -104,8 +123,8 @@ export default function App() {
         <Route path="/vacances" element={<Vacances />} />
         <Route path="/parcours-avenir" element={<Avenir />} />
         <Route path="/parcours" element={<ContenuFiliere><Parcours /></ContenuFiliere>} />
-        <Route path="/subject/:sid" element={<LanguageResources><ContenuMatiere><Subject /></ContenuMatiere></LanguageResources>} />
-        <Route path="/subject/:sid/theme/:tid" element={<LanguageResources><ContenuMatiere><Theme /></ContenuMatiere></LanguageResources>} />
+        <Route path="/subject/:sid" element={<LanguageResources><MathsEnJeu page="matiere"><ContenuMatiere><Subject /></ContenuMatiere></MathsEnJeu></LanguageResources>} />
+        <Route path="/subject/:sid/theme/:tid" element={<LanguageResources><MathsEnJeu page="theme"><ContenuMatiere><Theme /></ContenuMatiere></MathsEnJeu></LanguageResources>} />
         <Route path="/subject/:sid/theme/:tid/chapter/:cidx" element={<LanguageResources><ContenuMatiere><Chapter /></ContenuMatiere></LanguageResources>} />
         <Route path="/subject/:sid/chapter/:cid" element={<LanguageResources><OldChapterRedirect /></LanguageResources>} />
         <Route path="/favoris" element={<Favoris />} />
