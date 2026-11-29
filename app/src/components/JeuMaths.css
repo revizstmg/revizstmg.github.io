@@ -62,3 +62,39 @@
 .jm-courbe { color: #0f766e; max-width: 22rem; margin: 0 auto; }
 .dark .jm-courbe { color: #2dd4bf; }
 .jm-chrono { text-align: center; font-weight: 800; font-size: .9rem; padding: .4rem; }
+
+/* Visuels de scène */
+.jm-visuel { margin: 0; padding: .6rem .7rem; border-radius: 1rem; border: 2px dashed var(--jm-bord); color: var(--jm-texte); background: color-mix(in srgb, var(--jm-carte) 92%, var(--jm-accent) 8%); }
+.jm-visuel-titre { font-size: .8rem; font-weight: 800; text-align: center; margin-bottom: .25rem; }
+.jm-visuel-svg { display: block; max-height: 13rem; }
+.jm-barre { fill: #0f766e; } .jm-barre[data-vedette] { fill: #b45309; }
+.dark .jm-barre { fill: #2dd4bf; } .dark .jm-barre[data-vedette] { fill: #fbbf24; }
+.jm-trait { stroke: #0f766e; } .jm-point { fill: #b45309; }
+.dark .jm-trait { stroke: #2dd4bf; } .dark .jm-point { fill: #fbbf24; }
+.jm-noeud { fill: color-mix(in srgb, var(--jm-accent) 18%, var(--jm-carte)); stroke: var(--jm-accent); stroke-width: 1.5; }
+.jm-visuel-tableau { overflow-x: auto; }
+.jm-visuel-tableau table { width: 100%; border-collapse: collapse; font-size: .85rem; text-align: center; }
+.jm-visuel-tableau th, .jm-visuel-tableau td { border: 1px solid var(--jm-bord); padding: .3rem .4rem; }
+.jm-visuel-tableau thead th { background: color-mix(in srgb, var(--jm-accent) 14%, var(--jm-carte)); }
+.jm-visuel-code { margin: 0; padding: .6rem .8rem; border-radius: .75rem; background: #0f172a; color: #e2e8f0; font-size: .9rem; line-height: 1.5; overflow-x: auto; }
+
+/* Curseur : un geste, le résultat bouge en direct */
+.jm-curseur { display: flex; flex-direction: column; gap: .5rem; }
+.jm-curseur-valeur { text-align: center; font-size: 2rem; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+.jm-range { width: 100%; height: 2.6rem; accent-color: var(--jm-accent); cursor: pointer; }
+.jm-range[data-etat="bon"] { accent-color: #15803d; } .jm-range[data-etat="faux"] { accent-color: #b91c1c; }
+.jm-range:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.jm-curseur-bornes { display: flex; justify-content: space-between; font-size: .8rem; opacity: .85; }
+.jm-curseur-sortie { text-align: center; padding: .6rem; border-radius: 1rem; background: color-mix(in srgb, var(--jm-accent) 12%, var(--jm-carte)); font-size: 1.05rem; }
+
+/* Animations (coupées si l'élève préfère moins de mouvement) */
+.jm-retour { position: relative; }
+.jm-confettis { position: absolute; left: 50%; top: 0; width: 0; height: 0; pointer-events: none; }
+.jm-confettis i { position: absolute; width: .55rem; height: .55rem; border-radius: 2px; opacity: 0; animation: jm-confetti .9s ease-out both; }
+@keyframes jm-confetti { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.6); } }
+.jm-caisse { animation: jm-pop .45s ease; }
+@keyframes jm-pop { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+.jm-montee { margin: .8rem 1rem 0; padding: .8rem 1rem; border-radius: 1.25rem; text-align: center; font-weight: 800; background: #fde68a; color: #422006; animation: jm-entree .35s ease both, jm-pop .6s ease; }
+.jm-avatar-svg { animation: jm-respire 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes jm-respire { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@media (prefers-reduced-motion: reduce) { .jm-confettis i, .jm-caisse, .jm-montee, .jm-avatar-svg { animation: none !important; } .jm-confettis { display: none; } }

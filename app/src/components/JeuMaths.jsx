@@ -2,7 +2,7 @@ import './JeuMaths.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
-import { AvatarSvg, BoutiqueSvg, CourbeCaisse } from './JeuIllustrations.jsx'
+import { AvatarSvg, BoutiqueSvg, CourbeCaisse, Visuel, Confettis } from './JeuIllustrations.jsx'
 import { EPISODES, indexEpisode, episodeSuivant, liaison } from '../data/jeuHistoire.js'
 import { JEUX, PERSOS, NIVEAUX, PALIER, CAISSE_DEPART, niveauDe, chargerJeu, sauverJeu, evalExpr, reponseJuste } from '../data/jeuMaths.js'
 
@@ -28,7 +28,7 @@ function Entete({ jeu, titre, progression, onAide }) {
         <p className="truncate text-xs font-semibold opacity-90">Niveau {niveau + 1} · {NIVEAUX[niveau]}</p>
         <div className="jm-niveau" role="progressbar" aria-label="Progression vers le niveau suivant" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(reste * 100)}><span style={{ width: `${reste * 100}%` }} /></div>
       </div>
-      <p className="jm-caisse" aria-label={`Caisse : ${euros(jeu.caisse)}`}>💰 {euros(jeu.caisse)}</p>
+      <p key={jeu.caisse} className="jm-caisse" aria-label={`Caisse : ${euros(jeu.caisse)}`}>💰 {euros(jeu.caisse)}</p>
       {onAide && <button type="button" onClick={onAide} className="jm-aide-bouton" aria-label="Ouvrir la fiche d’aide">💡</button>}
       {progression !== undefined && <div className="jm-progression" role="progressbar" aria-label={titre} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progression * 100)}><span style={{ width: `${progression * 100}%` }} /></div>}
     </header>
@@ -79,17 +79,21 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
   const [saisie, setSaisie] = useState('')
   const [essai, setEssai] = useState(0)
   const [resultat, setResultat] = useState(null) // 'bon' | 'faux' | 'revele'
+  const [curseur, setCurseur] = useState(scene.type === 'curseur' ? (scene.depart ?? scene.min) : 0)
   const titre = useRef(null)
   useEffect(() => { titre.current?.focus() }, [])
   const valeur = scene.type === 'saisie' ? evalExpr(saisie) : null
 
   if (scene.type === 'dialogue') {
     return (
+      <>
+      {scene.visuel && <div data-no-translate lang="fr" className="jm-scene"><Visuel v={scene.visuel} /></div>}
       <button type="button" data-no-translate lang="fr" onClick={() => onFini(0)} className="jm-scene jm-dialogue" ref={titre}>
         <Perso id={scene.perso} />
         <span className="jm-bulle"><Gras texte={scene.texte} nom={nom} /></span>
         <span className="jm-suite">Touche pour continuer ▸</span>
       </button>
+      </>
     )
   }
 
@@ -100,6 +104,7 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
       <div data-no-translate lang="fr" className="jm-scene">
         <Perso id={scene.perso} />
         <p ref={titre} tabIndex={-1} className="jm-question">{scene.question}</p>
+        <Visuel v={scene.visuel} />
         <div className="jm-cartes" role="group" aria-label="Réponses">
           {scene.cartes.map((c, i) => (
             <button key={i} type="button" disabled={fini} onClick={() => { setChoisi(i); if (c.ok) onGain(scene.gain) }}
@@ -108,6 +113,7 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
         </div>
         {fini && (
           <div role="status" className="jm-retour">
+            {choisi === bonne && <Confettis />}
             <p><b>{choisi === bonne ? `Bien joué ! +${euros(scene.gain)}` : 'Pas tout à fait.'}</b></p>
             <p className="mt-1"><Gras texte={scene.cartes[choisi].retour} /></p>
             {choisi !== bonne && <p className="mt-1">La bonne réponse : <b>{scene.cartes[bonne].t}</b>. <Gras texte={scene.cartes[bonne].retour} /></p>}
@@ -121,8 +127,8 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
   // saisie
   const valider = (e) => {
     e.preventDefault()
-    if (resultat || valeur === null) return
-    if (reponseJuste(scene, saisie)) { setResultat('bon'); onGain(essai === 0 ? scene.gain : Math.round(scene.gain / 2)) }
+    if (resultat || (scene.type !== 'curseur' && valeur === null)) return
+    if (reponseJuste(scene, scene.type === 'curseur' ? String(curseur) : saisie)) { setResultat('bon'); onGain(essai === 0 ? scene.gain : Math.round(scene.gain / 2)) }
     else if (essai === 0) setEssai(1)
     else setResultat('revele')
   }
@@ -130,13 +136,29 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
     <form data-no-translate lang="fr" className="jm-scene" onSubmit={valider}>
       <Perso id={scene.perso} />
       <p ref={titre} tabIndex={-1} className="jm-question">{scene.question}</p>
-      <div className="flex items-stretch gap-2">
-        <input value={saisie} onChange={(e) => setSaisie(e.target.value)} disabled={!!resultat} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-          inputMode="text" enterKeyHint="done" aria-label="Ta réponse (tu peux écrire un calcul)" placeholder="Ta réponse ou ton calcul" className="jm-saisie" data-etat={resultat === 'bon' ? 'bon' : resultat === 'revele' ? 'faux' : undefined} />
-        {scene.unite && <span className="jm-unite" aria-hidden>{scene.unite}</span>}
-      </div>
-      <p className="jm-calcul" aria-live="polite">{valeur === null ? (saisie.trim() ? 'Calcul incomplet…' : 'Tu peux écrire un calcul, par ex. 92000/80000') : `= ${nb(valeur, 4)}`}</p>
-      {!resultat && <button type="submit" className="jm-bouton" disabled={valeur === null}>Valider</button>}
+      <Visuel v={scene.visuel} />
+      {scene.type === 'curseur' ? (
+        <div className="jm-curseur">
+          <p className="jm-curseur-valeur" aria-live="off"><b>{nb(curseur, 2)}</b> {scene.unite || ''}</p>
+          <input type="range" min={scene.min} max={scene.max} step={scene.pas || 1} value={curseur} disabled={!!resultat} onChange={(e) => setCurseur(Number(e.target.value))}
+            aria-label={scene.question} aria-valuetext={`${nb(curseur, 2)} ${scene.unite || ''}`} className="jm-range" data-etat={resultat === 'bon' ? 'bon' : resultat === 'revele' ? 'faux' : undefined} />
+          <div className="jm-curseur-bornes"><span>{nb(scene.min, 2)}</span><span>{nb(scene.max, 2)}</span></div>
+          {scene.formule && (() => {
+            const sortie = evalExpr(scene.formule.replace(/\{x\}/g, `(${curseur})`))
+            return <p className="jm-curseur-sortie" aria-live="polite">{scene.etiquette || 'Résultat'} : <b>{nb(sortie, 2)}</b> {scene.uniteSortie || ''}</p>
+          })()}
+        </div>
+      ) : (
+        <>
+          <div className="flex items-stretch gap-2">
+            <input value={saisie} onChange={(e) => setSaisie(e.target.value)} disabled={!!resultat} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
+              inputMode="text" enterKeyHint="done" aria-label="Ta réponse (tu peux écrire un calcul)" placeholder="Ta réponse ou ton calcul" className="jm-saisie" data-etat={resultat === 'bon' ? 'bon' : resultat === 'revele' ? 'faux' : undefined} />
+            {scene.unite && <span className="jm-unite" aria-hidden>{scene.unite}</span>}
+          </div>
+          <p className="jm-calcul" aria-live="polite">{valeur === null ? (saisie.trim() ? 'Calcul incomplet…' : 'Tu peux écrire un calcul, par ex. 92000/80000') : `= ${nb(valeur, 4)}`}</p>
+        </>
+      )}
+      {!resultat && <button type="submit" className="jm-bouton" disabled={scene.type !== 'curseur' && valeur === null}>Valider</button>}
       {essai === 1 && !resultat && (
         <div role="status" className="jm-retour">
           <p><b>Pas tout à fait… essaie encore !</b></p>
@@ -146,6 +168,7 @@ function Scene({ scene, nom, onFini, onGain, onAide }) {
       )}
       {resultat && (
         <div role="status" className="jm-retour">
+          {resultat === 'bon' && <Confettis />}
           <p><b>{resultat === 'bon' ? `Bien joué ! +${euros(essai === 0 ? scene.gain : Math.round(scene.gain / 2))}` : `La réponse était ${nb(scene.reponse, 4)}${scene.unite ? ` ${scene.unite}` : ''}.`}</b></p>
           <p className="mt-1"><Gras texte={scene.explication} /></p>
           <button type="button" className="jm-bouton" onClick={() => onFini(resultat === 'bon' ? (essai === 0 ? 1 : 0.5) : 0)}>Suite ▸</button>
@@ -223,6 +246,7 @@ export default function JeuMaths({ tid, retour }) {
   const [aide, setAide] = useState(null) // null = fermée ; '' ou id = ouverte
   const [nomSaisi, setNomSaisi] = useState('')
   const [gains, setGains] = useState({ gagne: 0, max: 0, flash: null })
+  const [montee, setMontee] = useState(null)
   const jeuRef = useRef(jeu)
   jeuRef.current = jeu
   const total = mission?.scenes.length || 0
@@ -232,6 +256,8 @@ export default function JeuMaths({ tid, retour }) {
   const maj = (patch) => { const next = { ...jeuRef.current, ...patch }; jeuRef.current = next; setJeu(next); sauverJeu(compte, next); return next }
   const gain = (n) => {
     if (!n) return
+    const avant = niveauDe(jeuRef.current.gagne)
+    if (niveauDe(jeuRef.current.gagne + n) > avant) { setMontee(niveauDe(jeuRef.current.gagne + n)); setTimeout(() => setMontee(null), 4500) }
     maj({ caisse: jeuRef.current.caisse + n, gagne: jeuRef.current.gagne + n })
     setGains((g) => ({ ...g, gagne: g.gagne + n, flash: { n, k: Date.now() } }))
     store?.addXp?.(2)
@@ -366,6 +392,7 @@ export default function JeuMaths({ tid, retour }) {
   return (
     <div data-no-translate lang="fr" className="jm" data-jeu-maths>
       <Entete jeu={jeu} titre={mission.titre} progression={i / total} onAide={() => setAide(scene.aide || '')} />
+      {montee !== null && <p role="status" className="jm-montee">🎉 Niveau {montee + 1} : {NIVEAUX[montee]} !</p>}
       {gains.flash && <p key={gains.flash.k} className="jm-flash" aria-hidden>+{euros(gains.flash.n)}</p>}
       <Scene key={i} scene={scene} nom={jeu.nom} onFini={fini} onGain={gain} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}

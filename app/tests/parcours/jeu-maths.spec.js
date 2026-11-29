@@ -14,6 +14,10 @@ async function jouerScene(page, scene) {
     const bonne = scene.cartes.findIndex((c) => c.ok)
     await page.locator('.jm-carte').nth(bonne).click()
     await page.getByRole('button', { name: /Suite/ }).click()
+  } else if (scene.type === 'curseur') {
+    await page.locator('input[type=range]').fill(String(scene.reponse))
+    await page.getByRole('button', { name: 'Valider' }).click()
+    await page.getByRole('button', { name: /Suite/ }).click()
   } else {
     await page.getByLabel(/Ta réponse/).fill(String(scene.reponse).replace('.', ','))
     await page.getByRole('button', { name: 'Valider' }).click()
@@ -134,9 +138,12 @@ test('jeu de maths : épisode suivant, défi de 3 minutes, carte « Mon entrepri
   await page.getByRole('button', { name: /Défi 3 minutes/ }).click()
   await expect(page.getByRole('timer')).toBeVisible()
   for (let k = 0; k < 5; k++) {
-    const sc = await page.evaluate(() => null)
-    void sc
-    if (await page.locator('.jm-carte').count()) {
+    if (await page.locator('input[type=range]').count()) {
+      await page.locator('input[type=range]').fill(String(await page.locator('input[type=range]').getAttribute('min')))
+      await page.getByRole('button', { name: 'Valider' }).click()
+      if (await page.getByRole('button', { name: 'Valider' }).count()) await page.getByRole('button', { name: 'Valider' }).click()
+      await page.getByRole('button', { name: /Suite/ }).click()
+    } else if (await page.locator('.jm-carte').count()) {
       await page.locator('.jm-carte').first().click()
       await page.getByRole('button', { name: /Suite/ }).click()
     } else {
