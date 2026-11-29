@@ -13,6 +13,7 @@ import { Chargement, ContenuMatiere, ContenuFiliere } from './content/Contenu.js
 const ExampleStudy = lazy(() => import('./pages/ExampleStudy.jsx'))
 const Offers = lazy(() => import('./pages/Offers.jsx'))
 const Admin = lazy(() => import('./pages/Admin.jsx'))
+const JeuMathsPage = lazy(() => import('./pages/JeuMathsPage.jsx'))
 const ModeScroll = lazy(() => import('./pages/ModeScroll.jsx'))
 const ChapitresScroll = lazy(() => import('./pages/ModeScroll.jsx').then((m) => ({ default: m.ChapitresScroll })))
 const FluxScroll = lazy(() => import('./pages/ModeScroll.jsx').then((m) => ({ default: m.FluxScroll })))
@@ -97,6 +98,7 @@ export default function App() {
         <Route path="/accueil" element={<Home />} />
         <Route path="/cours" element={<Cours />} />
         <Route path="/missions/:sid/:tid/:cidx" element={<ContenuMatiere><Missions /></ContenuMatiere>} />
+        <Route path="/jeu-maths/:tid" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/seance" element={<ContenuFiliere><Seance /></ContenuFiliere>} />
         <Route path="/vacances" element={<Vacances />} />
         <Route path="/parcours-avenir" element={<Avenir />} />

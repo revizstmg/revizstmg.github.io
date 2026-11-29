@@ -2139,3 +2139,8 @@ Prochaine action :
 - Gratuit : les cours, **2 exercices par chapitre** (`LIMITE_EXOS_GRATUIT`, `app/src/data/acces.js`, appliqué dans `pages/Chapter.jsx`) et un **mode Scroll très limité** (`LIMITE_SCROLL_GRATUIT` = 6 cartes par chapitre, `pages/ModeScroll.jsx`).
 - Désormais réservés aux abonnés : les missions (`/missions` ajouté à `PAGES_PAYANTES`), le test du thème, le téléchargement des paquets de flashcards.
 - Le contrôle est côté navigateur (le contenu statique est public) ; les quotas IA restent refaits côté serveur.
+
+## Jeu de maths (novembre 2026)
+- Les maths s'apprennent aussi en **jouant** : une seule entreprise (nom, caisse, niveaux) que l'élève fait grandir de thème en thème. Chaque thème est une « mission » = suite de scènes (dialogue, choix, calcul) écrite dans `app/src/data/jeuMaths.js` (objet `JEUX`) ; moteur et interface dans `components/JeuMaths.jsx`, page `pages/JeuMathsPage.jsx`, route `/jeu-maths/:tid`, carte d'entrée en tête de la page du thème (`pages/Theme.jsx`).
+- Un seul geste par scène ; les calculs se tapent en clair (« 92000/80000-1 » est évalué par `evalExpr`, jamais d'`eval`) ; le cours n'est qu'une fiche d'aide (ampoule) puis une fiche de révision.
+- Sauvegarde sur l'appareil par compte (`stmg_jeu_maths:<compte>`). Pilote : `math-c1` (taux d'évolution). Pour un nouveau thème, ajouter une entrée dans `JEUX` : le test `tests/jeu-maths.test.js` vérifie que chaque corrigé est juste.

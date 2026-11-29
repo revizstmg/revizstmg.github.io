@@ -16,6 +16,7 @@ import ThemeTest from '../games/ThemeTest.jsx'
 import Exam from '../games/Exam.jsx'
 import GameHost from '../games/GameHost.jsx'
 import { useT, useGameLabel } from '../i18n.js'
+import { JEUX, chargerJeu } from '../data/jeuMaths.js'
 
 // Catégorie d'affichage d'un chapitre : les chapitres « approfondis » sont
 // des chapitres du cours comme les autres.
@@ -108,6 +109,21 @@ export default function Theme() {
           {fav ? '★' : '☆'}
         </button>
       </header>
+
+      {JEUX[tid] && (() => {
+        const m = chargerJeu(state.account?.id || null).missions[tid]
+        return (
+          <Link to={`/jeu-maths/${tid}`} data-no-translate lang="fr" data-jeu-maths-entree className="no-print flex items-center gap-4 rounded-3xl p-4 text-white shadow-lg" style={{ background: 'linear-gradient(135deg,#115e59,#0f766e 60%,#0d9488)' }}>
+            <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20 text-3xl" aria-hidden>🎮</span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-xs font-bold uppercase tracking-wide opacity-90">Mission · fais grandir ta boutique</span>
+              <span className="block font-display text-xl font-semibold leading-tight">{JEUX[tid].titre}</span>
+              <span className="mt-1 block text-sm opacity-90">{m?.fini ? `${'⭐'.repeat(m.etoiles || 1)} Mission réussie · rejouer` : 'Apprends en jouant : 5 à 10 minutes, sans cours à lire.'}</span>
+            </span>
+            <span className="text-2xl" aria-hidden>▸</span>
+          </Link>
+        )
+      })()}
 
       <div className="study-tabs no-print sticky top-[52px] z-30 -mx-4 border-b border-slate-200 bg-slate-50/90 px-4 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
         <div className="flex gap-1">
