@@ -12,6 +12,10 @@
       "c": "Ton jeu préféré passe de 80 € à 100 €. Un pote hurle : « +20 % ! ». Un autre dit : « +25 % ». Qui a raison, et comment le prouver en deux lignes de calcul ?"
      },
      {
+      "t": "lab",
+      "name": "evolution"
+     },
+     {
       "t": "p",
       "c": "Un **taux d’évolution** mesure une variation **relative** (en pourcentage) entre une valeur de départ (**valeur initiale**, Vᵢ) et une valeur d’arrivée (**valeur finale**, V_f). C’est l’outil de base pour comparer des évolutions de tailles différentes."
      },
@@ -87,6 +91,10 @@
       "c": "Ta chaîne gagne 10 % d’abonnés en janvier, puis 30 % en février. Ta cousine conclut : « Ça fait +40 % ! ». Ton compteur, lui, affiche un autre chiffre. Lequel ?"
      },
      {
+      "t": "lab",
+      "name": "successives"
+     },
+     {
       "t": "p",
       "c": "Quand plusieurs évolutions **s’enchaînent**, on ne les additionne pas : on **multiplie leurs coefficients** pour obtenir le **coefficient global**."
      },
@@ -134,6 +142,14 @@
       "emoji": "🎒",
       "h": "Défi lancé",
       "c": "Un sac passe de 100 € à 125 €. Le magasin veut revenir au prix de départ. Il annonce « −25 % ». Sera-ce suffisant ? Spoiler : non, et l’indice base 100 va t’aider à comparer proprement."
+     },
+     {
+      "t": "lab",
+      "name": "evolution",
+      "params": {
+       "v0": 100,
+       "t": 25
+      }
      },
      {
       "t": "p",
@@ -400,6 +416,10 @@
       "c": "Deux amis économisent. Zoé met 20 € de côté chaque mois. Hugo voit son livret grossir de 5 % chaque mois. Qui sera le plus riche dans longtemps, et pourquoi ?"
      },
      {
+      "t": "lab",
+      "name": "suites"
+     },
+     {
       "t": "p",
       "c": "Les deux types de suites se comparent sur trois points. D’abord, pour **passer d’un terme à l’autre**, on **ajoute la raison r** dans une suite arithmétique, alors qu’on **multiplie par la raison q** dans une suite géométrique."
      },
@@ -457,6 +477,14 @@
       "c": "Ton scooter coûte 20 000 € neuf et perd 8 % de sa valeur chaque année. Combien vaut-il après 3 ans ?"
      },
      {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "geo",
+       "q": 1.1
+      }
+     },
+     {
       "t": "p",
       "c": "Une évolution en **pourcentage constant** donne une suite **géométrique** : la raison est le coefficient multiplicateur."
      },
@@ -482,6 +510,15 @@
       "emoji": "🏁",
       "h": "Défi lancé",
       "c": "Une asso compte 500 membres. Scénario A : +40 membres par an. Scénario B : +6 % par an. À 5 ans, A mène. Mais B peut-il finir par le rattraper ?"
+     },
+     {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "comparer": true,
+       "r": 20,
+       "q": 1.1
+      }
      },
      {
       "t": "example",
@@ -743,6 +780,14 @@
       "c": "Tu places 1 000 €. Banque Simple te verse 40 € chaque année. Banque Composée te verse 4 % chaque année, mais sur le capital qui grossit. Laquelle gagne après 10 ans ?"
      },
      {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "geo",
+       "q": 1.03
+      }
+     },
+     {
       "t": "p",
       "c": "Un placement modélise une suite. Avec des **intérêts simples**, on ajoute chaque année le même montant : suite **arithmétique**. Avec des **intérêts composés**, on multiplie chaque année par le même coefficient : suite **géométrique**."
      },
@@ -848,6 +893,10 @@
       "c": "Tu fais du vélo sur une route vallonnée. À un endroit précis, ton compteur de pente affiche « +8 % ». Comment les maths mesurent-elles la pente d’une courbe en un seul point ?"
      },
      {
+      "t": "lab",
+      "name": "derivee"
+     },
+     {
       "t": "p",
       "c": "Le **nombre dérivé** de f en a, noté **f ′(a)**, est le **coefficient directeur de la tangente** à la courbe au point d’abscisse a. Autrement dit, il mesure la **pente** de la courbe à cet endroit : la vitesse à laquelle f varie autour de a."
      },
@@ -924,6 +973,13 @@
       "emoji": "🛒",
       "h": "Chiffre fictif",
       "c": "Une boutique en ligne modélise son bénéfice par f(x) = −x² + 4x, où x est la quantité vendue. Comment trouver la quantité qui rapporte le plus, sans tester toutes les valeurs ?"
+     },
+     {
+      "t": "lab",
+      "name": "derivee",
+      "params": {
+       "x0": 4
+      }
      },
      {
       "t": "p",
@@ -1125,6 +1181,17 @@
       "c": "Combien de gâteaux vendre pour gagner le plus ? Trop peu, tu rates des ventes ; trop, les coûts explosent. La dérivée trouve le meilleur compromis."
      },
      {
+      "t": "lab",
+      "name": "derivee",
+      "params": {
+       "a": 1,
+       "b": -8,
+       "c": 20,
+       "xmax": 8,
+       "x0": 1
+      }
+     },
+     {
       "t": "p",
       "c": "La dérivée sert à **optimiser** en gestion : trouver la quantité qui **maximise le bénéfice** ou **minimise le coût**."
      },
@@ -1155,6 +1222,16 @@
       "emoji": "🔎",
       "h": "Dialogue",
       "c": "— « Sur cette courbe, f′ est positive ou négative ? »\n— « Je la regarde monter. »\n— « Et au sommet ? »\n— « La tangente est plate : f′ = 0. »"
+     },
+     {
+      "t": "lab",
+      "name": "derivee",
+      "params": {
+       "a": -1,
+       "b": 6,
+       "c": -5,
+       "x0": 1
+      }
      },
      {
       "t": "p",
@@ -1191,6 +1268,10 @@
       "emoji": "📱",
       "h": "Question qui pique",
       "c": "Plus tu postes de vidéos, plus ton compte grossit… vraiment ? Pour vérifier, tu notes pour chaque mois le nombre de vidéos et le nombre d’abonnés gagnés. Comment résumer ces points par une seule droite ?"
+     },
+     {
+      "t": "lab",
+      "name": "nuage"
      },
      {
       "t": "p",
@@ -1316,6 +1397,10 @@
       "c": "Maya trace une droite au feutre à travers son nuage de points. Son prof glisse : « Elle doit passer par un point précis. » Lequel ?"
      },
      {
+      "t": "lab",
+      "name": "nuage"
+     },
+     {
       "t": "p",
       "c": "Pour un nuage de points (xᵢ ; yᵢ), le **point moyen G** a pour coordonnées les moyennes : G(x̄ ; ȳ). La **droite d’ajustement** (moindres carrés) passe toujours par G."
      },
@@ -1414,6 +1499,10 @@
       "emoji": "🌳",
       "h": "Mini-histoire",
       "c": "Dans ta classe, 60 % des élèves font de l’anglais renforcé, et 30 % d’entre eux font aussi de l’espagnol. Tu croises un élève au hasard : quelle chance qu’il fasse les deux ? Un arbre va te l’apprendre."
+     },
+     {
+      "t": "lab",
+      "name": "arbre"
      },
      {
       "t": "p",
@@ -1536,6 +1625,15 @@
       "c": "Une usine a deux machines. Comment calculer la chance qu’une pièce prise au hasard soit défectueuse, sachant que chaque machine a son propre taux de défauts ?"
      },
      {
+      "t": "lab",
+      "name": "arbre",
+      "params": {
+       "pa": 40,
+       "pbA": 50,
+       "pbN": 10
+      }
+     },
+     {
       "t": "p",
       "c": "Quand un événement B peut être atteint par **plusieurs chemins** (via A ou via son contraire Ā), sa probabilité est la **somme** des probabilités de ces chemins : c’est la **formule des probabilités totales**."
      },
@@ -1619,6 +1717,15 @@
       "emoji": "🗺️",
       "h": "Défi lancé",
       "c": "Un arbre pondéré, c’est une carte au trésor : chaque branche porte un nombre, chaque chemin mène à un résultat. Sauras-tu la lire sans te perdre ?"
+     },
+     {
+      "t": "lab",
+      "name": "arbre",
+      "params": {
+       "pa": 60,
+       "pbA": 30,
+       "pbN": 70
+      }
      },
      {
       "t": "p",
@@ -1730,6 +1837,10 @@
       "emoji": "🪙",
       "h": "Chiffre fictif",
       "c": "Un youtubeur lance 50 fois une pièce pour un défi. Combien de « face » peut-il espérer en moyenne ? Et quelle est la chance d’en avoir exactement 25 ?"
+     },
+     {
+      "t": "lab",
+      "name": "binomiale"
      },
      {
       "t": "p",
@@ -1888,6 +1999,14 @@
       "c": "50 lancers de pièce : combien de « face » en moyenne, et de combien ce score varie-t-il ?"
      },
      {
+      "t": "lab",
+      "name": "binomiale",
+      "params": {
+       "n": 20,
+       "p": 0.4
+      }
+     },
+     {
       "t": "formula",
       "c": "E(X) = n·p     σ(X) = √( n·p·(1 − p) )"
      },
@@ -1957,6 +2076,10 @@
       "c": "Un capital de 1 000 € croît de 5 % par an. Que vaut-il au bout de 2 ans et demi ? Les suites s’arrêtent aux années entières… mais pas les exponentielles."
      },
      {
+      "t": "lab",
+      "name": "exponentielle"
+     },
+     {
       "t": "p",
       "c": "Pour a > 0, la **fonction exponentielle de base a** prolonge à tout réel x la suite géométrique aⁿ. On écrit f(x) = aˣ. Les valeurs de aˣ sont strictement positives ; a⁰ = 1. Une croissance composée peut ainsi être étudiée entre deux dates non entières."
      },
@@ -2008,6 +2131,14 @@
       "emoji": "📱",
       "h": "Mini-histoire",
       "c": "Ton smartphone perd 10 % de sa valeur chaque année, ton épargne gagne 5 %. Deux exponentielles, deux directions. Qui décide du sens ? La base a."
+     },
+     {
+      "t": "lab",
+      "name": "exponentielle",
+      "params": {
+       "a": 0.6,
+       "x": 1
+      }
      },
      {
       "t": "p",

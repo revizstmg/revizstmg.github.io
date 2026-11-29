@@ -12,6 +12,10 @@
       "c": "Un prix passe de 200 € à 250 €. Dis-moi en 10 secondes : de combien de % a-t-il augmenté ?"
      },
      {
+      "t": "lab",
+      "name": "evolution"
+     },
+     {
       "t": "p",
       "c": "Une **proportion** = partie / tout (× 100 pour un pourcentage). Ex. 15 filles sur 30 → 50 %."
      },
@@ -43,6 +47,10 @@
       "c": "+20 % puis −10 % : ça fait +10 % au total ? Spoiler : non."
      },
      {
+      "t": "lab",
+      "name": "successives"
+     },
+     {
       "t": "p",
       "c": "Pour enchaîner des évolutions, on **multiplie les CM** (jamais additionner les taux !). Ex. +20 % puis −10 % → 1,20 × 0,90 = 1,08 = **+8 %**."
      },
@@ -68,6 +76,13 @@
       "emoji": "📱",
       "h": "Mini-histoire",
       "c": "Ton forfait a augmenté de 58 % en 4 ans. Ton père dit : « Ça fait 14,5 % par an. » Toi, tu sens que la racine 4ᵉ a son mot à dire."
+     },
+     {
+      "t": "lab",
+      "name": "evolution",
+      "params": {
+       "t": -20
+      }
      },
      {
       "t": "p",
@@ -159,6 +174,13 @@
       "c": "Ton salaire de départ est de 1 500 €, avec +50 € garantis chaque année. Quel sera-t-il dans 4 ans ? Pas besoin de calculer chaque année."
      },
      {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "arith"
+      }
+     },
+     {
       "t": "p",
       "c": "Dans une suite **arithmétique**, on passe d’un terme au suivant en **ajoutant** toujours le même nombre, la **raison r** : uₙ₊₁ = uₙ + r."
      },
@@ -190,6 +212,14 @@
       "c": "Tu places 1 000 € à 3 % par an. Chaque année, tu gagnes plus que l’année précédente. Pourquoi ?"
      },
      {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "geo",
+       "q": 1.05
+      }
+     },
+     {
       "t": "p",
       "c": "Dans une suite **géométrique**, on passe d’un terme au suivant en **multipliant** toujours par le même nombre, la **raison q** : uₙ₊₁ = uₙ × q."
      },
@@ -219,6 +249,14 @@
       "emoji": "🏦",
       "h": "Chiffre fictif",
       "c": "Tu places 2 000 € à 3 % par an, intérêts composés. Que vaut ton capital après 1 an, 2 ans, n années ?"
+     },
+     {
+      "t": "lab",
+      "name": "suites",
+      "params": {
+       "mode": "geo",
+       "q": 1.03
+      }
      },
      {
       "t": "example",
@@ -266,6 +304,10 @@
       "c": "Un ballon lancé en l’air monte, atteint un sommet, puis redescend. Quelle courbe dessine-t-il, et comment savoir si elle est tournée vers le haut ou vers le bas ?"
      },
      {
+      "t": "lab",
+      "name": "parabole"
+     },
+     {
       "t": "p",
       "c": "La fonction du **second degré** s’écrit f(x) = ax² + bx + c (avec a ≠ 0) et sa courbe est une **parabole**."
      },
@@ -297,6 +339,15 @@
       "emoji": "🥐",
       "h": "Chiffre fictif",
       "c": "Une boulangerie modélise son bénéfice par B(x) = −2x² + 12x. À quelle quantité x ce bénéfice est-il maximal ? Réponse sans formule compliquée."
+     },
+     {
+      "t": "lab",
+      "name": "parabole",
+      "params": {
+       "a": -1,
+       "b": 8,
+       "c": -7
+      }
      },
      {
       "t": "p",
@@ -332,6 +383,15 @@
       "emoji": "🗝️",
       "h": "Dialogue",
       "c": "— « Le produit vaut zéro. »\n— « Donc ?… »\n— « Donc l’un des facteurs vaut zéro ! »\nC’est LA phrase qui débloque les racines."
+     },
+     {
+      "t": "lab",
+      "name": "parabole",
+      "params": {
+       "a": 1,
+       "b": -5,
+       "c": 6
+      }
      },
      {
       "t": "p",
@@ -388,6 +448,10 @@
       "c": "Sur une route de montagne, un panneau indique « pente 8 % ». Le nombre dérivé fait pareil pour une courbe, mais en un point précis."
      },
      {
+      "t": "lab",
+      "name": "derivee"
+     },
+     {
       "t": "p",
       "c": "Le **nombre dérivé** f’(a) est le **coefficient directeur de la tangente** à la courbe au point d’abscisse a : il mesure la « pente » de la courbe en ce point."
      },
@@ -420,6 +484,13 @@
       "emoji": "📈",
       "h": "Défi lancé",
       "c": "Une fonction monte puis descend : où est son sommet ? Le signe de la dérivée te le dit sans dessiner la courbe."
+     },
+     {
+      "t": "lab",
+      "name": "derivee",
+      "params": {
+       "x0": 4
+      }
      },
      {
       "t": "list",
@@ -502,6 +573,10 @@
       "c": "Dans ta classe, la moyenne est 12. Est-ce que la moitié des élèves est au-dessus de 12 ? Pas forcément… et c’est la médiane qui le sait."
      },
      {
+      "t": "lab",
+      "name": "stats"
+     },
+     {
       "t": "p",
       "c": "Les indicateurs de **position** résument « où se situe » la série :"
      },
@@ -530,6 +605,10 @@
       "emoji": "📏",
       "h": "Défi lancé",
       "c": "Deux classes ont la même moyenne : 12. Dans l’une, tout le monde est proche de 12. Dans l’autre, les notes vont de 2 à 20. Comment le mesurer ?"
+     },
+     {
+      "t": "lab",
+      "name": "stats"
      },
      {
       "t": "p",
@@ -717,6 +796,10 @@
       "c": "60 % des élèves font anglais ; parmi eux, 30 % font aussi espagnol. Quelle part de la classe fait les deux ? Un arbre dessine la réponse."
      },
      {
+      "t": "lab",
+      "name": "arbre"
+     },
+     {
       "t": "formula",
       "c": "Probabilité de B sachant A : P_A(B) = P(A ∩ B) / P(A)."
      },
@@ -819,6 +902,10 @@
       "c": "Un programme doit répéter une action 10 fois, ou jusqu’à ce qu’une condition change. Quels outils choisir ?"
      },
      {
+      "t": "lab",
+      "name": "boucle"
+     },
+     {
       "t": "list",
       "c": [
        "Les **variables** stockent une valeur (`x = 5`) ;",
@@ -877,6 +964,14 @@
       "emoji": "🐍",
       "h": "Chiffre fictif",
       "c": "Un capital de 2 000 € est placé à 3 % par an. Un petit programme Python peut te donner le résultat après n’importe quel nombre d’années."
+     },
+     {
+      "t": "lab",
+      "name": "boucle",
+      "params": {
+       "n": 5,
+       "taux": 3
+      }
      },
      {
       "t": "example",
