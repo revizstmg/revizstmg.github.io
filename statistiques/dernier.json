@@ -1,6 +1,6 @@
 {
- "date": "2026-11-29",
- "heure": "2026-11-29T13:58:06.398Z",
+ "date": "2026-11-30",
+ "heure": "2026-11-30T16:31:58.012Z",
  "utilisation": {
   "erreur": "Supabase injoignable (Le serveur ne répond pas. Vérifie ta connexion puis réessaie.)"
  },
@@ -21,13 +21,13 @@
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-11-29T13:53:35Z"
+   "date": "2026-11-29T22:26:28Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-11-29T13:53:35Z"
+   "date": "2026-11-29T22:26:28Z"
   },
-  "modifications7j": 49
+  "modifications7j": 53
  },
  "tests": "success"
 }
