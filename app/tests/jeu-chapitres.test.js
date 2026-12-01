@@ -19,6 +19,7 @@ describe('jeu de maths : chapitres jouables', () => {
     describe(tid, () => {
       const scenes = JEUX[tid].scenes
       it('les tranches couvrent toutes les scènes, dans l’ordre, sans trou ni chevauchement', () => {
+        if (parties.every((p) => p.scenes)) return // chapitres complets : plus de tranche
         expect(parties.length).toBeGreaterThanOrEqual(3)
         expect(parties.length).toBeLessThanOrEqual(10)
         expect(parties[0].debut).toBe(0)
@@ -32,6 +33,7 @@ describe('jeu de maths : chapitres jouables', () => {
         for (const [i, p] of parties.entries()) {
           expect(p.titre && p.probleme, `chapitre ${i}`).toBeTruthy()
           expect(p.probleme.split(/\s+/).length, `problème ${i}`).toBeGreaterThanOrEqual(3)
+          if (p.scenes) continue // chapitre complet : voir jeu-chapitres-contenu.test.js
           const t = scenes.slice(p.debut, p.fin)
           expect(t.length, `tranche ${i}`).toBeGreaterThanOrEqual(2)
           expect(t.some((s) => s.type !== 'dialogue'), `question ${i}`).toBe(true)

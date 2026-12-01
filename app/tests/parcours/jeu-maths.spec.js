@@ -216,12 +216,64 @@ test('jeu de maths : on choisit ses chapitres un par un, le badge arrive au dern
     if (k > 0) await page.getByRole('link', { name: /Chapitre suivant/ }).click()
     await expect(page.getByText(p.probleme)).toBeVisible()
     await page.getByRole('button', { name: /Rencontrer/ }).click()
-    for (const scene of JEUX[tid].scenes.slice(p.debut, p.fin)) await jouerScene(page, scene)
+    for (const scene of (p.scenes || JEUX[tid].scenes.slice(p.debut, p.fin))) await jouerScene(page, scene)
     await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
     if (k < parties.length - 1) await expect(page.getByText(/Chapitre suivant :/)).toBeVisible()
   }
   await expect(page.getByText(new RegExp(`Badge obtenu : « ${JEUX[tid].metier.badge.nom}`))).toBeVisible()
   await page.goto('./#/jeu-maths')
   await expect(page.locator('[data-theme-resume]')).toHaveCount(7)
+  expect(erreurs).toEqual([])
+})
+
+// Chapitre complet : 10 questions, une erreur volontaire, puis « Revoir certaines notions », série à chiffres tirés au hasard et fiche d'exercices.
+test('jeu de maths : revoir des notions après un chapitre, séries à chiffres au hasard, fiche d’exercices', async ({ page }) => {
+  test.setTimeout(150000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  const erreurs = await preparer(page, etatEleve())
+  await page.goto('./')
+  await attendreAccueil(page)
+  await page.goto(`./#/jeu-maths/${tid}/${idx}`)
+  await page.getByLabel('Nom de ta boutique').fill('MiamBox')
+  await page.getByRole('button', { name: /C’est parti/ }).click()
+  await page.getByRole('button', { name: /Rencontrer/ }).click()
+  let rate = false
+  for (const scene of chap.scenes) {
+    if (!rate && scene.type === 'saisie') {
+      rate = true
+      for (let essai = 0; essai < 2; essai++) { await page.getByLabel(/Ta réponse/).fill('12345'); await page.getByRole('button', { name: 'Valider' }).click() }
+      await page.getByRole('button', { name: /Suite/ }).click()
+    } else await jouerScene(page, scene)
+  }
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  await page.locator('[data-revoir]').click()
+  await expect(page.getByRole('heading', { name: 'Qu’est-ce que tu veux revoir ?' })).toBeVisible()
+  await expect(page.getByText('· à revoir')).toBeVisible() // la notion de la question manquée est déjà cochée
+  await attendreCalme(page)
+  await audit(page)
+  await page.locator('[data-lancer-serie]').click()
+  await expect(page.locator('[data-jeu-serie]')).toBeVisible()
+  const premiere = await page.locator('.jm-question').first().innerText()
+  for (let q = 0; q < 9; q++) {
+    if (!(await page.locator('[data-jeu-serie]').count())) break
+    await page.getByLabel(/Ta réponse/).fill('0')
+    await page.getByRole('button', { name: 'Valider' }).click()
+    if (await page.getByRole('button', { name: 'Valider' }).count()) await page.getByRole('button', { name: 'Valider' }).click()
+    await page.getByRole('button', { name: /Suite/ }).click()
+  }
+  await expect(page.getByRole('heading', { name: /Entraînement : \d+ sur \d+/ })).toBeVisible()
+  await page.locator('[data-encore]').click()
+  await expect(page.locator('[data-jeu-serie]')).toBeVisible()
+  void premiere
+  // fiche d'exercices imprimable avec corrigé
+  await page.goto(`./#/jeu-maths/${tid}/${idx}/fiche`)
+  await expect(page.getByRole('heading', { name: chap.titre })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Corrigé' })).toBeVisible()
+  await expect(page.locator('[data-imprimer]')).toBeVisible()
+  expect(await page.locator('.jm-fiche-exo').count()).toBe(chap.exercices.length * 2)
+  await attendreCalme(page)
+  await audit(page)
   expect(erreurs).toEqual([])
 })
