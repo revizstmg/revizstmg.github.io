@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 import { JEUX } from '../../src/data/jeuMaths.js'
 import { CHAPITRES } from '../../src/data/jeuChapitres.js'
+import { instancier, primeNotion } from '../../src/data/jeuModeles.js'
 
 // Jeu de maths : une entreprise qui grandit. Un seul geste par scène, de l'argent virtuel, des fiches d'aide puis de révision.
 const caisse = (page) => page.locator('.jm-caisse')
@@ -24,6 +25,22 @@ async function jouerScene(page, scene) {
     await page.getByRole('button', { name: 'Valider' }).click()
     await page.getByRole('button', { name: /Suite/ }).click()
   }
+}
+
+// Avec Math.random figé à 0, le premier modèle de chaque notion donne toujours la même question : on connaît la réponse.
+const reponsesModeles = (chap, perso) => Object.fromEntries(chap.notions.flatMap((n) => n.modeles).map((m) => { const q = instancier(m, perso, () => 0); return q ? [q.question, q.reponse] : null }).filter(Boolean))
+async function validerNotions(page, chap, perso) {
+  const connues = reponsesModeles(chap, perso)
+  await page.locator('[data-valider]').click()
+  for (let essai = 0; essai < 60; essai++) {
+    if (await page.getByRole('heading', { name: 'Chapitre validé !' }).count()) return
+    const question = (await page.locator('.jm-question').first().innerText()).trim()
+    expect(connues[question], `réponse connue pour : ${question}`).not.toBeUndefined()
+    await page.getByLabel(/Ta réponse/).fill(String(connues[question]).replace('.', ','))
+    await page.getByRole('button', { name: 'Valider' }).click()
+    await page.getByRole('button', { name: /Suite/ }).click()
+  }
+  throw new Error('validation trop longue')
 }
 
 const attendreCalme = (page) => page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity))
@@ -201,10 +218,12 @@ test('jeu de maths : imposé à l’élève (matière et chapitre), le cours res
   expect(erreurs).toEqual([])
 })
 
-// Jouer les chapitres un par un : chaque chapitre est une tranche de la mission, le badge arrive quand tous sont faits.
-test('jeu de maths : on choisit ses chapitres un par un, le badge arrive au dernier', async ({ page }) => {
-  test.setTimeout(150000)
+// Jouer les chapitres un par un : chaque chapitre est une tranche de la mission ; l'argent arrive quand les notions sont validées (4 bonnes réponses),
+// et le badge du métier quand tous les chapitres sont validés.
+test('jeu de maths : on choisit ses chapitres un par un, on valide les notions, le badge arrive au dernier', async ({ page }) => {
+  test.setTimeout(240000)
   const tid = 'p1-math-c3'
+  await page.addInitScript(() => { Math.random = () => 0 })
   const erreurs = await preparer(page, etatEleve({ track: { level: 'premiere-stmg' } }))
   await page.goto('./')
   await attendreAccueil(page)
@@ -212,13 +231,23 @@ test('jeu de maths : on choisit ses chapitres un par un, le badge arrive au dern
   await page.getByLabel('Nom de ta boutique').fill('MiamBox')
   await page.getByRole('button', { name: /C’est parti/ }).click()
   const parties = CHAPITRES[tid]
+  const perso = JEUX[tid].metier.perso
   for (const [k, p] of parties.entries()) {
-    if (k > 0) await page.getByRole('link', { name: /Chapitre suivant/ }).click()
+    if (k > 0 && !(await page.getByText(p.probleme).count())) await page.getByRole('link', { name: /Chapitre suivant/ }).click()
     await expect(page.getByText(p.probleme)).toBeVisible()
     await page.getByRole('button', { name: /Rencontrer/ }).click()
+    const avant = await lireCaisse(page)
     for (const scene of (p.scenes || JEUX[tid].scenes.slice(p.debut, p.fin))) await jouerScene(page, scene)
     await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
-    if (k < parties.length - 1) await expect(page.getByText(/Chapitre suivant :/)).toBeVisible()
+    if (p.notions?.length) {
+      const primes = p.notions.reduce((a, n) => a + primeNotion(p, n), 0)
+      expect(await lireCaisse(page) - avant, 'pas d’argent par question : seulement des primes de notions déjà validées').toBeLessThan(primes)
+      await expect(page.locator('[data-notions-bilan]')).toBeVisible()
+      await validerNotions(page, p, perso)
+      expect(await lireCaisse(page) - avant, 'toutes les primes de notions sont versées, une seule fois').toBe(primes)
+      if (k < parties.length - 1) await page.getByRole('link', { name: /Chapitre suivant/ }).click()
+      else await page.getByRole('button', { name: /Retour au bilan/ }).click()
+    } else if (k < parties.length - 1) await expect(page.getByText(/Chapitre suivant :/)).toBeVisible()
   }
   await expect(page.getByText(new RegExp(`Badge obtenu : « ${JEUX[tid].metier.badge.nom}`))).toBeVisible()
   await page.goto('./#/jeu-maths')

@@ -81,3 +81,19 @@ export function exercicesFiche(chapitre, perso, rnd = Math.random) {
   }
   return out
 }
+
+// Valider une notion = réussir OBJECTIF_NOTION questions dessus (questions du chapitre, séries « revoir », validation). L'argent n'arrive qu'à la validation.
+export const OBJECTIF_NOTION = 4
+export const primeNotion = (chapitre, n) => n.prime ?? Math.max(200, (chapitre.scenes || []).filter((s) => s.aide === n.id).reduce((a, s) => a + (s.gain || 0), 0))
+export const cleNotion = (tid, partie) => `${tid}::${partie}`
+
+// Une question tirée au hasard sur une notion (en évitant de répéter la précédente).
+export function questionNotion(notion, perso, derniere = '', rnd = Math.random) {
+  const modeles = [...(notion.modeles || [])]
+  for (let i = 0; i < 8; i++) {
+    const s = instancier(modeles[Math.floor(rnd() * modeles.length)], perso, rnd)
+    if (s && s.question !== derniere) return s
+  }
+  for (const m of modeles) { const s = instancier(m, perso, rnd); if (s) return s } // dernier recours : le premier modèle qui marche
+  return null
+}
