@@ -86,7 +86,7 @@ function FicheAide({ fiche, mis, onFermer }) {
   )
 }
 
-function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, sansArgent = false }) {
+function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, sansArgent = false, sobre = false }) {
   const [deja] = useState(dejaProp) // gain déjà encaissé à une partie précédente : on ne le paie qu'une fois
   const plus = (n) => (sansArgent ? '' : deja ? ' (déjà encaissé)' : n > 0 ? ` +${euros(n)}` : '')
   const [choisi, setChoisi] = useState(null)
@@ -116,7 +116,7 @@ function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, san
     const bonne = scene.cartes.findIndex((c) => c.ok)
     return (
       <div data-no-translate lang="fr" className="jm-scene">
-        <Perso id={scene.perso} />
+        {!sobre && <Perso id={scene.perso} />}
         <p ref={titre} tabIndex={-1} className="jm-question">{scene.question}</p>
         <Visuel v={scene.visuel} />
         <div className="jm-cartes" role="group" aria-label="Réponses">
@@ -148,7 +148,7 @@ function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, san
   }
   return (
     <form data-no-translate lang="fr" className="jm-scene" onSubmit={valider}>
-      <Perso id={scene.perso} />
+      {!sobre && <Perso id={scene.perso} />}
       <p ref={titre} tabIndex={-1} className="jm-question">{scene.question}</p>
       <Visuel v={scene.visuel} />
       {scene.type === 'curseur' ? (
@@ -248,7 +248,7 @@ function Defi({ mission, scenes, jeu, maj, jeuRef, tid, store, retour, onFin }) 
     <div data-no-translate lang="fr" className="jm" data-jeu-defi>
       <Entete jeu={jeu} titre="Défi 3 minutes" progression={(duree - reste) / duree} />
       <p className="jm-chrono" role="timer" aria-label={`Temps restant : ${chrono}`}>⏱ {chrono} · question {k + 1} sur {questions.length}</p>
-      <Scene key={k} scene={questions[k]} nom={jeu.nom} onFini={suite} onGain={gain} onAide={(id) => setAide(id || '')} />
+      <Scene key={k} scene={questions[k]} nom={jeu.nom} sobre onFini={suite} onGain={gain} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )
@@ -288,7 +288,7 @@ function Serie({ questions, mission, jeu, tid, partie, store, onEncore, onAutres
     <div data-no-translate lang="fr" className="jm" data-jeu-serie>
       <Entete jeu={jeu} titre="Entraînement" progression={k / questions.length} onAide={() => setAide(questions[k].aide || '')} />
       <p className="jm-chrono">Entraînement · question {k + 1} sur {questions.length}</p>
-      <Scene key={k} scene={questions[k]} nom={jeu.nom} onGain={() => {}} onFini={(sc) => { if (sc > 0) { setBons((b) => b + 1); store?.addXp?.(1); onBonne?.(questions[k].aide) } setK(k + 1) }} onAide={(id) => setAide(id || '')} />
+      <Scene key={k} scene={questions[k]} nom={jeu.nom} sobre onGain={() => {}} onFini={(sc) => { if (sc > 0) { setBons((b) => b + 1); store?.addXp?.(1); onBonne?.(questions[k].aide) } setK(k + 1) }} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )
@@ -338,7 +338,7 @@ function Validation({ jeu, mission, tranche, tid, partie, store, compter, flash,
         <p className="jm-chrono">Pour valider une notion : {OBJECTIF_NOTION} bonnes réponses. L’argent arrive à la validation.</p>
         {puces}
       </div>
-      <Scene key={tour} scene={question} nom={jeu.nom} sansArgent onGain={() => {}} onFini={(sc) => { if (sc > 0) { compter(notion.id); store?.addXp?.(1) } setTour((t) => t + 1) }} onAide={(id) => setAide(id || '')} />
+      <Scene key={tour} scene={question} nom={jeu.nom} sansArgent sobre onGain={() => {}} onFini={(sc) => { if (sc > 0) { compter(notion.id); store?.addXp?.(1) } setTour((t) => t + 1) }} onAide={(id) => setAide(id || '')} />
       <div className="jm-scene !mt-3"><button type="button" className="jm-bouton-secondaire" onClick={onBilan}>Continuer plus tard ◂</button></div>
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
@@ -354,7 +354,16 @@ export default function JeuMaths({ tid, retour, partie }) {
   const compte = store?.state?.account?.id || null
   const [jeu, setJeu] = useState(() => chargerJeu(compte))
   const [i, setI] = useState(0)
-  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? (tranche ? 'metier' : 'episode') : 'nom'))
+  // Déjà joué (ce chapitre, ou ce thème en entier) : pas de nouvelle conversation, juste les exercices.
+  const [dejaVu, setDejaVu] = useState(() => {
+    const j = chargerJeu(compte)
+    return tranche ? !!j.chapitres?.[cleNotion(tid, partie)]?.fini : !!j.missions?.[tid]?.fini
+  })
+  const themeVu = useMemo(() => {
+    const j = chargerJeu(compte)
+    return !!j.missions?.[tid]?.fini || (tranche ? (CHAPITRES[tid] || []).some((_, k) => j.chapitres?.[cleNotion(tid, k)]?.fini) : false)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? (dejaVu || themeVu ? 'jeu' : tranche ? 'metier' : 'episode') : 'nom'))
   const [aide, setAide] = useState(null) // null = fermée ; '' ou id = ouverte
   const [nomSaisi, setNomSaisi] = useState('')
   const [gains, setGains] = useState({ gagne: 0, max: 0, flash: null })
@@ -372,7 +381,9 @@ export default function JeuMaths({ tid, retour, partie }) {
   const suivant = liste.find((e) => e.tid !== tid && !jeu.missions[e.tid]?.fini) || null
   const jeuRef = useRef(jeu)
   jeuRef.current = jeu
-  const total = scenes.length
+  // Les scènes jouées : toutes la première fois, seulement les exercices ensuite (l'indice d'origine sert aux clés de gains)
+  const scenesJeu = useMemo(() => scenes.map((s, k) => ({ ...s, _i: k })).filter((s) => !dejaVu || s.type !== 'dialogue'), [scenes, dejaVu])
+  const total = scenesJeu.length
   const avecNotions = !!tranche?.notions?.length // chapitre complet : l'argent se gagne en validant les notions
   const cleN = tranche ? cleNotion(tid, partie) : ''
   const comptes = jeu.notions?.[cleN] || {}
@@ -433,7 +444,7 @@ export default function JeuMaths({ tid, retour, partie }) {
     else maj({ notions: notionsMaj })
   }
   const fini = (score = 1) => {
-    const sc = scenes[i]
+    const sc = scenesJeu[i]
     if (sc && sc.type !== 'dialogue' && score < 1 && sc.aide) setRatees((r) => (r.includes(sc.aide) ? r : [...r, sc.aide]))
     if (sc && sc.type !== 'dialogue' && score > 0 && sc.aide) compter(sc.aide)
     if (i + 1 >= total) {
@@ -456,6 +467,7 @@ export default function JeuMaths({ tid, retour, partie }) {
       } else {
         maj({ missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(etoiles, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges, historique: hist(tid) })
       }
+      setDejaVu(true) // la situation est faite : en rejouant, on ne refait que les exercices
       setEcran('bilan')
     } else setI(i + 1)
   }
@@ -637,13 +649,14 @@ export default function JeuMaths({ tid, retour, partie }) {
     )
   }
 
-  const scene = scenes[i]
+  const scene = scenesJeu[i]
   return (
     <div data-no-translate lang="fr" className="jm" data-jeu-maths>
       <Entete jeu={jeu} titre={mission.titre} progression={i / total} onAide={() => setAide(scene.aide || '')} />
+      {tranche && <p className="jm-bandeau"><b>{tranche.titre}</b> · Problème : {tranche.probleme}</p>}
       {montee !== null && <p role="status" className="jm-montee">🎉 Niveau {montee + 1} : {NIVEAUX[montee]} !</p>}
       {gains.flash && <p key={gains.flash.k} className="jm-flash" aria-hidden>+{euros(gains.flash.n)}</p>}
-      <Scene key={i} scene={scene} nom={jeu.nom} onFini={fini} onGain={(n) => gain(n, cleScene(i))} deja={!!jeu.payes?.[cleScene(i)]} sansArgent={avecNotions} onAide={(id) => setAide(id || '')} />
+      <Scene key={i} scene={scene} nom={jeu.nom} sobre={dejaVu} onFini={fini} onGain={(n) => gain(n, cleScene(scene._i))} deja={!!jeu.payes?.[cleScene(scene._i)]} sansArgent={avecNotions} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )
