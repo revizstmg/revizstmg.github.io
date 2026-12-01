@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
 import { CHAPITRES, partieDe } from '../data/jeuChapitres.js'
-import { serie } from '../data/jeuModeles.js'
+import { serie, OBJECTIF_NOTION, primeNotion, cleNotion, questionNotion } from '../data/jeuModeles.js'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse, Visuel, Confettis } from './JeuIllustrations.jsx'
 import { createPortal } from 'react-dom'
 import { EPISODES, indexEpisode, episodesPour } from '../data/jeuHistoire.js'
@@ -86,9 +86,9 @@ function FicheAide({ fiche, mis, onFermer }) {
   )
 }
 
-function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false }) {
+function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, sansArgent = false }) {
   const [deja] = useState(dejaProp) // gain déjà encaissé à une partie précédente : on ne le paie qu'une fois
-  const plus = (n) => (deja ? ' (déjà encaissé)' : n > 0 ? ` +${euros(n)}` : '')
+  const plus = (n) => (sansArgent ? '' : deja ? ' (déjà encaissé)' : n > 0 ? ` +${euros(n)}` : '')
   const [choisi, setChoisi] = useState(null)
   const [saisie, setSaisie] = useState('')
   const [essai, setEssai] = useState(0)
@@ -255,7 +255,7 @@ function Defi({ mission, scenes, jeu, maj, jeuRef, tid, store, retour, onFin }) 
 }
 
 // Série d'entraînement : questions à chiffres tirés au hasard sur les notions choisies. Pas d'argent en jeu : on s'entraîne.
-function Serie({ questions, mission, jeu, tid, partie, store, onEncore, onAutres, onBilan }) {
+function Serie({ questions, mission, jeu, tid, partie, store, onEncore, onAutres, onBilan, onBonne }) {
   const [k, setK] = useState(0)
   const [bons, setBons] = useState(0)
   const [aide, setAide] = useState(null)
@@ -288,7 +288,58 @@ function Serie({ questions, mission, jeu, tid, partie, store, onEncore, onAutres
     <div data-no-translate lang="fr" className="jm" data-jeu-serie>
       <Entete jeu={jeu} titre="Entraînement" progression={k / questions.length} onAide={() => setAide(questions[k].aide || '')} />
       <p className="jm-chrono">Entraînement · question {k + 1} sur {questions.length}</p>
-      <Scene key={k} scene={questions[k]} nom={jeu.nom} onGain={() => {}} onFini={(sc) => { if (sc > 0) { setBons((b) => b + 1); store?.addXp?.(1) } setK(k + 1) }} onAide={(id) => setAide(id || '')} />
+      <Scene key={k} scene={questions[k]} nom={jeu.nom} onGain={() => {}} onFini={(sc) => { if (sc > 0) { setBons((b) => b + 1); store?.addXp?.(1); onBonne?.(questions[k].aide) } setK(k + 1) }} onAide={(id) => setAide(id || '')} />
+      {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
+    </div>
+  )
+}
+
+// Validation des notions d'un chapitre : tant qu'une notion n'a pas OBJECTIF_NOTION bonnes réponses, de nouvelles questions à chiffres tirés au hasard.
+function Validation({ jeu, mission, tranche, tid, partie, store, compter, flash, suivant, onBilan }) {
+  const comptes = jeu.notions?.[cleNotion(tid, partie)] || {}
+  const restantes = tranche.notions.filter((n) => (comptes[n.id] || 0) < OBJECTIF_NOTION)
+  const [tour, setTour] = useState(0)
+  const [aide, setAide] = useState(null)
+  const perso = mission.metier?.perso || 'lea'
+  const notion = restantes.length ? restantes[tour % restantes.length] : null
+  const question = useMemo(() => (notion ? questionNotion(notion, perso) : null), [tour, notion?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (notion && !question) return <div data-no-translate lang="fr" className="jm"><Entete jeu={jeu} titre="Valider mes notions" /><div className="jm-scene"><p>Pas de question disponible pour « {notion.titre} » pour l’instant.</p><button type="button" className="jm-bouton" onClick={onBilan}>◂ Retour au bilan</button></div></div>
+  const puces = (
+    <ul data-no-translate lang="fr" className="jm-puces" aria-label="Progression des notions">
+      {tranche.notions.map((n) => {
+        const c = Math.min(comptes[n.id] || 0, OBJECTIF_NOTION)
+        return <li key={n.id} className={c >= OBJECTIF_NOTION ? 'jm-puce jm-puce-ok' : 'jm-puce'}>{c >= OBJECTIF_NOTION ? '✔ ' : ''}{n.titre} <b>{c}/{OBJECTIF_NOTION}</b></li>
+      })}
+    </ul>
+  )
+  if (!notion) {
+    return (
+      <div data-no-translate lang="fr" className="jm">
+        <Entete jeu={jeu} titre="Chapitre validé" />
+        <div className="jm-scene text-center">
+          <p className="text-5xl" aria-hidden>✅</p>
+          <h1 className="jm-question">Chapitre validé !</h1>
+          <p className="text-sm">Tu as validé toutes les notions de ce chapitre : {tranche.titre}.</p>
+          {puces}
+          <div className="flex flex-wrap justify-center gap-2">
+            {suivant && <Link to={`/jeu-maths/${tid}/${partie + 1}`} className="jm-bouton" data-prochain-chapitre>Chapitre suivant ▸</Link>}
+            <Link to={`/jeu-maths/${tid}/${partie}/fiche`} className="jm-bouton-secondaire">📄 Fiche d’exercices (PDF)</Link>
+            <button type="button" className="jm-bouton-secondaire" onClick={onBilan}>◂ Retour au bilan</button>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div data-no-translate lang="fr" className="jm" data-jeu-validation>
+      <Entete jeu={jeu} titre="Valider mes notions" onAide={() => setAide(notion.id)} />
+      {flash && <p key={flash.k} role="status" className="jm-montee">✔ Notion validée : {flash.titre}{flash.prime ? ` · +${euros(flash.prime)}` : ''}</p>}
+      <div className="jm-scene">
+        <p className="jm-chrono">Pour valider une notion : {OBJECTIF_NOTION} bonnes réponses. L’argent arrive à la validation.</p>
+        {puces}
+      </div>
+      <Scene key={tour} scene={question} nom={jeu.nom} sansArgent onGain={() => {}} onFini={(sc) => { if (sc > 0) { compter(notion.id); store?.addXp?.(1) } setTour((t) => t + 1) }} onAide={(id) => setAide(id || '')} />
+      <div className="jm-scene !mt-3"><button type="button" className="jm-bouton-secondaire" onClick={onBilan}>Continuer plus tard ◂</button></div>
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )
@@ -312,6 +363,8 @@ export default function JeuMaths({ tid, retour, partie }) {
   const [ratees, setRatees] = useState([]) // notions (ids de fiche.aide) des questions manquées
   const [choixNotions, setChoixNotions] = useState([])
   const [questionsSerie, setQuestionsSerie] = useState([])
+  const [flashNotion, setFlashNotion] = useState(null)
+  const [courante, setCourante] = useState(null) // question de validation en cours
   const mesMatieres = subjectsForTrack(store?.state?.track).map((x) => x.id)
   const liste = (() => { const l = episodesPour(mesMatieres, getChapter); return l.some((e) => e.tid === tid) ? l : EPISODES })()
   const numero = liste.findIndex((e) => e.tid === tid)
@@ -320,9 +373,17 @@ export default function JeuMaths({ tid, retour, partie }) {
   const jeuRef = useRef(jeu)
   jeuRef.current = jeu
   const total = scenes.length
+  const avecNotions = !!tranche?.notions?.length // chapitre complet : l'argent se gagne en validant les notions
+  const cleN = tranche ? cleNotion(tid, partie) : ''
+  const comptes = jeu.notions?.[cleN] || {}
   const maxGains = useMemo(() => scenes.reduce((a, sc) => a + (sc.gain || 0), 0), [scenes])
   // Chaque nouvel écran (scène, bilan, fiche…) s'ouvre en haut de page
   useEffect(() => { window.scrollTo(0, 0) }, [ecran, i])
+  useEffect(() => {
+    if (!flashNotion) return undefined
+    const t = setTimeout(() => setFlashNotion(null), 5000)
+    return () => clearTimeout(t)
+  }, [flashNotion])
   if (!mission) return null
 
   const maj = (patch) => { const next = { ...jeuRef.current, ...patch }; jeuRef.current = next; setJeu(next); sauverJeu(compte, next); return next }
@@ -330,6 +391,7 @@ export default function JeuMaths({ tid, retour, partie }) {
   const gain = (n, cle) => {
     if (!n) return
     setPerf((q) => q + n)
+    if (avecNotions) return // chapitre à notions : l'argent est versé quand la notion est validée
     if (cle && jeuRef.current.payes?.[cle]) return // l'argent d'une question ne se gagne qu'une fois
     const avant = niveauDe(jeuRef.current.gagne)
     if (niveauDe(jeuRef.current.gagne + n) > avant) { setMontee(niveauDe(jeuRef.current.gagne + n)); setTimeout(() => setMontee(null), 4500) }
@@ -337,9 +399,43 @@ export default function JeuMaths({ tid, retour, partie }) {
     setGains((g) => ({ ...g, gagne: g.gagne + n, flash: { n, k: Date.now() } }))
     store?.addXp?.(2)
   }
+  // Une bonne réponse sur une notion : à OBJECTIF_NOTION bonnes réponses, la notion est validée et sa prime est versée (une seule fois).
+  const validerChapitre = (notionsMaj) => {
+    const cle = cleN
+    const chapitres = { ...jeuRef.current.chapitres, [cle]: { ...(jeuRef.current.chapitres?.[cle] || {}), valide: true } }
+    const ok = (_, k) => { const r = chapitres[`${tid}::${k}`]; return r?.fini && (!CHAPITRES[tid][k].notions?.length || r.valide) }
+    const tous = CHAPITRES[tid].every(ok)
+    const m = jeuRef.current.missions[tid]
+    const moy = tous ? Math.max(1, Math.round(CHAPITRES[tid].reduce((acc, _, k) => acc + (chapitres[`${tid}::${k}`].etoiles || 1), 0) / CHAPITRES[tid].length)) : 0
+    maj({ notions: notionsMaj, chapitres, ...(tous ? { missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(moy, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges } : {}) })
+  }
+  const compter = (aideId) => {
+    if (!tranche?.notions?.length) return
+    const notion = tranche.notions.find((n) => n.id === aideId)
+    if (!notion) return
+    const cle = cleN
+    const avant = jeuRef.current.notions?.[cle]?.[aideId] || 0
+    if (avant >= OBJECTIF_NOTION) return
+    const notionsMaj = { ...(jeuRef.current.notions || {}), [cle]: { ...(jeuRef.current.notions?.[cle] || {}), [aideId]: avant + 1 } }
+    if (avant + 1 < OBJECTIF_NOTION) { maj({ notions: notionsMaj }); return }
+    // notion validée : prime versée une seule fois
+    const clePaie = `${tid}|${partie}|n:${aideId}`
+    const prime = jeuRef.current.payes?.[clePaie] ? 0 : primeNotion(tranche, notion)
+    if (prime) {
+      const avantNiv = niveauDe(jeuRef.current.gagne)
+      if (niveauDe(jeuRef.current.gagne + prime) > avantNiv) { setMontee(niveauDe(jeuRef.current.gagne + prime)); setTimeout(() => setMontee(null), 4500) }
+      maj({ caisse: jeuRef.current.caisse + prime, gagne: jeuRef.current.gagne + prime, payes: { ...(jeuRef.current.payes || {}), [clePaie]: true } })
+      setGains((g) => ({ ...g, gagne: g.gagne + prime }))
+    }
+    setFlashNotion({ titre: notion.titre, prime, k: Date.now() })
+    const toutes = tranche.notions.every((n) => (n.id === aideId ? true : (notionsMaj[cle]?.[n.id] || 0) >= OBJECTIF_NOTION))
+    if (toutes && jeuRef.current.chapitres?.[cle]?.fini) validerChapitre(notionsMaj)
+    else maj({ notions: notionsMaj })
+  }
   const fini = (score = 1) => {
     const sc = scenes[i]
     if (sc && sc.type !== 'dialogue' && score < 1 && sc.aide) setRatees((r) => (r.includes(sc.aide) ? r : [...r, sc.aide]))
+    if (sc && sc.type !== 'dialogue' && score > 0 && sc.aide) compter(sc.aide)
     if (i + 1 >= total) {
       const part = maxGains ? perf / maxGains : 0
       const etoiles = part >= 0.85 ? 3 : part >= 0.6 ? 2 : 1
@@ -347,9 +443,11 @@ export default function JeuMaths({ tid, retour, partie }) {
       const hist = (cle) => [...jeuRef.current.historique.filter((h) => h.tid !== cle), { tid: cle, caisse: jeuRef.current.caisse }]
       if (tranche) {
         const cle = `${tid}::${partie}`
-        const chapitres = { ...jeuRef.current.chapitres, [cle]: { fini: true, etoiles: Math.max(etoiles, jeuRef.current.chapitres?.[cle]?.etoiles || 0) } }
-        const tous = CHAPITRES[tid].every((_, k) => chapitres[`${tid}::${k}`]?.fini)
-        const moy = tous ? Math.max(1, Math.round(CHAPITRES[tid].reduce((acc, _, k) => acc + chapitres[`${tid}::${k}`].etoiles, 0) / CHAPITRES[tid].length)) : 0
+        const dejaValide = !!tranche.notions?.length && tranche.notions.every((n) => (jeuRef.current.notions?.[cle]?.[n.id] || 0) >= OBJECTIF_NOTION)
+        const chapitres = { ...jeuRef.current.chapitres, [cle]: { ...(jeuRef.current.chapitres?.[cle] || {}), ...(dejaValide ? { valide: true } : {}), fini: true, etoiles: Math.max(etoiles, jeuRef.current.chapitres?.[cle]?.etoiles || 0) } }
+        const ok = (_, k) => { const r = chapitres[`${tid}::${k}`]; return r?.fini && (!CHAPITRES[tid][k].notions?.length || r.valide) }
+        const tous = CHAPITRES[tid].every(ok)
+        const moy = tous ? Math.max(1, Math.round(CHAPITRES[tid].reduce((acc, _, k) => acc + (chapitres[`${tid}::${k}`].etoiles || 1), 0) / CHAPITRES[tid].length)) : 0
         maj({
           chapitres,
           historique: hist(cle),
@@ -453,9 +551,13 @@ export default function JeuMaths({ tid, retour, partie }) {
     )
   }
 
+  if (ecran === 'validation' && avecNotions) {
+    return <Validation jeu={jeu} mission={mission} tranche={tranche} tid={tid} partie={partie} store={store} compter={compter} flash={flashNotion} suivant={chapitreSuivant} onBilan={() => setEcran('bilan')} />
+  }
+
   if (ecran === 'serie' && tranche) {
     return <Serie key={questionsSerie.map((q) => q.question).join('|')} questions={questionsSerie} mission={mission} jeu={jeu} tid={tid} partie={partie} store={store}
-      onEncore={() => lancerSerie(choixNotions)} onAutres={() => setEcran('revoir')} onBilan={() => setEcran('bilan')} />
+      onEncore={() => lancerSerie(choixNotions)} onAutres={() => setEcran('revoir')} onBilan={() => setEcran('bilan')} onBonne={compter} />
   }
 
   if (ecran === 'revision') {
@@ -500,7 +602,17 @@ export default function JeuMaths({ tid, retour, partie }) {
               <p className="mt-1"><Gras texte={mission.metier.bilan} /></p>
             </div>
           )}
-          <p className="text-sm">Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles. Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
+          {avecNotions && (
+            <div className="rounded-2xl border-2 border-teal-600 p-3 text-left text-sm" data-notions-bilan>
+              <p className="font-bold">Valide tes notions pour gagner l’argent</p>
+              <p className="mt-1">Une notion est validée après {OBJECTIF_NOTION} bonnes réponses. La prime est versée à la validation.</p>
+              <ul className="jm-puces mt-2">
+                {tranche.notions.map((n) => { const c = Math.min(comptes[n.id] || 0, OBJECTIF_NOTION); return <li key={n.id} className={c >= OBJECTIF_NOTION ? 'jm-puce jm-puce-ok' : 'jm-puce'}>{c >= OBJECTIF_NOTION ? '✔ ' : ''}{n.titre} <b>{c}/{OBJECTIF_NOTION}</b> · {euros(primeNotion(tranche, n))}</li> })}
+              </ul>
+            </div>
+          )}
+          {flashNotion && <p role="status" className="jm-montee">✔ Notion validée : {flashNotion.titre}{flashNotion.prime ? ` · +${euros(flashNotion.prime)}` : ''}</p>}
+          <p className="text-sm">{avecNotions ? <>Tu as gagné <b>{euros(gains.gagne)}</b> avec tes notions validées.</> : <>Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles.</>} Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
           <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
           {chapitreSuivant && (
@@ -512,7 +624,8 @@ export default function JeuMaths({ tid, retour, partie }) {
           <div className="flex flex-wrap justify-center gap-2">
             {chapitreSuivant && <Link to={`/jeu-maths/${tid}/${partie + 1}`} className="jm-bouton" data-prochain-chapitre>Chapitre suivant ▸</Link>}
             {!chapitreSuivant && suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Autre problème ▸</Link>}
-            {tranche?.notions?.length > 0 && <button type="button" className="jm-bouton" onClick={() => { setChoixNotions(ratees); setEcran('revoir') }} data-revoir>🔁 Revoir certaines notions</button>}
+            {avecNotions && tranche.notions.some((n) => (comptes[n.id] || 0) < OBJECTIF_NOTION) && <button type="button" className="jm-bouton" onClick={() => setEcran('validation')} data-valider>✅ Valider mes notions</button>}
+            {avecNotions && <button type="button" className="jm-bouton-secondaire" onClick={() => { setChoixNotions(ratees); setEcran('revoir') }} data-revoir>🔁 Revoir certaines notions</button>}
             {tranche && <Link to={`/jeu-maths/${tid}/${partie}/fiche`} className="jm-bouton-secondaire" data-fiche>📄 Fiche d’exercices (PDF)</Link>}
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('defi')}>⚡ Défi 3 minutes</button>
             <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
@@ -530,7 +643,7 @@ export default function JeuMaths({ tid, retour, partie }) {
       <Entete jeu={jeu} titre={mission.titre} progression={i / total} onAide={() => setAide(scene.aide || '')} />
       {montee !== null && <p role="status" className="jm-montee">🎉 Niveau {montee + 1} : {NIVEAUX[montee]} !</p>}
       {gains.flash && <p key={gains.flash.k} className="jm-flash" aria-hidden>+{euros(gains.flash.n)}</p>}
-      <Scene key={i} scene={scene} nom={jeu.nom} onFini={fini} onGain={(n) => gain(n, cleScene(i))} deja={!!jeu.payes?.[cleScene(i)]} onAide={(id) => setAide(id || '')} />
+      <Scene key={i} scene={scene} nom={jeu.nom} onFini={fini} onGain={(n) => gain(n, cleScene(i))} deja={!!jeu.payes?.[cleScene(i)]} sansArgent={avecNotions} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )

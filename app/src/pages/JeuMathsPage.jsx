@@ -109,7 +109,7 @@ function MonEntreprise() {
                                 <b className="block text-sm">{c.titre}</b>
                                 <span className="block text-sm opacity-90">Problème : {c.probleme}</span>
                               </span>
-                              <span className="text-sm font-semibold">{rc?.fini ? '⭐'.repeat(rc.etoiles || 1) : '▸'}</span>
+                              <span className="text-sm font-semibold">{rc?.valide ? '✔ validé' : rc?.fini ? `${'⭐'.repeat(rc.etoiles || 1)}${c.notions?.length ? ' à valider' : ''}` : '▸'}</span>
                             </Link>
                           </li>
                         )

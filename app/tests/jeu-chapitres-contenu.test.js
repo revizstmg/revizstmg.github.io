@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { JEUX, PERSOS, evalExpr, reponseJuste } from '../src/data/jeuMaths.js'
 import { CHAPITRES } from '../src/data/jeuChapitres.js'
-import { instancier, serie, exercicesFiche } from '../src/data/jeuModeles.js'
+import { instancier, serie, exercicesFiche, questionNotion, primeNotion, OBJECTIF_NOTION } from '../src/data/jeuModeles.js'
 
 // Contenu complet d'un chapitre : 8 à 12 questions écrites, des notions à revoir avec des modèles à chiffres tirés au hasard,
 // et une fiche d'exercices graduée avec corrigé. Les chapitres encore au format « tranche » (debut/fin) ne sont pas concernés.
@@ -81,6 +81,15 @@ describe('chapitres complets (questions, notions à revoir, fiche d’exercices)
           }
         }
         expect(serie(p, p.notions.map((n) => n.id), mission.metier.perso).length).toBeGreaterThanOrEqual(4)
+      })
+      it('permet de valider chaque notion : une question disponible à tout moment et une prime raisonnable', () => {
+        expect(OBJECTIF_NOTION).toBe(4)
+        for (const n of p.notions) {
+          for (let i = 0; i < 20; i++) expect(questionNotion(n, mission.metier.perso), n.id).not.toBe(null)
+          const prime = primeNotion(p, n)
+          expect(prime, n.id).toBeGreaterThanOrEqual(200)
+          expect(prime, n.id).toBeLessThanOrEqual(3500)
+        }
       })
       it('a une fiche d’exercices de 8 à 12 exercices gradués, avec corrigé', () => {
         expect(p.exercices.length).toBeGreaterThanOrEqual(8)
