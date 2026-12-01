@@ -8,21 +8,24 @@ import { CHAPITRES } from '../data/jeuChapitres.js'
 import { subjectsForTrack } from '../data/tracks.js'
 import { AvatarSvg, BoutiqueSvg, CourbeCaisse } from '../components/JeuIllustrations.jsx'
 import JeuMaths from '../components/JeuMaths.jsx'
+import FicheExercices from './FicheExercices.jsx'
 import Introuvable from './Introuvable.jsx'
 import '../components/JeuMaths.css'
 
 const euros = (n) => `${Math.round(n).toLocaleString('fr-FR')} €`
 
 // Bilan en clair que l'élève peut copier et donner à son professeur (rien n'est envoyé nulle part).
-function texteBilan(jeu) {
-  const lignes = EPISODES.map((e, i) => {
+function texteBilan(jeu, liste) {
+  const lignes = liste.map((e, i) => {
     const r = jeu.missions[e.tid]
     const m = JEUX[e.tid]
     const d = jeu.defis?.[e.tid]?.meilleur
-    return `Épisode ${i + 1} · ${e.titre} (${m?.metier?.poste || ''}) : ${r?.fini ? `${r.etoiles || 1}/3 étoiles` : 'pas encore joué'}${d !== undefined ? ` · défi ${d}/5` : ''}`
+    const ch = CHAPITRES[e.tid] || []
+    const faits = ch.filter((_, k) => jeu.chapitres?.[`${e.tid}::${k}`]?.fini).length
+    return `Thème ${i + 1} · ${e.titre} (${m?.metier?.poste || ''}) : ${r?.fini ? `terminé, ${r.etoiles || 1}/3 étoiles` : `${faits}/${ch.length} chapitres joués`}${d !== undefined ? ` · défi ${d}/5` : ''}`
   })
-  const faits = EPISODES.filter((e) => jeu.missions[e.tid]?.fini).length
-  return `Bilan du jeu de maths — ${jeu.nom || 'ma boutique'}\nÉpisodes terminés : ${faits}/${EPISODES.length} · caisse : ${euros(jeu.caisse)} · badges : ${Object.keys(jeu.badges).length}\n${lignes.join('\n')}`
+  const faits = liste.filter((e) => jeu.missions[e.tid]?.fini).length
+  return `Bilan du jeu de maths — ${jeu.nom || 'ma boutique'}\nThèmes terminés : ${faits}/${liste.length} · caisse : ${euros(jeu.caisse)} · badges : ${Object.keys(jeu.badges).length}\n${lignes.join('\n')}`
 }
 
 // « Mon entreprise » : la carte des 14 épisodes, les badges de métier, la caisse et les records de défi.
@@ -37,7 +40,7 @@ function MonEntreprise() {
   const [copie, setCopie] = useState(false)
   const [nom, setNom] = useState('')
   const [, rafraichir] = useState(0)
-  const bilan = texteBilan(jeu)
+  const bilan = texteBilan(jeu, liste)
   const copier = async () => {
     try { await navigator.clipboard.writeText(bilan); setCopie(true); setTimeout(() => setCopie(false), 2500) } catch { setCopie('manuel') }
   }
@@ -133,7 +136,7 @@ function MonEntreprise() {
 
 // Mission de maths : le jeu d'entreprise d'un thème (voir data/jeuMaths.js).
 export default function JeuMathsPage() {
-  const { tid, cidx } = useParams()
+  const { tid, cidx, sous } = useParams()
   const { state } = useStore()
   if (!state.track) return <Navigate to="/" replace />
   if (!tid) return <MonEntreprise />
@@ -141,5 +144,7 @@ export default function JeuMathsPage() {
   if (!theme || !JEUX[tid]) return <Introuvable />
   const partie = cidx === undefined ? undefined : Number(cidx)
   if (partie !== undefined && !CHAPITRES[tid]?.[partie]) return <Introuvable />
+  if (sous === 'fiche' && partie !== undefined) return <FicheExercices tid={tid} partie={partie} />
+  if (sous !== undefined) return <Introuvable />
   return <JeuMaths key={`${tid}/${cidx ?? ''}`} tid={tid} partie={partie} retour="/jeu-maths" />
 }

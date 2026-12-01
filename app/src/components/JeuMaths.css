@@ -123,3 +123,29 @@
 .jm-chapitre:focus-visible, .jm-theme-jouer:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 .jm-theme-jouer { display: block; padding: .7rem; border-radius: .9rem; text-align: center; font-weight: 800; background: var(--jm-accent-fort); color: #fff; }
 .jm-theme-contenu .jm-probleme-cours { border-top: 0; padding: .5rem; }
+
+/* Revoir certaines notions */
+.jm-notion { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .6rem .8rem; border-radius: .9rem; border: 2px solid var(--jm-bord); cursor: pointer; background: color-mix(in srgb, var(--jm-carte) 92%, var(--jm-accent) 8%); }
+.jm-notion input { width: 1.4rem; height: 1.4rem; accent-color: var(--jm-accent); flex-shrink: 0; }
+.jm-notion:focus-within { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.jm-a-revoir { color: #92400e; font-weight: 800; }
+.dark .jm-a-revoir { color: #fbbf24; }
+
+/* Fiche d'exercices imprimable */
+.jm-fiche-outils { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem; }
+.jm-fiche { margin: 0 1rem; padding: 1.2rem; border-radius: 1rem; background: #fff; color: #111827; border: 2px solid var(--jm-bord); }
+.jm-fiche h1 { font-family: var(--font-display, serif); font-size: 1.5rem; font-weight: 700; margin: .2rem 0 .4rem; }
+.jm-fiche h2 { font-size: 1.05rem; font-weight: 800; margin: 1.2rem 0 .5rem; border-bottom: 2px solid #0f766e; padding-bottom: .2rem; }
+.jm-fiche-theme { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: #0f766e; }
+.jm-fiche-nom { margin-top: .6rem; font-size: .9rem; }
+.jm-fiche ol { padding-left: 1.6rem; margin: 0; }
+.jm-fiche-exo { margin: .7rem 0; padding-left: .3rem; line-height: 1.5; break-inside: avoid; }
+.jm-fiche-indic { font-size: .85rem; font-style: italic; color: #374151; }
+.jm-fiche-cadre { height: 3.2rem; border: 1px dashed #9ca3af; border-radius: .4rem; margin-top: .4rem; }
+.jm-fiche-corrige { break-before: page; page-break-before: always; }
+@media print {
+  body * { visibility: hidden !important; }
+  .jm-fiche, .jm-fiche * { visibility: visible !important; }
+  .jm-fiche { position: absolute; left: 0; top: 0; width: 100%; margin: 0; border: 0; padding: 0; }
+  .no-print { display: none !important; }
+}
