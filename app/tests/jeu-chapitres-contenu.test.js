@@ -27,8 +27,10 @@ describe('moteur de questions à chiffres tirés au hasard', () => {
 })
 
 describe('chapitres complets (questions, notions à revoir, fiche d’exercices)', () => {
-  it('au moins un chapitre complet est en place (le reste arrive par vagues)', () => {
-    expect(COMPLETS.length).toBeGreaterThanOrEqual(0)
+  it('tous les chapitres de tous les thèmes sont complets (plus aucun chapitre court)', () => {
+    const tous = Object.values(CHAPITRES).flat()
+    expect(tous.length).toBeGreaterThanOrEqual(70)
+    expect(COMPLETS.length).toBe(tous.length)
   })
   for (const { tid, k, p } of COMPLETS) {
     describe(`${tid} · chapitre ${k} · ${p.titre}`, () => {
