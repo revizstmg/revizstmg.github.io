@@ -155,3 +155,5 @@
 .jm-puce { padding: .4rem .7rem; border-radius: .7rem; border: 2px solid var(--jm-bord); font-size: .9rem; }
 .jm-puce-ok { border-color: #15803d; background: color-mix(in srgb, #15803d 12%, var(--jm-carte)); font-weight: 700; }
 .jm-scene .jm-puces { width: 100%; }
+
+.jm-bandeau { margin: .7rem 1rem 0; padding: .45rem .8rem; border-radius: .9rem; font-size: .8rem; line-height: 1.35; border: 2px solid var(--jm-bord); background: color-mix(in srgb, var(--jm-carte) 90%, var(--jm-accent) 10%); }

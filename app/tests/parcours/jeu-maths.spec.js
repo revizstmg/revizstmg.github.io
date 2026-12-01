@@ -235,7 +235,7 @@ test('jeu de maths : on choisit ses chapitres un par un, on valide les notions, 
   for (const [k, p] of parties.entries()) {
     if (k > 0 && !(await page.getByText(p.probleme).count())) await page.getByRole('link', { name: /Chapitre suivant/ }).click()
     await expect(page.getByText(p.probleme)).toBeVisible()
-    await page.getByRole('button', { name: /Rencontrer/ }).click()
+    if (k === 0) await page.getByRole('button', { name: /Rencontrer/ }).click() // la fiche du métier n'apparaît qu'à la première visite du thème
     const avant = await lireCaisse(page)
     for (const scene of (p.scenes || JEUX[tid].scenes.slice(p.debut, p.fin))) await jouerScene(page, scene)
     await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
@@ -304,5 +304,37 @@ test('jeu de maths : revoir des notions après un chapitre, séries à chiffres 
   expect(await page.locator('.jm-fiche-exo').count()).toBe(chap.exercices.length * 2)
   await attendreCalme(page)
   await audit(page)
+  expect(erreurs).toEqual([])
+})
+
+// Une fois la situation jouée, on ne refait pas les conversations : juste les exercices, sans le personnage.
+test('jeu de maths : en rejouant un chapitre, seulement les exercices (pas de conversation)', async ({ page }) => {
+  test.setTimeout(150000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  const erreurs = await preparer(page, etatEleve())
+  await page.goto('./')
+  await attendreAccueil(page)
+  await page.goto(`./#/jeu-maths/${tid}/${idx}`)
+  await page.getByLabel('Nom de ta boutique').fill('MiamBox')
+  await page.getByRole('button', { name: /C’est parti/ }).click()
+  await page.getByRole('button', { name: /Rencontrer/ }).click()
+  await expect(page.locator('.jm-dialogue')).toBeVisible() // première fois : la situation avec le personnage
+  for (const scene of chap.scenes) await jouerScene(page, scene)
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  // Rejouer dans la foulée, puis revenir plus tard : plus de conversation, plus de fiche du métier, plus de personnage
+  await page.getByRole('button', { name: 'Rejouer' }).click()
+  await expect(page.locator('.jm-dialogue')).toHaveCount(0)
+  await expect(page.locator('.jm-question').first()).toBeVisible()
+  await expect(page.locator('.jm-scene .jm-avatar')).toHaveCount(0)
+  await page.goto(`./#/jeu-maths/${tid}/${idx}`)
+  await page.reload()
+  await expect(page.getByRole('button', { name: /Rencontrer/ })).toHaveCount(0)
+  await expect(page.locator('.jm-dialogue')).toHaveCount(0)
+  await expect(page.locator('.jm-question').first()).toBeVisible()
+  const exercices = chap.scenes.filter((s) => s.type !== 'dialogue')
+  for (const scene of exercices) await jouerScene(page, scene)
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
   expect(erreurs).toEqual([])
 })
