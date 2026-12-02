@@ -1011,10 +1011,6 @@
      },
      {
       "t": "p",
-      "c": "Dans les calculs simplifiés de ce chapitre, la valeur résiduelle est supposée nulle et aucune dépréciation n’est constatée, sauf mention contraire. Le montant amortissable est en général la valeur brute diminuée de la valeur résiduelle significative et mesurable."
-     },
-     {
-      "t": "p",
       "c": "Acquérir une **immobilisation** (machine, véhicule, matériel) n’est pas une charge mais un **investissement** : le bien entre à l’**actif** du bilan (classe 2) et se répartira dans le temps par l’**amortissement**."
      },
      {
@@ -1057,10 +1053,6 @@
       "emoji": "🧹",
       "h": "Défi lancé",
       "c": "Le 31 décembre, avant de présenter les comptes, il faut « faire le ménage ». Que doit-on vérifier pour ne pas mentir sur le résultat de l’année ?"
-     },
-     {
-      "t": "p",
-      "c": "Dans les calculs simplifiés de ce chapitre, la valeur résiduelle est supposée nulle et aucune dépréciation n’est constatée, sauf mention contraire. Le montant amortissable est en général la valeur brute diminuée de la valeur résiduelle significative et mesurable."
      },
      {
       "t": "p",
@@ -1533,10 +1525,6 @@
       "emoji": "⏳",
       "h": "Mini-histoire",
       "c": "Une machine arrive, installée. Quelle somme répartir sur ses 5 années de vie ? Seulement le prix affiché, ou bien tout ce qu’il a fallu pour la faire tourner ?"
-     },
-     {
-      "t": "p",
-      "c": "Dans les calculs simplifiés de ce chapitre, la valeur résiduelle est supposée nulle et aucune dépréciation n’est constatée, sauf mention contraire. Le montant amortissable est en général la valeur brute diminuée de la valeur résiduelle significative et mesurable."
      },
      {
       "t": "p",
@@ -2689,11 +2677,6 @@
       "t": "tip",
       "h": "À retenir",
       "c": "Liquidité = payer **à temps** (court terme) ; solvabilité = pouvoir **tout rembourser** (long terme)."
-     },
-     {
-      "t": "tip",
-      "h": "Interpréter",
-      "c": "Les seuils de 30 %, d’un ratio de 1 ou de quatre années sont des repères indicatifs, à contextualiser selon le secteur et les autres données. Ils ne sont pas des obligations légales universelles."
      },
      {
       "t": "table",

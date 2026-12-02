@@ -967,7 +967,7 @@
      },
      {
       "t": "p",
-      "c": "Au sens du Bureau international du travail (**BIT**), une personne de **15 ans ou plus** est au chômage si elle est **sans emploi** pendant la semaine de référence, **disponible dans les deux semaines**, et a recherché activement un emploi au cours des **quatre dernières semaines** ou en a déjà trouvé un commençant dans **moins de trois mois**. Dans la situation décrite, seule la troisième personne remplit ces critères. L’étudiant et le retraité sont ici inactifs faute de les remplir, pas du seul fait de leur statut."
+      "c": "Au sens du Bureau international du travail (**BIT**), une personne de **15 ans ou plus** est au chômage si elle remplit trois conditions. Elle est **sans emploi** pendant la semaine de référence. Elle est **disponible dans les deux semaines**. Elle a recherché activement un emploi au cours des **quatre dernières semaines** ou en a déjà trouvé un commençant dans **moins de trois mois**. Dans la situation décrite, seule la troisième personne remplit ces critères. L’étudiant et le retraité sont ici inactifs faute de les remplir, pas du seul fait de leur statut."
      },
      {
       "t": "p",
@@ -1108,7 +1108,7 @@
      },
      {
       "t": "p",
-      "c": "La **population active** regroupe les personnes **en emploi** et les **chômeurs au sens du BIT**. Au sens du **BIT**, une personne de **15 ans ou plus** est au chômage si elle est **sans emploi** pendant la semaine de référence, **disponible dans les deux semaines**, et a recherché activement un emploi au cours des **quatre dernières semaines** ou en a déjà trouvé un commençant dans **moins de trois mois**. Les autres personnes sont **inactives**. Être étudiant, retraité ou au foyer ne suffit pas à déterminer ce classement."
+      "c": "La **population active** regroupe les personnes **en emploi** et les **chômeurs au sens du BIT**. Au sens du **BIT**, une personne de **15 ans ou plus** est au chômage si elle remplit trois conditions. Elle est **sans emploi** pendant la semaine de référence. Elle est **disponible dans les deux semaines**. Elle a recherché activement un emploi au cours des **quatre dernières semaines** ou en a déjà trouvé un commençant dans **moins de trois mois**. Les autres personnes sont **inactives**. Être étudiant, retraité ou au foyer ne suffit pas à déterminer ce classement."
      },
      {
       "t": "formula",
