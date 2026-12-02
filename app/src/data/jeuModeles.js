@@ -56,7 +56,7 @@ export function instancier(m, perso, rnd = Math.random) {
 }
 
 // Une série d'entraînement sur les notions choisies : au plus `parNotion` questions par notion, mélangées.
-export function serie(chapitre, ids, perso, { parNotion = 3, max = 9, rnd = Math.random } = {}) {
+export function serie(chapitre, ids, perso, { parNotion = 4, max = 12, rnd = Math.random } = {}) {
   const out = []
   for (const n of (chapitre.notions || []).filter((x) => ids.includes(x.id))) {
     const modeles = [...(n.modeles || [])].sort(() => rnd() - 0.5)
@@ -83,7 +83,7 @@ export function exercicesFiche(chapitre, perso, rnd = Math.random) {
 }
 
 // Valider une notion = réussir OBJECTIF_NOTION questions dessus (questions du chapitre, séries « revoir », validation). L'argent n'arrive qu'à la validation.
-export const OBJECTIF_NOTION = 4
+export const OBJECTIF_NOTION = 6
 export const primeNotion = (chapitre, n) => n.prime ?? Math.max(200, (chapitre.scenes || []).filter((s) => s.aide === n.id).reduce((a, s) => a + (s.gain || 0), 0))
 export const cleNotion = (tid, partie) => `${tid}::${partie}`
 
