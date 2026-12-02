@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { chargerMatieres, chargerTout, ALL_CHAPTERS, SUBJECTS } from '../data/index.js'
-import { analyserTheme, comparer, GRAVITES, signature } from '../data/verificateur.js'
+import { analyserTheme, comparer, GRAVITES, signature, texteRapport } from '../data/verificateur.js'
 
 // Onglet « Vérificateur » : analyse interne (règles, sans IA externe) des cours. Rien n'est modifié automatiquement :
 // les corrections sont proposées, l'administrateur décide et les applique lui-même dans le contenu.
@@ -79,6 +79,8 @@ export default function AdminVerificateur() {
   }
   // Dernière analyse (avant celle-ci) d'un thème, pour la comparaison.
   const precedent = (id) => { for (const e of historique.slice(1)) { const t = e.themes.find((x) => x.id === id); if (t) return { ...t, date: e.date } } return null }
+  const [copieRapport, setCopieRapport] = useState(false)
+  const copierPourClaude = async () => { try { await navigator.clipboard.writeText(texteRapport(rapports)); setCopieRapport(true); setTimeout(() => setCopieRapport(false), 2500) } catch { setCopieRapport('manuel') } }
   const total = rapports.reduce((a, r) => ({ c: a.c + r.nbCritiques, i: a.i + r.nbImportants, m: a.m + r.nbMineurs }), { c: 0, i: 0, m: 0 })
   const moyenne = rapports.length ? Math.round(rapports.reduce((a, r) => a + r.note, 0) / rapports.length) : null
 
@@ -107,6 +109,8 @@ export default function AdminVerificateur() {
         <section aria-label="Résultats" style={{ marginTop: 14 }}>
           <h3>{portee}</h3>
           <p data-synthese><b>{rapports.length} cours analysé{rapports.length > 1 ? 's' : ''}</b> · note moyenne {moyenne}/100 · {total.c} critique{total.c > 1 ? 's' : ''} · {total.i} important{total.i > 1 ? 's' : ''} · {total.m} mineur{total.m > 1 ? 's' : ''}</p>
+          <button type="button" className="adm-onglet" data-copier-claude onClick={copierPourClaude}>{copieRapport === true ? 'Copié ✔ : colle-le à Claude' : '📋 Copier le rapport pour Claude'}</button>
+          {copieRapport === 'manuel' && <textarea readOnly rows={8} aria-label="Rapport à copier" style={{ width: '100%' }} value={texteRapport(rapports)} onFocus={(e) => e.target.select()} />}
           {rapports.length > 1 && (
             <ol style={{ paddingLeft: 18 }}>
               {rapports.map((r) => (

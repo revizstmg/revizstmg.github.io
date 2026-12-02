@@ -123,4 +123,5 @@ test('le vérificateur analyse un cours, propose des corrections sans rien modif
   await expect(page.locator('[data-comparaison]')).toContainText('Depuis la dernière analyse')
   await page.locator('[data-analyser="matiere"]').click()
   await expect(page.locator('[data-synthese]')).toContainText('cours analysé')
+  await expect(page.locator('[data-copier-claude]')).toBeVisible()
 })
