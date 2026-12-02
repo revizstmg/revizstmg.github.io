@@ -16,7 +16,7 @@ function Probleme({ p }) {
   const [copie, setCopie] = useState(false)
   const copier = async () => { try { await navigator.clipboard.writeText(`${p.lieu}\n${p.explication}\nCorrection proposée : ${p.correction}`); setCopie(true); setTimeout(() => setCopie(false), 1800) } catch { /* presse-papiers indisponible */ } }
   return (
-    <li style={{ borderLeft: `4px solid ${COULEUR[p.gravite]}`, padding: '6px 10px', margin: '8px 0', background: 'rgb(0 0 0 / .03)', listStyle: 'none' }} data-probleme={p.gravite}>
+    <li data-no-translate lang="fr" style={{ borderLeft: `4px solid ${COULEUR[p.gravite]}`, padding: '6px 10px', margin: '8px 0', background: 'rgb(0 0 0 / .03)', listStyle: 'none' }} data-probleme={p.gravite}>
       <p style={{ fontWeight: 700, color: COULEUR[p.gravite] }}>{GRAVITES[p.gravite]} · {p.regle} <span className="adm-doux" style={{ fontWeight: 400 }}>— {p.lieu}</span></p>
       <p>{p.explication}</p>
       {p.extrait && <p className="adm-doux">Extrait : « {p.extrait} »</p>}
@@ -31,7 +31,8 @@ function Detail({ rapport, precedent }) {
   const cmp = useMemo(() => (precedent ? comparer(precedent, rapport) : null), [precedent, rapport])
   const liste = rapport.problemes.filter((p) => !filtre || p.gravite === filtre)
   return (
-    <section aria-label={`Rapport : ${rapport.theme}`} style={{ marginTop: 12 }}>
+    <div data-no-translate lang="fr" style={{ marginTop: 12 }}>
+    <section aria-label={`Rapport : ${rapport.theme}`}>
       <h3>{rapport.theme}</h3>
       <p className="adm-doux">{rapport.matiere} · {rapport.niveau} · chapitres : {(rapport.chapitres || []).length || '—'}</p>
       <p><b>Note : {rapport.note}/100</b> · {rapport.nbCritiques} critique{rapport.nbCritiques > 1 ? 's' : ''} · {rapport.nbImportants} important{rapport.nbImportants > 1 ? 's' : ''} · {rapport.nbMineurs} mineur{rapport.nbMineurs > 1 ? 's' : ''} ({rapport.erreurs ?? rapport.nbCritiques + rapport.nbImportants} erreur{(rapport.erreurs ?? 0) > 1 ? 's' : ''}, {rapport.ameliorations ?? rapport.nbImportants + rapport.nbMineurs} amélioration{(rapport.ameliorations ?? 0) > 1 ? 's' : ''} recommandée{(rapport.ameliorations ?? 0) > 1 ? 's' : ''})</p>
@@ -46,6 +47,7 @@ function Detail({ rapport, precedent }) {
       {!liste.length ? <p style={{ marginTop: 8 }}>Aucun problème détecté dans cette catégorie.</p> : <ul style={{ padding: 0 }}>{liste.map((p, i) => <Probleme key={`${signature(p)}${i}`} p={p} />)}</ul>}
       {cmp?.corriges.length > 0 && <details><summary>Corrigés depuis la dernière analyse ({cmp.corriges.length})</summary><ul>{cmp.corriges.map((p, i) => <li key={i}>{p.explication}</li>)}</ul></details>}
     </section>
+    </div>
   )
 }
 
@@ -81,7 +83,7 @@ export default function AdminVerificateur() {
   const moyenne = rapports.length ? Math.round(rapports.reduce((a, r) => a + r.note, 0) / rapports.length) : null
 
   return (
-    <div data-verificateur>
+    <div data-verificateur data-no-translate lang="fr">
       <h2>Vérificateur pédagogique</h2>
       <p className="adm-doux">Analyse interne par règles (calculs recalculés, QCM, niveau, notions annoncées, rédaction), sans IA externe ni coût. Elle ne juge pas le sens d’une explication : une relecture humaine reste nécessaire. <b>Aucun cours n’est modifié automatiquement</b> : tu décides d’appliquer ou non chaque correction proposée.</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '10px 0' }}>
