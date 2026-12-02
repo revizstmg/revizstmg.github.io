@@ -15,7 +15,8 @@
     "rapport": "NODE_USE_ENV_PROXY=1 vite-node scripts/rapport-mail.mjs --",
     "inventaire": "node scripts/inventaire.mjs",
     "chapitres": "vite-node scripts/nombre-chapitres.mjs",
-    "termes": "node scripts/termes-manquants.mjs"
+    "termes": "node scripts/termes-manquants.mjs",
+    "verifier": "VERIF_RAPPORT=1 vitest run tests/verificateur-rapport.test.js"
   },
   "dependencies": {
     "@fontsource-variable/cormorant-garamond": "5.3.0",

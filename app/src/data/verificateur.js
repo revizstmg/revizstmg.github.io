@@ -63,6 +63,7 @@ const TERMINALE_SEULEMENT = ['loi binomiale', 'logarithme', 'fonction exponentie
 
 function regles(theme) {
   const pb = []
+  const langue = /^lng-|^p1-lng-/.test(theme.id) // fiches de langues : vocabulaire bilingue, gabarits répétés par axe
   const ajout = (gravite, regle, u, explication, correction, ext) => pb.push({ gravite, regle, lieu: u?.lieu || 'ensemble du thème', extrait: ext ?? (u ? extrait(nettoyer(u.texte)) : ''), explication, correction })
   const us = unites(theme)
 
@@ -100,26 +101,27 @@ function regles(theme) {
     }
     // D. Rédaction : gras non fermé, répétitions, espaces, apostrophes
     if ((u.texte.match(/\*\*/g) || []).length % 2) ajout('important', 'gras', u, 'Un passage en gras n’est pas refermé (nombre impair de « ** ») : le texte s’affichera mal.', 'Ajouter ou retirer le « ** » manquant.')
-    const sansNum = t.replace(/^\s*[A-F0-9]{1,2}\)/gm, '')
-    if ((sansNum.match(/\(/g) || []).length !== (sansNum.match(/\)/g) || []).length) ajout('mineur', 'parenthèses', u, 'Les parenthèses ne sont pas toutes fermées.', 'Fermer ou retirer la parenthèse.')
+    // Seule une parenthèse ouverte jamais fermée est signalée : les « 1) … 2) … » et « A) » ajoutent des « ) » légitimes.
+    const sansNum = t
+    if ((sansNum.match(/\(/g) || []).length > (sansNum.match(/\)/g) || []).length) ajout('mineur', 'parenthèses', u, 'Les parenthèses ne sont pas toutes fermées.', 'Fermer ou retirer la parenthèse.')
     const rep = /\b([a-zàâçéèêëîïôûùüÿœ]{3,})\s+\1\b/i.exec(t)
-    if (rep && !/^(nous|vous)$/i.test(rep[1])) ajout('mineur', 'répétition', u, `Le mot « ${rep[1]} » est répété deux fois de suite.`, `Supprimer un des deux « ${rep[1]} ».`, extrait(t, rep.index))
-    if (/ {2,}/.test(u.texte.replace(/\*\*/g, ''))) ajout('mineur', 'espaces', u, 'Espaces doublées.', 'Garder une seule espace.')
-    const virg = /[a-zéèêàù],[A-Za-zÀ-ÿ]/.exec(t)
+    if (rep && !/^(nous|vous|faire|tout|peu|bien|plus)$/i.test(rep[1])) ajout('mineur', 'répétition', u, `Le mot « ${rep[1]} » est répété deux fois de suite.`, `Supprimer un des deux « ${rep[1]} ».`, extrait(t, rep.index))
+    if (u.bloc !== 'formula' && / {2,}/.test(u.texte.replace(/\*\*/g, ''))) ajout('mineur', 'espaces', u, 'Espaces doublées.', 'Garder une seule espace.')
+    const virg = /[=<>≤≥]/.test(t) ? null : /[a-zéèêàù],[A-Za-zÀ-ÿ]/.exec(t)
     if (virg) ajout('mineur', 'ponctuation', u, 'Il manque une espace après une virgule.', 'Insérer une espace après la virgule.', extrait(t, virg.index))
     const pt = /[a-zéèêàù]{3}\.[A-ZÉÈ][a-zéèêà]{2}/.exec(t)
     if (pt && !/\.(com|fr|org|net)/.test(t)) ajout('mineur', 'ponctuation', u, 'Il manque une espace après un point.', 'Insérer une espace après le point.', extrait(t, pt.index))
     const ap = /[A-Za-zÀ-ÿ]'[A-Za-zÀ-ÿ]/.exec(t)
-    if (ap) ajout('mineur', 'apostrophe', u, 'Apostrophe droite (\') alors que le site écrit avec l’apostrophe typographique (’).', 'Remplacer \' par ’.', extrait(t, ap.index))
+    if (ap && !langue) ajout('mineur', 'apostrophe', u, 'Apostrophe droite (\') alors que le site écrit avec l’apostrophe typographique (’).', 'Remplacer \' par ’.', extrait(t, ap.index))
     // C. Pédagogie : phrases trop longues
-    if (!u.cellule) {
+    if (!u.cellule && !langue) {
       for (const ph of t.split(/(?<=[.!?])\s+/)) {
         const mots = ph.split(/\s+/).filter(Boolean).length
-        if (mots > 50) { ajout('mineur', 'longueur', u, `Phrase très longue (${mots} mots) : difficile à suivre pour un élève.`, 'La couper en deux ou trois phrases courtes.', extrait(ph)); break }
+        if (mots > 50 && !/[•\n]/.test(ph)) { ajout('mineur', 'longueur', u, `Phrase très longue (${mots} mots) : difficile à suivre pour un élève.`, 'La couper en deux ou trois phrases courtes.', extrait(ph)); break }
       }
       // doublons dans le thème
       const cle = sansAccent(t).replace(/[^a-z0-9]+/g, ' ').trim()
-      if (cle.length > 80) { if (vus.has(cle)) ajout('mineur', 'doublon', u, `Ce passage est déjà écrit à l’identique (${vus.get(cle)}).`, 'Supprimer le doublon ou le reformuler.'); else vus.set(cle, u.lieu) }
+      if (cle.length > 120) { if (vus.has(cle)) ajout('mineur', 'doublon', u, `Ce passage est déjà écrit à l’identique (${vus.get(cle)}).`, 'Supprimer le doublon ou le reformuler.'); else vus.set(cle, u.lieu) }
     }
     // B. Niveau : notions de Terminale dans un cours de Première
     if (P1(theme.id)) {
@@ -144,7 +146,6 @@ function regles(theme) {
   }
 
   // C. Sections incomplètes
-  const langue = /^lng-|^p1-lng-/.test(theme.id)
   ;(theme.cours || []).forEach((sec, si) => {
     if (langue || (sec.blocks || []).some((b) => b.t === 'frise')) return // fiches de niveau et frises : brèves par conception
     const mots = (sec.blocks || []).filter((b) => b.t !== 'defi' && b.t !== 'lab').map((b) => nettoyer(Array.isArray(b.c) ? b.c.join(' ') : b.c || '')).join(' ').split(/\s+/).filter(Boolean).length
@@ -199,4 +200,19 @@ export function comparer(ancien, nouveau) {
     coursModifie: !!ancien && ancien.empreinte !== nouveau.empreinte,
     ecartNote: ancien ? nouveau.note - ancien.note : 0,
   }
+}
+
+// Rapport en texte brut pour Claude : le propriétaire le colle dans la conversation (ou Claude le génère lui-même
+// avec `npm run verifier`), puis Claude corrige le contenu après validation. Seuls les cours avec problèmes y figurent.
+export function texteRapport(rapports, { maxParCours = 40 } = {}) {
+  const avec = rapports.filter((r) => r.problemes.length)
+  const moy = rapports.length ? Math.round(rapports.reduce((a, r) => a + r.note, 0) / rapports.length) : 0
+  const lignes = [`Rapport du vérificateur RévizSTMG — ${rapports.length} cours analysés, note moyenne ${moy}/100, ${avec.length} cours avec remarques.`, '']
+  for (const r of avec.sort((a, b) => a.note - b.note)) {
+    lignes.push(`## ${r.theme} (${r.id}) — ${r.matiere}, ${r.niveau} — ${r.note}/100 (${r.nbCritiques} critiques, ${r.nbImportants} importants, ${r.nbMineurs} mineurs)`)
+    for (const p of r.problemes.slice(0, maxParCours)) lignes.push(`- [${GRAVITES[p.gravite]}] ${p.regle} · ${p.lieu} : ${p.explication} Extrait : « ${p.extrait} » → ${p.correction}`)
+    if (r.problemes.length > maxParCours) lignes.push(`- … et ${r.problemes.length - maxParCours} autres`)
+    lignes.push('')
+  }
+  return lignes.join('\n')
 }

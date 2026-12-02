@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { chargerTout, ALL_CHAPTERS } from '../src/data/index.js'
-import { analyserTheme, analyserThemes, comparer, empreinte } from '../src/data/verificateur.js'
+import { analyserTheme, analyserThemes, comparer, empreinte, texteRapport } from '../src/data/verificateur.js'
 
 const theme = (blocks, extra = {}) => ({ id: 'x-t1', name: 'Test', subjectId: 'x', subjectName: 'Matière', keywords: [], essentiel: ['a'], cours: [{ h: 'Section', blocks }], ...extra })
 const para = (c) => ({ t: 'p', c: `${c} ${'Un texte de remplissage assez long pour dépasser le seuil de section. '.repeat(4)}` })
@@ -40,6 +40,12 @@ describe('vérificateur interne', () => {
     expect(c.nouveaux).toHaveLength(0)
     expect(c.coursModifie).toBe(true)
     expect(empreinte(theme([para('a')]))).toBe(empreinte(theme([para('a')])))
+  })
+  it('texte du rapport pour Claude : cours avec remarques, gravité, correction', () => {
+    const t = texteRapport([analyserTheme(theme([para('On a 80 × 1,25 = 90.')])), analyserTheme(theme([para('Rien à signaler ici.')], { id: 'y-t2' }))])
+    expect(t).toMatch(/2 cours analysés/)
+    expect(t).toMatch(/\[Critique\] calcul/)
+    expect(t).toMatch(/Correction|→/)
   })
   describe('sur tout le site', () => {
     let rapports
