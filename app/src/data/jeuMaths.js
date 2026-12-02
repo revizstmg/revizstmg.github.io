@@ -91,6 +91,12 @@ export function sauverJeu(compte, jeu) {
   try { localStorage.setItem(cle(compte), JSON.stringify(jeu)) } catch { /* stockage indisponible */ }
 }
 
+/* ───────── Mode de révision des maths : « reviser » (formules + exercices) ou « entreprise » (le jeu) ───────── */
+const CLE_MODE = 'stmg_maths_mode'
+export const modeMaths = () => { try { const m = localStorage.getItem(CLE_MODE); return m === 'reviser' || m === 'entreprise' ? m : null } catch { return null } }
+export const choisirModeMaths = (m) => { try { localStorage.setItem(CLE_MODE, m) } catch { /* stockage indisponible */ } }
+export const accueilMaths = () => ({ reviser: '/maths-reviser', entreprise: '/jeu-maths' })[modeMaths()] || '/maths-mode'
+
 /* ───────── Les missions (une par chapitre, un fichier par mission dans ./jeux/) ─────────
    Format d'une mission :
    { titre, sousTitre,
