@@ -2150,3 +2150,9 @@ Prochaine action :
 - Une mission par chapitre de maths dans `app/src/data/jeux/<id>.js` (14 chapitres : Terminale `math-c1..c6,c8`, Première `p1-math-c1..c7`), assemblées dans `data/jeuMaths.js`.
 - Chaque mission a un `metier` (personnage de `PERSOS` + poste, outil de maths, enjeu, bilan, badge), affiché sur une carte « Nouveau poste » avant le jeu, dans la fiche d’aide/révision (`fiche.metier`) et au bilan (badge sauvegardé dans `jeu.badges`).
 - Les saisies portent un `verif` (expression de contrôle) vérifié par `tests/jeu-maths.test.js`. `tests/parcours/jeu-maths.spec.js` joue toutes les missions.
+
+## VERIFICATEUR-INTERNE-20261202-CLAUDE
+- Demande du propriétaire : un vérificateur pédagogique pour `/#/admin`, **sans IA externe** (moteur interne uniquement, budget ~10 €/mois non utilisé).
+- Fait : moteur de règles `src/data/verificateur.js` (calculs « a op b = c » recalculés, QCM sans bonne réponse, gras non fermé, doublons, niveau Première/Terminale, section trop courte, notion annoncée absente du cours, glossaire, rédaction courante), rapport (note /100, critique/important/mineur, explication, correction proposée), comparaison de deux analyses. Onglet « Vérificateur » (`src/pages/AdminVerificateur.jsx`) : analyser un cours / une matière / tout le site, historique et comparaison gardés sur l'appareil. Aucune modification automatique d'un cours.
+- Tests : `tests/verificateur.test.js` (règles, et aucun problème critique sur tout le site), `tests/parcours/admin.spec.js`.
+- Limites : ne juge pas le sens d'une explication ; programme officiel non fourni, donc contrôle de niveau par une courte liste de notions de Terminale. Historique local (pas de table) : aucune migration appliquée. Tables d'historique en ligne et assistant élève étendu : à faire, la migration sera présentée avant application.

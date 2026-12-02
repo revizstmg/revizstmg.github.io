@@ -1,5 +1,5 @@
 import './Admin.css'
-import { useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import Introuvable from './Introuvable.jsx'
 import { appelAdmin, duree, dateFr, estAdminProbable } from '../admin.js'
 
@@ -7,7 +7,8 @@ import { appelAdmin, duree, dateFr, estAdminProbable } from '../admin.js'
 // Tout vient de fonctions de la base qui vérifient l'e-mail du compte : si l'appel est refusé, la page se comporte
 // comme une adresse inconnue. Présentation : fond blanc, texte noir, tout ce qui est chiffré est cliquable et ouvre
 // la liste des comptes concernés.
-const ONGLETS = [['apercu', 'Aperçu'], ['comptes', 'Comptes'], ['abos', 'Abonnements et IA'], ['signalements', 'Signalements'], ['classes', 'Classes et vie sociale']]
+const AdminVerificateur = lazy(() => import('./AdminVerificateur.jsx'))
+const ONGLETS = [['apercu', 'Aperçu'], ['comptes', 'Comptes'], ['abos', 'Abonnements et IA'], ['signalements', 'Signalements'], ['classes', 'Classes et vie sociale'], ['verif', 'Vérificateur']]
 const OFFRES = [['gratuit', 'Gratuit'], ['premium', 'Premium'], ['ultimate', 'Ultimate']]
 const DUREES = [['30', '30 jours'], ['90', '3 mois'], ['365', '1 an'], ['', 'Sans date de fin']]
 const nomOffre = (o) => (OFFRES.find(([k]) => k === o) || [0, o || 'Gratuit'])[1]
@@ -352,6 +353,7 @@ export default function Admin() {
           {nav.onglet === 'apercu' && apercu && <Apercu donnees={apercu} aller={aller} />}
           {nav.onglet === 'comptes' && <Comptes key={nav.cle} filtreInitial={nav.filtre} />}
           {nav.onglet === 'abos' && <><h2>Comptes abonnés</h2><Comptes key={nav.cle} filtreInitial={{ offre: 'payant', ...nav.filtre }} /><div style={{ marginTop: 16 }}><Divers section="abos" /></div></>}
+          {nav.onglet === 'verif' && <Suspense fallback={<p role="status">Chargement…</p>}><AdminVerificateur /></Suspense>}
           {(nav.onglet === 'signalements' || nav.onglet === 'classes') && <Divers key={nav.cle} section={nav.onglet} ouvertsInitial={!!nav.filtre.ouverts} />}
         </>
       )}
