@@ -85,7 +85,7 @@ describe('chapitres complets (questions, notions à revoir, fiche d’exercices)
         expect(serie(p, p.notions.map((n) => n.id), mission.metier.perso).length).toBeGreaterThanOrEqual(4)
       })
       it('permet de valider chaque notion : une question disponible à tout moment et une prime raisonnable', () => {
-        expect(OBJECTIF_NOTION).toBe(4)
+        expect(OBJECTIF_NOTION).toBe(6)
         for (const n of p.notions) {
           for (let i = 0; i < 20; i++) expect(questionNotion(n, mission.metier.perso), n.id).not.toBe(null)
           const prime = primeNotion(p, n)

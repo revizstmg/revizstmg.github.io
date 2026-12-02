@@ -218,7 +218,7 @@ test('jeu de maths : imposé à l’élève (matière et chapitre), le cours res
   expect(erreurs).toEqual([])
 })
 
-// Jouer les chapitres un par un : chaque chapitre est une tranche de la mission ; l'argent arrive quand les notions sont validées (4 bonnes réponses),
+// Jouer les chapitres un par un : chaque chapitre est une tranche de la mission ; l'argent arrive quand les notions sont validées (6 bonnes réponses),
 // et le badge du métier quand tous les chapitres sont validés.
 test('jeu de maths : on choisit ses chapitres un par un, on valide les notions, le badge arrive au dernier', async ({ page }) => {
   test.setTimeout(240000)
