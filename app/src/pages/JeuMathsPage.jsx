@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
-import { JEUX, PERSOS, NIVEAUX, niveauDe, chargerJeu, sauverJeu, CAISSE_DEPART } from '../data/jeuMaths.js'
+import { choisirModeMaths, JEUX, PERSOS, NIVEAUX, niveauDe, chargerJeu, sauverJeu, CAISSE_DEPART } from '../data/jeuMaths.js'
 import { EPISODES, episodesPour } from '../data/jeuHistoire.js'
 import { CHAPITRES } from '../data/jeuChapitres.js'
 import { subjectsForTrack } from '../data/tracks.js'
@@ -69,6 +69,7 @@ function MonEntreprise() {
       <div className="jm-scene">
         <h1 className="jm-question">Mon entreprise</h1>
         <p className="text-center text-sm font-semibold">Choisis le problème de l’entreprise que tu veux résoudre : chaque problème est un chapitre de maths.</p>
+        <Link to="/maths-reviser" className="jm-bouton-secondaire self-center" data-vers-reviser onClick={() => choisirModeMaths('reviser')}>📘 Passer en mode Réviser (formules + exercices)</Link>
         <BoutiqueSvg niveau={niveau} emoji="🍱" largeur={180} />
         <p className="text-center text-sm font-semibold">{faits} problème{faits > 1 ? 's' : ''} résolu{faits > 1 ? 's' : ''} sur {liste.length} · {Object.keys(jeu.badges).length} badge{Object.keys(jeu.badges).length > 1 ? 's' : ''} de métier</p>
         <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />

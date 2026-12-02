@@ -338,3 +338,34 @@ test('jeu de maths : en rejouant un chapitre, seulement les exercices (pas de co
   await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
   expect(erreurs).toEqual([])
 })
+
+// Mode « Réviser » : choix à l'ouverture des maths, formules + exercices sans entreprise, valeurs changeables à l'infini, progression partagée.
+test('maths : choix du format, puis révision sans le monde de l’entreprise', async ({ page }) => {
+  test.setTimeout(120000)
+  const erreurs = await preparer(page, etatEleve())
+  await page.addInitScript(() => { try { localStorage.removeItem('stmg_maths_mode') } catch { /* rien */ } })
+  await page.goto('./')
+  await attendreAccueil(page)
+  await page.goto('./#/subject/maths')
+  await expect(page.getByRole('heading', { name: /Comment veux-tu travailler les maths/ })).toBeVisible()
+  await page.locator('[data-mode="reviser"]').click()
+  await expect(page.getByRole('heading', { name: /Réviser les maths/ })).toBeVisible()
+  await page.locator('[data-theme-resume="math-c3"]').click()
+  await page.locator('[data-revision^="math-c3::"]').first().click()
+  await expect(page.getByText(/Retiens les formules/)).toBeVisible()
+  await expect(page.locator('.jm-dialogue')).toHaveCount(0)
+  const ex = page.locator('[data-exercice]').first()
+  const avant = await ex.locator('.jm-question').innerText()
+  // changer les valeurs : l'énoncé change (en quelques essais), jamais d'erreur
+  let change = false
+  for (let i = 0; i < 12 && !change; i++) { await ex.locator('[data-nouvelles-valeurs]').click(); change = (await ex.locator('.jm-question').innerText()) !== avant }
+  expect(change).toBe(true)
+  await ex.getByRole('button', { name: 'Voir la correction' }).click()
+  await expect(ex.getByRole('status')).toContainText('La réponse est')
+  // le choix est mémorisé : rouvrir les maths mène directement à la révision
+  await page.goto('./#/subject/maths')
+  await expect(page.getByRole('heading', { name: /Réviser les maths/ })).toBeVisible()
+  await page.locator('[data-vers-entreprise]').click()
+  await expect(page.getByRole('heading', { name: /Mon entreprise|Tu lances ton entreprise/ })).toBeVisible()
+  expect(erreurs).toEqual([])
+})

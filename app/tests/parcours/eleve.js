@@ -25,6 +25,7 @@ const ligneAbonnement = (offre) => ({ statut: 'active', offre, periode: 'mensuel
 export async function preparer(page, etat = etatEleve(), { bienvenue = false, abonnement = 'premium' } = {}) {
   // Les tests de Bienvenue optent explicitement pour une session neuve.
   if (!bienvenue && etat?.onboarded) await page.addInitScript(id => sessionStorage.setItem(`revizstmg-welcome:${id}`, "1"), etat.account?.id || "trial")
+  await page.addInitScript(() => { try { localStorage.setItem('stmg_maths_mode', 'entreprise') } catch { /* rien */ } }) // les parcours de maths visent le jeu, sauf ceux qui choisissent un autre mode
   const erreurs = []
   page.on('pageerror', (e) => erreurs.push(`exception : ${e.message}`))
   page.on('console', (m) => {

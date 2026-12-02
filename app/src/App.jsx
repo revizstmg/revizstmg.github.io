@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from './store.jsx'
-import { JEUX } from './data/jeuMaths.js'
+import { JEUX, modeMaths, accueilMaths } from './data/jeuMaths.js'
 import { getChapter } from './data/index.js'
 import Layout from './components/Layout.jsx'
 import EcranSecours from './components/EcranSecours.jsx'
@@ -16,6 +16,8 @@ const ExampleStudy = lazy(() => import('./pages/ExampleStudy.jsx'))
 const Offers = lazy(() => import('./pages/Offers.jsx'))
 const Admin = lazy(() => import('./pages/Admin.jsx'))
 const JeuMathsPage = lazy(() => import('./pages/JeuMathsPage.jsx'))
+const RevisionMaths = lazy(() => import('./pages/RevisionMaths.jsx'))
+const ChoixModeMaths = lazy(() => import('./pages/RevisionMaths.jsx').then((m) => ({ default: m.ChoixModeMaths })))
 const ModeScroll = lazy(() => import('./pages/ModeScroll.jsx'))
 const ChapitresScroll = lazy(() => import('./pages/ModeScroll.jsx').then((m) => ({ default: m.ChapitresScroll })))
 const FluxScroll = lazy(() => import('./pages/ModeScroll.jsx').then((m) => ({ default: m.FluxScroll })))
@@ -74,8 +76,9 @@ function MathsEnJeu({ page, children }) {
   const { state } = useStore()
   const [sp] = useSearchParams()
   if (state.account?.role === 'prof' || sp.has('cours')) return children
-  if (page === 'theme' && JEUX[tid] && getChapter(tid)?.subjectId === sid) return <Navigate to={`/jeu-maths/${tid}`} replace />
-  if (page === 'matiere' && ['maths', 'p1-maths'].includes(sid)) return <Navigate to="/jeu-maths" replace />
+  const mode = modeMaths()
+  if (page === 'theme' && JEUX[tid] && getChapter(tid)?.subjectId === sid) return <Navigate to={mode === 'reviser' ? `/maths-reviser/${tid}` : mode === 'entreprise' ? `/jeu-maths/${tid}` : '/maths-mode'} replace />
+  if (page === 'matiere' && ['maths', 'p1-maths'].includes(sid)) return <Navigate to={accueilMaths()} replace />
   return children
 }
 
@@ -112,6 +115,10 @@ export default function App() {
         <Route path="/accueil" element={<Home />} />
         <Route path="/cours" element={<Cours />} />
         <Route path="/missions/:sid/:tid/:cidx" element={<ContenuMatiere><Missions /></ContenuMatiere>} />
+        <Route path="/maths-mode" element={<ContenuMatiere><ChoixModeMaths /></ContenuMatiere>} />
+        <Route path="/maths-reviser" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
+        <Route path="/maths-reviser/:tid" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
+        <Route path="/maths-reviser/:tid/:cidx" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
         <Route path="/jeu-maths" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid/:cidx" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
