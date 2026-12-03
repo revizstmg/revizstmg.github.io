@@ -2,6 +2,7 @@
 // écrit, sans rien inventer : flashcards = notions et dates du chapitre ; QCM, vrai/faux et classements = les exercices du chapitre
 // (jeux fabriqués ou rédigés, mini-défis du cours). Un module n'existe que s'il a au moins NB_MIN éléments ; sans module, pas de Labo.
 // Même moteur (Labo.jsx) que les Labos riches. Le contenu de la matière doit être chargé (ContenuMatiere) avant l'appel.
+import { creerRng } from './saisie.js'
 import { ALL_CHAPTERS, themeChapters, jeuxAffiches, sectionDefinitions } from '../data/index.js'
 
 export const NB_MIN = 4
@@ -34,11 +35,22 @@ function vfDeDefi(b) {
   return { texte: net(b.q), vrai: m[1].toLowerCase() === 'vrai', explication: [net(m[2]), net(b.explain)].filter(Boolean).join(' ') }
 }
 
+// Les exercices du site se fabriquent avec Math.random (mélanges). Le Labo léger, lui, doit être déterministe et ne rien
+// consommer du hasard de la page (la carte du chapitre est calculée au rendu) : on remplace Math.random par un hasard à graine
+// le temps du calcul, puis on le rend. Le tirage réel (mélange des questions) se fait à l'ouverture du Labo, dans les modules.
+function sansHasard(graine, fn) {
+  const reel = Math.random
+  let h = 2166136261
+  for (const c of String(graine)) h = Math.imul(h ^ c.charCodeAt(0), 16777619)
+  Math.random = creerRng(h >>> 0)
+  try { return fn() } finally { Math.random = reel }
+}
+
 const memoChapitres = new Map()
 function chapitresDe(theme) {
   if (!theme?.cours?.length) return []
   let c = memoChapitres.get(theme.id)
-  if (!c) { c = themeChapters(theme); memoChapitres.set(theme.id, c) }
+  if (!c) { c = sansHasard(theme.id, () => themeChapters(theme)); memoChapitres.set(theme.id, c) }
   return c
 }
 
@@ -109,7 +121,7 @@ export function laboAuto(themeId, idx) {
   if (!chapitre) return null
   const k = `${themeId}::${i}`
   if (memoLabos.has(k)) return memoLabos.get(k)
-  const c = contenuAuto(chapitre, theme)
+  const c = sansHasard(k, () => contenuAuto(chapitre, theme))
   const donnees = {
     id: `auto-${themeId}-${i}`,
     flashcards: c.flashcards.length >= NB_MIN ? c.flashcards : [],

@@ -19,6 +19,25 @@ beforeAll(async () => {
 
 const cle = (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim()
 
+describe('Labo léger : aucun appel à Math.random au rendu de la carte', () => {
+  it('laboAuto (donc la carte du chapitre) ne consomme pas le hasard de la page et reste déterministe', async () => {
+    await chargerTout()
+    const reel = Math.random
+    let appels = 0
+    Math.random = () => { appels++; return reel() }
+    try {
+      oublierAuto()
+      const a = laboAuto('gf-t1', 0)
+      expect(a).toBeTruthy()
+      expect(appels).toBe(0)
+      const d1 = JSON.stringify(await a.donnees())
+      oublierAuto()
+      expect(JSON.stringify(await laboAuto('gf-t1', 0).donnees())).toBe(d1)
+      expect(appels).toBe(0)
+    } finally { Math.random = reel }
+  }, 60000)
+})
+
 describe('Labo léger automatique : tous les chapitres du site', () => {
   it('aucune exception, un Labo cohérent ou rien', () => {
     expect(resultats.length).toBeGreaterThan(700)
