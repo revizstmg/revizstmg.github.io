@@ -159,17 +159,17 @@ function Plan({ matieres, onTest, onModifier }) {
       </header>
 
       {!plan.faisable && (
-        <section className="card border-amber-400 p-5" role="status" aria-labelledby="parcours-alerte">
-          <h2 id="parcours-alerte" className="font-display text-lg font-semibold">Ton plan ne couvre pas tout le programme</h2>
+        <section lang="fr" data-no-translate className="card border-amber-400 p-5" role="status" aria-labelledby="parcours-alerte">
+          <h2 id="parcours-alerte" className="font-display text-lg font-semibold">Ton plan commence par l’essentiel</h2>
           {plan.heuresConseillees
             ? (
               <>
-                <p className="mt-1 text-sm">{`On commence par l’essentiel : avec tes heures actuelles, ton plan couvre environ ${Math.round((plan.minutesPlacees / Math.max(1, plan.minutesTotal)) * 100)} % du programme avant les épreuves.`}</p>
-                <p className="mt-1 text-sm">{`Pour tout couvrir : environ ${heuresRondes(plan.heuresConseillees)} h par semaine. Tu peux aussi garder ton rythme : une note un peu plus basse reste possible.`}</p>
+                <p className="mt-1 text-sm">{`Avec tes heures actuelles, ton plan couvre déjà environ ${Math.round((plan.minutesPlacees / Math.max(1, plan.minutesTotal)) * 100)} % du programme avant les épreuves, en commençant par ce qui compte le plus.`}</p>
+                <p className="mt-1 text-sm">{`Si tu veux tout voir, passe à environ ${heuresRondes(plan.heuresConseillees)} h par semaine. Tu peux aussi garder ton rythme : c’est déjà un bon départ.`}</p>
                 <button type="button" className="btn-primary mt-3" onClick={() => setParcours((avant) => ({ ...avant, objectifs: { ...avant.objectifs, heuresSemaine: plan.heuresConseillees }, semaine: null }))}>{`Passer à ${heuresRondes(plan.heuresConseillees)} h par semaine`}</button>
               </>
             )
-            : <p className="mt-1 text-sm">Même en révisant 20 h par semaine, ce plan ne tient pas avant les épreuves. Vise une note un peu plus basse ou retire une matière difficile.</p>}
+            : <p className="mt-1 text-sm">Ce plan est très chargé avant les épreuves. Allège-le en visant une note un peu moins haute ou en retirant une matière, et reviens-y chaque semaine.</p>}
         </section>
       )}
 

@@ -78,12 +78,13 @@ export default function Saisie({ game, mode, color, onDone }) {
         {!checked && <MicButton onResult={(txt) => setVal(txt)} />}
       </div>
       {!checked ? (
-        <div className="mt-4 flex gap-2">
+        <><div className="mt-4 flex gap-2">
           {revealed
             ? <button onClick={next} data-suivant-apres-reponse className="btn-primary flex-1" style={{ backgroundColor: color }}>{i + 1 >= set.length ? t('seeScore') : `${t('next')} →`}</button>
-            : <button onClick={check} disabled={val.trim() === ''} className="btn-primary flex-1 disabled:opacity-40" style={{ backgroundColor: color }}>{t('check')}</button>}
+            : <button onClick={check} disabled={val.trim() === ''} aria-describedby={val.trim() === '' ? 'saisie-aide-verifier' : undefined} className="btn-primary flex-1 disabled:opacity-40" style={{ backgroundColor: color }}>{t('check')}</button>}
           {!revealed && <button onClick={() => setRevealed(true)} className="btn-ghost shrink-0">{t('showAnswer')}</button>}
         </div>
+        {!revealed && val.trim() === '' && <p id="saisie-aide-verifier" lang="fr" data-no-translate className="mt-2 text-sm text-slate-600 dark:text-slate-300">Écris ta réponse pour activer « Vérifier ». Tu peux aussi afficher la réponse.</p>}</>
       ) : (
         <>
           <Feedback ok={ok} choisi={val}>

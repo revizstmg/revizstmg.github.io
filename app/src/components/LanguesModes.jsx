@@ -324,7 +324,14 @@ export default function LanguesModes({ langue, nomLangue, defiTexte = '' }) {
   const sc = useScenarios(langue)
   const [mode, setMode] = useState(defi?.langue === langue ? 'pote' : null)
   const [semaine, setSemaine] = useState(() => etatSemaine())
+  const racine = useRef(null)
+  const premierRendu = useRef(true)
   useEffect(() => { setMode(defi?.langue === langue ? 'pote' : null) }, [langue, defi])
+  // Ouvrir un mode (ou revenir à la liste) remonte en haut du bloc : sinon on reste au niveau du bouton cliqué, plus bas dans la page.
+  useEffect(() => {
+    if (premierRendu.current) { premierRendu.current = false; return }
+    racine.current?.scrollIntoView?.({ block: 'start' })
+  }, [mode])
   const finir = useCallback((bonnes, total, extra = {}) => {
     addXp((bonnes || 0) * 2)
     setSemaine(enregistrer({ points: (bonnes || 0) * POINTS_PAR_BONNE_REPONSE, ...extra }))
@@ -333,6 +340,9 @@ export default function LanguesModes({ langue, nomLangue, defiTexte = '' }) {
   const dispo = (m) => (m.source === 'scenario' ? !!sc.data?.[m.cle] : m.source === 'manuel' ? !!manuel : true)
   // Titre honnête : en arabe, les scénarios écrits à la main n'existent pas encore, donc on annonce les modes vraiment prêts.
   const nbPrets = MODES.filter(dispo).length
+  // « Jouer maintenant » : un mode au hasard parmi ceux qui sont prêts (hors classement et défi à envoyer, qui ne sont pas un jeu immédiat).
+  const jouables = MODES.filter((m) => m.id !== 'classement' && m.id !== 'pote' && dispo(m))
+  const jouerMaintenant = () => { if (jouables.length) setMode(jouables[Math.floor(Math.random() * jouables.length)].id) }
   const titreModes = !sc.pret || !manuel ? `Des modes pour ${nomLangue}.` : nbPrets === MODES.length ? `Dix modes pour ${nomLangue}.` : `${nbPrets} modes prêts pour ${nomLangue}, les autres arrivent.`
   const rendu = () => {
     if (!actif) return null
@@ -350,11 +360,12 @@ export default function LanguesModes({ langue, nomLangue, defiTexte = '' }) {
     }
   }
   return (
-    <section aria-labelledby="langues-modes" className="space-y-4" lang="fr" data-no-translate>
+    <section ref={racine} aria-labelledby="langues-modes" className="space-y-4 scroll-mt-20" lang="fr" data-no-translate>
       <div>
         <p className="kicker">Réviser sans en avoir l’air</p>
         <h2 id="langues-modes" className="font-display text-2xl">{titreModes}</h2>
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Aucun cours à lire. Tu touches, tu réponds, tu te fais corriger. Chaque bonne réponse te rapporte des points.</p>
+        <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Aucun cours à lire : tu touches, tu réponds, tu gagnes des points.</p>
+        {!actif && <button type="button" className="btn-primary mt-3 min-h-[44px] w-full sm:w-auto" onClick={jouerMaintenant} disabled={!jouables.length}>{jouables.length ? 'Jouer maintenant' : 'Chargement des modes…'}</button>}
       </div>
       {!actif ? (
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -376,9 +387,12 @@ export default function LanguesModes({ langue, nomLangue, defiTexte = '' }) {
         </ul>
       ) : (
         <div className="card space-y-4 p-5">
-          <div className="flex items-center justify-between gap-3">
-            <h3 className="font-display text-xl font-semibold">{actif.titre}</h3>
-            <button type="button" className="btn-ghost" onClick={() => setMode(null)}>Tous les modes</button>
+          <div className="space-y-2">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Mode {MODES.indexOf(actif) + 1} sur {MODES.length} · en cours</p>
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <h3 className="font-display text-xl font-semibold min-w-0 basis-full sm:basis-auto sm:flex-1">{actif.titre}</h3>
+              <button type="button" className="btn-ghost min-h-[44px]" onClick={() => setMode(null)}>Tous les modes</button>
+            </div>
           </div>
           {rendu()}
         </div>

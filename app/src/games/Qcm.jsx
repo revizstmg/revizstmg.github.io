@@ -7,27 +7,37 @@ import { instancierQuestion } from '../qcmgen.js'
 
 const PER_Q = 20 // secondes par question en mode Défi
 
-export default function Qcm({ game, mode, color, onDone }) {
+export default function Qcm({ game, mode, color, onDone, reprise = null, onProgress = null }) {
   const t = useT(), tr=usePublicText()
   // Une mise à jour du parent peut recréer l'enveloppe game. Le tirage ne
   // change que pour une nouvelle liste, jamais au milieu d'une réponse.
   const questions = useMemo(
-    () =>
+    () => mode === 'daily'
+      // Défi du jour : questions et propositions arrivent déjà tirées de façon stable, on ne les remélange pas (le défi doit rester le même au rechargement).
+      ? game.questions.map((q) => ({ ...q, orig: q, choices: q.choices.map((c, i) => ({ text: c, correct: i === q.answer })) }))
+      :
       // Une question chiffrée (« gen ») est refaite avec de nouveaux nombres.
       shuffle(game.questions.map((q) => instancierQuestion(q))).map((q) => ({
         ...q,
         orig: q, // la question telle que jouée, pour le carnet d'erreurs
         choices: shuffle(q.choices.map((c, i) => ({ text: c, correct: i === q.answer }))),
       })),
-    [game.questions],
+    [game.questions, mode],
   )
-  const [i, setI] = useState(0)
-  const [correct, setCorrect] = useState(0)
+  // Reprise d'un défi interrompu : les questions déjà répondues (vrai = réussie) sont rejouées dans le bilan.
+  const faits = useRef(null)
+  if (!faits.current) faits.current = (reprise || []).slice(0, Math.max(0, questions.length - 1))
+  const [i, setI] = useState(faits.current.length)
+  const [correct, setCorrect] = useState(faits.current.filter(Boolean).length)
   const [picked, setPicked] = useState(null) // index dans choices
   const [left, setLeft] = useState(PER_Q)
   const elapsed = useStopwatch(mode === 'defi')
   const tick = useRef(null)
-  const bilan = useRef({ ratees: [], reussies: [] }) // pour le carnet d'erreurs
+  const bilan = useRef(null) // pour le carnet d'erreurs
+  if (!bilan.current) {
+    bilan.current = { ratees: [], reussies: [] }
+    faits.current.forEach((ok, k) => bilan.current[ok ? 'reussies' : 'ratees'].push(questions[k]?.orig))
+  }
   const q = questions[i]
   const answered = picked !== null
 
@@ -57,6 +67,8 @@ export default function Qcm({ game, mode, color, onDone }) {
 
   const next = () => {
     bilan.current[q.choices[picked]?.correct ? 'reussies' : 'ratees'].push(q.orig)
+    faits.current = [...faits.current, !!q.choices[picked]?.correct]
+    onProgress?.(faits.current)
     if (i + 1 >= questions.length) {
       const timeBonus = Math.max(0, questions.length * 6 - elapsed)
       onDone({ correct, total: questions.length, timeBonus, ...bilan.current })

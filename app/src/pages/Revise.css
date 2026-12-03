@@ -1,13 +1,13 @@
 .revision-page { --rev-green:#172d30; --rev-gold:#e6cd91; --rev-line:color-mix(in srgb,var(--c-ink) 18%,var(--c-card)); }
 .revision-hero { position:relative; isolation:isolate; overflow:hidden; display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:center; padding:clamp(27px,5vw,50px); border-radius:26px; background:var(--rev-green); color:#fff; }
 .revision-hero::before { content:''; position:absolute; z-index:-1; width:440px; height:440px; right:-240px; top:-170px; border:1px solid #45605c; border-radius:50%; box-shadow:0 0 0 65px #45605c22,0 0 0 130px #45605c15; }
-.revision-eyebrow { font-size:10px; font-weight:700; letter-spacing:.16em; color:var(--rev-gold); }
+.revision-eyebrow { font-size:12px; font-weight:700; letter-spacing:.16em; color:var(--rev-gold); }
 .revision-hero h1 { font-size:clamp(44px,6vw,66px); font-weight:500; line-height:1.05; margin-top:18px; }
 .revision-headline { font-size:clamp(26px,3.3vw,36px); color:#e9d7aa; line-height:1.18; margin-top:12px; max-width:420px; }
 .revision-intro { color:#e0e8e4; font-size:14px; line-height:1.85; max-width:470px; margin-top:20px; }
 .revision-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:28px; border-top:1px solid #627b75; padding-top:21px; }
 .revision-stats div { display:flex; flex-direction:column-reverse; gap:6px; }
-.revision-stats dt { font-size:10px; line-height:1.6; color:#e0e8e4; }
+.revision-stats dt { font-size:12px; line-height:1.6; color:#e0e8e4; }
 .revision-stats dd { font:32px Georgia,serif; color:#e9d7aa; }
 .revision-session { padding:27px; border:1px solid #718780; border-radius:18px; background:#25413b66; }
 .revision-session h2 { font-size:30px; line-height:1.15; margin:13px 0; }
@@ -49,3 +49,4 @@
 html.a11y-contrast .revision-page { --rev-line:var(--c-ink); }
 html.a11y-contrast .revision-hero,.a11y-contrast .revision-bridge { background:#000; }
 .dark .revision-page .text-slate-600, .dark .revision-page .text-slate-500 { color:#d1ddd5; }
+.revision-method-vide { padding:13px 0 0; margin-top:auto; border-top:1px solid var(--rev-line); color:var(--c-ink); }

@@ -1,7 +1,7 @@
 // Défi du jour : une petite série de QCM tirée du programme de l'élève, STABLE
 // pour la journée (mêmes questions si on recharge) mais différente chaque jour,
 // et identique pour tous (tirage déterministe semé par la date). Auto-corrigé.
-import { realThemes, collectQuestions } from './study.js'
+import { realThemes, collectQuestions, THEME_INDEX } from './study.js'
 import { instancierQuestion } from '../qcmgen.js'
 
 // RNG déterministe (mulberry32) semé par une chaîne (la date).
@@ -43,7 +43,13 @@ export function buildDailyChallenge(track, dateKey, n = 6) {
   }
   const arr = [...byKey.values()]
   if (arr.length < 3) return []
-  const chosen = seededShuffle(arr, rnd).slice(0, Math.min(n, arr.length))
+  // La moitié des questions (au moins) vient de la matière de spécialité de l'élève, quand il en a une.
+  const melange = seededShuffle(arr, rnd)
+  const deSpecialite = (q) => !!track?.specialty && THEME_INDEX[q.themeId]?.subjectId === track.specialty
+  const spec = melange.filter(deSpecialite)
+  const quota = spec.slice(0, Math.ceil(n / 2))
+  const reste = seededShuffle([...spec.slice(quota.length), ...melange.filter((q) => !deSpecialite(q))], rnd)
+  const chosen = seededShuffle([...quota, ...reste.slice(0, Math.max(0, Math.min(n, arr.length) - quota.length))], rnd)
   // On mélange aussi (de façon déterministe) les propositions de chaque question.
   // Une question chiffrée est tirée avec le même aléa semé : mêmes nombres pour
   // tous, toute la journée.

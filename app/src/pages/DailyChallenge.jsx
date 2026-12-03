@@ -7,6 +7,15 @@ import { Confetti, Stars } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
 import { todayKey } from '../data/srs.js'
 
+// Un rechargement en plein défi reprend là où l'élève s'était arrêté : mêmes questions (tirage stable du jour), réponses déjà données conservées.
+const cleReprise = (id) => `stmg_defi_en_cours_v1:${id || 'essai'}`
+function lireReprise(id, jour) {
+  try { const v = JSON.parse(localStorage.getItem(cleReprise(id))); return v?.jour === jour && Array.isArray(v.faits) ? v.faits : null } catch { return null }
+}
+function ecrireReprise(id, jour, faits) {
+  try { if (faits) localStorage.setItem(cleReprise(id), JSON.stringify({ jour, faits })); else localStorage.removeItem(cleReprise(id)) } catch { /* stockage indisponible */ }
+}
+
 export default function DailyChallenge() {
   const { state, completeDailyChallenge, noterReponses } = useStore()
   useStudyTimer() // le temps du défi du jour compte pour les récompenses
@@ -17,7 +26,9 @@ export default function DailyChallenge() {
   const alreadyDone = dc.last === today
 
   const questions = useMemo(() => (state.track ? buildDailyChallenge(state.track, today) : []), [state.track, today])
-  const [phase, setPhase] = useState('intro') // intro | run | result
+  const compteId = state.account?.id || null
+  const reprise = useMemo(() => (alreadyDone ? null : lireReprise(compteId, today)), [alreadyDone, compteId, today])
+  const [phase, setPhase] = useState(reprise?.length && reprise.length < questions.length ? 'run' : 'intro') // intro | run | result
   const [result, setResult] = useState(null)
   const accent = '#84671b' // or foncé : lisible sous du texte blanc
 
@@ -28,6 +39,7 @@ export default function DailyChallenge() {
 
   const onDone = ({ correct, total, ratees, reussies }) => {
     const pct = total ? Math.round((correct / total) * 100) : 0
+    ecrireReprise(compteId, today, null)
     noterReponses({ themeId: null, type: 'qcm', ratees, reussies })
     completeDailyChallenge(pct)
     setResult({ correct, total, pct })
@@ -90,7 +102,7 @@ export default function DailyChallenge() {
     return (
       <div className="animate-lux mx-auto max-w-md space-y-4">
         <Header t={t} />
-        <Qcm game={{ questions }} mode="daily" color={accent} onDone={onDone} />
+        <Qcm game={{ questions }} mode="daily" color={accent} onDone={onDone} reprise={reprise} onProgress={(faits) => ecrireReprise(compteId, today, faits)} />
       </div>
     )
   }

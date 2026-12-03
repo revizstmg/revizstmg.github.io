@@ -65,8 +65,10 @@ const Missions = lazy(() => import('./pages/Missions.jsx'))
 // (où le chapitre était en fait un thème) redirigent vers la page Thème.
 const Languages = lazy(() => import('./pages/Languages.jsx'))
 function LanguageResources({ children }) {
-  const { sid } = useParams()
-  return ['langues', 'p1-langues'].includes(sid) ? <Languages /> : children
+  const { sid, tid } = useParams()
+  // Les anciennes adresses de thème ou de chapitre (p1-lng-en, lng-ar-p1-gram…) ouvrent le hub sur la langue annoncée.
+  const langue = /(?:^|-)lng-(de|en|es|it|ar)(?:-|$)/.exec(tid || '')?.[1] || null
+  return ['langues', 'p1-langues'].includes(sid) ? <Languages key={tid || 'hub'} langueInitiale={langue} /> : children
 }
 
 // Maths : le jeu est imposé. Ouvrir la matière ou un chapitre de maths mène directement à la prochaine mission

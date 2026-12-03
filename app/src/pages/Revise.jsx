@@ -15,6 +15,7 @@ import { subjectsForTrack } from '../data/tracks.js'
 import AudioReview from '../components/AudioReview.jsx'
 import { encodeDeck, decodeDeck } from '../deckShare.js'
 import { useT } from '../i18n.js'
+import { readPosition } from '../data/readingPosition.js'
 
 // Sans filière (élève déconnecté), retour à l'accueil. Le test se fait ici, avant
 // tout hook de la page : React exige les mêmes hooks à chaque affichage, sinon la
@@ -72,7 +73,11 @@ function RevisePage() {
     setImportCode(''); setImportMsg(`✅ ${deck.title} (${deck.cards.length} ${t('cardsCount')})`)
   }
 
-  if (pathMode) return <RevisionPath key={`${state.account?.id || 'trial'}:${state.track.level}:${state.track.specialty || ''}`} mode={pathMode} subjects={subjects} onBack={()=>setPathMode(null)} />
+  // Matière présélectionnée : celle du thème le plus à reprendre, sinon la dernière lue, sinon la première de la filière.
+  const matiereParDefaut = [first?.subjectId, readPosition(state.account?.id)?.subjectId].find((id) => id && subjects.some((s) => s.id === id)) || subjects[0]?.id || ''
+  const aDesErreurs = (state.erreurs || []).length > 0
+
+  if (pathMode) return <RevisionPath key={`${state.account?.id || 'trial'}:${state.track.level}:${state.track.specialty || ''}`} mode={pathMode} subjects={subjects} matiereParDefaut={matiereParDefaut} onBack={()=>setPathMode(null)} />
 
   return (
     <div className="revision-page animate-lux space-y-9">
@@ -87,7 +92,7 @@ function RevisePage() {
         <div className="revision-methods">
           {[{ id: '01', title: m.guided, help: m.guidedHelp, action: m.guidedAction, mode: 'follow', type: 'path' }, { id: '02', title: m.errorMode, help: m.errorHelp, action: m.errorAction, mode: 'errors', type: 'notes' }, { id: '03', title: m.cardsMode, help: m.cardsHelp, action: m.cardsAction, mode: 'acquired', type: 'cards' }].map(item => <article className={`revision-method revision-method-${item.type}`} key={item.id}>
             <div className="revision-preview" aria-hidden="true"><span className="revision-preview-number">{item.id}</span><div className="revision-paper"><span>RÉVIZSTMG</span><div className="revision-paper-rule" /><strong>{item.title}</strong><div className="revision-paper-lines" />{item.type === 'notes' && <i>✓ &nbsp; ✓ &nbsp; ✓</i>}</div>{item.type === 'cards' && <div className="revision-paper-back" />}</div>
-            <div className="revision-method-body"><h3 className="font-display">{item.title}</h3><p>{item.help}</p><button type="button" onClick={()=>setPathMode(item.mode)} className="revision-method-action">{item.action}<span aria-hidden>↗</span></button></div>
+            <div className="revision-method-body"><h3 className="font-display">{item.title}</h3><p>{item.help}</p>{item.mode === 'errors' && !aDesErreurs ? <p className="revision-method-vide text-sm font-semibold">{m.noErrors}</p> : <button type="button" onClick={()=>setPathMode(item.mode)} className="revision-method-action">{item.action}<span aria-hidden>↗</span></button>}</div>
           </article>)}
         </div>
       </section>

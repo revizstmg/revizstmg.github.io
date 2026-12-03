@@ -11,6 +11,7 @@ for(const [sid,track] of [['langues',{level:'terminale-stmg',specialty:'gestion-
   await expect(page.getByRole('button',{name:/Arabe/})).toHaveAttribute('aria-pressed','true')
   for(const [lang,name] of [['en','Anglais'],['es','Espagnol'],['it','Italien'],['de','Allemand'],['ar','Arabe']]) {
    await page.getByRole('button',{name:new RegExp(name)}).click()
+   await page.locator('.language-guide-details').evaluate(e=>{e.open=true})
    const open=page.getByRole('link',{name:/Ouvrir le guide PDF/})
    await expect(open).toHaveAttribute('href',new RegExp(`guide-${lang}.*pdf`))
    const pdf=await page.request.get(await open.getAttribute('href'))
@@ -41,6 +42,8 @@ for(const [sid,track] of [['langues',{level:'terminale-stmg',specialty:'gestion-
   await expect(page.locator('.language-video-list a')).toHaveCount(catalogue.find(g=>g.id==='en').videos.length)
   await page.goto(`./#/subject/${sid}/theme/lng-ar-gram/chapter/0`)
   await expect(page.getByRole('heading',{name:'Ose prendre la parole.'})).toBeVisible()
+  // L'ancienne adresse d'un cours de langue ouvre le hub sur la langue annoncée (ici l'arabe).
+  await expect(page.getByRole('button',{name:/Arabe/})).toHaveAttribute('aria-pressed','true')
   await expect(page.locator('.reader')).toHaveCount(0)
   await page.goto('./#/revision')
   await page.getByRole('button',{name:'Commencer la séance',exact:true}).click()
