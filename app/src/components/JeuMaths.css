@@ -157,3 +157,14 @@
 .jm-scene .jm-puces { width: 100%; }
 
 .jm-bandeau { margin: .7rem 1rem 0; padding: .45rem .8rem; border-radius: .9rem; font-size: .8rem; line-height: 1.35; border: 2px solid var(--jm-bord); background: color-mix(in srgb, var(--jm-carte) 90%, var(--jm-accent) 10%); }
+
+/* Réviser : une carte par notion, un exercice à la fois (pas de carte dans une carte) */
+.jm-exo { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.jm-exo-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.jm-exo-nav .jm-bouton-secondaire { justify-content: center; text-align: center; min-height: 2.75rem; }
+.jm-exo-nav .jm-bouton-secondaire:disabled { opacity: .45; }
+.jm-exo-compteur { grid-column: 1 / -1; order: -1; text-align: center; font-weight: 800; font-variant-numeric: lining-nums tabular-nums; }
+/* Zone de réponse : le texte d'aide reste lisible à 320 px */
+.jm-saisie { padding-inline: .8rem; }
+.jm-saisie::placeholder { font-size: .9rem; font-weight: 500; opacity: .75; }
+.jm-scene, .jm-exo { overflow-wrap: anywhere; }

@@ -17,6 +17,17 @@ const nbf = (n, d = 6) => (Number.isFinite(n) ? n.toLocaleString('fr-FR', { maxi
 const brut = (txt, v) => String(txt).replace(/\{(\w+)\}/g, (m, k) => (k in v ? `(${Number(v[k].toFixed(9))})` : m))
 const texte = (txt, v) => String(txt ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in v ? nbf(v[k]) : k === 'nom' ? 'ta boutique' : m))
 
+// Un indice ne doit pas donner la réponse : si, une fois les valeurs du tirage écrites, l'indice contient la réponse (racines déjà isolées, équation déjà posée,
+// calcul presque fait…), on garde la méthode mais avec les lettres du modèle à la place des valeurs (x − p = 0 ou x − q = 0).
+const nombresDe = (t) => (String(t).match(/\d+(?:[\u00a0\u202f]\d{3})*(?:[.,]\d+)?/g) || []).map((x) => Number(x.replace(/[\u00a0\u202f]/g, '').replace(',', '.')))
+export function indiceSobre(modele, w, reponse) {
+  const complet = texte(modele.indice, w)
+  if (!/\{\w+\}/.test(String(modele.indice ?? ''))) return complet
+  const r = Math.abs(reponse)
+  if (!nombresDe(complet).some((x) => Math.abs(x - r) < 1e-9)) return complet
+  return String(modele.indice).replace(/\{(\w+)\}/g, (m, k) => (k === 'r' ? 'le résultat' : k === 'nom' ? 'ta boutique' : k))
+}
+
 function tirer(spec, v, rnd) {
   if (Array.isArray(spec)) return spec[Math.floor(rnd() * spec.length)]
   if (typeof spec === 'string') return evalExpr(brut(spec, v))
@@ -49,7 +60,7 @@ export function instancier(m, perso, rnd = Math.random) {
       type: 'saisie', perso, gain: 0, entrainement: true,
       question: texte(m.question, w), reponse: r, verif: brut(m.reponse, v), unite: m.unite, aide: m.aide,
       tolerance: m.tolerance ?? 0.5 * 10 ** -d + 1e-9,
-      indice: texte(m.indice, w), explication: texte(m.explication, w),
+      indice: indiceSobre(m, w, r), explication: texte(m.explication, w),
     }
   }
   return null
@@ -70,8 +81,9 @@ export function serie(chapitre, ids, perso, { parNotion = 4, max = 12, rnd = Mat
 }
 
 // Fiche d'exercices d'un chapitre : les exercices écrits à la main s'il y en a, sinon des exercices tirés des modèles.
-export function exercicesFiche(chapitre, perso, rnd = Math.random) {
-  if (chapitre.exercices?.length) return chapitre.exercices
+// `neutre` (fiche ouverte depuis le mode Réviser) : seulement des exercices de maths à chiffres tirés au hasard, sans le monde de l'entreprise.
+export function exercicesFiche(chapitre, perso, rnd = Math.random, { neutre = false } = {}) {
+  if (!neutre && chapitre.exercices?.length) return chapitre.exercices
   const out = []
   for (const n of chapitre.notions || []) {
     for (const m of (n.modeles || []).slice(0, 3)) {

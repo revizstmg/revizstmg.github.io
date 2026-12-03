@@ -1,6 +1,6 @@
 import './JeuMaths.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
 import { CHAPITRES, partieDe } from '../data/jeuChapitres.js'
 import { serie, OBJECTIF_NOTION, primeNotion, cleNotion, questionNotion } from '../data/jeuModeles.js'
@@ -86,7 +86,7 @@ function FicheAide({ fiche, mis, onFermer }) {
   )
 }
 
-function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, sansArgent = false, sobre = false }) {
+function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, sansArgent = false, sobre = false, compteNotion = false }) {
   const [deja] = useState(dejaProp) // gain déjà encaissé à une partie précédente : on ne le paie qu'une fois
   const plus = (n) => (sansArgent ? '' : deja ? ' (déjà encaissé)' : n > 0 ? ` +${euros(n)}` : '')
   const [choisi, setChoisi] = useState(null)
@@ -129,6 +129,7 @@ function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, san
           <div role="status" className="jm-retour">
             {choisi === bonne && <Confettis />}
             <p><b>{choisi === bonne ? `Bien joué !${plus(scene.gain)}` : 'Pas tout à fait.'}</b></p>
+            {choisi !== bonne && compteNotion && scene.aide && <p className="mt-1">Cette réponse ne compte pas pour la notion : il faut juste du premier coup.</p>}
             <p className="mt-1"><Gras texte={scene.cartes[choisi].retour} /></p>
             {choisi !== bonne && <p className="mt-1">La bonne réponse : <b>{scene.cartes[bonne].t}</b>. <Gras texte={scene.cartes[bonne].retour} /></p>}
             <button type="button" className="jm-bouton" onClick={() => onFini(choisi === bonne ? 1 : 0)}>Suite ▸</button>
@@ -166,7 +167,7 @@ function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, san
         <>
           <div className="flex items-stretch gap-2">
             <input value={saisie} onChange={(e) => setSaisie(e.target.value)} disabled={!!resultat} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-              inputMode="text" enterKeyHint="done" aria-label="Ta réponse (tu peux écrire un calcul)" placeholder="Ta réponse ou ton calcul" className="jm-saisie" data-etat={resultat === 'bon' ? 'bon' : resultat === 'revele' ? 'faux' : undefined} />
+              inputMode="text" enterKeyHint="done" aria-label="Ta réponse (tu peux écrire un calcul)" placeholder="Ta réponse ou calcul" className="jm-saisie" data-etat={resultat === 'bon' ? 'bon' : resultat === 'revele' ? 'faux' : undefined} />
             {scene.unite && <span className="jm-unite" aria-hidden>{scene.unite}</span>}
           </div>
           <p className="jm-calcul" aria-live="polite">{valeur === null ? (saisie.trim() ? 'Calcul incomplet…' : 'Tu peux écrire un calcul, par ex. 92000/80000') : `= ${nb(valeur, 4)}`}</p>
@@ -184,6 +185,7 @@ function Scene({ scene, nom, onFini, onGain, onAide, deja: dejaProp = false, san
         <div role="status" className="jm-retour">
           {resultat === 'bon' && <Confettis />}
           <p><b>{resultat === 'bon' ? `Bien joué !${plus(essai === 0 ? scene.gain : Math.round(scene.gain / 2))}` : `La réponse était ${nb(scene.reponse, 4)}${scene.unite ? ` ${scene.unite}` : ''}.`}</b></p>
+          {essai > 0 && compteNotion && scene.aide && <p className="mt-1">Cette réponse ne compte pas pour la notion : il faut juste du premier coup.</p>}
           <p className="mt-1"><Gras texte={scene.explication} /></p>
           <button type="button" className="jm-bouton" onClick={() => onFini(resultat === 'bon' ? (essai === 0 ? 1 : 0.5) : 0)}>Suite ▸</button>
         </div>
@@ -272,7 +274,7 @@ function Serie({ questions, mission, jeu, tid, partie, store, onEncore, onAutres
         <Entete jeu={jeu} titre="Entraînement" />
         <div className="jm-scene text-center">
           <p className="text-5xl" aria-hidden>{bons === questions.length ? '🌟' : bons >= questions.length / 2 ? '👍' : '💪'}</p>
-          <h1 className="jm-question">Entraînement : {bons} sur {questions.length}</h1>
+          <h1 className="jm-question">Entraînement : {bons} sur {questions.length} du premier coup</h1>
           <p className="text-sm">{bons === questions.length ? 'Sans faute ! Tu maîtrises ces notions.' : 'Encore une série avec d’autres chiffres, ou choisis d’autres notions.'}</p>
           <div className="flex flex-wrap justify-center gap-2">
             <button type="button" className="jm-bouton" onClick={onEncore} data-encore>🔁 Encore des questions</button>
@@ -288,7 +290,7 @@ function Serie({ questions, mission, jeu, tid, partie, store, onEncore, onAutres
     <div data-no-translate lang="fr" className="jm" data-jeu-serie>
       <Entete jeu={jeu} titre="Entraînement" progression={k / questions.length} onAide={() => setAide(questions[k].aide || '')} />
       <p className="jm-chrono">Entraînement · question {k + 1} sur {questions.length}</p>
-      <Scene key={k} scene={questions[k]} nom={jeu.nom} sobre onGain={() => {}} onFini={(sc) => { if (sc > 0) { setBons((b) => b + 1); store?.addXp?.(1); onBonne?.(questions[k].aide) } setK(k + 1) }} onAide={(id) => setAide(id || '')} />
+      <Scene key={k} scene={questions[k]} nom={jeu.nom} sobre compteNotion onGain={() => {}} onFini={(sc) => { if (sc >= 1) { setBons((b) => b + 1); store?.addXp?.(1); onBonne?.(questions[k].aide) } setK(k + 1) }} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )
@@ -338,12 +340,17 @@ function Validation({ jeu, mission, tranche, tid, partie, store, compter, flash,
         <p className="jm-chrono">Pour valider une notion : {OBJECTIF_NOTION} bonnes réponses. L’argent arrive à la validation.</p>
         {puces}
       </div>
-      <Scene key={tour} scene={question} nom={jeu.nom} sansArgent sobre onGain={() => {}} onFini={(sc) => { if (sc > 0) { compter(notion.id); store?.addXp?.(1) } setTour((t) => t + 1) }} onAide={(id) => setAide(id || '')} />
+      <Scene key={tour} scene={question} nom={jeu.nom} sansArgent sobre compteNotion onGain={() => {}} onFini={(sc) => { if (sc >= 1) { compter(notion.id); store?.addXp?.(1) } setTour((t) => t + 1) }} onAide={(id) => setAide(id || '')} />
       <div className="jm-scene !mt-3"><button type="button" className="jm-bouton-secondaire" onClick={onBilan}>Continuer plus tard ◂</button></div>
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )
 }
+
+// Les écrans qui ont leur propre entrée dans l'historique : le bouton « retour » du navigateur revient à l'écran précédent du chapitre, pas à la carte.
+const ECRANS_HISTORIQUE = ['bilan', 'revoir', 'serie', 'validation', 'revision', 'defi', 'echec', 'jeu']
+// Sous ce seuil de points (30 % : le niveau d'un tirage au sort sur des cartes, ou de réponses presque toutes fausses), le chapitre n'est pas marqué terminé.
+export const SEUIL_REUSSITE = 0.3
 
 export default function JeuMaths({ tid, retour, partie }) {
   const mission = JEUX[tid]
@@ -352,8 +359,16 @@ export default function JeuMaths({ tid, retour, partie }) {
   const scenes = useMemo(() => (tranche ? (tranche.scenes || (mission?.scenes || []).slice(tranche.debut, tranche.fin)) : mission?.scenes || []), [mission, tranche])
   const store = useStoreOptional()
   const compte = store?.state?.account?.id || null
+  const loc = useLocation()
+  const nav = useNavigate()
+  // Reprise : la scène courante d'un chapitre en cours est mémorisée (par compte, thème et chapitre) et retrouvée après un rechargement.
+  const cleReprise = `stmg_jeu_maths_reprise:${compte || 'anon'}:${tid}:${partie ?? 't'}`
+  const lireReprise = () => { try { const r = JSON.parse(localStorage.getItem(cleReprise) || 'null'); return r && Number.isInteger(r.i) && r.i >= 0 ? r : null } catch { return null } }
+  const ecrireReprise = (r) => { try { if (r) localStorage.setItem(cleReprise, JSON.stringify(r)); else localStorage.removeItem(cleReprise) } catch { /* stockage indisponible */ } }
+  const [reprise0] = useState(lireReprise)
   const [jeu, setJeu] = useState(() => chargerJeu(compte))
-  const [i, setI] = useState(0)
+  const [i, setI] = useState(reprise0?.i ?? 0)
+  const ptsRef = useRef(reprise0?.pts || 0) // points obtenus (1 du premier coup, 0,5 au second essai, 0 sinon) : sert au seuil de réussite
   // Déjà joué (ce chapitre, ou ce thème en entier) : pas de nouvelle conversation, juste les exercices.
   const [dejaVu, setDejaVu] = useState(() => {
     const j = chargerJeu(compte)
@@ -363,7 +378,20 @@ export default function JeuMaths({ tid, retour, partie }) {
     const j = chargerJeu(compte)
     return !!j.missions?.[tid]?.fini || (tranche ? (CHAPITRES[tid] || []).some((_, k) => j.chapitres?.[cleNotion(tid, k)]?.fini) : false)
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-  const [ecran, setEcran] = useState(() => (chargerJeu(compte).nom ? (dejaVu || themeVu ? 'jeu' : tranche ? 'metier' : 'episode') : 'nom'))
+  const chapitreFini = (j) => (tranche ? !!j.chapitres?.[cleNotion(tid, partie)]?.fini : !!j.missions?.[tid]?.fini)
+  // Écran sans historique : chapitre en cours → la scène mémorisée ; chapitre déjà joué → le bilan (valider, revoir, rejouer, fiche) ; sinon l'ouverture habituelle.
+  const ecranParDefaut = () => {
+    const j = chargerJeu(compte)
+    if (!j.nom) return 'nom'
+    if (chapitreFini(j)) return 'bilan'
+    if (lireReprise()) return 'jeu'
+    return dejaVu || themeVu ? 'jeu' : tranche ? 'metier' : 'episode'
+  }
+  const [ecran, setEcran] = useState(() => {
+    const e = loc.state?.jmEcran === 'serie' ? 'revoir' : loc.state?.jmEcran // les questions d'une série ne survivent pas à un rechargement
+    if (chargerJeu(compte).nom && ECRANS_HISTORIQUE.includes(e)) return e
+    return ecranParDefaut()
+  })
   const [aide, setAide] = useState(null) // null = fermée ; '' ou id = ouverte
   const [nomSaisi, setNomSaisi] = useState('')
   const [gains, setGains] = useState({ gagne: 0, max: 0, flash: null })
@@ -374,6 +402,7 @@ export default function JeuMaths({ tid, retour, partie }) {
   const [questionsSerie, setQuestionsSerie] = useState([])
   const [flashNotion, setFlashNotion] = useState(null)
   const [courante, setCourante] = useState(null) // question de validation en cours
+  const premierRendu = useRef(true)
   const mesMatieres = subjectsForTrack(store?.state?.track).map((x) => x.id)
   const liste = (() => { const l = episodesPour(mesMatieres, getChapter); return l.some((e) => e.tid === tid) ? l : EPISODES })()
   const numero = liste.findIndex((e) => e.tid === tid)
@@ -384,12 +413,23 @@ export default function JeuMaths({ tid, retour, partie }) {
   // Les scènes jouées : toutes la première fois, seulement les exercices ensuite (l'indice d'origine sert aux clés de gains)
   const scenesJeu = useMemo(() => scenes.map((s, k) => ({ ...s, _i: k })).filter((s) => !dejaVu || s.type !== 'dialogue'), [scenes, dejaVu])
   const total = scenesJeu.length
+  const nbQuestions = scenesJeu.filter((x) => x.type !== 'dialogue').length
   const avecNotions = !!tranche?.notions?.length // chapitre complet : l'argent se gagne en validant les notions
   const cleN = tranche ? cleNotion(tid, partie) : ''
   const comptes = jeu.notions?.[cleN] || {}
   const maxGains = useMemo(() => scenes.reduce((a, sc) => a + (sc.gain || 0), 0), [scenes])
   // Chaque nouvel écran (scène, bilan, fiche…) s'ouvre en haut de page
   useEffect(() => { window.scrollTo(0, 0) }, [ecran, i])
+  // Retour / avancer du navigateur : on retrouve l'écran de l'entrée d'historique (bilan, revoir, validation…), sinon l'écran par défaut.
+  useEffect(() => {
+    if (premierRendu.current) { premierRendu.current = false; return }
+    const e = loc.state?.jmEcran
+    setEcran(ECRANS_HISTORIQUE.includes(e) ? e : ecranParDefaut())
+  }, [loc.key, loc.state]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Chapitre en cours (première partie, pas un rejeu) : on mémorise la scène pour la retrouver après un rechargement.
+  useEffect(() => {
+    if (ecran === 'jeu' && !chapitreFini(jeuRef.current)) ecrireReprise({ i, perf, pts: ptsRef.current, ratees })
+  }, [ecran, i]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!flashNotion) return undefined
     const t = setTimeout(() => setFlashNotion(null), 5000)
@@ -443,13 +483,28 @@ export default function JeuMaths({ tid, retour, partie }) {
     if (toutes && jeuRef.current.chapitres?.[cle]?.fini) validerChapitre(notionsMaj)
     else maj({ notions: notionsMaj })
   }
+  // Changer d'écran : les écrans de travail ont leur entrée d'historique (retour du navigateur = écran précédent du chapitre).
+  const aller = (e, { remplace = false } = {}) => {
+    setEcran(e)
+    if (ECRANS_HISTORIQUE.includes(e)) nav(`${loc.pathname}${loc.search}`, { state: { jmEcran: e }, replace: remplace })
+  }
+  const ecranRetour = () => (chapitreFini(jeuRef.current) ? 'bilan' : 'echec')
+  const etoilesDe = (p) => (p >= 0.85 ? 3 : p >= 0.6 ? 2 : 1)
   const fini = (score = 1) => {
     const sc = scenesJeu[i]
-    if (sc && sc.type !== 'dialogue' && score < 1 && sc.aide) setRatees((r) => (r.includes(sc.aide) ? r : [...r, sc.aide]))
-    if (sc && sc.type !== 'dialogue' && score > 0 && sc.aide) compter(sc.aide)
+    const estQuestion = !!sc && sc.type !== 'dialogue'
+    if (estQuestion) ptsRef.current += score
+    // une notion ne compte que pour une réponse juste du premier coup (score 1), partout : scènes guidées, séries « revoir », validation
+    if (estQuestion && score < 1 && sc.aide) setRatees((r) => (r.includes(sc.aide) ? r : [...r, sc.aide]))
+    if (estQuestion && score >= 1 && sc.aide) compter(sc.aide)
     if (i + 1 >= total) {
+      if (nbQuestions && ptsRef.current / nbQuestions < SEUIL_REUSSITE) { // presque tout faux : pas de chapitre terminé, pas d'étoile
+        ecrireReprise(null)
+        aller('echec', { remplace: true })
+        return
+      }
       const part = maxGains ? perf / maxGains : 0
-      const etoiles = part >= 0.85 ? 3 : part >= 0.6 ? 2 : 1
+      const etoiles = etoilesDe(part)
       const m = jeuRef.current.missions[tid]
       const hist = (cle) => [...jeuRef.current.historique.filter((h) => h.tid !== cle), { tid: cle, caisse: jeuRef.current.caisse }]
       if (tranche) {
@@ -468,11 +523,12 @@ export default function JeuMaths({ tid, retour, partie }) {
         maj({ missions: { ...jeuRef.current.missions, [tid]: { fini: true, etoiles: Math.max(etoiles, m?.etoiles || 0) } }, badges: mission.metier?.badge ? { ...jeuRef.current.badges, [tid]: mission.metier.badge } : jeuRef.current.badges, historique: hist(tid) })
       }
       setDejaVu(true) // la situation est faite : en rejouant, on ne refait que les exercices
-      setEcran('bilan')
+      ecrireReprise(null)
+      aller('bilan', { remplace: true })
     } else setI(i + 1)
   }
-  const recommencer = () => { setI(0); setPerf(0); setRatees([]); setGains({ gagne: 0, flash: null }); setEcran('jeu') }
-  const lancerSerie = (ids) => { setQuestionsSerie(serie(tranche, ids, mission.metier?.perso || 'lea')); setEcran('serie') }
+  const recommencer = () => { ptsRef.current = 0; setI(0); setPerf(0); setRatees([]); setGains({ gagne: 0, flash: null }); aller('jeu') }
+  const lancerSerie = (ids) => { setQuestionsSerie(serie(tranche, ids, mission.metier?.perso || 'lea')); aller('serie') }
 
   if (ecran === 'nom') {
     return (
@@ -506,7 +562,7 @@ export default function JeuMaths({ tid, retour, partie }) {
   }
 
   if (ecran === 'defi') {
-    return <Defi mission={mission} scenes={scenes} jeu={jeu} maj={maj} jeuRef={jeuRef} tid={tid} store={store} retour={retour} onFin={() => setEcran('bilan')} />
+    return <Defi mission={mission} scenes={scenes} jeu={jeu} maj={maj} jeuRef={jeuRef} tid={tid} store={store} retour={retour} onFin={() => aller('bilan')} />
   }
 
   if ((ecran === 'metier' || ecran === 'episode') && mission.metier) {
@@ -556,7 +612,7 @@ export default function JeuMaths({ tid, retour, partie }) {
           </ul>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="jm-bouton" disabled={!choixNotions.length} onClick={() => lancerSerie(choixNotions)} data-lancer-serie>Lancer les questions ▸</button>
-            <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('bilan')}>◂ Retour au bilan</button>
+            <button type="button" className="jm-bouton-secondaire" onClick={() => aller('bilan')}>◂ Retour au bilan</button>
           </div>
         </div>
       </div>
@@ -564,12 +620,12 @@ export default function JeuMaths({ tid, retour, partie }) {
   }
 
   if (ecran === 'validation' && avecNotions) {
-    return <Validation jeu={jeu} mission={mission} tranche={tranche} tid={tid} partie={partie} store={store} compter={compter} flash={flashNotion} suivant={chapitreSuivant} onBilan={() => setEcran('bilan')} />
+    return <Validation jeu={jeu} mission={mission} tranche={tranche} tid={tid} partie={partie} store={store} compter={compter} flash={flashNotion} suivant={chapitreSuivant} onBilan={() => aller('bilan')} />
   }
 
   if (ecran === 'serie' && tranche) {
     return <Serie key={questionsSerie.map((q) => q.question).join('|')} questions={questionsSerie} mission={mission} jeu={jeu} tid={tid} partie={partie} store={store}
-      onEncore={() => lancerSerie(choixNotions)} onAutres={() => setEcran('revoir')} onBilan={() => setEcran('bilan')} onBonne={compter} />
+      onEncore={() => lancerSerie(choixNotions)} onAutres={() => aller('revoir')} onBilan={() => aller('bilan')} onBonne={compter} />
   }
 
   if (ecran === 'revision') {
@@ -591,17 +647,38 @@ export default function JeuMaths({ tid, retour, partie }) {
               {a.lignes.map((l, k) => <p key={k} className="mt-1 text-sm"><Gras texte={l} /></p>)}
             </section>
           ))}
-          <div className="flex flex-wrap gap-2"><button type="button" className="jm-bouton" onClick={() => setEcran('bilan')}>◂ Retour</button>{retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}</div>
+          <div className="flex flex-wrap gap-2"><button type="button" className="jm-bouton" onClick={() => aller(ecranRetour())}>◂ Retour</button>{retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}</div>
+        </div>
+      </div>
+    )
+  }
+
+  if (ecran === 'echec') {
+    return (
+      <div data-no-translate lang="fr" className="jm" data-echec>
+        <Entete jeu={jeu} titre="Pas encore" />
+        <div className="jm-scene text-center">
+          <p className="text-5xl" aria-hidden>💪</p>
+          <h1 className="jm-question">Pas encore</h1>
+          <p className="text-sm font-semibold">Pas encore : relis la fiche et réessaie.</p>
+          <p className="text-sm">Il faut au moins 30 % des points ({nbQuestions} questions, 1 point du premier coup, un demi-point au second essai) pour terminer le chapitre : celui-ci n’est pas marqué terminé et ne rapporte pas d’étoile.</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <button type="button" className="jm-bouton" onClick={recommencer} data-recommencer>Recommencer</button>
+            <button type="button" className="jm-bouton-secondaire" onClick={() => aller('revision')}>📝 Ma fiche de révision</button>
+            {chapitreFini(jeuRef.current) && <button type="button" className="jm-bouton-secondaire" onClick={() => aller('bilan')}>◂ Retour au bilan</button>}
+            {retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}
+          </div>
         </div>
       </div>
     )
   }
 
   if (ecran === 'bilan') {
-    const part = maxGains ? perf / maxGains : 0
-    const etoiles = part >= 0.85 ? 3 : part >= 0.6 ? 2 : 1
+    // Ouvert directement (chapitre déjà joué) : on affiche les étoiles gagnées, pas celles d'une partie qui n'a pas eu lieu
+    const enregistrees = tranche ? jeu.chapitres?.[cleN]?.etoiles : jeu.missions?.[tid]?.etoiles
+    const etoiles = perf > 0 || !enregistrees ? etoilesDe(maxGains ? perf / maxGains : 0) : enregistrees
     return (
-      <div data-no-translate lang="fr" className="jm">
+      <div data-no-translate lang="fr" className="jm" data-bilan>
         <Entete jeu={jeu} titre="Bilan" />
         <div className="jm-scene text-center">
           <p className="text-5xl" aria-hidden>{'⭐'.repeat(etoiles)}</p>
@@ -624,7 +701,7 @@ export default function JeuMaths({ tid, retour, partie }) {
             </div>
           )}
           {flashNotion && <p role="status" className="jm-montee">✔ Notion validée : {flashNotion.titre}{flashNotion.prime ? ` · +${euros(flashNotion.prime)}` : ''}</p>}
-          <p className="text-sm">{avecNotions ? <>Tu as gagné <b>{euros(gains.gagne)}</b> avec tes notions validées.</> : <>Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles.</>} Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
+          <p className="text-sm">{avecNotions ? (gains.gagne > 0 ? <>Tu as gagné <b>{euros(gains.gagne)}</b> avec tes notions validées. </> : null) : (perf > 0 ? <>Tu as gagné <b>{euros(gains.gagne)}</b> sur {euros(maxGains)} possibles. </> : null)}Ta caisse : <b>{euros(jeu.caisse)}</b> · niveau « {NIVEAUX[niveauDe(jeu.gagne)]} ».</p>
           <BoutiqueSvg niveau={niveauDe(jeu.gagne)} emoji="🍱" />
           <CourbeCaisse points={[CAISSE_DEPART, ...jeu.historique.map((h) => h.caisse)]} />
           {chapitreSuivant && (
@@ -636,11 +713,11 @@ export default function JeuMaths({ tid, retour, partie }) {
           <div className="flex flex-wrap justify-center gap-2">
             {chapitreSuivant && <Link to={`/jeu-maths/${tid}/${partie + 1}`} className="jm-bouton" data-prochain-chapitre>Chapitre suivant ▸</Link>}
             {!chapitreSuivant && suivant && JEUX[suivant.tid] && <Link to={`/jeu-maths/${suivant.tid}`} className="jm-bouton" data-prochain>Autre problème ▸</Link>}
-            {avecNotions && tranche.notions.some((n) => (comptes[n.id] || 0) < OBJECTIF_NOTION) && <button type="button" className="jm-bouton" onClick={() => setEcran('validation')} data-valider>✅ Valider mes notions</button>}
-            {avecNotions && <button type="button" className="jm-bouton-secondaire" onClick={() => { setChoixNotions(ratees); setEcran('revoir') }} data-revoir>🔁 Revoir certaines notions</button>}
+            {avecNotions && tranche.notions.some((n) => (comptes[n.id] || 0) < OBJECTIF_NOTION) && <button type="button" className="jm-bouton" onClick={() => aller('validation')} data-valider>✅ Valider mes notions</button>}
+            {avecNotions && <button type="button" className="jm-bouton-secondaire" onClick={() => { setChoixNotions(ratees); aller('revoir') }} data-revoir>🔁 Revoir certaines notions</button>}
             {tranche && <Link to={`/jeu-maths/${tid}/${partie}/fiche`} className="jm-bouton-secondaire" data-fiche>📄 Fiche d’exercices (PDF)</Link>}
-            <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('defi')}>⚡ Défi 3 minutes</button>
-            <button type="button" className="jm-bouton-secondaire" onClick={() => setEcran('revision')}>📝 Ma fiche de révision</button>
+            <button type="button" className="jm-bouton-secondaire" onClick={() => aller('defi')}>⚡ Défi 3 minutes</button>
+            <button type="button" className="jm-bouton-secondaire" onClick={() => aller('revision')}>📝 Ma fiche de révision</button>
             <button type="button" className="jm-bouton-secondaire" onClick={recommencer}>Rejouer</button>
             {retour && <Link to={retour} className="jm-bouton-secondaire">Mon entreprise</Link>}
           </div>
@@ -656,7 +733,7 @@ export default function JeuMaths({ tid, retour, partie }) {
       {tranche && <p className="jm-bandeau"><b>{tranche.titre}</b> · Problème : {tranche.probleme}</p>}
       {montee !== null && <p role="status" className="jm-montee">🎉 Niveau {montee + 1} : {NIVEAUX[montee]} !</p>}
       {gains.flash && <p key={gains.flash.k} className="jm-flash" aria-hidden>+{euros(gains.flash.n)}</p>}
-      <Scene key={i} scene={scene} nom={jeu.nom} sobre={dejaVu} onFini={fini} onGain={(n) => gain(n, cleScene(scene._i))} deja={!!jeu.payes?.[cleScene(scene._i)]} sansArgent={avecNotions} onAide={(id) => setAide(id || '')} />
+      <Scene key={i} scene={scene} nom={jeu.nom} sobre={dejaVu} compteNotion={avecNotions} onFini={fini} onGain={(n) => gain(n, cleScene(scene._i))} deja={!!jeu.payes?.[cleScene(scene._i)]} sansArgent={avecNotions} onAide={(id) => setAide(id || '')} />
       {aide !== null && <FicheAide fiche={mission.fiche} mis={aide} onFermer={() => setAide(null)} />}
     </div>
   )

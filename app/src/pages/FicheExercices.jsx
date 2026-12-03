@@ -12,31 +12,34 @@ import '../components/JeuMaths.css'
 // Tout est en français (cours de maths) : data-no-translate.
 const NIV = { 1: 'Pour démarrer', 2: 'Pour s’entraîner', 3: 'Pour aller plus loin' }
 
-export default function FicheExercices({ tid, partie }) {
+// `reviser` : fiche ouverte depuis le mode Réviser → même mode au retour, énoncés de maths neutres (ni métier, ni entreprise).
+export default function FicheExercices({ tid, partie, reviser = false }) {
   const mission = JEUX[tid]
   const { state } = useStore()
   const boutique = chargerJeu(state.account?.id || null).nom || 'ta boutique'
   const chap = partieDe(tid, partie)
   const [tirage, setTirage] = useState(0)
-  const exos = useMemo(() => (chap ? exercicesFiche(chap, mission?.metier?.perso || 'lea') : []), [chap, mission, tirage]) // eslint-disable-line react-hooks/exhaustive-deps
+  const exos = useMemo(() => (chap ? exercicesFiche(chap, mission?.metier?.perso || 'lea', Math.random, { neutre: reviser }) : []), [chap, mission, tirage, reviser]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!mission || !chap) return null
   const theme = getChapter(tid)
   const perso = PERSOS[mission.metier?.perso]
   const groupes = [1, 2, 3].map((n) => ({ n, liste: exos.map((e, i) => ({ ...e, i })).filter((e) => (e.niveau || 1) === n) })).filter((g) => g.liste.length)
-  const generee = !chap.exercices?.length
+  const generee = reviser || !chap.exercices?.length
   return (
     <div data-no-translate lang="fr" className="jm jm-fiche-page">
       <div className="jm-fiche-outils no-print">
         <button type="button" className="jm-bouton" onClick={() => window.print()} data-imprimer>🖨️ Imprimer / Enregistrer en PDF</button>
         {generee && <button type="button" className="jm-bouton-secondaire" onClick={() => setTirage((t) => t + 1)}>🎲 Nouveaux chiffres</button>}
-        <Link to={`/jeu-maths/${tid}/${partie}`} className="jm-bouton-secondaire">◂ Retour au chapitre</Link>
+        <Link to={reviser ? `/maths-reviser/${tid}/${partie}` : `/jeu-maths/${tid}/${partie}`} className="jm-bouton-secondaire" data-retour-chapitre>◂ Retour au chapitre</Link>
       </div>
       <article className="jm-fiche">
         <header className="jm-fiche-entete">
           <p className="jm-fiche-theme">{theme?.name}</p>
           <h1>{chap.titre}</h1>
-          <p>Fiche d’exercices · problème de l’entreprise : <b>{chap.probleme}</b></p>
-          {perso && <p>{perso.nom}, {mission.metier.poste.toLowerCase()} : « {mission.metier.mission} »</p>}
+          {reviser
+            ? <p>Fiche d’exercices de maths</p>
+            : <p>Fiche d’exercices · problème de l’entreprise : <b>{chap.probleme}</b></p>}
+          {!reviser && perso && <p>{perso.nom}, {mission.metier.poste.toLowerCase()} : « {mission.metier.mission} »</p>}
           <p className="jm-fiche-nom">Nom : ______________________ &nbsp; Date : ____ / ____ / ________</p>
         </header>
         {groupes.map((g) => (

@@ -8,6 +8,7 @@ import { CHAPITRES } from '../data/jeuChapitres.js'
 import { instancier, OBJECTIF_NOTION, cleNotion } from '../data/jeuModeles.js'
 import { subjectsForTrack } from '../data/tracks.js'
 import Introuvable from './Introuvable.jsx'
+import FicheExercices from './FicheExercices.jsx'
 import '../components/JeuMaths.css'
 
 // Mode « Réviser » : les formules du chapitre et des exercices purement mathématiques (sans le monde de l'entreprise),
@@ -61,7 +62,7 @@ function ajouterBonne(jeu, tid, partie, notionId) {
 }
 
 // Un exercice : une question à chiffres au hasard, un bouton pour en changer les valeurs.
-function Exercice({ modele, numero, onBonne }) {
+function Exercice({ modele, numero, total, onBonne }) {
   const [tirage, setTirage] = useState(0)
   const q = useMemo(() => instancier(modele, 'lea'), [modele, tirage]) // eslint-disable-line react-hooks/exhaustive-deps
   const [saisie, setSaisie] = useState('')
@@ -76,12 +77,12 @@ function Exercice({ modele, numero, onBonne }) {
     if (reponseJuste(q, saisie)) { setEtat('bon'); if (essais === 0) onBonne() } else setEssais((x) => x + 1)
   }
   return (
-    <form data-no-translate lang="fr" className="jm-scene" onSubmit={valider} data-exercice>
-      <p className="text-sm font-bold opacity-80">Exercice {numero}</p>
+    <form data-no-translate lang="fr" className="jm-exo" onSubmit={valider} data-exercice>
+      <p className="text-sm font-bold opacity-80">Exercice {numero}/{total}</p>
       <p className="jm-question" style={{ textAlign: 'left' }}>{q.question}</p>
       <div className="flex items-stretch gap-2">
         <input value={saisie} onChange={(e) => setSaisie(e.target.value)} disabled={!!etat} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
-          aria-label={`Ta réponse à l’exercice ${numero} (tu peux écrire un calcul)`} placeholder="Ta réponse ou ton calcul" className="jm-saisie" data-etat={etat === 'bon' ? 'bon' : etat === 'revele' ? 'faux' : undefined} />
+          aria-label={`Ta réponse à l’exercice ${numero} (tu peux écrire un calcul)`} placeholder="Ta réponse ou calcul" className="jm-saisie" data-etat={etat === 'bon' ? 'bon' : etat === 'revele' ? 'faux' : undefined} />
         {q.unite && <span className="jm-unite" aria-hidden>{q.unite}</span>}
       </div>
       <p className="jm-calcul" aria-live="polite">{valeur === null ? (saisie.trim() ? 'Calcul incomplet…' : 'Tu peux écrire un calcul, par ex. 92000/80000') : `= ${nb(valeur)}`}</p>
@@ -102,6 +103,31 @@ function Exercice({ modele, numero, onBonne }) {
   )
 }
 
+// Une notion : sa fiche, puis un exercice à la fois (précédent / suivant). Les exercices restent montés : ce qu'on a écrit est conservé quand on change d'exercice.
+function Notion({ n, aide, c, onBonne }) {
+  const [k, setK] = useState(0)
+  const modeles = n.modeles || []
+  return (
+    <section data-no-translate lang="fr" className="jm-scene" data-notion={n.id}>
+      <h2 className="font-display text-xl font-semibold">{n.titre} <span className={c >= OBJECTIF_NOTION ? 'jm-puce jm-puce-ok' : 'jm-puce'}>{c >= OBJECTIF_NOTION ? '✔ ' : ''}{c}/{OBJECTIF_NOTION}</span></h2>
+      {aide && (
+        <div className="rounded-2xl border-2 border-teal-600 bg-teal-50 p-3 dark:bg-teal-950/30">
+          <p className="font-bold">📘 {aide.titre}</p>
+          {aide.lignes.map((l, i) => <p key={i} className="mt-1 text-sm leading-relaxed"><Gras texte={l} /></p>)}
+        </div>
+      )}
+      {modeles.map((m, i) => <div key={i} hidden={i !== k}><Exercice modele={m} numero={i + 1} total={modeles.length} onBonne={onBonne} /></div>)}
+      {modeles.length > 1 && (
+        <div className="jm-exo-nav" role="group" aria-label={`Exercices de la notion ${n.titre}`}>
+          <button type="button" className="jm-bouton-secondaire" disabled={k === 0} onClick={() => setK(k - 1)} data-exo-precedent>◂ Exercice précédent</button>
+          <span className="jm-exo-compteur" aria-live="polite" data-exo-compteur>{k + 1}/{modeles.length}</span>
+          <button type="button" className="jm-bouton-secondaire" disabled={k === modeles.length - 1} onClick={() => setK(k + 1)} data-exo-suivant>Exercice suivant ▸</button>
+        </div>
+      )}
+    </section>
+  )
+}
+
 function Chapitre({ tid, partie }) {
   const { state } = useStore()
   const compte = state.account?.id || null
@@ -116,24 +142,13 @@ function Chapitre({ tid, partie }) {
         <Link to={`/maths-reviser/${tid}`} className="jm-bouton-secondaire self-start">◂ Les chapitres</Link>
         <h1 className="jm-question">{chap.titre}</h1>
         <p className="text-center text-sm font-semibold">Retiens les formules, puis entraîne-toi : {OBJECTIF_NOTION} bonnes réponses du premier coup valident une notion.</p>
-        {(chap.notions || []).map((n) => {
-          const aide = mission.fiche.aide.find((a) => a.id === n.id)
-          const c = Math.min(comptes[n.id] || 0, OBJECTIF_NOTION)
-          return (
-            <section key={n.id} className="space-y-3" data-notion={n.id}>
-              <h2 className="font-display text-xl font-semibold">{n.titre} <span className={c >= OBJECTIF_NOTION ? 'jm-puce jm-puce-ok' : 'jm-puce'}>{c >= OBJECTIF_NOTION ? '✔ ' : ''}{c}/{OBJECTIF_NOTION}</span></h2>
-              {aide && (
-                <div className="rounded-2xl border-2 border-teal-600 bg-teal-50 p-3 dark:bg-teal-950/30">
-                  <p className="font-bold">📘 {aide.titre}</p>
-                  {aide.lignes.map((l, i) => <p key={i} className="mt-1 text-sm leading-relaxed"><Gras texte={l} /></p>)}
-                </div>
-              )}
-              {(n.modeles || []).map((m, i) => <Exercice key={i} modele={m} numero={i + 1} onBonne={() => compter(n.id)} />)}
-            </section>
-          )
-        })}
+      </div>
+      {(chap.notions || []).map((n) => (
+        <Notion key={n.id} n={n} aide={mission.fiche.aide.find((a) => a.id === n.id)} c={Math.min(comptes[n.id] || 0, OBJECTIF_NOTION)} onBonne={() => compter(n.id)} />
+      ))}
+      <div className="jm-scene">
         <div className="flex flex-wrap gap-2">
-          <Link to={`/jeu-maths/${tid}/${partie}/fiche`} className="jm-bouton-secondaire">📄 Fiche d’exercices (PDF)</Link>
+          <Link to={`/maths-reviser/${tid}/${partie}/fiche`} className="jm-bouton-secondaire" data-fiche-reviser>📄 Fiche d’exercices (PDF)</Link>
           <Link to={`/jeu-maths/${tid}/${partie}`} className="jm-bouton-secondaire">🏪 Jouer ce chapitre en format entreprise</Link>
         </div>
       </div>
@@ -142,7 +157,7 @@ function Chapitre({ tid, partie }) {
 }
 
 export default function RevisionMaths() {
-  const { tid, cidx } = useParams()
+  const { tid, cidx, sous } = useParams()
   const { state } = useStore()
   const nav = useNavigate()
   if (!state.track) return <Navigate to="/" replace />
@@ -150,8 +165,11 @@ export default function RevisionMaths() {
   if (cidx !== undefined) {
     const k = Number(cidx)
     if (!CHAPITRES[tid]?.[k]?.notions?.length) return <Introuvable />
+    if (sous === 'fiche') return <FicheExercices tid={tid} partie={k} reviser />
+    if (sous !== undefined) return <Introuvable />
     return <Chapitre key={`${tid}/${k}`} tid={tid} partie={k} />
   }
+  if (sous !== undefined) return <Introuvable />
   const jeu = chargerJeu(state.account?.id || null)
   const mes = subjectsForTrack(state.track).map((x) => x.id)
   const episodes = state.account?.role === 'prof' ? EPISODES : episodesPour(mes, getChapter)
@@ -168,7 +186,10 @@ export default function RevisionMaths() {
               <details className="jm-theme" open={tid === e.tid || liste.length <= 1 || undefined}>
                 <summary className="jm-theme-resume" data-theme-resume={e.tid}>
                   <span className="jm-probleme-chapitre"><span className="block">{getChapter(e.tid)?.name || e.titre}</span><span className="jm-probleme-notions">{e.notions}</span></span>
-                  <span aria-hidden className="jm-theme-fleche">▾</span>
+                  <span className="jm-probleme-corps">
+                    <span className="min-w-0 flex-1 text-sm font-semibold">{(CHAPITRES[e.tid] || []).filter((c) => c.notions?.length).length} chapitres de révision</span>
+                    <span aria-hidden className="jm-theme-fleche">▾</span>
+                  </span>
                 </summary>
                 <div className="jm-theme-contenu">
                   <ul className="jm-chapitres">

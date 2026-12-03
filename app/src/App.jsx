@@ -119,6 +119,7 @@ export default function App() {
         <Route path="/maths-reviser" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
         <Route path="/maths-reviser/:tid" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
         <Route path="/maths-reviser/:tid/:cidx" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
+        <Route path="/maths-reviser/:tid/:cidx/:sous" element={<ContenuMatiere><RevisionMaths /></ContenuMatiere>} />
         <Route path="/jeu-maths" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid/:cidx" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
