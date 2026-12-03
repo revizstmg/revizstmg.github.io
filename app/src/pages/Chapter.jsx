@@ -1,5 +1,7 @@
 import { useNiveauAcces } from '../components/Reserve.jsx'
 import { OutilReserve } from '../components/PastillePremium.jsx'
+import CarteLabo from '../labo/CarteLabo.jsx'
+import { laboDuChapitre } from '../labo/index.js'
 import { LIMITE_EXOS_GRATUIT } from '../data/acces.js'
 import { TextePublic } from '../localisation/PublicText.jsx'
 import './CourseStudio.css'
@@ -242,6 +244,7 @@ function ChapitreCours() {
             <span>✦ {(missionMessages[state.lang] || missionMessages.fr).boss}</span><span aria-hidden>→</span>
           </Link>
         </OutilReserve>
+        {(() => { const labo = laboDuChapitre(tid, chapter.idx); return labo ? <CarteLabo labo={labo} /> : null })()}
         <PracticeStudio course={{id:chapter.id,title:chapter.title,subject:subject.name,level:subject.niveau==='premiere'?'premiere':'terminale',text:courseText(chapter.section)}} themeId={tid} index={chapter.idx} color={color}/>
         {(() => {
           const deck = gratuit ? null : games.find((g) => g.type === 'flashcard')
