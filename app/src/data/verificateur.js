@@ -208,6 +208,7 @@ export function texteRapport(rapports, { maxParCours = 40 } = {}) {
   const avec = rapports.filter((r) => r.problemes.length)
   const moy = rapports.length ? Math.round(rapports.reduce((a, r) => a + r.note, 0) / rapports.length) : 0
   const lignes = [`Rapport du vérificateur RévizSTMG — ${rapports.length} cours analysés, note moyenne ${moy}/100, ${avec.length} cours avec remarques.`, '']
+  if (!avec.length) lignes.push('Aucun problème détecté : tous les cours passent les contrôles (calculs, QCM, niveau, notions annoncées, rédaction).')
   for (const r of avec.sort((a, b) => a.note - b.note)) {
     lignes.push(`## ${r.theme} (${r.id}) — ${r.matiere}, ${r.niveau} — ${r.note}/100 (${r.nbCritiques} critiques, ${r.nbImportants} importants, ${r.nbMineurs} mineurs)`)
     for (const p of r.problemes.slice(0, maxParCours)) lignes.push(`- [${GRAVITES[p.gravite]}] ${p.regle} · ${p.lieu} : ${p.explication} Extrait : « ${p.extrait} » → ${p.correction}`)

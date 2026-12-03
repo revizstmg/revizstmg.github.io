@@ -114,3 +114,8 @@
 @media screen and (max-width: 1023px) and (max-height: 500px) {
   .mobile-header-row { min-height: 48px; padding-top: 2px; }
 }
+
+/* Le bandeau d'information sur les cookies est fixe : la page réserve sa hauteur pour que rien ne passe dessous. */
+html.cookies-visibles body { padding-bottom: 5.5rem; }
+@media (max-width: 767px) { html.cookies-visibles body { padding-bottom: 9.5rem; } }
+
