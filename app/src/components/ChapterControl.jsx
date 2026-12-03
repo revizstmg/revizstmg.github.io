@@ -2,13 +2,13 @@ import { withControlDeadline, CONTROL_WAIT_MS } from '../controlRequest.js'
 import {reserverIA,messageAccesIA} from '../data/ia.js'
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store.jsx'
-import { usePublicText } from '../i18n.js'
+import { usePublicText, useT } from '../i18n.js'
 import { getSession, getValidToken } from '../auth.js'
 import { SUPA_URL, SUPA_ANON } from '../supabase.js'
 import { checkControlResult } from '../../../supabase/functions/examen-blanc/control.js'
 
 export default function ChapterControl({course}) {
- const {state}=useStore(), tr=usePublicText(), owner=state.account?.id
+ const {state}=useStore(), tr=usePublicText(), t=useT(), owner=state.account?.id
  const [exercise,setExercise]=useState(null),[answer,setAnswer]=useState(''),[result,setResult]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[preparation,setPreparation]=useState('')
  const lock=useRef(false), mounted=useRef(true), controller=useRef(null), previous=useRef([]), answerField=useRef(null), resultHeading=useRef(null)
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;controller.current?.abort()}},[])
@@ -41,10 +41,12 @@ export default function ChapterControl({course}) {
   finally{lock.current=false;if(mounted.current)setBusy(false)}
  }
  return <section className="card no-print p-4 sm:p-6" data-chapter-control>
-  <p className="kicker">À toi de rédiger</p>
-  <h2 className="mt-2 font-display text-2xl">Questions type de contrôle</h2>
-  <p className="mt-3 text-sm">Entraîne-toi à expliquer et à argumenter avec les notions de ce chapitre. Une question à la fois, cinq critères d’un point et une correction détaillée.</p>
-  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Le cours et ta réponse sont transmis à l’IA. La note sur 5 est indicative et peut comporter des erreurs. Cette séance n’est pas sauvegardée ; copie ta réponse avant de quitter la page.</p>
+  <h2 className="font-display text-2xl"><span aria-hidden>✍️ </span>Questions type de contrôle</h2>
+  <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{tr('Créé par une IA : peut comporter des erreurs.')}</p>
+  <details className="mt-1 text-sm"><summary className="cursor-pointer underline">{t('cookiesMore')}</summary>
+   <p className="mt-2">Entraîne-toi à expliquer et à argumenter avec les notions de ce chapitre. Une question à la fois, cinq critères d’un point et une correction détaillée.</p>
+   <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Le cours et ta réponse sont transmis à l’IA. La note sur 5 est indicative et peut comporter des erreurs. Cette séance n’est pas sauvegardée ; copie ta réponse avant de quitter la page.</p>
+  </details>
   {!exercise&&<button type="button" className="btn-primary mt-4" disabled={busy} onClick={()=>send('prepare')}>Créer une question</button>}
   {preparation==='course'&&<p role="status" className="mt-3 text-sm">Le service qui crée les questions est indisponible pour le moment. Cette question de synthèse est construite directement à partir de ton cours, sans génération par l’IA. Tu pourras demander la correction après ta rédaction.</p>}
   {exercise&&<div className="mt-5 space-y-4">
