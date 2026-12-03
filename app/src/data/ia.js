@@ -9,6 +9,7 @@ export const FONCTIONS_IA = [
   { id: 'serie', nom: 'Créer ma série', fichier: 'data/practice.js', envoie: 'le cours du chapitre et les questions déjà posées' },
   { id: 'controle', nom: 'Questions type de contrôle', fichier: 'components/ChapterControl.jsx', envoie: 'le cours du chapitre et ta réponse rédigée' },
   { id: 'tuteur', nom: 'Envoyer au tuteur', fichier: 'components/CourseTutor.jsx', envoie: 'le cours du chapitre et tes questions' },
+  { id: 'tuteur', nom: 'Envoyer au tuteur (pas à pas)', fichier: 'components/PasAPas.jsx', envoie: 'le passage du cours que tu n’as pas compris et tes questions' },
   { id: 'examen', nom: 'Examen blanc personnalisé', fichier: 'data/examenPersonnalise.js', envoie: 'ta demande et des extraits de cours' },
   { id: 'excellence', nom: 'Excellence économique', fichier: 'data/excellence.js', envoie: 'ton texte et le sujet' },
   { id: 'etude', nom: 'Demande de révision', fichier: 'data/studyRequest.js', envoie: 'ta demande et le cours concerné' },

@@ -7,6 +7,8 @@ import { missionMessages } from '../i18n/missions.js'
 import PracticeStudio from '../components/PracticeStudio.jsx'
 import ChapterControl from '../components/ChapterControl.jsx'
 import CourseTutor from '../components/CourseTutor.jsx'
+import PasAPas from '../components/PasAPas.jsx'
+import { aPasAPas } from '../data/pasapas.js'
 import { courseText } from '../data/examenPersonnalise.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom'
@@ -99,6 +101,7 @@ function ChapitreCours() {
   const TABS = [
     { id: 'cours', icon: '📖', key: 'tabLesson' },
     { id: 'defs', icon: '📚', key: 'tabDefs' },
+    ...(aPasAPas(sid) ? [{ id: 'pas', icon: '🪜', key: 'tabLesson', label: 'Pas à pas' }] : []),
     { id: 'exos', icon: '🎮', key: 'tabExercises' },
   ]
 
@@ -176,7 +179,7 @@ function ChapitreCours() {
               aria-current={tab === tb.id}
             >
               <span className="mr-1" aria-hidden>{tb.icon}</span>
-              <span>{t(tb.key)}</span>
+              <span>{tb.label || t(tb.key)}</span>
               {tb.id === 'exos' && games.length > 0 && <span className="ml-1 text-xs opacity-60">{games.length}</span>}
             </button>
           ))}
@@ -194,12 +197,19 @@ function ChapitreCours() {
           prevLabel={prev ? t('previous') : null}
           onPrev={prev ? () => navigate(`/subject/${sid}/theme/${tid}/chapter/${prev.idx}`) : null}
         />
+        {aPasAPas(sid) && <div className="no-print mt-4" data-no-translate lang="fr"><button type="button" className="btn-primary w-full" data-vers-pas onClick={() => setTab('pas')}>🪜 Tu bloques ? Fais ce chapitre pas à pas</button></div>}
         <CourseTutor key={`${state.account?.id || 'trial'}:${chapter.id}`} course={{id:chapter.id,title:chapter.title,subject:subject.name,level:subject.niveau==='premiere'?'premiere':'terminale',text:courseText(chapter.section)}} />
         <div className="no-print mt-4"><button type="button" className="btn-primary w-full" onClick={()=>{setTab('exos');requestAnimationFrame(()=>document.querySelector('[data-chapter-control]')?.scrollIntoView({block:'start'}))}}>Questions type de contrôle →</button></div>
         <div className="no-print mt-4 text-center">
           <SignalerErreur themeId={tid} exercice={`Cours : ${chapter.title || ''}`} defaut="cours" libelle="Une erreur dans ce cours ? Signale-la" />
         </div>
       </div>
+
+      {tab === 'pas' && aPasAPas(sid) && (
+        <div className="no-print">
+          <PasAPas key={`${state.account?.id || 'trial'}:${chapter.id}`} chapter={chapter} color={color} course={{id:chapter.id,title:chapter.title,subject:subject.name,level:subject.niveau==='premiere'?'premiere':'terminale',text:courseText(chapter.section)}} onVoirDefinitions={() => setTab('defs')} onExercices={() => setTab('exos')} />
+        </div>
+      )}
 
       {/* ONGLET DÉFINITIONS (imprimé sauf si le tableau du cours les contient déjà) */}
       <div className={`${tab === 'defs' ? '' : 'hidden'} ${defBox.skip ? 'no-print' : 'print-show'}`}>

@@ -130,6 +130,8 @@ function sectionToBlocks(sec) {
 // que chaque feuille soit pleine. La feuille s'ajuste ensuite exactement à son
 // contenu (le lecteur n'impose pas de hauteur), donc aucun espace vide en bas.
 const BLOCK_WEIGHT = { lab: 2.6, p: 1, list: 1.4, example: 1.5, tip: 1.4, warning: 1.4, table: 2.2, figure: 2.2, frise: 2.2, formula: 1 }
+// Étapes courtes d'un chapitre (mode « Pas à pas ») : une ou deux idées à la fois.
+export const etapesDuCours = (sec) => paginateBlocks(sectionToBlocks(sec), 2.2)
 function paginateBlocks(blocks, max = 3.6) {
   const pages = []
   let cur = []
