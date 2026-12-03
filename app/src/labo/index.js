@@ -1,45 +1,61 @@
-// Registre des Labos : un Labo = un fichier de contenu (JSON), un générateur d'entreprise (generateurs.js)
-// et les liens vers le cours. Pour ajouter un Labo, on ajoute une entrée ici : le moteur (Labo.jsx) ne change pas.
+// Registre des Labos riches et vocabulaire du moteur. Un Labo riche = une entrée d'un fichier registre/<matière>.js,
+// un fichier de contenu (data/<id>.json), éventuellement un générateur de données chiffrées (generateurs/<matière>.js).
+// Le moteur (Labo.jsx) ne connaît aucun chapitre : pour ajouter un Labo, on ajoute une entrée, jamais de code ici.
 // Le contenu est chargé à la demande (donnees) : la carte d'accès, elle, n'embarque que ces quelques lignes.
+// Le Labo « léger » automatique de chaque chapitre est dans auto.js ; docs/LABO.md décrit tout.
+import { ENTREES } from './registre/index.js'
 
+// Les huit modules du moteur. `module` = nom déclaré dans `modules` d'une entrée, `id` = dernier segment de l'adresse.
 export const ONGLETS = [
-  { id: 'escalier', titre: 'Escalier', icone: '📊' },
-  { id: 'flashcards', titre: 'Flashcards', icone: '🃏' },
-  { id: 'plus-moins', titre: '+ ou −', icone: '➕' },
-  { id: 'qcm', titre: 'QCM', icone: '❓' },
-  { id: 'vrai-faux', titre: 'Vrai/Faux', icone: '⚡' },
-  { id: 'calcul', titre: 'Calcul guidé', icone: '🧮' },
+  { id: 'escalier', module: 'escalier', titre: 'Escalier', icone: '📊' },
+  { id: 'flashcards', module: 'flashcards', titre: 'Flashcards', icone: '🃏' },
+  { id: 'plus-moins', module: 'plusMoins', titre: '+ ou −', icone: '➕' },
+  { id: 'qcm', module: 'qcm', titre: 'QCM', icone: '❓' },
+  { id: 'vrai-faux', module: 'vraiFaux', titre: 'Vrai/Faux', icone: '⚡' },
+  { id: 'classer', module: 'classer', titre: 'Classer', icone: '🗂️' },
+  { id: 'cas', module: 'cas', titre: 'Cas', icone: '📋' },
+  { id: 'calcul', module: 'calcul', titre: 'Calcul guidé', icone: '🧮' },
 ]
-export const ONGLET_PAR_DEFAUT = 'escalier'
+export const MODULES = ONGLETS.map((o) => o.module)
 export const ongletValide = (id) => ONGLETS.some((o) => o.id === id)
 
-export const LABOS = {
-  'gf-sig-caf': {
-    id: 'gf-sig-caf',
-    titre: 'Labo : SIG, CAF et ratios',
-    emoji: '🧪',
-    resume: 'Escalier des SIG, flashcards, QCM, vrai/faux et calcul guidé sur une entreprise générée.',
-    matiere: 'gestion-finance',
-    theme: 'gf-t2',
-    chapitres: [8, 9, 10, 15, 17], // sections du thème qui proposent ce Labo (onglet Exercices)
-    generateur: 'sigCaf',
-    donnees: () => import('./data/gf-sig-caf.json'),
-    // Premier lien : la fiche principale ; les autres sont secondaires.
-    cours: [
-      { libelle: 'Voir la fiche de cours', idx: 8 },
-      { libelle: 'Fiche : la CAF', idx: 10 },
-      { libelle: 'Méthode : les ratios', idx: 18 },
-    ],
-  },
-}
+export const LABOS = Object.fromEntries(ENTREES.map((e) => [e.id, e]))
 
-export const getLabo = (id) => LABOS[id] || null
+// Tests de parcours : sur localhost uniquement, la page peut déclarer des Labos de test (window.__LABOS_TEST__ = { id: entrée }).
+// Le site publié ne lit rien de tel, et aucun Labo de test n'est dans le registre de production.
+const laboDeTest = (id) => (typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) ? globalThis.__LABOS_TEST__?.[id] : null)
+
+export const getLabo = (id) => LABOS[id] || laboDeTest(id) || null
 export const lesLabos = () => Object.values(LABOS)
 
-// Les Labos proposés par une page de thème (onglet Outils).
+// Les Labos riches proposés par une page de thème (onglet Outils).
 export const labosDuTheme = (themeId) => lesLabos().filter((l) => l.theme === themeId)
 
-// Le Labo d'un chapitre (section d'un thème), ou null.
-export const laboDuChapitre = (themeId, idx) => lesLabos().find((l) => l.theme === themeId && l.chapitres.includes(Number(idx))) || null
+// Le Labo riche d'un chapitre (section d'un thème), ou null.
+export const laboDuChapitre = (themeId, idx) => lesLabos().find((l) => l.theme === themeId && l.sections.includes(Number(idx))) || null
+
+export { chapitreProgrammeDe } from '../data/chapitresProgramme/index.js'
 
 export const adresseCours = (labo, idx) => `/subject/${labo.matiere}/theme/${labo.theme}/chapter/${idx}`
+
+// Adresse d'un Labo (riche ou automatique), avec ou sans onglet.
+export const adresseLabo = (labo, onglet) => `${labo.auto ? `/labo/auto/${labo.theme}/${labo.sections[0]}` : `/labo/${labo.id}`}${onglet ? `/${onglet}` : ''}`
+
+// Onglets déclarés par un Labo, dans l'ordre de sa déclaration `modules`.
+export const ongletsDeclares = (labo) => (labo.modules || []).map((m) => ONGLETS.find((o) => o.module === m)).filter(Boolean)
+
+// Le Labo a-t-il de quoi remplir ce module ? (données chargées ; entreprise = ce que renvoie le générateur, ou null)
+export function aContenu(module, donnees, entreprise) {
+  if (module === 'escalier') return Array.isArray(entreprise?.escalier) && entreprise.escalier.length > 0
+  if (module === 'calcul') return Array.isArray(entreprise?.lignes) && entreprise.lignes.length > 0
+  const liste = donnees?.[module]
+  return Array.isArray(liste) && liste.length > 0
+}
+
+// Onglets réellement affichés : déclarés ET garnis. Sans données (pas encore chargées), seul l'escalier est jugé.
+export function ongletsDisponibles(labo, donnees, entreprise) {
+  return ongletsDeclares(labo).filter((o) => (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise)))
+}
+
+// Onglet ouvert par /labo/:id : le premier module déclaré.
+export const ongletParDefaut = (labo) => ongletsDeclares(labo)[0]?.id || 'qcm'

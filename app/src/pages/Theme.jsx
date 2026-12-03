@@ -19,7 +19,7 @@ import Exam from '../games/Exam.jsx'
 import GameHost from '../games/GameHost.jsx'
 import { useT, useGameLabel } from '../i18n.js'
 import { JEUX, chargerJeu } from '../data/jeuMaths.js'
-import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme.js'
+import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme/index.js'
 
 // Catégorie d'affichage d'un chapitre : les chapitres « approfondis » sont
 // des chapitres du cours comme les autres.

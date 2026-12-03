@@ -1,6 +1,8 @@
-// QCM : une question à la fois, ordre et choix mélangés, indice (10 XP sans indice, 5 avec).
+// QCM : une question à la fois, ordre et choix mélangés, indice facultatif (10 XP sans indice, 5 avec).
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
+import { adresseCours } from '../index.js'
 import { melanger } from '../saisie.js'
 
 const NB_QUESTIONS = 10
@@ -10,12 +12,14 @@ const XP_AVEC_INDICE = 5
 const tirer = (liste) => melanger(liste).slice(0, NB_QUESTIONS).map((q) => ({ ...q, choix: melanger(q.choix.map((texte, k) => ({ texte, bonne: k === q.bonne }))) }))
 
 export default function Qcm() {
-  const { donnees, gagner, badge } = useLabo()
+  const { donnees, gagner, badge, labo } = useLabo()
   const [partie, setPartie] = useState(0)
-  return <Partie key={partie} liste={donnees.qcm} gagner={gagner} badge={badge} rejouer={() => setPartie((p) => p + 1)} />
+  return <Partie key={partie} liste={donnees.qcm} gagner={gagner} badge={badge} labo={labo} rejouer={() => setPartie((p) => p + 1)} />
 }
 
-function Partie({ liste, gagner, badge, rejouer }) {
+const notionDe = (q) => q.notion || String(q.question).split('\n')[0]
+
+function Partie({ liste, gagner, badge, labo, rejouer }) {
   const [questions] = useState(() => tirer(liste))
   const [i, setI] = useState(0)
   const [reponse, setReponse] = useState(null) // index du choix touché
@@ -51,7 +55,9 @@ function Partie({ liste, gagner, badge, rejouer }) {
           <div>
             <h3 className="font-semibold">Notions à revoir</h3>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
-              {[...new Set(ratees.map((r) => r.notion))].map((n) => <li key={n}>{n}</li>)}
+              {[...new Map(ratees.map((r) => [notionDe(r), r])).entries()].map(([n, r]) => (
+                <li key={n}>{n}{r.section != null && <> <Link className="lien-retour" to={adresseCours(labo, r.section)}>(revoir la section)</Link></>}</li>
+              ))}
             </ul>
           </div>
         )}
@@ -68,7 +74,7 @@ function Partie({ liste, gagner, badge, rejouer }) {
         <p className="mt-1 text-sm labo-doux" data-qcm-compteur>Question {i + 1} sur {questions.length}</p>
       </div>
       <div className="card p-4 space-y-3">
-        <p className="font-semibold leading-snug" ref={refTitre} tabIndex={-1} data-qcm-question>{q.question}</p>
+        <p className="font-semibold leading-snug whitespace-pre-line" ref={refTitre} tabIndex={-1} data-qcm-question>{q.question}</p>
         <ul className="space-y-2">
           {q.choix.map((c, k) => {
             const choisi = reponse === k
@@ -83,7 +89,7 @@ function Partie({ liste, gagner, badge, rejouer }) {
             )
           })}
         </ul>
-        {reponse === null && (
+        {reponse === null && q.indice && (
           <div>
             <button type="button" className="btn-ghost" data-indice aria-expanded={indice} onClick={() => setIndice(true)} disabled={indice}>💡 Indice (10 XP sans, 5 XP avec)</button>
             {indice && <p className="mt-2 text-sm" role="status" data-indice-texte>{q.indice}</p>}

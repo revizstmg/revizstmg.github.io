@@ -1,0 +1,110 @@
+// Règles de qualité d'un Labo riche, partagées par tests/labo-contenu.test.js (Labos du registre et Labo de test).
+// validerLabo renvoie la liste des problèmes (vide = conforme). Voir docs/LABO.md, section « Tester ».
+import { MODULES } from '../src/labo/index.js'
+import { CHAPITRES_PROGRAMME } from '../src/data/chapitresProgramme/index.js'
+
+export const MINIMUMS = { flashcards: 8, qcm: 8, vraiFaux: 8, classer: 1, cas: 1, plusMoins: 1 }
+const cle = (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim()
+const texte = (x, min = 1) => typeof x === 'string' && x.trim().length >= min
+const entier = (n, a, b) => Number.isInteger(n) && n >= a && n < b
+
+// Cherche un NaN, undefined ou null dans un objet de données (ex. sortie d'un générateur).
+export function valeursInvalides(o, chemin = '') {
+  if (o === undefined || o === null || (typeof o === 'number' && !Number.isFinite(o))) return [chemin || 'racine']
+  if (Array.isArray(o)) return o.flatMap((x, i) => valeursInvalides(x, `${chemin}[${i}]`))
+  if (typeof o === 'object') return Object.entries(o).flatMap(([k, x]) => valeursInvalides(x, `${chemin}.${k}`))
+  return []
+}
+
+export function validerLabo(entree, donnees, { theme, generateurs = {} } = {}) {
+  const pb = []
+  const e = entree.id
+  const sec = (s) => entier(s, 0, theme?.cours?.length ?? 0)
+
+  // Entrée du registre
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e || '')) pb.push(`${e} : identifiant invalide (minuscules, chiffres, tirets)`)
+  for (const k of ['titre', 'emoji', 'resume', 'matiere', 'theme', 'chapitre']) if (!texte(entree[k])) pb.push(`${e} : « ${k} » manquant`)
+  if (typeof entree.donnees !== 'function' && !donnees) pb.push(`${e} : « donnees » manquant`)
+  if (!theme) pb.push(`${e} : thème ${entree.theme} introuvable`)
+  else if (theme.subjectId !== entree.matiere) pb.push(`${e} : le thème ${entree.theme} est dans la matière ${theme.subjectId}, pas ${entree.matiere}`)
+  if (!Array.isArray(entree.sections) || !entree.sections.length || !entree.sections.every(sec)) pb.push(`${e} : « sections » doit lister des numéros de sections existantes du thème`)
+  if (new Set(entree.sections).size !== entree.sections?.length) pb.push(`${e} : section répétée`)
+  const prog = CHAPITRES_PROGRAMME[entree.theme]
+  if (prog && !entree.sections.every((s) => prog.some((g) => g.titre === entree.chapitre && g.sections.includes(s)))) pb.push(`${e} : « chapitre » doit être le titre du chapitre du programme qui contient toutes les sections`)
+  if (!Array.isArray(entree.cours) || !entree.cours.length || !entree.cours.every((c) => texte(c.libelle) && sec(c.idx))) pb.push(`${e} : « cours » doit lister { libelle, idx } avec idx = section existante`)
+  const mods = entree.modules || []
+  if (!mods.length || mods.some((m) => !MODULES.includes(m)) || new Set(mods).size !== mods.length) pb.push(`${e} : « modules » invalide (${mods.join(', ')}) ; valeurs permises : ${MODULES.join(', ')}`)
+  if ((mods.includes('escalier') || mods.includes('calcul')) && !generateurs[entree.generateur]) pb.push(`${e} : les modules escalier et calcul demandent un générateur existant`)
+  if (entree.generateur && !generateurs[entree.generateur]) pb.push(`${e} : générateur « ${entree.generateur} » introuvable`)
+
+  if (!donnees) return pb
+  if (donnees.id !== e) pb.push(`${e} : le champ « id » du JSON doit être « ${e} »`)
+  if (/[—–]/.test(JSON.stringify(donnees))) pb.push(`${e} : tiret long (— ou –) dans le contenu`)
+
+  const ids = (liste, nom) => { const l = liste.map((x) => x.id); if (l.some((i) => !texte(i)) || new Set(l).size !== l.length) pb.push(`${e} ${nom} : identifiants manquants ou répétés`) }
+  const unique = (liste, champ, nom) => { const l = liste.map((x) => cle(x[champ])); if (new Set(l).size !== l.length) pb.push(`${e} ${nom} : doublon (${champ})`) }
+  const sectionOk = (x, nom) => { if (x.section !== undefined && !sec(x.section)) pb.push(`${e} ${nom} ${x.id} : section ${x.section} inexistante dans ${entree.theme}`) }
+  const choixOk = (x, nom, min = 3) => {
+    if (!Array.isArray(x.choix) || x.choix.length < min || x.choix.length > 5 || !x.choix.every((c) => texte(c))) return pb.push(`${e} ${nom} ${x.id} : ${min} à 5 choix non vides`)
+    if (new Set(x.choix.map(cle)).size !== x.choix.length) pb.push(`${e} ${nom} ${x.id} : choix en double (deux bonnes réponses possibles)`)
+    if (!entier(x.bonne, 0, x.choix.length)) pb.push(`${e} ${nom} ${x.id} : « bonne » doit être l’indice (0, 1, 2…) de la seule bonne réponse`)
+  }
+
+  for (const m of mods) {
+    const liste = donnees[m]
+    if (['escalier', 'calcul'].includes(m)) continue
+    if (!Array.isArray(liste)) { pb.push(`${e} : module ${m} déclaré sans données « ${m} »`); continue }
+    if (liste.length < (MINIMUMS[m] || 1)) pb.push(`${e} ${m} : ${liste.length} élément(s), minimum ${MINIMUMS[m]}`)
+    ids(liste, m)
+    liste.forEach((x) => sectionOk(x, m))
+    if (m === 'flashcards') { unique(liste, 'recto', m); for (const x of liste) if (!texte(x.recto) || !texte(x.verso)) pb.push(`${e} flashcard ${x.id} : recto ou verso vide`) }
+    if (m === 'qcm') {
+      unique(liste, 'question', m)
+      for (const x of liste) {
+        choixOk(x, 'QCM')
+        if (!texte(x.question, 8)) pb.push(`${e} QCM ${x.id} : question vide`)
+        if (!texte(x.indice, 10)) pb.push(`${e} QCM ${x.id} : indice vide ou trop court`)
+        if (!texte(x.explication, 10)) pb.push(`${e} QCM ${x.id} : explication vide ou trop courte`)
+      }
+    }
+    if (m === 'vraiFaux') {
+      unique(liste, 'texte', m)
+      for (const x of liste) { if (typeof x.vrai !== 'boolean') pb.push(`${e} vrai/faux ${x.id} : « vrai » doit être true ou false`); if (!texte(x.texte, 8)) pb.push(`${e} vrai/faux ${x.id} : énoncé vide`); if (!texte(x.explication, 10)) pb.push(`${e} vrai/faux ${x.id} : explication vide ou trop courte`) }
+      if (!liste.some((x) => x.vrai) || !liste.some((x) => !x.vrai)) pb.push(`${e} vrai/faux : il faut des énoncés vrais ET des énoncés faux`)
+    }
+    if (m === 'classer') {
+      for (const x of liste) {
+        if (!texte(x.consigne, 8)) pb.push(`${e} classer ${x.id} : consigne vide`)
+        const cats = x.categories || []
+        if (cats.length < 2 || cats.length > 5 || cats.some((c) => !texte(c.id) || !texte(c.libelle)) || new Set(cats.map((c) => c.id)).size !== cats.length) pb.push(`${e} classer ${x.id} : 2 à 5 catégories { id, libelle } distinctes`)
+        const els = x.elements || []
+        if (els.length < 4 || els.some((el) => !texte(el.id) || !texte(el.texte)) || new Set(els.map((el) => el.id)).size !== els.length) pb.push(`${e} classer ${x.id} : au moins 4 éléments { id, texte, categorie } à identifiants distincts`)
+        if (new Set(els.map((el) => cle(el.texte))).size !== els.length) pb.push(`${e} classer ${x.id} : élément en double`)
+        for (const el of els) if (!cats.some((c) => c.id === el.categorie)) pb.push(`${e} classer ${x.id} ${el.id} : catégorie « ${el.categorie} » inconnue`)
+        for (const c of cats) if (!els.some((el) => el.categorie === c.id)) pb.push(`${e} classer ${x.id} : la catégorie « ${c.id} » ne reçoit aucun élément`)
+        for (const el of els) if (el.explication !== undefined && !texte(el.explication)) pb.push(`${e} classer ${x.id} ${el.id} : explication vide`)
+      }
+    }
+    if (m === 'cas') {
+      for (const x of liste) {
+        if (!texte(x.contexte, 20)) pb.push(`${e} cas ${x.id} : contexte vide ou trop court`)
+        const et = x.etapes || []
+        if (et.length < 2 || et.length > 5) pb.push(`${e} cas ${x.id} : de 2 à 5 étapes (${et.length})`)
+        ids(et, `cas ${x.id} étapes`)
+        for (const s of et) {
+          choixOk(s, `cas ${x.id} étape`, 2)
+          if (!texte(s.question, 8)) pb.push(`${e} cas ${x.id} ${s.id} : question vide`)
+          if (!texte(s.explication, 10)) pb.push(`${e} cas ${x.id} ${s.id} : explication vide ou trop courte`)
+          sectionOk(s, `cas ${x.id} étape`)
+        }
+      }
+    }
+    if (m === 'plusMoins') {
+      for (const x of liste) {
+        if (!texte(x.formule) || !x.formule.includes('=')) pb.push(`${e} plusMoins ${x.id} : « formule » doit contenir =`)
+        for (const el of x.elements || []) if (!['+', '-', 'x'].includes(el.signe)) pb.push(`${e} plusMoins ${x.id} : signe invalide`)
+      }
+    }
+  }
+  return pb
+}

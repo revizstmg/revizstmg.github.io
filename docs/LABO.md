@@ -1,0 +1,309 @@
+# Les Labos : référence pour écrire un Labo
+
+Un **Labo** est un ensemble d'exercices interactifs (flashcards, QCM, vrai/faux, classements, cas, calculs guidés) pour **un chapitre du programme**. Il est réservé aux abonnés Premium et Ultimate (préfixe `/labo` dans `PAGES_PAYANTES`, `app/src/data/acces.js`), sans IA et sans appel réseau.
+
+Il existe deux sortes de Labos, servis par le même moteur (`app/src/labo/Labo.jsx`) :
+
+| | Labo riche | Labo léger automatique |
+|---|---|---|
+| Écrit par | un agent de contenu, à la main | personne : construit à la volée depuis le contenu existant |
+| Adresse | `/labo/<id>/<onglet>` | `/labo/auto/<thème>/<n° de section>/<onglet>` |
+| Contenu | `app/src/labo/data/<id>.json` + générateur éventuel | flashcards = notions et dates de la section ; QCM et vrai/faux = exercices du chapitre et mini-défis du cours ; classer = exercices de tri (`app/src/labo/auto.js`) |
+| Entrée | registre `app/src/labo/registre/<matière>.js` | aucune (calculé) |
+| Carte | chapitre (onglet Exercices) et page du thème (onglet Outils) | chapitre (onglet Exercices), seulement si le chapitre n'a pas de Labo riche |
+
+Règle d'or : **n'inventer aucune notion**. Tout doit correspondre au cours du site et au programme officiel de STMG. Les agents de contenu ne touchent ni à `app/content/`, ni aux fichiers des autres matières.
+
+## 1. Où écrire (un agent = les fichiers de sa matière)
+
+Pour une matière `<m>` (`gestion-finance`, `maths`, `economie`, `droit`, `management`, `mercatique`, `rh-communication`, `sig`, `p1-sgn`, `p1-management`, `p1-droit`, `p1-economie`, `p1-maths`, et aussi `philosophie`, `histoire-geo`, `p1-francais`, `p1-histoire-geo`) :
+
+| Fichier | Rôle |
+|---|---|
+| `app/src/labo/registre/<m>.js` | tableau des entrées de Labos riches de la matière (`export default [ … ]`) |
+| `app/src/labo/data/<id>.json` | le contenu d'un Labo (un fichier par Labo, `<id>` = identifiant de l'entrée) |
+| `app/src/labo/generateurs/<m>.js` | générateurs de données chiffrées de la matière (`export default { nom: fonction }`) |
+| `app/src/data/chapitresProgramme/<m>.js` | regroupement des sections en chapitres du programme (facultatif, voir §7) |
+
+Ne modifiez **jamais** `registre/index.js`, `generateurs/index.js`, `chapitresProgramme/index.js`, `Labo.jsx`, `modules/*` (plateforme) ni les fichiers d'une autre matière. Si le moteur manque d'une fonction, signalez-le au propriétaire au lieu de le contourner.
+
+Les langues et l'EPS n'ont pas de Labos.
+
+## 2. L'entrée du registre
+
+```js
+// app/src/labo/registre/droit.js
+export default [
+  {
+    id: 'droit-contrat-formation',            // unique sur tout le site : minuscules, chiffres, tirets
+    titre: 'Labo : former un contrat',          // titre affiché (h1), commence par « Labo : »
+    emoji: '🧪',
+    resume: 'QCM, vrai/faux et cas sur les conditions de validité du contrat.', // une demi-phrase (la carte reste sobre)
+    matiere: 'droit',                           // id de la matière (= nom du fichier registre)
+    theme: 'droit-t5',                          // id du thème (ALL_CHAPTERS)
+    sections: [0, 1, 2],                        // n° (à partir de 0) des sections du thème couvertes : ce sont elles qui affichent la carte
+    chapitre: 'Le contrat : formation et validité', // titre du chapitre du programme (voir §7) qui contient ces sections
+    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas'], // modules proposés, dans l'ordre des onglets
+    generateur: 'nomDuGenerateur',              // seulement si modules contient 'calcul' ou 'escalier'
+    donnees: () => import('../data/droit-contrat-formation.json'),
+    cours: [                                    // liens « fiche de cours » ; le premier est le lien principal
+      { libelle: 'Voir la fiche de cours', idx: 0 },
+      { libelle: 'Fiche : les vices du consentement', idx: 2 },
+    ],
+  },
+]
+```
+
+Règles :
+- `modules` ⊂ `escalier`, `flashcards`, `plusMoins`, `qcm`, `vraiFaux`, `classer`, `cas`, `calcul`. Un onglet n'existe que si le module est déclaré **et** garni (données non vides). `escalier` n'existe que si le générateur fournit un escalier (§4.8). L'onglet ouvert par `/labo/<id>` est le premier module déclaré.
+- `theme` doit appartenir à `matiere`. Chaque numéro de `sections` et chaque `cours[].idx` doit exister dans le thème.
+- Les adresses d'onglet : `escalier`, `flashcards`, `plus-moins`, `qcm`, `vrai-faux`, `classer`, `cas`, `calcul`.
+- Un chapitre ne doit avoir qu'un Labo riche (si deux entrées couvrent la même section, la première gagne).
+- Le chapitre qui a un Labo riche montre sa carte (`Labo : …`) ; sinon il montre la carte « Labo du chapitre » du Labo léger. La page du thème (onglet Outils) liste les Labos riches du thème.
+
+## 3. Le fichier de contenu (`data/<id>.json`)
+
+```json
+{
+  "id": "droit-contrat-formation",
+  "titre": "Former un contrat",
+  "flashcards": [ … ],
+  "plusMoins": [ … ],
+  "qcm": [ … ],
+  "vraiFaux": [ … ],
+  "classer": [ … ],
+  "cas": [ … ],
+  "analyse": { … }
+}
+```
+
+Seules les clés des modules déclarés sont obligatoires. `id` doit être égal à l'`id` de l'entrée. **Aucun tiret long** (— ou –) dans le texte : utilisez deux-points, virgule, parenthèses ou « − » (signe moins) pour les calculs. Phrases courtes, tutoiement, français.
+
+Tout élément (flashcard, QCM, vrai/faux, classer, cas, étape de cas) peut porter `"section": <n°>` : la section du site d'où il vient. Le test vérifie qu'elle existe dans le thème ; les écrans « à revoir » proposent alors un lien vers la section. Indiquez-la quand vous le pouvez.
+
+### 3.1 `flashcards` (minimum 8)
+
+```json
+{ "id": "f1", "recto": "Quelles sont les quatre conditions de validité d'un contrat ?", "verso": "Consentement, capacité, contenu licite et certain, (cause supprimée depuis 2016).", "section": 0 }
+```
+`id` unique ; `recto` unique ; `verso` non vide. Le joueur retourne la carte (+2 XP la première fois), puis « Je savais » ou « Je ne savais pas » (la carte ratée revient en fin de paquet).
+
+### 3.2 `qcm` (minimum 8)
+
+```json
+{
+  "id": "q1",
+  "question": "Quelle est la sanction d'un consentement obtenu par dol ?",
+  "choix": ["La nullité du contrat", "La résolution du contrat", "La caducité du contrat", "Aucune sanction"],
+  "bonne": 0,
+  "indice": "Le contrat est vicié dès sa formation, pas après.",
+  "explication": "Un consentement vicié (erreur, dol, violence) entraîne la nullité : le contrat est réputé n'avoir jamais existé.",
+  "notion": "Sanction des vices du consentement",
+  "section": 3
+}
+```
+- 3 à 5 `choix` non vides et **distincts** ; `bonne` = indice (à partir de 0) de la **seule** bonne réponse. Aucun autre choix ne doit être défendable : relisez chaque piège.
+- `indice` (≥ 10 caractères) : aide sans donner la réponse (10 XP sans indice, 5 avec). `explication` (≥ 10 caractères) : pourquoi la bonne réponse est bonne, affichée après la réponse.
+- `notion` : nom court de la notion, repris dans « Notions à revoir ».
+- Questions uniques. L'ordre des questions et des choix est mélangé à chaque partie (10 questions tirées).
+
+### 3.3 `vraiFaux` (minimum 8, vrais ET faux)
+
+```json
+{ "id": "v1", "texte": "Un mineur peut toujours annuler tous ses contrats.", "vrai": false, "explication": "Les actes de la vie courante, conclus à des conditions normales, restent valables.", "section": 1 }
+```
+Mode éclair de 60 secondes (+3 XP par bonne réponse, −3 s par erreur, badge à 15 bonnes réponses). Énoncés uniques, sans ambiguïté, vrais ou faux sans nuance cachée. `explication` ≥ 10 caractères.
+
+### 3.4 `classer`
+
+Une liste d'exercices ; chacun range des éléments dans des catégories.
+
+```json
+{
+  "id": "c1",
+  "titre": "Obligations du contrat de vente",
+  "consigne": "Range chaque obligation chez la bonne partie au contrat de vente.",
+  "categories": [
+    { "id": "vendeur", "libelle": "Vendeur" },
+    { "id": "acheteur", "libelle": "Acheteur" }
+  ],
+  "elements": [
+    { "id": "e1", "texte": "Livrer le bien", "categorie": "vendeur", "explication": "Le vendeur doit délivrer la chose vendue." },
+    { "id": "e2", "texte": "Payer le prix", "categorie": "acheteur" },
+    { "id": "e3", "texte": "Garantir les vices cachés", "categorie": "vendeur" },
+    { "id": "e4", "texte": "Retirer le bien", "categorie": "acheteur" }
+  ],
+  "explication": "Le contrat de vente crée des obligations des deux côtés.",
+  "section": 0
+}
+```
+- 2 à 5 catégories ; au moins 4 éléments (idéalement 6 à 10) ; chaque catégorie reçoit au moins un élément ; `categorie` doit être l'`id` d'une catégorie ; textes d'éléments distincts. `titre`, `explication` (finale) et l'`explication` de chaque élément sont facultatifs mais utiles ; s'ils existent, ils ne sont pas vides.
+- Interface : un groupe de boutons-catégories par élément (clavier OK, pas de glisser-déposer). « Vérifier » s'active quand tout est rangé ; vert/rouge par élément, « X sur Y », bonne catégorie indiquée pour les erreurs. +2 XP par élément bien rangé la première fois, +5 XP et le badge « Tout bien rangé » pour un sans-faute.
+- Fabriquez des éléments qui n'appartiennent clairement qu'à une catégorie (pas de cas limite discutable).
+
+### 3.5 `cas`
+
+Une liste de cas ; chacun = mise en situation + 2 à 5 étapes à choix unique.
+
+```json
+{
+  "id": "k1",
+  "titre": "La vente d'un vélo",
+  "contexte": "Inès achète un vélo d'occasion à Paul pour 200 €. Le frein arrière lâche dès le premier trajet.",
+  "etapes": [
+    { "id": "s1", "titre": "Qualifier les faits", "question": "Quel est le problème juridique ?", "choix": ["Un vice caché", "Une erreur de prix", "Un défaut de paiement"], "bonne": 0, "explication": "Le défaut existait avant la vente et n'était pas visible.", "section": 3 },
+    { "id": "s2", "titre": "Énoncer la règle", "question": "Quelle garantie le vendeur doit-il ?", "choix": ["La garantie des vices cachés", "Aucune garantie"], "bonne": 0, "explication": "Le vendeur garantit les défauts cachés de la chose vendue." },
+    { "id": "s3", "titre": "Appliquer", "question": "Que peut demander Inès ?", "choix": ["Une réduction du prix ou l'annulation de la vente", "Un deuxième vélo gratuit", "Rien du tout"], "bonne": 0, "explication": "L'acheteur peut garder le bien et demander une réduction, ou le rendre contre remboursement." }
+  ]
+}
+```
+- `contexte` : 2 à 4 phrases (≥ 20 caractères), avec les faits utiles ; un saut de ligne est conservé.
+- 2 à 5 `etapes`, chacune avec `id` unique dans le cas, `question`, 2 à 5 `choix` distincts, `bonne` (indice), `explication` (≥ 10 caractères) ; `titre` (nom de l'étape) et `section` facultatifs.
+- Suivez la démarche de la matière : droit = qualifier les faits → énoncer la règle → appliquer ; management = diagnostic → décision ; gestion = lire les documents → calculer → conclure.
+- Correction à chaque étape, score final, liste « À revoir » avec lien vers la section si `section` est donnée. +6 XP par étape réussie, +10 XP et le badge « Cas résolu » pour un sans-faute.
+
+### 3.6 `plusMoins`
+
+Placer chaque élément d'une formule : `+` (s'ajoute), `-` (se retire) ou `x` (n'en fait pas partie). Au moins un piège `x` et un `+` par formule.
+
+```json
+{
+  "id": "va", "resultat": "Valeur ajoutée (VA)",
+  "formule": "VA = marge commerciale + production − consommations intermédiaires",
+  "elements": [
+    { "id": "va-mc", "texte": "Marge commerciale", "signe": "+", "note": "Elle s'ajoute." },
+    { "id": "va-ci", "texte": "Consommations intermédiaires", "signe": "-", "note": "Ce qui vient de tiers se retire." },
+    { "id": "va-pers", "texte": "Charges de personnel", "signe": "x", "note": "Elles ne se retirent qu'ensuite, pour l'EBE." }
+  ]
+}
+```
+(Voir `data/gf-sig-caf.json` pour un exemple complet.) `formule` doit contenir `=`.
+
+### 3.7 `analyse` (commentaire final du calcul guidé, facultatif)
+
+Deux façons de la fournir. La plus simple est dans le générateur (§4.5). L'ancienne forme (Gestion-Finance) reste possible : des `propositions` avec une condition nommée dans le générateur (`conditions`), un modèle avec conclusions par cas (`cas`) ; voir `data/gf-sig-caf.json`.
+
+## 4. Les générateurs de données chiffrées (modules `calcul` et `escalier`)
+
+Un générateur crée à chaque partie un énoncé chiffré différent (« nouvelles données »). Il vit dans `app/src/labo/generateurs/<m>.js` :
+
+```js
+// app/src/labo/generateurs/droit.js
+import { fmtNombre } from '../saisie.js'
+
+function genererFacture(rng = Math.random) {
+  const ht = 100 * (1 + Math.floor(rng() * 9))
+  const tva = (ht * 20) / 100
+  return {
+    titre: 'Facture de vente',
+    consigne: 'Calcule la TVA puis le prix TTC.',            // facultative
+    contexte: [                                                // données de l'énoncé, affichées en tableau
+      { libelle: 'Prix hors taxes', valeur: ht, unite: '€' },
+      { libelle: 'Taux de TVA', valeur: 20, unite: '%' },
+    ],
+    lignes: [                                                  // un calcul par ligne, dans l'ordre
+      { id: 'tva', libelle: 'Montant de la TVA',
+        formule: `TVA = prix HT × taux = ${ht} × 20 % = ${tva} €`, // 💡 : formule AVEC les vrais chiffres
+        reponse: tva, unite: '€',
+        erreursClassiques: [{ valeur: ht, message: 'Tu as recopié le prix HT.' }] },
+      { id: 'ttc', libelle: 'Prix TTC', formule: `TTC = HT + TVA = ${ht} + ${tva} = ${ht + tva} €`, reponse: ht + tva, unite: '€' },
+      { id: 'coef', libelle: 'Coefficient multiplicateur', formule: 'Coefficient = 1 + taux = 1,2', reponse: 1.2, unite: '', tolerance: 0.001 },
+    ],
+    analyse: {                                                 // facultative : commentaire final
+      consigne: 'Choisis les 2 phrases justes sur cette facture.',
+      propositions: [
+        { id: 'a', texte: 'Le prix TTC est supérieur au prix HT.', vraie: true },
+        { id: 'b', texte: 'La TVA est ajoutée au prix hors taxes.', vraie: true },
+        { id: 'c', texte: 'Le prix TTC est inférieur au prix HT.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `Le prix TTC (${ht + tva} €) dépasse le prix HT (${ht} €) de la TVA (${tva} €).` },
+    },
+  }
+}
+
+export default { facture: genererFacture }   // nom → fonction (ou objet { generer, … })
+```
+Puis, dans l'entrée du registre : `modules: ['calcul', …]`, `generateur: 'facture'`.
+
+### 4.1 Contrat
+
+- Le générateur est une **fonction `(rng) => objet`** (`rng` : fonction sans argument qui renvoie un nombre dans [0, 1[ ; c'est `Math.random` en production, un générateur à graine dans les tests : `creerRng(graine)` de `saisie.js`). **N'appelez jamais `Math.random` directement** : utilisez `rng`. Ou un objet `{ generer(rng), conditions?, variables?, cas? }` (forme réservée au commentaire à l'ancienne mode de Gestion-Finance).
+- Les données doivent être **cohérentes** : toutes les valeurs dérivent des mêmes tirages ; aucune réponse n'est lue depuis la saisie de l'élève ; aucun `NaN`, `undefined` ou `null`.
+- Arrondissez à des valeurs « propres » (montants entiers ou multiples de 10, taux à 0,1 près) : l'élève calcule à la main.
+- Variez assez pour que deux parties diffèrent, sans produire de cas absurdes (négatifs inattendus, divisions par zéro).
+
+### 4.2 `contexte` : `[{ libelle, valeur, unite? }]`
+Affiché en tableau « Les données ». `valeur` : nombre (formaté à la française, `unite` `'€'` → « 1 200 € ») ou texte.
+
+### 4.3 `lignes` : une par calcul demandé
+| Champ | Rôle |
+|---|---|
+| `id` | identifiant unique dans l'énoncé |
+| `libelle` | ce qu'on demande (« Montant de la TVA ») ; l'unité est ajoutée après |
+| `formule` | formule rédigée **avec les vrais chiffres**, affichée par le bouton 💡 Indice |
+| `chiffres` | (facultatif) seconde ligne « Avec les chiffres : … » |
+| `solution` | (facultative) texte affiché après la réussite ou par « Voir la solution » ; par défaut `formule` |
+| `reponse` | la bonne valeur (nombre fini) |
+| `unite` | `'€'`, `'%'`, `''` ou un texte (« km », « jours »…) |
+| `tolerance` | écart accepté ; par défaut ±1 pour `'€'`, ±0,05 pour `'%'`, ±0,01 sinon |
+| `entier` | (facultatif) lire « 1.234 » comme 1234 ; vrai par défaut pour `'€'` |
+| `erreursClassiques` | `[{ valeur, message, tolerance? }]` : si la saisie vaut `valeur`, le message ciblé s'affiche (« Tu as oublié de multiplier par 100. ») |
+
+La saisie est lue avec tolérance (espaces, virgule ou point, « € », « % », signe − ou -). Après 2 erreurs, « Voir la solution » apparaît. +5 XP par ligne (3 avec indice), +25 XP quand tout est fini, badge « Entreprise bouclée sans indice » si aucun indice ni solution.
+
+### 4.4 `titre` et `consigne`
+`titre` en gras suivi de `consigne` (ou de « Calcule chaque ligne dans l'ordre. »).
+
+### 4.5 `analyse` (facultative) : `{ consigne?, propositions: [{ id, texte, vraie }], modele: { titre, texte } }`
+Plusieurs phrases dont certaines sont justes (`vraie: true`), d'autres non ; il faut au moins une de chaque. L'élève coche autant de phrases que de justes (+10 XP s'il les trouve toutes), puis lit `modele.texte`. Les textes sont déjà remplis avec les chiffres du tirage.
+
+### 4.6 Anciens noms
+Pour Gestion-Finance restent compris : `label` (= `libelle`), `attendu` (= `reponse`), `pieges` (= `erreursClassiques`, avec `tol`), `calcul` (= `solution`), `nom` et `activite` (en-tête « entreprise fictive »), `compte` (compte de résultat). Pour un nouveau Labo, utilisez les noms de §4.3.
+
+### 4.7 Valider un générateur
+Le test `tests/labo-contenu.test.js` tire 100 énoncés de chaque générateur nommé dans le registre et vérifie : contrat respecté (`verifierCalcul` dans `src/labo/calcul.js` : ids uniques, libellés, formules, réponses finies, tolérances, erreurs classiques complètes, analyse avec phrases justes et fausses), et aucune valeur invalide. Ajoutez en plus **vos propres vérifications de cohérence** dans un test dédié `tests/labo-<id>.test.js` (refaites les calculs à la main sur 200 tirages : voir `tests/labo.test.js`).
+
+### 4.8 Escalier (module `escalier`, cas particulier « cascade »)
+Réservé aux calculs en cascade (comme les SIG). Le générateur renvoie en plus `nom`, `activite`, `escalier: [{ id, label, montant, formule, calcul }]` et `caf: { montant, formule, calcul, formuleSous, calculSous }` (voir `generateurs/gestion-finance.js`). Sans `escalier`, l'onglet n'apparaît pas. Pour une autre cascade, demandez d'abord au propriétaire : le module affiche aujourd'hui un « hors-escalier » propre à la CAF.
+
+## 5. Chapitres du programme (`chapitresProgramme/<m>.js`, facultatif)
+
+La page d'un thème regroupe ses sections en « chapitres du programme » si le thème est déclaré ici :
+
+```js
+export default {
+  'droit-t5': [
+    { titre: 'Le contrat : formation et validité', sections: [0, 1, 2, 3] },
+    { titre: "L'exécution et l'inexécution", sections: [4, 5, 6] },
+  ],
+}
+```
+Règles (test `tests/chapitres-programme.test.js`) : chaque section du thème est dans **un seul** chapitre (partition exacte) ; les thèmes du fichier appartiennent à la matière du fichier. Le champ `chapitre` d'un Labo riche doit être le `titre` du chapitre qui contient toutes ses `sections`. Un thème non déclaré garde son affichage habituel. Helper : `chapitreProgrammeDe(themeId, idx)`.
+
+## 6. Le Labo léger automatique (rien à écrire)
+
+`laboAuto(themeId, idx)` (`app/src/labo/auto.js`) fabrique un Labo pour chaque chapitre : flashcards, QCM, vrai/faux, classer. Un module n'existe que s'il a au moins 4 éléments (pour « classer » : un exercice d'au moins 4 éléments répartis dans au moins 2 catégories). Sans module, pas de Labo pour ce chapitre. Langues et EPS sont exclues. Les éléments gardent leur `section`. Les QCM n'ont pas d'indice (rien n'est inventé). Les cartes dont le texte source contient un gras mal découpé sont écartées. Pour enrichir un chapitre, **écrivez un Labo riche** : sa carte remplace celle du Labo léger.
+
+## 7. Titres, XP et badges
+
+- XP commune à tous les Labos du compte (`stmg_labo_v1`, par compte), ajoutée aussi à l'XP du site.
+- Titres : métiers de la comptabilité (Stagiaire, Comptable junior, Analyste financier, Contrôleur de gestion, DAF) pour `gestion-finance` ; titres généraux (Débutant, Apprenti, Confirmé, Expert, Maître du Labo) pour les autres matières. Mêmes seuils : 80, 200, 380, 600 XP.
+- Badges (`src/labo/xp.js`) : Sans-faute QCM, 15+ en Vrai/Faux, Entreprise bouclée sans indice, Tout bien rangé (classer), Cas résolu (cas). L'écran « Mes badges » ne liste que ceux des modules du Labo.
+
+## 8. Tester (obligatoire avant la PR)
+
+1. `cd app && npx vitest run tests/labo-contenu.test.js tests/labo.test.js tests/labo-auto.test.js tests/chapitres-programme.test.js tests/liens.test.js`
+   `labo-contenu` vérifie **pour tout Labo du registre** : entrée complète (thème de la bonne matière, sections et `cours[].idx` existants, `chapitre` cohérent avec le programme, modules valides, générateur existant) ; JSON : `id` égal, aucun tiret long ; **minimums** (≥ 8 flashcards, ≥ 8 QCM, ≥ 8 vrai/faux si déclarés, ≥ 1 classer, ≥ 1 cas) ; **une seule bonne réponse** par QCM (choix distincts, `bonne` valide) ; indices et explications non vides ; `section` valide ; pas de doublon de question ; vrai/faux avec vrais et faux ; classer (catégories utilisées, éléments valides) ; cas (2 à 5 étapes) ; générateur (100 tirages sans valeur invalide). Les règles sont dans `tests/labo-validation.js` ; le Labo de test `tests/fixtures/labo-test.js` en est le modèle complet.
+2. Votre test de cohérence des calculs (`tests/labo-<id>.test.js`) si vous avez un générateur : refaites chaque réponse à la main (formule du cours) sur 200 tirages ; vérifiez les cas limites (négatifs, zéros).
+3. Un parcours Playwright pour votre Labo (modèle : `tests/parcours/labo.spec.js` et `tests/parcours/labo-plateforme.spec.js`) : `npx vite build` puis `npx playwright test -c pw.local.config.mjs --trace off tests/parcours/<spec>`. Vérifiez à 360 px, thème clair et sombre, au clavier, stockage bloqué, contraste (axe).
+4. `npx vitest run` complet : tout doit passer ; si une empreinte de contenu change, STOP (vous n'avez pas à toucher au contenu du site).
+5. Ne mettez **jamais** un Labo de test dans le registre de production. Les parcours déclarent un Labo de test dans la page avec `installerLaboTest(page)` (`tests/parcours/labo-fixture.js`) : le site ne lit `window.__LABOS_TEST__` et `window.__GENERATEURS_TEST__` que sur `localhost`.
+
+## 9. Check-list d'un Labo riche
+
+- [ ] Entrée dans `registre/<m>.js` (id unique, thème/matière/sections valides, `chapitre`, `modules`, `cours`).
+- [ ] `data/<id>.json` conforme (minimums, une seule bonne réponse, indices, explications, `section`).
+- [ ] Rien d'inventé : chaque affirmation vient du cours du site ; niveau (Terminale / Première) respecté.
+- [ ] Générateur : `rng` uniquement, valeurs propres, contrat respecté, test de cohérence.
+- [ ] Aucun tiret long ; phrases courtes ; tutoiement.
+- [ ] Tests ci-dessus verts ; parcours Playwright ajouté ; PR ouverte (ne pas fusionner).

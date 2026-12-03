@@ -25,7 +25,7 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 .labo-onglet { min-height: 48px; padding: .4rem .25rem; font-size: .85rem; font-weight: 600; text-align: center; line-height: 1.2; background: var(--c-card); color: var(--c-ink); border: 1px solid var(--labo-trait); border-radius: 8px; }
 .labo-onglet[aria-selected='true'] { background: var(--c-ink); color: var(--c-card); border-color: var(--c-ink); }
 .labo-panneau:focus-visible { outline-offset: 4px; }
-@media (min-width: 640px) { .labo-onglets { grid-template-columns: repeat(6, 1fr); } .labo-onglet { font-size: .95rem; } }
+@media (min-width: 640px) { .labo-onglets { grid-template-columns: repeat(var(--labo-n, 6), 1fr); } .labo-onglet { font-size: .95rem; } }
 
 /* Escalier */
 .labo-escalier { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
@@ -83,3 +83,14 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
   .labo-toast { animation: labo-toast-in .2s ease-out; }
   .labo-toast-niveau { animation: labo-niveau .6s ease-out; }
 }
+
+/* Classer (une ligne par élément, des boutons-catégories) et Cas (étapes à choix unique) */
+.labo-classer { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.labo-classer-element { padding: .75rem; background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+.labo-classer-element.labo-juste { background: var(--labo-ok-fond); border-color: var(--labo-ok); }
+.labo-classer-element.labo-faux { background: var(--labo-ko-fond); border-color: var(--labo-ko); }
+.labo-classer-choix { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .5rem; margin-top: .5rem; }
+.labo-classer-choix .labo-choix { min-height: 48px; }
+.labo-etapes { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.labo-etape-pastille { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .4rem; font-size: .85rem; font-weight: 700; border: 1px solid var(--labo-trait); border-radius: 6px; }
+.labo-etape-pastille[aria-current='step'] { background: var(--c-ink); color: var(--c-card); border-color: var(--c-ink); }
