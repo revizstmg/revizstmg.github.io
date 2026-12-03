@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 import { JEUX } from '../../src/data/jeuMaths.js'
 import { CHAPITRES } from '../../src/data/jeuChapitres.js'
-import { instancier, primeNotion } from '../../src/data/jeuModeles.js'
+import { instancier, primeNotion, OBJECTIF_NOTION as OBJECTIF } from '../../src/data/jeuModeles.js'
 
 // Jeu de maths : une entreprise qui grandit. Un seul geste par scène, de l'argent virtuel, des fiches d'aide puis de révision.
 const caisse = (page) => page.locator('.jm-caisse')
@@ -328,8 +328,11 @@ test('jeu de maths : en rejouant un chapitre, seulement les exercices (pas de co
   await expect(page.locator('.jm-dialogue')).toHaveCount(0)
   await expect(page.locator('.jm-question').first()).toBeVisible()
   await expect(page.locator('.jm-scene .jm-avatar')).toHaveCount(0)
+  // revenir plus tard : le chapitre déjà joué s'ouvre sur son bilan, et « Rejouer » ne propose que les exercices
   await page.goto(`./#/jeu-maths/${tid}/${idx}`)
   await page.reload()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  await page.getByRole('button', { name: 'Rejouer' }).click()
   await expect(page.getByRole('button', { name: /Rencontrer/ })).toHaveCount(0)
   await expect(page.locator('.jm-dialogue')).toHaveCount(0)
   await expect(page.locator('.jm-question').first()).toBeVisible()
@@ -367,5 +370,283 @@ test('maths : choix du format, puis révision sans le monde de l’entreprise', 
   await expect(page.getByRole('heading', { name: /Réviser les maths/ })).toBeVisible()
   await page.locator('[data-vers-entreprise]').click()
   await expect(page.getByRole('heading', { name: /Mon entreprise|Tu lances ton entreprise/ })).toBeVisible()
+  expect(erreurs).toEqual([])
+})
+
+/* ───────── Corrections après les rapports des testeurs (03/12/2026) ───────── */
+
+async function ouvrirChapitre(page, tid, idx, { rencontrer = true } = {}) {
+  await page.goto('./')
+  await attendreAccueil(page)
+  await page.goto(`./#/jeu-maths/${tid}/${idx}`)
+  await page.getByLabel('Nom de ta boutique').fill('MiamBox')
+  await page.getByRole('button', { name: /C’est parti/ }).click()
+  if (rencontrer) await page.getByRole('button', { name: /Rencontrer/ }).click()
+}
+
+// Une scène jouée volontairement faux (deux essais pour une saisie), jusqu'à la correction.
+async function rater(page, scene) {
+  if (scene.type === 'dialogue') await page.locator('.jm-dialogue').click()
+  else if (scene.type === 'choix') {
+    await page.locator('.jm-carte').nth(scene.cartes.findIndex((c) => !c.ok)).click()
+    await page.getByRole('button', { name: /Suite/ }).click()
+  } else if (scene.type === 'curseur') {
+    await page.locator('input[type=range]').fill(String(scene.reponse === scene.min ? scene.max : scene.min))
+    await page.getByRole('button', { name: 'Valider' }).click()
+    if (await page.getByRole('button', { name: 'Valider' }).count()) await page.getByRole('button', { name: 'Valider' }).click()
+    await page.getByRole('button', { name: /Suite/ }).click()
+  } else {
+    for (let essai = 0; essai < 2; essai++) { await page.getByLabel(/Ta réponse/).fill('12345'); await page.getByRole('button', { name: 'Valider' }).click() }
+    await page.getByRole('button', { name: /Suite/ }).click()
+  }
+}
+
+test('jeu de maths : un chapitre déjà joué s’ouvre sur son bilan (valider, revoir, rejouer, fiche), et le retour du navigateur revient au chapitre', async ({ page }) => {
+  test.setTimeout(180000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  await page.addInitScript(() => { Math.random = () => 0 })
+  const erreurs = await preparer(page, etatEleve())
+  await ouvrirChapitre(page, tid, idx)
+  for (const scene of chap.scenes) await jouerScene(page, scene)
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  // la carte : « à valider »
+  await page.goto('./#/jeu-maths')
+  await page.locator(`[data-theme-resume="${tid}"]`).click()
+  await expect(page.locator(`[data-chapitre="${tid}::${idx}"]`)).toContainText('à valider')
+  // rouvrir le chapitre : le bilan, pas la scène 1
+  await page.locator(`[data-chapitre="${tid}::${idx}"]`).click()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  await expect(page.locator('[data-valider]')).toBeVisible()
+  await expect(page.locator('[data-revoir]')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Rejouer' })).toBeVisible()
+  await expect(page.locator('[data-fiche]')).toBeVisible()
+  await expect(page.locator('.jm-dialogue')).toHaveCount(0)
+  await attendreCalme(page)
+  await audit(page)
+  // depuis « Revoir » ou « Valider », le retour du navigateur ramène au bilan du chapitre (pas à la carte)
+  await page.locator('[data-revoir]').click()
+  await expect(page.getByRole('heading', { name: 'Qu’est-ce que tu veux revoir ?' })).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  await page.locator('[data-valider]').click()
+  await expect(page.locator('[data-jeu-validation]')).toBeVisible()
+  await page.reload() // un rechargement garde l'écran
+  await expect(page.locator('[data-jeu-validation]')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  // chapitre validé : il s'ouvre aussi sur le bilan, avec « Rejouer » mais sans « Valider mes notions »
+  await validerNotions(page, chap, JEUX[tid].metier.perso)
+  await page.goto('./#/jeu-maths')
+  await page.locator(`[data-theme-resume="${tid}"]`).click()
+  await expect(page.locator(`[data-chapitre="${tid}::${idx}"]`)).toContainText('validé')
+  await page.locator(`[data-chapitre="${tid}::${idx}"]`).click()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  await expect(page.locator('[data-valider]')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Rejouer' })).toBeVisible()
+  expect(erreurs).toEqual([])
+})
+
+test('jeu de maths : un chapitre rendu avec toutes les réponses fausses n’est pas terminé (pas d’étoile), on recommence', async ({ page }) => {
+  test.setTimeout(180000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  const erreurs = await preparer(page, etatEleve())
+  await ouvrirChapitre(page, tid, idx)
+  for (const scene of chap.scenes) await rater(page, scene)
+  await expect(page.getByRole('heading', { name: 'Pas encore' })).toBeVisible()
+  await expect(page.getByText('Pas encore : relis la fiche et réessaie.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toHaveCount(0)
+  await expect(page.locator('[data-echec]')).not.toContainText('⭐')
+  await attendreCalme(page)
+  await audit(page)
+  // la carte : ni étoile ni « à valider »
+  await page.goto('./#/jeu-maths')
+  await page.locator(`[data-theme-resume="${tid}"]`).click()
+  await expect(page.locator(`[data-chapitre="${tid}::${idx}"]`)).not.toContainText('⭐')
+  await expect(page.locator(`[data-chapitre="${tid}::${idx}"]`)).not.toContainText('à valider')
+  // rouvrir : on rejoue depuis le début ; « Recommencer » repart de la première scène
+  await page.locator(`[data-chapitre="${tid}::${idx}"]`).click()
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toHaveCount(0)
+  expect(erreurs).toEqual([])
+})
+
+test('jeu de maths : « Recommencer » après un échec repart de la première scène, puis des réponses justes terminent le chapitre', async ({ page }) => {
+  test.setTimeout(180000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  const erreurs = await preparer(page, etatEleve())
+  await ouvrirChapitre(page, tid, idx)
+  for (const scene of chap.scenes) await rater(page, scene)
+  await page.locator('[data-recommencer]').click()
+  await expect(page.locator('.jm-dialogue')).toBeVisible() // première scène : la situation avec le personnage
+  for (const scene of chap.scenes) await jouerScene(page, scene)
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  expect(erreurs).toEqual([])
+})
+
+test('jeu de maths : une notion ne compte que pour une bonne réponse du premier coup (scènes, validation)', async ({ page }) => {
+  test.setTimeout(180000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  await page.addInitScript(() => { Math.random = () => 0 })
+  const erreurs = await preparer(page, etatEleve())
+  await ouvrirChapitre(page, tid, idx)
+  const premiere = chap.scenes.find((sc) => sc.type === 'saisie' && sc.aide)
+  const notion = chap.notions.find((n) => n.id === premiere.aide)
+  const attendu = chap.scenes.filter((sc) => sc.type !== 'dialogue' && sc.aide === notion.id).length - 1
+  let fait = false
+  for (const scene of chap.scenes) {
+    if (!fait && scene === premiere) { // fausse au premier essai, juste au second : ne compte pas
+      fait = true
+      await page.getByLabel(/Ta réponse/).fill('12345')
+      await page.getByRole('button', { name: 'Valider' }).click()
+      await page.getByLabel(/Ta réponse/).fill(String(scene.reponse).replace('.', ','))
+      await page.getByRole('button', { name: 'Valider' }).click()
+      await expect(page.getByText('ne compte pas pour la notion')).toBeVisible()
+      await page.getByRole('button', { name: /Suite/ }).click()
+    } else await jouerScene(page, scene)
+  }
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  const puce = page.locator('[data-notions-bilan] .jm-puce', { hasText: notion.titre })
+  await expect(puce).toContainText(`${Math.min(attendu, OBJECTIF)}/${OBJECTIF}`)
+  // validation : fausse puis juste → le total ne bouge pas ; juste du premier coup → +1
+  await page.locator('[data-valider]').click()
+  const total = async () => (await page.locator('[data-jeu-validation] .jm-puces .jm-puce b').allInnerTexts()).reduce((a, t) => a + Number(t.split('/')[0]), 0)
+  const connues = reponsesModeles(chap, JEUX[tid].metier.perso)
+  const question = async () => (await page.locator('.jm-question').first().innerText()).trim()
+  const avant = await total()
+  const q1 = await question()
+  await page.getByLabel(/Ta réponse/).fill('12345')
+  await page.getByRole('button', { name: 'Valider' }).click()
+  await page.getByLabel(/Ta réponse/).fill(String(connues[q1]).replace('.', ','))
+  await page.getByRole('button', { name: 'Valider' }).click()
+  await expect(page.getByText('ne compte pas pour la notion')).toBeVisible()
+  await page.getByRole('button', { name: /Suite/ }).click()
+  expect(await total()).toBe(avant)
+  const q2 = await question()
+  await page.getByLabel(/Ta réponse/).fill(String(connues[q2]).replace('.', ','))
+  await page.getByRole('button', { name: 'Valider' }).click()
+  await page.getByRole('button', { name: /Suite/ }).click()
+  expect(await total()).toBe(avant + 1)
+  expect(erreurs).toEqual([])
+})
+
+test('jeu de maths : un rechargement en pleine partie reprend à la scène en cours', async ({ page }) => {
+  test.setTimeout(120000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.scenes)
+  const chap = CHAPITRES[tid][idx]
+  const erreurs = await preparer(page, etatEleve())
+  await ouvrirChapitre(page, tid, idx)
+  for (const scene of chap.scenes.slice(0, 4)) await jouerScene(page, scene)
+  const progression = async () => page.locator('.jm-entete [role=progressbar][aria-label]').last().getAttribute('aria-valuenow')
+  const avant = await progression()
+  expect(Number(avant)).toBeGreaterThan(0)
+  await page.reload()
+  await expect(page.locator('[data-jeu-maths]')).toBeVisible()
+  expect(await progression()).toBe(avant)
+  // la suite se joue normalement jusqu'au bilan
+  for (const scene of chap.scenes.slice(4)) await jouerScene(page, scene)
+  await expect(page.getByRole('heading', { name: 'Chapitre terminé !' })).toBeVisible()
+  expect(erreurs).toEqual([])
+})
+
+// Mode Réviser : un exercice à la fois, fiche d'exercices qui garde le mode, mise en page mobile.
+for (const theme of ['light', 'dark']) {
+  test(`maths Réviser : un exercice à la fois par notion avec précédent/suivant, sans carte dans une carte, sans débordement à 320 px (${theme})`, async ({ page }) => {
+    test.setTimeout(120000)
+    const tid = 'math-c3'
+    const idx = CHAPITRES[tid].findIndex((c) => c.notions?.length)
+    const chap = CHAPITRES[tid][idx]
+    const erreurs = await preparer(page, etatEleve({ theme }))
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('./')
+    await attendreAccueil(page)
+    await page.goto(`./#/maths-reviser/${tid}/${idx}`)
+    await expect(page.getByText(/Retiens les formules/)).toBeVisible()
+    const sections = page.locator('[data-notion]')
+    await expect(sections).toHaveCount(chap.notions.length)
+    for (let k = 0; k < chap.notions.length; k++) {
+      const sec = sections.nth(k)
+      const n = chap.notions[k].modeles.length
+      await expect(sec.locator('[data-exercice]:visible')).toHaveCount(1)
+      await expect(sec.locator('[data-exo-compteur]')).toHaveText(`1/${n}`)
+      await expect(sec.locator('[data-exo-precedent]')).toBeDisabled()
+      await sec.locator('[data-exo-suivant]').click()
+      await expect(sec.locator('[data-exo-compteur]')).toHaveText(`2/${n}`)
+      await expect(sec.locator('[data-exercice]:visible')).toContainText(`Exercice 2/${n}`)
+      await sec.locator('[data-exo-precedent]').click()
+      await expect(sec.locator('[data-exo-compteur]')).toHaveText(`1/${n}`)
+    }
+    await expect(page.locator('.jm-scene .jm-scene')).toHaveCount(0) // plus de cartes emboîtées
+    // « Nouvelles valeurs » reste là
+    await expect(sections.first().locator('[data-nouvelles-valeurs]:visible')).toBeVisible()
+    // une page courte : un exercice par notion, pas neuf à la suite
+    for (let k = 0; k < chap.notions.length; k++) expect((await sections.nth(k).boundingBox()).height, `notion ${k + 1} : fiche et un seul exercice`).toBeLessThan(1700)
+    // la zone de réponse tient dans l'écran à 320 px
+    const champ = sections.first().locator('.jm-saisie:visible')
+    const boite = await champ.boundingBox()
+    expect(boite.x).toBeGreaterThanOrEqual(0)
+    expect(boite.x + boite.width).toBeLessThanOrEqual(320)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    await attendreCalme(page)
+    await audit(page)
+    expect(erreurs).toEqual([])
+  })
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`maths Réviser : la flèche d’un thème est dans sa carte, comme dans le jeu (mobile) (${theme})`, async ({ page }) => {
+    const erreurs = await preparer(page, etatEleve({ theme }))
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('./')
+    await attendreAccueil(page)
+    await page.goto('./#/maths-reviser/math-c3')
+    const resume = page.locator('[data-theme-resume="math-c3"]')
+    await expect(resume).toBeVisible()
+    const fleche = await resume.locator('.jm-theme-fleche').boundingBox()
+    const texte = await resume.locator('.jm-probleme-corps > span').first().boundingBox()
+    const titre = await resume.locator('.jm-probleme-chapitre').boundingBox()
+    expect(fleche.y).toBeGreaterThanOrEqual(titre.y + titre.height - 1) // sous le bandeau de titre, dans la carte
+    expect(Math.abs((fleche.y + fleche.height / 2) - (texte.y + texte.height / 2))).toBeLessThan(texte.height + 8) // sur la même ligne que le texte, pas seule dans une bande vide
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+    await attendreCalme(page)
+    await audit(page)
+    expect(erreurs).toEqual([])
+  })
+}
+
+test('maths Réviser : la fiche d’exercices garde le mode (adresse, retour, textes neutres)', async ({ page }) => {
+  test.setTimeout(120000)
+  const tid = 'math-c3'
+  const idx = CHAPITRES[tid].findIndex((c) => c.notions?.length && c.exercices?.length)
+  const chap = CHAPITRES[tid][idx]
+  const erreurs = await preparer(page, etatEleve())
+  await page.goto('./')
+  await attendreAccueil(page)
+  await page.goto(`./#/maths-reviser/${tid}/${idx}`)
+  await page.locator('[data-fiche-reviser]').click()
+  await expect(page).toHaveURL(new RegExp(`#/maths-reviser/${tid}/${idx}/fiche$`))
+  await expect(page.getByRole('heading', { name: chap.titre })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Corrigé' })).toBeVisible()
+  const entete = await page.locator('.jm-fiche-entete').innerText()
+  expect(entete).not.toMatch(/entreprise|probl[eè]me|Karim|Léa|poste|stand|mission/i)
+  // les exercices écrits pour l'entreprise ne sont pas repris
+  for (const e of chap.exercices) await expect(page.locator('.jm-fiche')).not.toContainText(e.enonce.replace(/\{nom\}/g, 'MiamBox').slice(0, 40))
+  expect(await page.locator('.jm-fiche-exo').count()).toBeGreaterThan(0)
+  await attendreCalme(page)
+  await audit(page)
+  await page.locator('[data-retour-chapitre]').click()
+  await expect(page).toHaveURL(new RegExp(`#/maths-reviser/${tid}/${idx}$`))
+  await expect(page.getByText(/Retiens les formules/)).toBeVisible()
+  // la fiche ouverte depuis le jeu reste celle du jeu
+  await page.goto(`./#/jeu-maths/${tid}/${idx}/fiche`)
+  await expect(page.locator('.jm-fiche-entete')).toContainText('problème de l’entreprise')
+  await expect(page.locator('[data-retour-chapitre]')).toHaveAttribute('href', new RegExp(`#/jeu-maths/${tid}/${idx}$`))
   expect(erreurs).toEqual([])
 })
