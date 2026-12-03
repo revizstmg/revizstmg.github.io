@@ -21,7 +21,7 @@ import { lireEtatPaiement } from './abonnement.js'
 export const PAGES_PAYANTES = [
   '/missions', '/seance', '/parcours', '/mes-notes', '/coach', '/coach-ia', '/revision',
   '/excellence-economique', '/bac-blanc', '/grand-oral', '/etude-de-gestion',
-  '/fiches-photo', '/atelier-formules', '/methodo', '/sport-bac', '/classement',
+  '/fiches-photo', '/atelier-formules', '/methodo', '/sport-bac', '/classement', '/labo',
 ]
 // Offre gratuite : exercices visibles par chapitre et cartes du mode Scroll par chapitre.
 export const LIMITE_EXOS_GRATUIT = 2

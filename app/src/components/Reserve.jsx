@@ -48,6 +48,7 @@ const CE_QUE_TU_DEBLOQUES = [
   ['/mes-notes', 'Tu rentres tes notes de classe, le site te dit quoi revoir en premier.'],
   ['/coach', 'Un coach qui te propose quoi faire maintenant, quand tu n’as pas d’idée.'],
   ['/vacances', 'Un plan pour réviser pendant les vacances sans y passer tes journées.'],
+  ['/labo', 'Des exercices interactifs : escalier des SIG, flashcards, QCM, vrai/faux et calcul guidé sur une entreprise générée.'],
   ['/parcours', 'Un plan semaine par semaine, calé sur ton temps libre et la note que tu vises.'],
 ]
 const ceQueTuDebloques = (pathname) => CE_QUE_TU_DEBLOQUES.find(([p]) => pathname === p || pathname.startsWith(p + '/'))?.[1] || null

@@ -60,6 +60,7 @@ const Vacances = lazy(() => import('./pages/Vacances.jsx'))
 const Avenir = lazy(() => import('./pages/Avenir.jsx'))
 const Parcours = lazy(() => import('./pages/Parcours.jsx'))
 const Missions = lazy(() => import('./pages/Missions.jsx'))
+const Labo = lazy(() => import('./labo/Labo.jsx'))
 
 // Rétro-compatibilité : les anciens liens /subject/:sid/chapter/:cid
 // (où le chapitre était en fait un thème) redirigent vers la page Thème.
@@ -82,6 +83,12 @@ function MathsEnJeu({ page, children }) {
   if (page === 'theme' && JEUX[tid] && getChapter(tid)?.subjectId === sid) return <Navigate to={mode === 'reviser' ? `/maths-reviser/${tid}` : mode === 'entreprise' ? `/jeu-maths/${tid}` : '/maths-mode'} replace />
   if (page === 'matiere' && ['maths', 'p1-maths'].includes(sid)) return <Navigate to={accueilMaths()} replace />
   return children
+}
+
+// /labo/:id ouvre le premier onglet : l'adresse porte toujours l'onglet, la page ne se recrée donc pas d'un onglet à l'autre.
+function LaboOngletParDefaut() {
+  const { id } = useParams()
+  return <Navigate to={`/labo/${id}/escalier`} replace />
 }
 
 function OldChapterRedirect() {
@@ -126,6 +133,9 @@ export default function App() {
         <Route path="/jeu-maths/:tid" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid/:cidx" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid/:cidx/:sous" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
+        <Route path="/labo" element={<Navigate to="/labo/gf-sig-caf/escalier" replace />} />
+        <Route path="/labo/:id" element={<LaboOngletParDefaut />} />
+        <Route path="/labo/:id/:onglet" element={<Labo />} />
         <Route path="/seance" element={<ContenuFiliere><Seance /></ContenuFiliere>} />
         <Route path="/vacances" element={<Vacances />} />
         <Route path="/parcours-avenir" element={<Avenir />} />

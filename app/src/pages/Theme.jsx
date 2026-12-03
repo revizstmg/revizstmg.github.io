@@ -12,6 +12,8 @@ import { Rich } from '../components/ui.jsx'
 import { Essentiel, Resources, CourseText } from '../components/Course.jsx'
 import { DeckDownload } from '../components/DeckDownload.jsx'
 import { OutilReserve } from '../components/PastillePremium.jsx'
+import CarteLabo from '../labo/CarteLabo.jsx'
+import { labosDuTheme } from '../labo/index.js'
 import ThemeTest from '../games/ThemeTest.jsx'
 import Exam from '../games/Exam.jsx'
 import GameHost from '../games/GameHost.jsx'
@@ -248,6 +250,7 @@ export default function Theme() {
       {/* Pour réviser tout le thème : une ligne par outil, dépliée à la demande */}
       {tab === 'outils' && (
         <section key={tid} className="space-y-2.5">
+          {labosDuTheme(tid).map((labo) => <CarteLabo key={labo.id} labo={labo} />)}
           {casPratiquesDuTheme(tid).length>0&&<button className="card w-full p-4 text-start" onClick={()=>setEtude({id:tid+'::cas-transversal',type:'caspratique',title:'Cas transversaux du thème',cases:casPratiquesDuTheme(tid)})}><strong>Cas pratiques du thème</strong><p className="mt-2 text-sm">Des situations qui mobilisent plusieurs chapitres de ce thème. Cet entraînement ne remplace pas les exercices propres à chaque chapitre.</p></button>}
           {etudeDuTheme && (
             <button onClick={() => setEtude(etudeDuTheme)} className="card group flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
