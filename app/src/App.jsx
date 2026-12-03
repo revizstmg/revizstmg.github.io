@@ -10,6 +10,7 @@ import { getLinkedChild } from './parent.js'
 import AvecCompte from './components/CompteRequis.jsx'
 import GardeAcces from './components/Reserve.jsx'
 import { Chargement, ContenuMatiere, ContenuFiliere } from './content/Contenu.jsx'
+import { getLabo, ongletParDefaut } from './labo/index.js'
 
 // Chaque page est un fichier compilé à part, chargé quand on l'ouvre.
 const ExampleStudy = lazy(() => import('./pages/ExampleStudy.jsx'))
@@ -61,6 +62,8 @@ const Avenir = lazy(() => import('./pages/Avenir.jsx'))
 const Parcours = lazy(() => import('./pages/Parcours.jsx'))
 const Missions = lazy(() => import('./pages/Missions.jsx'))
 const Labo = lazy(() => import('./labo/Labo.jsx'))
+const LaboAuto = lazy(() => import('./labo/LaboAuto.jsx'))
+const LaboAutoParDefaut = lazy(() => import('./labo/LaboAuto.jsx').then((m) => ({ default: m.LaboAutoParDefaut })))
 
 // Rétro-compatibilité : les anciens liens /subject/:sid/chapter/:cid
 // (où le chapitre était en fait un thème) redirigent vers la page Thème.
@@ -85,10 +88,11 @@ function MathsEnJeu({ page, children }) {
   return children
 }
 
-// /labo/:id ouvre le premier onglet : l'adresse porte toujours l'onglet, la page ne se recrée donc pas d'un onglet à l'autre.
+// /labo/:id ouvre le premier onglet du Labo : l'adresse porte toujours l'onglet, la page ne se recrée donc pas d'un onglet à l'autre.
 function LaboOngletParDefaut() {
   const { id } = useParams()
-  return <Navigate to={`/labo/${id}/escalier`} replace />
+  const labo = getLabo(id)
+  return <Navigate to={`/labo/${id}/${labo ? ongletParDefaut(labo) : 'escalier'}`} replace />
 }
 
 function OldChapterRedirect() {
@@ -134,6 +138,8 @@ export default function App() {
         <Route path="/jeu-maths/:tid/:cidx" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid/:cidx/:sous" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/labo" element={<Navigate to="/labo/gf-sig-caf/escalier" replace />} />
+        <Route path="/labo/auto/:themeId/:idx" element={<LaboAutoParDefaut />} />
+        <Route path="/labo/auto/:themeId/:idx/:onglet" element={<LaboAuto />} />
         <Route path="/labo/:id" element={<LaboOngletParDefaut />} />
         <Route path="/labo/:id/:onglet" element={<Labo />} />
         <Route path="/seance" element={<ContenuFiliere><Seance /></ContenuFiliere>} />

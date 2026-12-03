@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { sigCaf, verifierEntreprise, corriger, ORDRE_CALCULS, GENERATEURS, getGenerateur } from '../src/labo/generateurs.js'
+import { sigCaf, verifierEntreprise, corriger, ORDRE_CALCULS, GENERATEURS, getGenerateur } from '../src/labo/generateurs/index.js'
 import { creerRng, lireNombre, estJuste, tolerance, fmtNombre, fmtEuro, melanger, remplir } from '../src/labo/saisie.js'
 import { TITRES, BADGES, titreDe, lireLabo, ecrireLabo, gagnerXp, debloquerBadge, noterMeilleur, oublierCopie, CLE_LABO } from '../src/labo/xp.js'
 import { LABOS, ONGLETS, laboDuChapitre, labosDuTheme, getLabo, adresseCours } from '../src/labo/index.js'
@@ -302,8 +302,10 @@ describe('Labo : registre', () => {
     expect(adresseCours(l, l.cours[0].idx)).toBe('/subject/gestion-finance/theme/gf-t2/chapter/8')
     expect(l.cours.map((c) => c.idx)).toEqual([8, 10, 18])
   })
-  it('chaque Labo nomme un générateur existant et six onglets', () => {
-    for (const l of Object.values(LABOS)) expect(GENERATEURS[l.generateur]).toBeTruthy()
-    expect(ONGLETS.map((o) => o.id)).toEqual(['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'calcul'])
+  it('chaque Labo qui nomme un générateur en a un, et le moteur connaît huit onglets', () => {
+    for (const l of Object.values(LABOS)) if (l.generateur) expect(GENERATEURS[l.generateur]).toBeTruthy()
+    expect(ONGLETS.map((o) => o.id)).toEqual(['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul'])
+    // Gestion-Finance déclare ses six modules d'origine, dans l'ordre d'origine
+    expect(getLabo('gf-sig-caf').modules).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'calcul'])
   })
 })

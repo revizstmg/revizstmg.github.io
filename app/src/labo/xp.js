@@ -12,19 +12,39 @@ export const TITRES = [
   { seuil: 600, nom: 'DAF' },
 ]
 
-export const BADGES = [
-  { id: 'sans-faute-qcm', nom: 'Sans-faute QCM', quoi: 'Répondre juste à toutes les questions d’un QCM.' },
-  { id: 'vf-15', nom: '15+ en Vrai/Faux', quoi: 'Donner au moins 15 bonnes réponses en 60 secondes.' },
-  { id: 'entreprise-sans-indice', nom: 'Entreprise bouclée sans indice', quoi: 'Réussir tous les calculs d’une entreprise sans indice ni solution.' },
+// Titres des Labos des autres matières (mêmes seuils d'XP : l'XP du Labo est commune à tous les Labos d'un compte).
+export const TITRES_GENERAUX = [
+  { seuil: 0, nom: 'Débutant' },
+  { seuil: 80, nom: 'Apprenti' },
+  { seuil: 200, nom: 'Confirmé' },
+  { seuil: 380, nom: 'Expert' },
+  { seuil: 600, nom: 'Maître du Labo' },
 ]
+// Les titres de métier (stagiaire, DAF…) ne vont qu'aux Labos de Gestion-Finance.
+export const titresPour = (matiere) => (!matiere || matiere === 'gestion-finance' ? TITRES : TITRES_GENERAUX)
+
+// `module` : le badge n'est proposé que par les Labos qui ont ce module (l'écran « Mes badges » ne liste que les siens).
+export const BADGES = [
+  { id: 'sans-faute-qcm', module: 'qcm', nom: 'Sans-faute QCM', quoi: 'Répondre juste à toutes les questions d’un QCM.' },
+  { id: 'vf-15', module: 'vraiFaux', nom: '15+ en Vrai/Faux', quoi: 'Donner au moins 15 bonnes réponses en 60 secondes.' },
+  { id: 'entreprise-sans-indice', module: 'calcul', nom: 'Entreprise bouclée sans indice', quoi: 'Réussir tous les calculs d’une entreprise sans indice ni solution.' },
+]
+// Badges des modules « classer » et « cas » (ajoutés après les trois premiers).
+export const BADGES_PLUS = [
+  { id: 'classer-parfait', module: 'classer', nom: 'Tout bien rangé', quoi: 'Ranger tous les éléments d’un exercice dans la bonne catégorie, du premier coup.' },
+  { id: 'cas-parfait', module: 'cas', nom: 'Cas résolu', quoi: 'Réussir toutes les étapes d’un cas, du premier coup.' },
+]
+export const TOUS_LES_BADGES = [...BADGES, ...BADGES_PLUS]
+// Badges proposés par un Labo : ceux de ses modules affichés.
+export const badgesDuLabo = (modules) => TOUS_LES_BADGES.filter((b) => modules.includes(b.module))
 
 // Titre atteint avec un total d'XP, et ce qu'il reste à gagner pour le suivant.
-export function titreDe(xp) {
+export function titreDe(xp, titres = TITRES) {
   const v = Math.max(0, Math.round(Number(xp) || 0))
   let index = 0
-  TITRES.forEach((t, i) => { if (v >= t.seuil) index = i })
-  const actuel = TITRES[index]
-  const suivant = TITRES[index + 1] || null
+  titres.forEach((t, i) => { if (v >= t.seuil) index = i })
+  const actuel = titres[index]
+  const suivant = titres[index + 1] || null
   return {
     index, nom: actuel.nom, xp: v, suivant,
     reste: suivant ? suivant.seuil - v : 0,
@@ -67,17 +87,17 @@ export function ecrireLabo(compte, etat) {
 }
 
 // Ajoute de l'XP : renvoie le nouvel état et, si on vient de changer de titre, le nouveau titre.
-export function gagnerXp(etat, n) {
+export function gagnerXp(etat, n, titres = TITRES) {
   const gain = Math.max(0, Math.round(Number(n) || 0))
-  const avant = titreDe(etat.xp)
+  const avant = titreDe(etat.xp, titres)
   const suivant = proprete({ ...etat, xp: etat.xp + gain })
-  const apres = titreDe(suivant.xp)
+  const apres = titreDe(suivant.xp, titres)
   return { etat: suivant, gain, nouveauTitre: apres.index > avant.index ? apres.nom : null }
 }
 
 // Débloque un badge (une seule fois) : renvoie le nouvel état et si c'est une nouveauté.
 export function debloquerBadge(etat, id) {
-  if (!BADGES.some((b) => b.id === id) || etat.badges[id]) return { etat, nouveau: false }
+  if (!TOUS_LES_BADGES.some((b) => b.id === id) || etat.badges[id]) return { etat, nouveau: false }
   return { etat: proprete({ ...etat, badges: { ...etat.badges, [id]: true } }), nouveau: true }
 }
 

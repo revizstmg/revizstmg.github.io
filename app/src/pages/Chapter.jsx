@@ -2,6 +2,7 @@ import { useNiveauAcces } from '../components/Reserve.jsx'
 import { OutilReserve } from '../components/PastillePremium.jsx'
 import CarteLabo from '../labo/CarteLabo.jsx'
 import { laboDuChapitre } from '../labo/index.js'
+import { laboAuto } from '../labo/auto.js'
 import { LIMITE_EXOS_GRATUIT } from '../data/acces.js'
 import { TextePublic } from '../localisation/PublicText.jsx'
 import './CourseStudio.css'
@@ -239,7 +240,7 @@ function ChapitreCours() {
             ⚡ <TextePublic text="Jouer maintenant" />
           </button>
         )}
-        {(() => { const labo = laboDuChapitre(tid, chapter.idx); return labo ? <CarteLabo labo={labo} /> : null })()}
+        {(() => { if (tab !== 'exos') return null; const labo = laboDuChapitre(tid, chapter.idx) || laboAuto(tid, chapter.idx); return labo ? <CarteLabo labo={labo} /> : null })()}
         {(() => {
           const deck = gratuit ? null : games.find((g) => g.type === 'flashcard')
           if (!deck) return null

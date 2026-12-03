@@ -27,13 +27,13 @@ test('Premium : le Labo s’ouvre depuis l’onglet Outils du thème, et la fich
   expect(erreurs).toEqual([])
 })
 
-test('Premium : la carte du Labo est dans l’onglet Exercices des chapitres 8, 9, 10, 15 et 17 seulement', async ({ page }) => {
+test('Premium : la carte du Labo riche est dans l’onglet Exercices des chapitres 8, 9, 10, 15 et 17 seulement (les autres ont le Labo léger)', async ({ page }) => {
   test.setTimeout(150000)
   const erreurs = await preparer(page)
   for (const idx of [8, 9, 10, 15, 17, 6]) {
     await page.goto(`${THEME}/chapter/${idx}`); await attendreAccueil(page)
     await page.getByRole('button', { name: /Exercices/ }).first().click()
-    if (idx === 6) { await expect(page.locator('[data-labo-carte]')).toHaveCount(0); continue }
+    if (idx === 6) { await expect(page.locator('[data-labo-carte="gf-sig-caf"]')).toHaveCount(0); await expect(page.locator('[data-labo-carte-type="auto"]')).toBeVisible(); continue }
     const carte = page.locator('[data-labo-carte="gf-sig-caf"]')
     await expect(carte, `chapitre ${idx}`).toBeVisible()
     if (idx === 10) { await carte.click(); await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/); await expect(page.locator('[data-labo]')).toBeVisible() }

@@ -1,8 +1,9 @@
 // Générateurs d'entreprises fictives du Labo. Un générateur = un objet { generer, conditions, variables, cas }.
 // Le moteur (Labo.jsx et modules/) ne connaît que la forme de l'entreprise renvoyée :
 //   { nom, activite, ca, caN1, compte, notes, lignes, escalier, caf, valeurs }
-// Pour un autre chapitre : écrire un autre générateur, l'ajouter à GENERATEURS, et le nommer dans le registre (index.js).
-import { fmtNombre, fmtEuro, estJuste, tolerance } from './saisie.js'
+// Pour un autre chapitre : écrire un autre générateur dans le fichier de sa matière (generateurs/<matière>.js)
+// et le nommer dans l'entrée du registre (labo/registre/<matière>.js). Contrat : docs/LABO.md.
+import { fmtNombre, fmtEuro, estJuste, tolerance } from '../saisie.js'
 
 const ENTREPRISES = [
   ['PlumeTech', 'fabrication de composants électroniques'],
@@ -319,10 +320,10 @@ const variables = (e) => {
 // Cas d'analyse : choisit la conclusion de l'analyse modèle.
 const cas = (e) => `${e.valeurs.rn > 0 ? 'rn_positif' : 'rn_negatif'}_${e.valeurs.cafAdd > 0 ? 'caf_positive' : 'caf_negative'}`
 
-export const GENERATEURS = {
+// Générateurs de la matière (nom → objet { generer, conditions, variables, cas }), agrégés par generateurs/index.js.
+export default {
   sigCaf: { id: 'sigCaf', generer: genererSigCaf, conditions, variables, cas },
 }
-export const getGenerateur = (nom) => GENERATEURS[nom] || null
 export const sigCaf = genererSigCaf
 
 // Correction d'une saisie : { statut: 'juste' | 'faux', message? } (message ciblé pour une erreur classique).

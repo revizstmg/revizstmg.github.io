@@ -4,7 +4,8 @@
 // est rangée dans UN chapitre, tous visibles d'emblée, dans l'ordre d'apprentissage.
 // `sections` = numéros (0, 1, 2…) des sections du thème, tels qu'ils figurent dans /chapter/<n>.
 // Un test (tests/chapitres-programme.test.js) vérifie que chaque section est dans un chapitre, une seule fois.
-export const CHAPITRES_PROGRAMME = {
+// Ce fichier ne contient que les thèmes de gestion-finance : une matière = un fichier (voir index.js).
+export default {
   'gf-t1': [
     { titre: 'Les règles comptables : image fidèle, plan comptable et partie double', sections: [1, 4, 19, 18, 6, 8, 9] },
     { titre: 'La TVA : collectée, déductible, à décaisser', sections: [0, 5, 3, 17, 21] },

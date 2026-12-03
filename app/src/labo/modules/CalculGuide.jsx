@@ -1,8 +1,9 @@
-// Calcul guidé : une entreprise générée, un compte de résultat, puis un calcul par ligne, dans l'ordre du cours.
+// Calcul guidé : des données générées (contexte), puis un calcul par ligne, dans l'ordre du cours, et un commentaire final facultatif.
+// Générique : tout ce qui vient d'un générateur normalisé (calcul.js). Pour Gestion-Finance : l'entreprise, son compte de résultat.
 import { useEffect, useMemo, useState } from 'react'
 import { useLabo } from '../contexte.js'
-import { corriger } from '../generateurs.js'
-import { fmtEuro, lireNombre, melanger, remplir } from '../saisie.js'
+import { corrigerLigne, libelleUnite } from '../calcul.js'
+import { fmtEuro, fmtNombre, lireNombre, melanger, remplir } from '../saisie.js'
 
 const XP_SANS_INDICE = 5
 const XP_AVEC_INDICE = 3
@@ -34,15 +35,15 @@ function Calcul({ stock }) {
   const verifier = (l) => {
     const e = etats[l.id] || { erreurs: 0, indice: false }
     const brut = saisies[l.id] ?? ''
-    const n = lireNombre(brut, { entier: l.unite === '€' })
+    const n = lireNombre(brut, { entier: l.entier })
     if (n === null) {
       maj(l.id, { message: brut.trim() ? 'Je ne comprends pas cette saisie : écris un nombre (espaces, virgule ou point acceptés).' : 'Écris ta réponse avant de vérifier.', ton: 'info' })
       return
     }
-    const r = corriger(l, n)
+    const r = corrigerLigne(l, n)
     if (r.statut === 'juste') {
       const xp = e.indice ? XP_AVEC_INDICE : XP_SANS_INDICE
-      maj(l.id, { fini: 'juste', message: `Juste ! ${l.calcul}`, ton: 'ok' })
+      maj(l.id, { fini: 'juste', message: `Juste ! ${l.solution}`, ton: 'ok' })
       gagner(xp, e.indice ? 'avec indice' : 'sans indice')
     } else {
       const erreurs = e.erreurs + 1
@@ -51,7 +52,7 @@ function Calcul({ stock }) {
     }
   }
   const indice = (l) => maj(l.id, { indice: true })
-  const solution = (l) => maj(l.id, { fini: 'solution', message: `Solution : ${l.calcul}`, ton: 'info' })
+  const solution = (l) => maj(l.id, { fini: 'solution', message: `Solution : ${l.solution}`, ton: 'info' })
 
   // Entreprise bouclée : bonus d'XP, et badge si aucun indice ni solution n'a servi.
   useEffect(() => {
@@ -65,10 +66,13 @@ function Calcul({ stock }) {
     <section className="space-y-3" aria-labelledby="calcul-titre" data-no-translate lang="fr">
       <div className="card p-4">
         <h2 id="calcul-titre" className="font-display text-xl font-medium">Calcul guidé</h2>
-        <p className="mt-1 text-sm" data-entreprise><strong>{entreprise.nom}</strong>, entreprise fictive : {entreprise.activite}. Calcule chaque ligne dans l’ordre. Montants en euros, taux en pourcentage à 0,1 point près.</p>
+        {entreprise.nom
+          ? <p className="mt-1 text-sm" data-entreprise><strong>{entreprise.nom}</strong>, entreprise fictive : {entreprise.activite}. Calcule chaque ligne dans l’ordre. Montants en euros, taux en pourcentage à 0,1 point près.</p>
+          : <p className="mt-1 text-sm" data-entreprise><strong>{entreprise.titre}</strong>{entreprise.consigne ? <> {entreprise.consigne}</> : ' Calcule chaque ligne dans l’ordre.'}</p>}
         <p className="mt-2 text-sm font-semibold" data-calcul-avancement>{termines} calcul{termines > 1 ? 's' : ''} terminé{termines > 1 ? 's' : ''} sur {lignes.length}</p>
       </div>
 
+      {entreprise.compte ? (
       <details className="card p-4" open data-compte>
         <summary className="labo-resume">Compte de résultat de {entreprise.nom}</summary>
         <div className="mt-3 space-y-4">
@@ -88,6 +92,19 @@ function Calcul({ stock }) {
           </ul>
         </div>
       </details>
+      ) : entreprise.contexte?.length > 0 && (
+        <details className="card p-4" open data-contexte>
+          <summary className="labo-resume">Les données</summary>
+          <table className="labo-table mt-3">
+            <caption className="sr-only">Données de l’énoncé</caption>
+            <tbody>
+              {entreprise.contexte.map((c) => (
+                <tr key={c.libelle}><th scope="row">{c.libelle}</th><td>{typeof c.valeur === 'number' ? (c.unite === '€' ? fmtEuro(c.valeur) : `${fmtNombre(c.valeur, Number.isInteger(c.valeur) ? 0 : 2)}${c.unite ? ` ${c.unite}` : ''}`) : `${c.valeur}${c.unite ? ` ${c.unite}` : ''}`}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </details>
+      )}
 
       <ol className="space-y-3" data-lignes>
         {lignes.map((l, k) => {
@@ -96,7 +113,7 @@ function Calcul({ stock }) {
           return (
             <li key={l.id} className="card p-4" data-ligne={l.id}>
               <form onSubmit={(ev) => { ev.preventDefault(); if (!fini) verifier(l) }}>
-                <label htmlFor={`calc-${l.id}`} className="block font-semibold">{k + 1}. {l.label} <span className="font-normal labo-doux">({l.unite === '%' ? 'en %' : 'en €'})</span></label>
+                <label htmlFor={`calc-${l.id}`} className="block font-semibold">{k + 1}. {l.libelle}<span className="font-normal labo-doux">{libelleUnite(l.unite)}</span></label>
                 <div className="mt-2 flex gap-2">
                   <input
                     id={`calc-${l.id}`}
@@ -121,7 +138,7 @@ function Calcul({ stock }) {
                   </div>
                 )}
                 {e.indice && !fini && (
-                  <p className="mt-2 text-sm" data-indice-texte><strong>Formule :</strong> {l.formule}<span className="block labo-doux">Avec les chiffres : {l.chiffres}</span></p>
+                  <p className="mt-2 text-sm" data-indice-texte><strong>Formule :</strong> {l.formule}{l.chiffres && <span className="block labo-doux">Avec les chiffres : {l.chiffres}</span>}</p>
                 )}
                 <p id={`calc-msg-${l.id}`} role="status" className={`mt-2 text-sm ${e.ton === 'ok' ? 'labo-ok' : e.ton === 'ko' ? 'labo-ko' : ''}`} data-message>
                   {e.message ? <>{e.ton === 'ok' ? '✓ ' : e.ton === 'ko' ? '✗ ' : ''}{e.message}</> : ''}
@@ -134,41 +151,57 @@ function Calcul({ stock }) {
 
       {tout && <Analyse stock={stock} />}
 
-      <button type="button" className="btn-primary w-full" data-nouvelle-entreprise onClick={nouvelleEntreprise}>Nouvelle entreprise</button>
+      <button type="button" className="btn-primary w-full" data-nouvelle-entreprise onClick={nouvelleEntreprise}>{entreprise.nom ? 'Nouvelle entreprise' : 'Nouvelles données'}</button>
     </section>
   )
 }
 
-// Mini-commentaire : trois phrases justes à choisir parmi six, puis l'analyse modèle.
+// Commentaire final : on choisit les phrases justes parmi les propositions, puis on lit l'analyse modèle.
+// Deux sources : `entreprise.analyse` (le générateur dit lui-même quelles phrases sont justes), ou, pour Gestion-Finance,
+// le JSON du Labo (donnees.analyse) et les conditions du générateur.
+function analyseDe(entreprise, generateur, donnees) {
+  if (entreprise.analyse) {
+    const a = entreprise.analyse
+    return { consigne: a.consigne, propositions: a.propositions.map((p) => ({ id: p.id, texte: p.texte, vraie: !!p.vraie })), modele: { titre: a.modele.titre, texte: a.modele.texte } }
+  }
+  if (!donnees?.analyse || !generateur?.conditions) return null
+  const variables = generateur.variables(entreprise)
+  return {
+    propositions: donnees.analyse.propositions.map((p) => ({ id: p.id, texte: remplir(p.texte, variables), vraie: !!generateur.conditions[p.cond](entreprise) })),
+    modele: { titre: donnees.analyse.modele.titre, suite: remplir(donnees.analyse.modele.conclusions[generateur.cas(entreprise)], variables) },
+  }
+}
+
 function Analyse({ stock }) {
   const { entreprise, generateur, donnees, gagner } = useLabo()
-  const propositions = donnees.analyse.propositions
+  const analyse = useMemo(() => analyseDe(entreprise, generateur, donnees), [entreprise, generateur, donnees])
+  const propositions = analyse?.propositions || []
   const ordre = useMemo(() => melanger(propositions), [propositions, entreprise.seq])
-  const vraies = propositions.filter((p) => generateur.conditions[p.cond](entreprise))
-  const variables = generateur.variables(entreprise)
+  const vraies = propositions.filter((p) => p.vraie)
   const [choix, setChoix] = useState(stock.analyse.choix)
   const [valide, setValide] = useState(stock.analyse.valide)
   useEffect(() => { stock.analyse = { choix, valide } }, [choix, valide, stock])
+  if (!analyse) return null
 
   const bascule = (id) => { if (!valide) setChoix(choix.includes(id) ? choix.filter((c) => c !== id) : choix.length < vraies.length ? [...choix, id] : choix) }
   const trouvees = choix.filter((id) => vraies.some((p) => p.id === id)).length
   const valider = () => { setValide(true); if (trouvees === vraies.length) gagner(XP_ANALYSE, 'analyse juste') }
-  const modele = donnees.analyse.modele
+  const sujet = entreprise.nom || 'cette situation'
 
   return (
     <div className="card p-4 space-y-3" data-analyse data-no-translate lang="fr">
       <h3 className="font-display text-lg font-medium">Ton commentaire d’analyse</h3>
       <fieldset>
-        <legend className="text-sm font-semibold">Choisis les {vraies.length} phrases qui décrivent la situation de {entreprise.nom} ({choix.length} sur {vraies.length})</legend>
+        <legend className="text-sm font-semibold">{analyse.consigne || `Choisis les ${vraies.length} phrases qui décrivent la situation de ${sujet}`} ({choix.length} sur {vraies.length})</legend>
         <ul className="mt-2 space-y-2">
           {ordre.map((p) => {
             const coche = choix.includes(p.id)
-            const juste = valide && vraies.some((v) => v.id === p.id)
+            const juste = valide && p.vraie
             return (
               <li key={p.id}>
                 <label className={`labo-case ${valide && coche ? (juste ? 'labo-juste' : 'labo-faux') : ''}`}>
                   <input type="checkbox" checked={coche} disabled={valide || (!coche && choix.length >= vraies.length)} onChange={() => bascule(p.id)} data-phrase={p.id} />
-                  <span>{remplir(p.texte, variables)}{valide && coche ? <strong>{juste ? ' ✓ Juste' : ' ✗ Ne correspond pas à cette entreprise'}</strong> : ''}{valide && !coche && juste ? <strong> (c’était une bonne phrase)</strong> : ''}</span>
+                  <span>{p.texte}{valide && coche ? <strong>{juste ? ' ✓ Juste' : ' ✗ Ne correspond pas à cette situation'}</strong> : ''}{valide && !coche && juste ? <strong> (c’était une bonne phrase)</strong> : ''}</span>
                 </label>
               </li>
             )
@@ -179,8 +212,8 @@ function Analyse({ stock }) {
       {valide && (
         <div className="space-y-2" data-analyse-modele>
           <p className="font-semibold" role="status">{trouvees} sur {vraies.length} phrases justes</p>
-          <h4 className="font-semibold">{modele.titre}</h4>
-          <p className="text-sm">{vraies.map((p) => remplir(p.texte, variables)).join(' ')} {remplir(modele.conclusions[generateur.cas(entreprise)], variables)}</p>
+          <h4 className="font-semibold">{analyse.modele.titre}</h4>
+          <p className="text-sm">{analyse.modele.texte || `${vraies.map((p) => p.texte).join(' ')} ${analyse.modele.suite}`}</p>
         </div>
       )}
     </div>
