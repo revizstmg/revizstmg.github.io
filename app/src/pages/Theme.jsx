@@ -17,6 +17,7 @@ import Exam from '../games/Exam.jsx'
 import GameHost from '../games/GameHost.jsx'
 import { useT, useGameLabel } from '../i18n.js'
 import { JEUX, chargerJeu } from '../data/jeuMaths.js'
+import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme.js'
 
 // Catégorie d'affichage d'un chapitre : les chapitres « approfondis » sont
 // des chapitres du cours comme les autres.
@@ -149,7 +150,7 @@ export default function Theme() {
 
       {/* Les chapitres, rangés par catégories repliables */}
       {tab === 'chapitres' && (
-        <section className="space-y-3">
+        <section className="space-y-3" data-total-chapitres={chapters.length}>
           {(() => {
             const CATS = [
               { id: 'cours', label: `📘 ${t('catCourse')}` },
@@ -198,6 +199,23 @@ export default function Theme() {
               )
             }
 
+            // Gestion-finance : les sections sont regroupées en chapitres du programme, tous visibles et dans l'ordre.
+            const programme = CHAPITRES_PROGRAMME[tid]
+            if (programme) {
+              return programme.map((g, gi) => {
+                const items = g.sections.map((i) => chapters[i]).filter(Boolean)
+                const faits = items.filter((c) => { const p = chapterProgress(c); return p != null && p >= 90 }).length
+                return (
+                  <section key={g.titre} className="space-y-2.5" data-chapitre-programme={gi + 1}>
+                    <h2 className="flex items-baseline gap-2 px-1 pt-2 font-display text-lg font-semibold" data-no-translate lang="fr">
+                      <span className="min-w-0 flex-1">Chapitre {gi + 1} · {g.titre}</span>
+                      <span className="shrink-0 text-xs font-semibold text-slate-400">{faits}/{items.length}</span>
+                    </h2>
+                    <ol className="space-y-2.5">{items.map((c, i) => renderChapter(c, i + 1))}</ol>
+                  </section>
+                )
+              })
+            }
             return groups.map((g, gi) => {
               const isOpen = single || (openCats[g.id] !== undefined ? openCats[g.id] : gi === 0)
               const doneCount = g.items.filter((c) => { const p = chapterProgress(c); return p != null && p >= 90 }).length
