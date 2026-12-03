@@ -239,13 +239,7 @@ function ChapitreCours() {
             ⚡ <TextePublic text="Jouer maintenant" />
           </button>
         )}
-        <OutilReserve icone="✦" titre={(missionMessages[state.lang] || missionMessages.fr).boss}>
-          <Link to={`/missions/${sid}/${tid}/${chapter.idx}`} className="chapter-challenge card flex items-center justify-between gap-3 p-5 font-semibold">
-            <span>✦ {(missionMessages[state.lang] || missionMessages.fr).boss}</span><span aria-hidden>→</span>
-          </Link>
-        </OutilReserve>
         {(() => { const labo = laboDuChapitre(tid, chapter.idx); return labo ? <CarteLabo labo={labo} /> : null })()}
-        <PracticeStudio course={{id:chapter.id,title:chapter.title,subject:subject.name,level:subject.niveau==='premiere'?'premiere':'terminale',text:courseText(chapter.section)}} themeId={tid} index={chapter.idx} color={color}/>
         {(() => {
           const deck = gratuit ? null : games.find((g) => g.type === 'flashcard')
           if (!deck) return null
@@ -275,8 +269,7 @@ function ChapitreCours() {
             </section>
           )
         })()}
-        <details className="chapter-memorisation" open={memoryOpen} onToggle={e=>setMemoryOpen(e.currentTarget.open)}><summary>{games.length === 1 ? <TextePublic text="📖 Le jeu du chapitre : mémoriser les repères" /> : <TextePublic text="📖 Les {v0} jeux du chapitre : mémoriser les repères" values={[games.length]} />}</summary><p className="mt-2 text-sm">Les jeux courts pour retenir les termes et les phrases du cours. Choisis un format plutôt que de tous les enchaîner.</p>
-        <h2 className="exercise-shelf-title font-display">{t('gamesOfChapter')}</h2>
+        <details className="chapter-memorisation" open={memoryOpen} onToggle={e=>setMemoryOpen(e.currentTarget.open)}><summary>{games.length === 1 ? <TextePublic text="📖 Le jeu du chapitre : mémoriser les repères" /> : <TextePublic text="📖 Les {v0} jeux du chapitre : mémoriser les repères" values={[games.length]} />}</summary>
         <div className="chapter-exercise-grid">{games.length > 0 ? games.map((g, gameIndex) => {
           const best = rec?.games?.[g.id]
           return (
@@ -308,7 +301,13 @@ function ChapitreCours() {
           </Link>
         )}
         </details>
+        <PracticeStudio course={{id:chapter.id,title:chapter.title,subject:subject.name,level:subject.niveau==='premiere'?'premiere':'terminale',text:courseText(chapter.section)}} themeId={tid} index={chapter.idx} color={color}/>
         <ChapterControl key={`${state.account?.id || 'trial'}:${chapter.id}`} course={{id:chapter.id,title:chapter.title,subject:subject.name,level:subject.niveau==='premiere'?'premiere':'terminale',text:courseText(chapter.section)}} />
+        <OutilReserve icone="✦" titre={(missionMessages[state.lang] || missionMessages.fr).boss}>
+          <Link to={`/missions/${sid}/${tid}/${chapter.idx}`} className="chapter-challenge card flex items-center justify-between gap-3 p-5 font-semibold">
+            <span>✦ {(missionMessages[state.lang] || missionMessages.fr).boss}</span><span aria-hidden>→</span>
+          </Link>
+        </OutilReserve>
       </div>
 
       {/* Navigation entre chapitres — le lecteur Cours a sa propre pagination,
