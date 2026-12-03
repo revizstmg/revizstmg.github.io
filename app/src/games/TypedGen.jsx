@@ -58,7 +58,10 @@ export default function TypedGen({ game, mode, color, onDone }) {
         aria-label={t('yourAnswer')}
       />
       {!checked ? (
-        <button onClick={check} disabled={val.trim() === ''} className="btn-primary mt-4 w-full" style={{ backgroundColor: color }}>{t('check')}</button>
+        <>
+          <button onClick={check} disabled={val.trim() === ''} aria-describedby={val.trim() === '' ? 'saisie-aide-verifier' : undefined} className="btn-primary mt-4 w-full" style={{ backgroundColor: color }}>{t('check')}</button>
+          {val.trim() === '' && <p id="saisie-aide-verifier" lang="fr" data-no-translate className="mt-2 text-sm text-slate-600 dark:text-slate-300">Écris ta réponse pour activer « Vérifier ».</p>}
+        </>
       ) : (
         <>
           <Feedback ok={ok}>

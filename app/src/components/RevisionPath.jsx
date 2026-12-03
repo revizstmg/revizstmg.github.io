@@ -11,9 +11,9 @@ import { ALL_CHAPTERS } from '../data/index.js'
 const labels={follow:'Continuer mes révisions',errors:'Revoir mes erreurs',acquired:'Ancrer mes connaissances'}
 const actions={follow:'Reprendre mes révisions',errors:'Retravailler mes erreurs',acquired:'Lancer mon QCM'}
 const help={follow:'Choisis une matière : reprends au prochain exercice à travailler, ou sélectionne un chapitre précis.',errors:'Retrouve les questions que tu as ratées dans cette matière, avec leur correction. Tu peux cibler un chapitre.',acquired:'Un QCM mélange tes bonnes réponses de cette matière et des exercices réussis à 100 %, en répartissant les questions entre les chapitres.'}
-export default function RevisionPath({mode,subjects,onBack}) {
+export default function RevisionPath({mode,subjects,onBack,matiereParDefaut=''}) {
  const tr=usePublicText(), title=useRef(null)
- const [sid,setSid]=useState(''),[tid,setTid]=useState('')
+ const [sid,setSid]=useState(subjects.some(s=>s.id===matiereParDefaut)?matiereParDefaut:''),[tid,setTid]=useState('')
  useEffect(()=>title.current?.focus(),[mode])
  const subject=sid==='all' && mode==='acquired' ? {id:'all',name:'Toutes mes matières',color:'var(--c-accent-fort)',chapters:subjects.flatMap(s=>s.chapters)} : subjects.find(s=>s.id===sid)
  return <section className="mx-auto min-w-0 max-w-3xl space-y-5">

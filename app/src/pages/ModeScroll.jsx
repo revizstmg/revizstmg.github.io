@@ -186,33 +186,38 @@ function Paires({ c, fini }) {
   )
 }
 
+// Une lettre et ses accents forment une seule pièce (« è » n'est pas « e » puis un accent à part).
+const decouperMot = (mot) => String(mot).normalize('NFC').toLowerCase().match(/\P{M}\p{M}*/gu) || []
+
 function Mot({ c, fini }) {
+  const cible = useMemo(() => decouperMot(c.mot), [c.mot])
   const lettres = useMemo(() => {
-    const base = c.mot.toLowerCase().split('').map((l, i) => ({ l, i }))
+    const base = cible.map((l, i) => ({ l, i }))
     let m = melange(base)
     if (m.every((x, k) => x.i === k)) m = m.reverse()
     return m
-  }, [c.mot])
+  }, [cible])
   const [pose, setPose] = useState([])
   const [rate, setRate] = useState(false)
   const [revele, setRevele] = useState(false)
   const [erreur, setErreur] = useState(false)
-  const mot = pose.map((x) => x.l).join('')
-  const gagne = mot.toLowerCase() === c.mot.toLowerCase() && pose.length === c.mot.length
+  const reponse = cible.join('')
+  const gagne = pose.length === cible.length && pose.map((x) => x.l).join('') === reponse
   const poser = (x) => {
     if (gagne || revele) return
     const p = [...pose, x]
     setPose(p)
-    if (p.length === c.mot.length) {
-      if (p.map((y) => y.l).join('').toLowerCase() === c.mot.toLowerCase()) fini(!erreur)
+    if (p.length === cible.length) {
+      if (p.map((y) => y.l).join('') === reponse) fini(!erreur)
       else { setErreur(true); setRate(true); vibrer(false); setTimeout(() => { setPose([]); setRate(false) }, 600) }
     }
   }
   return (
     <>
       <p className="scroll-texte">{c.indice}</p>
+      <p lang="fr" data-no-translate className="scroll-indice">Le mot compte {cible.length} lettres et commence par « {cible[0]} ».</p>
       <div className="scroll-lettres" data-secoue={rate ? '1' : undefined} data-etat={gagne ? 'bon' : undefined} aria-label="Ta réponse" aria-live="polite">
-        {revele ? c.mot.split('').map((l, k) => <span key={k}>{l}</span>) : c.mot.split('').map((_, k) => <span key={k}>{pose[k]?.l || ''}</span>)}
+        {revele ? cible.map((l, k) => <span key={k}>{l}</span>) : cible.map((_, k) => <span key={k}>{pose[k]?.l || ''}</span>)}
       </div>
       <div className="scroll-mots" role="group" aria-label="Lettres">
         {lettres.map((x) => <button key={x.i} type="button" disabled={pose.includes(x) || gagne || revele} onClick={() => poser(x)}>{x.l}</button>)}

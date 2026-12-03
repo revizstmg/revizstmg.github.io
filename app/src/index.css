@@ -907,3 +907,8 @@ html.dark .texte-matiere { color: color-mix(in srgb, var(--mc) 55%, #fff); }
 
 /* Chiffres « sur la ligne » (lining) : la police d'affichage dessine des chiffres elzéviriens (1 → I, 0 → O) illisibles dans les statistiques. */
 .font-display { font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1; }
+
+/* Plancher de lisibilité : aucun texte courant sous 12 px, quelle que soit la taille de texte choisie. */
+.text-xs, .kicker, .page-hero .kicker, .chip, .chapter-kicker, .course-callout > p:first-child,
+.chapter-exercise-card small, .chapter-exercise-card > .chip, .revision-eyebrow, .revision-stats dt,
+.study-library small, .course-studio small, .welcome-label { font-size: max(12px, 0.75rem); }

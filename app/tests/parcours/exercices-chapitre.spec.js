@@ -80,6 +80,7 @@ for (const [subject, theme, title, expected] of [
     await page.goto(`./#/subject/${subject}/theme/${theme}/chapter/0`)
     if (subject === 'langues') {
       await expect(page.getByRole('heading', { name: 'Ose prendre la parole.' })).toBeVisible()
+      await page.locator('.language-guide-details').evaluate(e=>{e.open=true})
       await expect(page.getByRole('link', { name: /Ouvrir le guide PDF/ })).toBeVisible()
       await expect(page.locator('[data-exercice]')).toHaveCount(0)
       expect(erreurs).toEqual([])

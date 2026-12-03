@@ -65,7 +65,9 @@ export function prochainExercice(state, track, themeDepart) {
       if (!jeux.length) continue
       const reussis = jeux.filter((g) => (scores[g.id] || 0) >= REUSSI).length
       if (reussis >= Math.min(EXERCICES_POUR_MAITRISER, jeux.length)) continue
-      const ordre = [...jeux].sort((a, b) => (a.type === 'flashcard') - (b.type === 'flashcard') || (scores[a.id] != null) - (scores[b.id] != null))
+      // Un élève qui n'a encore rien fait dans ce thème commence par un QCM (toucher une réponse), pas par une saisie au clavier.
+      const neuf = Object.keys(scores).length === 0
+      const ordre = [...jeux].sort((a, b) => (a.type === 'flashcard') - (b.type === 'flashcard') || (neuf ? (a.type !== 'qcm') - (b.type !== 'qcm') : 0) || (scores[a.id] != null) - (scores[b.id] != null))
       const jeu = ordre.find((g) => (scores[g.id] || 0) < REUSSI)
       if (jeu) return { ...t, chapitre: ch, jeu }
     }

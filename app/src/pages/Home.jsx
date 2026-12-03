@@ -69,7 +69,7 @@ export default function Home() {
         <div className="home-start">
           <div>
             <h2 className="font-display">{last ? t('resumeTitle') : t('startTitle')}</h2>
-            <p>{last ? <CourseText text={recent ? position.chapterTitle || last.short || last.name : last.short || last.name} /> : t('startSub')}</p>
+            <p>{last ? <CourseText text={recent ? position.chapterTitle || last.short || last.name : last.short || last.name} /> : (state.xp > 0 || state.dailyChallenge?.last) ? <span lang="fr" data-no-translate>Bien joué, tes premiers XP sont là. Choisis une matière et ouvre ta première leçon.</span> : t('startSub')}</p>
           </div>
           <Link to={last ? resumeUrl : '/cours'} className="home-main-action">{last ? t('resume') : t('startCourseBtn')} <span aria-hidden>→</span></Link>
         </div>
