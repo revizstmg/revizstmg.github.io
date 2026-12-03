@@ -28,6 +28,12 @@ export function BandeauCookies() {
   const t = useT()
   const lu = useInfoCookiesLue()
   const montree = useFenetreAutomatique('cookies', !lu)
+  // Tant que le bandeau est visible, la page garde de la place en bas : il ne cache plus le dernier bouton ni la dernière carte.
+  useEffect(() => {
+    if (!montree) return undefined
+    document.documentElement.classList.add('cookies-visibles')
+    return () => document.documentElement.classList.remove('cookies-visibles')
+  }, [montree])
   if (!montree) return null
   const fermer = () => {
     try { localStorage.setItem(CLE, '1') } catch { /* stockage indisponible */ }

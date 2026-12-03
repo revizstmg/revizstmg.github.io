@@ -44,6 +44,7 @@ function SettingsContent(){
  const choosePhoto=async(event)=>{const file=event.target.files?.[0];event.target.value='';if(!file)return;setError('');if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){setError(m.invalidPhoto);return}setPhotoBusy(true);let url;try{url=URL.createObjectURL(file);const image=new Image();image.src=url;await image.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=160;const ctx=canvas.getContext('2d');const scale=Math.max(160/image.width,160/image.height),w=image.width*scale,h=image.height*scale;ctx.drawImage(image,(160-w)/2,(160-h)/2,w,h);setPhoto(canvas.toDataURL('image/jpeg',.85))}catch{setError(m.invalidPhoto)}finally{if(url)URL.revokeObjectURL(url);setPhotoBusy(false)}}
  const linkTo=(g,l)=>`/parametres?rubrique=${g}${l?'&reglage='+l:''}`
  const title=leaf?.title||group?.title||t('meTab')
+ const isDark=state.theme==='dark'||(state.theme==null&&typeof window!=='undefined'&&window.matchMedia?.('(prefers-color-scheme: dark)').matches)
  return <div className="settings-page space-y-5">
   <header className="settings-hero">
    {group&&<Link className="settings-back lien-retour" to={leaf?linkTo(group.id):'/parametres'}>← {leaf?group.title:t('meTab')}</Link>}
@@ -51,6 +52,7 @@ function SettingsContent(){
    <h1 ref={heading} tabIndex={-1} className="font-display">{title}</h1>
    <p>{leaf?.description||group?.description||m.chooseCategory}</p>
   </header>
+  {!group&&<button type="button" className="settings-category" onClick={()=>setTheme(isDark?'light':'dark')} data-theme-rapide><span className="settings-category-icon" aria-hidden>{isDark?'☀️':'🌙'}</span><span><strong>{isDark?t('light'):t('dark')}</strong></span></button>}
   {!group&&<><nav className="settings-categories" aria-label={m.categories}>{groups.map(g=><Link key={g.id} to={linkTo(g.id)} className="settings-category" aria-label={g.title}><span className="settings-category-icon" aria-hidden>{g.icon}</span><span><strong>{g.title}</strong><small>{g.description}</small></span><span className="settings-chevron" aria-hidden>›</span></Link>)}</nav><Link to="/moi" className="settings-progress-link">{m.progress} →</Link></>}
   {group?.children&&!leaf&&<nav className="settings-subcategories" aria-label={group.title}>{group.children.map(l=><Link key={l.id} to={linkTo(group.id,l.id)} aria-label={l.title}><span><strong>{l.title}</strong><small>{l.description}</small></span><span className="settings-chevron" aria-hidden>›</span></Link>)}</nav>}
   {section&&<><div role="status" aria-live="polite">{message}</div>{error&&<p role="alert" className="settings-error">{error}</p>}

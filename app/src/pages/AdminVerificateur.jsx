@@ -79,9 +79,12 @@ export default function AdminVerificateur() {
   }
   // Dernière analyse (avant celle-ci) d'un thème, pour la comparaison.
   const precedent = (id) => { for (const e of historique.slice(1)) { const t = e.themes.find((x) => x.id === id); if (t) return { ...t, date: e.date } } return null }
+  const [seulementARevoir, setSeulementARevoir] = useState(true)
   const [copieRapport, setCopieRapport] = useState(false)
   const copierPourClaude = async () => { try { await navigator.clipboard.writeText(texteRapport(rapports)); setCopieRapport(true); setTimeout(() => setCopieRapport(false), 2500) } catch { setCopieRapport('manuel') } }
   const total = rapports.reduce((a, r) => ({ c: a.c + r.nbCritiques, i: a.i + r.nbImportants, m: a.m + r.nbMineurs }), { c: 0, i: 0, m: 0 })
+  const aRevoir = rapports.filter((r) => r.problemes.length)
+  const affiches = seulementARevoir ? aRevoir : rapports
   const moyenne = rapports.length ? Math.round(rapports.reduce((a, r) => a + r.note, 0) / rapports.length) : null
 
   return (
@@ -89,11 +92,11 @@ export default function AdminVerificateur() {
       <h2>Vérificateur pédagogique</h2>
       <p className="adm-doux">Analyse interne par règles (calculs recalculés, QCM, niveau, notions annoncées, rédaction), sans IA externe ni coût. Elle ne juge pas le sens d’une explication : une relecture humaine reste nécessaire. <b>Aucun cours n’est modifié automatiquement</b> : tu décides d’appliquer ou non chaque correction proposée.</p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '10px 0' }}>
-        <label>Matière <select value={matiere} onChange={(e) => { setMatiere(e.target.value); setThemeId('') }}>
+        <label style={{ maxWidth: '100%' }}>Matière <select style={{ maxWidth: '100%' }} value={matiere} onChange={(e) => { setMatiere(e.target.value); setThemeId('') }}>
           <option value="">Toutes</option>
           {SUBJECTS.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
         </select></label>
-        <label>Cours <select value={themeId} onChange={(e) => setThemeId(e.target.value)}>
+        <label style={{ maxWidth: '100%' }}>Cours <select style={{ maxWidth: '100%' }} value={themeId} onChange={(e) => setThemeId(e.target.value)}>
           <option value="">— choisir —</option>
           {themes.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
         </select></label>
@@ -108,12 +111,14 @@ export default function AdminVerificateur() {
       {rapports.length > 0 && (
         <section aria-label="Résultats" style={{ marginTop: 14 }}>
           <h3>{portee}</h3>
+          <p data-bilan style={{ fontWeight: 700, fontSize: '1.05rem' }}>{aRevoir.length === 0 ? `✅ Tout est propre : aucun problème détecté dans ${rapports.length > 1 ? `les ${rapports.length} cours analysés` : 'ce cours'}.` : `⚠️ ${aRevoir.length} cours à revoir sur ${rapports.length} : voir la liste ci-dessous.`}</p>
           <p data-synthese><b>{rapports.length} cours analysé{rapports.length > 1 ? 's' : ''}</b> · note moyenne {moyenne}/100 · {total.c} critique{total.c > 1 ? 's' : ''} · {total.i} important{total.i > 1 ? 's' : ''} · {total.m} mineur{total.m > 1 ? 's' : ''}</p>
           <button type="button" className="adm-onglet" data-copier-claude onClick={copierPourClaude}>{copieRapport === true ? 'Copié ✔ : colle-le à Claude' : '📋 Copier le rapport pour Claude'}</button>
           {copieRapport === 'manuel' && <textarea readOnly rows={8} aria-label="Rapport à copier" style={{ width: '100%' }} value={texteRapport(rapports)} onFocus={(e) => e.target.select()} />}
+          {rapports.length > 1 && aRevoir.length > 0 && <label style={{ display: 'block', margin: '8px 0' }}><input type="checkbox" checked={seulementARevoir} onChange={(e) => setSeulementARevoir(e.target.checked)} /> Afficher seulement les cours à revoir</label>}
           {rapports.length > 1 && (
             <ol style={{ paddingLeft: 18 }}>
-              {rapports.map((r) => (
+              {affiches.map((r) => (
                 <li key={r.id}>
                   <button type="button" className="adm-onglet" aria-expanded={ouvert === r.id} onClick={() => setOuvert(ouvert === r.id ? null : r.id)}>
                     {r.note}/100 · {r.theme} <span className="adm-doux">({r.niveau}, {r.nbCritiques}/{r.nbImportants}/{r.nbMineurs})</span>

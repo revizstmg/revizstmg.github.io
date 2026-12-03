@@ -504,7 +504,7 @@ export default function Welcome() {
             <p className="welcome-sub">{recoverStep === 'request' ? t('resetIntro') : t('resetCodeIntro')}</p>
             <label className="welcome-label" htmlFor="w-email">{t('emailField')}</label>
             <input id="w-email" className="welcome-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} onBlur={quitte('email')} aria-invalid={emailFaux} aria-describedby={emailFaux ? 'w-email-aide' : undefined} placeholder="prenom.nom@exemple.fr" autoComplete="email" maxLength={80} disabled={recoverStep === 'code'} />
-            {emailFaux && <p id="w-email-aide" className="welcome-aide erreur">{t('emailHint')}</p>}
+            {emailFaux ? <p id="w-email-aide" className="welcome-aide erreur">{t('emailHint')}</p> : !emailOk && <p className="welcome-aide">{t('emailHint')}</p>}
             {recoverStep === 'code' && (
               <>
                 <label className="welcome-label" htmlFor="w-code">{t('recoveryCode')}</label>
@@ -588,10 +588,10 @@ export default function Welcome() {
                 {oauthNew && <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">✓ {getSession()?.user?.email || ''}</p>}
                 <label className="welcome-label" htmlFor="w-first">{t('firstName')}</label>
                 <input id="w-first" className="welcome-input" value={firstName} onBlur={quitte('prenom')} aria-invalid={Boolean(vu.prenom && firstName.trim() && !prenomOk)} aria-describedby={vu.prenom && firstName.trim() && !prenomOk ? 'w-first-aide' : undefined} onChange={(e) => setFirstName(e.target.value)} placeholder={t('yourFirstName')} autoComplete="given-name" maxLength={40} />
-                {vu.prenom && firstName.trim() && !prenomOk && <p id="w-first-aide" className="welcome-aide erreur">{t('nameRule')}</p>}
+                {vu.prenom && firstName.trim() && !prenomOk ? <p id="w-first-aide" className="welcome-aide erreur">{t('nameRule')}</p> : !prenomOk && <p className="welcome-aide">{t('nameRule')}</p>}
                 <label className="welcome-label" htmlFor="w-last">{t('lastName')}</label>
                 <input id="w-last" className="welcome-input" value={lastName} onBlur={quitte('nom')} aria-invalid={Boolean(vu.nom && lastName.trim() && !nomOk)} aria-describedby={vu.nom && lastName.trim() && !nomOk ? 'w-last-aide' : undefined} onChange={(e) => setLastName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && step2Ok && setSignupStep(3)} placeholder={t('yourLastName')} autoComplete="family-name" maxLength={40} />
-                {vu.nom && lastName.trim() && !nomOk && <p id="w-last-aide" className="welcome-aide erreur">{t('nameRule')}</p>}
+                {vu.nom && lastName.trim() && !nomOk ? <p id="w-last-aide" className="welcome-aide erreur">{t('nameRule')}</p> : !nomOk && <p className="welcome-aide">{t('nameRule')}</p>}
                 <div className="mt-3 flex gap-2">
                   {!oauthNew && <button type="button" className={backBtn} onClick={() => setSignupStep(1)}>{t('back')}</button>}
                   <button type="button" className="welcome-cta !mt-0 flex-1" disabled={!step2Ok} onClick={() => setSignupStep(3)}>{t('next')}</button>
