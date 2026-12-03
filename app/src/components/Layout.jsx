@@ -3,7 +3,6 @@ import { nombre } from '../format.js'
 import {claimSessionMotion} from '../presentation/session.js'
 import '../presentation/charte.css'
 import MobileMenu from './SiteMobileMenu.jsx'
-import DesktopQuickLinks from './DesktopQuickLinks.jsx'
 import QuizOutboxStatus from './QuizOutboxStatus.jsx'
 import { TranslationStatus } from '../localisation/PublicText.jsx'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
@@ -311,7 +310,6 @@ export default function Layout({ children }) {
             onSignOut={() => logout()}
           />
         </div>
-        {state.track && !parentSeul && !['/','/accueil'].includes(pathname) && <DesktopQuickLinks />}
         {!parentSeul && <Breadcrumb />}
       </header>
 
