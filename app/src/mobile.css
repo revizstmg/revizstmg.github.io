@@ -119,8 +119,3 @@
 html.cookies-visibles body { padding-bottom: 5.5rem; }
 @media (max-width: 767px) { html.cookies-visibles body { padding-bottom: 9.5rem; } }
 
-/* Liens de texte : la zone tactile dépasse 44 px de haut sans changer la mise en page. */
-@media (max-width: 1023px) {
-  .site-main :is(p, li, dd) > a:not([class*="btn"]):not(.jm-bouton):not(.jm-bouton-secondaire),
-  .mobile-breadcrumb a, .site-shell > footer a { display: inline-block; padding-block: 0.75rem; margin-block: -0.75rem; }
-}
