@@ -26,6 +26,7 @@ export default function PasAPas({ chapter, course, color, onVoirDefinitions, onE
   const [occupe, setOccupe] = useState(false)
   const [erreur, setErreur] = useState('')
   const verrou = useRef(false)
+  const abandon = useRef(null)
   const titre = useRef(null)
   const n = etapes.length
   const i = Math.min(prog.i, n - 1)
@@ -37,7 +38,7 @@ export default function PasAPas({ chapter, course, color, onVoirDefinitions, onE
     const q = question.trim()
     if (!q || verrou.current) return
     verrou.current = true; setOccupe(true); setErreur('')
-    const ac = new AbortController(); const delai = setTimeout(() => ac.abort(), 150000)
+    const ac = new AbortController(); abandon.current = ac; const delai = setTimeout(() => ac.abort(), 60000)
     try {
       const token = await getValidToken()
       if (!compte || !token || getSession()?.user?.id !== compte) throw new Error('login_required')
@@ -50,7 +51,7 @@ export default function PasAPas({ chapter, course, color, onVoirDefinitions, onE
       const r = checkTutorReply(data.tutor)
       setMessages([...suivants, { role: 'assistant', text: r.reply }]); setSaisie('')
     } catch (e) {
-      setErreur(messageAccesIA(e.message) || (e.message === 'login_required' ? 'Connecte-toi pour que le tuteur t’explique cette étape.' : e.message === 'rate_limit' ? 'Beaucoup de demandes récentes : fais une pause puis réessaie.' : 'Le tuteur n’est pas disponible pour le moment. Relis l’étape, ouvre l’onglet Définitions, puis réessaie plus tard.'))
+      setErreur(messageAccesIA(e.message) || (e.message === 'login_required' ? 'Connecte-toi pour que le tuteur t’explique cette étape.' : e.message === 'rate_limit' ? 'Beaucoup de demandes récentes : fais une pause puis réessaie.' : ac.signal.aborted ? 'Le tuteur met trop de temps à répondre. Réessaie dans un instant, ou continue avec « J’ai compris maintenant ».' : 'Le tuteur n’est pas disponible pour le moment. Relis l’étape, ouvre l’onglet Définitions, puis réessaie plus tard.'))
     } finally { clearTimeout(delai); verrou.current = false; setOccupe(false) }
   }
   const demanderAide = () => {
@@ -120,7 +121,7 @@ export default function PasAPas({ chapter, course, color, onVoirDefinitions, onE
             <>
               <div role="log" aria-live="polite" aria-label="Explication du tuteur" className="space-y-3">
                 {messages.filter((m) => m.role === 'assistant' || messages.indexOf(m) > 0).map((m, k) => <div key={k} className={`rounded-xl border border-slate-300 p-3 dark:border-slate-600 ${m.role === 'user' ? 'ml-4' : 'mr-4'}`}><p className="mb-1 text-xs font-semibold">{m.role === 'user' ? 'Toi' : 'Tuteur'}</p><p className="whitespace-pre-wrap break-words text-sm">{m.text}</p></div>)}
-                {occupe && <p role="status" className="text-sm">Le tuteur prépare une explication…</p>}
+                {occupe && <p role="status" className="text-sm">Le tuteur prépare une explication… <button type="button" className="underline" data-annuler onClick={() => abandon.current?.abort()}>Annuler</button></p>}
               </div>
               {!occupe && messages.length > 0 && (
                 <div className="flex flex-wrap gap-2">
@@ -128,7 +129,7 @@ export default function PasAPas({ chapter, course, color, onVoirDefinitions, onE
                 </div>
               )}
               <label className="block text-sm font-medium">Une question précise ?
-                <textarea rows={2} maxLength={2000} value={saisie} onChange={(e) => setSaisie(e.target.value)} disabled={occupe} className="mt-1 w-full rounded-xl border border-slate-400 bg-transparent p-2 text-sm" />
+                <textarea rows={2} maxLength={2000} value={saisie} onChange={(e) => setSaisie(e.target.value)} className="mt-1 w-full rounded-xl border border-slate-400 bg-transparent p-2 text-sm" />
               </label>
               <button type="button" className="rounded-xl border border-slate-400 px-3 py-2 text-sm font-semibold" disabled={occupe || !saisie.trim()} onClick={() => poser(saisie)}>Envoyer au tuteur</button>
             </>
