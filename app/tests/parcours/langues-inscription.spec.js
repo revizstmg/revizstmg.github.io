@@ -67,6 +67,7 @@ test('réglages : modifier les langues, conserver le choix au rechargement et fi
  await expect(page.getByRole('group', { name: 'Tes langues étudiées' }).getByRole('button', { name: /Allemand/ })).toHaveAttribute('aria-pressed', 'true')
  await page.goto('./#/subject/langues')
  await expect(page.getByRole('button', { name: /Allemand/ })).toHaveAttribute('aria-pressed', 'true')
+ await page.locator('.language-guide-details').evaluate(e=>{e.open=true})
  await expect(page.getByRole('link', { name: /Ouvrir le guide PDF/ })).toHaveAttribute('href', /guide-de.*pdf/)
  await expect(page.getByRole('link', { name: /Anglais/ })).toHaveCount(0)
  expect(errors).toEqual([])

@@ -8,6 +8,7 @@ test('allemand : langue étudiée indépendante, guide, affichage et préférenc
  page.on('request',r=>{if(/mymemory|translate.googleapis/.test(r.url())) requests.push(r.url())})
  await page.goto('./#/subject/langues');await attendreAccueil(page)
  await expect(page.getByRole('button',{name:/Allemand/})).toHaveAttribute('aria-pressed','true')
+ await page.locator('.language-guide-details').evaluate(e=>{e.open=true})
  await expect(page.getByRole('link',{name:/Ouvrir le guide PDF/})).toHaveAttribute('href',/guide-de.*pdf/)
  await page.getByRole('button',{name:'Menu',exact:true}).click()
  await page.locator('.site-menu-languages summary').click()

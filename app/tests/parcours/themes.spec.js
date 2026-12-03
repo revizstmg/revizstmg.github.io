@@ -27,6 +27,7 @@ for (const matiere of SUBJECTS) {
         for (const path of [`/theme/${theme.id}`, `/theme/${theme.id}/chapter/0`]) {
           await page.goto(`./#/subject/${matiere.id}${path}`)
           await expect(page.getByRole('heading', { name: 'Ose prendre la parole.' })).toBeVisible()
+          await page.locator('.language-guide-details').evaluate(e=>{e.open=true})
           await expect(page.getByRole('link', { name: /Ouvrir le guide PDF/ })).toHaveAttribute('href', /guide-.*pdf/)
           await expect(page.locator('.reader')).toHaveCount(0)
         }
