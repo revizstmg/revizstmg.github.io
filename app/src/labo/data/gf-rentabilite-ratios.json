@@ -1,0 +1,609 @@
+{
+ "id": "gf-rentabilite-ratios",
+ "titre": "Ratios, rentabilité et effet de levier",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "À quoi sert un ratio ?",
+   "verso": "À rapprocher deux grandeurs pour rendre un chiffre interprétable et comparable. Un chiffre brut ne dit rien, un ratio compare.",
+   "section": 6
+  },
+  {
+   "id": "f2",
+   "recto": "Quelles sont les trois familles de ratios ?",
+   "verso": "Structure (solidité), rotation (rapidité du cycle) et rentabilité (efficacité).",
+   "section": 6
+  },
+  {
+   "id": "f3",
+   "recto": "Comment calcule-t-on l'autonomie financière ?",
+   "verso": "Capitaux propres ÷ total du passif (ou du bilan). Un repère indicatif : au-delà de 30 %, c'est rassurant.",
+   "section": 6
+  },
+  {
+   "id": "f4",
+   "recto": "Comment calcule-t-on le taux d'endettement ?",
+   "verso": "Dettes financières ÷ capitaux propres. Repère indicatif : inférieur à 1, sans seuil universel.",
+   "section": 6
+  },
+  {
+   "id": "f5",
+   "recto": "Comment calcule-t-on la durée de stockage ?",
+   "verso": "Stock moyen ÷ coût d'achat des marchandises vendues × 360, en jours. La rotation des stocks est l'inverse : le nombre de renouvellements.",
+   "section": 6
+  },
+  {
+   "id": "f6",
+   "recto": "Comment calcule-t-on le délai clients ?",
+   "verso": "Créances clients ÷ chiffre d'affaires TTC × 360, en jours. Plus il est court, mieux c'est.",
+   "section": 6
+  },
+  {
+   "id": "f7",
+   "recto": "Comment calcule-t-on la rentabilité commerciale (taux de marge nette) ?",
+   "verso": "Résultat net ÷ chiffre d'affaires × 100. Le plus élevé possible.",
+   "section": 18
+  },
+  {
+   "id": "f8",
+   "recto": "Comment calcule-t-on la rentabilité économique ? Qui s'y intéresse ?",
+   "verso": "Résultat d'exploitation ÷ capitaux investis (× 100). Elle mesure l'efficacité de l'outil de production, quel que soit le financement : elle intéresse le dirigeant.",
+   "section": 11
+  },
+  {
+   "id": "f9",
+   "recto": "Comment calcule-t-on la rentabilité financière ? Qui s'y intéresse ?",
+   "verso": "Résultat net ÷ capitaux propres (× 100). Elle mesure ce que gagnent les apporteurs de capitaux pour leur mise : elle intéresse l'actionnaire.",
+   "section": 11
+  },
+  {
+   "id": "f10",
+   "recto": "Quand l'effet de levier est-il positif ? Et quand parle-t-on d'effet de massue ?",
+   "verso": "Levier positif : rentabilité économique > coût de la dette. Effet de massue (levier négatif) : rentabilité économique < coût de la dette.",
+   "section": 12
+  },
+  {
+   "id": "f11",
+   "recto": "Comment répondre à une question sur un ratio ?",
+   "verso": "En trois temps : formule, calcul (avec l'unité), interprétation (« cela signifie que… donc c'est bon ou inquiétant car… »).",
+   "section": 18
+  },
+  {
+   "id": "f12",
+   "recto": "Les seuils de 30 %, de 1 ou de 4 ans sont-ils des obligations légales ?",
+   "verso": "Non : ce sont des repères indicatifs, à situer dans le secteur et selon l'évolution.",
+   "section": 18
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Capitaux propres 250 000 € ; total du passif 1 000 000 €. Quelle est l'autonomie financière ?",
+   "choix": [
+    "4 %",
+    "25 %",
+    "40 %",
+    "75 %"
+   ],
+   "bonne": 1,
+   "indice": "Capitaux propres ÷ total du passif.",
+   "explication": "250 000 ÷ 1 000 000 = 0,25, soit 25 % : en dessous du repère indicatif de 30 %.",
+   "notion": "Autonomie financière",
+   "section": 6
+  },
+  {
+   "id": "q2",
+   "question": "Dettes financières 200 000 € ; capitaux propres 250 000 €. Quel est le taux d'endettement ?",
+   "choix": [
+    "0,8",
+    "1,25",
+    "0,45",
+    "50 000"
+   ],
+   "bonne": 0,
+   "indice": "Dettes financières ÷ capitaux propres.",
+   "explication": "200 000 ÷ 250 000 = 0,8 : inférieur à 1, repère plutôt favorable.",
+   "notion": "Taux d'endettement",
+   "section": 6
+  },
+  {
+   "id": "q3",
+   "question": "Un taux d'endettement vaut 1,8. Que peut-on en conclure ?",
+   "choix": [
+    "L'entreprise est très autonome",
+    "L'entreprise doit 1,80 € pour 1 € de capitaux propres : elle est très dépendante des banques",
+    "L'entreprise a 1,80 € de trésorerie par euro de dette",
+    "Ce ratio n'a aucun sens"
+   ],
+   "bonne": 1,
+   "indice": "Les dettes financières sont rapportées aux capitaux propres.",
+   "explication": "Un ratio de 1,8 signale une forte dépendance et une fragilité en cas de hausse des taux.",
+   "notion": "Interprétation",
+   "section": 6
+  },
+  {
+   "id": "q4",
+   "question": "Créances clients 90 000 € ; chiffre d'affaires TTC 720 000 €. Quel est le délai clients ?",
+   "choix": [
+    "12,5 jours",
+    "45 jours",
+    "80 jours",
+    "450 jours"
+   ],
+   "bonne": 1,
+   "indice": "Créances ÷ CA TTC × 360.",
+   "explication": "90 000 ÷ 720 000 × 360 = 45 jours : les clients paient en moyenne à 45 jours.",
+   "notion": "Délai clients",
+   "section": 18
+  },
+  {
+   "id": "q5",
+   "question": "Résultat net 40 000 € ; capitaux propres 250 000 €. Quelle est la rentabilité financière ?",
+   "choix": [
+    "6,25 %",
+    "16 %",
+    "62,5 %",
+    "40 %"
+   ],
+   "bonne": 1,
+   "indice": "Résultat net ÷ capitaux propres × 100.",
+   "explication": "40 000 ÷ 250 000 × 100 = 16 %.",
+   "notion": "Rentabilité financière",
+   "section": 11
+  },
+  {
+   "id": "q6",
+   "question": "Résultat d'exploitation 60 000 € ; capitaux investis 500 000 €. Quelle est la rentabilité économique ?",
+   "choix": [
+    "8,3 %",
+    "12 %",
+    "16 %",
+    "120 %"
+   ],
+   "bonne": 1,
+   "indice": "Résultat d'exploitation ÷ capitaux investis × 100.",
+   "explication": "60 000 ÷ 500 000 × 100 = 12 %.",
+   "notion": "Rentabilité économique",
+   "section": 11
+  },
+  {
+   "id": "q7",
+   "question": "Rentabilité économique de 12 %, emprunt à 4 %. Quel effet ?",
+   "choix": [
+    "Un effet de massue",
+    "Un effet de levier positif",
+    "Aucun effet",
+    "Une rentabilité financière inférieure à 4 %"
+   ],
+   "bonne": 1,
+   "indice": "Compare la rentabilité au coût de la dette.",
+   "explication": "Chaque euro emprunté rapporte 12 % pour 4 % de coût : les 8 % d'écart profitent aux associés.",
+   "notion": "Effet de levier",
+   "section": 12
+  },
+  {
+   "id": "q8",
+   "question": "Rentabilité économique de 3 %, emprunt à 4 %. Quel effet ?",
+   "choix": [
+    "Un effet de levier positif",
+    "Un effet de massue",
+    "Aucun effet",
+    "Un gain pour les associés"
+   ],
+   "bonne": 1,
+   "indice": "L'argent emprunté coûte plus qu'il ne rapporte.",
+   "explication": "La rentabilité économique est inférieure au coût de la dette : l'endettement appauvrit les associés et fragilise l'entreprise.",
+   "notion": "Effet de massue",
+   "section": 12
+  },
+  {
+   "id": "q9",
+   "question": "Quelle rentabilité intéresse surtout l'actionnaire ?",
+   "choix": [
+    "La rentabilité économique",
+    "La rentabilité financière",
+    "La rentabilité commerciale",
+    "Aucune des trois"
+   ],
+   "bonne": 1,
+   "indice": "Il regarde ce que sa mise lui rapporte.",
+   "explication": "La rentabilité financière rapporte le résultat net aux capitaux propres, donc à la mise des apporteurs de capitaux.",
+   "notion": "Rentabilité financière",
+   "section": 11
+  },
+  {
+   "id": "q10",
+   "question": "Au bac, un candidat écrit seulement : « Le délai clients vaut 45 jours. » Que manque-t-il ?",
+   "choix": [
+    "L'interprétation : ce que cela signifie et si c'est bon ou inquiétant",
+    "La formule uniquement",
+    "Le chiffre d'affaires HT",
+    "Rien, la réponse est complète"
+   ],
+   "bonne": 0,
+   "indice": "Un chiffre juste mais non interprété.",
+   "explication": "Il faut conclure : formule, calcul, puis interprétation. Sans elle, on perd la moitié des points.",
+   "notion": "Méthode",
+   "section": 18
+  },
+  {
+   "id": "q11",
+   "question": "45 jours de délai clients est bon dans le BTP mais mauvais en restauration. Quel enseignement ?",
+   "choix": [
+    "Un ratio doit être situé dans son secteur et son évolution",
+    "Le ratio est faux",
+    "Il existe un seuil légal par secteur",
+    "Le délai clients ne sert à rien"
+   ],
+   "bonne": 0,
+   "indice": "Pense à comparer.",
+   "explication": "Un ratio n'a de sens que comparé : au secteur d'activité et à l'évolution dans le temps.",
+   "notion": "Contexte sectoriel",
+   "section": 6
+  },
+  {
+   "id": "q12",
+   "question": "Quelle est la formule de la durée de stockage ?",
+   "choix": [
+    "Stock moyen ÷ chiffre d'affaires × 360",
+    "Stock moyen ÷ coût d'achat des marchandises vendues × 360",
+    "Coût d'achat des marchandises vendues ÷ stock moyen × 360",
+    "Créances ÷ stock moyen × 360"
+   ],
+   "bonne": 1,
+   "indice": "On rapporte le stock à ce qui a été consommé.",
+   "explication": "Durée de stockage = stock moyen ÷ coût d'achat des marchandises vendues × 360, en jours.",
+   "notion": "Durée de stockage",
+   "section": 6
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Un ratio rapproche deux grandeurs pour les rendre comparables.",
+   "vrai": true,
+   "explication": "Il rend un chiffre interprétable.",
+   "section": 6
+  },
+  {
+   "id": "v2",
+   "texte": "L'autonomie financière se calcule en divisant les dettes financières par les capitaux propres.",
+   "vrai": false,
+   "explication": "L'autonomie financière, c'est capitaux propres ÷ total du passif. La formule citée est le taux d'endettement.",
+   "section": 6
+  },
+  {
+   "id": "v3",
+   "texte": "Un taux d'endettement inférieur à 1 est un repère plutôt favorable.",
+   "vrai": true,
+   "explication": "Les dettes financières sont alors inférieures aux capitaux propres. Ce n'est pas un seuil légal.",
+   "section": 6
+  },
+  {
+   "id": "v4",
+   "texte": "Le délai clients se calcule à partir du chiffre d'affaires TTC.",
+   "vrai": true,
+   "explication": "Les créances clients sont aussi TTC : délai clients = créances ÷ CA TTC × 360.",
+   "section": 6
+  },
+  {
+   "id": "v5",
+   "texte": "La rentabilité économique mesure l'efficacité de l'outil de production, quel que soit son financement.",
+   "vrai": true,
+   "explication": "Elle rapporte le résultat d'exploitation aux capitaux investis.",
+   "section": 11
+  },
+  {
+   "id": "v6",
+   "texte": "La rentabilité financière = résultat d'exploitation ÷ capitaux investis.",
+   "vrai": false,
+   "explication": "C'est la rentabilité économique. La rentabilité financière = résultat net ÷ capitaux propres.",
+   "section": 11
+  },
+  {
+   "id": "v7",
+   "texte": "L'effet de levier est positif quand la rentabilité économique dépasse le coût de la dette.",
+   "vrai": true,
+   "explication": "L'écart profite alors aux associés.",
+   "section": 12
+  },
+  {
+   "id": "v8",
+   "texte": "L'endettement est sans risque tant que l'entreprise gagne de l'argent.",
+   "vrai": false,
+   "explication": "Le levier amplifie dans les deux sens : on perd plus si l'activité se dégrade.",
+   "section": 12
+  },
+  {
+   "id": "v9",
+   "texte": "Les repères de 30 % ou de 4 ans sont des obligations légales universelles.",
+   "vrai": false,
+   "explication": "Ce sont des repères indicatifs, à contextualiser selon le secteur.",
+   "section": 18
+  },
+  {
+   "id": "v10",
+   "texte": "Un ratio n'a de sens que s'il est comparé (au secteur, à l'évolution).",
+   "vrai": true,
+   "explication": "45 jours de délai clients est bon dans le BTP, mauvais en restauration.",
+   "section": 6
+  },
+  {
+   "id": "v11",
+   "texte": "La rotation des stocks est l'inverse de la durée de stockage : c'est le nombre de renouvellements.",
+   "vrai": true,
+   "explication": "Rotation = coût d'achat des marchandises vendues ÷ stock moyen (en nombre de fois).",
+   "section": 6
+  },
+  {
+   "id": "v12",
+   "texte": "Au bac, calculer le ratio suffit pour obtenir tous les points.",
+   "vrai": false,
+   "explication": "Il faut conclure : formule, calcul, interprétation.",
+   "section": 18
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Les trois familles de ratios",
+   "consigne": "Range chaque ratio dans sa famille.",
+   "categories": [
+    {
+     "id": "structure",
+     "libelle": "Structure"
+    },
+    {
+     "id": "rotation",
+     "libelle": "Rotation"
+    },
+    {
+     "id": "rentabilite",
+     "libelle": "Rentabilité"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Autonomie financière",
+     "categorie": "structure"
+    },
+    {
+     "id": "e2",
+     "texte": "Taux d'endettement",
+     "categorie": "structure"
+    },
+    {
+     "id": "e3",
+     "texte": "Durée de stockage",
+     "categorie": "rotation"
+    },
+    {
+     "id": "e4",
+     "texte": "Délai clients",
+     "categorie": "rotation"
+    },
+    {
+     "id": "e5",
+     "texte": "Rotation des stocks",
+     "categorie": "rotation"
+    },
+    {
+     "id": "e6",
+     "texte": "Rentabilité commerciale (taux de marge nette)",
+     "categorie": "rentabilite"
+    },
+    {
+     "id": "e7",
+     "texte": "Rentabilité économique",
+     "categorie": "rentabilite"
+    },
+    {
+     "id": "e8",
+     "texte": "Rentabilité financière",
+     "categorie": "rentabilite"
+    }
+   ],
+   "explication": "Structure : solidité. Rotation : rapidité du cycle. Rentabilité : efficacité.",
+   "section": 6
+  },
+  {
+   "id": "c2",
+   "titre": "Rentabilité économique ou financière ?",
+   "consigne": "Associe chaque affirmation à la bonne rentabilité.",
+   "categories": [
+    {
+     "id": "eco",
+     "libelle": "Rentabilité économique"
+    },
+    {
+     "id": "fin",
+     "libelle": "Rentabilité financière"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Résultat d'exploitation ÷ capitaux investis",
+     "categorie": "eco"
+    },
+    {
+     "id": "e2",
+     "texte": "Résultat net ÷ capitaux propres",
+     "categorie": "fin"
+    },
+    {
+     "id": "e3",
+     "texte": "Mesure l'efficacité de l'outil de production",
+     "categorie": "eco"
+    },
+    {
+     "id": "e4",
+     "texte": "Mesure ce que gagnent les apporteurs de capitaux pour leur mise",
+     "categorie": "fin"
+    },
+    {
+     "id": "e5",
+     "texte": "Intéresse surtout le dirigeant",
+     "categorie": "eco"
+    },
+    {
+     "id": "e6",
+     "texte": "Intéresse surtout l'actionnaire",
+     "categorie": "fin"
+    }
+   ],
+   "explication": "Économique : point de vue de l'entreprise. Financière : point de vue de l'associé.",
+   "section": 11
+  },
+  {
+   "id": "c3",
+   "titre": "Levier ou massue ?",
+   "consigne": "Pour chaque situation, indique l'effet de l'endettement.",
+   "categories": [
+    {
+     "id": "levier",
+     "libelle": "Effet de levier positif"
+    },
+    {
+     "id": "massue",
+     "libelle": "Effet de massue"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Rentabilité économique de 12 %, emprunt à 4 %",
+     "categorie": "levier"
+    },
+    {
+     "id": "e2",
+     "texte": "Rentabilité économique de 9 %, emprunt à 3 %",
+     "categorie": "levier"
+    },
+    {
+     "id": "e3",
+     "texte": "Rentabilité économique de 3 %, emprunt à 4 %",
+     "categorie": "massue"
+    },
+    {
+     "id": "e4",
+     "texte": "Rentabilité économique de 2 %, emprunt à 5 %",
+     "categorie": "massue"
+    },
+    {
+     "id": "e5",
+     "texte": "Rentabilité économique supérieure au coût de la dette",
+     "categorie": "levier"
+    },
+    {
+     "id": "e6",
+     "texte": "Rentabilité économique inférieure au coût de la dette",
+     "categorie": "massue"
+    }
+   ],
+   "explication": "Levier positif si la rentabilité économique dépasse le coût de la dette, massue sinon.",
+   "section": 12
+  }
+ ],
+ "cas": [
+  {
+   "id": "k1",
+   "titre": "Deux points de vue sur la même entreprise",
+   "contexte": "Une entreprise fictive a un résultat d'exploitation de 60 000 €, un résultat net de 40 000 €, des capitaux investis de 500 000 € et des capitaux propres de 250 000 €. Elle emprunte à 4 %.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Point de vue du dirigeant",
+     "question": "Quelle est la rentabilité économique ?",
+     "choix": [
+      "12 %",
+      "8 %",
+      "16 %",
+      "24 %"
+     ],
+     "bonne": 0,
+     "explication": "60 000 ÷ 500 000 × 100 = 12 %.",
+     "section": 11
+    },
+    {
+     "id": "s2",
+     "titre": "Point de vue de l'associé",
+     "question": "Quelle est la rentabilité financière ?",
+     "choix": [
+      "8 %",
+      "12 %",
+      "16 %",
+      "6,25 %"
+     ],
+     "bonne": 2,
+     "explication": "40 000 ÷ 250 000 × 100 = 16 %.",
+     "section": 11
+    },
+    {
+     "id": "s3",
+     "titre": "Interpréter",
+     "question": "Que traduit une rentabilité financière (16 %) supérieure à l'économique (12 %) ?",
+     "choix": [
+      "Un effet de massue",
+      "Un effet de levier positif de l'endettement",
+      "Une erreur de calcul",
+      "Un manque d'autonomie financière"
+     ],
+     "bonne": 1,
+     "explication": "Emprunter à 4 % pour gagner 12 % enrichit les associés : l'endettement joue en levier.",
+     "section": 12
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "titre": "Une entreprise très endettée",
+   "contexte": "Une entreprise fictive a 360 000 € de dettes financières et 200 000 € de capitaux propres.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Calculer",
+     "question": "Quel est son taux d'endettement ?",
+     "choix": [
+      "0,56",
+      "1,8",
+      "18",
+      "1,2"
+     ],
+     "bonne": 1,
+     "explication": "360 000 ÷ 200 000 = 1,8.",
+     "section": 6
+    },
+    {
+     "id": "s2",
+     "titre": "Interpréter",
+     "question": "Que signifie ce résultat ?",
+     "choix": [
+      "Elle doit 1,80 € pour chaque euro de capitaux propres : très dépendante des banques",
+      "Elle est très autonome",
+      "Elle n'a aucune dette",
+      "Elle gagne 1,80 € par euro investi"
+     ],
+     "bonne": 0,
+     "explication": "Au-dessus du repère indicatif de 1, la dépendance est forte.",
+     "section": 6
+    },
+    {
+     "id": "s3",
+     "titre": "Conclure",
+     "question": "Quel est le risque principal ?",
+     "choix": [
+      "Une fragilité en cas de hausse des taux",
+      "Une trop grande trésorerie",
+      "Un excès de capitaux propres",
+      "Aucun risque"
+     ],
+     "bonne": 0,
+     "explication": "Les intérêts d'une dette élevée pèsent davantage si les taux montent ou si l'activité faiblit.",
+     "section": 12
+    }
+   ]
+  }
+ ]
+}

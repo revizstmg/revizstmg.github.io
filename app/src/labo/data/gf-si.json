@@ -1,0 +1,639 @@
+{
+ "id": "gf-si",
+ "titre": "Système d'information comptable et système d'information",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Qu'est-ce que le système d'information comptable (SIC) ?",
+   "verso": "L'ensemble des outils, des procédures et des personnes qui collectent, saisissent, classent, traitent et restituent les opérations. Sa mission : donner une image fidèle (art. 121-1 du PCG).",
+   "section": 24
+  },
+  {
+   "id": "f2",
+   "recto": "Quelles sont les cinq fonctions du SIC, dans l'ordre ?",
+   "verso": "Collecter, saisir, classer, traiter, restituer.",
+   "section": 24
+  },
+  {
+   "id": "f3",
+   "recto": "À quoi sert le SIC en interne et en externe ?",
+   "verso": "En interne : piloter, mesurer le résultat, décider (dirigeants, managers). En externe : prouver, calculer l'impôt, informer (fisc, banques, associés, salariés).",
+   "section": 24
+  },
+  {
+   "id": "f4",
+   "recto": "Quel est le rôle du PCG, de l'ANC et du Code de commerce ?",
+   "verso": "Le PCG liste et numérote les comptes. L'ANC établit les normes comptables françaises. Le Code de commerce impose de tenir une comptabilité.",
+   "section": 24
+  },
+  {
+   "id": "f5",
+   "recto": "Qui établit les comptes, et qui les contrôle et les certifie ?",
+   "verso": "L'expert-comptable établit les comptes ; le commissaire aux comptes (CAC) les contrôle et les certifie.",
+   "section": 24
+  },
+  {
+   "id": "f6",
+   "recto": "Que signifie DICP pour la sécurité du SIC ?",
+   "verso": "Disponibilité, Intégrité, Confidentialité, Preuve (traçabilité).",
+   "section": 24
+  },
+  {
+   "id": "f7",
+   "recto": "Qu'est-ce que la piste d'audit ?",
+   "verso": "La traçabilité : on peut prouver qui a fait quoi et quand, et remonter de chaque chiffre du bilan jusqu'à la pièce justificative.",
+   "section": 24
+  },
+  {
+   "id": "f8",
+   "recto": "Quelle différence entre donnée, information et connaissance ?",
+   "verso": "Donnée : élément brut (« 240 »). Information : donnée mise en contexte (« Facture n° 12 : 240 € TTC »). Connaissance : information analysée qui guide l'action.",
+   "section": 25
+  },
+  {
+   "id": "f9",
+   "recto": "Quelles sont les cinq ressources d'un système d'information ?",
+   "verso": "Les personnes, le matériel, les logiciels, les données et les procédures.",
+   "section": 25
+  },
+  {
+   "id": "f10",
+   "recto": "Quelles sont les quatre grandes fonctions du SI ?",
+   "verso": "Collecter, stocker (mémoriser), traiter et diffuser l'information.",
+   "section": 25
+  },
+  {
+   "id": "f11",
+   "recto": "Qu'est-ce qu'un PGI (ERP) ? Cite un avantage et une limite.",
+   "verso": "Un logiciel unique reposant sur une base de données unique. Avantage : saisie unique, plus de ressaisie. Limite : coût élevé, rigidité, dépendance à un fournisseur.",
+   "section": 25
+  },
+  {
+   "id": "f12",
+   "recto": "Quel lien entre le SI et le SIC ?",
+   "verso": "Le SIC est le sous-système du SI dédié à la comptabilité : il s'alimente du SI (ventes, achats, paie) et lui restitue une information financière fiable.",
+   "section": 25
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Une facture de vente est éditée et archivée comme preuve de l'opération. Quelle fonction du SIC est à l'œuvre ?",
+   "choix": [
+    "Saisir",
+    "Collecter",
+    "Traiter",
+    "Restituer"
+   ],
+   "bonne": 1,
+   "indice": "Il s'agit de réunir les pièces justificatives.",
+   "explication": "Collecter, c'est réunir les pièces justificatives (factures, relevés bancaires, bulletins de paie), preuves de chaque opération.",
+   "notion": "Collecter",
+   "section": 24
+  },
+  {
+   "id": "q2",
+   "question": "Le comptable enregistre la vente dans le logiciel : 411 au débit, 707 et 44571 au crédit. Quelle fonction est à l'œuvre ?",
+   "choix": [
+    "Collecter",
+    "Saisir",
+    "Classer",
+    "Restituer"
+   ],
+   "bonne": 1,
+   "indice": "Il enregistre en respectant la partie double.",
+   "explication": "Saisir, c'est enregistrer l'opération dans le logiciel en respectant la partie double (débit = crédit).",
+   "notion": "Saisir",
+   "section": 24
+  },
+  {
+   "id": "q3",
+   "question": "À l'encaissement, on lettre la facture avec le règlement. Quelle fonction est à l'œuvre ?",
+   "choix": [
+    "Traiter",
+    "Collecter",
+    "Classer",
+    "Diffuser"
+   ],
+   "bonne": 0,
+   "indice": "Le lettrage et le rapprochement bancaire sont des contrôles.",
+   "explication": "Traiter, c'est contrôler et regrouper : balance, lettrage, rapprochement bancaire.",
+   "notion": "Traiter",
+   "section": 24
+  },
+  {
+   "id": "q4",
+   "question": "La vente alimente le chiffre d'affaires du compte de résultat. Quelle fonction est à l'œuvre ?",
+   "choix": [
+    "Saisir",
+    "Classer",
+    "Traiter",
+    "Restituer"
+   ],
+   "bonne": 3,
+   "indice": "Les documents de synthèse sont le résultat final.",
+   "explication": "Restituer, c'est produire les documents de synthèse : bilan, compte de résultat, annexe.",
+   "notion": "Restituer",
+   "section": 24
+  },
+  {
+   "id": "q5",
+   "question": "« 240 » seul, sans contexte, est :",
+   "choix": [
+    "Une connaissance",
+    "Une information",
+    "Une donnée",
+    "Une procédure"
+   ],
+   "bonne": 2,
+   "indice": "Un élément brut, sans interprétation.",
+   "explication": "« 240 » ne veut rien dire seul : c'est une donnée. Avec un contexte (Facture n° 12 : 240 € TTC), elle devient une information.",
+   "notion": "Donnée",
+   "section": 25
+  },
+  {
+   "id": "q6",
+   "question": "« Nos ventes montent de 10 %, réapprovisionnons » est :",
+   "choix": [
+    "Une donnée",
+    "Une information",
+    "Une ressource",
+    "Une connaissance"
+   ],
+   "bonne": 3,
+   "indice": "Cette phrase guide l'action.",
+   "explication": "Une connaissance est une information analysée qui guide l'action.",
+   "notion": "Connaissance",
+   "section": 25
+  },
+  {
+   "id": "q7",
+   "question": "Quelle exigence de sécurité permet de prouver qui a fait quoi, et quand ?",
+   "choix": [
+    "La disponibilité",
+    "L'intégrité",
+    "La confidentialité",
+    "La traçabilité"
+   ],
+   "bonne": 3,
+   "indice": "C'est la lettre P de DICP.",
+   "explication": "La traçabilité (piste d'audit) permet de remonter de chaque chiffre du bilan jusqu'à la pièce justificative.",
+   "notion": "Traçabilité",
+   "section": 24
+  },
+  {
+   "id": "q8",
+   "question": "Un logiciel enregistre automatiquement une donnée fausse saisie en entrée. Que peut-on dire ?",
+   "choix": [
+    "Les comptes seront faux : le contrôle humain reste nécessaire",
+    "Les comptes seront justes grâce à l'automatisation",
+    "Le logiciel corrige l'erreur de lui-même",
+    "Le commissaire aux comptes est responsable de la saisie"
+   ],
+   "bonne": 0,
+   "indice": "Pense à « garbage in, garbage out ».",
+   "explication": "La dématérialisation déplace le travail vers le contrôle, elle ne le supprime pas : le comptable reste responsable de la fiabilité.",
+   "notion": "Automatisation et contrôle",
+   "section": 24
+  },
+  {
+   "id": "q9",
+   "question": "Qui contrôle et certifie les comptes de l'entreprise ?",
+   "choix": [
+    "L'expert-comptable",
+    "L'ANC",
+    "Le commissaire aux comptes",
+    "Le Code de commerce"
+   ],
+   "bonne": 2,
+   "indice": "Ce n'est pas celui qui les établit.",
+   "explication": "L'expert-comptable établit les comptes ; le commissaire aux comptes les contrôle et les certifie.",
+   "notion": "Acteurs de la comptabilité",
+   "section": 24
+  },
+  {
+   "id": "q10",
+   "question": "Quelle est une limite d'un PGI ?",
+   "choix": [
+    "Chaque service ressaisit les données",
+    "L'information n'est jamais à jour",
+    "Un coût d'achat et d'installation élevé",
+    "Il faut plusieurs bases de données"
+   ],
+   "bonne": 2,
+   "indice": "Le PGI centralise tout, mais cela a un prix.",
+   "explication": "Limites : coût élevé, rigidité (conduite du changement), dépendance à un fournisseur et vulnérabilité en cas de panne.",
+   "notion": "Limites du PGI",
+   "section": 25
+  },
+  {
+   "id": "q11",
+   "question": "Quel est le lien entre le SIC et le SI ?",
+   "choix": [
+    "Le SIC est un sous-système comptable du SI",
+    "Le SI est un sous-système du SIC",
+    "Ils n'ont aucun lien",
+    "Le SIC remplace le SI"
+   ],
+   "bonne": 0,
+   "indice": "L'un est une partie de l'autre.",
+   "explication": "Le SI couvre toute l'organisation (ventes, achats, stocks, paie) ; le SIC en est le sous-système dédié à la comptabilité.",
+   "notion": "SI et SIC",
+   "section": 25
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Le SIC n'est qu'une obligation administrative.",
+   "vrai": false,
+   "explication": "C'est aussi une source d'information stratégique : piloter, décider, informer.",
+   "section": 24
+  },
+  {
+   "id": "v2",
+   "texte": "Le SIC doit donner une image fidèle du patrimoine, de la situation financière et du résultat.",
+   "vrai": true,
+   "explication": "C'est sa mission, fixée par l'article 121-1 du PCG.",
+   "section": 24
+  },
+  {
+   "id": "v3",
+   "texte": "Le PCG liste et numérote tous les comptes.",
+   "vrai": true,
+   "explication": "Il fixe aussi les règles d'enregistrement.",
+   "section": 24
+  },
+  {
+   "id": "v4",
+   "texte": "L'ANC contrôle et certifie les comptes des entreprises.",
+   "vrai": false,
+   "explication": "L'ANC établit les normes comptables françaises. Le certificateur est le commissaire aux comptes.",
+   "section": 24
+  },
+  {
+   "id": "v5",
+   "texte": "Le commissaire aux comptes contrôle et certifie les comptes.",
+   "vrai": true,
+   "explication": "L'expert-comptable, lui, établit les comptes.",
+   "section": 24
+  },
+  {
+   "id": "v6",
+   "texte": "Avec un logiciel comptable, plus aucun contrôle humain n'est nécessaire.",
+   "vrai": false,
+   "explication": "La machine calcule, l'humain vérifie et décide : le comptable reste responsable de la fiabilité.",
+   "section": 24
+  },
+  {
+   "id": "v7",
+   "texte": "La confidentialité garantit que seules les personnes autorisées accèdent à l'information.",
+   "vrai": true,
+   "explication": "C'est le C de DICP.",
+   "section": 24
+  },
+  {
+   "id": "v8",
+   "texte": "Le système d'information se réduit à l'informatique.",
+   "vrai": false,
+   "explication": "Il combine cinq ressources : personnes, matériel, logiciels, données et procédures.",
+   "section": 25
+  },
+  {
+   "id": "v9",
+   "texte": "Une donnée mise en contexte devient une information.",
+   "vrai": true,
+   "explication": "« 240 » n'est qu'une donnée ; « Facture n° 12 : 240 € TTC » est une information.",
+   "section": 25
+  },
+  {
+   "id": "v10",
+   "texte": "Un PGI repose sur une base de données unique.",
+   "vrai": true,
+   "explication": "Une information saisie une seule fois est disponible partout, sans ressaisie.",
+   "section": 25
+  },
+  {
+   "id": "v11",
+   "texte": "Le SIC est l'ensemble du système d'information de l'organisation.",
+   "vrai": false,
+   "explication": "Le SIC est seulement le sous-système comptable du SI.",
+   "section": 25
+  },
+  {
+   "id": "v12",
+   "texte": "Les données concernant des personnes (clients, salariés) sont protégées par le RGPD.",
+   "vrai": true,
+   "explication": "L'entreprise ne collecte que le nécessaire, informe les personnes et sécurise l'accès.",
+   "section": 25
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Les cinq fonctions du SIC",
+   "consigne": "Range chaque tâche dans la fonction du SIC correspondante.",
+   "categories": [
+    {
+     "id": "collecter",
+     "libelle": "Collecter"
+    },
+    {
+     "id": "saisir",
+     "libelle": "Saisir"
+    },
+    {
+     "id": "classer",
+     "libelle": "Classer"
+    },
+    {
+     "id": "traiter",
+     "libelle": "Traiter"
+    },
+    {
+     "id": "restituer",
+     "libelle": "Restituer"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Réunir les factures et les relevés bancaires",
+     "categorie": "collecter"
+    },
+    {
+     "id": "e2",
+     "texte": "Rassembler les bulletins de paie",
+     "categorie": "collecter"
+    },
+    {
+     "id": "e3",
+     "texte": "Enregistrer l'écriture en respectant débit = crédit",
+     "categorie": "saisir"
+    },
+    {
+     "id": "e4",
+     "texte": "Ranger l'écriture dans le journal des ventes",
+     "categorie": "classer"
+    },
+    {
+     "id": "e5",
+     "texte": "Alimenter le grand livre",
+     "categorie": "classer"
+    },
+    {
+     "id": "e6",
+     "texte": "Lettrer une facture avec son règlement",
+     "categorie": "traiter"
+    },
+    {
+     "id": "e7",
+     "texte": "Faire un rapprochement bancaire",
+     "categorie": "traiter"
+    },
+    {
+     "id": "e8",
+     "texte": "Éditer le bilan et le compte de résultat",
+     "categorie": "restituer"
+    }
+   ],
+   "explication": "Collecter, saisir, classer, traiter, restituer : chaque étape ajoute de la valeur à l'information brute.",
+   "section": 24
+  },
+  {
+   "id": "c2",
+   "titre": "Les exigences de sécurité (DICP)",
+   "consigne": "Associe chaque situation à l'exigence de sécurité concernée.",
+   "categories": [
+    {
+     "id": "dispo",
+     "libelle": "Disponibilité"
+    },
+    {
+     "id": "integrite",
+     "libelle": "Intégrité"
+    },
+    {
+     "id": "confid",
+     "libelle": "Confidentialité"
+    },
+    {
+     "id": "trace",
+     "libelle": "Traçabilité"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "L'information est accessible au moment de déclarer la TVA",
+     "categorie": "dispo"
+    },
+    {
+     "id": "e2",
+     "texte": "L'information est accessible quand on en a besoin",
+     "categorie": "dispo"
+    },
+    {
+     "id": "e3",
+     "texte": "Aucune erreur ni fraude n'a altéré les données",
+     "categorie": "integrite"
+    },
+    {
+     "id": "e4",
+     "texte": "Seules les personnes autorisées consultent les comptes",
+     "categorie": "confid"
+    },
+    {
+     "id": "e5",
+     "texte": "On sait qui a fait quoi, et quand",
+     "categorie": "trace"
+    },
+    {
+     "id": "e6",
+     "texte": "On remonte de chaque chiffre du bilan à la pièce justificative",
+     "categorie": "trace"
+    }
+   ],
+   "explication": "DICP : Disponibilité, Intégrité, Confidentialité, Preuve (traçabilité).",
+   "section": 24
+  },
+  {
+   "id": "c3",
+   "titre": "Ressources ou fonctions du SI ?",
+   "consigne": "Range chaque élément : est-ce une ressource ou une fonction du système d'information ?",
+   "categories": [
+    {
+     "id": "ressource",
+     "libelle": "Ressource du SI"
+    },
+    {
+     "id": "fonction",
+     "libelle": "Fonction du SI"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Les personnes",
+     "categorie": "ressource"
+    },
+    {
+     "id": "e2",
+     "texte": "Le matériel",
+     "categorie": "ressource"
+    },
+    {
+     "id": "e3",
+     "texte": "Les logiciels",
+     "categorie": "ressource"
+    },
+    {
+     "id": "e4",
+     "texte": "Les données",
+     "categorie": "ressource"
+    },
+    {
+     "id": "e5",
+     "texte": "Les procédures",
+     "categorie": "ressource"
+    },
+    {
+     "id": "e6",
+     "texte": "Collecter",
+     "categorie": "fonction"
+    },
+    {
+     "id": "e7",
+     "texte": "Stocker",
+     "categorie": "fonction"
+    },
+    {
+     "id": "e8",
+     "texte": "Traiter",
+     "categorie": "fonction"
+    },
+    {
+     "id": "e9",
+     "texte": "Diffuser",
+     "categorie": "fonction"
+    }
+   ],
+   "explication": "Cinq ressources, quatre fonctions : le SI collecte, stocke, traite et diffuse l'information.",
+   "section": 25
+  }
+ ],
+ "cas": [
+  {
+   "id": "k1",
+   "titre": "Une vente à 240 € TTC dans le SIC",
+   "contexte": "Un client achète pour 240 € TTC dans une boutique fictive. L'opération traverse les cinq fonctions du système d'information comptable.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Première étape",
+     "question": "La facture de vente est éditée. Quelle est la fonction ?",
+     "choix": [
+      "Collecter",
+      "Classer",
+      "Traiter",
+      "Restituer"
+     ],
+     "bonne": 0,
+     "explication": "La facture est la pièce justificative : on la collecte.",
+     "section": 24
+    },
+    {
+     "id": "s2",
+     "titre": "Enregistrement",
+     "question": "On enregistre 411 au débit, 707 et 44571 au crédit. Quelle est la fonction ?",
+     "choix": [
+      "Collecter",
+      "Restituer",
+      "Saisir",
+      "Traiter"
+     ],
+     "bonne": 2,
+     "explication": "L'enregistrement dans le logiciel avec la partie double est la saisie.",
+     "section": 24
+    },
+    {
+     "id": "s3",
+     "titre": "Contrôle",
+     "question": "À l'encaissement, on lettre la facture avec le règlement. Quelle est la fonction ?",
+     "choix": [
+      "Classer",
+      "Traiter",
+      "Saisir",
+      "Collecter"
+     ],
+     "bonne": 1,
+     "explication": "Le lettrage est un contrôle : c'est du traitement.",
+     "section": 24
+    },
+    {
+     "id": "s4",
+     "titre": "Résultat",
+     "question": "La vente alimente le chiffre d'affaires du compte de résultat. Quelle est la fonction ?",
+     "choix": [
+      "Restituer",
+      "Saisir",
+      "Collecter",
+      "Classer"
+     ],
+     "bonne": 0,
+     "explication": "Produire les documents de synthèse, c'est restituer.",
+     "section": 24
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "titre": "Le PGI de la boutique",
+   "contexte": "Une boutique fictive adopte un PGI. Une vente saisie en caisse met à jour le stock, déclenche la facturation et génère l'écriture comptable.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Avantage",
+     "question": "Quel est le principal avantage observé ?",
+     "choix": [
+      "Une seule saisie sert trois services, sans ressaisie",
+      "Le logiciel est gratuit",
+      "Les salariés n'ont plus besoin d'être formés",
+      "Les comptes sont faux plus rapidement"
+     ],
+     "bonne": 0,
+     "explication": "La base de données unique évite les ressaisies et les erreurs de recopie.",
+     "section": 25
+    },
+    {
+     "id": "s2",
+     "titre": "Limite",
+     "question": "Quel inconvénient doit-elle anticiper ?",
+     "choix": [
+      "Une information moins cohérente",
+      "Une conduite du changement : les salariés adaptent leurs habitudes",
+      "La disparition de la comptabilité",
+      "La fin de toute sécurité"
+     ],
+     "bonne": 1,
+     "explication": "Un PGI est rigide et impose d'accompagner les salariés.",
+     "section": 25
+    },
+    {
+     "id": "s3",
+     "titre": "Rôle du comptable",
+     "question": "Que devient le rôle du comptable ?",
+     "choix": [
+      "Il se recentre sur le contrôle et la validation",
+      "Il ressaisit chaque vente à la main",
+      "Il n'est plus responsable des comptes",
+      "Il certifie les comptes à la place du commissaire aux comptes"
+     ],
+     "bonne": 0,
+     "explication": "La machine calcule, l'humain vérifie et décide.",
+     "section": 24
+    }
+   ]
+  }
+ ]
+}

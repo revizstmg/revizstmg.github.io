@@ -1,0 +1,554 @@
+{
+ "id": "gf-immos-inventaire",
+ "titre": "Immobilisations, amortissements, stocks et inventaire",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Qu'est-ce qu'une immobilisation ?",
+   "verso": "Un bien durable utilisé plusieurs années (machine, véhicule, ordinateur). Elle entre à l'actif (classe 2) et ne se met jamais en charge d'un coup.",
+   "section": 14
+  },
+  {
+   "id": "f2",
+   "recto": "Comment calcule-t-on le coût d'acquisition ?",
+   "verso": "Prix d'achat HT + frais nécessaires à la mise en service (transport, installation). La TVA sur immobilisation est déductible (compte 44562).",
+   "section": 14
+  },
+  {
+   "id": "f3",
+   "recto": "Comment calcule-t-on l'annuité d'un amortissement linéaire ?",
+   "verso": "Annuité = valeur d'origine ÷ durée d'utilisation. C'est la même somme chaque année.",
+   "section": 23
+  },
+  {
+   "id": "f4",
+   "recto": "Qu'est-ce que la valeur nette comptable (VNC) ?",
+   "verso": "Valeur d'origine − cumul des amortissements (− dépréciations). Elle baisse de l'annuité chaque année.",
+   "section": 2
+  },
+  {
+   "id": "f5",
+   "recto": "Pourquoi dit-on que la dotation aux amortissements est une charge « calculée » ?",
+   "verso": "Elle réduit le résultat sans aucune sortie d'argent : l'argent est parti à l'achat. Elle jouera un rôle clé dans le calcul de la CAF.",
+   "section": 7
+  },
+  {
+   "id": "f6",
+   "recto": "Quelle différence entre amortissement et dépréciation ?",
+   "verso": "L'amortissement répartit systématiquement le coût d'un actif selon son utilisation. La dépréciation constate une perte de valeur probable et réversible (reprise possible).",
+   "section": 7
+  },
+  {
+   "id": "f7",
+   "recto": "Comment calcule-t-on le coût d'achat des marchandises vendues (inventaire intermittent) ?",
+   "verso": "Achats + stock initial − stock final.",
+   "section": 13
+  },
+  {
+   "id": "f8",
+   "recto": "Que devient la charge d'achats si le stock augmente ?",
+   "verso": "On retire de la charge la part achetée mais non consommée : on ne compte en charge que ce qui a été consommé ou vendu.",
+   "section": 13
+  },
+  {
+   "id": "f9",
+   "recto": "Quels sont les travaux d'inventaire ?",
+   "verso": "Amortissements, dépréciations, variation des stocks et régularisations (charges à payer, produits à recevoir, charges constatées d'avance).",
+   "section": 15
+  },
+  {
+   "id": "f10",
+   "recto": "Comment traite-t-on un client douteux ?",
+   "verso": "On reclasse la créance de 411 vers 416 (Clients douteux), puis on calcule la dépréciation sur le montant HT × le pourcentage de perte estimé.",
+   "section": 16
+  },
+  {
+   "id": "f11",
+   "recto": "Quelle différence entre dépréciation et créance irrécouvrable ?",
+   "verso": "La dépréciation est une perte probable et réversible. La créance irrécouvrable est une perte certaine et définitive (compte 654).",
+   "section": 16
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Une machine coûte 20 000 € HT, plus 500 € de transport et 1 500 € d'installation. Quel est son coût d'acquisition ?",
+   "choix": [
+    "20 000 €",
+    "21 500 €",
+    "22 000 €",
+    "26 400 €"
+   ],
+   "bonne": 2,
+   "indice": "Ajoute tous les frais nécessaires à la mise en service.",
+   "explication": "20 000 + 500 + 1 500 = 22 000 €. C'est la base de l'amortissement.",
+   "notion": "Coût d'acquisition",
+   "section": 14
+  },
+  {
+   "id": "q2",
+   "question": "Valeur d'origine 22 000 €, durée 5 ans, amortissement linéaire. Quelle est l'annuité ?",
+   "choix": [
+    "4 000 €",
+    "4 400 €",
+    "5 500 €",
+    "17 600 €"
+   ],
+   "bonne": 1,
+   "indice": "Divise la valeur d'origine par la durée.",
+   "explication": "22 000 ÷ 5 = 4 400 € par an. Utiliser 20 000 € oublierait l'installation.",
+   "notion": "Annuité linéaire",
+   "section": 23
+  },
+  {
+   "id": "q3",
+   "question": "Avec cette annuité de 4 400 € sur 22 000 €, quelle est la VNC après 2 ans ?",
+   "choix": [
+    "17 600 €",
+    "13 200 €",
+    "8 800 €",
+    "4 400 €"
+   ],
+   "bonne": 1,
+   "indice": "Cumul après 2 ans = 2 × 4 400.",
+   "explication": "Cumul = 8 800 €. VNC = 22 000 − 8 800 = 13 200 €.",
+   "notion": "VNC",
+   "section": 23
+  },
+  {
+   "id": "q4",
+   "question": "Un four de 12 000 € est amorti sur 6 ans en linéaire. Quelle est sa VNC à la fin de la 3e année ?",
+   "choix": [
+    "2 000 €",
+    "4 000 €",
+    "6 000 €",
+    "8 000 €"
+   ],
+   "bonne": 2,
+   "indice": "Annuité de 2 000 € ; cumul sur 3 ans.",
+   "explication": "Cumul : 3 × 2 000 = 6 000 €. VNC = 12 000 − 6 000 = 6 000 €.",
+   "notion": "VNC",
+   "section": 2
+  },
+  {
+   "id": "q5",
+   "question": "Que représente la dotation aux amortissements dans le compte de résultat ?",
+   "choix": [
+    "Une sortie d'argent de l'année",
+    "Un produit de l'exercice",
+    "Une charge calculée, sans sortie d'argent",
+    "Un emprunt à rembourser"
+   ],
+   "bonne": 2,
+   "indice": "L'argent est déjà parti à l'achat.",
+   "explication": "La dotation répartit le coût du bien : c'est une charge non décaissée.",
+   "notion": "Dotation",
+   "section": 7
+  },
+  {
+   "id": "q6",
+   "question": "Lequel de ces achats est une immobilisation ?",
+   "choix": [
+    "Un sac de farine",
+    "Une petite fourniture de bureau",
+    "Un four professionnel utilisé six ans",
+    "Un lot de marchandises à revendre"
+   ],
+   "bonne": 2,
+   "indice": "Elle sert plusieurs années.",
+   "explication": "Un bien durable et significatif entre à l'actif (classe 2). Le reste est consommé dans l'année : ce sont des charges.",
+   "notion": "Immobilisation ou charge",
+   "section": 2
+  },
+  {
+   "id": "q7",
+   "question": "Stock initial 5 000 €, achats 40 000 €, stock final 8 000 €. Quel est le coût d'achat des marchandises vendues ?",
+   "choix": [
+    "33 000 €",
+    "37 000 €",
+    "40 000 €",
+    "53 000 €"
+   ],
+   "bonne": 1,
+   "indice": "Achats + stock initial − stock final.",
+   "explication": "40 000 + 5 000 − 8 000 = 37 000 €. Le stock a augmenté de 3 000 € : cette part n'est pas une charge de l'exercice.",
+   "notion": "Variation de stock",
+   "section": 13
+  },
+  {
+   "id": "q8",
+   "question": "Une boutique a acheté 40 000 € de marchandises, mais son stock a augmenté de 3 000 €. Que peut-on dire ?",
+   "choix": [
+    "Elle a consommé 43 000 € de marchandises",
+    "Elle a consommé 37 000 € de marchandises",
+    "Elle a consommé 40 000 € de marchandises",
+    "Le stock n'a aucun effet sur les charges"
+   ],
+   "bonne": 1,
+   "indice": "Ce qui reste en stock n'a pas été consommé.",
+   "explication": "Un stock en hausse signifie qu'on a acheté plus qu'on n'a vendu : on retire 3 000 € des charges.",
+   "notion": "Stocks et charges",
+   "section": 13
+  },
+  {
+   "id": "q9",
+   "question": "Créance client de 1 200 € TTC (1 000 € HT), risque de non-paiement estimé à 40 %. Quelle dépréciation ?",
+   "choix": [
+    "400 €",
+    "480 €",
+    "720 €",
+    "1 000 €"
+   ],
+   "bonne": 0,
+   "indice": "La dépréciation se calcule sur le montant HT.",
+   "explication": "1 000 × 40 % = 400 €. Calculer sur le TTC (480 €) est faux.",
+   "notion": "Dépréciation d'une créance",
+   "section": 16
+  },
+  {
+   "id": "q10",
+   "question": "Pourquoi calcule-t-on la dépréciation d'une créance sur le montant HT ?",
+   "choix": [
+    "Parce que le HT est plus simple à calculer",
+    "Parce que la TVA sera récupérée si la créance devient irrécouvrable",
+    "Parce que la TVA est une charge",
+    "Parce que le client ne doit que le HT"
+   ],
+   "bonne": 1,
+   "indice": "Pense à ce que devient la TVA si le client ne paie jamais.",
+   "explication": "La TVA pourra être récupérée si la créance devient définitivement irrécouvrable : la perte porte sur le HT.",
+   "notion": "Dépréciation sur le HT",
+   "section": 16
+  },
+  {
+   "id": "q11",
+   "question": "Un client douteux finit par payer. Que fait-on de la dépréciation ?",
+   "choix": [
+    "On la reprend (elle devient un produit)",
+    "On l'augmente",
+    "On la transforme en créance irrécouvrable",
+    "On la laisse indéfiniment"
+   ],
+   "bonne": 0,
+   "indice": "La dépréciation est une perte probable et réversible.",
+   "explication": "Si le risque disparaît, la dépréciation est reprise. Si le client ne paie jamais, la créance devient une perte (654) et la dépréciation est aussi reprise.",
+   "notion": "Reprise de dépréciation",
+   "section": 16
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Une immobilisation entre à l'actif et ne se met jamais en charge d'un coup.",
+   "vrai": true,
+   "explication": "Elle se répartit dans le temps par l'amortissement.",
+   "section": 14
+  },
+  {
+   "id": "v2",
+   "texte": "L'amortissement correspond chaque année à une sortie d'argent.",
+   "vrai": false,
+   "explication": "L'argent est parti à l'achat. L'amortissement est une charge calculée, non décaissée.",
+   "section": 7
+  },
+  {
+   "id": "v3",
+   "texte": "En amortissement linéaire, l'annuité est la même chaque année.",
+   "vrai": true,
+   "explication": "C'est le cumul qui grandit et la VNC qui baisse du même montant.",
+   "section": 7
+  },
+  {
+   "id": "v4",
+   "texte": "VNC = valeur d'origine − cumul des amortissements.",
+   "vrai": true,
+   "explication": "On retire aussi les éventuelles dépréciations.",
+   "section": 2
+  },
+  {
+   "id": "v5",
+   "texte": "Le coût d'acquisition se limite au prix d'achat HT.",
+   "vrai": false,
+   "explication": "On y ajoute les frais nécessaires à la mise en service : transport, installation.",
+   "section": 14
+  },
+  {
+   "id": "v6",
+   "texte": "La TVA payée sur l'achat d'une immobilisation est déductible.",
+   "vrai": true,
+   "explication": "Elle est inscrite au compte 44562.",
+   "section": 14
+  },
+  {
+   "id": "v7",
+   "texte": "Si le stock final dépasse le stock initial, les charges consommées sont inférieures aux achats.",
+   "vrai": true,
+   "explication": "Le stock en hausse est de l'argent immobilisé, pas une charge de l'exercice.",
+   "section": 13
+  },
+  {
+   "id": "v8",
+   "texte": "Une dépréciation est une perte certaine et définitive.",
+   "vrai": false,
+   "explication": "C'est une perte probable et réversible. La perte certaine, c'est la créance irrécouvrable.",
+   "section": 16
+  },
+  {
+   "id": "v9",
+   "texte": "La dépréciation d'une créance client se calcule sur le montant TTC.",
+   "vrai": false,
+   "explication": "Elle se calcule sur le HT, car la TVA sera récupérée si la créance devient irrécouvrable.",
+   "section": 16
+  },
+  {
+   "id": "v10",
+   "texte": "Les travaux d'inventaire rattachent à chaque exercice ses propres charges et produits.",
+   "vrai": true,
+   "explication": "Ils appliquent la prudence et l'indépendance des exercices.",
+   "section": 15
+  },
+  {
+   "id": "v11",
+   "texte": "Sans valeur résiduelle, la VNC est nulle à la fin du plan d'amortissement.",
+   "vrai": true,
+   "explication": "Le cumul des amortissements retrouve alors la valeur d'origine.",
+   "section": 23
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Immobilisation ou charge ?",
+   "consigne": "Range chaque achat : il entre à l'actif (immobilisation) ou en charge ?",
+   "categories": [
+    {
+     "id": "immo",
+     "libelle": "Immobilisation"
+    },
+    {
+     "id": "charge",
+     "libelle": "Charge"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Un four professionnel utilisé six ans",
+     "categorie": "immo"
+    },
+    {
+     "id": "e2",
+     "texte": "Un camion de livraison",
+     "categorie": "immo"
+    },
+    {
+     "id": "e3",
+     "texte": "Un ordinateur utilisé plusieurs années",
+     "categorie": "immo"
+    },
+    {
+     "id": "e4",
+     "texte": "Une machine de production",
+     "categorie": "immo"
+    },
+    {
+     "id": "e5",
+     "texte": "Un sac de farine",
+     "categorie": "charge",
+     "explication": "Consommé dans l'année."
+    },
+    {
+     "id": "e6",
+     "texte": "Une petite fourniture",
+     "categorie": "charge",
+     "explication": "Elle s'enregistre directement en charge."
+    },
+    {
+     "id": "e7",
+     "texte": "Des marchandises achetées pour être revendues",
+     "categorie": "charge",
+     "explication": "Compte 607 Achats."
+    },
+    {
+     "id": "e8",
+     "texte": "Les salaires du mois",
+     "categorie": "charge"
+    }
+   ],
+   "explication": "Durable et significatif : immobilisation, amortie sur plusieurs années. Consommé dans l'année : charge.",
+   "section": 14
+  },
+  {
+   "id": "c2",
+   "titre": "Quel travail d'inventaire ?",
+   "consigne": "Associe chaque situation au bon travail d'inventaire.",
+   "categories": [
+    {
+     "id": "amort",
+     "libelle": "Amortissement"
+    },
+    {
+     "id": "deprec",
+     "libelle": "Dépréciation"
+    },
+    {
+     "id": "stock",
+     "libelle": "Variation de stock"
+    },
+    {
+     "id": "regul",
+     "libelle": "Régularisation"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Constater l'usure d'une machine année après année",
+     "categorie": "amort"
+    },
+    {
+     "id": "e2",
+     "texte": "Enregistrer une dotation au compte 6811",
+     "categorie": "amort"
+    },
+    {
+     "id": "e3",
+     "texte": "Un client qui risque de ne pas payer",
+     "categorie": "deprec"
+    },
+    {
+     "id": "e4",
+     "texte": "Un stock invendu dont la valeur baisse",
+     "categorie": "deprec"
+    },
+    {
+     "id": "e5",
+     "texte": "Ajuster le stock à sa valeur réelle constatée à l'inventaire",
+     "categorie": "stock"
+    },
+    {
+     "id": "e6",
+     "texte": "Calculer stock initial − stock final",
+     "categorie": "stock"
+    },
+    {
+     "id": "e7",
+     "texte": "Une charge à payer",
+     "categorie": "regul"
+    },
+    {
+     "id": "e8",
+     "texte": "Une charge constatée d'avance",
+     "categorie": "regul"
+    },
+    {
+     "id": "e9",
+     "texte": "Un produit à recevoir",
+     "categorie": "regul"
+    }
+   ],
+   "explication": "Quatre familles d'écritures qui garantissent une image fidèle à la clôture.",
+   "section": 15
+  }
+ ],
+ "cas": [
+  {
+   "id": "k1",
+   "titre": "La machine de Camille",
+   "contexte": "Camille achète une machine 20 000 € HT, la fait livrer (500 €) et installer (1 500 €). Elle l'amortit en linéaire sur 5 ans, sans valeur résiduelle. TVA : 20 %.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Coût d'acquisition",
+     "question": "Quelle est la valeur d'origine à amortir ?",
+     "choix": [
+      "20 000 €",
+      "22 000 €",
+      "26 400 €",
+      "21 500 €"
+     ],
+     "bonne": 1,
+     "explication": "20 000 + 500 + 1 500 = 22 000 €.",
+     "section": 14
+    },
+    {
+     "id": "s2",
+     "titre": "Annuité",
+     "question": "Quelle est l'annuité d'amortissement ?",
+     "choix": [
+      "4 000 €",
+      "4 400 €",
+      "5 280 €",
+      "22 000 €"
+     ],
+     "bonne": 1,
+     "explication": "22 000 ÷ 5 = 4 400 € par an.",
+     "section": 23
+    },
+    {
+     "id": "s3",
+     "titre": "VNC",
+     "question": "Quelle est la VNC à la fin de la 3e année ?",
+     "choix": [
+      "13 200 €",
+      "8 800 €",
+      "4 400 €",
+      "17 600 €"
+     ],
+     "bonne": 1,
+     "explication": "Cumul : 3 × 4 400 = 13 200 €. VNC : 22 000 − 13 200 = 8 800 €.",
+     "section": 23
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "titre": "Un client qui ne répond plus",
+   "contexte": "Une entreprise fictive détient une créance de 1 200 € TTC (1 000 € HT) sur un client en difficulté. Elle estime à 40 % le risque de non-paiement.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Reclasser",
+     "question": "Dans quel compte reclasse-t-on la créance ?",
+     "choix": [
+      "411 Clients",
+      "416 Clients douteux",
+      "491 Dépréciation",
+      "654 Pertes sur créances"
+     ],
+     "bonne": 1,
+     "explication": "Un client risquant de ne pas payer est un client douteux : compte 416.",
+     "section": 16
+    },
+    {
+     "id": "s2",
+     "titre": "Dépréciation",
+     "question": "Quel montant de dépréciation constate-t-on ?",
+     "choix": [
+      "400 €",
+      "480 €",
+      "800 €",
+      "1 200 €"
+     ],
+     "bonne": 0,
+     "explication": "Sur le HT : 1 000 × 40 % = 400 €.",
+     "section": 16
+    },
+    {
+     "id": "s3",
+     "titre": "Issue",
+     "question": "Le client est finalement déclaré insolvable. La créance devient :",
+     "choix": [
+      "Une dépréciation de plus",
+      "Un produit",
+      "Une créance irrécouvrable (perte définitive)",
+      "Une dette"
+     ],
+     "bonne": 2,
+     "explication": "La perte est alors certaine et définitive : créance irrécouvrable (compte 654).",
+     "section": 16
+    }
+   ]
+  }
+ ]
+}

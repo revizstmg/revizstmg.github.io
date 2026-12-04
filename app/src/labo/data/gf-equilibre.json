@@ -1,0 +1,588 @@
+{
+ "id": "gf-equilibre",
+ "titre": "FRNG, BFR et trésorerie",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Quelle différence entre résultat et trésorerie ?",
+   "verso": "Le résultat mesure la performance (a-t-on vendu plus cher que cela coûte ?). La trésorerie, c'est l'argent réellement disponible en banque.",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "Qu'est-ce que le BFR et comment le calcule-t-on ?",
+   "verso": "L'argent immobilisé par le cycle d'exploitation : BFR = (stocks + créances clients) − dettes fournisseurs.",
+   "section": 4
+  },
+  {
+   "id": "f3",
+   "recto": "Qu'est-ce que le FRNG et comment le calcule-t-on ?",
+   "verso": "Le « matelas » de sécurité : FRNG = ressources stables − emplois stables.",
+   "section": 4
+  },
+  {
+   "id": "f4",
+   "recto": "Comment calcule-t-on la trésorerie nette ? Quelle vérification fait-on ?",
+   "verso": "Trésorerie nette = FRNG − BFR. Vérification : trésorerie active − trésorerie passive, qui doit donner le même résultat.",
+   "section": 4
+  },
+  {
+   "id": "f5",
+   "recto": "Qu'est-ce que le bilan fonctionnel ?",
+   "verso": "Un bilan réorganisé par fonction (investir, financer, exploiter) pour analyser la santé financière. Haut du bilan : long terme. Bas : court terme.",
+   "section": 3
+  },
+  {
+   "id": "f6",
+   "recto": "Que contiennent les emplois stables et les ressources stables ?",
+   "verso": "Emplois stables : immobilisations en valeur brute. Ressources stables : capitaux propres, amortissements et dépréciations, provisions, dettes financières stables.",
+   "section": 3
+  },
+  {
+   "id": "f7",
+   "recto": "Quelle est la règle d'or de l'équilibre financier ?",
+   "verso": "Financer les emplois durables par des ressources durables.",
+   "section": 3
+  },
+  {
+   "id": "f8",
+   "recto": "Pourquoi ajoute-t-on les amortissements aux ressources stables ?",
+   "verso": "Ils représentent de l'argent « gardé » dans l'entreprise pour renouveler les machines.",
+   "section": 3
+  },
+  {
+   "id": "f9",
+   "recto": "Que contiennent l'actif et le passif circulants d'exploitation ?",
+   "verso": "Actif : stocks, créances clients. Passif : dettes fournisseurs, dettes fiscales.",
+   "section": 3
+  },
+  {
+   "id": "f10",
+   "recto": "Qu'est-ce que la croissance non financée ?",
+   "verso": "Quand l'activité grandit vite, le BFR gonfle : si rien ne le finance, la trésorerie plonge malgré les bénéfices.",
+   "section": 5
+  },
+  {
+   "id": "f11",
+   "recto": "Comment réduire le BFR ? Comment renforcer le FRNG ?",
+   "verso": "BFR : alléger les stocks, raccourcir les délais clients (relances, escompte), allonger les délais fournisseurs. FRNG : augmenter le capital, emprunter à long terme.",
+   "section": 5
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Ressources stables 500 000 € ; emplois stables 420 000 €. Quel est le FRNG ?",
+   "choix": [
+    "−80 000 €",
+    "70 000 €",
+    "80 000 €",
+    "920 000 €"
+   ],
+   "bonne": 2,
+   "indice": "FRNG = ressources stables − emplois stables.",
+   "explication": "500 000 − 420 000 = 80 000 € : les ressources durables couvrent les investissements et laissent un matelas.",
+   "notion": "FRNG",
+   "section": 2
+  },
+  {
+   "id": "q2",
+   "question": "Stocks et créances 150 000 € ; dettes d'exploitation 90 000 €. Quel est le BFR ?",
+   "choix": [
+    "60 000 €",
+    "90 000 €",
+    "150 000 €",
+    "240 000 €"
+   ],
+   "bonne": 0,
+   "indice": "BFR = (stocks + créances) − dettes.",
+   "explication": "150 000 − 90 000 = 60 000 € : c'est l'argent immobilisé par l'exploitation.",
+   "notion": "BFR",
+   "section": 2
+  },
+  {
+   "id": "q3",
+   "question": "FRNG 80 000 € ; BFR 60 000 €. Quelle est la trésorerie nette ?",
+   "choix": [
+    "−20 000 €",
+    "20 000 €",
+    "60 000 €",
+    "140 000 €"
+   ],
+   "bonne": 1,
+   "indice": "Trésorerie nette = FRNG − BFR.",
+   "explication": "80 000 − 60 000 = 20 000 € : le FRNG finance le BFR et il reste de la trésorerie.",
+   "notion": "Trésorerie nette",
+   "section": 2
+  },
+  {
+   "id": "q4",
+   "question": "FRNG 80 k€ ; BFR 95 k€. Quelle situation ?",
+   "choix": [
+    "Trésorerie nette de +15 k€",
+    "Trésorerie nette de −15 k€ : un découvert à financer",
+    "Trésorerie nette nulle",
+    "Le bilan est équilibré sans besoin de financement"
+   ],
+   "bonne": 1,
+   "indice": "Compare le matelas au besoin.",
+   "explication": "80 − 95 = −15 k€ : le FRNG ne couvre pas le BFR, il faut combler par des découverts coûteux.",
+   "notion": "Trésorerie négative",
+   "section": 1
+  },
+  {
+   "id": "q5",
+   "question": "Banque 30 k€ ; découvert 20 k€. Quelle est la trésorerie nette ?",
+   "choix": [
+    "10 k€",
+    "50 k€",
+    "−10 k€",
+    "30 k€"
+   ],
+   "bonne": 0,
+   "indice": "Trésorerie active − trésorerie passive.",
+   "explication": "30 − 20 = 10 k€. Cette vérification doit retrouver FRNG − BFR.",
+   "notion": "Vérification de la trésorerie",
+   "section": 16
+  },
+  {
+   "id": "q6",
+   "question": "Une entreprise est très bénéficiaire mais n'arrive plus à payer ses fournisseurs. Quelle est l'explication la plus probable ?",
+   "choix": [
+    "Son résultat est négatif",
+    "Ses clients paient à 60 jours alors que stock et salaires se paient tout de suite",
+    "Son FRNG est trop élevé",
+    "Ses amortissements sont trop faibles"
+   ],
+   "bonne": 1,
+   "indice": "Pense au décalage entre encaissements et décaissements.",
+   "explication": "Le BFR immobilise l'argent : le résultat mesure la performance, la trésorerie la survie.",
+   "notion": "Résultat et trésorerie",
+   "section": 0
+  },
+  {
+   "id": "q7",
+   "question": "FRNG 60 k€ ; BFR 60 k€. Quel diagnostic ?",
+   "choix": [
+    "Trésorerie excédentaire",
+    "Trésorerie nulle : le FRNG est entièrement absorbé par le BFR",
+    "Trésorerie négative",
+    "Le BFR est nul"
+   ],
+   "bonne": 1,
+   "indice": "Calcule FRNG − BFR.",
+   "explication": "TN = 60 − 60 = 0 : l'entreprise est « sur le fil ». Il faut réduire le BFR ou renforcer le FRNG.",
+   "notion": "Diagnostic",
+   "section": 7
+  },
+  {
+   "id": "q8",
+   "question": "Quelle action permet de réduire le BFR ?",
+   "choix": [
+    "Accorder des délais de paiement plus longs aux clients",
+    "Augmenter les stocks",
+    "Relancer les clients et proposer un escompte pour paiement comptant",
+    "Payer les fournisseurs plus tôt"
+   ],
+   "bonne": 2,
+   "indice": "Il faut encaisser plus vite ou payer plus tard.",
+   "explication": "Raccourcir les délais clients libère de la trésorerie. Les trois autres augmentent le BFR.",
+   "notion": "Réduire le BFR",
+   "section": 5
+  },
+  {
+   "id": "q9",
+   "question": "Quelle action renforce le FRNG ?",
+   "choix": [
+    "Un découvert bancaire",
+    "Une augmentation de capital ou un emprunt à long terme",
+    "Des délais clients plus longs",
+    "Un stock plus important"
+   ],
+   "bonne": 1,
+   "indice": "Il faut des ressources durables.",
+   "explication": "Le FRNG se renforce par des ressources stables : capital, emprunts à long terme.",
+   "notion": "Renforcer le FRNG",
+   "section": 5
+  },
+  {
+   "id": "q10",
+   "question": "Dans le bilan fonctionnel, où se classe un découvert bancaire ?",
+   "choix": [
+    "Dans les ressources stables",
+    "Dans le passif circulant d'exploitation",
+    "Dans la trésorerie passive",
+    "Dans les emplois stables"
+   ],
+   "bonne": 2,
+   "indice": "C'est du court terme, dans le bas du bilan.",
+   "explication": "Les concours bancaires courants relèvent de la trésorerie passive, pas des ressources stables.",
+   "notion": "Trésorerie passive",
+   "section": 3
+  },
+  {
+   "id": "q11",
+   "question": "Lequel de ces éléments est un emploi stable ?",
+   "choix": [
+    "Les stocks",
+    "Les immobilisations en valeur brute",
+    "Les capitaux propres",
+    "Le découvert"
+   ],
+   "bonne": 1,
+   "indice": "Les emplois stables sont les investissements durables.",
+   "explication": "Les emplois stables regroupent les immobilisations (valeur brute). Les stocks sont dans l'actif circulant.",
+   "notion": "Emplois stables",
+   "section": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Une entreprise bénéficiaire ne peut jamais manquer de trésorerie.",
+   "vrai": false,
+   "explication": "Une croissance rapide peut gonfler le BFR : bénéfice sur le papier, caisse vide.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "Le FRNG est l'excédent des ressources stables sur les emplois stables.",
+   "vrai": true,
+   "explication": "C'est le « matelas » de sécurité de l'entreprise.",
+   "section": 4
+  },
+  {
+   "id": "v3",
+   "texte": "BFR = (stocks + créances clients) − dettes fournisseurs.",
+   "vrai": true,
+   "explication": "On suppose ici le BFR hors exploitation nul.",
+   "section": 4
+  },
+  {
+   "id": "v4",
+   "texte": "Trésorerie nette = FRNG + BFR.",
+   "vrai": false,
+   "explication": "Trésorerie nette = FRNG − BFR.",
+   "section": 1
+  },
+  {
+   "id": "v5",
+   "texte": "Le FRNG doit financer le BFR.",
+   "vrai": true,
+   "explication": "Sinon, il faut combler par des découverts coûteux.",
+   "section": 4
+  },
+  {
+   "id": "v6",
+   "texte": "Une trésorerie nette négative signifie que l'entreprise est en faillite.",
+   "vrai": false,
+   "explication": "C'est un déséquilibre à financer d'urgence, pas une faillite.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "Le haut du bilan fonctionnel concerne le long terme et le bas le court terme.",
+   "vrai": true,
+   "explication": "Haut : emplois et ressources stables. Bas : exploitation et trésorerie.",
+   "section": 3
+  },
+  {
+   "id": "v8",
+   "texte": "Les amortissements s'ajoutent aux ressources stables.",
+   "vrai": true,
+   "explication": "C'est de l'argent « gardé » pour renouveler les machines.",
+   "section": 3
+  },
+  {
+   "id": "v9",
+   "texte": "Un découvert bancaire est une ressource stable.",
+   "vrai": false,
+   "explication": "C'est de la trésorerie passive, à court terme.",
+   "section": 3
+  },
+  {
+   "id": "v10",
+   "texte": "Raccourcir le délai de paiement des clients réduit le BFR.",
+   "vrai": true,
+   "explication": "L'argent rentre plus vite, donc moins est immobilisé.",
+   "section": 5
+  },
+  {
+   "id": "v11",
+   "texte": "Le résultat mesure la survie de l'entreprise et la trésorerie sa performance.",
+   "vrai": false,
+   "explication": "C'est l'inverse : le résultat mesure la performance, la trésorerie la survie.",
+   "section": 5
+  },
+  {
+   "id": "v12",
+   "texte": "Les deux calculs de la trésorerie nette doivent donner le même nombre.",
+   "vrai": true,
+   "explication": "FRNG − BFR = trésorerie active − trésorerie passive. Sinon, un poste est mal classé.",
+   "section": 16
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Où classer chaque poste ?",
+   "consigne": "Range chaque poste dans la bonne rubrique du bilan fonctionnel.",
+   "categories": [
+    {
+     "id": "emplois",
+     "libelle": "Emplois stables"
+    },
+    {
+     "id": "ressources",
+     "libelle": "Ressources stables"
+    },
+    {
+     "id": "ace",
+     "libelle": "Actif circulant d'exploitation"
+    },
+    {
+     "id": "pce",
+     "libelle": "Passif circulant d'exploitation"
+    },
+    {
+     "id": "treso",
+     "libelle": "Trésorerie"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Immobilisations en valeur brute",
+     "categorie": "emplois"
+    },
+    {
+     "id": "e2",
+     "texte": "Capitaux propres",
+     "categorie": "ressources"
+    },
+    {
+     "id": "e3",
+     "texte": "Amortissements cumulés",
+     "categorie": "ressources"
+    },
+    {
+     "id": "e4",
+     "texte": "Emprunts à long terme",
+     "categorie": "ressources"
+    },
+    {
+     "id": "e5",
+     "texte": "Stocks",
+     "categorie": "ace"
+    },
+    {
+     "id": "e6",
+     "texte": "Créances clients",
+     "categorie": "ace"
+    },
+    {
+     "id": "e7",
+     "texte": "Dettes fournisseurs",
+     "categorie": "pce"
+    },
+    {
+     "id": "e8",
+     "texte": "Dettes fiscales",
+     "categorie": "pce"
+    },
+    {
+     "id": "e9",
+     "texte": "Banque et caisse",
+     "categorie": "treso"
+    },
+    {
+     "id": "e10",
+     "texte": "Découvert bancaire",
+     "categorie": "treso",
+     "explication": "Trésorerie passive."
+    }
+   ],
+   "explication": "Haut du bilan : long terme. Milieu : exploitation. Bas : trésorerie.",
+   "section": 3
+  },
+  {
+   "id": "c2",
+   "titre": "Quel levier utiliser ?",
+   "consigne": "Pour chaque mesure, indique si elle réduit le BFR, renforce le FRNG ou aggrave la situation.",
+   "categories": [
+    {
+     "id": "bfr",
+     "libelle": "Réduit le BFR"
+    },
+    {
+     "id": "frng",
+     "libelle": "Renforce le FRNG"
+    },
+    {
+     "id": "aggrave",
+     "libelle": "Aggrave la situation"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Relancer les clients qui tardent à payer",
+     "categorie": "bfr"
+    },
+    {
+     "id": "e2",
+     "texte": "Alléger les stocks",
+     "categorie": "bfr"
+    },
+    {
+     "id": "e3",
+     "texte": "Négocier 60 jours de crédit fournisseur au lieu de 30",
+     "categorie": "bfr"
+    },
+    {
+     "id": "e4",
+     "texte": "Proposer un escompte pour paiement comptant",
+     "categorie": "bfr"
+    },
+    {
+     "id": "e5",
+     "texte": "Augmenter le capital",
+     "categorie": "frng"
+    },
+    {
+     "id": "e6",
+     "texte": "Emprunter à long terme",
+     "categorie": "frng"
+    },
+    {
+     "id": "e7",
+     "texte": "Accorder 90 jours de délai de paiement aux clients",
+     "categorie": "aggrave",
+     "explication": "Plus d'argent immobilisé : le BFR augmente."
+    },
+    {
+     "id": "e8",
+     "texte": "Constituer un stock plus important que nécessaire",
+     "categorie": "aggrave",
+     "explication": "Plus d'argent immobilisé : le BFR augmente."
+    }
+   ],
+   "explication": "Réduire le BFR ou renforcer le FRNG améliore la trésorerie ; allonger les délais clients ou les stocks l'aggrave.",
+   "section": 5
+  }
+ ],
+ "cas": [
+  {
+   "id": "k1",
+   "titre": "Le verdict avant le déjeuner",
+   "contexte": "Le patron d'une PME fictive te donne son bilan fonctionnel simplifié (en k€) : emplois stables 300 ; ressources stables 360 ; stocks 40 ; créances clients 70 ; dettes fournisseurs 50 ; trésorerie active 0 ; découvert 0. Il veut un verdict.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "FRNG",
+     "question": "Quel est le FRNG ?",
+     "choix": [
+      "60 k€",
+      "660 k€",
+      "−60 k€",
+      "110 k€"
+     ],
+     "bonne": 0,
+     "explication": "360 − 300 = 60 k€ : positif, bon signe.",
+     "section": 2
+    },
+    {
+     "id": "s2",
+     "titre": "BFR",
+     "question": "Quel est le BFR ?",
+     "choix": [
+      "110 k€",
+      "60 k€",
+      "160 k€",
+      "0 k€"
+     ],
+     "bonne": 1,
+     "explication": "(40 + 70) − 50 = 60 k€.",
+     "section": 7
+    },
+    {
+     "id": "s3",
+     "titre": "Trésorerie nette",
+     "question": "Quelle est la trésorerie nette ?",
+     "choix": [
+      "120 k€",
+      "60 k€",
+      "0 k€",
+      "−60 k€"
+     ],
+     "bonne": 2,
+     "explication": "TN = FRNG − BFR = 60 − 60 = 0 k€.",
+     "section": 7
+    },
+    {
+     "id": "s4",
+     "titre": "Recommandation",
+     "question": "Que lui recommandes-tu ?",
+     "choix": [
+      "Réduire le BFR (relancer les clients, alléger les stocks) ou renforcer le FRNG",
+      "Ne rien faire : tout va bien",
+      "Augmenter le délai de paiement des clients",
+      "Prendre un découvert permanent"
+     ],
+     "bonne": 0,
+     "explication": "FRNG positif mais entièrement absorbé : l'entreprise est « sur le fil ».",
+     "section": 7
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "titre": "Sneaky Shop à sec",
+   "contexte": "Sneaky Shop (fictive) vend des baskets : ses ventes triplent en six mois. Les clients paient à 60 jours, mais le stock et les salaires se paient tout de suite. Bénéfice record, pourtant la trésorerie est négative.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Diagnostic",
+     "question": "Quelle est la cause principale ?",
+     "choix": [
+      "Un BFR qui gonfle plus vite que le FRNG",
+      "Un résultat négatif",
+      "Des amortissements trop élevés",
+      "Un FRNG trop important"
+     ],
+     "bonne": 0,
+     "explication": "Stocks et créances augmentent avec les ventes : c'est la croissance non financée.",
+     "section": 5
+    },
+    {
+     "id": "s2",
+     "titre": "Réduire le BFR",
+     "question": "Quelle mesure réduit le BFR ?",
+     "choix": [
+      "Augmenter les stocks",
+      "Relancer les clients et proposer un escompte au comptant",
+      "Payer les fournisseurs à 30 jours au lieu de 60",
+      "Allonger le délai clients"
+     ],
+     "bonne": 1,
+     "explication": "Il faut encaisser plus vite.",
+     "section": 5
+    },
+    {
+     "id": "s3",
+     "titre": "Renforcer le FRNG",
+     "question": "Quelle mesure renforce le FRNG ?",
+     "choix": [
+      "Un emprunt à long terme ou une augmentation de capital",
+      "Un découvert",
+      "Plus de crédit client",
+      "Un stock plus important"
+     ],
+     "bonne": 0,
+     "explication": "Il faut des ressources durables.",
+     "section": 5
+    }
+   ]
+  }
+ ]
+}

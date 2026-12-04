@@ -1,0 +1,541 @@
+{
+ "id": "gf-facture-paie",
+ "titre": "Facture, règlements et charges de personnel",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Quelles sont les trois réductions commerciales (les « 3 R ») ?",
+   "verso": "Le rabais (défaut de qualité, retard, non-conformité), la remise (importance de la commande, fidélité) et la ristourne (calculée sur le total des achats d'une période).",
+   "section": 10
+  },
+  {
+   "id": "f2",
+   "recto": "Qu'est-ce que l'escompte ?",
+   "verso": "Une réduction financière accordée au client qui paie rapidement ou au comptant. Il se calcule sur le net commercial et s'enregistre à part.",
+   "section": 10
+  },
+  {
+   "id": "f3",
+   "recto": "Comment calcule-t-on le net commercial ?",
+   "verso": "Net commercial = Brut − (rabais + remise + ristourne).",
+   "section": 10
+  },
+  {
+   "id": "f4",
+   "recto": "Comment passe-t-on du net commercial au net à payer ?",
+   "verso": "Net financier = net commercial − escompte. Net à payer TTC = net financier + TVA.",
+   "section": 22
+  },
+  {
+   "id": "f5",
+   "recto": "Sur quelle base calcule-t-on la remise, l'escompte et la TVA ?",
+   "verso": "La remise sur le brut, l'escompte sur le net commercial, la TVA sur le net financier.",
+   "section": 22
+  },
+  {
+   "id": "f6",
+   "recto": "Comment enregistre-t-on les réductions commerciales ?",
+   "verso": "Pas dans un compte à part : on enregistre directement le net commercial. Seul l'escompte a son compte (665 accordé, 765 obtenu).",
+   "section": 10
+  },
+  {
+   "id": "f7",
+   "recto": "Quelle est l'écriture d'un client qui paie par virement ?",
+   "verso": "Débit 512 Banque, crédit 411 Clients : la créance disparaît et la banque augmente.",
+   "section": 11
+  },
+  {
+   "id": "f8",
+   "recto": "Quelle est l'écriture du paiement d'un fournisseur ?",
+   "verso": "Débit 401 Fournisseurs, crédit 512 Banque : la dette disparaît et la banque diminue.",
+   "section": 11
+  },
+  {
+   "id": "f9",
+   "recto": "Un règlement crée-t-il une charge ou un produit ?",
+   "verso": "Non (sauf escompte) : il transforme une créance ou une dette en mouvement de trésorerie.",
+   "section": 11
+  },
+  {
+   "id": "f10",
+   "recto": "Comment passe-t-on du salaire brut au net, puis au coût pour l'employeur ?",
+   "verso": "Net = brut − cotisations salariales (environ 22 %). Coût employeur = brut + cotisations patronales (environ 42 % du brut).",
+   "section": 12
+  },
+  {
+   "id": "f11",
+   "recto": "Quels comptes enregistrent les charges de personnel ?",
+   "verso": "641 (rémunérations) et 645 (cotisations patronales) en charges ; 421 (net dû au personnel) et 43 (organismes sociaux) pour les dettes.",
+   "section": 12
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Brut 1 000 € HT, remise 10 %, escompte 2 %, TVA 20 %. Quel est le net à payer TTC ?",
+   "choix": [
+    "1 058,40 €",
+    "1 080 €",
+    "1 176 €",
+    "1 200 €"
+   ],
+   "bonne": 0,
+   "indice": "Dans l'ordre : remise, escompte, puis TVA.",
+   "explication": "Net commercial 900 €, escompte 18 €, net financier 882 €, TVA 176,40 € : net à payer 1 058,40 €.",
+   "notion": "Net à payer",
+   "section": 22
+  },
+  {
+   "id": "q2",
+   "question": "Un colis arrive avec une semaine de retard et le fournisseur accorde une réduction. De quoi s'agit-il ?",
+   "choix": [
+    "D'un escompte",
+    "D'une ristourne",
+    "D'un rabais",
+    "D'une remise"
+   ],
+   "bonne": 2,
+   "indice": "Pense au motif : retard de livraison.",
+   "explication": "Le rabais compense un défaut de qualité, un retard de livraison ou une non-conformité.",
+   "notion": "Rabais",
+   "section": 10
+  },
+  {
+   "id": "q3",
+   "question": "Une réduction est calculée sur le chiffre d'affaires de l'année réalisé avec le client. C'est :",
+   "choix": [
+    "Une ristourne",
+    "Un escompte",
+    "Un rabais",
+    "Une remise"
+   ],
+   "bonne": 0,
+   "indice": "Elle porte sur le total des achats d'une période.",
+   "explication": "La ristourne se calcule sur l'ensemble des achats d'une période (ici l'année).",
+   "notion": "Ristourne",
+   "section": 10
+  },
+  {
+   "id": "q4",
+   "question": "Sur quelle base l'escompte est-il calculé ?",
+   "choix": [
+    "Le prix brut",
+    "Le net commercial",
+    "Le net à payer TTC",
+    "La TVA"
+   ],
+   "bonne": 1,
+   "indice": "Il se calcule après les réductions commerciales.",
+   "explication": "L'escompte se calcule sur le net commercial, après rabais, remise et ristourne.",
+   "notion": "Base de l'escompte",
+   "section": 22
+  },
+  {
+   "id": "q5",
+   "question": "La TVA d'une facture se calcule sur :",
+   "choix": [
+    "Le prix brut",
+    "Le net commercial",
+    "Le net financier",
+    "Le net à payer"
+   ],
+   "bonne": 2,
+   "indice": "On l'applique après toutes les réductions.",
+   "explication": "La TVA se calcule sur le net financier. La calculer sur le brut donnerait un résultat faux.",
+   "notion": "Base de la TVA",
+   "section": 22
+  },
+  {
+   "id": "q6",
+   "question": "Un client règle par virement une facture de 1 200 €. Quelle écriture est juste ?",
+   "choix": [
+    "Débit 411 Clients ; crédit 512 Banque",
+    "Débit 512 Banque ; crédit 707 Ventes",
+    "Débit 512 Banque ; crédit 411 Clients",
+    "Débit 707 Ventes ; crédit 512 Banque"
+   ],
+   "bonne": 2,
+   "indice": "La banque augmente, la créance disparaît.",
+   "explication": "Encaisser augmente un compte financier (débit) et fait disparaître la créance client (crédit).",
+   "notion": "Règlement d'un client",
+   "section": 11
+  },
+  {
+   "id": "q7",
+   "question": "Une entreprise paie par chèque une facture fournisseur de 600 €. Quelle écriture est juste ?",
+   "choix": [
+    "Débit 401 Fournisseurs ; crédit 512 Banque",
+    "Débit 512 Banque ; crédit 401 Fournisseurs",
+    "Débit 607 Achats ; crédit 512 Banque",
+    "Débit 411 Clients ; crédit 512 Banque"
+   ],
+   "bonne": 0,
+   "indice": "La dette disparaît et la banque diminue.",
+   "explication": "Décaisser diminue un compte financier (crédit) et fait disparaître la dette fournisseur (débit).",
+   "notion": "Paiement d'un fournisseur",
+   "section": 11
+  },
+  {
+   "id": "q8",
+   "question": "Un salarié gagne 2 000 € bruts, cotisations salariales de 22 %. Quel est son salaire net ?",
+   "choix": [
+    "1 440 €",
+    "1 560 €",
+    "1 780 €",
+    "2 840 €"
+   ],
+   "bonne": 1,
+   "indice": "Les cotisations salariales sont retenues sur le brut.",
+   "explication": "Cotisations : 2 000 × 22 % = 440 €. Net = 2 000 − 440 = 1 560 €.",
+   "notion": "Salaire net",
+   "section": 12
+  },
+  {
+   "id": "q9",
+   "question": "Pour ce même salarié (brut 2 000 €, cotisations patronales de 42 %), quel est le coût total pour l'employeur ?",
+   "choix": [
+    "1 560 €",
+    "2 440 €",
+    "2 840 €",
+    "3 400 €"
+   ],
+   "bonne": 2,
+   "indice": "Les cotisations patronales s'ajoutent au brut.",
+   "explication": "Cotisations patronales : 2 000 × 42 % = 840 €. Coût total = 2 000 + 840 = 2 840 €.",
+   "notion": "Coût employeur",
+   "section": 12
+  },
+  {
+   "id": "q10",
+   "question": "Novéa reçoit une facture : brut 2 000 € HT, remise 5 %, escompte 1 %, TVA 20 %. Quel montant est porté au débit du compte 607 Achats ?",
+   "choix": [
+    "2 000 €",
+    "1 900 €",
+    "1 881 €",
+    "2 257,20 €"
+   ],
+   "bonne": 1,
+   "indice": "Les réductions commerciales ne s'enregistrent pas à part.",
+   "explication": "On enregistre le net commercial : 2 000 − 100 = 1 900 €. L'escompte de 19 € est enregistré à part.",
+   "notion": "Enregistrement d'un achat",
+   "section": 20
+  },
+  {
+   "id": "q11",
+   "question": "Dans cette facture de Novéa, comment l'escompte de 19 € est-il enregistré chez l'acheteur ?",
+   "choix": [
+    "En charge d'exploitation",
+    "En réduction de la TVA",
+    "En produit financier (compte 765)",
+    "En charge financière (compte 665)"
+   ],
+   "bonne": 2,
+   "indice": "L'acheteur gagne de l'argent grâce à l'escompte.",
+   "explication": "L'escompte obtenu est un produit financier (765) pour l'acheteur ; pour le vendeur, l'escompte accordé est une charge financière (665).",
+   "notion": "Escompte obtenu",
+   "section": 20
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "L'escompte est une réduction commerciale.",
+   "vrai": false,
+   "explication": "C'est une réduction financière, accordée pour un paiement rapide ou au comptant.",
+   "section": 10
+  },
+  {
+   "id": "v2",
+   "texte": "La remise récompense l'importance de la commande ou la fidélité du client.",
+   "vrai": true,
+   "explication": "Rabais : défaut. Remise : importance ou fidélité. Ristourne : total des achats d'une période.",
+   "section": 10
+  },
+  {
+   "id": "v3",
+   "texte": "Les réductions commerciales s'enregistrent dans un compte à part.",
+   "vrai": false,
+   "explication": "On enregistre directement le net commercial. Seul l'escompte a son propre compte.",
+   "section": 10
+  },
+  {
+   "id": "v4",
+   "texte": "La TVA d'une facture se calcule sur le net financier.",
+   "vrai": true,
+   "explication": "C'est le prix après toutes les réductions, escompte compris.",
+   "section": 22
+  },
+  {
+   "id": "v5",
+   "texte": "Le rabais compense un défaut de qualité.",
+   "vrai": true,
+   "explication": "Il peut aussi compenser un retard de livraison ou une non-conformité.",
+   "section": 10
+  },
+  {
+   "id": "v6",
+   "texte": "Pour le vendeur, l'escompte accordé est une charge financière.",
+   "vrai": true,
+   "explication": "Compte 665 pour le vendeur, compte 765 (produit financier) pour l'acheteur.",
+   "section": 10
+  },
+  {
+   "id": "v7",
+   "texte": "Quand un client paie, on débite le compte 512 Banque et on crédite le compte 411 Clients.",
+   "vrai": true,
+   "explication": "La banque augmente et la créance disparaît.",
+   "section": 11
+  },
+  {
+   "id": "v8",
+   "texte": "Le règlement d'une facture crée un produit pour l'entreprise.",
+   "vrai": false,
+   "explication": "Le règlement ne crée ni charge ni produit : il transforme une créance en trésorerie.",
+   "section": 11
+  },
+  {
+   "id": "v9",
+   "texte": "Le salaire net du salarié est égal au coût total pour l'employeur.",
+   "vrai": false,
+   "explication": "Le coût employeur ajoute les cotisations patronales au brut : il est bien supérieur au net.",
+   "section": 12
+  },
+  {
+   "id": "v10",
+   "texte": "Les cotisations patronales sont payées par l'employeur en plus du salaire brut.",
+   "vrai": true,
+   "explication": "Elles financent la protection sociale (retraite, maladie, chômage).",
+   "section": 12
+  },
+  {
+   "id": "v11",
+   "texte": "Pour une vente au comptant en espèces, on débite le compte 530 Caisse.",
+   "vrai": true,
+   "explication": "On crédite en même temps 707 Ventes (HT) et 44571 TVA collectée.",
+   "section": 11
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Quelle réduction ?",
+   "consigne": "Range chaque situation dans le bon type de réduction.",
+   "categories": [
+    {
+     "id": "rabais",
+     "libelle": "Rabais"
+    },
+    {
+     "id": "remise",
+     "libelle": "Remise"
+    },
+    {
+     "id": "ristourne",
+     "libelle": "Ristourne"
+    },
+    {
+     "id": "escompte",
+     "libelle": "Escompte"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Colis livré avec cinq jours de retard",
+     "categorie": "rabais"
+    },
+    {
+     "id": "e2",
+     "texte": "Article non conforme à la commande",
+     "categorie": "rabais"
+    },
+    {
+     "id": "e3",
+     "texte": "Commande de 500 pièces au lieu de 50",
+     "categorie": "remise"
+    },
+    {
+     "id": "e4",
+     "texte": "Client fidèle depuis dix ans",
+     "categorie": "remise"
+    },
+    {
+     "id": "e5",
+     "texte": "Réduction sur le total des achats de l'année",
+     "categorie": "ristourne"
+    },
+    {
+     "id": "e6",
+     "texte": "Réduction calculée sur le chiffre d'affaires de l'année avec le client",
+     "categorie": "ristourne"
+    },
+    {
+     "id": "e7",
+     "texte": "Paiement au comptant",
+     "categorie": "escompte"
+    },
+    {
+     "id": "e8",
+     "texte": "Paiement rapide après la facture",
+     "categorie": "escompte"
+    }
+   ],
+   "explication": "Rabais, remise et ristourne sont commerciales ; l'escompte est financière.",
+   "section": 10
+  },
+  {
+   "id": "c2",
+   "titre": "Débit ou crédit ?",
+   "consigne": "Range chaque compte selon qu'il est débité ou crédité dans l'opération indiquée.",
+   "categories": [
+    {
+     "id": "debit",
+     "libelle": "Débité"
+    },
+    {
+     "id": "credit",
+     "libelle": "Crédité"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "512 Banque quand un client paie par virement",
+     "categorie": "debit"
+    },
+    {
+     "id": "e2",
+     "texte": "411 Clients quand un client paie par virement",
+     "categorie": "credit"
+    },
+    {
+     "id": "e3",
+     "texte": "401 Fournisseurs quand on paie un fournisseur",
+     "categorie": "debit"
+    },
+    {
+     "id": "e4",
+     "texte": "512 Banque quand on paie un fournisseur",
+     "categorie": "credit"
+    },
+    {
+     "id": "e5",
+     "texte": "530 Caisse lors d'une vente au comptant en espèces",
+     "categorie": "debit"
+    },
+    {
+     "id": "e6",
+     "texte": "707 Ventes lors d'une vente au comptant en espèces",
+     "categorie": "credit"
+    },
+    {
+     "id": "e7",
+     "texte": "44571 TVA collectée lors d'une vente au comptant en espèces",
+     "categorie": "credit"
+    }
+   ],
+   "explication": "Encaisser : le compte financier est au débit. Décaisser : il est au crédit.",
+   "section": 11
+  }
+ ],
+ "cas": [
+  {
+   "id": "k1",
+   "titre": "Le cycle d'achat de Novéa",
+   "contexte": "Novéa (fictive) reçoit une facture d'achat de marchandises : brut 2 000 € HT, remise 5 %, escompte 1 %, TVA 20 %. Elle règle par virement 15 jours plus tard.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Net commercial",
+     "question": "Quel est le net commercial ?",
+     "choix": [
+      "2 000 €",
+      "1 900 €",
+      "1 881 €",
+      "1 919 €"
+     ],
+     "bonne": 1,
+     "explication": "Remise : 2 000 × 5 % = 100 €. Net commercial : 2 000 − 100 = 1 900 €.",
+     "section": 22
+    },
+    {
+     "id": "s2",
+     "titre": "Net à payer",
+     "question": "Quel est le net à payer TTC ?",
+     "choix": [
+      "2 400 €",
+      "2 280 €",
+      "2 257,20 €",
+      "1 881 €"
+     ],
+     "bonne": 2,
+     "explication": "Escompte 19 € → net financier 1 881 € ; TVA 376,20 € ; net à payer 2 257,20 €.",
+     "section": 22
+    },
+    {
+     "id": "s3",
+     "titre": "Le règlement",
+     "question": "Quelle est l'écriture du règlement par virement ?",
+     "choix": [
+      "Débit 401 Fournisseurs 2 257,20 ; crédit 512 Banque 2 257,20",
+      "Débit 512 Banque 2 257,20 ; crédit 401 Fournisseurs 2 257,20",
+      "Débit 607 Achats 1 900 ; crédit 512 Banque 1 900",
+      "Débit 401 Fournisseurs 1 881 ; crédit 512 Banque 1 881"
+     ],
+     "bonne": 0,
+     "explication": "Le règlement solde la dette fournisseur (débit 401) et fait baisser la banque (crédit 512), sans charge ni produit.",
+     "section": 20
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "titre": "Du brut au coût réel",
+   "contexte": "Mathis est embauché à 2 500 € bruts par mois par une entreprise fictive. Cotisations salariales : environ 22 % du brut ; cotisations patronales : environ 42 % du brut.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Salaire net",
+     "question": "Quel est son salaire net mensuel ?",
+     "choix": [
+      "1 560 €",
+      "1 950 €",
+      "2 500 €",
+      "3 550 €"
+     ],
+     "bonne": 1,
+     "explication": "Cotisations salariales : 2 500 × 22 % = 550 €. Net = 2 500 − 550 = 1 950 €.",
+     "section": 12
+    },
+    {
+     "id": "s2",
+     "titre": "Cotisations patronales",
+     "question": "Quel est le montant des cotisations patronales ?",
+     "choix": [
+      "550 €",
+      "1 050 €",
+      "1 950 €",
+      "2 500 €"
+     ],
+     "bonne": 1,
+     "explication": "2 500 × 42 % = 1 050 €, payés par l'employeur en plus du brut.",
+     "section": 12
+    },
+    {
+     "id": "s3",
+     "titre": "Coût réel",
+     "question": "Quel est le coût total pour l'employeur ?",
+     "choix": [
+      "1 950 €",
+      "2 500 €",
+      "3 050 €",
+      "3 550 €"
+     ],
+     "bonne": 3,
+     "explication": "Coût total = brut + cotisations patronales = 2 500 + 1 050 = 3 550 €, bien plus que le net perçu.",
+     "section": 12
+    }
+   ]
+  }
+ ]
+}

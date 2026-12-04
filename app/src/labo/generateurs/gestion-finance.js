@@ -320,9 +320,676 @@ const variables = (e) => {
 // Cas d'analyse : choisit la conclusion de l'analyse modèle.
 const cas = (e) => `${e.valeurs.rn > 0 ? 'rn_positif' : 'rn_negatif'}_${e.valeurs.cafAdd > 0 ? 'caf_positive' : 'caf_negative'}`
 
+// ---------------------------------------------------------------------------
+// Générateurs des Labos par chapitre du programme (contrat : docs/LABO.md, section 4).
+// Fonctions (rng) => énoncé { titre, consigne, contexte, lignes, analyse }. Toutes les valeurs dérivent des mêmes tirages.
+// ---------------------------------------------------------------------------
+const choisir = (rng, liste) => liste[Math.floor(rng() * liste.length)]
+const entierEntre = (rng, a, b) => a + Math.floor(rng() * (b - a + 1))
+const centimes = (x) => Math.round(x * 100) / 100
+const NBSP = ' '
+const e0 = (n) => fmtEuro(n)
+const e2 = (n) => `${fmtNombre(n, 2)}${NBSP}€`
+const pc = (n) => `${fmtNombre(n, Number.isInteger(n) ? 0 : 1)}${NBSP}%`
+const erreur = (valeur, message, tolerance) => ({ valeur, message, ...(tolerance !== undefined ? { tolerance } : {}) })
+// Garde seulement les erreurs classiques qui ne coïncident pas avec la bonne réponse.
+const piegesDe = (reponse, liste, tol = 0.5) => liste.filter((x) => x && Number.isFinite(x.valeur) && Math.abs(x.valeur - reponse) > tol)
+const NOMS_PME = ['Atelier Nacre', 'Maison Orvane', 'Brisolys', 'Lumenis', 'Kaolinor', 'Ferrochaud', 'Zéphyr Composites', 'Optivane', 'Cordelia', 'Vertigo SAS', 'Orvelle', 'Mécavion']
+
+// 1. Compte de résultat et bilan : résultat de l'exercice, total de l'actif, capitaux propres.
+function genererResultatBilan(rng = Math.random) {
+  const nom = choisir(rng, NOMS_PME)
+  const ventes = 50000 * entierEntre(rng, 6, 20)
+  const mauvaise = rng() < 0.2
+  const achats = 10000 * entierEntre(rng, Math.floor((ventes * 0.28) / 10000), Math.floor((ventes * 0.4) / 10000))
+  const salaires = 10000 * entierEntre(rng, Math.floor((ventes * (mauvaise ? 0.42 : 0.2)) / 10000), Math.floor((ventes * (mauvaise ? 0.5 : 0.3)) / 10000))
+  const autres = 10000 * entierEntre(rng, Math.max(1, Math.floor((ventes * 0.05) / 10000)), Math.max(2, Math.floor((ventes * 0.1) / 10000)))
+  const dotation = 5000 * entierEntre(rng, 2, 8)
+  const charges = achats + salaires + autres + dotation
+  const resultat = ventes - charges
+  const immo = 20000 * entierEntre(rng, 6, 30)
+  const stocks = 10000 * entierEntre(rng, 2, 10)
+  const creances = 10000 * entierEntre(rng, 2, 12)
+  const treso = 10000 * entierEntre(rng, 1, 10)
+  const actif = immo + stocks + creances + treso
+  const dettesFin = 10000 * entierEntre(rng, 3, Math.floor(actif / 40000))
+  const dettesExpl = 10000 * entierEntre(rng, 2, 10)
+  const cp = actif - dettesFin - dettesExpl
+  if (resultat === 0 || cp <= 0) return genererResultatBilan(rng)
+  const bilan = resultat > 0
+  return {
+    titre: `${nom} : résultat et bilan`,
+    consigne: 'Calcule le résultat de l’exercice, puis complète le bilan. Les capitaux propres incluent le résultat.',
+    contexte: [
+      { libelle: 'Ventes (produits)', valeur: ventes, unite: '€' },
+      { libelle: 'Achats consommés', valeur: achats, unite: '€' },
+      { libelle: 'Salaires', valeur: salaires, unite: '€' },
+      { libelle: 'Autres charges', valeur: autres, unite: '€' },
+      { libelle: 'Dotation aux amortissements', valeur: dotation, unite: '€' },
+      { libelle: 'Immobilisations', valeur: immo, unite: '€' },
+      { libelle: 'Stocks', valeur: stocks, unite: '€' },
+      { libelle: 'Créances clients', valeur: creances, unite: '€' },
+      { libelle: 'Banque et caisse', valeur: treso, unite: '€' },
+      { libelle: 'Dettes financières', valeur: dettesFin, unite: '€' },
+      { libelle: 'Dettes d’exploitation', valeur: dettesExpl, unite: '€' },
+    ],
+    lignes: [
+      { id: 'charges', libelle: 'Total des charges', unite: '€', reponse: charges,
+        formule: `Total des charges = achats + salaires + autres charges + dotation = ${fmtNombre(achats)} + ${fmtNombre(salaires)} + ${fmtNombre(autres)} + ${fmtNombre(dotation)} = ${e0(charges)}`,
+        erreursClassiques: piegesDe(charges, [erreur(charges - dotation, 'Tu as oublié la dotation aux amortissements : c’est bien une charge.'), erreur(achats + salaires, 'Additionne toutes les charges : achats, salaires, autres charges et dotation.')]) },
+      { id: 'resultat', libelle: 'Résultat de l’exercice (négatif si perte)', unite: '€', reponse: resultat,
+        formule: `Résultat = produits − charges = ${fmtNombre(ventes)} − ${fmtNombre(charges)} = ${e0(resultat)}`,
+        erreursClassiques: piegesDe(resultat, [erreur(-resultat, 'Attention au sens : résultat = produits − charges.'), erreur(ventes - charges + dotation, 'Tu as oublié la dotation aux amortissements dans les charges.')]) },
+      { id: 'actif', libelle: 'Total de l’actif', unite: '€', reponse: actif,
+        formule: `Total actif = immobilisations + stocks + créances + banque = ${fmtNombre(immo)} + ${fmtNombre(stocks)} + ${fmtNombre(creances)} + ${fmtNombre(treso)} = ${e0(actif)}`,
+        erreursClassiques: piegesDe(actif, [erreur(actif - treso, 'Tu as oublié la trésorerie : banque et caisse sont à l’actif.')]) },
+      { id: 'cp', libelle: 'Capitaux propres', unite: '€', reponse: cp,
+        formule: `Actif = passif, donc capitaux propres = total actif − dettes financières − dettes d’exploitation = ${fmtNombre(actif)} − ${fmtNombre(dettesFin)} − ${fmtNombre(dettesExpl)} = ${e0(cp)}`,
+        erreursClassiques: piegesDe(cp, [erreur(actif - dettesFin, 'Retire aussi les dettes d’exploitation : le total du passif est égal à celui de l’actif.'), erreur(actif, 'Les capitaux propres ne sont qu’une partie du passif : retire les dettes.')]) },
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'Le résultat de l’exercice est un bénéfice.', vraie: bilan },
+        { id: 'b', texte: 'Le résultat de l’exercice est une perte.', vraie: !bilan },
+        { id: 'c', texte: 'Le total de l’actif est égal au total du passif.', vraie: true },
+        { id: 'd', texte: 'Le résultat se reporte à l’actif du bilan.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `${nom} réalise ${bilan ? 'un bénéfice' : 'une perte'} de ${e0(Math.abs(resultat))} (produits − charges). Ce résultat est reporté au passif, dans les capitaux propres. Comme actif = passif, les capitaux propres valent ${e0(cp)}.` },
+    },
+  }
+}
+
+// 2. TVA : taux, HT et TTC, TVA collectée, déductible, à décaisser.
+function genererTva(rng = Math.random) {
+  const taux = choisir(rng, [20, 10, 5.5])
+  const htA = 200 * entierEntre(rng, 1, 10)
+  const tvaA = centimes((htA * taux) / 100)
+  const ttcA = htA + tvaA
+  const htB = 200 * entierEntre(rng, 1, 10)
+  const ttcB = centimes(htB * (1 + taux / 100))
+  const tvaB = centimes(ttcB - htB)
+  const ventes = 1000 * entierEntre(rng, 20, 60)
+  const achats = 1000 * entierEntre(rng, 5, 14)
+  const immo = 1000 * entierEntre(rng, 1, 5)
+  const collectee = ventes * 0.2
+  const deductible = (achats + immo) * 0.2
+  const decaisser = collectee - deductible
+  const coef = 1 + taux / 100
+  return {
+    titre: 'TVA d’une entreprise fictive',
+    consigne: 'Calcule la TVA des articles, puis la TVA du mois (taux normal de 20 % pour les ventes, achats et immobilisations).',
+    contexte: [
+      { libelle: 'Taux de TVA des articles A et B', valeur: pc(taux) },
+      { libelle: 'Article A : prix hors taxes', valeur: htA, unite: '€' },
+      { libelle: 'Article B : prix toutes taxes comprises', valeur: ttcB, unite: '€' },
+      { libelle: 'Ventes du mois (HT)', valeur: ventes, unite: '€' },
+      { libelle: 'Achats du mois (HT)', valeur: achats, unite: '€' },
+      { libelle: 'Machine achetée (HT)', valeur: immo, unite: '€' },
+    ],
+    lignes: [
+      { id: 'tvaA', libelle: 'TVA de l’article A', unite: '€', reponse: tvaA, entier: false, tolerance: 0.01,
+        formule: `TVA = HT × taux = ${fmtNombre(htA)} × ${fmtNombre(taux / 100, taux % 1 ? 3 : 2)} = ${e2(tvaA)}`,
+        erreursClassiques: piegesDe(tvaA, [erreur(ttcA, 'Tu as donné le prix TTC : la TVA est seulement l’impôt ajouté au HT.', 0.01)], 0.01) },
+      { id: 'ttcA', libelle: 'Prix TTC de l’article A', unite: '€', reponse: ttcA, entier: false, tolerance: 0.01,
+        formule: `TTC = HT × (1 + taux) = ${fmtNombre(htA)} × ${fmtNombre(coef, 3)} = ${e2(ttcA)}`,
+        erreursClassiques: piegesDe(ttcA, [erreur(tvaA, 'Tu as donné la TVA seule : il faut l’ajouter au prix HT.', 0.01)], 0.01) },
+      { id: 'htB', libelle: 'Prix HT de l’article B', unite: '€', reponse: htB, entier: false, tolerance: 0.01,
+        formule: `HT = TTC ÷ (1 + taux) = ${fmtNombre(ttcB, ttcB % 1 ? 2 : 0)} ÷ ${fmtNombre(coef, 3)} = ${e0(htB)}`,
+        erreursClassiques: piegesDe(htB, [erreur(centimes(ttcB * (1 - taux / 100)), 'On ne « retire pas le pourcentage » : il faut diviser le TTC par (1 + taux).', 0.02)], 0.01) },
+      { id: 'collectee', libelle: 'TVA collectée du mois', unite: '€', reponse: collectee,
+        formule: `TVA collectée = ventes HT × 20 % = ${fmtNombre(ventes)} × 0,20 = ${e0(collectee)}`,
+        erreursClassiques: piegesDe(collectee, [erreur(ventes * 1.2, 'Tu as calculé le TTC des ventes : la TVA collectée est seulement la taxe.')]) },
+      { id: 'deductible', libelle: 'TVA déductible du mois (achats et machine)', unite: '€', reponse: deductible,
+        formule: `TVA déductible = (achats + machine) × 20 % = (${fmtNombre(achats)} + ${fmtNombre(immo)}) × 0,20 = ${e0(deductible)}`,
+        erreursClassiques: piegesDe(deductible, [erreur(achats * 0.2, 'Tu as oublié la TVA sur la machine : elle est aussi déductible.')]) },
+      { id: 'decaisser', libelle: 'TVA à décaisser', unite: '€', reponse: decaisser,
+        formule: `TVA à décaisser = collectée − déductible = ${fmtNombre(collectee)} − ${fmtNombre(deductible)} = ${e0(decaisser)}`,
+        erreursClassiques: piegesDe(decaisser, [erreur(collectee - achats * 0.2, 'Tu as oublié la TVA déductible sur la machine.'), erreur(deductible - collectee, 'Attention au sens : collectée − déductible.')]) },
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'La TVA à décaisser est inférieure à la TVA collectée.', vraie: true },
+        { id: 'b', texte: 'La TVA payée sur la machine vient s’ajouter à la TVA déductible des achats.', vraie: true },
+        { id: 'c', texte: 'La TVA collectée est un gain pour l’entreprise.', vraie: false },
+        { id: 'd', texte: 'Pour retrouver le HT, on retire le pourcentage de TVA au prix TTC.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `L’entreprise collecte ${e0(collectee)} de TVA, en récupère ${e0(deductible)} sur ses achats et sa machine, et reverse ${e0(decaisser)} à l’État. La TVA n’est pas une charge pour elle : c’est le consommateur final qui la supporte.` },
+    },
+  }
+}
+
+// 3. Facture (réductions, escompte, TVA, net à payer) et paie (net, coût employeur).
+function genererFacturePaie(rng = Math.random) {
+  const q = 10 * entierEntre(rng, 2, 10)
+  const pu = 10 * entierEntre(rng, 1, 8)
+  const brut = q * pu
+  const remise = choisir(rng, [5, 10, 15])
+  const escompteTaux = choisir(rng, [1, 2, 3])
+  const nc = centimes(brut * (1 - remise / 100))
+  const esc = centimes((nc * escompteTaux) / 100)
+  const nf = centimes(nc - esc)
+  const tva = centimes(nf * 0.2)
+  const nap = centimes(nf + tva)
+  const salaireBrut = 100 * entierEntre(rng, 15, 40)
+  const salaireNet = centimes(salaireBrut * 0.78)
+  const patronales = centimes(salaireBrut * 0.42)
+  const cout = salaireBrut + patronales
+  const ligne = (id, libelle, reponse, formule, erreurs) => ({ id, libelle, unite: '€', reponse, entier: false, tolerance: 0.01, formule, erreursClassiques: piegesDe(reponse, erreurs, 0.01) })
+  return {
+    titre: 'Une facture à régler et un salarié',
+    consigne: 'Calcule dans l’ordre : remise sur le brut, escompte sur le net commercial, TVA sur le net financier. Arrondis au centime. Pour la paie : cotisations salariales de 22 %, patronales de 42 %.',
+    contexte: [
+      { libelle: 'Quantité commandée', valeur: q },
+      { libelle: 'Prix unitaire HT', valeur: pu, unite: '€' },
+      { libelle: 'Remise commerciale', valeur: pc(remise) },
+      { libelle: 'Escompte pour paiement rapide', valeur: pc(escompteTaux) },
+      { libelle: 'Taux de TVA', valeur: pc(20) },
+      { libelle: 'Salaire brut mensuel d’un employé', valeur: salaireBrut, unite: '€' },
+    ],
+    lignes: [
+      ligne('nc', 'Net commercial', nc, `Brut = ${fmtNombre(q)} × ${fmtNombre(pu)} = ${e0(brut)} ; net commercial = brut − remise = ${fmtNombre(brut)} − ${fmtNombre(centimes(brut * remise / 100), 2)} = ${e2(nc)}`,
+        [erreur(brut, 'Tu as oublié de retirer la remise du prix brut.', 0.01)]),
+      ligne('esc', 'Escompte', esc, `Escompte = net commercial × ${fmtNombre(escompteTaux)} % = ${fmtNombre(nc, 2)} × ${fmtNombre(escompteTaux / 100, 2)} = ${e2(esc)}`,
+        [erreur(centimes((brut * escompteTaux) / 100), 'L’escompte se calcule sur le net commercial, pas sur le brut.', 0.01)]),
+      ligne('nf', 'Net financier', nf, `Net financier = net commercial − escompte = ${fmtNombre(nc, 2)} − ${fmtNombre(esc, 2)} = ${e2(nf)}`,
+        [erreur(nc, 'Tu as oublié de retirer l’escompte du net commercial.', 0.01)]),
+      ligne('tva', 'TVA', tva, `TVA = net financier × 20 % = ${fmtNombre(nf, 2)} × 0,20 = ${e2(tva)}`,
+        [erreur(centimes(brut * 0.2), 'La TVA se calcule sur le net financier, pas sur le brut.', 0.01), erreur(centimes(nc * 0.2), 'La TVA se calcule après l’escompte : sur le net financier.', 0.01)]),
+      ligne('nap', 'Net à payer TTC', nap, `Net à payer = net financier + TVA = ${fmtNombre(nf, 2)} + ${fmtNombre(tva, 2)} = ${e2(nap)}`,
+        [erreur(nf, 'Tu as oublié d’ajouter la TVA.', 0.01), erreur(centimes(brut * 1.2), 'Tu as ignoré les réductions : remise et escompte se déduisent avant la TVA.', 0.01)]),
+      ligne('net', 'Salaire net de l’employé', salaireNet, `Net = brut − cotisations salariales = ${fmtNombre(salaireBrut)} − 22 % = ${fmtNombre(salaireBrut)} × 0,78 = ${e2(salaireNet)}`,
+        [erreur(salaireBrut, 'Tu as recopié le brut : retire les cotisations salariales de 22 %.', 0.01)]),
+      ligne('cout', 'Coût total pour l’employeur', cout, `Coût employeur = brut + cotisations patronales = ${fmtNombre(salaireBrut)} + ${fmtNombre(patronales)} = ${e2(cout)}`,
+        [erreur(salaireNet, 'Le coût employeur n’est pas le net : il ajoute les cotisations patronales au brut.', 0.01), erreur(salaireBrut, 'Ajoute les cotisations patronales (42 % du brut) au salaire brut.', 0.01)]),
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'La TVA se calcule sur le net financier.', vraie: true },
+        { id: 'b', texte: 'L’escompte se calcule sur le net commercial.', vraie: true },
+        { id: 'c', texte: 'La remise commerciale s’enregistre dans un compte à part.', vraie: false },
+        { id: 'd', texte: 'Le coût pour l’employeur est égal au salaire net perçu.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `Le net à payer (${e2(nap)}) est inférieur au brut TTC grâce à la remise et à l’escompte. Côté paie, l’employé touche ${e2(salaireNet)} alors que l’employeur dépense ${e2(cout)} : les cotisations patronales s’ajoutent au brut.` },
+    },
+  }
+}
+
+// 4. Fin d'exercice : coût d'acquisition, amortissement linéaire, VNC, coût des marchandises vendues, dépréciation.
+function genererInventaire(rng = Math.random) {
+  const duree = choisir(rng, [4, 5, 8, 10])
+  const annuite = 500 * entierEntre(rng, 2, 12)
+  const acquisition = annuite * duree
+  const transport = 100 * entierEntre(rng, 2, 10)
+  const installation = 100 * entierEntre(rng, 5, 25)
+  const prix = acquisition - transport - installation
+  const n = entierEntre(rng, 2, duree - 1)
+  const cumul = annuite * n
+  const vnc = acquisition - cumul
+  const si = 1000 * entierEntre(rng, 2, 12)
+  const achats = 1000 * entierEntre(rng, 20, 60)
+  let sf = 1000 * entierEntre(rng, 2, 15)
+  if (sf === si) sf += 1000
+  const cmv = achats + si - sf
+  const creanceHt = 1000 * entierEntre(rng, 1, 10)
+  const creanceTtc = creanceHt * 1.2
+  const risque = choisir(rng, [10, 20, 25, 40, 50])
+  const deprec = (creanceHt * risque) / 100
+  const ligne = (id, libelle, reponse, formule, erreurs) => ({ id, libelle, unite: '€', reponse, formule, erreursClassiques: piegesDe(reponse, erreurs) })
+  return {
+    titre: 'Travaux de fin d’exercice',
+    consigne: 'Une entreprise fictive prépare son inventaire : une machine, des marchandises et un client douteux. Amortissement linéaire sans valeur résiduelle.',
+    contexte: [
+      { libelle: 'Machine : prix d’achat HT', valeur: prix, unite: '€' },
+      { libelle: 'Transport', valeur: transport, unite: '€' },
+      { libelle: 'Installation', valeur: installation, unite: '€' },
+      { libelle: 'Durée d’utilisation', valeur: `${duree} ans` },
+      { libelle: 'Années écoulées', valeur: `${n} ans` },
+      { libelle: 'Stock initial de marchandises', valeur: si, unite: '€' },
+      { libelle: 'Achats de marchandises', valeur: achats, unite: '€' },
+      { libelle: 'Stock final de marchandises', valeur: sf, unite: '€' },
+      { libelle: 'Créance d’un client douteux (HT)', valeur: creanceHt, unite: '€' },
+      { libelle: 'Risque de non-paiement estimé', valeur: pc(risque) },
+    ],
+    lignes: [
+      ligne('acq', 'Coût d’acquisition de la machine', acquisition, `Coût d’acquisition = prix HT + transport + installation = ${fmtNombre(prix)} + ${fmtNombre(transport)} + ${fmtNombre(installation)} = ${e0(acquisition)}`,
+        [erreur(prix, 'Ajoute les frais nécessaires à la mise en service : transport et installation.'), erreur(prix + transport, 'Tu as oublié les frais d’installation.')]),
+      ligne('annuite', 'Annuité d’amortissement', annuite, `Annuité = valeur d’origine ÷ durée = ${fmtNombre(acquisition)} ÷ ${duree} = ${e0(annuite)}`,
+        [erreur(prix / duree, 'Pars de la valeur d’origine (prix + frais), pas du seul prix d’achat.', 1)]),
+      ligne('vnc', `Valeur nette comptable après ${n} ans`, vnc, `VNC = valeur d’origine − cumul = ${fmtNombre(acquisition)} − ${n} × ${fmtNombre(annuite)} = ${e0(vnc)}`,
+        [erreur(cumul, 'Tu as donné le cumul des amortissements : la VNC est ce qui reste.'), erreur(acquisition - annuite, 'Retire le cumul de toutes les annuités écoulées, pas seulement une.')]),
+      ligne('cmv', 'Coût d’achat des marchandises vendues', cmv, `Coût d’achat des marchandises vendues = achats + stock initial − stock final = ${fmtNombre(achats)} + ${fmtNombre(si)} − ${fmtNombre(sf)} = ${e0(cmv)}`,
+        [erreur(achats, 'Tiens compte de la variation de stock : on ne compte que ce qui a été consommé.'), erreur(achats - si + sf, 'Le stock initial s’ajoute et le stock final se retire.')]),
+      ligne('deprec', 'Dépréciation de la créance douteuse', deprec, `Dépréciation = créance HT × risque = ${fmtNombre(creanceHt)} × ${fmtNombre(risque)} % = ${e0(deprec)}`,
+        [erreur((creanceTtc * risque) / 100, 'La dépréciation se calcule sur le montant HT, pas sur le TTC.')]),
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'Le coût d’acquisition inclut le transport et l’installation.', vraie: true },
+        { id: 'b', texte: 'La dépréciation d’une créance se calcule sur le montant HT.', vraie: true },
+        { id: 'c', texte: 'Le stock a augmenté pendant l’exercice.', vraie: sf > si },
+        { id: 'd', texte: 'Le stock a diminué pendant l’exercice.', vraie: sf < si },
+        { id: 'e', texte: 'La dotation aux amortissements est une sortie d’argent chaque année.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `La machine entre à l’actif pour ${e0(acquisition)} et perd ${e0(annuite)} par an : après ${n} ans, sa valeur nette est de ${e0(vnc)}. Le stock a ${sf > si ? 'augmenté' : 'diminué'} : le coût d’achat des marchandises vendues (${e0(cmv)}) est ${sf > si ? 'inférieur' : 'supérieur'} aux achats. La dépréciation de ${e0(deprec)} constate une perte probable et réversible.` },
+    },
+  }
+}
+
+// 5. Bilan fonctionnel : FRNG, BFR, trésorerie nette (et vérification par la trésorerie active et passive).
+function genererEquilibre(rng = Math.random) {
+  const nom = choisir(rng, NOMS_PME)
+  const emplois = 10000 * entierEntre(rng, 20, 60)
+  const frng = 10000 * entierEntre(rng, 2, 12)
+  const ressources = emplois + frng
+  const bfr = 10000 * entierEntre(rng, 1, 14)
+  const fournisseurs = 10000 * entierEntre(rng, 3, 10)
+  const circulant = bfr + fournisseurs
+  const stocks = Math.max(10000, 10000 * Math.floor((circulant * entre(rng, 0.3, 0.5)) / 10000))
+  const creances = circulant - stocks
+  const tn = frng - bfr
+  const banque = Math.max(tn, 0) + 10000 * entierEntre(rng, 0, 3)
+  const decouvert = banque - tn
+  if (creances < 10000) return genererEquilibre(rng)
+  const ok = tn >= 0
+  return {
+    titre: `${nom} : équilibre financier`,
+    consigne: 'À partir du bilan fonctionnel, calcule le FRNG, le BFR et la trésorerie nette, puis vérifie-la.',
+    contexte: [
+      { libelle: 'Ressources stables', valeur: ressources, unite: '€' },
+      { libelle: 'Emplois stables', valeur: emplois, unite: '€' },
+      { libelle: 'Stocks', valeur: stocks, unite: '€' },
+      { libelle: 'Créances clients', valeur: creances, unite: '€' },
+      { libelle: 'Dettes fournisseurs', valeur: fournisseurs, unite: '€' },
+      { libelle: 'Trésorerie active (banque, caisse)', valeur: banque, unite: '€' },
+      { libelle: 'Trésorerie passive (découvert)', valeur: decouvert, unite: '€' },
+    ],
+    lignes: [
+      { id: 'frng', libelle: 'FRNG', unite: '€', reponse: frng,
+        formule: `FRNG = ressources stables − emplois stables = ${fmtNombre(ressources)} − ${fmtNombre(emplois)} = ${e0(frng)}`,
+        erreursClassiques: piegesDe(frng, [erreur(-frng, 'Attention au sens : ressources stables − emplois stables.'), erreur(ressources + emplois, 'On soustrait les emplois stables des ressources stables.')]) },
+      { id: 'bfr', libelle: 'BFR', unite: '€', reponse: bfr,
+        formule: `BFR = (stocks + créances clients) − dettes fournisseurs = (${fmtNombre(stocks)} + ${fmtNombre(creances)}) − ${fmtNombre(fournisseurs)} = ${e0(bfr)}`,
+        erreursClassiques: piegesDe(bfr, [erreur(stocks + creances, 'Tu as oublié de retirer les dettes fournisseurs.'), erreur(-bfr, 'Le BFR est (stocks + créances) − dettes, pas l’inverse.')]) },
+      { id: 'tn', libelle: 'Trésorerie nette (négative si découvert)', unite: '€', reponse: tn,
+        formule: `Trésorerie nette = FRNG − BFR = ${fmtNombre(frng)} − ${fmtNombre(bfr)} = ${e0(tn)}`,
+        erreursClassiques: piegesDe(tn, [erreur(frng + bfr, 'La trésorerie nette est FRNG − BFR, pas FRNG + BFR.'), erreur(bfr - frng, 'Attention au sens : FRNG − BFR.')]) },
+      { id: 'verif', libelle: 'Vérification : trésorerie active − trésorerie passive', unite: '€', reponse: tn,
+        formule: `Trésorerie nette = active − passive = ${fmtNombre(banque)} − ${fmtNombre(decouvert)} = ${e0(tn)} : on retrouve FRNG − BFR`,
+        erreursClassiques: piegesDe(tn, [erreur(banque + decouvert, 'Le découvert se retire de la trésorerie active.')]) },
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'Le FRNG finance entièrement le BFR.', vraie: ok },
+        { id: 'b', texte: 'Le BFR dépasse le FRNG : l’entreprise est en déficit de trésorerie.', vraie: !ok },
+        { id: 'c', texte: 'La trésorerie nette est égale à FRNG − BFR.', vraie: true },
+        { id: 'd', texte: 'La trésorerie nette est égale à FRNG + BFR.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: ok
+        ? `Le FRNG (${e0(frng)}) couvre le BFR (${e0(bfr)}) : la trésorerie nette est de ${e0(tn)}. L’équilibre financier est assuré.`
+        : `Le FRNG (${e0(frng)}) ne couvre pas le BFR (${e0(bfr)}) : la trésorerie nette est de ${e0(tn)}. Il faut réduire le BFR (relancer les clients, alléger les stocks) ou renforcer le FRNG (emprunt à long terme).` },
+    },
+  }
+}
+const entre = (rng, a, b) => a + (b - a) * rng()
+
+// 6. Ratios : autonomie, endettement, rentabilités, délai clients, marge nette.
+function genererRatios(rng = Math.random) {
+  for (let essai = 0; essai < 500; essai++) {
+    const nom = choisir(rng, NOMS_PME)
+    const cp = 50000 * entierEntre(rng, 2, 12)
+    const e = choisir(rng, [0.4, 0.6, 0.8, 1, 1.2, 1.5, 1.8])
+    const dettes = Math.round(cp * e)
+    const a = choisir(rng, [20, 25, 40, 50])
+    const totalPassif = (cp * 100) / a
+    if (!Number.isInteger(totalPassif) || totalPassif < cp + dettes + 10000) continue
+    const q = entierEntre(rng, 4, 16)
+    const rn = (cp * q) / 100
+    const r = choisir(rng, [2, 4, 5, 8, 10])
+    const ca = (rn * 100) / r
+    if (!Number.isInteger(ca) || ca < 200000) continue
+    const caTtc = Math.round(ca * 1.2)
+    const capitauxInvestis = cp + dettes
+    const p = entierEntre(rng, 4, 16)
+    if (p === q) continue
+    const re = (capitauxInvestis * p) / 100
+    if (!Number.isInteger(re) || re <= rn) continue
+    const d = choisir(rng, [36, 45, 54, 63, 72, 90])
+    const creances = (caTtc * d) / 360
+    if (!Number.isInteger(creances)) continue
+    const fmt = fmtNombre
+    return {
+      titre: `${nom} : ratios financiers`,
+      consigne: 'Calcule chaque ratio. Le délai clients se calcule sur 360 jours.',
+      contexte: [
+        { libelle: 'Capitaux propres', valeur: cp, unite: '€' },
+        { libelle: 'Dettes financières', valeur: dettes, unite: '€' },
+        { libelle: 'Total du passif', valeur: totalPassif, unite: '€' },
+        { libelle: 'Capitaux investis (capitaux propres + dettes financières)', valeur: capitauxInvestis, unite: '€' },
+        { libelle: 'Résultat d’exploitation', valeur: re, unite: '€' },
+        { libelle: 'Résultat net', valeur: rn, unite: '€' },
+        { libelle: 'Chiffre d’affaires HT', valeur: ca, unite: '€' },
+        { libelle: 'Chiffre d’affaires TTC', valeur: caTtc, unite: '€' },
+        { libelle: 'Créances clients', valeur: creances, unite: '€' },
+      ],
+      lignes: [
+        { id: 'autonomie', libelle: 'Autonomie financière', unite: '%', reponse: a,
+          formule: `Autonomie = capitaux propres ÷ total du passif × 100 = ${fmt(cp)} ÷ ${fmt(totalPassif)} × 100 = ${pc(a)}`,
+          erreursClassiques: piegesDe(a, [erreur((cp / totalPassif), 'Tu as oublié de multiplier par 100.', 0.005), erreur((dettes / totalPassif) * 100, 'Utilise les capitaux propres au numérateur, pas les dettes.', 0.05)], 0.05) },
+        { id: 'endettement', libelle: 'Taux d’endettement', unite: '', reponse: e, tolerance: 0.01,
+          formule: `Taux d’endettement = dettes financières ÷ capitaux propres = ${fmt(dettes)} ÷ ${fmt(cp)} = ${fmtNombre(e, 1)}`,
+          erreursClassiques: piegesDe(e, [erreur(cp / dettes, 'Tu as inversé : dettes financières ÷ capitaux propres.', 0.01)], 0.01) },
+        { id: 'eco', libelle: 'Rentabilité économique', unite: '%', reponse: p,
+          formule: `Rentabilité économique = résultat d’exploitation ÷ capitaux investis × 100 = ${fmt(re)} ÷ ${fmt(capitauxInvestis)} × 100 = ${pc(p)}`,
+          erreursClassiques: piegesDe(p, [erreur((rn / capitauxInvestis) * 100, 'Utilise le résultat d’exploitation, pas le résultat net.', 0.05), erreur((re / cp) * 100, 'Divise par les capitaux investis (capitaux propres + dettes financières).', 0.05)], 0.05) },
+        { id: 'fin', libelle: 'Rentabilité financière', unite: '%', reponse: q,
+          formule: `Rentabilité financière = résultat net ÷ capitaux propres × 100 = ${fmt(rn)} ÷ ${fmt(cp)} × 100 = ${pc(q)}`,
+          erreursClassiques: piegesDe(q, [erreur((re / cp) * 100, 'Utilise le résultat net, pas le résultat d’exploitation.', 0.05), erreur((rn / capitauxInvestis) * 100, 'Divise par les capitaux propres, pas par les capitaux investis.', 0.05)], 0.05) },
+        { id: 'delai', libelle: 'Délai clients', unite: 'jours', reponse: d, tolerance: 0.5,
+          formule: `Délai clients = créances ÷ CA TTC × 360 = ${fmt(creances)} ÷ ${fmt(caTtc)} × 360 = ${fmt(d)} jours`,
+          erreursClassiques: piegesDe(d, [erreur((creances / ca) * 360, 'Utilise le chiffre d’affaires TTC, comme les créances.', 0.5)], 0.5) },
+        { id: 'marge', libelle: 'Rentabilité commerciale (taux de marge nette)', unite: '%', reponse: r,
+          formule: `Taux de marge nette = résultat net ÷ CA × 100 = ${fmt(rn)} ÷ ${fmt(ca)} × 100 = ${pc(r)}`,
+          erreursClassiques: piegesDe(r, [erreur((re / ca) * 100, 'Utilise le résultat net, pas le résultat d’exploitation.', 0.05)], 0.05) },
+      ],
+      analyse: {
+        consigne: 'Choisis les phrases justes.',
+        propositions: [
+          { id: 'a', texte: 'La rentabilité financière dépasse la rentabilité économique.', vraie: q > p },
+          { id: 'b', texte: 'La rentabilité financière est inférieure à la rentabilité économique.', vraie: q < p },
+          { id: 'c', texte: 'Les dettes financières dépassent les capitaux propres.', vraie: e > 1 },
+          { id: 'd', texte: 'L’autonomie financière dépasse le repère indicatif de 30 %.', vraie: a > 30 },
+          { id: 'e', texte: 'Le délai clients se calcule à partir du chiffre d’affaires TTC.', vraie: true },
+          { id: 'f', texte: 'La rentabilité financière rapporte le résultat d’exploitation aux capitaux investis.', vraie: false },
+        ],
+        modele: { titre: 'Analyse modèle', texte: `${nom} a une rentabilité économique de ${pc(p)} et une rentabilité financière de ${pc(q)}${q > p ? ' : l’endettement joue en levier positif' : ' : l’endettement pèse sur les associés (effet de massue possible)'}. Son autonomie est de ${pc(a)} et ses clients paient en moyenne à ${fmt(d)} jours. Ces repères sont indicatifs : il faut les comparer au secteur.` },
+      },
+    }
+  }
+  throw new Error('Générateur ratios : aucun énoncé cohérent trouvé')
+}
+
+// 7. Financement et solvabilité : autofinancement, capacité de remboursement, liquidité, solvabilité, autonomie.
+function genererLiquiditeSolvabilite(rng = Math.random) {
+  for (let essai = 0; essai < 500; essai++) {
+    const nom = choisir(rng, NOMS_PME)
+    const caf = 10000 * entierEntre(rng, 3, 15)
+    const c = choisir(rng, [2, 3, 4, 5, 6, 8])
+    const dettesFin = caf * c
+    const dct = 10000 * entierEntre(rng, 5, 15)
+    const l = choisir(rng, [0.8, 1.2, 1.5, 2])
+    const ac = Math.round(dct * l)
+    const autres = 10000 * entierEntre(rng, 0, 5)
+    const totalDettes = dettesFin + dct + autres
+    const s = choisir(rng, [1.25, 2, 2.5, 4])
+    const totalActif = Math.round(totalDettes * s)
+    if (ac > 0.8 * totalActif) continue
+    const cp = totalActif - totalDettes
+    const autonomie = (cp / totalActif) * 100
+    if (!Number.isInteger(autonomie)) continue
+    const dividendes = 5000 * entierEntre(rng, 1, Math.floor((caf * 0.4) / 5000))
+    const auto = caf - dividendes
+    const fmt = fmtNombre
+    return {
+      titre: `${nom} : financement et solvabilité`,
+      consigne: 'Calcule l’autofinancement, puis les ratios de liquidité et de solvabilité.',
+      contexte: [
+        { libelle: 'Capacité d’autofinancement (CAF)', valeur: caf, unite: '€' },
+        { libelle: 'Dividendes versés', valeur: dividendes, unite: '€' },
+        { libelle: 'Dettes financières', valeur: dettesFin, unite: '€' },
+        { libelle: 'Actif circulant', valeur: ac, unite: '€' },
+        { libelle: 'Dettes à court terme', valeur: dct, unite: '€' },
+        { libelle: 'Total de l’actif (= total du bilan)', valeur: totalActif, unite: '€' },
+        { libelle: 'Total des dettes', valeur: totalDettes, unite: '€' },
+        { libelle: 'Capitaux propres', valeur: cp, unite: '€' },
+      ],
+      lignes: [
+        { id: 'auto', libelle: 'Autofinancement', unite: '€', reponse: auto,
+          formule: `Autofinancement = CAF − dividendes versés = ${fmt(caf)} − ${fmt(dividendes)} = ${e0(auto)}`,
+          erreursClassiques: piegesDe(auto, [erreur(caf + dividendes, 'Les dividendes distribués se retirent de la CAF.'), erreur(caf, 'Retire les dividendes versés : seule la part conservée s’autofinance.')]) },
+        { id: 'remb', libelle: 'Capacité de remboursement', unite: 'ans', reponse: c, tolerance: 0.05,
+          formule: `Capacité de remboursement = dettes financières ÷ CAF = ${fmt(dettesFin)} ÷ ${fmt(caf)} = ${fmt(c)} ans`,
+          erreursClassiques: piegesDe(c, [erreur(caf / dettesFin, 'Tu as inversé : dettes financières ÷ CAF.', 0.01)], 0.01) },
+        { id: 'liquidite', libelle: 'Liquidité générale', unite: '', reponse: l, tolerance: 0.01,
+          formule: `Liquidité générale = actif circulant ÷ dettes à court terme = ${fmt(ac)} ÷ ${fmt(dct)} = ${fmtNombre(l, 1)}`,
+          erreursClassiques: piegesDe(l, [erreur(dct / ac, 'Tu as inversé : actif circulant ÷ dettes à court terme.', 0.01)], 0.01) },
+        { id: 'solvabilite', libelle: 'Solvabilité générale', unite: '', reponse: s, tolerance: 0.01,
+          formule: `Solvabilité générale = total de l’actif ÷ total des dettes = ${fmt(totalActif)} ÷ ${fmt(totalDettes)} = ${fmtNombre(s, 2)}`,
+          erreursClassiques: piegesDe(s, [erreur(totalDettes / totalActif, 'Tu as inversé : total de l’actif ÷ total des dettes.', 0.01)], 0.01) },
+        { id: 'autonomie', libelle: 'Autonomie financière', unite: '%', reponse: autonomie,
+          formule: `Autonomie financière = capitaux propres ÷ total du bilan × 100 = ${fmt(cp)} ÷ ${fmt(totalActif)} × 100 = ${pc(autonomie)}`,
+          erreursClassiques: piegesDe(autonomie, [erreur(cp / totalActif, 'Tu as oublié de multiplier par 100.', 0.005)], 0.05) },
+      ],
+      analyse: {
+        consigne: 'Choisis les phrases justes.',
+        propositions: [
+          { id: 'a', texte: 'La capacité de remboursement dépasse le repère indicatif de 4 ans.', vraie: c > 4 },
+          { id: 'b', texte: 'La capacité de remboursement ne dépasse pas le repère indicatif de 4 ans.', vraie: c <= 4 },
+          { id: 'c', texte: 'La liquidité générale est supérieure à 1.', vraie: l > 1 },
+          { id: 'd', texte: 'La liquidité générale est inférieure à 1.', vraie: l < 1 },
+          { id: 'e', texte: 'L’autofinancement est la CAF diminuée des dividendes versés.', vraie: true },
+          { id: 'f', texte: 'Une solvabilité générale supérieure à 1 garantit le paiement des dettes.', vraie: false },
+        ],
+        modele: { titre: 'Analyse modèle', texte: `${nom} conserve ${e0(auto)} après dividendes. Il lui faudrait ${fmt(c)} ans de CAF pour rembourser ses dettes financières (${c > 4 ? 'plus que le repère de 4 ans : une banque serait prudente' : 'dans le repère de 4 ans'}). Sa liquidité (${fmtNombre(l, 1)}) ${l > 1 ? 'couvre' : 'ne couvre pas'} ses dettes à court terme. Les repères sont indicatifs.` },
+      },
+    }
+  }
+  throw new Error('Générateur liquiditeSolvabilite : aucun énoncé cohérent trouvé')
+}
+
+// 8. Seuil de rentabilité : MCV, taux, seuil en quantité et en euros, résultat, point mort.
+function genererSeuil(rng = Math.random) {
+  const produit = choisir(rng, ['burger', 'smoothie', 'pizza', 'cookie', 'sandwich'])
+  let p, mcvu, tx
+  for (;;) {
+    p = choisir(rng, [10, 20, 25, 40, 50])
+    tx = choisir(rng, [0.2, 0.25, 0.4, 0.5, 0.6, 0.75])
+    mcvu = p * tx
+    if (Number.isInteger(mcvu) && mcvu >= 2) break
+  }
+  const cvu = p - mcvu
+  const seuilQ = 100 * entierEntre(rng, 3, 20)
+  const f = choisir(rng, [1.2, 1.25, 1.5, 2, 2.5])
+  const q = Math.round(seuilQ * f)
+  const cf = mcvu * seuilQ
+  const ca = q * p
+  const seuilE = seuilQ * p
+  const resultat = q * mcvu - cf
+  const pm = (seuilQ / q) * 360
+  const fmt = fmtNombre
+  return {
+    titre: `Seuil de rentabilité (${produit}s)`,
+    consigne: 'Une entreprise fictive vend un seul produit. Calcule dans l’ordre.',
+    contexte: [
+      { libelle: 'Prix de vente unitaire HT', valeur: p, unite: '€' },
+      { libelle: 'Coût variable unitaire', valeur: cvu, unite: '€' },
+      { libelle: 'Charges fixes de l’année', valeur: cf, unite: '€' },
+      { libelle: 'Quantité vendue dans l’année', valeur: q },
+    ],
+    lignes: [
+      { id: 'mcvu', libelle: 'Marge sur coût variable unitaire', unite: '€', reponse: mcvu,
+        formule: `MCV unitaire = prix − coût variable unitaire = ${fmt(p)} − ${fmt(cvu)} = ${e0(mcvu)}`,
+        erreursClassiques: piegesDe(mcvu, [erreur(p, 'Retire le coût variable unitaire du prix de vente.')]) },
+      { id: 'taux', libelle: 'Taux de marge sur coût variable', unite: '%', reponse: tx * 100,
+        formule: `Taux de MCV = MCV unitaire ÷ prix × 100 = ${fmt(mcvu)} ÷ ${fmt(p)} × 100 = ${pc(tx * 100)}`,
+        erreursClassiques: piegesDe(tx * 100, [erreur((cvu / p) * 100, 'Tu as calculé la part des charges variables : le taux de MCV est la marge ÷ le prix.', 0.05), erreur(tx, 'Tu as oublié de multiplier par 100.', 0.005)], 0.05) },
+      { id: 'seuilQ', libelle: 'Seuil de rentabilité en quantité', unite: 'unités', reponse: seuilQ, tolerance: 1,
+        formule: `Seuil en quantité = charges fixes ÷ MCV unitaire = ${fmt(cf)} ÷ ${fmt(mcvu)} = ${fmt(seuilQ)} unités`,
+        erreursClassiques: piegesDe(seuilQ, [erreur(cf / p, 'Divise par la MCV unitaire, pas par le prix de vente.', 1), erreur(cf / cvu, 'Divise par la MCV unitaire, pas par le coût variable.', 1)], 1) },
+      { id: 'seuilE', libelle: 'Seuil de rentabilité en chiffre d’affaires', unite: '€', reponse: seuilE,
+        formule: `Seuil en euros = charges fixes ÷ taux de MCV = ${fmt(cf)} ÷ ${fmtNombre(tx, 2)} = ${e0(seuilE)}`,
+        erreursClassiques: piegesDe(seuilE, [erreur(cf / mcvu, 'Pour un seuil en euros, divise par le taux de MCV, pas par la MCV unitaire.', 1), erreur(cf, 'Divise les charges fixes par le taux de MCV.')], 1) },
+      { id: 'resultat', libelle: 'Résultat de l’année', unite: '€', reponse: resultat,
+        formule: `Résultat = quantité × MCV unitaire − charges fixes = ${fmt(q)} × ${fmt(mcvu)} − ${fmt(cf)} = ${e0(resultat)}`,
+        erreursClassiques: piegesDe(resultat, [erreur(q * mcvu, 'Retire aussi les charges fixes de la marge sur coût variable.'), erreur(ca - cf, 'Retire d’abord les charges variables : résultat = MCV − charges fixes.')]) },
+      { id: 'pointmort', libelle: 'Point mort (en jours)', unite: 'jours', reponse: pm, tolerance: 1,
+        formule: `Point mort = seuil ÷ CA annuel × 360 = ${fmt(seuilE)} ÷ ${fmt(ca)} × 360 = ${fmt(pm)} jours`,
+        erreursClassiques: piegesDe(pm, [erreur(seuilE / ca, 'Tu as oublié de multiplier par 360 : le point mort s’exprime en jours.', 0.01)], 1) },
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'Au seuil de rentabilité, le résultat est nul.', vraie: true },
+        { id: 'b', texte: 'Cette entreprise vend plus que son seuil : elle réalise un bénéfice.', vraie: true },
+        { id: 'c', texte: 'Le seuil en euros se calcule en divisant les charges fixes par la MCV unitaire.', vraie: false },
+        { id: 'd', texte: 'Le point mort est atteint à la fin de l’année.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `Il faut vendre ${fmt(seuilQ)} ${produit}s (${e0(seuilE)} de chiffre d’affaires) pour couvrir les charges fixes ; au-delà, chaque unité rapporte ${e0(mcvu)}. Avec ${fmt(q)} unités vendues, le résultat est de ${e0(resultat)}. Le seuil est atteint après ${fmt(pm)} jours de l’année.` },
+    },
+  }
+}
+
+// 9. Coût complet, prix de vente, décision ponctuelle, faire ou faire faire.
+function genererCoutComplet(rng = Math.random) {
+  const mat = entierEntre(rng, 8, 20)
+  const mo = entierEntre(rng, 6, 14)
+  const cv = mat + mo
+  const cuo = choisir(rng, [10, 12, 15, 18, 20, 25])
+  const nUO = choisir(rng, [2000, 3000, 4000])
+  const centre = cuo * nUO
+  const h = choisir(rng, [0.5, 1, 1.5, 2])
+  const ind = centimes(cuo * h)
+  const cc = centimes(cv + ind)
+  const m = choisir(rng, [20, 25, 40, 50])
+  const prix = centimes(cc * (1 + m / 100))
+  const commande = entierEntre(rng, cv + 1, Math.floor(cc) - 1)
+  const margeCmd = commande - cv
+  const fixeEvit = entierEntre(rng, 1, 3)
+  const evite = cv + fixeEvit
+  let externe = evite + entierEntre(rng, -2, 3)
+  if (externe === evite) externe += 1
+  const fmt = fmtNombre
+  const l = (id, libelle, reponse, formule, erreurs) => ({ id, libelle, unite: '€', reponse, entier: false, tolerance: 0.011, formule, erreursClassiques: piegesDe(reponse, erreurs, 0.011) })
+  return {
+    titre: 'Coût complet et aide à la décision',
+    consigne: 'Un atelier fabrique un article. Les charges directes sont variables. Arrondis au centime.',
+    contexte: [
+      { libelle: 'Matières premières par article', valeur: mat, unite: '€' },
+      { libelle: 'Main-d’œuvre directe par article', valeur: mo, unite: '€' },
+      { libelle: 'Total du centre production', valeur: centre, unite: '€' },
+      { libelle: 'Heures-machine du centre', valeur: nUO },
+      { libelle: 'Heures-machine consommées par article', valeur: fmtNombre(h, 1) },
+      { libelle: 'Marge visée sur le coût complet', valeur: pc(m) },
+      { libelle: 'Prix proposé pour une commande ponctuelle', valeur: commande, unite: '€' },
+      { libelle: 'Charge fixe évitable par article (si on sous-traite)', valeur: fixeEvit, unite: '€' },
+      { libelle: 'Prix d’achat externe par article', valeur: externe, unite: '€' },
+    ],
+    lignes: [
+      l('cuo', 'Coût de l’heure-machine', cuo, `Coût d’unité d’œuvre = total du centre ÷ nombre d’heures = ${fmt(centre)} ÷ ${fmt(nUO)} = ${e0(cuo)}`,
+        [erreur(centre, 'Divise le total du centre par le nombre d’heures-machine.', 0.011)]),
+      l('ind', 'Charges indirectes par article', ind, `Charges indirectes = coût de l’unité d’œuvre × heures consommées = ${fmt(cuo)} × ${fmtNombre(h, 1)} = ${e2(ind)}`,
+        [erreur(cuo, 'Multiplie par le nombre d’heures-machine consommées par article.', 0.011)]),
+      l('cc', 'Coût complet par article', cc, `Coût complet = charges directes + indirectes = (${fmt(mat)} + ${fmt(mo)}) + ${fmtNombre(ind, 2)} = ${e2(cc)}`,
+        [erreur(cv, 'Ajoute les charges indirectes réparties.', 0.011), erreur(ind, 'Ajoute aussi les charges directes (matières et main-d’œuvre).', 0.011)]),
+      l('prix', 'Prix de vente HT avec la marge visée', prix, `Prix = coût complet × (1 + ${fmt(m)} %) = ${fmtNombre(cc, 2)} × ${fmtNombre(1 + m / 100, 2)} = ${e2(prix)}`,
+        [erreur(centimes(cc * (m / 100)), 'Tu as calculé la marge seule : ajoute-la au coût complet.', 0.02), erreur(cc, 'Applique la marge visée au coût complet.', 0.011)]),
+      l('marge', 'Marge unitaire de la commande ponctuelle', margeCmd, `Marge = prix de la commande − coût variable = ${fmt(commande)} − ${fmt(cv)} = ${e0(margeCmd)}`,
+        [erreur(commande - cc, 'Pour une commande ponctuelle, compare le prix au coût variable, pas au coût complet.', 0.011)]),
+      l('evite', 'Coût réellement évité en sous-traitant', evite, `Coût évité = charges variables + charge fixe évitable = ${fmt(cv)} + ${fmt(fixeEvit)} = ${e0(evite)}`,
+        [erreur(cv, 'Ajoute la charge fixe qui disparaîtrait vraiment.', 0.011), erreur(cc, 'Compare le prix externe au coût réellement évité, pas au coût complet.', 0.011)]),
+    ],
+    analyse: {
+      consigne: 'Choisis les phrases justes.',
+      propositions: [
+        { id: 'a', texte: 'La commande ponctuelle est rentable à la marge : son prix dépasse le coût variable.', vraie: true },
+        { id: 'b', texte: 'Le prix de la commande ponctuelle est inférieur au coût complet.', vraie: true },
+        { id: 'c', texte: 'Produire en interne coûte moins que d’acheter à l’extérieur.', vraie: evite < externe },
+        { id: 'd', texte: 'Acheter à l’extérieur coûte moins que de produire en interne.', vraie: externe < evite },
+        { id: 'e', texte: 'Pour fixer un prix de vente durable, on s’appuie sur le coût variable seul.', vraie: false },
+      ],
+      modele: { titre: 'Analyse modèle', texte: `Le coût complet est de ${e2(cc)} : il sert à fixer un prix durable (${e2(prix)}). La commande ponctuelle à ${e0(commande)} reste rentable car elle couvre le coût variable (${e0(cv)}) : elle contribue aux charges fixes. Pour « faire ou faire faire », le coût évité (${e0(evite)}) est ${evite < externe ? 'inférieur' : 'supérieur'} au prix externe (${e0(externe)}) : il vaut mieux ${evite < externe ? 'produire en interne' : 'acheter à l’extérieur'}.` },
+    },
+  }
+}
+
+// 10. Budgets et écarts, budget de trésorerie, délai de récupération.
+function genererBudgets(rng = Math.random) {
+  for (let essai = 0; essai < 500; essai++) {
+    const nom = choisir(rng, NOMS_PME)
+    const vp = 10000 * entierEntre(rng, 8, 30)
+    const vr = vp + 1000 * entierEntre(rng, -12, 12)
+    const cp = 1000 * Math.round((vp * entre(rng, 0.5, 0.75)) / 1000)
+    const cr = cp + 1000 * entierEntre(rng, -8, 8)
+    if (vr === vp || cr === cp) continue
+    const ecV = vr - vp
+    const ecC = cr - cp
+    const rp = vp - cp
+    const rr = vr - cr
+    const ecR = rr - rp
+    const debut = 1000 * entierEntre(rng, 5, 40)
+    const enc = 1000 * entierEntre(rng, 10, 60)
+    const dec = 1000 * entierEntre(rng, 10, 70)
+    const tresoFin = debut + enc - dec
+    const gain = 1000 * entierEntre(rng, 5, 25)
+    const y = entierEntre(rng, 2, 6)
+    const invest = gain * y
+    const fmt = fmtNombre
+    const s = (n) => (n > 0 ? '+' : '') + fmt(n)
+    return {
+      titre: `${nom} : prévu, réalisé et investissement`,
+      consigne: 'Écart = réel − prévu : garde le signe. Calcule les écarts, la trésorerie de fin de mois et le délai de récupération.',
+      contexte: [
+        { libelle: 'Ventes prévues', valeur: vp, unite: '€' },
+        { libelle: 'Ventes réelles', valeur: vr, unite: '€' },
+        { libelle: 'Charges prévues', valeur: cp, unite: '€' },
+        { libelle: 'Charges réelles', valeur: cr, unite: '€' },
+        { libelle: 'Trésorerie en début de mois', valeur: debut, unite: '€' },
+        { libelle: 'Encaissements du mois', valeur: enc, unite: '€' },
+        { libelle: 'Décaissements du mois', valeur: dec, unite: '€' },
+        { libelle: 'Investissement envisagé', valeur: invest, unite: '€' },
+        { libelle: 'Gain net annuel attendu (constant)', valeur: gain, unite: '€' },
+      ],
+      lignes: [
+        { id: 'ecV', libelle: 'Écart sur les ventes (réel − prévu)', unite: '€', reponse: ecV,
+          formule: `Écart = réel − prévu = ${fmt(vr)} − ${fmt(vp)} = ${e0(ecV)}`,
+          erreursClassiques: piegesDe(ecV, [erreur(-ecV, 'Attention au sens : écart = réel − prévu.')]) },
+        { id: 'ecC', libelle: 'Écart sur les charges (réel − prévu)', unite: '€', reponse: ecC,
+          formule: `Écart = réel − prévu = ${fmt(cr)} − ${fmt(cp)} = ${e0(ecC)}`,
+          erreursClassiques: piegesDe(ecC, [erreur(-ecC, 'Attention au sens : écart = réel − prévu.')]) },
+        { id: 'ecR', libelle: 'Écart sur le résultat (réel − prévu)', unite: '€', reponse: ecR,
+          formule: `Résultat prévu = ${fmt(vp)} − ${fmt(cp)} = ${fmt(rp)} ; résultat réel = ${fmt(vr)} − ${fmt(cr)} = ${fmt(rr)} ; écart = ${fmt(rr)} − ${fmt(rp)} = ${e0(ecR)}`,
+          erreursClassiques: piegesDe(ecR, [erreur(ecV + ecC, 'Une charge supplémentaire diminue le résultat : écart de résultat = écart de ventes − écart de charges.'), erreur(-ecR, 'Attention au sens : réel − prévu.')]) },
+        { id: 'treso', libelle: 'Trésorerie en fin de mois (négative si déficit)', unite: '€', reponse: tresoFin,
+          formule: `Trésorerie fin = début + encaissements − décaissements = ${fmt(debut)} + ${fmt(enc)} − ${fmt(dec)} = ${e0(tresoFin)}`,
+          erreursClassiques: piegesDe(tresoFin, [erreur(enc - dec, 'Tu as oublié la trésorerie du début de mois.'), erreur(debut + enc + dec, 'Les décaissements se retirent.')]) },
+        { id: 'delai', libelle: 'Délai de récupération de l’investissement', unite: 'ans', reponse: y, tolerance: 0.05,
+          formule: `Délai = montant investi ÷ gain annuel = ${fmt(invest)} ÷ ${fmt(gain)} = ${fmt(y)} ans`,
+          erreursClassiques: piegesDe(y, [erreur(gain / invest, 'Tu as inversé : montant investi ÷ gain annuel.', 0.01)], 0.01) },
+      ],
+      analyse: {
+        consigne: 'Choisis les phrases justes.',
+        propositions: [
+          { id: 'a', texte: 'L’écart sur les ventes est favorable.', vraie: ecV > 0 },
+          { id: 'b', texte: 'L’écart sur les ventes est défavorable.', vraie: ecV < 0 },
+          { id: 'c', texte: 'L’écart sur les charges est défavorable.', vraie: ecC > 0 },
+          { id: 'd', texte: 'L’écart sur les charges est favorable.', vraie: ecC < 0 },
+          { id: 'e', texte: 'Un écart se calcule en faisant réel − prévu.', vraie: true },
+          { id: 'f', texte: 'Plus le délai de récupération est long, moins le risque est élevé.', vraie: false },
+        ],
+        modele: { titre: 'Analyse modèle', texte: `Ventes : écart de ${s(ecV)} € (${ecV > 0 ? 'favorable' : 'défavorable'}). Charges : écart de ${s(ecC)} € (${ecC > 0 ? 'défavorable, on a dépensé plus que prévu' : 'favorable, on a dépensé moins que prévu'}). Au final, le résultat s’écarte de ${s(ecR)} € du prévu. L’investissement se récupère en ${fmt(y)} ans : plus ce délai est court, moins le risque est élevé.` },
+      },
+    }
+  }
+  throw new Error('Générateur budgets : aucun énoncé cohérent trouvé')
+}
+
 // Générateurs de la matière (nom → objet { generer, conditions, variables, cas }), agrégés par generateurs/index.js.
 export default {
   sigCaf: { id: 'sigCaf', generer: genererSigCaf, conditions, variables, cas },
+  resultatBilan: genererResultatBilan,
+  tva: genererTva,
+  facturePaie: genererFacturePaie,
+  inventaire: genererInventaire,
+  equilibre: genererEquilibre,
+  ratios: genererRatios,
+  liquiditeSolvabilite: genererLiquiditeSolvabilite,
+  seuil: genererSeuil,
+  coutComplet: genererCoutComplet,
+  budgets: genererBudgets,
 }
 export const sigCaf = genererSigCaf
 

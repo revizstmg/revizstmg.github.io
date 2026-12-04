@@ -1,0 +1,545 @@
+{
+ "id": "gf-couts-decision",
+ "titre": "Coûts et aide à la décision",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Quelle différence entre coût complet et coût partiel ?",
+   "verso": "Coût complet : toutes les charges, variables et fixes, réparties sur les produits. Coût partiel (variable) : seulement les charges variables.",
+   "section": 6
+  },
+  {
+   "id": "f2",
+   "recto": "Quand utiliser le coût complet ? Et le coût partiel ?",
+   "verso": "Coût complet : fixer un prix de vente durable, vérifier la rentabilité d'un produit. Coût partiel : décision ponctuelle (commande exceptionnelle, prix promotionnel, sous-traiter).",
+   "section": 6
+  },
+  {
+   "id": "f3",
+   "recto": "Quelle différence entre charges directes et indirectes ?",
+   "verso": "Les directes s'affectent sans calcul (matière première, main-d'œuvre de fabrication). Les indirectes (loyer, électricité, administration) sont communes à plusieurs produits et se répartissent.",
+   "section": 8
+  },
+  {
+   "id": "f4",
+   "recto": "Qu'est-ce qu'un centre d'analyse et une unité d'œuvre ?",
+   "verso": "Un centre d'analyse regroupe des charges indirectes (approvisionnement, production, distribution). L'unité d'œuvre mesure son activité (heure de main-d'œuvre, heure-machine, nombre de produits).",
+   "section": 8
+  },
+  {
+   "id": "f5",
+   "recto": "Comment calcule-t-on le coût d'unité d'œuvre ?",
+   "verso": "Total du centre ÷ nombre d'unités d'œuvre. On l'impute ensuite à chaque produit selon sa consommation.",
+   "section": 8
+  },
+  {
+   "id": "f6",
+   "recto": "Comment calcule-t-on le coût complet ?",
+   "verso": "Coût complet = charges directes + charges indirectes réparties (via le coût d'unité d'œuvre).",
+   "section": 18
+  },
+  {
+   "id": "f7",
+   "recto": "Comment fixe-t-on un prix de vente à partir du coût complet ?",
+   "verso": "On applique la marge visée : prix = coût complet × (1 + taux de marge).",
+   "section": 15
+  },
+  {
+   "id": "f8",
+   "recto": "Qu'est-ce que le coût marginal ?",
+   "verso": "Le coût de la dernière unité produite : combien coûte une unité de plus. Tant que la structure n'est pas saturée, il est essentiellement variable.",
+   "section": 9
+  },
+  {
+   "id": "f9",
+   "recto": "Quelle est la limite du raisonnement au coût marginal ?",
+   "verso": "Si la commande oblige à franchir un palier (nouvelle machine, heures supplémentaires majorées), une charge fixe apparaît : le coût marginal grimpe et la décision peut s'inverser.",
+   "section": 9
+  },
+  {
+   "id": "f10",
+   "recto": "Que dit le raisonnement à la marge pour une commande ponctuelle ?",
+   "verso": "Si le prix couvre le coût variable, chaque unité contribue aux charges fixes déjà payées. Vendre durablement sous le coût complet, en revanche, ne couvrirait plus les charges fixes.",
+   "section": 6
+  },
+  {
+   "id": "f11",
+   "recto": "Que signifie « faire ou faire faire » ?",
+   "verso": "Choisir entre produire soi-même ou acheter à l'extérieur (sous-traitance). On compare le prix externe au coût réellement évité en arrêtant (charges variables + charges fixes spécifiques évitables).",
+   "section": 10
+  },
+  {
+   "id": "f12",
+   "recto": "Quels sont les avantages et les limites de la sous-traitance ?",
+   "verso": "Avantages : recentrage sur son métier, coûts fixes réduits. Limites : dépendance, risque de perte de compétence.",
+   "section": 10
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Un client propose 18 € l'unité. Coût complet 22 €, coût variable 15 €. Pour une commande ponctuelle, que décides-tu ?",
+   "choix": [
+    "Refuser : 18 € est inférieur au coût complet",
+    "Accepter : chaque unité dégage 3 € qui couvrent les charges fixes",
+    "Accepter seulement si le prix dépasse 22 €",
+    "Refuser car la marge est trop faible"
+   ],
+   "bonne": 1,
+   "indice": "Compare le prix au coût variable.",
+   "explication": "18 − 15 = 3 € par unité : la commande contribue aux charges fixes déjà payées (tant que la structure n'est pas saturée).",
+   "notion": "Décision ponctuelle",
+   "section": 6
+  },
+  {
+   "id": "q2",
+   "question": "Commande à 30 € l'unité. Coût complet 38 €, coût marginal 22 €. Quelle marge par unité ?",
+   "choix": [
+    "8 €",
+    "−8 €",
+    "16 €",
+    "30 €"
+   ],
+   "bonne": 0,
+   "indice": "Compare le prix proposé au coût marginal.",
+   "explication": "30 − 22 = 8 € : rentable à la marge, même si le prix est inférieur au coût complet.",
+   "notion": "Coût marginal",
+   "section": 9
+  },
+  {
+   "id": "q3",
+   "question": "Centre production : 30 000 € pour 1 500 heures-machine. Quel est le coût de l'unité d'œuvre ?",
+   "choix": [
+    "20 €/h",
+    "45 €/h",
+    "50 €/h",
+    "1 500 €/h"
+   ],
+   "bonne": 0,
+   "indice": "Total du centre ÷ nombre d'unités d'œuvre.",
+   "explication": "30 000 ÷ 1 500 = 20 € par heure-machine.",
+   "notion": "Coût d'unité d'œuvre",
+   "section": 8
+  },
+  {
+   "id": "q4",
+   "question": "Un produit consomme 3 heures-machine à 20 € l'heure. Quelle charge indirecte de production lui impute-t-on ?",
+   "choix": [
+    "20 €",
+    "30 €",
+    "60 €",
+    "30 000 €"
+   ],
+   "bonne": 2,
+   "indice": "Coût de l'unité d'œuvre × quantité consommée.",
+   "explication": "3 × 20 = 60 € de charges indirectes de production.",
+   "notion": "Imputation",
+   "section": 8
+  },
+  {
+   "id": "q5",
+   "question": "Charges directes 24 € par article ; charges indirectes 7,50 € par article. Quel est le coût complet unitaire ?",
+   "choix": [
+    "24 €",
+    "7,50 €",
+    "31,50 €",
+    "32,50 €"
+   ],
+   "bonne": 2,
+   "indice": "Coût complet = directes + indirectes.",
+   "explication": "24 + 7,50 = 31,50 € par article.",
+   "notion": "Coût complet",
+   "section": 18
+  },
+  {
+   "id": "q6",
+   "question": "Coût complet de 31,50 €, marge visée de 25 %. Quel est le prix de vente HT (arrondi au centime) ?",
+   "choix": [
+    "31,50 €",
+    "39,38 €",
+    "39,50 €",
+    "56,70 €"
+   ],
+   "bonne": 1,
+   "indice": "Prix = coût complet × 1,25.",
+   "explication": "31,50 × 1,25 = 39,375, soit 39,38 € HT. Ce prix couvre toutes les charges.",
+   "notion": "Prix de vente",
+   "section": 15
+  },
+  {
+   "id": "q7",
+   "question": "Fabriquer en interne coûte 12 € de charges variables et 4 € de charges fixes par unité, dont 3 € subsistent même si on arrête. L'achat externe coûte 15 €. Que fais-tu ?",
+   "choix": [
+    "Acheter : 15 € < 16 €",
+    "Continuer à produire : le coût évité est de 13 €, inférieur à 15 €",
+    "Acheter : les charges fixes disparaissent",
+    "Impossible de décider"
+   ],
+   "bonne": 1,
+   "indice": "Ne compare que les coûts qui disparaissent vraiment.",
+   "explication": "Coût évité = 12 + 1 = 13 € < 15 € : mieux vaut continuer à produire.",
+   "notion": "Faire ou faire faire",
+   "section": 10
+  },
+  {
+   "id": "q8",
+   "question": "Pour fixer un prix de vente durable, quel coût utilise-t-on ?",
+   "choix": [
+    "Le coût marginal",
+    "Le coût variable seul",
+    "Le coût complet",
+    "Le coût d'une unité de plus"
+   ],
+   "bonne": 2,
+   "indice": "Le prix doit couvrir toutes les charges.",
+   "explication": "Le coût complet inclut charges variables et fixes : il garantit un prix soutenable durablement.",
+   "notion": "Choix du coût",
+   "section": 6
+  },
+  {
+   "id": "q9",
+   "question": "Une commande oblige à acheter une nouvelle machine. Que devient le raisonnement au coût marginal ?",
+   "choix": [
+    "Il reste valable sans changement",
+    "Il peut s'inverser : une charge fixe apparaît et le coût marginal grimpe",
+    "Le coût marginal devient nul",
+    "Il faut refuser la commande dans tous les cas"
+   ],
+   "bonne": 1,
+   "indice": "Vérifie la capacité avant d'accepter.",
+   "explication": "Un palier à franchir crée une charge fixe supplémentaire : le coût marginal augmente et la décision peut changer.",
+   "notion": "Limite du coût marginal",
+   "section": 9
+  },
+  {
+   "id": "q10",
+   "question": "Lequel de ces coûts est une charge indirecte pour une usine qui fabrique chaises et tables ?",
+   "choix": [
+    "Le bois d'une chaise",
+    "Le salaire de l'ouvrier qui assemble les tables",
+    "L'électricité de l'atelier commun",
+    "Le vernis d'une table"
+   ],
+   "bonne": 2,
+   "indice": "Elle est commune à plusieurs produits.",
+   "explication": "L'électricité de l'atelier doit être répartie entre les produits : c'est une charge indirecte.",
+   "notion": "Charges indirectes",
+   "section": 8
+  },
+  {
+   "id": "q11",
+   "question": "Vendre durablement un produit sous son coût complet :",
+   "choix": [
+    "Est sans risque",
+    "Finit par ne plus couvrir les charges fixes",
+    "Améliore toujours le résultat",
+    "Fait baisser le coût variable"
+   ],
+   "bonne": 1,
+   "indice": "Distingue une commande ponctuelle d'un tarif durable.",
+   "explication": "Le raisonnement à la marge vaut pour une décision ponctuelle. Durablement, il faut couvrir toutes les charges.",
+   "notion": "Coût complet et prix durable",
+   "section": 6
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Les charges directes s'affectent à un produit sans calcul de répartition.",
+   "vrai": true,
+   "explication": "Matière première et main-d'œuvre de fabrication, par exemple.",
+   "section": 8
+  },
+  {
+   "id": "v2",
+   "texte": "Les charges indirectes sont communes à plusieurs produits et demandent une répartition.",
+   "vrai": true,
+   "explication": "Elles passent par les centres d'analyse et les unités d'œuvre.",
+   "section": 8
+  },
+  {
+   "id": "v3",
+   "texte": "Le coût complet ne comprend que les charges variables.",
+   "vrai": false,
+   "explication": "Il comprend toutes les charges, variables et fixes.",
+   "section": 6
+  },
+  {
+   "id": "v4",
+   "texte": "Le coût partiel sert surtout aux décisions ponctuelles.",
+   "vrai": true,
+   "explication": "Commande exceptionnelle, prix promotionnel, sous-traitance ponctuelle.",
+   "section": 6
+  },
+  {
+   "id": "v5",
+   "texte": "Le coût marginal est le coût de la dernière unité produite.",
+   "vrai": true,
+   "explication": "C'est le coût d'une unité de plus.",
+   "section": 9
+  },
+  {
+   "id": "v6",
+   "texte": "Même en dépassant la capacité de production, le coût marginal reste égal aux charges variables.",
+   "vrai": false,
+   "explication": "Franchir un palier fait apparaître une charge fixe : le coût marginal grimpe.",
+   "section": 9
+  },
+  {
+   "id": "v7",
+   "texte": "Accepter une commande ponctuelle à un prix supérieur au coût variable améliore le résultat (structure non saturée).",
+   "vrai": true,
+   "explication": "Chaque unité contribue aux charges fixes déjà payées.",
+   "section": 6
+  },
+  {
+   "id": "v8",
+   "texte": "Vendre durablement sous le coût complet permet de couvrir toutes les charges.",
+   "vrai": false,
+   "explication": "Les charges fixes ne seraient plus couvertes à terme.",
+   "section": 6
+  },
+  {
+   "id": "v9",
+   "texte": "Pour « faire ou faire faire », on compare le prix externe à toutes les charges fixes internes.",
+   "vrai": false,
+   "explication": "On compare au coût réellement évité : charges variables et charges fixes spécifiques évitables.",
+   "section": 10
+  },
+  {
+   "id": "v10",
+   "texte": "Sous-traiter peut réduire les coûts fixes mais crée une dépendance.",
+   "vrai": true,
+   "explication": "Il y a aussi un risque de perte de compétence.",
+   "section": 10
+  },
+  {
+   "id": "v11",
+   "texte": "Coût d'unité d'œuvre = nombre d'unités d'œuvre ÷ total du centre.",
+   "vrai": false,
+   "explication": "C'est l'inverse : total du centre ÷ nombre d'unités d'œuvre.",
+   "section": 8
+  },
+  {
+   "id": "v12",
+   "texte": "Le coût complet sert à fixer un prix de vente.",
+   "vrai": true,
+   "explication": "Il permet aussi de vérifier la rentabilité d'un produit.",
+   "section": 18
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Direct ou indirect ?",
+   "consigne": "Range chaque charge : s'affecte-t-elle directement au produit ou faut-il la répartir ?",
+   "categories": [
+    {
+     "id": "directe",
+     "libelle": "Charge directe"
+    },
+    {
+     "id": "indirecte",
+     "libelle": "Charge indirecte"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Matière première d'une chaise",
+     "categorie": "directe"
+    },
+    {
+     "id": "e2",
+     "texte": "Main-d'œuvre de fabrication d'une table",
+     "categorie": "directe"
+    },
+    {
+     "id": "e3",
+     "texte": "Loyer de l'atelier commun",
+     "categorie": "indirecte"
+    },
+    {
+     "id": "e4",
+     "texte": "Électricité de l'atelier",
+     "categorie": "indirecte"
+    },
+    {
+     "id": "e5",
+     "texte": "Administration",
+     "categorie": "indirecte"
+    },
+    {
+     "id": "e6",
+     "texte": "Bois utilisé pour une seule commande",
+     "categorie": "directe"
+    }
+   ],
+   "explication": "Direct : affecté sans calcul. Indirect : réparti via les centres d'analyse.",
+   "section": 8
+  },
+  {
+   "id": "c2",
+   "titre": "Quel coût pour quelle décision ?",
+   "consigne": "Pour chaque décision, indique le coût pertinent.",
+   "categories": [
+    {
+     "id": "complet",
+     "libelle": "Coût complet"
+    },
+    {
+     "id": "variable",
+     "libelle": "Coût variable (marginal)"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Fixer un prix de vente durable",
+     "categorie": "complet"
+    },
+    {
+     "id": "e2",
+     "texte": "Vérifier qu'un produit est rentable",
+     "categorie": "complet"
+    },
+    {
+     "id": "e3",
+     "texte": "Accepter une commande exceptionnelle",
+     "categorie": "variable"
+    },
+    {
+     "id": "e4",
+     "texte": "Décider d'un prix promotionnel ponctuel",
+     "categorie": "variable"
+    },
+    {
+     "id": "e5",
+     "texte": "Savoir combien coûte une unité de plus",
+     "categorie": "variable"
+    },
+    {
+     "id": "e6",
+     "texte": "Établir un tarif qui couvre toutes les charges",
+     "categorie": "complet"
+    }
+   ],
+   "explication": "Long terme ou tarif : coût complet. Décision ponctuelle « en plus » : coût variable.",
+   "section": 6
+  }
+ ],
+ "cas": [
+  {
+   "id": "k1",
+   "titre": "Du coût de revient à l'étiquette",
+   "contexte": "Un atelier fabrique un article. Charges directes : matières 14 € et main-d'œuvre 10 € par unité. Centre production : 45 000 € pour 3 000 heures-machine ; chaque article consomme 0,5 heure-machine. Marge visée : 25 % sur le coût de revient.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Unité d'œuvre",
+     "question": "Quel est le coût de l'heure-machine ?",
+     "choix": [
+      "10 €",
+      "15 €",
+      "22,50 €",
+      "45 €"
+     ],
+     "bonne": 1,
+     "explication": "45 000 ÷ 3 000 = 15 € par heure-machine.",
+     "section": 18
+    },
+    {
+     "id": "s2",
+     "titre": "Charges indirectes",
+     "question": "Quelles charges indirectes par article ?",
+     "choix": [
+      "7,50 €",
+      "15 €",
+      "24 €",
+      "0,50 €"
+     ],
+     "bonne": 0,
+     "explication": "15 × 0,5 = 7,50 €.",
+     "section": 15
+    },
+    {
+     "id": "s3",
+     "titre": "Coût complet",
+     "question": "Quel est le coût complet unitaire ?",
+     "choix": [
+      "24 €",
+      "31,50 €",
+      "39,38 €",
+      "22 €"
+     ],
+     "bonne": 1,
+     "explication": "(14 + 10) + 7,50 = 31,50 €.",
+     "section": 15
+    },
+    {
+     "id": "s4",
+     "titre": "Prix de vente",
+     "question": "Quel prix de vente HT (arrondi) avec 25 % de marge ?",
+     "choix": [
+      "31,50 €",
+      "39,38 €",
+      "47,25 €",
+      "56,70 €"
+     ],
+     "bonne": 1,
+     "explication": "31,50 × 1,25 = 39,375, arrondi à 39,38 €.",
+     "section": 15
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "titre": "La commande de dernière minute",
+   "contexte": "Un traiteur fictif reçoit une commande supplémentaire à 30 € l'unité. Son coût complet est de 38 € et son coût marginal (essentiellement variable) de 22 €. Il a de la capacité disponible.",
+   "etapes": [
+    {
+     "id": "s1",
+     "titre": "Marge",
+     "question": "Quelle marge dégage chaque unité ?",
+     "choix": [
+      "8 €",
+      "−8 €",
+      "16 €",
+      "30 €"
+     ],
+     "bonne": 0,
+     "explication": "30 − 22 = 8 €.",
+     "section": 9
+    },
+    {
+     "id": "s2",
+     "titre": "Décision",
+     "question": "Que décide-t-il ?",
+     "choix": [
+      "Refuser : 30 € < 38 €",
+      "Accepter : la commande est rentable à la marge",
+      "Attendre une meilleure commande",
+      "Aucune décision possible"
+     ],
+     "bonne": 1,
+     "explication": "Tant que la structure n'est pas saturée, le coût marginal est la référence.",
+     "section": 9
+    },
+    {
+     "id": "s3",
+     "titre": "Limite",
+     "question": "Quel point doit-il vérifier avant d'accepter ?",
+     "choix": [
+      "La capacité : un palier ferait apparaître une charge fixe",
+      "La couleur des emballages",
+      "Le prix des concurrents",
+      "Rien du tout"
+     ],
+     "bonne": 0,
+     "explication": "Une nouvelle machine ou des heures supplémentaires majorées feraient grimper le coût marginal.",
+     "section": 9
+    }
+   ]
+  }
+ ]
+}
