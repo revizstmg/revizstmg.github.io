@@ -9,6 +9,8 @@ import { getLabo, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDe
 import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
+import { enregistrerResultat, etatLabo, lireProgression, ecrireProgression, noterJour, noterOuverture } from './progression.js'
+import { getSubject } from '../data/index.js'
 import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour } from './xp.js'
 
 const Escalier = lazy(() => import('./modules/Escalier.jsx'))
@@ -59,6 +61,7 @@ function LaboOuvert({ labo, onglet }) {
   const compte = state.account?.id || 'invite'
   const generateur = getGenerateur(labo.generateur)
   const titres = titresPour(labo.matiere)
+  const matiere = getSubject(labo.matiere)
 
   const [etat, setEtat] = useState(() => lireLabo(compte))
   const etatRef = useRef(etat)
@@ -100,10 +103,11 @@ function LaboOuvert({ labo, onglet }) {
     if (!(gain > 0)) return
     const r = gagnerXp(etatRef.current, gain, titres)
     garder(r.etat)
+    try { ecrireProgression(compte, noterJour(lireProgression(compte))) } catch { /* la série est secondaire */ }
     try { addXp(gain) } catch { /* l'XP du site est secondaire */ }
     toast(`+${gain} XP${motif ? ` · ${motif}` : ''}`)
     if (r.nouveauTitre) toast(`Nouveau titre : ${r.nouveauTitre}`, 'niveau')
-  }, [addXp, garder, toast, titres])
+  }, [addXp, compte, garder, toast, titres])
 
   const badge = useCallback((badgeId) => {
     const r = debloquerBadge(etatRef.current, badgeId)
@@ -119,9 +123,19 @@ function LaboOuvert({ labo, onglet }) {
     return r.record
   }, [garder])
 
+  // Résultat d'un module (score en %) : progression propre au Labo (modules faits, meilleurs scores, chapitre maîtrisé, série).
+  const resultat = useCallback((module, score) => {
+    const avant = lireProgression(compte)
+    const apres = ecrireProgression(compte, enregistrerResultat(avant, labo.id, module, score))
+    if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast('Chapitre maîtrisé !', 'niveau')
+  }, [compte, labo, toast])
+
+  // Dernier Labo ouvert (bouton « Reprendre » de l'espace Labo).
+  useEffect(() => { try { ecrireProgression(compte, noterOuverture(lireProgression(compte), labo, adresseLabo(labo))) } catch { /* reprise secondaire */ } }, [compte, labo])
+
   const contexte = useMemo(() => ({
-    labo, generateur, donnees, entreprise, nouvelleEntreprise, memoire, etat, gagner, badge, meilleur, toast,
-  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, toast])
+    labo, generateur, donnees, entreprise, nouvelleEntreprise, memoire, etat, gagner, badge, meilleur, resultat, toast,
+  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast])
 
   const titre = titreDe(etat.xp, titres)
   const onglets = ongletsDisponibles(labo, donnees, entreprise)
@@ -155,7 +169,13 @@ function LaboOuvert({ labo, onglet }) {
   return (
     <div className="labo space-y-4" data-labo data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
       <header className="card p-4">
-        <p className="labo-kicker">Labo d’exercices</p>
+        <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
+          <ol className="labo-fil">
+            <li><Link to="/labo">🧪 Labo</Link></li>
+            {matiere && <li><Link to={`/labo/m/${labo.matiere}`}>{matiere.short || matiere.name}</Link></li>}
+            <li aria-current="page">{labo.chapitre}</li>
+          </ol>
+        </nav>
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{labo.emoji} </span>{labo.titre}</h1>
         <div className="mt-3" data-labo-niveau>
           <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>

@@ -217,6 +217,7 @@ export default {
   "myNotesHint": "Automatisch gespeichert und mit deinen Geräten synchronisiert.",
   "sportBacTitle": "Sport im Abitur",
   "scrollMode": "Scroll",
+  "laboTab": "Labor",
   "methodoTitle": "Testmethode",
   "methodoSub": "Das zu befolgende Verfahren und ein Beispiel für jede Art von Test.",
   "importPhoto": "Importiere ein Foto",

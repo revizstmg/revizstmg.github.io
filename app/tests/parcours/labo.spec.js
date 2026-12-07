@@ -62,9 +62,10 @@ test('adresses : onglet inconnu ou Labo inconnu', async ({ page }) => {
   await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
   await page.goto('./#/labo/inconnu')
   await expect(page.locator('[data-labo]')).toHaveCount(0)
+  // /labo est l'accueil de l'espace Labo (plus une redirection vers le Labo de Gestion-Finance).
   await page.goto('./#/labo')
-  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
-  await expect(page.locator('[data-labo]')).toBeVisible()
+  await expect(page.locator('[data-labo-espace]')).toBeVisible()
+  await expect(page.locator('[data-labo]')).toHaveCount(0)
 })
 
 for (const theme of ['light', 'dark']) {
@@ -420,7 +421,7 @@ test('XP : gardé par compte après rechargement et ajouté à l’XP du site', 
   expect(await xpAffiche(page)).toBe(2)
   await expect.poll(async () => (await etat(page)).xp).toBeGreaterThanOrEqual(2)
   const cle = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('stmg_labo')))
-  expect(cle).toEqual(['stmg_labo_v1'])
+  expect([...cle].sort()).toEqual(['stmg_labo_prog_v1', 'stmg_labo_v1']) // XP du Labo et progression du Labo, par compte
   await page.reload(); await attendreAccueil(page)
   expect(await xpAffiche(page)).toBe(2)
   expect(erreurs).toEqual([])

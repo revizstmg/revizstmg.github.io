@@ -12,6 +12,8 @@ Il existe deux sortes de Labos, servis par le même moteur (`app/src/labo/Labo.j
 | Entrée | registre `app/src/labo/registre/<matière>.js` | aucune (calculé) |
 | Carte | chapitre (onglet Exercices) et page du thème (onglet Outils) | chapitre (onglet Exercices), seulement si le chapitre n'a pas de Labo riche |
 
+Les Labos ont **leur propre espace** dans le site (§10) : `/labo` (accueil), `/labo/m/<matière>` (chapitres), avec une progression à eux. On y entre sans passer par un cours.
+
 Règle d'or : **n'inventer aucune notion**. Tout doit correspondre au cours du site et au programme officiel de STMG. Les agents de contenu ne touchent ni à `app/content/`, ni aux fichiers des autres matières.
 
 ## 1. Où écrire (un agent = les fichiers de sa matière)
@@ -308,7 +310,43 @@ Règles (test `tests/chapitres-programme.test.js`) : chaque section du thème es
 - [ ] Aucun tiret long ; phrases courtes ; tutoiement.
 - [ ] Tests ci-dessus verts ; parcours Playwright ajouté ; PR ouverte (ne pas fusionner).
 
-## 10. Gestion-Finance : onze Labos, un par chapitre du programme
+## 10. L'espace Labo (`/labo`)
+
+Réservé aux abonnés comme tout le préfixe `/labo`. Un compte gratuit voit l'écran « Réservé aux abonnés ».
+
+| Adresse | Page | Fichier |
+|---|---|---|
+| `/labo` | accueil : titre et XP du Labo, série de jours, chapitres maîtrisés, badges, « Reprendre » (dernier Labo ouvert), « Choisis ta matière » | `app/src/labo/LaboEspace.jsx` |
+| `/labo/m/<matière>` | les chapitres de la matière : titre, « ⭐ riche » si Labo riche, état (pas commencé, en cours, maîtrisé) et une barre | `LaboMatiere` dans le même fichier |
+| `/labo/<id>/<onglet>` et `/labo/auto/<thème>/<n°>/<onglet>` | un Labo (inchangé) ; son fil d'Ariane est `Labo > Matière > Chapitre` | `Labo.jsx`, `LaboAuto.jsx` |
+
+- Matières proposées : celles de la filière de l'élève, sans langues ni EPS (`matiereDuLabo`, `espace.js`). Une matière inconnue ou sans Labo : page introuvable. `/labo/m` seul renvoie à `/labo`. La route statique `/labo/m/…` l'emporte sur `/labo/:id/:onglet` ; n'appelez donc jamais un Labo `m`.
+- Les lignes d'une matière (`plan()` dans `espace.js`) : une ligne par Labo. Le Labo riche couvre toutes ses sections (une seule ligne) ; les autres sections ont la ligne de leur Labo léger. Les lignes sont rangées par chapitre du programme (`chapitresProgramme/<m>.js`) quand la matière en déclare, sinon par thème. Un Labo riche ajouté au registre apparaît donc seul dans l'espace, sans autre branchement.
+- Chargement : le contenu de la matière se charge à la demande (page matière : `<Contenu>` ; accueil : les matières se chargent l'une après l'autre, les nombres arrivent ensuite).
+- Menu (« Apprendre »), carte discrète de l'accueil du site (cachée aux enseignants) et onglet « Labo » de la barre du bas (`navTabs.js`, clé `labo`) : l'onglet n'est pas dans les onglets par défaut, on l'active dans Menu > Choisir mes onglets.
+
+### 10.1 Progression propre au Labo (`app/src/labo/progression.js`)
+
+Clé `stmg_labo_prog_v1` du stockage local, un objet par compte (try/catch partout, copie en mémoire si le stockage est bloqué). L'XP et les titres restent dans `stmg_labo_v1` (`xp.js`) et alimentent toujours l'XP du site. L'accueil du Labo utilise les titres généraux (Débutant … Maître du Labo).
+
+Par Labo : pour chaque module joué, le **meilleur score** (en %) et le nombre de parties. Chaque module appelle `resultat(module, score)` du contexte du moteur (`useLabo()`) à la fin d'une partie : QCM (score), vrai/faux (bonnes réponses sur réponses données, si au moins 8 réponses ou toutes les phrases), classer (par exercice vérifié), cas (étapes réussies), calcul (lignes réussies sans solution, quand l'entreprise est bouclée), flashcards (paquet terminé : 100), + ou − (formule parfaite : 100), escalier (une barre touchée : 100).
+
+**Règle de maîtrise d'un chapitre (Labo)**, seuil 80 % (`SEUIL_MAITRISE`) :
+1. s'il y a un QCM : meilleur QCM ≥ 80 % ;
+2. s'il y a du vrai/faux : meilleure manche ≥ 80 % ;
+3. s'il y a du classer, un cas ou un calcul guidé : au moins un de ces modules à ≥ 80 % ;
+4. s'il n'y a aucun de ces modules (flashcards, + ou −, escalier seulement) : avoir fait un module.
+
+Tous les critères qui existent pour ce Labo doivent être remplis. État : « pas commencé » (aucun module joué), « en cours », « maîtrisé » ; la barre montre la part des critères remplis. Un mauvais essai ne retire rien (meilleur score gardé). Le moteur affiche « Chapitre maîtrisé ! » au moment où le dernier critère est rempli.
+
+Série : nombre de jours d'affilée avec une activité dans le Labo (un résultat ou de l'XP gagnée), jusqu'à aujourd'hui ou hier (la série n'est pas perdue avant la fin de la journée). Badges de l'espace (calculés, rien à stocker) : premier chapitre maîtrisé, cinq chapitres, série de 3 jours, série de 7 jours.
+
+Pour un nouveau module : appelez `resultat('<module>', pourcentage)` ; si son nom est un `module` de `ONGLETS`, ajoutez-le à `criteres()` (`progression.js`) au bon groupe.
+
+Tests : `tests/labo-progression.test.js` (règles de maîtrise, série, stockage bloqué, plan d'une matière) ; parcours `tests/parcours/labo-espace.spec.js` (accès gratuit, accueil > matière > chapitre > Labo léger, reprise, menu et onglet du bas, 360 px clair et sombre, clavier, axe).
+
+## 11. Gestion-Finance : onze Labos, un par chapitre du programme
 
 `app/src/labo/registre/gestion-finance.js` déclare un Labo riche par chapitre de `chapitresProgramme/gestion-finance.js` (thèmes gf-t1, gf-t2, gf-t3) : règles comptables, TVA, facture et paie, immobilisations et inventaire, système d'information, FRNG et BFR, SIG, CAF et ratios, financement et solvabilité, seuil de rentabilité, coûts et décision, budgets et investissement. Chaque section du chapitre est couverte par des éléments portant `section`. Niveaux visés : au moins 24 flashcards, 30 QCM, 30 vrai/faux, 3 jeux « classer » de 10 éléments ou plus, 4 cas, des « + ou − », et un module `calcul` de 6 à 15 lignes dont l'énoncé change de scénario d'une partie à l'autre (variantes dans `generateurs/gestion-finance.js`).
 Les QCM sont tirés dix par dix parmi tous ceux du Labo : rien à régler. Tests : `tests/labo-contenu.test.js` (qualité du contenu), `tests/labo-gf.test.js` (réponses des générateurs recalculées sur 200 tirages), `tests/parcours/labo-gf.spec.js` (un parcours par thème, 360 px, axe).
+

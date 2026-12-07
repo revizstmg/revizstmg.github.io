@@ -4,9 +4,10 @@ import { useLabo } from '../contexte.js'
 import { fmtEuro } from '../saisie.js'
 
 export default function Escalier() {
-  const { entreprise, nouvelleEntreprise } = useLabo()
+  const { entreprise, nouvelleEntreprise, resultat } = useLabo()
   const [choix, setChoix] = useState(null)
   useEffect(() => { setChoix(null) }, [entreprise.seq])
+  useEffect(() => { if (choix) resultat('escalier', 100) }, [choix]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const barres = entreprise.escalier
   const caf = entreprise.caf

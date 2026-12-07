@@ -21,7 +21,7 @@ export default function CalculGuide() {
 }
 
 function Calcul({ stock }) {
-  const { entreprise, nouvelleEntreprise, gagner, badge } = useLabo()
+  const { entreprise, nouvelleEntreprise, gagner, badge, resultat } = useLabo()
   const [saisies, setSaisies] = useState(stock.saisies)
   const [etats, setEtats] = useState(stock.etats) // id → { fini: 'juste' | 'solution', erreurs, indice, message, ton }
   useEffect(() => { stock.saisies = saisies; stock.etats = etats }, [saisies, etats, stock])
@@ -58,6 +58,7 @@ function Calcul({ stock }) {
   useEffect(() => {
     if (!tout || stock.bouclee) return
     stock.bouclee = true
+    resultat('calcul', (lignes.filter((l) => etats[l.id]?.fini === 'juste').length / lignes.length) * 100)
     gagner(XP_ENTREPRISE, 'entreprise bouclée')
     if (lignes.every((l) => etats[l.id]?.fini === 'juste' && !etats[l.id]?.indice)) badge('entreprise-sans-indice')
   }, [tout]) // eslint-disable-line react-hooks/exhaustive-deps
