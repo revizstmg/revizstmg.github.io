@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useFenetreClavier } from './clavier.js'
 import { useInstall } from '../pwa.js'
 import { useStore } from '../store.jsx'
@@ -202,6 +203,8 @@ export function InstallBanner() {
   const t = useT()
   const { state } = useStore()
   const { standalone, mobile } = useInstall()
+  const { pathname } = useLocation()
+  const surAccueil = pathname === '/' || pathname === '/accueil' // ailleurs, la bannière masquerait les boutons de la page
   const [dismissed, setDismissed] = useState(() => {
     try { return localStorage.getItem(DISMISS_KEY) === '1' } catch { return false }
   })
@@ -209,7 +212,7 @@ export function InstallBanner() {
 
   const signedIn = !!state.profile?.firstName
   // Une fenêtre automatique par visite : l'information sur les cookies passe d'abord.
-  const show = useFenetreAutomatique('installer', signedIn && mobile && !standalone && !dismissed)
+  const show = useFenetreAutomatique('installer', signedIn && mobile && !standalone && !dismissed && surAccueil)
 
   const close = () => {
     try { localStorage.setItem(DISMISS_KEY, '1') } catch { /* */ }

@@ -50,7 +50,7 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
       expect(labo.matiere, nom).toBe(theme.subjectId)
       expect(labo.sections, nom).toEqual([ch.idx])
       expect(labo.modules.length, nom).toBeGreaterThan(0)
-      expect(labo.titre, nom).toContain(ch.title)
+      expect(labo.titre, nom).toContain(String(ch.title).replace(/^(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})[\u200d\ufe0f\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}]*\s*)+/u, ''))
       expect(labo.cours[0].idx, nom).toBe(ch.idx)
       expect(adresseLabo(labo, 'qcm'), nom).toBe(`/labo/auto/${theme.id}/${ch.idx}/qcm`)
       expect(adresseCours(labo, ch.idx), nom).toBe(`/subject/${theme.subjectId}/theme/${theme.id}/chapter/${ch.idx}`)

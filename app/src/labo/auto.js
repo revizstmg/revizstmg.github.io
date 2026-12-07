@@ -133,7 +133,7 @@ export function laboAuto(themeId, idx) {
   const labo = modules.length === 0 ? null : {
     id: donnees.id,
     auto: true,
-    titre: `Labo du chapitre : ${chapitre.title}`,
+    titre: `Labo du chapitre : ${String(chapitre.title || '').replace(/^(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})[\u200d\ufe0f\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}]*\s*)+/u, '')}`,
     emoji: '🧪',
     resume: `${modules.map((m) => NOMS[m]).join(', ').replace(/^./, (c) => c.toUpperCase())} tirés de ce chapitre.`,
     matiere: theme.subjectId,

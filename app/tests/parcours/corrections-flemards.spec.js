@@ -50,3 +50,23 @@ test('inscription : le bouton Suivant grisé explique ce qui manque', async ({ p
     await expect(aide.first()).toBeVisible()
   }
 })
+
+// Corrections issues des deux vérificateurs (décembre 2026).
+test('chapitre de gestion-finance : numérotation du programme et pas d’onglet Définitions vide', async ({ page }) => {
+  await preparer(page, etatEleve())
+  await page.addInitScript(() => { try { localStorage.setItem('stmg_cookies_info', '1') } catch { /* rien */ } })
+  await page.goto('./#/subject/gestion-finance/theme/gf-t2/chapter/10')
+  await expect(page.locator('.chapter-kicker')).toContainText(/Chapitre 2 · \d+\/9/)
+  // un chapitre sans définition propre n'affiche pas l'onglet Définitions
+  await page.goto('./#/subject/gestion-finance/theme/gf-t2/chapter/4')
+  await expect(page.getByRole('button', { name: /Définitions/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Exercices/ })).toBeVisible()
+})
+
+test('la bannière d’installation ne masque plus les pages : elle reste sur l’accueil', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await preparer(page, etatEleve())
+  await page.addInitScript(() => { try { localStorage.setItem('stmg_cookies_info', '1') } catch { /* rien */ } })
+  await page.goto('./#/subject/gestion-finance/theme/gf-t2/chapter/4')
+  await expect(page.locator('.mobile-install-banner')).toHaveCount(0)
+})
