@@ -26,8 +26,9 @@ describe('registre des Labos : un fichier par matière', () => {
   it('les générateurs ont les mêmes fichiers par matière que le registre', () => {
     expect(Object.keys(GENERATEURS_PAR_MATIERE).sort()).toEqual(Object.keys(PAR_MATIERE).sort())
   })
-  it('seul Gestion-Finance a un Labo riche pour l’instant, et aucun Labo de test n’est en production', () => {
-    expect(ENTREES.map((e) => e.id)).toEqual(['gf-sig-caf'])
+  it('seul Gestion-Finance a des Labos riches pour l’instant (un par chapitre du programme), et aucun Labo de test n’est en production', () => {
+    expect(ENTREES.every((e) => e.matiere === 'gestion-finance')).toBe(true)
+    expect(ENTREES).toHaveLength(11)
     expect(getLabo(ENTREE_TEST.id)).toBeNull()
   })
 })

@@ -19,8 +19,8 @@ export default {
     { titre: 'Financer l’entreprise et rester solvable', sections: [13, 14] },
   ],
   'gf-t3': [
-    { titre: 'Charges, marges et seuil de rentabilité', sections: [1, 3, 0, 4, 5, 2, 16, 17] },
-    { titre: 'Coûts et aide à la décision', sections: [6, 8, 9, 10, 11, 7, 18, 15] },
+    { titre: 'Charges, marges et seuil de rentabilité', sections: [1, 3, 0, 4, 5, 2, 7, 16, 17] },
+    { titre: 'Coûts et aide à la décision', sections: [6, 8, 9, 10, 11, 18, 15] },
     { titre: 'Prévoir et contrôler : budgets, écarts et investissements', sections: [12, 13, 14] },
   ],
 }

@@ -129,13 +129,23 @@ describe('Labo : plan d’une matière', () => {
     const lignes = lignesDuPlan(themes)
     expect(new Set(lignes.map((l) => l.cle)).size).toBe(lignes.length)
     const riche = lignes.filter((l) => l.riche)
-    expect(riche.map((l) => l.cle)).toEqual(['gf-sig-caf'])
+    expect(riche.map((l) => l.cle).sort()).toEqual(['gf-budgets-investissement', 'gf-compta-regles', 'gf-couts-decision', 'gf-equilibre', 'gf-facture-paie', 'gf-financement-solvabilite', 'gf-immos-inventaire', 'gf-seuil-rentabilite', 'gf-si', 'gf-sig-caf', 'gf-tva'])
     expect(themes.find((t) => t.themeId === 'gf-t2').groupes.some((g) => g.titre && g.lignes.some((l) => l.cle === 'gf-sig-caf'))).toBe(true)
     // les sections couvertes par le Labo riche n'ont pas de ligne « légère » en plus
     expect(lignes.some((l) => l.cle === 'auto-gf-t2-8')).toBe(false)
     expect(bilanMatiere(lignes, vide)).toEqual({ total: lignes.length, maitrises: 0, commences: 0 })
     const p = fait(vide, 'gf-sig-caf', 'qcm', 100)
     expect(bilanMatiere(lignes, p).commences).toBe(1)
+  })
+  it('la règle de maîtrise s’applique aux onze Labos riches de Gestion-Finance, quels que soient leurs modules', () => {
+    for (const l of lignesDuPlan(plan('gestion-finance')).filter((x) => x.riche)) {
+      const mods = l.labo.modules
+      expect(criteres(mods).length, l.cle).toBeGreaterThan(0)
+      let p = vide
+      for (const m of mods) p = enregistrerResultat(p, l.cle, m, 100)
+      expect(etatLabo(vide, l.cle, mods).etat, l.cle).toBe('pas-commence')
+      expect(etatLabo(p, l.cle, mods).etat, l.cle).toBe('maitrise')
+    }
   })
   it('une matière sans programme déclaré (droit) range les Labos légers par thème', async () => {
     await chargerMatiere('droit')

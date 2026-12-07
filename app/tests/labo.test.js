@@ -290,14 +290,14 @@ describe('Labo : XP, titres et badges', () => {
 })
 
 describe('Labo : registre', () => {
-  it('le Labo SIG/CAF est relié aux sections 8, 9, 10, 15 et 17 de gf-t2', () => {
+  it('le Labo SIG/CAF est relié à toutes les sections de son chapitre (8, 9, 10, 15, 17, 6, 11, 12, 18) de gf-t2', () => {
     const l = getLabo('gf-sig-caf')
     expect(l.theme).toBe('gf-t2')
     expect(l.matiere).toBe('gestion-finance')
-    for (const idx of [8, 9, 10, 15, 17]) expect(laboDuChapitre('gf-t2', idx)?.id).toBe('gf-sig-caf')
-    for (const idx of [0, 1, 6, 11, 18]) expect(laboDuChapitre('gf-t2', idx)).toBeNull()
-    expect(laboDuChapitre('gf-t1', 8)).toBeNull()
-    expect(labosDuTheme('gf-t2')).toHaveLength(1)
+    for (const idx of [8, 9, 10, 15, 17, 6, 11, 12, 18]) expect(laboDuChapitre('gf-t2', idx)?.id).toBe('gf-sig-caf')
+    for (const idx of [0, 1, 13, 14]) expect(laboDuChapitre('gf-t2', idx)?.id).not.toBe('gf-sig-caf')
+    expect(laboDuChapitre('gf-t1', 8)?.id).toBe('gf-compta-regles')
+    expect(labosDuTheme('gf-t2')).toHaveLength(3)
     expect(labosDuTheme('autre')).toHaveLength(0)
     expect(adresseCours(l, l.cours[0].idx)).toBe('/subject/gestion-finance/theme/gf-t2/chapter/8')
     expect(l.cours.map((c) => c.idx)).toEqual([8, 10, 18])
@@ -305,7 +305,7 @@ describe('Labo : registre', () => {
   it('chaque Labo qui nomme un générateur en a un, et le moteur connaît huit onglets', () => {
     for (const l of Object.values(LABOS)) if (l.generateur) expect(GENERATEURS[l.generateur]).toBeTruthy()
     expect(ONGLETS.map((o) => o.id)).toEqual(['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul'])
-    // Gestion-Finance déclare ses six modules d'origine, dans l'ordre d'origine
-    expect(getLabo('gf-sig-caf').modules).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'calcul'])
+    // Le Labo SIG/CAF déclare ses huit modules, dans l'ordre des onglets
+    expect(getLabo('gf-sig-caf').modules).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'])
   })
 })
