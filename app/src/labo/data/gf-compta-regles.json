@@ -6,163 +6,190 @@
       "id": "f1",
       "recto": "Quel est l'objectif de la comptabilité ?",
       "verso": "Donner une image fidèle du patrimoine et du résultat de l'entreprise, utile en interne (décider, piloter) et en externe (impôts, banques, associés).",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Que fixe le Plan comptable général (PCG) ?",
       "verso": "La liste des comptes, numérotés par classes de 1 à 7, et les règles d'enregistrement. Il rend les comptabilités comparables.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "Que contiennent les classes 1, 2, 4, 5, 6 et 7 du PCG ?",
       "verso": "1 : capitaux. 2 : immobilisations. 4 : tiers (clients, fournisseurs, État). 5 : comptes financiers (banque, caisse). 6 : charges. 7 : produits.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Qu'est-ce que la partie double ?",
       "verso": "Chaque opération est notée au débit d'un compte et au crédit d'un autre, pour le même montant : le total des débits égale le total des crédits.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "f5",
       "recto": "Où inscrit-on l'augmentation d'un compte d'actif ? Et celle d'un compte de passif ou de produit ?",
       "verso": "Actif : au débit. Passif ou produit : au crédit.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Quels sont les six principes comptables ?",
       "verso": "Prudence, coût historique, indépendance des exercices, continuité d'exploitation, permanence des méthodes, non-compensation.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Que dit le principe de prudence ?",
       "verso": "On anticipe les pertes probables, jamais les gains qui ne sont pas encore réalisés.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Quel est l'ordre de la chaîne comptable ?",
       "verso": "Pièce justificative, journal, grand livre, balance, documents de synthèse (bilan et compte de résultat).",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "À quoi sert la balance ?",
       "verso": "À contrôler : total des débits = total des crédits, et total des soldes débiteurs = total des soldes créditeurs. Sinon, il y a une erreur à corriger.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "Quelle différence entre le bilan et le compte de résultat ?",
       "verso": "Le bilan est une photographie du patrimoine à une date (actif = passif). Le compte de résultat est un film de l'activité sur l'année (produits − charges).",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Comment calcule-t-on le résultat de l'exercice, et où le retrouve-t-on au bilan ?",
       "verso": "Résultat = total des produits − total des charges. Il se reporte au passif, dans les capitaux propres.",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "f12",
       "recto": "Que contient la classe 3 du plan comptable ?",
       "verso": "Les stocks, par exemple 37 Stocks de marchandises.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Quels comptes de la classe 4 faut-il connaître ?",
       "verso": "401 Fournisseurs, 411 Clients et les comptes de l’État (famille 44, dont la TVA).",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Quels comptes de la classe 5 faut-il connaître ?",
       "verso": "512 Banque et 53 Caisse : ce sont les comptes financiers.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f15",
       "recto": "Donne des exemples de comptes des classes 1 et 2.",
       "verso": "Classe 1 : 101 Capital, 164 Emprunts. Classe 2 : 213 Constructions, 215 Matériel.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f16",
       "recto": "Donne des exemples de comptes des classes 6 et 7.",
       "verso": "Classe 6 (charges) : 607 Achats de marchandises, 641 Salaires. Classe 7 (produits) : 707 Ventes de marchandises.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f17",
       "recto": "Que comporte chaque écriture du journal ?",
       "verso": "Une date, les comptes débités puis crédités, les montants et un libellé qui explique l’opération.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f18",
       "recto": "Quelles sont les quatre étapes pour écrire une opération au journal ?",
       "verso": "1) Identifier les comptes. 2) Les classer (actif, passif, charge, produit). 3) Placer chaque montant au débit ou au crédit. 4) Vérifier que débit = crédit.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "Comment enregistre-t-on une vente de 1 000 € HT (TVA 20 %) à crédit ?",
       "verso": "Débit 411 Clients 1 200 ; crédit 707 Ventes 1 000 et 44571 TVA collectée 200.",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "f20",
       "recto": "Comment enregistre-t-on un achat de 500 € HT (TVA 20 %) à crédit ?",
       "verso": "Débit 607 Achats 500 et 44566 TVA déductible 100 ; crédit 401 Fournisseurs 600.",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "f21",
       "recto": "Que dit le principe du coût historique ?",
       "verso": "Un bien est inscrit à sa valeur d’achat, même si son prix de marché change ensuite.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "f22",
       "recto": "Que dit le principe d’indépendance des exercices ?",
       "verso": "Chaque charge et chaque produit est rattaché à l’exercice qui le concerne, même si le paiement a lieu plus tard.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "f23",
       "recto": "Que dit le principe de continuité d’exploitation ?",
       "verso": "On suppose que l’activité va se poursuivre : les biens sont évalués comme des outils de travail, pas à leur prix de liquidation.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "f24",
       "recto": "Que dit le principe de non-compensation ?",
       "verso": "Il est interdit de compenser une dette avec une créance : chacune apparaît pour son montant.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "f25",
       "recto": "Que décrivent l’actif et le passif du bilan ?",
       "verso": "L’actif décrit les emplois (ce que l’entreprise possède et utilise). Le passif décrit les ressources (d’où vient l’argent).",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f26",
       "recto": "Quelle méthode suivre pour répondre à une question de gestion au bac ?",
       "verso": "1) Repérer ce qu’on demande. 2) Extraire les données. 3) Poser la formule et calculer avec l’unité. 4) Interpréter. 5) Proposer une décision.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "f27",
       "recto": "Quelles erreurs font perdre des points dans un calcul de résultat ?",
       "verso": "Oublier l’unité, confondre HT et TTC, oublier une charge dans le total ou ne pas commenter le résultat.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     }
   ],
   "qcm": [
@@ -179,7 +206,14 @@
       "indice": "Le client doit 1 200 € : c'est une créance, donc un actif.",
       "explication": "Le client nous doit 1 200 € (débit). Ce montant se décompose en produit (1 000, crédit) et dette de TVA (200, crédit) : 1 200 = 1 000 + 200.",
       "notion": "Écriture d'une vente",
-      "section": 6
+      "section": 6,
+      "retours": [
+        "",
+        "Sens inversé : ici on débiterait les produits et on créditerait le client, ce qui annulerait la vente.",
+        "Cette écriture oublie la TVA collectée (200 €) : le client doit le TTC, soit 1 200 €.",
+        "La vente est à crédit : le client n'a pas encore payé, donc la banque n'est pas concernée."
+      ],
+      "niveau": 2
     },
     {
       "id": "q2",
@@ -194,7 +228,8 @@
       "indice": "Pense à « 607 Achats » ou « 641 Salaires ».",
       "explication": "La classe 6 regroupe les charges (607 Achats, 641 Salaires). La classe 7 regroupe les produits.",
       "notion": "Classes du PCG",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "q3",
@@ -209,7 +244,14 @@
       "indice": "Le bien est enregistré à sa valeur d'achat, pas à sa valeur de marché.",
       "explication": "Le principe du coût historique inscrit un bien à sa valeur d'achat, même si le prix de marché change ensuite.",
       "notion": "Coût historique",
-      "section": 19
+      "section": 19,
+      "retours": [
+        "La prudence concerne les pertes probables, pas la valeur d'inscription d'un bien.",
+        "",
+        "La permanence des méthodes impose de garder les mêmes méthodes d'une année à l'autre.",
+        "La non-compensation interdit de compenser une dette avec une créance."
+      ],
+      "niveau": 2
     },
     {
       "id": "q4",
@@ -218,13 +260,20 @@
         "Le coût historique",
         "La continuité d'exploitation",
         "La prudence",
-        "L'indépendance des exercices"
+        "La non-compensation"
       ],
       "bonne": 2,
       "indice": "On anticipe une perte, mais on n'anticiperait jamais un gain.",
       "explication": "La prudence impose d'enregistrer une perte probable sans attendre qu'elle soit certaine.",
       "notion": "Prudence",
-      "section": 19
+      "section": 19,
+      "retours": [
+        "Le coût historique concerne la valeur d'inscription d'un bien (son prix d'achat).",
+        "La continuité d'exploitation suppose que l'activité se poursuit : elle ne concerne pas une perte probable sur un client.",
+        "",
+        "La non-compensation interdit de compenser une dette avec une créance."
+      ],
+      "niveau": 3
     },
     {
       "id": "q5",
@@ -239,7 +288,14 @@
       "indice": "Chaque exercice ne supporte que les charges qui le concernent.",
       "explication": "L'indépendance des exercices rattache chaque charge à l'exercice concerné, même si le paiement a lieu plus tard.",
       "notion": "Indépendance des exercices",
-      "section": 19
+      "section": 19,
+      "retours": [
+        "",
+        "Le paiement en janvier ne change pas l'exercice que la charge concerne.",
+        "La facture de décembre concerne entièrement décembre : on ne la partage pas.",
+        "Toute charge est rattachée à un exercice : elle ne peut pas être ignorée."
+      ],
+      "niveau": 3
     },
     {
       "id": "q6",
@@ -254,22 +310,36 @@
       "indice": "Un bénéfice enrichit l'entreprise, une perte l'appauvrit.",
       "explication": "Le résultat du compte de résultat se reporte au passif du bilan, dans les capitaux propres.",
       "notion": "Lien bilan et compte de résultat",
-      "section": 8
+      "section": 8,
+      "retours": [
+        "L'actif immobilisé regroupe les biens durables, pas le résultat.",
+        "",
+        "La trésorerie, c'est la banque et la caisse.",
+        "Les dettes d'exploitation sont dues aux fournisseurs ou à l'État : le résultat est une ressource propre."
+      ],
+      "niveau": 1
     },
     {
       "id": "q7",
-      "question": "Une entreprise a 480 000 € de produits et 390 000 € de charges. Quel est son résultat ?",
+      "question": "Une entreprise a 350 000 € de produits et 280 000 € de charges. Quel est son résultat ?",
       "choix": [
-        "Une perte de 90 000 €",
-        "Un bénéfice de 870 000 €",
-        "Un bénéfice de 90 000 €",
-        "Une perte de 390 000 €"
+        "Une perte de 70 000 €",
+        "Un bénéfice de 630 000 €",
+        "Un bénéfice de 70 000 €",
+        "Une perte de 280 000 €"
       ],
       "bonne": 2,
       "indice": "Résultat = produits − charges.",
-      "explication": "480 000 − 390 000 = 90 000 € : les produits dépassent les charges, c'est un bénéfice.",
+      "explication": "350 000 − 280 000 = 70 000 € : les produits dépassent les charges, c'est un bénéfice.",
       "notion": "Calcul du résultat",
-      "section": 9
+      "section": 9,
+      "retours": [
+        "Tu as inversé le sens : les produits dépassent les charges, c'est donc un bénéfice.",
+        "630 000 € additionne produits et charges au lieu de les soustraire.",
+        "",
+        "280 000 € est le total des charges, pas le résultat."
+      ],
+      "niveau": 2
     },
     {
       "id": "q8",
@@ -284,7 +354,8 @@
       "indice": "Tout part de la preuve de l'opération.",
       "explication": "La pièce justificative prouve l'opération, le journal l'enregistre par date, le grand livre la range par compte, la balance contrôle, puis viennent les documents de synthèse.",
       "notion": "Chaîne comptable",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "q9",
@@ -299,7 +370,8 @@
       "indice": "La balance est un outil de contrôle.",
       "explication": "Un déséquilibre signale une erreur : on la retrouve (grand livre, journal, pièce justificative) et on la corrige avant le bilan.",
       "notion": "Rôle de la balance",
-      "section": 18
+      "section": 18,
+      "niveau": 3
     },
     {
       "id": "q10",
@@ -314,7 +386,8 @@
       "indice": "L'actif décrit ce que l'entreprise possède et utilise (les emplois).",
       "explication": "Les stocks sont de l'actif circulant. Capital, emprunts et dettes sont des ressources, donc du passif.",
       "notion": "Actif et passif",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "q11",
@@ -329,7 +402,14 @@
       "indice": "La dette envers le fournisseur porte sur le prix TTC.",
       "explication": "500 + 100 de TVA = 600 €. Sinon les débits (500 + 100) ne seraient pas égaux aux crédits.",
       "notion": "Écriture d’achat",
-      "section": 6
+      "section": 6,
+      "retours": [
+        "500 € est le HT : la dette envers le fournisseur porte sur le TTC.",
+        "100 € est seulement la TVA déductible.",
+        "",
+        "400 € : la TVA s'ajoute au HT, elle ne s'en retire pas."
+      ],
+      "niveau": 2
     },
     {
       "id": "q12",
@@ -344,7 +424,14 @@
       "indice": "Un seul compte est débité : le client.",
       "explication": "On débite 411 Clients de 1 200 €. Les crédits (1 000 + 200) font aussi 1 200 €.",
       "notion": "Écriture de vente",
-      "section": 6
+      "section": 6,
+      "retours": [
+        "1 000 € est le HT : il manque la TVA.",
+        "",
+        "200 € est seulement la TVA collectée.",
+        "2 400 € double le total : débits et crédits font chacun 1 200 €."
+      ],
+      "niveau": 2
     },
     {
       "id": "q13",
@@ -359,7 +446,8 @@
       "indice": "C’est une créance, classe 4.",
       "explication": "Le compte 411 Clients enregistre les créances sur les clients.",
       "notion": "Comptes de tiers",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "q14",
@@ -374,7 +462,8 @@
       "indice": "Pense à 512 et à 53.",
       "explication": "La classe 5 regroupe les comptes financiers : 512 Banque et 53 Caisse.",
       "notion": "Classes du PCG",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "q15",
@@ -389,7 +478,8 @@
       "indice": "Une machine est un bien durable.",
       "explication": "Le matériel est une immobilisation : classe 2.",
       "notion": "Classes du PCG",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "q16",
@@ -404,11 +494,12 @@
       "indice": "Le capital et les emprunts sont de même famille.",
       "explication": "La classe 1 regroupe les capitaux : 101 Capital et 164 Emprunts.",
       "notion": "Classes du PCG",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "q17",
-      "question": "L’entreprise paie 3 000 € de salaires. Quel compte débite-t-on, en face du compte 512 Banque ?",
+      "question": "L'entreprise enregistre 3 000 € de salaires. Quel compte est débité ?",
       "choix": [
         "707 Ventes",
         "641 Salaires",
@@ -417,9 +508,10 @@
       ],
       "bonne": 1,
       "indice": "Un salaire est une charge.",
-      "explication": "Les salaires sont une charge de classe 6 (641 Salaires), débitée ; la banque est créditée.",
+      "explication": "Les salaires sont une charge de classe 6 (641 Salaires) : le compte de charge est débité.",
       "notion": "Écriture de charge",
-      "section": 4
+      "section": 4,
+      "niveau": 2
     },
     {
       "id": "q18",
@@ -434,7 +526,8 @@
       "indice": "Les comptes doivent rester comparables d’une année à l’autre.",
       "explication": "La permanence des méthodes oblige à garder les mêmes méthodes pour que les comptes restent comparables.",
       "notion": "Principes comptables",
-      "section": 19
+      "section": 19,
+      "niveau": 3
     },
     {
       "id": "q19",
@@ -449,7 +542,8 @@
       "indice": "On suppose que l’entreprise va continuer.",
       "explication": "La continuité d’exploitation suppose que l’activité se poursuit.",
       "notion": "Principes comptables",
-      "section": 19
+      "section": 19,
+      "niveau": 3
     },
     {
       "id": "q20",
@@ -464,7 +558,14 @@
       "indice": "Chaque dette et chaque créance apparaît à part.",
       "explication": "Il est interdit de compenser une dette avec une créance : chacune figure pour son montant.",
       "notion": "Principes comptables",
-      "section": 19
+      "section": 19,
+      "retours": [
+        "La prudence concerne les pertes et gains probables, pas la compensation d'une dette et d'une créance.",
+        "",
+        "La permanence des méthodes concerne les méthodes d'évaluation, pas les montants affichés.",
+        "L'indépendance des exercices rattache les charges et produits à la bonne année."
+      ],
+      "niveau": 3
     },
     {
       "id": "q21",
@@ -479,7 +580,14 @@
       "indice": "On n’anticipe jamais un gain.",
       "explication": "La prudence interdit d’anticiper un gain non réalisé, alors qu’une perte probable est enregistrée tout de suite.",
       "notion": "Prudence",
-      "section": 19
+      "section": 19,
+      "retours": [
+        "La prudence interdit d'enregistrer un gain non réalisé.",
+        "",
+        "Aucune règle ne permet d'enregistrer la moitié d'un gain incertain.",
+        "Un gain ne s'ajoute pas au capital avant d'être réalisé."
+      ],
+      "niveau": 3
     },
     {
       "id": "q22",
@@ -494,7 +602,8 @@
       "indice": "Produits − charges.",
       "explication": "150 000 − 165 000 = −15 000 € : les charges dépassent les produits, c’est une perte.",
       "notion": "Résultat",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "q23",
@@ -509,7 +618,14 @@
       "indice": "N’oublie pas la dotation dans les charges.",
       "explication": "Charges = 80 000 + 45 000 + 12 000 + 8 000 = 145 000 €. Résultat = 200 000 − 145 000 = 55 000 €.",
       "notion": "Résultat",
-      "section": 9
+      "section": 9,
+      "retours": [
+        "67 000 € : tu as oublié les autres charges (12 000 €).",
+        "145 000 € est le total des charges, pas le résultat.",
+        "",
+        "120 000 € : tu n'as retiré que les achats consommés."
+      ],
+      "niveau": 2
     },
     {
       "id": "q24",
@@ -524,7 +640,14 @@
       "indice": "Le total du passif est toujours égal à celui de l’actif.",
       "explication": "Passif = actif = 250 000 €. Dettes d’exploitation = 250 000 − 120 000 − 70 000 = 60 000 €.",
       "notion": "Équilibre du bilan",
-      "section": 8
+      "section": 8,
+      "retours": [
+        "",
+        "190 000 € est la somme des capitaux propres et des dettes financières, sans les dettes d'exploitation.",
+        "130 000 € : tu as oublié de retirer les dettes financières.",
+        "250 000 € est le total du passif, pas une dette."
+      ],
+      "niveau": 2
     },
     {
       "id": "q25",
@@ -539,7 +662,8 @@
       "indice": "C’est le film de l’année.",
       "explication": "Le compte de résultat oppose les produits (classe 7) aux charges (classe 6).",
       "notion": "Documents de synthèse",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "q26",
@@ -554,7 +678,8 @@
       "indice": "Par exemple, tous les mouvements du compte Banque.",
       "explication": "Le grand livre regroupe les écritures compte par compte ; c’est le journal qui les classe par date.",
       "notion": "Chaîne comptable",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "q27",
@@ -569,7 +694,8 @@
       "indice": "Jour après jour.",
       "explication": "Le journal recense toutes les écritures dans l’ordre chronologique.",
       "notion": "Journal",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "q28",
@@ -584,7 +710,8 @@
       "indice": "C’est le garde-fou de la comptabilité.",
       "explication": "Le dernier réflexe de la méthode : vérifier l’équilibre débit = crédit.",
       "notion": "Partie double",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "q29",
@@ -599,7 +726,8 @@
       "indice": "C’est un outil de contrôle de l’équilibre.",
       "explication": "La balance liste tous les comptes : débits et crédits doivent s’égaler, ainsi que les soldes débiteurs et créditeurs.",
       "notion": "Chaîne comptable",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "q30",
@@ -614,7 +742,8 @@
       "indice": "Pense à la partie double.",
       "explication": "Toute opération est notée au débit d’un compte et au crédit d’un autre, pour le même montant.",
       "notion": "Partie double",
-      "section": 1
+      "section": 1,
+      "niveau": 3
     },
     {
       "id": "q31",
@@ -629,7 +758,8 @@
       "indice": "La comptabilité est normalisée.",
       "explication": "Le PCG fixe la liste des comptes et les règles d’enregistrement : c’est la condition de la comparabilité.",
       "notion": "Plan comptable",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "q32",
@@ -644,7 +774,8 @@
       "indice": "L’externe, ce sont les impôts, les banques, les associés.",
       "explication": "En externe, la comptabilité sert aux impôts, aux banques et aux associés.",
       "notion": "Rôle de la comptabilité",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "q33",
@@ -659,7 +790,14 @@
       "indice": "C’est une charge non décaissée.",
       "explication": "La dotation est une charge comptable sans paiement : le bénéfice en trésorerie est supérieur au résultat comptable.",
       "notion": "Résultat et trésorerie",
-      "section": 9
+      "section": 9,
+      "retours": [
+        "",
+        "Une dotation n'est pas un produit encaissé : c'est une charge.",
+        "La dotation ne touche pas au capital.",
+        "Une dotation n'est pas payée : aucune somme ne sort."
+      ],
+      "niveau": 3
     }
   ],
   "vraiFaux": [
@@ -668,217 +806,248 @@
       "texte": "Une opération est notée une seule fois dans le journal.",
       "vrai": false,
       "explication": "Avec la partie double, une opération est toujours notée deux fois : au débit d'un compte et au crédit d'un autre.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "Le total des débits est toujours égal au total des crédits.",
       "vrai": true,
       "explication": "C'est le garde-fou de la comptabilité : si ça ne tombe pas juste, il y a une erreur.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "Les classes 1 à 5 du PCG forment le bilan.",
       "vrai": true,
       "explication": "Capitaux, immobilisations, stocks, tiers et comptes financiers sont des éléments du bilan. Les classes 6 et 7 donnent le compte de résultat.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "Le bilan raconte l'activité de toute l'année.",
       "vrai": false,
       "explication": "Le bilan est une photographie à une date. C'est le compte de résultat qui raconte l'année.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Selon la prudence, on peut enregistrer un gain dès qu'il est probable.",
       "vrai": false,
       "explication": "La prudence anticipe les pertes probables, jamais les gains non réalisés.",
-      "section": 19
+      "section": 19,
+      "niveau": 3
     },
     {
       "id": "v6",
       "texte": "Sans pièce justificative, il n'y a pas d'écriture.",
       "vrai": true,
       "explication": "La pièce (facture, relevé, bulletin de paie) est la preuve de l'opération.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "Le grand livre enregistre les écritures dans l'ordre chronologique.",
       "vrai": false,
       "explication": "C'est le journal qui est chronologique. Le grand livre regroupe les écritures compte par compte.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v8",
       "texte": "La permanence des méthodes empêche de changer de règles chaque année pour embellir les comptes.",
       "vrai": true,
       "explication": "Garder les mêmes méthodes rend les comptes comparables d'une année à l'autre.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "v9",
       "texte": "Une entreprise peut compenser une dette et une créance et n'afficher que la différence au bilan.",
       "vrai": false,
       "explication": "Le principe de non-compensation impose de faire apparaître chaque dette et chaque créance pour son montant.",
-      "section": 19
+      "section": 19,
+      "niveau": 3
     },
     {
       "id": "v10",
       "texte": "Dans une vente, la TVA collectée est inscrite au débit.",
       "vrai": false,
       "explication": "La TVA collectée est une dette envers l'État : elle s'inscrit au crédit (compte 44571).",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "v11",
       "texte": "Résultat de l'exercice = total des produits − total des charges.",
       "vrai": true,
       "explication": "Un bénéfice si les produits dépassent les charges, une perte sinon.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "La comptabilité a pour but de donner une image fidèle du patrimoine et du résultat de l’entreprise.",
       "vrai": true,
       "explication": "C’est l’objectif de la comptabilité, utile en interne et en externe.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "v13",
       "texte": "Le Plan comptable général est facultatif : chaque entreprise choisit ses numéros de comptes.",
       "vrai": false,
       "explication": "Le PCG est un référentiel commun, ce qui rend les comptabilités comparables.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "Le compte 411 enregistre les dettes envers les fournisseurs.",
       "vrai": false,
       "explication": "Le 411 est le compte Clients. Les fournisseurs sont au 401.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "Les comptes de la classe 7 sont des comptes de produits.",
       "vrai": true,
       "explication": "Exemple : 707 Ventes de marchandises.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Dans la vente de 1 000 € HT à 20 %, on crédite 411 Clients de 1 200 €.",
       "vrai": false,
       "explication": "Le compte Clients est débité : c’est une créance. On crédite 707 et 44571.",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "v17",
       "texte": "Dans une vente de marchandises, le compte 707 Ventes est crédité.",
       "vrai": true,
       "explication": "Un produit qui augmente s’inscrit au crédit.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "Dans un achat de marchandises, la TVA déductible est portée au débit.",
       "vrai": true,
       "explication": "Elle est débitée au compte 44566 avec les achats.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v19",
       "texte": "Une écriture dont les débits dépassent un peu les crédits peut être validée si l’écart est faible.",
       "vrai": false,
       "explication": "Le total des débits est toujours égal au total des crédits, sans exception.",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "v20",
       "texte": "Chaque écriture du journal comporte une date, des comptes, des montants et un libellé.",
       "vrai": true,
       "explication": "Le libellé explique l’opération.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v21",
       "texte": "Selon le coût historique, un bien est inscrit à sa valeur d’achat.",
       "vrai": true,
       "explication": "Même si son prix de marché change ensuite.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "La prudence impose d’enregistrer tout de suite une perte probable.",
       "vrai": true,
       "explication": "On anticipe les pertes probables, jamais les gains non réalisés.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "L’indépendance des exercices rattache une charge à l’année où elle est payée.",
       "vrai": false,
       "explication": "Elle la rattache à l’exercice qui la concerne, même si le paiement a lieu plus tard.",
-      "section": 19
+      "section": 19,
+      "niveau": 3
     },
     {
       "id": "v24",
       "texte": "La continuité d’exploitation suppose que l’entreprise va poursuivre son activité.",
       "vrai": true,
       "explication": "Les biens sont alors évalués comme des outils de travail.",
-      "section": 19
+      "section": 19,
+      "niveau": 1
     },
     {
       "id": "v25",
       "texte": "La balance est établie avant la pièce justificative.",
       "vrai": false,
       "explication": "La chaîne va de la pièce justificative vers la balance puis les documents de synthèse.",
-      "section": 18
+      "section": 18,
+      "niveau": 3
     },
     {
       "id": "v26",
       "texte": "Une seule saisie dans un logiciel comptable alimente le journal, le grand livre et la balance.",
       "vrai": true,
       "explication": "C’est l’intérêt du logiciel ou du PGI : il automatise la chaîne et sécurise les contrôles.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v27",
       "texte": "Le bilan est établi à la clôture de l’exercice.",
       "vrai": true,
       "explication": "Avec le compte de résultat, il forme les documents de synthèse.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v28",
       "texte": "À l’actif du bilan figurent les ressources de l’entreprise.",
       "vrai": false,
       "explication": "L’actif décrit les emplois. Les ressources sont au passif.",
-      "section": 8
+      "section": 8,
+      "niveau": 3
     },
     {
       "id": "v29",
       "texte": "Les capitaux propres figurent au passif du bilan.",
       "vrai": true,
       "explication": "Capital et résultat sont des ressources de l’entreprise.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v30",
       "texte": "Si les produits dépassent les charges, l’entreprise réalise une perte.",
       "vrai": false,
       "explication": "Produits > charges : c’est un bénéfice.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v31",
       "texte": "Le résultat calculé au compte de résultat se retrouve au passif du bilan.",
       "vrai": true,
       "explication": "Il se reporte dans les capitaux propres : les deux documents sont liés.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     }
   ],
   "classer": [
@@ -967,7 +1136,8 @@
         }
       ],
       "explication": "L'actif et le passif forment le bilan ; les charges et les produits forment le compte de résultat.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -1031,22 +1201,11 @@
           "id": "e8",
           "texte": "Ne pas changer de règles chaque année pour embellir les comptes",
           "categorie": "permanence"
-        },
-        {
-          "id": "e9",
-          "texte": "Ne pas compter un gain tant qu’il n’est pas réalisé",
-          "categorie": "prudence",
-          "explication": "On n’anticipe jamais un gain."
-        },
-        {
-          "id": "e10",
-          "texte": "Garder le même mode d’évaluation des stocks d’un exercice à l’autre",
-          "categorie": "permanence",
-          "explication": "Les comptes restent comparables."
         }
       ],
       "explication": "Chaque règle d'enregistrement s'explique par un principe : prudence, coût historique, indépendance des exercices, permanence des méthodes.",
-      "section": 19
+      "section": 19,
+      "niveau": 2
     },
     {
       "id": "c3",
@@ -1138,7 +1297,8 @@
         }
       ],
       "explication": "Le premier chiffre du compte donne la classe : 1 capitaux, 2 immobilisations, 4 tiers, 5 financier, 6 charges, 7 produits.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "c4",
@@ -1217,7 +1377,7 @@
         },
         {
           "id": "e11",
-          "texte": "641 Salaires lors du paiement d’un salaire",
+          "texte": "641 Salaires lors de l’enregistrement des salaires",
           "categorie": "debit",
           "explication": "Une charge qui augmente."
         },
@@ -1229,7 +1389,8 @@
         }
       ],
       "explication": "Actif et charges augmentent au débit ; passif et produits augmentent au crédit.",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "c5",
@@ -1299,18 +1460,14 @@
           "categorie": "resultat"
         },
         {
-          "id": "e11",
-          "texte": "Le résultat de l’exercice calculé en produits moins charges",
-          "categorie": "resultat"
-        },
-        {
           "id": "e12",
           "texte": "Une dette envers un fournisseur",
           "categorie": "bilan"
         }
       ],
       "explication": "Le bilan photographie le patrimoine à une date ; le compte de résultat raconte l’activité de l’année.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     }
   ],
   "cas": [
@@ -1361,7 +1518,8 @@
           "explication": "La dotation est une charge calculée, sans sortie d'argent : elle réduit le résultat mais pas la trésorerie.",
           "section": 9
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k2",
@@ -1410,7 +1568,8 @@
           "explication": "Un déséquilibre est une erreur : on la corrige avant de présenter les documents de synthèse.",
           "section": 18
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k3",
@@ -1473,7 +1632,8 @@
           "explication": "La créance sur le client disparaît : 411 est crédité, 512 Banque est débité.",
           "section": 1
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k4",
@@ -1536,7 +1696,8 @@
           "explication": "Les principes comptables garantissent la fiabilité et la comparabilité des comptes : une image fidèle.",
           "section": 1
         }
-      ]
+      ],
+      "niveau": 2
     }
   ],
   "plusMoins": [

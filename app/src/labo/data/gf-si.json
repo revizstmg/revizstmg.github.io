@@ -6,175 +6,203 @@
       "id": "f1",
       "recto": "Qu'est-ce que le système d'information comptable (SIC) ?",
       "verso": "L'ensemble des outils, des procédures et des personnes qui collectent, saisissent, classent, traitent et restituent les opérations. Sa mission : donner une image fidèle (art. 121-1 du PCG).",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Quelles sont les cinq fonctions du SIC, dans l'ordre ?",
       "verso": "Collecter, saisir, classer, traiter, restituer.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "À quoi sert le SIC en interne et en externe ?",
       "verso": "En interne : piloter, mesurer le résultat, décider (dirigeants, managers). En externe : prouver, calculer l'impôt, informer (fisc, banques, associés, salariés).",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Quel est le rôle du PCG, de l'ANC et du Code de commerce ?",
       "verso": "Le PCG liste et numérote les comptes. L'ANC établit les normes comptables françaises. Le Code de commerce impose de tenir une comptabilité.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f5",
       "recto": "Qui établit les comptes, et qui les contrôle et les certifie ?",
       "verso": "L'expert-comptable établit les comptes ; le commissaire aux comptes (CAC) les contrôle et les certifie.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Que signifie DICP pour la sécurité du SIC ?",
       "verso": "Disponibilité, Intégrité, Confidentialité, Preuve (traçabilité).",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Qu'est-ce que la piste d'audit ?",
       "verso": "La traçabilité : on peut prouver qui a fait quoi et quand, et remonter de chaque chiffre du bilan jusqu'à la pièce justificative.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Quelle différence entre donnée, information et connaissance ?",
       "verso": "Donnée : élément brut (« 240 »). Information : donnée mise en contexte (« Facture n° 12 : 240 € TTC »). Connaissance : information analysée qui guide l'action.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "Quelles sont les cinq ressources d'un système d'information ?",
       "verso": "Les personnes, le matériel, les logiciels, les données et les procédures.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "Quelles sont les quatre grandes fonctions du SI ?",
       "verso": "Collecter, stocker (mémoriser), traiter et diffuser l'information.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Qu'est-ce qu'un PGI (ERP) ? Cite un avantage et une limite.",
       "verso": "Un logiciel unique reposant sur une base de données unique. Avantage : saisie unique, plus de ressaisie. Limite : coût élevé, rigidité, dépendance à un fournisseur.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f12",
       "recto": "Quel lien entre le SI et le SIC ?",
       "verso": "Le SIC est le sous-système du SI dédié à la comptabilité : il s'alimente du SI (ventes, achats, paie) et lui restitue une information financière fiable.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Que sont les pièces justificatives ?",
       "verso": "Les preuves de chaque opération : factures, relevés bancaires, bulletins de paie. Sans pièce, pas d’écriture.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Que veut dire « classer » dans le SIC ?",
       "verso": "Ranger les écritures dans les journaux puis dans les comptes (grand livre).",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f15",
       "recto": "Que veut dire « traiter » dans le SIC ?",
       "verso": "Contrôler et regrouper les écritures : balance, lettrage, rapprochement bancaire.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f16",
       "recto": "Que veut dire « restituer » dans le SIC ?",
       "verso": "Produire les documents de synthèse : bilan, compte de résultat, annexe.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f17",
       "recto": "Qui utilise le SIC en interne, et qui en externe ?",
       "verso": "En interne : dirigeants et managers. En externe : le fisc, les banques, les associés et les salariés.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f18",
       "recto": "Que signifie « garbage in, garbage out » ?",
       "verso": "Si une donnée fausse est saisie, les comptes seront faux : l’automatisation ne supprime pas le contrôle humain.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "Que garantit la disponibilité ?",
       "verso": "L’information est accessible quand on en a besoin, par exemple au moment de déclarer la TVA.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f20",
       "recto": "Que garantit l’intégrité ?",
       "verso": "L’information n’est altérée ni par une erreur ni par une fraude.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f21",
       "recto": "Que garantit la confidentialité ?",
       "verso": "Seules les personnes autorisées accèdent à l’information.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f22",
       "recto": "Que permet la traçabilité (la piste d’audit) ?",
       "verso": "Prouver qui a fait quoi et quand, et remonter de chaque chiffre du bilan à la pièce justificative.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "f23",
       "recto": "Donne un exemple de donnée, d’information et de connaissance.",
       "verso": "Donnée : « 240 ». Information : « Facture n° 12 : 240 € TTC ». Connaissance : « Nos ventes montent de 10 %, réapprovisionnons ».",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f24",
       "recto": "Quels sont les trois niveaux d’aide à la décision du SI ?",
       "verso": "Opérationnel (suivi quotidien des stocks, commandes, encaissements), tactique (budgets, plannings) et stratégique (tableaux de bord, analyses).",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f25",
       "recto": "Que protège le RGPD ?",
       "verso": "Les données concernant des personnes (clients, salariés) : l’entreprise ne collecte que le nécessaire, informe les personnes et sécurise l’accès.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f26",
       "recto": "Quels sont les avantages d’un PGI ?",
       "verso": "Information saisie une seule fois, cohérente et à jour, sans ressaisie ni erreur de recopie.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f27",
       "recto": "Quelles sont les limites d’un PGI ?",
       "verso": "Coût élevé, rigidité, conduite du changement, dépendance à un fournisseur et vulnérabilité en cas de panne.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "f28",
       "recto": "Que veut dire PGI et quel est son nom anglais ?",
       "verso": "Progiciel de gestion intégré, en anglais ERP.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     }
   ],
   "qcm": [
     {
       "id": "q1",
-      "question": "Une facture de vente est éditée et archivée comme preuve de l'opération. Quelle fonction du SIC est à l'œuvre ?",
+      "question": "Une facture de vente est éditée : c'est la preuve de l'opération. Quelle fonction du SIC est à l'œuvre ?",
       "choix": [
         "Saisir",
         "Collecter",
@@ -185,7 +213,14 @@
       "indice": "Il s'agit de réunir les pièces justificatives.",
       "explication": "Collecter, c'est réunir les pièces justificatives (factures, relevés bancaires, bulletins de paie), preuves de chaque opération.",
       "notion": "Collecter",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "Saisir, c'est enregistrer l'opération dans le logiciel.",
+        "",
+        "Traiter, c'est contrôler et regrouper (balance, lettrage).",
+        "Restituer, c'est produire les documents de synthèse."
+      ],
+      "niveau": 2
     },
     {
       "id": "q2",
@@ -200,7 +235,14 @@
       "indice": "Il enregistre en respectant la partie double.",
       "explication": "Saisir, c'est enregistrer l'opération dans le logiciel en respectant la partie double (débit = crédit).",
       "notion": "Saisir",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "Collecter, c'est réunir les pièces justificatives.",
+        "",
+        "Classer, c'est ranger les écritures dans les journaux et le grand livre.",
+        "Restituer, c'est produire les documents de synthèse."
+      ],
+      "niveau": 2
     },
     {
       "id": "q3",
@@ -209,13 +251,20 @@
         "Traiter",
         "Collecter",
         "Classer",
-        "Diffuser"
+        "Restituer"
       ],
       "bonne": 0,
       "indice": "Le lettrage et le rapprochement bancaire sont des contrôles.",
       "explication": "Traiter, c'est contrôler et regrouper : balance, lettrage, rapprochement bancaire.",
       "notion": "Traiter",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "",
+        "Collecter, c'est réunir les pièces justificatives.",
+        "Classer, c'est ranger les écritures dans les journaux et les comptes.",
+        "Restituer, c'est produire les documents de synthèse."
+      ],
+      "niveau": 2
     },
     {
       "id": "q4",
@@ -230,7 +279,14 @@
       "indice": "Les documents de synthèse sont le résultat final.",
       "explication": "Restituer, c'est produire les documents de synthèse : bilan, compte de résultat, annexe.",
       "notion": "Restituer",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "Saisir, c'est enregistrer l'écriture dans le logiciel.",
+        "Classer, c'est ranger les écritures dans les journaux et les comptes.",
+        "Traiter, c'est contrôler et regrouper.",
+        ""
+      ],
+      "niveau": 2
     },
     {
       "id": "q5",
@@ -245,7 +301,8 @@
       "indice": "Un élément brut, sans interprétation.",
       "explication": "« 240 » ne veut rien dire seul : c'est une donnée. Avec un contexte (Facture n° 12 : 240 € TTC), elle devient une information.",
       "notion": "Donnée",
-      "section": 25
+      "section": 25,
+      "niveau": 2
     },
     {
       "id": "q6",
@@ -260,7 +317,8 @@
       "indice": "Cette phrase guide l'action.",
       "explication": "Une connaissance est une information analysée qui guide l'action.",
       "notion": "Connaissance",
-      "section": 25
+      "section": 25,
+      "niveau": 2
     },
     {
       "id": "q7",
@@ -275,7 +333,14 @@
       "indice": "C'est la lettre P de DICP.",
       "explication": "La traçabilité (piste d'audit) permet de remonter de chaque chiffre du bilan jusqu'à la pièce justificative.",
       "notion": "Traçabilité",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "La disponibilité garantit l'accès à l'information.",
+        "L'intégrité garantit que l'information n'est pas altérée.",
+        "La confidentialité réserve l'accès aux personnes autorisées.",
+        ""
+      ],
+      "niveau": 1
     },
     {
       "id": "q8",
@@ -290,7 +355,14 @@
       "indice": "Pense à « garbage in, garbage out ».",
       "explication": "La dématérialisation déplace le travail vers le contrôle, elle ne le supprime pas : le comptable reste responsable de la fiabilité.",
       "notion": "Automatisation et contrôle",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "",
+        "L'automatisation ne rend pas juste une donnée fausse.",
+        "Un logiciel n'a pas de jugement : il ne corrige pas seul une donnée fausse.",
+        "Le commissaire aux comptes contrôle les comptes, il ne les saisit pas."
+      ],
+      "niveau": 3
     },
     {
       "id": "q9",
@@ -305,7 +377,14 @@
       "indice": "Ce n'est pas celui qui les établit.",
       "explication": "L'expert-comptable établit les comptes ; le commissaire aux comptes les contrôle et les certifie.",
       "notion": "Acteurs de la comptabilité",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "L'expert-comptable établit les comptes, il ne les certifie pas.",
+        "L'ANC établit les normes comptables.",
+        "",
+        "Le Code de commerce est un texte de loi, pas un acteur."
+      ],
+      "niveau": 1
     },
     {
       "id": "q10",
@@ -320,7 +399,14 @@
       "indice": "Le PGI centralise tout, mais cela a un prix.",
       "explication": "Limites : coût élevé, rigidité (conduite du changement), dépendance à un fournisseur et vulnérabilité en cas de panne.",
       "notion": "Limites du PGI",
-      "section": 25
+      "section": 25,
+      "retours": [
+        "Ressaisir est ce que le PGI évite.",
+        "Le PGI garde une information cohérente et à jour : c'est son avantage.",
+        "",
+        "Le PGI repose sur une base de données unique."
+      ],
+      "niveau": 3
     },
     {
       "id": "q11",
@@ -335,7 +421,14 @@
       "indice": "L'un est une partie de l'autre.",
       "explication": "Le SI couvre toute l'organisation (ventes, achats, stocks, paie) ; le SIC en est le sous-système dédié à la comptabilité.",
       "notion": "SI et SIC",
-      "section": 25
+      "section": 25,
+      "retours": [
+        "",
+        "C'est l'inverse : le SIC est une partie du SI.",
+        "Le SIC s'alimente du SI : il y a un lien.",
+        "Le SIC est une partie du SI, il ne le remplace pas."
+      ],
+      "niveau": 3
     },
     {
       "id": "q12",
@@ -350,7 +443,14 @@
       "indice": "Il ne les contrôle pas : il les prépare.",
       "explication": "L’expert-comptable établit les comptes ; le commissaire aux comptes les contrôle et les certifie.",
       "notion": "Acteurs de la comptabilité",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "Le commissaire aux comptes contrôle et certifie les comptes.",
+        "",
+        "L'ANC établit les normes comptables.",
+        "La banque est un destinataire externe des comptes."
+      ],
+      "niveau": 1
     },
     {
       "id": "q13",
@@ -365,7 +465,14 @@
       "indice": "Son nom signifie Autorité des normes comptables.",
       "explication": "L’ANC établit les normes comptables françaises.",
       "notion": "Cadre normatif",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "Le PCG liste les comptes et fixe les règles d'enregistrement.",
+        "Le Code de commerce impose de tenir une comptabilité.",
+        "",
+        "Le commissaire aux comptes contrôle et certifie les comptes."
+      ],
+      "niveau": 1
     },
     {
       "id": "q14",
@@ -380,7 +487,8 @@
       "indice": "C’est un code de lois.",
       "explication": "Le Code de commerce impose l’obligation de tenir une comptabilité.",
       "notion": "Cadre normatif",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "q15",
@@ -395,7 +503,8 @@
       "indice": "Ses initiales : PCG.",
       "explication": "Le PCG liste et numérote les comptes et fixe les règles d’enregistrement.",
       "notion": "Cadre normatif",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "q16",
@@ -410,7 +519,8 @@
       "indice": "La banque n’appartient pas à l’entreprise.",
       "explication": "Le SIC informe en externe : fisc, banques, associés, salariés.",
       "notion": "Usages du SIC",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "q17",
@@ -425,7 +535,8 @@
       "indice": "Il pilote l’activité.",
       "explication": "En interne, le SIC sert à piloter, mesurer le résultat et décider.",
       "notion": "Usages du SIC",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "q18",
@@ -440,7 +551,8 @@
       "indice": "On contrôle et on regroupe.",
       "explication": "Lettrage, balance et rapprochement bancaire sont des opérations de traitement.",
       "notion": "Fonctions du SIC",
-      "section": 24
+      "section": 24,
+      "niveau": 2
     },
     {
       "id": "q19",
@@ -455,7 +567,8 @@
       "indice": "On les range.",
       "explication": "Classer : ranger les écritures dans les journaux puis les comptes.",
       "notion": "Fonctions du SIC",
-      "section": 24
+      "section": 24,
+      "niveau": 2
     },
     {
       "id": "q20",
@@ -470,7 +583,8 @@
       "indice": "C’est la dernière étape.",
       "explication": "Restituer : produire les documents de synthèse.",
       "notion": "Fonctions du SIC",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "q21",
@@ -485,7 +599,8 @@
       "indice": "On part de la preuve et on finit par les documents de synthèse.",
       "explication": "L’ordre est : collecter, saisir, classer, traiter, restituer.",
       "notion": "Fonctions du SIC",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "q22",
@@ -500,7 +615,14 @@
       "indice": "L’information est là quand on en a besoin.",
       "explication": "La disponibilité garantit l’accès à l’information au moment utile.",
       "notion": "Sécurité DICP",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "",
+        "L'intégrité garantit que l'information n'est pas altérée.",
+        "La confidentialité réserve l'accès aux personnes autorisées.",
+        "La traçabilité permet de savoir qui a fait quoi, et quand."
+      ],
+      "niveau": 2
     },
     {
       "id": "q23",
@@ -515,7 +637,14 @@
       "indice": "Seules les personnes autorisées doivent y accéder.",
       "explication": "C’est une atteinte à la confidentialité.",
       "notion": "Sécurité DICP",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "La disponibilité garantit l'accès pour ceux qui y ont droit.",
+        "L'intégrité concerne l'altération des données, pas leur consultation.",
+        "",
+        "La traçabilité permet de retrouver qui a fait quoi, pas de limiter l'accès."
+      ],
+      "niveau": 3
     },
     {
       "id": "q24",
@@ -530,7 +659,14 @@
       "indice": "L’information a été altérée.",
       "explication": "L’intégrité garantit que l’information n’est altérée ni par une erreur ni par une fraude.",
       "notion": "Sécurité DICP",
-      "section": 24
+      "section": 24,
+      "retours": [
+        "La disponibilité garantit l'accès à l'information.",
+        "",
+        "La confidentialité concerne l'accès, pas l'altération.",
+        "La traçabilité permet de retrouver l'auteur, elle n'empêche pas l'altération."
+      ],
+      "niveau": 3
     },
     {
       "id": "q25",
@@ -545,7 +681,8 @@
       "indice": "Pense à la piste d’audit.",
       "explication": "DICP : Disponibilité, Intégrité, Confidentialité, Preuve (traçabilité).",
       "notion": "Sécurité DICP",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "q26",
@@ -560,7 +697,8 @@
       "indice": "Elle relie le chiffre à sa preuve.",
       "explication": "La piste d’audit prouve qui a fait quoi et quand, jusqu’à la pièce justificative.",
       "notion": "Traçabilité",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "q27",
@@ -575,7 +713,8 @@
       "indice": "Une erreur saisie se retrouve dans les comptes.",
       "explication": "Un logiciel qui enregistre une donnée fausse produit des comptes faux : le contrôle humain reste nécessaire.",
       "notion": "Automatisation",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "q28",
@@ -590,7 +729,8 @@
       "indice": "Il y a cinq ressources internes.",
       "explication": "Les ressources du SI sont les personnes, le matériel, les logiciels, les données et les procédures.",
       "notion": "Ressources du SI",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "q29",
@@ -605,7 +745,8 @@
       "indice": "Il y a quatre fonctions d’information.",
       "explication": "Les fonctions sont : collecter, stocker, traiter, diffuser.",
       "notion": "Fonctions du SI",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "q30",
@@ -620,7 +761,8 @@
       "indice": "Les dirigeants regardent loin.",
       "explication": "Au niveau stratégique, tableaux de bord et analyses financières guident les dirigeants.",
       "notion": "Aide à la décision",
-      "section": 25
+      "section": 25,
+      "niveau": 2
     },
     {
       "id": "q31",
@@ -635,7 +777,8 @@
       "indice": "C’est au quotidien.",
       "explication": "Le niveau opérationnel suit au quotidien stocks, commandes et encaissements.",
       "notion": "Aide à la décision",
-      "section": 25
+      "section": 25,
+      "niveau": 2
     },
     {
       "id": "q32",
@@ -650,7 +793,8 @@
       "indice": "C’est un niveau intermédiaire.",
       "explication": "Au niveau tactique, on ajuste les moyens (budgets, plannings) sur quelques mois.",
       "notion": "Aide à la décision",
-      "section": 25
+      "section": 25,
+      "niveau": 2
     },
     {
       "id": "q33",
@@ -665,7 +809,8 @@
       "indice": "Clients et salariés sont concernés.",
       "explication": "Le RGPD protège les données concernant des personnes : l’entreprise ne collecte que le nécessaire.",
       "notion": "RGPD",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "q34",
@@ -680,7 +825,8 @@
       "indice": "La donnée « 240 » est mise en contexte.",
       "explication": "Une donnée mise en contexte devient une information.",
       "notion": "Donnée, information, connaissance",
-      "section": 25
+      "section": 25,
+      "niveau": 2
     },
     {
       "id": "q35",
@@ -695,7 +841,14 @@
       "indice": "Les salariés adaptent leurs habitudes.",
       "explication": "C’est l’accompagnement des salariés dans l’adoption d’une nouvelle organisation ou d’un nouvel outil.",
       "notion": "PGI",
-      "section": 25
+      "section": 25,
+      "retours": [
+        "",
+        "La conduite du changement n'a aucun rapport avec le fournisseur.",
+        "Elle accompagne les salariés, elle ne les remplace pas.",
+        "Elle accompagne l'adoption d'un outil, elle ne supprime pas les procédures."
+      ],
+      "niveau": 3
     }
   ],
   "vraiFaux": [
@@ -704,210 +857,240 @@
       "texte": "Le SIC n'est qu'une obligation administrative.",
       "vrai": false,
       "explication": "C'est aussi une source d'information stratégique : piloter, décider, informer.",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "v2",
       "texte": "Le SIC doit donner une image fidèle du patrimoine, de la situation financière et du résultat.",
       "vrai": true,
       "explication": "C'est sa mission, fixée par l'article 121-1 du PCG.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "Le PCG liste et numérote tous les comptes.",
       "vrai": true,
       "explication": "Il fixe aussi les règles d'enregistrement.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "L'ANC contrôle et certifie les comptes des entreprises.",
       "vrai": false,
       "explication": "L'ANC établit les normes comptables françaises. Le certificateur est le commissaire aux comptes.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Le commissaire aux comptes contrôle et certifie les comptes.",
       "vrai": true,
       "explication": "L'expert-comptable, lui, établit les comptes.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v6",
       "texte": "Avec un logiciel comptable, plus aucun contrôle humain n'est nécessaire.",
       "vrai": false,
       "explication": "La machine calcule, l'humain vérifie et décide : le comptable reste responsable de la fiabilité.",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "v7",
       "texte": "La confidentialité garantit que seules les personnes autorisées accèdent à l'information.",
       "vrai": true,
       "explication": "C'est le C de DICP.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v8",
       "texte": "Le système d'information se réduit à l'informatique.",
       "vrai": false,
       "explication": "Il combine cinq ressources : personnes, matériel, logiciels, données et procédures.",
-      "section": 25
+      "section": 25,
+      "niveau": 3
     },
     {
       "id": "v9",
       "texte": "Une donnée mise en contexte devient une information.",
       "vrai": true,
       "explication": "« 240 » n'est qu'une donnée ; « Facture n° 12 : 240 € TTC » est une information.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v10",
       "texte": "Un PGI repose sur une base de données unique.",
       "vrai": true,
       "explication": "Une information saisie une seule fois est disponible partout, sans ressaisie.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v11",
       "texte": "Le SIC est l'ensemble du système d'information de l'organisation.",
       "vrai": false,
       "explication": "Le SIC est seulement le sous-système comptable du SI.",
-      "section": 25
+      "section": 25,
+      "niveau": 3
     },
     {
       "id": "v12",
       "texte": "Les données concernant des personnes (clients, salariés) sont protégées par le RGPD.",
       "vrai": true,
       "explication": "L'entreprise ne collecte que le nécessaire, informe les personnes et sécurise l'accès.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v13",
       "texte": "Le SIC collecte, saisit, classe, traite et restitue les opérations de l’entreprise.",
       "vrai": true,
       "explication": "Ce sont ses cinq fonctions.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "La dématérialisation des factures supprime tout besoin de contrôle.",
       "vrai": false,
       "explication": "Elle déplace le travail vers le contrôle, elle ne le supprime pas.",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "v15",
       "texte": "L’expert-comptable établit les comptes pour le compte de l’entreprise.",
       "vrai": true,
       "explication": "Le commissaire aux comptes, lui, les contrôle et les certifie.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Le Code de commerce impose aux commerçants de tenir une comptabilité.",
       "vrai": true,
       "explication": "C’est une obligation légale.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v17",
       "texte": "La piste d’audit permet de remonter d’un chiffre du bilan jusqu’à la pièce justificative.",
       "vrai": true,
       "explication": "C’est la traçabilité.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "La disponibilité garantit que l’information n’est jamais modifiée.",
       "vrai": false,
       "explication": "C’est l’intégrité. La disponibilité garantit l’accès quand on en a besoin.",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "v19",
       "texte": "La traçabilité permet de savoir qui a fait quoi, et quand.",
       "vrai": true,
       "explication": "Elle donne la preuve (le P de DICP).",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v20",
       "texte": "Le SIC ne sert qu’à des usages externes.",
       "vrai": false,
       "explication": "Il sert aussi en interne : piloter, mesurer le résultat, décider.",
-      "section": 24
+      "section": 24,
+      "niveau": 3
     },
     {
       "id": "v21",
       "texte": "Les banques font partie des destinataires externes du SIC.",
       "vrai": true,
       "explication": "Avec le fisc, les associés et les salariés.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "Lettrer une facture avec son règlement relève de la fonction « traiter ».",
       "vrai": true,
       "explication": "Comme la balance et le rapprochement bancaire.",
-      "section": 24
+      "section": 24,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "Le SI combine cinq ressources : personnes, matériel, logiciels, données et procédures.",
       "vrai": true,
       "explication": "Il ne se réduit pas à l’informatique.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "Une donnée isolée comme « 240 » a un sens à elle seule.",
       "vrai": false,
       "explication": "Il faut la mettre en contexte pour en faire une information.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v25",
       "texte": "Une connaissance est une information analysée qui guide l’action.",
       "vrai": true,
       "explication": "Exemple : « Nos ventes montent de 10 %, réapprovisionnons ».",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v26",
       "texte": "Un PGI oblige chaque service à ressaisir les données.",
       "vrai": false,
       "explication": "Au contraire : une seule saisie alimente tous les services.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v27",
       "texte": "Un PGI peut être coûteux et rigide à mettre en place.",
       "vrai": true,
       "explication": "Ce sont deux de ses limites, avec la dépendance à un fournisseur.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v28",
       "texte": "Avec un PGI, il n’est plus nécessaire d’accompagner les salariés.",
       "vrai": false,
       "explication": "La conduite du changement est indispensable.",
-      "section": 25
+      "section": 25,
+      "niveau": 3
     },
     {
       "id": "v29",
       "texte": "Le SIC est un sous-système du SI dédié à la comptabilité.",
       "vrai": true,
       "explication": "Il s’alimente du SI et lui restitue une information financière fiable.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "v30",
       "texte": "Le SI aide à la décision à tous les niveaux : opérationnel, tactique et stratégique.",
       "vrai": true,
       "explication": "Sa finalité : la bonne information, à la bonne personne, au bon moment.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     }
   ],
   "classer": [
@@ -979,12 +1162,6 @@
           "categorie": "restituer"
         },
         {
-          "id": "e9",
-          "texte": "Archiver une facture fournisseur reçue",
-          "categorie": "collecter",
-          "explication": "Une pièce justificative."
-        },
-        {
           "id": "e10",
           "texte": "Enregistrer le virement d’un client dans le logiciel",
           "categorie": "saisir",
@@ -992,7 +1169,8 @@
         }
       ],
       "explication": "Collecter, saisir, classer, traiter, restituer : chaque étape ajoute de la valeur à l'information brute.",
-      "section": 24
+      "section": 24,
+      "niveau": 2
     },
     {
       "id": "c2",
@@ -1053,11 +1231,6 @@
           "categorie": "dispo"
         },
         {
-          "id": "e8",
-          "texte": "Aucune fraude ne peut modifier un montant sans être détectée",
-          "categorie": "integrite"
-        },
-        {
           "id": "e9",
           "texte": "Les bulletins de paie ne sont consultables que par les personnes autorisées",
           "categorie": "confid"
@@ -1069,7 +1242,8 @@
         }
       ],
       "explication": "DICP : Disponibilité, Intégrité, Confidentialité, Preuve (traçabilité).",
-      "section": 24
+      "section": 24,
+      "niveau": 2
     },
     {
       "id": "c3",
@@ -1145,7 +1319,8 @@
         }
       ],
       "explication": "Cinq ressources, quatre fonctions : le SI collecte, stocke, traite et diffuse l'information.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "c4",
@@ -1228,7 +1403,8 @@
         }
       ],
       "explication": "Le SI fait passer l’entreprise de la donnée brute à la connaissance qui guide l’action.",
-      "section": 25
+      "section": 25,
+      "niveau": 3
     },
     {
       "id": "c5",
@@ -1266,11 +1442,6 @@
           "categorie": "interne"
         },
         {
-          "id": "e5",
-          "texte": "Aider les dirigeants et les managers",
-          "categorie": "interne"
-        },
-        {
           "id": "e6",
           "texte": "Savoir si l’entreprise gagne de l’argent",
           "categorie": "interne"
@@ -1296,18 +1467,14 @@
           "categorie": "externe"
         },
         {
-          "id": "e11",
-          "texte": "Répondre au fisc",
-          "categorie": "externe"
-        },
-        {
           "id": "e12",
           "texte": "Informer sur la santé de l’entreprise les salariés",
           "categorie": "externe"
         }
       ],
       "explication": "En interne on décide ; en externe on prouve, on impose et on informe.",
-      "section": 24
+      "section": 24,
+      "niveau": 2
     },
     {
       "id": "c6",
@@ -1386,7 +1553,8 @@
         }
       ],
       "explication": "Un PGI centralise tout dans une base unique, mais il coûte cher et demande un accompagnement.",
-      "section": 25
+      "section": 25,
+      "niveau": 1
     },
     {
       "id": "c7",
@@ -1465,7 +1633,8 @@
         }
       ],
       "explication": "Le SIC est le sous-système comptable du SI : il s’alimente du SI et lui restitue une information financière.",
-      "section": 25
+      "section": 25,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1530,7 +1699,8 @@
           "explication": "Produire les documents de synthèse, c'est restituer.",
           "section": 24
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k2",
@@ -1579,7 +1749,8 @@
           "explication": "La machine calcule, l'humain vérifie et décide.",
           "section": 24
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k3",
@@ -1642,7 +1813,8 @@
           "explication": "La dématérialisation déplace le travail vers le contrôle, elle ne le supprime pas.",
           "section": 24
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k4",
@@ -1719,7 +1891,8 @@
           "explication": "Diffuser : transmettre l’information aux dirigeants, à la banque ou à l’administration fiscale.",
           "section": 25
         }
-      ]
+      ],
+      "niveau": 3
     }
   ]
 }
