@@ -446,7 +446,7 @@
         "3 €"
       ],
       "bonne": 0,
-      "indice": "12 × 0,5.",
+      "indice": "Consommation en heures × coût de l’heure.",
       "explication": "12 × 0,5 = 6 € de charges indirectes par article.",
       "notion": "Imputation",
       "section": 15
