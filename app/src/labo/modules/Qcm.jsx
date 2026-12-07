@@ -12,14 +12,14 @@ const XP_AVEC_INDICE = 5
 const tirer = (liste) => melanger(liste).slice(0, NB_QUESTIONS).map((q) => ({ ...q, choix: melanger(q.choix.map((texte, k) => ({ texte, bonne: k === q.bonne }))) }))
 
 export default function Qcm() {
-  const { donnees, gagner, badge, labo } = useLabo()
+  const { donnees, gagner, badge, labo, resultat } = useLabo()
   const [partie, setPartie] = useState(0)
-  return <Partie key={partie} liste={donnees.qcm} gagner={gagner} badge={badge} labo={labo} rejouer={() => setPartie((p) => p + 1)} />
+  return <Partie key={partie} liste={donnees.qcm} gagner={gagner} badge={badge} resultat={resultat} labo={labo} rejouer={() => setPartie((p) => p + 1)} />
 }
 
 const notionDe = (q) => q.notion || String(q.question).split('\n')[0]
 
-function Partie({ liste, gagner, badge, labo, rejouer }) {
+function Partie({ liste, gagner, badge, resultat, labo, rejouer }) {
   const [questions] = useState(() => tirer(liste))
   const [i, setI] = useState(0)
   const [reponse, setReponse] = useState(null) // index du choix touché
@@ -33,7 +33,11 @@ function Partie({ liste, gagner, badge, labo, rejouer }) {
 
   useEffect(() => { if (i > 0) refTitre.current?.focus() }, [i]) // le focus suit la question (pas à l'ouverture de l'onglet)
   useEffect(() => { if (reponse !== null) refSuite.current?.focus() }, [reponse])
-  useEffect(() => { if (fini && ratees.length === 0 && questions.length > 0) badge('sans-faute-qcm') }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!fini || questions.length === 0) return
+    resultat('qcm', (score / questions.length) * 100)
+    if (ratees.length === 0) badge('sans-faute-qcm')
+  }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const repondre = (k) => {
     if (reponse !== null) return

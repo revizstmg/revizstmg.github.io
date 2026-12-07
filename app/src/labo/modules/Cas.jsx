@@ -19,7 +19,7 @@ export default function Cas() {
 }
 
 function Partie({ cas, numero, total, suivant }) {
-  const { labo, gagner, badge } = useLabo()
+  const { labo, gagner, badge, resultat } = useLabo()
   const [etapes] = useState(() => cas.etapes.map((e) => ({ ...e, choix: melanger(e.choix.map((texte, k) => ({ texte, bonne: k === e.bonne }))) })))
   const [i, setI] = useState(0)
   const [reponse, setReponse] = useState(null)
@@ -34,6 +34,7 @@ function Partie({ cas, numero, total, suivant }) {
   useEffect(() => { if (reponse !== null) refSuite.current?.focus() }, [reponse])
   useEffect(() => {
     if (!fini) return
+    resultat('cas', (score / etapes.length) * 100)
     if (score === etapes.length) { gagner(XP_PARFAIT, 'cas sans faute'); badge('cas-parfait') }
   }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -35,7 +35,7 @@ export default function PlusOuMoins() {
 }
 
 function Formule({ formule, reussies, onReussie, suivante, recommencer }) {
-  const { gagner } = useLabo()
+  const { gagner, resultat } = useLabo()
   const [elements] = useState(() => melanger(formule.elements))
   const [choix, setChoix] = useState({})
   const [verifie, setVerifie] = useState(false)
@@ -52,6 +52,7 @@ function Formule({ formule, reussies, onReussie, suivante, recommencer }) {
     if (bien === elements.length && !reussies.has(formule.id)) {
       reussies.add(formule.id)
       gagner(XP_PARFAIT, 'formule parfaite')
+      resultat('plusMoins', 100)
       onReussie()
     }
   }

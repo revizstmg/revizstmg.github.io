@@ -74,3 +74,8 @@ html.a11y-contrast .home-hero { background:#000!important; }
  .home-start p {font-size:12px;line-height:1.4;margin-top:5px}
  .home-main-action {padding:10px 14px;order:-1}
 }
+
+/* Accès discret à l'espace Labo, sous les destinations. */
+.home-labo-lien { display:flex; align-items:center; gap:12px; min-height:48px; padding:10px 16px; color:var(--c-ink); border:1px dashed var(--home-line); border-radius:14px; font-size:14px; }
+.home-labo-lien > span:nth-child(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.home-labo-lien small { color:var(--c-muted); font-size:12px; display:block; }

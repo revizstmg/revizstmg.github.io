@@ -103,6 +103,8 @@ export default function Home() {
         </Link>
       </section>
 
+      {state.account?.role !== 'prof' && <Link to="/labo" className="home-labo-lien"><span aria-hidden>🧪</span><span><strong>{t('laboTab')}<PastillePremium to="/labo" /></strong> <small>{tr('Exercices à part, chapitre par chapitre.')}</small></span><span aria-hidden>→</span></Link>}
+
       <section className="home-progress-card" aria-labelledby="home-progress-title">
         <div className="home-progress-heading"><div><p className="home-eyebrow">Tes efforts prennent forme</p><h2 id="home-progress-title">Chaque séance compte.</h2></div><Link to="/moi">Mes progrès <span aria-hidden>→</span></Link></div>
         <div className="home-stat-grid">
