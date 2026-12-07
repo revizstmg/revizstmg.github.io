@@ -96,17 +96,14 @@ export default function Home() {
           <div><h2>{t('training')}<PastillePremium to="/revision" /></h2><p>{t('trainingDesc')}</p></div>
           <span className="home-destination-arrow" aria-hidden>→</span>
         </Link>
-        {state.account?.role !== 'prof' && <Link to="/labo" className="home-destination">
-          <span className="home-destination-icon" aria-hidden>🧪</span>
-          <div><h2>{t('laboTab')}<PastillePremium to="/labo" /></h2><p>{tr('Exercices à part, chapitre par chapitre.')}</p></div>
-          <span className="home-destination-arrow" aria-hidden>→</span>
-        </Link>}
         <Link to="/classe" className="home-destination">
           <span className="home-destination-icon" aria-hidden>🏫</span>
           <div><h2>{t('myClass')}</h2><p>Retrouve ta classe et ses activités.</p></div>
           <span className="home-destination-arrow" aria-hidden>→</span>
         </Link>
       </section>
+
+      {state.account?.role !== 'prof' && <Link to="/labo" className="home-labo-lien"><span aria-hidden>🧪</span><span><strong>{t('laboTab')}<PastillePremium to="/labo" /></strong> <small>{tr('Exercices à part, chapitre par chapitre.')}</small></span><span aria-hidden>→</span></Link>}
 
       <section className="home-progress-card" aria-labelledby="home-progress-title">
         <div className="home-progress-heading"><div><p className="home-eyebrow">Tes efforts prennent forme</p><h2 id="home-progress-title">Chaque séance compte.</h2></div><Link to="/moi">Mes progrès <span aria-hidden>→</span></Link></div>

@@ -136,7 +136,7 @@ test('menu et barre du bas : entrée « Labo » dans le menu, onglet activable d
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('./#/accueil'); await attendreAccueil(page)
   await expect(page.locator('.mobile-bottom-nav').getByRole('link', { name: /Labo/ })).toHaveCount(0) // pas dans les onglets par défaut
-  await expect(page.locator('.home-destination[href="#/labo"], .home-destination[href="/labo"]').first()).toBeVisible()
+  await expect(page.locator('.home-labo-lien')).toBeVisible()
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
   const menu = page.getByRole('dialog', { name: 'Menu', exact: true })
   await menu.getByRole('button', { name: 'Choisir mes onglets', exact: true }).click()
