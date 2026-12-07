@@ -117,7 +117,7 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 /* Barre d'action collée en bas, au-dessus de la barre de navigation du site */
 .labo-barre-action { position: sticky; z-index: 30; bottom: .5rem; padding: .6rem; background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 10px; box-shadow: 0 -6px 14px color-mix(in srgb, var(--c-ink) 10%, transparent); }
 @media (max-width: 767px) { .labo-barre-action { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
-.labo-barre-action .btn-primary, .labo-barre-action .btn-ghost { min-height: 48px; }
+.labo-barre-action .btn-primary, .labo-barre-action .btn-ghost { min-height: 48px; padding-inline: .5rem; line-height: 1.15; }
 
 /* Raccourcis clavier : visibles seulement avec un clavier */
 .labo-touche { display: none; margin-left: .35rem; padding: 0 .4rem; font: inherit; font-size: .75rem; font-weight: 700; line-height: 1.5; border: 1px solid currentColor; border-radius: 4px; opacity: .8; }
@@ -130,3 +130,6 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 
 /* Choix du nombre de questions, liens vers le cours */
 .labo-gros-choix { min-height: 56px; font-size: 1.1rem; font-weight: 700; }
+
+/* La pastille d'XP passe au-dessus de la barre d'action collée en bas (sur mobile, la barre du site est dessous) */
+@media (max-width: 767px) { body:has(.labo-barre-action) .labo-toasts { bottom: calc(10.75rem + env(safe-area-inset-bottom, 0px)); } }

@@ -337,6 +337,17 @@ test('barre d’action collée en bas : « Suivant » reste visible sans défile
   expect(erreurs).toEqual([])
 })
 
+test('la pastille d’XP ne bloque pas les boutons de la barre d’action', async ({ page }) => {
+  const erreurs = await preparer(page)
+  await page.setViewportSize({ width: 360, height: 740 })
+  await aller(page, `${LABO_TEST}/flashcards`)
+  await page.locator('[data-flash-carte]').click()
+  await expect(page.locator('.labo-toast').first()).toBeVisible()
+  await page.locator('[data-flash-sais]').click() // la pastille laisse passer le toucher
+  await expect(page.locator('[data-flash-compteur]')).toContainText('Carte 2 sur 8')
+  expect(erreurs).toEqual([])
+})
+
 for (const theme of ['light', 'dark']) {
   test(`360 px, axe, cibles de 44 px, sans défilement horizontal : parcours, modules, reprise, À revoir (${theme})`, async ({ page }) => {
     test.setTimeout(240000)
