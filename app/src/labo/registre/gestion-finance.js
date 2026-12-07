@@ -175,7 +175,7 @@ export default [
     theme: 'gf-t3',
     sections: [6, 8, 9, 10, 11, 18, 15],
     chapitre: 'Coûts et aide à la décision',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'coutComplet',
     donnees: () => import('../data/gf-couts-decision.json'),
     cours: [
