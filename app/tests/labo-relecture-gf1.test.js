@@ -5,6 +5,8 @@ import { describe, it, expect } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import generateurs from '../src/labo/generateurs/gestion-finance.js'
+import { creerRng } from '../src/labo/saisie.js'
 
 const dossier = path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/labo/data')
 const IDS = ['gf-compta-regles', 'gf-tva', 'gf-facture-paie', 'gf-immos-inventaire', 'gf-si']
@@ -100,5 +102,39 @@ describe('erreurs corrigées à la relecture', () => {
     expect(q('gf-si', 'q1').question).not.toMatch(/archiv/)
     const textes = labo['gf-si'].classer.flatMap((x) => x.elements.map((e) => e.texte)).join(' | ')
     expect(textes).not.toMatch(/Archiver/)
+  })
+})
+
+describe('générateurs : corrections de la relecture', () => {
+  const tirer = (nom, graine) => generateurs[nom](creerRng(graine))
+  const ctx = (e, lib) => {
+    const x = e.contexte.find((c) => c.libelle === lib)
+    return typeof x.valeur === 'number' ? x.valeur : parseFloat(String(x.valeur).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'))
+  }
+
+  it('inventaire : les frais de transport et d’installation restent inférieurs au prix d’achat de la machine', () => {
+    for (let g = 1; g <= 200; g++) {
+      const e = tirer('inventaire', g)
+      const prix = ctx(e, 'Machine : prix d’achat HT')
+      expect(ctx(e, 'Transport') + ctx(e, 'Installation'), `graine ${g}`).toBeLessThan(prix)
+      expect(prix, `graine ${g}`).toBeGreaterThan(0)
+    }
+  })
+
+  it('inventaire : l’évolution du stock est formulée sans ambiguïté de signe (stock final − stock initial)', () => {
+    const e = tirer('inventaire', 3)
+    const l = e.lignes.find((x) => x.id === 'variation')
+    expect(l.libelle).toMatch(/Augmentation du stock/)
+    expect(l.reponse).toBe(ctx(e, 'Stock final de marchandises') - ctx(e, 'Stock initial de marchandises'))
+  })
+
+  it('tva : le coefficient s’écrit 1,10 ou 1,20 (jamais 1,100) et 1,055 au taux de 5,5 %', () => {
+    for (let g = 1; g <= 200; g++) {
+      const e = tirer('tva', g)
+      const formules = e.lignes.map((l) => l.formule).join(' ')
+      expect(formules, `graine ${g}`).not.toMatch(/1,100|1,200/)
+      const taux = ctx(e, 'Taux de TVA des articles A et B')
+      if (taux === 5.5) expect(formules).toMatch(/1,055/)
+    }
   })
 })

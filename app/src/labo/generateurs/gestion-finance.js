@@ -500,13 +500,13 @@ function genererTva(rng = Math.random) {
         formule: `TVA = HT × taux = ${fmtNombre(htA)} × ${fmtNombre(taux / 100, taux % 1 ? 3 : 2)} = ${e2(tvaA)}`,
         erreursClassiques: piegesDe(tvaA, [erreur(ttcA, 'Tu as donné le prix TTC : la TVA est seulement l’impôt ajouté au HT.', 0.01)], 0.01) },
       { id: 'ttcA', libelle: 'Prix TTC de l’article A', unite: '€', reponse: ttcA, entier: false, tolerance: 0.01,
-        formule: `TTC = HT × (1 + taux) = ${fmtNombre(htA)} × ${fmtNombre(coef, 3)} = ${e2(ttcA)}`,
+        formule: `TTC = HT × (1 + taux) = ${fmtNombre(htA)} × ${fmtNombre(coef, taux % 1 ? 3 : 2)} = ${e2(ttcA)}`,
         erreursClassiques: piegesDe(ttcA, [erreur(tvaA, 'Tu as donné la TVA seule : il faut l’ajouter au prix HT.', 0.01)], 0.01) },
       { id: 'htB', libelle: 'Prix HT de l’article B', unite: '€', reponse: htB, entier: false, tolerance: 0.01,
-        formule: `HT = TTC ÷ (1 + taux) = ${fmtNombre(ttcB, ttcB % 1 ? 2 : 0)} ÷ ${fmtNombre(coef, 3)} = ${e0(htB)}`,
+        formule: `HT = TTC ÷ (1 + taux) = ${fmtNombre(ttcB, ttcB % 1 ? 2 : 0)} ÷ ${fmtNombre(coef, taux % 1 ? 3 : 2)} = ${e0(htB)}`,
         erreursClassiques: piegesDe(htB, [erreur(centimes(ttcB * (1 - taux / 100)), 'On ne « retire pas le pourcentage » : il faut diviser le TTC par (1 + taux).', 0.02)], 0.01) },
       { id: 'tvaB', libelle: 'TVA de l’article B', unite: '€', reponse: tvaB, entier: false, tolerance: 0.01,
-        formule: `TVA = TTC − HT = ${fmtNombre(ttcB, ttcB % 1 ? 2 : 0)} − ${e0(htB)} = ${e2(tvaB)}`,
+        formule: `TVA = TTC − HT = ${fmtNombre(ttcB, ttcB % 1 ? 2 : 0)} − ${fmtNombre(htB)} = ${e2(tvaB)}`,
         erreursClassiques: piegesDe(tvaB, [erreur(centimes(ttcB * (taux / 100)), 'Tu as appliqué le taux au TTC : la TVA est TTC − HT, ou HT × taux.', 0.02)], 0.01) },
       { id: 'collectee', libelle: 'TVA collectée du mois', unite: '€', reponse: collectee,
         formule: `TVA collectée = ventes HT × 20 % = ${fmtNombre(ventes)} × 0,20 = ${e0(collectee)}`,
@@ -612,10 +612,10 @@ function genererFacturePaie(rng = Math.random) {
 // 4. Fin d'exercice : coût d'acquisition, amortissement linéaire, VNC, coût des marchandises vendues, dépréciation.
 function genererInventaire(rng = Math.random) {
   const duree = choisir(rng, [4, 5, 8, 10])
-  const annuite = 500 * entierEntre(rng, 2, 12)
+  const annuite = 500 * entierEntre(rng, 4, 16)
   const acquisition = annuite * duree
-  const transport = 100 * entierEntre(rng, 2, 10)
-  const installation = 100 * entierEntre(rng, 5, 25)
+  const transport = 100 * entierEntre(rng, 2, 8)
+  const installation = 100 * entierEntre(rng, 3, 15)
   const prix = acquisition - transport - installation
   const n = entierEntre(rng, 2, duree - 1)
   const cumul = annuite * n
@@ -656,8 +656,8 @@ function genererInventaire(rng = Math.random) {
         [erreur(cumul, 'Tu as donné le cumul des amortissements : la VNC est ce qui reste.'), erreur(acquisition - annuite, 'Retire le cumul de toutes les annuités écoulées, pas seulement une.')]),
       ligne('cmv', 'Coût d’achat des marchandises vendues', cmv, `Coût d’achat des marchandises vendues = achats + stock initial − stock final = ${fmtNombre(achats)} + ${fmtNombre(si)} − ${fmtNombre(sf)} = ${e0(cmv)}`,
         [erreur(achats, 'Tiens compte de la variation de stock : on ne compte que ce qui a été consommé.'), erreur(achats - si + sf, 'Le stock initial s’ajoute et le stock final se retire.')]),
-      ligne('variation', 'Variation de stock (stock final − stock initial)', sf - si, `Variation = stock final − stock initial = ${fmtNombre(sf)} − ${fmtNombre(si)} = ${e0(sf - si)}`,
-        [erreur(si - sf, 'Attention au sens : stock final − stock initial.')]),
+      ligne('variation', 'Augmentation du stock sur l’exercice (négative si le stock baisse)', sf - si, `Augmentation du stock = stock final − stock initial = ${fmtNombre(sf)} − ${fmtNombre(si)} = ${e0(sf - si)}`,
+        [erreur(si - sf, 'Attention au sens : stock final − stock initial (positif si le stock augmente).')]),
       ligne('deprec', 'Dépréciation de la créance douteuse', deprec, `Dépréciation = créance HT × risque = ${fmtNombre(creanceHt)} × ${fmtNombre(risque)} % = ${e0(deprec)}`,
         [erreur((creanceTtc * risque) / 100, 'La dépréciation se calcule sur le montant HT, pas sur le TTC.')]),
       ligne('net', 'Valeur de la créance après dépréciation (HT)', creanceHt - deprec, `Valeur nette de la créance = créance HT − dépréciation = ${fmtNombre(creanceHt)} − ${fmtNombre(deprec)} = ${e0(creanceHt - deprec)}`,
