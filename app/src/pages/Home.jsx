@@ -96,6 +96,11 @@ export default function Home() {
           <div><h2>{t('training')}<PastillePremium to="/revision" /></h2><p>{t('trainingDesc')}</p></div>
           <span className="home-destination-arrow" aria-hidden>→</span>
         </Link>
+        {state.account?.role !== 'prof' && <Link to="/labo" className="home-destination">
+          <span className="home-destination-icon" aria-hidden>🧪</span>
+          <div><h2>{t('laboTab')}<PastillePremium to="/labo" /></h2><p>{tr('Exercices à part, chapitre par chapitre.')}</p></div>
+          <span className="home-destination-arrow" aria-hidden>→</span>
+        </Link>}
         <Link to="/classe" className="home-destination">
           <span className="home-destination-icon" aria-hidden>🏫</span>
           <div><h2>{t('myClass')}</h2><p>Retrouve ta classe et ses activités.</p></div>

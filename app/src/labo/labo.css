@@ -94,3 +94,10 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 .labo-etapes { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
 .labo-etape-pastille { display: inline-grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 .4rem; font-size: .85rem; font-weight: 700; border: 1px solid var(--labo-trait); border-radius: 6px; }
 .labo-etape-pastille[aria-current='step'] { background: var(--c-ink); color: var(--c-card); border-color: var(--c-ink); }
+
+/* Fil d'Ariane du Labo : Labo > Matière > Chapitre */
+.labo-fil { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .25rem; font-size: .85rem; }
+.labo-fil li { display: inline-flex; align-items: center; min-height: 44px; }
+.labo-fil li + li::before { content: '›'; margin-right: .25rem; color: var(--c-ink); opacity: .6; }
+.labo-fil a { display: inline-flex; align-items: center; min-height: 44px; color: var(--c-accent-texte); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.labo-fil [aria-current='page'] { font-weight: 600; }

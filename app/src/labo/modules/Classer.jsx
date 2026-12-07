@@ -18,7 +18,7 @@ export default function Classer() {
 }
 
 function Exercice({ exercice, numero, total, deja, suivant }) {
-  const { gagner, badge } = useLabo()
+  const { gagner, badge, resultat } = useLabo()
   const elements = useMemo(() => melanger(exercice.elements), [exercice])
   const [rangs, setRangs] = useState({}) // id d'élément → id de catégorie
   const [verifie, setVerifie] = useState(false)
@@ -31,6 +31,7 @@ function Exercice({ exercice, numero, total, deja, suivant }) {
 
   const verifier = () => {
     setVerifie(true)
+    resultat('classer', (justes / elements.length) * 100)
     if (deja.has(exercice.id)) return
     deja.add(exercice.id)
     if (justes > 0) gagner(justes * XP_ELEMENT, `${justes} bien rangé${justes > 1 ? 's' : ''}`)

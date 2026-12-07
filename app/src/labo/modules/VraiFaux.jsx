@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { melanger } from '../saisie.js'
+import { MIN_REPONSES_VF } from '../progression.js'
 
 const DUREE_MS = 60000
 const PENALITE_MS = 3000
@@ -9,7 +10,7 @@ const XP_BONNE = 3
 const SEUIL_BADGE = 15
 
 export default function VraiFaux() {
-  const { donnees, gagner, badge, meilleur, etat } = useLabo()
+  const { donnees, gagner, badge, meilleur, etat, resultat } = useLabo()
   const [partie, setPartie] = useState(0)
   const [phase, setPhase] = useState('accueil') // accueil | jeu | fin
   const [bilan, setBilan] = useState(null)
@@ -18,6 +19,8 @@ export default function VraiFaux() {
   const terminer = (b) => {
     const nouveau = meilleur('vf', b.bonnes)
     if (b.bonnes >= SEUIL_BADGE) badge('vf-15')
+    // Pour la maîtrise : assez de réponses données (une manche de 2 réponses justes ne prouve rien).
+    if (b.total >= Math.min(MIN_REPONSES_VF, donnees.vraiFaux.length)) resultat('vraiFaux', (b.bonnes / b.total) * 100)
     setBilan({ ...b, nouveau })
     setPhase('fin')
   }

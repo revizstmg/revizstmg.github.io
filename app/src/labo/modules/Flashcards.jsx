@@ -1,22 +1,23 @@
 // Flashcards : recto/verso, « Je savais / Je ne savais pas », cartes ratées remises en fin de paquet.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { melanger } from '../saisie.js'
 
 export default function Flashcards() {
-  const { donnees, gagner, memoire } = useLabo()
+  const { donnees, gagner, memoire, resultat } = useLabo()
   const deja = (memoire.current.flashcards ||= new Set()) // cartes déjà retournées (l'XP ne se gagne qu'une fois)
   const [partie, setPartie] = useState(0)
-  return <Paquet key={partie} cartes={donnees.flashcards} gagner={gagner} deja={deja} rejouer={() => setPartie((p) => p + 1)} />
+  return <Paquet key={partie} cartes={donnees.flashcards} gagner={gagner} resultat={resultat} deja={deja} rejouer={() => setPartie((p) => p + 1)} />
 }
 
-function Paquet({ cartes, gagner, deja, rejouer }) {
+function Paquet({ cartes, gagner, resultat, deja, rejouer }) {
   const [paquet, setPaquet] = useState(() => melanger(cartes))
   const [pos, setPos] = useState(0)
   const [verso, setVerso] = useState(false)
   const [vu, setVu] = useState(false)
   const [ratees, setRatees] = useState(0)
   const carte = paquet[pos]
+  useEffect(() => { if (!carte) resultat('flashcards', 100) }, [carte]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const retourner = () => {
     if (!verso && !deja.has(carte.id)) { deja.add(carte.id); gagner(2, 'carte retournée') }
