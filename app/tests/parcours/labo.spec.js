@@ -62,9 +62,10 @@ test('adresses : onglet inconnu ou Labo inconnu', async ({ page }) => {
   await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
   await page.goto('./#/labo/inconnu')
   await expect(page.locator('[data-labo]')).toHaveCount(0)
+  // /labo est l'accueil de l'espace Labo (plus une redirection vers le Labo de Gestion-Finance).
   await page.goto('./#/labo')
-  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
-  await expect(page.locator('[data-labo]')).toBeVisible()
+  await expect(page.locator('[data-labo-espace]')).toBeVisible()
+  await expect(page.locator('[data-labo]')).toHaveCount(0)
 })
 
 for (const theme of ['light', 'dark']) {

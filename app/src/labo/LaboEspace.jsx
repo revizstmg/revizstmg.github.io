@@ -171,7 +171,7 @@ function Ligne({ ligne, prog }) {
   const e = etatLabo(prog, labo.id, labo.modules)
   return (
     <li>
-      <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} className="card block min-h-[64px] space-y-1.5 p-3">
+      <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-no-translate lang="fr" className="card block min-h-[64px] space-y-1.5 p-3">
         <span className="block font-semibold leading-snug">{ligne.titre}</span>
         <span className="flex flex-wrap items-center gap-x-3 text-xs">
           {ligne.riche && <span className="font-semibold" data-labo-riche><span aria-hidden>⭐ </span>riche</span>}
