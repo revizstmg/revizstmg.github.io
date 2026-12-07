@@ -9,7 +9,7 @@ export default [
     theme: 'gf-t1',
     sections: [1, 4, 19, 18, 6, 8, 9],
     chapitre: 'Les règles comptables : image fidèle, plan comptable et partie double',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'resultatBilan',
     donnees: () => import('../data/gf-compta-regles.json'),
     cours: [
