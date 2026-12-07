@@ -48,11 +48,11 @@ export default function Erreurs() {
   }
 
   const compteur = (
-    <p className="mt-1 text-sm labo-doux" data-erreurs-compteur>{NOMS[courant.type]} · il en reste {nbErreurs}</p>
+    <p className="mt-1 text-sm labo-doux" data-erreurs-compteur data-no-translate lang="fr">{NOMS[courant.type]} · il en reste {nbErreurs}</p>
   )
   const cle = `${seance}-${bilan.vus}-${courant.type}-${courant.id}`
   return (
-    <div className="space-y-3" data-erreurs>
+    <div className="space-y-3" data-erreurs data-no-translate lang="fr">
       <Astuce cle="erreurs">Juste deux fois de suite : l’erreur sort de la liste.</Astuce>
       {courant.type === 'qcm' && <RevueQcm key={cle} q={donnees.qcm.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'vf' && <RevueVF key={cle} s={donnees.vraiFaux.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}

@@ -133,7 +133,7 @@ describe('Labo : plan d’une matière', () => {
     expect(themes.find((t) => t.themeId === 'gf-t2').groupes.some((g) => g.titre && g.lignes.some((l) => l.cle === 'gf-sig-caf'))).toBe(true)
     // les sections couvertes par le Labo riche n'ont pas de ligne « légère » en plus
     expect(lignes.some((l) => l.cle === 'auto-gf-t2-8')).toBe(false)
-    expect(bilanMatiere(lignes, vide)).toEqual({ total: lignes.length, maitrises: 0, commences: 0 })
+    expect(bilanMatiere(lignes, vide)).toEqual({ total: lignes.length, maitrises: 0, commences: 0, pct: 0 })
     const p = fait(vide, 'gf-sig-caf', 'qcm', 100)
     expect(bilanMatiere(lignes, p).commences).toBe(1)
   })

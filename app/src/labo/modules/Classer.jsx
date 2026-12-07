@@ -122,7 +122,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
                 <button type="button" className="btn-ghost" data-recommencer onClick={() => { setRangs({}); setVerifie(false) }}>Recommencer</button>
                 <button type="button" className="btn-primary" data-suivant onClick={suivant}>{total > 1 ? 'Exercice suivant' : 'Rejouer'}</button>
               </div>
-              {numero + 1 === total && <Suite module="classer" rejouer={suivant} libelleRejouer={total > 1 ? 'Rejouer la série' : 'Rejouer'} focus={false} />}
+              {numero + 1 === total && <Suite module="classer" focus={false} />}
             </>
           )}
         </div>

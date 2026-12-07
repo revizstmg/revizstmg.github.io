@@ -8,7 +8,9 @@ import { installerLaboTest, LABO_TEST, DONNEES_TEST } from './labo-fixture.js'
 const CHAPITRE = './#/subject/droit/theme/droit-t5/chapter/0'
 const AUTO = './#/labo/auto/droit-t5/0'
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
-const onglets = (page) => page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet))
+// Onglets des exercices (le parcours et la banque « À revoir » sont à part).
+const onglets = (page) => page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet).filter((o) => o !== 'parcours' && o !== 'erreurs'))
+const lancerQcm = async (page) => { await page.locator('[data-qcm-debut], [data-qcm-compteur]').first().waitFor(); if (await page.locator('[data-choix-nombre]').count()) await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click() }
 
 test.describe('Labo léger automatique', () => {
   test('Premium : la carte « Labo du chapitre » est dans l’onglet Exercices d’un chapitre hors Gestion-Finance et ouvre le Labo', async ({ page }) => {
@@ -62,6 +64,7 @@ test.describe('Labo léger automatique', () => {
     await expect(page.locator('[data-flash-carte]')).toContainText('Réponse')
     expect(await xpAffiche(page)).toBe(2)
     await page.locator('[data-onglet="qcm"]').click()
+    await lancerQcm(page)
     await expect(page.locator('[data-qcm-compteur]')).toContainText(/Question 1 sur \d+/)
     await expect(page.locator('[data-indice]')).toHaveCount(0) // le contenu du chapitre n'a pas d'indice : rien d'inventé
     await page.locator('[data-choix="bonne"]').click()
@@ -117,15 +120,19 @@ test.describe('Labo léger automatique', () => {
 test.describe('Labo riche de test : modules génériques', () => {
   test.beforeEach(async ({ page }) => { await installerLaboTest(page) })
 
-  test('les onglets viennent des données : pas d’escalier, premier module déclaré par défaut, onglet non déclaré refusé', async ({ page }) => {
+  test('les onglets viennent des données : pas d’escalier, parcours par défaut, onglet non déclaré refusé', async ({ page }) => {
     const erreurs = await preparer(page)
     await page.goto(LABO_TEST); await attendreAccueil(page)
-    await expect(page).toHaveURL(/#\/labo\/fixture-labo\/flashcards$/)
+    await expect(page).toHaveURL(/#\/labo\/fixture-labo\/parcours$/)
     expect(await onglets(page)).toEqual(['flashcards', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul'])
+    // Le parcours propose les modules dans l'ordre pédagogique, et « Continuer » mène au premier.
+    await expect(page.locator('[data-parcours-etape]')).toHaveCount(6)
+    expect(await page.locator('[data-parcours-etape]').evaluateAll((l) => l.map((e) => e.dataset.parcoursEtape))).toEqual(['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'])
+    await expect(page.locator('[data-continuer]')).toHaveAttribute('data-continuer', 'flashcards')
     await page.goto(`${LABO_TEST}/escalier`)
-    await expect(page).toHaveURL(/#\/labo\/fixture-labo\/flashcards$/)
+    await expect(page).toHaveURL(/#\/labo\/fixture-labo\/parcours$/)
     await page.goto(`${LABO_TEST}/plus-moins`)
-    await expect(page).toHaveURL(/#\/labo\/fixture-labo\/flashcards$/)
+    await expect(page).toHaveURL(/#\/labo\/fixture-labo\/parcours$/)
     await expect(page.locator('[data-labo-niveau]')).toContainText('Débutant') // matière droit : titres génériques
     await page.locator('[data-labo-badges] summary').click()
     await expect(page.locator('[data-labo-badges]')).toContainText('Tout bien rangé')
@@ -294,11 +301,11 @@ test.describe('Labo riche de test : modules génériques', () => {
     })
   }
 
-  test('clavier : flèches entre les six onglets du Labo de test', async ({ page }) => {
+  test('clavier : flèches entre les onglets du Labo de test (parcours compris)', async ({ page }) => {
     const erreurs = await preparer(page)
     await page.goto(LABO_TEST); await attendreAccueil(page)
-    await page.locator('[data-onglet="flashcards"]').focus()
-    for (const [touche, attendu] of [['ArrowRight', 'qcm'], ['ArrowRight', 'vrai-faux'], ['ArrowRight', 'classer'], ['ArrowRight', 'cas'], ['ArrowRight', 'calcul'], ['ArrowRight', 'flashcards'], ['End', 'calcul'], ['Home', 'flashcards'], ['ArrowLeft', 'calcul']]) {
+    await page.locator('[data-onglet="parcours"]').focus()
+    for (const [touche, attendu] of [['ArrowRight', 'flashcards'], ['ArrowRight', 'qcm'], ['ArrowRight', 'vrai-faux'], ['ArrowRight', 'classer'], ['ArrowRight', 'cas'], ['ArrowRight', 'calcul'], ['ArrowRight', 'parcours'], ['End', 'calcul'], ['Home', 'parcours'], ['ArrowLeft', 'calcul']]) {
       await page.keyboard.press(touche)
       await expect(page).toHaveURL(new RegExp(`#/labo/fixture-labo/${attendu}$`))
       await expect(page.locator(`[data-onglet="${attendu}"]`)).toBeFocused()

@@ -44,7 +44,7 @@ export function Astuce({ cle, children }) {
   const { astuces } = useLabo()
   if (astuces.vue(cle)) return null
   return (
-    <div className="labo-astuce" role="note" data-labo-astuce={cle}>
+    <div className="labo-astuce" role="note" data-labo-astuce={cle} data-no-translate lang="fr">
       <p className="min-w-0 flex-1 text-sm">{children}</p>
       <button type="button" className="btn-ghost labo-petit" onClick={() => astuces.voir(cle)}>Compris</button>
     </div>
@@ -60,7 +60,7 @@ export function texteRetour(q, juste, choisi) {
 export function Retour({ juste, q, choisi, labo, titre }) {
   const lien = q.section != null && labo
   return (
-    <div className="space-y-2" data-explication>
+    <div className="space-y-2" data-explication data-no-translate lang="fr">
       <p className="text-sm"><strong>{titre || (juste ? 'Bien joué. ' : 'Pas tout à fait. ')}</strong>{texteRetour(q, juste, choisi)}</p>
       {lien && <Link className="lien-retour labo-lien" data-revoir-cours to={adresseCours(labo, q.section)}>Revoir dans le cours</Link>}
     </div>
@@ -126,7 +126,7 @@ export function Question({ q, choix, reponse, indice, onRepondre, onIndice, onSu
 export function ChoixNombre({ total, onChoix, titre = 'Combien de questions ?' }) {
   const { nombres } = taillesProposees(total)
   return (
-    <div className="space-y-2" data-choix-nombre>
+    <div className="space-y-2" data-choix-nombre data-no-translate lang="fr">
       <p className="font-semibold">{titre}</p>
       <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${nombres.length + 1}, minmax(0, 1fr))` }}>
         {nombres.map((n) => <button key={n} type="button" className="btn-ghost labo-gros-choix" data-nb={n} onClick={() => onChoix(n)}>{n}</button>)}
@@ -145,12 +145,12 @@ export function Suite({ module, rejouer, libelleRejouer = 'Rejouer', sansErreurs
   useEffect(() => { if (focus) refPrincipal.current?.focus({ preventScroll: true }) }, [focus])
   const nomProchaine = ailleurs ? nomDuModule(ailleurs.module) : ''
   const principal = ailleurs
-    ? <button type="button" className="btn-primary w-full" ref={refPrincipal} data-prochaine-etape={ailleurs.module} onClick={() => aller(ailleurs.module)}>Suite : {nomProchaine}</button>
+    ? <button type="button" className="btn-primary w-full" ref={refPrincipal} data-prochaine-etape={ailleurs.module} data-no-translate lang="fr" onClick={() => aller(ailleurs.module)}>Suite : {nomProchaine}</button>
     : rejouer
-      ? <button type="button" className="btn-primary w-full" ref={refPrincipal} data-rejouer onClick={rejouer} {...attrRejouer}>{libelleRejouer}</button>
-      : <button type="button" className="btn-primary w-full" ref={refPrincipal} data-vers-parcours onClick={() => aller('parcours')}>Parcours</button>
+      ? <button type="button" className="btn-primary w-full" ref={refPrincipal} data-rejouer onClick={rejouer} {...attrRejouer} data-no-translate lang="fr">{libelleRejouer}</button>
+      : <button type="button" className="btn-primary w-full" ref={refPrincipal} data-vers-parcours data-no-translate lang="fr" onClick={() => aller('parcours')}>Parcours</button>
   return (
-    <div className="space-y-2" data-suite-partie>
+    <div className="space-y-2" data-suite-partie data-no-translate lang="fr">
       {principal}
       <div className={`grid gap-2 ${ailleurs && rejouer ? 'grid-cols-2' : 'grid-cols-1'}`}>
         {ailleurs && rejouer && <button type="button" className="btn-ghost" data-rejouer onClick={rejouer} {...attrRejouer}>{libelleRejouer}</button>}

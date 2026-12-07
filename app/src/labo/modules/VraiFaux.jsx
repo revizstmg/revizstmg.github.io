@@ -80,7 +80,7 @@ function ARetenir({ ratees }) {
   const { labo } = useLabo()
   if (!ratees.length) return null
   return (
-    <div>
+    <div data-no-translate lang="fr">
       <h3 className="font-semibold">À retenir</h3>
       <ul className="mt-1 space-y-2 text-sm">
         {ratees.map((r) => (
@@ -189,7 +189,7 @@ function Libre({ liste, depart, quitter, recommencer }) {
       avance={avance}
       libelleSuite={p.i + 1 < total ? 'Phrase suivante' : 'Voir mon résultat'}
       compteur={(
-        <div className="mt-1 flex items-center justify-between gap-3">
+        <div className="mt-1 flex items-center justify-between gap-3" data-no-translate lang="fr">
           <p className="text-sm labo-doux" data-vf-compteur>Phrase {p.i + 1} sur {total}</p>
           <button type="button" className="btn-ghost labo-petit" onClick={quitter}>Quitter</button>
         </div>

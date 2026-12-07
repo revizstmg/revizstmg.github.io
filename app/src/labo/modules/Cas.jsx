@@ -93,7 +93,7 @@ function Partie({ cas, numero, total, suivant, depart }) {
             <button type="button" className="btn-ghost" data-rejouer onClick={refaire}>Refaire ce cas</button>
             <button type="button" className="btn-primary" data-suivant onClick={suivant}>{total > 1 ? 'Cas suivant' : 'Rejouer'}</button>
           </div>
-          {numero + 1 === total && <Suite module="cas" rejouer={suivant} libelleRejouer={total > 1 ? 'Rejouer la série' : 'Rejouer'} focus={false} />}
+          {numero + 1 === total && <Suite module="cas" focus={false} />}
         </div>
       </section>
     )
@@ -115,7 +115,7 @@ function Partie({ cas, numero, total, suivant, depart }) {
         enTete={(
           <>
             {entete}
-            <div className="card p-4 space-y-2">
+            <div className="card p-4 space-y-2" data-no-translate lang="fr">
               <ol className="labo-etapes" aria-label="Étapes du cas">
                 {cas.etapes.map((x, k) => <li key={x.id} className="labo-etape-pastille" aria-current={k === p.i ? 'step' : undefined}>{k + 1}<span className="sr-only"> sur {nb}</span></li>)}
               </ol>

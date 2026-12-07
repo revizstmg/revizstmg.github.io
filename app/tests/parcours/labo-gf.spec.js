@@ -13,7 +13,7 @@ const THEMES = {
   'gf-t3': { labos: { 'gf-seuil-rentabilite': [0, BASE], 'gf-couts-decision': [6, BASE], 'gf-budgets-investissement': [12, BASE] } },
 }
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
-const onglets = (page) => page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet))
+const onglets = (page) => page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet).filter((o) => o !== 'parcours' && o !== 'erreurs'))
 
 for (const [theme, { labos }] of Object.entries(THEMES)) {
   const ids = Object.keys(labos)
@@ -59,6 +59,7 @@ for (const [theme, { labos }] of Object.entries(THEMES)) {
     // QCM : dix questions tirées parmi plus de trente, une bonne réponse
     await page.goto(`${LABO}/qcm`); await attendreAccueil(page)
     expect(donnees.qcm.length).toBeGreaterThanOrEqual(30)
+    await page.locator('[data-nb="10"]').click()
     await expect(page.locator('[data-qcm-compteur]')).toContainText('Question 1 sur 10')
     await page.locator('[data-choix="bonne"]').click()
     await expect(page.locator('[data-explication]')).toContainText('Bien joué')

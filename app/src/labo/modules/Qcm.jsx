@@ -119,7 +119,7 @@ function Partie({ liste, depart, rejouer }) {
       attrQuestion={{ 'data-qcm-question': '' }}
       xpIndice="10 XP sans, 5 avec"
       enTete={(
-        <div className="card p-4" aria-labelledby="qcm-titre">
+        <div className="card p-4" data-no-translate lang="fr">
           <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
           <div className="labo-xp mt-2" role="progressbar" aria-label="Avancement du QCM" aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
           <p className="mt-1 text-sm labo-doux" data-qcm-compteur>Question {p.i + 1} sur {total}</p>
