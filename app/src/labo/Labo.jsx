@@ -2,6 +2,7 @@
 // le contenu (JSON), le générateur d'entreprise et les liens de cours viennent du registre (index.js).
 import './labo.css'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import Introuvable from '../pages/Introuvable.jsx'
 import { useStore } from '../store.jsx'
@@ -236,9 +237,13 @@ function LaboOuvert({ labo, onglet }) {
         )}
       </div>
 
-      <div className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
-        {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}</p>)}
-      </div>
+      {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
+      {createPortal(
+        <div data-no-translate lang="fr" className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
+          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}</p>)}
+        </div>,
+        document.body,
+      )}
     </div>
   )
 }
