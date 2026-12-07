@@ -47,19 +47,21 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   await expect(riche).toContainText('riche')
   await expect(riche).toHaveAttribute('data-etat', 'pas-commence')
   await expect(riche).toContainText('Pas commencé')
-  expect(await page.locator('[data-labo-ligne-type="riche"]').count()).toBe(1)
+  // Gestion-Finance : les onze Labos riches couvrent tous les chapitres du programme, aucun Labo léger.
+  expect(await page.locator('[data-labo-ligne-type="riche"]').count()).toBe(11)
+  await expect(page.locator('[data-labo-ligne-type="auto"]')).toHaveCount(0)
+  await page.goto('./#/labo/m/droit'); await attendreAccueil(page)
   await ligneAuto(page).click()
-  await expect(page).toHaveURL(/#\/labo\/auto\/gf-t\d\/\d+\/[a-z-]+$/)
+  await expect(page).toHaveURL(/#\/labo\/auto\/droit-t\d+\/\d+\/[a-z-]+$/)
   await expect(page.locator('[data-labo]')).toHaveAttribute('data-labo-auto', '')
   // Fil d'Ariane : Labo > Matière > Chapitre, dans l'espace Labo.
   const fil = page.locator('[data-labo-fil]')
   await expect(fil.getByRole('link')).toHaveCount(2)
   await expect(fil.locator('[aria-current="page"]')).toBeVisible()
   await expect(fil.getByRole('link').nth(0)).toHaveAttribute('href', /#\/labo$/)
-  await expect(fil.getByRole('link').nth(1)).toHaveAttribute('href', /#\/labo\/m\/gestion-finance$/)
+  await expect(fil.getByRole('link').nth(1)).toHaveAttribute('href', /#\/labo\/m\/droit$/)
   await expect(page.locator('[data-labo-cours="principal"]')).toContainText('fiche de cours')
-  await fil.getByRole('link').nth(1).click()
-  await expect(page).toHaveURL(/#\/labo\/m\/gestion-finance$/)
+  await page.goto(MATIERE); await attendreAccueil(page)
   // On rejoue depuis l'espace, sans passer par un cours : le Labo riche s'ouvre aussi.
   await riche.click()
   await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/[a-z-]+$/)
@@ -69,7 +71,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
 test('progression : un QCM fait passe le chapitre « en cours », la série et « Reprendre » apparaissent', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
-  await page.goto(MATIERE); await attendreAccueil(page)
+  await page.goto('./#/labo/m/droit'); await attendreAccueil(page)
   const ligne = ligneAuto(page)
   const id = await ligne.getAttribute('data-labo-ligne')
   const titre = (await ligne.locator('span').first().innerText()).trim()
@@ -81,7 +83,7 @@ test('progression : un QCM fait passe le chapitre « en cours », la série et �
     await page.locator('[data-suite]').click()
   }
   await expect(page.locator('[data-qcm-fin]')).toBeVisible()
-  await page.goto(MATIERE)
+  await page.goto('./#/labo/m/droit')
   const apres = page.locator(`[data-labo-ligne="${id}"]`)
   await expect(apres).toHaveAttribute('data-etat', /en-cours|maitrise/)
   await page.goto('./#/labo')
@@ -164,10 +166,10 @@ test('clavier : choisir une matière puis un chapitre sans souris', async ({ pag
   await expect(carte).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#\/labo\/m\/gestion-finance$/)
-  const ligne = ligneAuto(page)
+  const ligne = page.locator('[data-labo-ligne-type="riche"]').first()
   await ligne.focus()
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/#\/labo\/auto\//)
+  await expect(page).toHaveURL(/#\/labo\/gf-[a-z-]+\//)
 })
 
 for (const theme of ['light', 'dark']) {
