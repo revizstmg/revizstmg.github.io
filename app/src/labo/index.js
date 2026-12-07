@@ -17,7 +17,21 @@ export const ONGLETS = [
   { id: 'calcul', module: 'calcul', titre: 'Calcul guidé', icone: '🧮' },
 ]
 export const MODULES = ONGLETS.map((o) => o.module)
-export const ongletValide = (id) => ONGLETS.some((o) => o.id === id)
+// Une demi-phrase par module, pour le parcours du chapitre.
+export const PHRASES = {
+  escalier: 'La vue d’ensemble, barre par barre.',
+  flashcards: 'Retiens les notions clés.',
+  qcm: 'Teste-toi, question par question.',
+  vraiFaux: '60 secondes pour trancher.',
+  classer: 'Range chaque élément.',
+  plusMoins: 'Ajoute ou retire, comme dans la formule.',
+  cas: 'Une situation, étape par étape.',
+  calcul: 'Calcule avec des chiffres neufs.',
+}
+// Deux onglets propres au moteur (aucun Labo ne les déclare) : l'entrée « Parcours » et la banque « À revoir ».
+export const ONGLET_PARCOURS = { id: 'parcours', module: 'parcours', titre: 'Parcours', icone: '🧭' }
+export const ONGLET_ERREURS = { id: 'erreurs', module: 'erreurs', titre: 'À revoir', icone: '🔁' }
+export const ongletValide = (id) => ONGLETS.some((o) => o.id === id) || id === ONGLET_PARCOURS.id || id === ONGLET_ERREURS.id
 
 export const LABOS = Object.fromEntries(ENTREES.map((e) => [e.id, e]))
 
@@ -57,5 +71,7 @@ export function ongletsDisponibles(labo, donnees, entreprise) {
   return ongletsDeclares(labo).filter((o) => (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise)))
 }
 
-// Onglet ouvert par /labo/:id : le premier module déclaré.
-export const ongletParDefaut = (labo) => ongletsDeclares(labo)[0]?.id || 'qcm'
+// Onglet ouvert par /labo/:id : le parcours du chapitre.
+export const ongletParDefaut = () => ONGLET_PARCOURS.id
+// Premier module déclaré (premier exercice du Labo).
+export const premierOnglet = (labo) => ongletsDeclares(labo)[0]?.id || 'qcm'

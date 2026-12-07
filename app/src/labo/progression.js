@@ -7,7 +7,7 @@
 //  - s'il a du Vrai/Faux : meilleure manche ≥ 80 % de bonnes réponses, sur au moins 8 réponses (ou toutes les phrases s'il y en a moins) ;
 //  - s'il a du Classer, un Cas ou un Calcul guidé : au moins un de ces modules réussi à ≥ 80 % ;
 //  - sinon (flashcards, + ou −, escalier seulement) : avoir fait au moins un de ses modules.
-import { todayKey, addDays } from '../data/srs.js'
+import { todayKey, addDays, daysBetween } from '../data/srs.js'
 
 export const CLE_PROGRESSION = 'stmg_labo_prog_v1'
 export const SEUIL_MAITRISE = 80
@@ -132,4 +132,79 @@ export function badgesEspace({ maitrises = 0, serieJours = 0 } = {}) {
     { id: 'serie-3', nom: 'Série de 3 jours', quoi: 'Travailler dans le Labo trois jours de suite.', obtenu: serieJours >= 3 },
     { id: 'serie-7', nom: 'Série de 7 jours', quoi: 'Travailler dans le Labo sept jours de suite.', obtenu: serieJours >= 7 },
   ]
+}
+
+// ---------- Parcours guidé et jauge de maîtrise ----------
+
+// Ordre pédagogique du parcours : la vue d'ensemble, puis du plus léger au plus exigeant.
+export const ORDRE_PARCOURS = ['escalier', 'flashcards', 'qcm', 'vraiFaux', 'classer', 'plusMoins', 'cas', 'calcul']
+const SANS_SEUIL = ['escalier', 'flashcards', 'plusMoins'] // « fait » suffit (pas de score à atteindre)
+
+// Les étapes du parcours d'un Labo : [{ module, etat: 'a-faire' | 'en-cours' | 'maitrise', meilleur, parties }].
+// `modules` : les modules réellement affichés ; `enCours(module)` : vrai s'il y a une partie à reprendre.
+export function etapesParcours(prog, laboId, modules, enCours = () => false) {
+  const l = prog?.labos?.[laboId]
+  return ORDRE_PARCOURS.filter((m) => (modules || []).includes(m)).map((module) => {
+    const r = l?.modules?.[module]
+    const parties = r?.parties || 0
+    const meilleur = r ? r.meilleur : null
+    let etat = 'a-faire'
+    if (r && (SANS_SEUIL.includes(module) || r.meilleur >= SEUIL_MAITRISE)) etat = 'maitrise'
+    else if (r || enCours(module)) etat = 'en-cours'
+    return { module, etat, meilleur, parties }
+  })
+}
+
+// Prochaine étape à faire : la première non maîtrisée après `apres` (module qu'on vient de finir) ; sinon la première non maîtrisée ; sinon null.
+export function prochaineEtape(etapes, apres = null) {
+  const i = apres ? etapes.findIndex((e) => e.module === apres) : -1
+  const restantes = etapes.filter((e) => e.etat !== 'maitrise')
+  if (!restantes.length) return null
+  return etapes.slice(i + 1).find((e) => e.etat !== 'maitrise') || restantes[0]
+}
+
+// Étape à rejouer quand tout est maîtrisé : celle au plus faible score (les modules « fait » en dernier).
+export function etapeARejouer(etapes) {
+  return [...etapes].sort((a, b) => (a.meilleur ?? 101) - (b.meilleur ?? 101))[0] || null
+}
+
+const NOMS_MODULES = { qcm: 'QCM', vraiFaux: 'Vrai/Faux', classer: 'Classer', cas: 'Cas', calcul: 'Calcul guidé', flashcards: 'Flashcards', plusMoins: '+ ou −', escalier: 'Escalier' }
+export const nomDuModule = (m) => NOMS_MODULES[m] || m
+
+// Jauge de maîtrise d'un Labo (0 à 100) et ce qui manque, en phrases courtes. Chaque critère de la règle de maîtrise compte
+// pour sa part (score ÷ seuil, plafonné à 1) : 100 % seulement quand le chapitre est maîtrisé.
+export function jauge(prog, laboId, modules) {
+  const l = prog?.labos?.[laboId]
+  const liste = criteres(modules)
+  if (!liste.length) return { pct: l && Object.keys(l.modules || {}).length ? 100 : 0, manque: [], maitrise: !!(l && Object.keys(l.modules || {}).length) }
+  let somme = 0
+  const manque = []
+  for (const c of liste) {
+    const scores = c.modules.map((x) => l?.modules?.[x]).filter(Boolean)
+    const meilleur = scores.length ? Math.max(...scores.map((r) => r.meilleur)) : null
+    const ok = scores.length > 0 && (c.sansSeuil || meilleur >= SEUIL_MAITRISE)
+    somme += ok ? 1 : meilleur === null || c.sansSeuil ? 0 : Math.min(meilleur / SEUIL_MAITRISE, 1)
+    if (ok) continue
+    const noms = c.modules.map(nomDuModule)
+    const essai = meilleur === null ? '' : ` (meilleur : ${meilleur} %)`
+    if (c.id === 'qcm') manque.push(`le QCM à ${SEUIL_MAITRISE} %${essai}`)
+    else if (c.id === 'vraiFaux') manque.push(`le Vrai/Faux à ${SEUIL_MAITRISE} %${essai}`)
+    else if (c.id === 'pratique') manque.push(`${noms.length > 1 ? `un exercice (${noms.join(', ')})` : noms[0]} à ${SEUIL_MAITRISE} %${essai}`)
+    else manque.push(`un module (${noms.join(', ')})`)
+  }
+  const maitrise = manque.length === 0
+  const pct = maitrise ? 100 : Math.min(99, Math.round((somme / liste.length) * 100))
+  return { pct, manque, maitrise }
+}
+
+// Un chapitre « à revoir » : des erreurs en attente, ou maîtrisé depuis longtemps. { raison: 'erreurs' | 'ancien', n?, jours? } ou null.
+export const JOURS_REVISION = 21
+export function aRevoir(prog, laboId, modules, nbErr = 0, aujourdhui = todayKey()) {
+  if (nbErr > 0) return { raison: 'erreurs', n: nbErr }
+  const l = prog?.labos?.[laboId]
+  if (l?.derniere && etatLabo(prog, laboId, modules).etat === 'maitrise') {
+    const jours = daysBetween(l.derniere, aujourdhui)
+    if (jours >= JOURS_REVISION) return { raison: 'ancien', jours }
+  }
+  return null
 }

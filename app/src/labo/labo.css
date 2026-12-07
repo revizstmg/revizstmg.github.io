@@ -101,3 +101,32 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 .labo-fil li + li::before { content: '›'; margin-right: .25rem; color: var(--c-ink); opacity: .6; }
 .labo-fil a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; color: var(--c-accent-texte); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .labo-fil [aria-current='page'] { font-weight: 600; }
+
+/* Onglets : trois colonnes, quatre quand il y a beaucoup de modules */
+.labo-onglets { grid-template-columns: repeat(var(--labo-colonnes, 3), 1fr); }
+@media (min-width: 640px) { .labo-onglets { grid-template-columns: repeat(var(--labo-n, 6), 1fr); } }
+
+/* Parcours du chapitre */
+.labo-gros-lien { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 56px; font-size: 1.1rem; text-align: center; }
+.labo-parcours { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.labo-etape-ligne { display: flex; align-items: center; gap: .75rem; min-height: 64px; padding: .6rem .75rem; color: var(--c-ink); background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+.labo-etape-ligne[data-etat='maitrise'] { border-color: var(--labo-ok); }
+.labo-etape-icone { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; font-size: 1.35rem; background: color-mix(in srgb, var(--c-ink) 7%, var(--c-card)); border-radius: 6px; }
+.labo-etape-etat { flex: none; max-width: 38%; text-align: right; font-size: .85rem; line-height: 1.25; }
+
+/* Barre d'action collée en bas, au-dessus de la barre de navigation du site */
+.labo-barre-action { position: sticky; z-index: 30; bottom: .5rem; padding: .6rem; background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 10px; box-shadow: 0 -6px 14px color-mix(in srgb, var(--c-ink) 10%, transparent); }
+@media (max-width: 767px) { .labo-barre-action { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
+.labo-barre-action .btn-primary, .labo-barre-action .btn-ghost { min-height: 48px; }
+
+/* Raccourcis clavier : visibles seulement avec un clavier */
+.labo-touche { display: none; margin-left: .35rem; padding: 0 .4rem; font: inherit; font-size: .75rem; font-weight: 700; line-height: 1.5; border: 1px solid currentColor; border-radius: 4px; opacity: .8; }
+@media (hover: hover) and (pointer: fine) { .labo-touche { display: inline-block; } }
+.labo-reponse-ligne { display: flex; align-items: flex-start; gap: .5rem; }
+.labo-reponse-ligne .labo-touche { margin-left: 0; flex: none; order: -1; }
+
+/* Astuce de première visite */
+.labo-astuce { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; background: color-mix(in srgb, var(--c-accent) 12%, var(--c-card)); border: 1px solid var(--labo-trait); border-radius: 8px; }
+
+/* Choix du nombre de questions, liens vers le cours */
+.labo-gros-choix { min-height: 56px; font-size: 1.1rem; font-weight: 700; }

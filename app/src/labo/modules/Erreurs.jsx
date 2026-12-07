@@ -1,0 +1,129 @@
+// Banque « À revoir » : rejoue uniquement les items ratés du Labo (QCM, vrai/faux, flashcards, classer), avec une répétition
+// espacée simple : un item juste deux fois de suite sort de la banque ; un item raté revient en fin de file (3 passages au plus par séance).
+import { useRef, useState } from 'react'
+import { useLabo } from '../contexte.js'
+import { SORTIE_BANQUE } from '../suivi.js'
+import { ordreDesChoix } from '../tirage.js'
+import { Astuce, BarreAction, Question, Suite, Touche, useRaccourcis } from './commun.jsx'
+import { CarteVF } from './VraiFaux.jsx'
+import { Exercice } from './Classer.jsx'
+
+const PASSAGES = 3
+const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer' }
+
+const construire = (erreurs) => erreurs.map((e) => ({ type: e.m, id: e.id, suite: e.suite, essais: 0 }))
+
+export default function Erreurs() {
+  const { erreurs, nbErreurs, donnees, noter } = useLabo()
+  const [file, setFile] = useState(() => construire(erreurs))
+  const [bilan, setBilan] = useState({ vus: 0, sortis: 0 })
+  const [seance, setSeance] = useState(0)
+  const resultat = useRef(null) // résultat de l'item en cours, appliqué à « Suivant »
+  const courant = file[0]
+
+  const repondu = (juste) => {
+    noter(courant.type, courant.id, juste)
+    resultat.current = { juste, suite: juste ? courant.suite + 1 : 0 }
+  }
+  const suivant = () => {
+    const r = resultat.current || { juste: false, suite: courant.suite }
+    resultat.current = null
+    const sorti = r.juste && r.suite >= SORTIE_BANQUE
+    const reste = file.slice(1)
+    if (!sorti && courant.essais + 1 < PASSAGES) reste.push({ ...courant, suite: r.suite, essais: courant.essais + 1 })
+    setBilan((b) => ({ vus: b.vus + 1, sortis: b.sortis + (sorti ? 1 : 0) }))
+    setFile(reste)
+  }
+  const recommencer = () => { setBilan({ vus: 0, sortis: 0 }); setFile(construire(erreurs)); setSeance((s) => s + 1) }
+
+  if (!courant) {
+    return (
+      <section className="card p-4 space-y-3" data-no-translate lang="fr" data-erreurs-fin>
+        <h2 className="font-display text-xl font-medium">À revoir</h2>
+        <p className="text-lg font-semibold" role="status">{bilan.vus === 0 ? 'Rien à revoir.' : bilan.sortis > 0 ? `${bilan.sortis} erreur${bilan.sortis > 1 ? 's' : ''} réglée${bilan.sortis > 1 ? 's' : ''}.` : 'Séance terminée.'}</p>
+        {nbErreurs > 0 && <p className="text-sm">Il en reste {nbErreurs}.</p>}
+        <Suite module="erreurs" sansErreurs rejouer={nbErreurs > 0 ? recommencer : undefined} libelleRejouer={`Revoir (${nbErreurs})`} />
+      </section>
+    )
+  }
+
+  const compteur = (
+    <p className="mt-1 text-sm labo-doux" data-erreurs-compteur>{NOMS[courant.type]} · il en reste {nbErreurs}</p>
+  )
+  const cle = `${seance}-${bilan.vus}-${courant.type}-${courant.id}`
+  return (
+    <div className="space-y-3" data-erreurs>
+      <Astuce cle="erreurs">Juste deux fois de suite : l’erreur sort de la liste.</Astuce>
+      {courant.type === 'qcm' && <RevueQcm key={cle} q={donnees.qcm.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
+      {courant.type === 'vf' && <RevueVF key={cle} s={donnees.vraiFaux.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
+      {courant.type === 'flash' && <RevueFlash key={cle} carte={donnees.flashcards.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
+      {courant.type === 'classer' && (() => { const k = donnees.classer.findIndex((x) => x.id === courant.id); return <Exercice key={cle} exercice={donnees.classer[k]} numero={k} total={donnees.classer.length} revue suivant={suivant} aVerifie={repondu} /> })()}
+    </div>
+  )
+}
+
+function Entete({ compteur }) {
+  return (
+    <div className="card p-4" data-no-translate lang="fr">
+      <h2 className="font-display text-xl font-medium">À revoir</h2>
+      {compteur}
+    </div>
+  )
+}
+
+function RevueQcm({ q, compteur, repondu, suivant }) {
+  const [ordre] = useState(() => ordreDesChoix(q.choix.length))
+  const [reponse, setReponse] = useState(null)
+  const choix = ordre.map((k) => ({ texte: q.choix[k], bonne: k === q.bonne, k }))
+  return (
+    <Question
+      q={q}
+      choix={choix}
+      reponse={reponse}
+      onRepondre={(k) => { if (reponse !== null) return; setReponse(k); repondu(k === q.bonne) }}
+      onSuite={suivant}
+      libelleSuite="Suivant"
+      attrQuestion={{ 'data-qcm-question': '' }}
+      enTete={<Entete compteur={compteur} />}
+    />
+  )
+}
+
+function RevueVF({ s, compteur, repondu, suivant }) {
+  const [reponse, setReponse] = useState(null)
+  return <CarteVF s={s} reponse={reponse} onRepondre={(v) => { if (reponse !== null) return; setReponse(v); repondu(v === s.vrai) }} onSuite={suivant} libelleSuite="Suivant" compteur={compteur} />
+}
+
+function RevueFlash({ carte, compteur, repondu, suivant }) {
+  const [verso, setVerso] = useState(false)
+  const [vu, setVu] = useState(false)
+  const [fait, setFait] = useState(false)
+  const retourner = () => { setVerso(!verso); setVu(true) }
+  const juger = (sue) => { if (fait) return; setFait(true); repondu(sue); suivant() }
+  useRaccourcis({
+    Espace: () => retourner(),
+    ArrowRight: () => { if (!vu) return false; juger(true) },
+    ArrowLeft: () => { if (!vu) return false; juger(false) },
+  })
+  return (
+    <section className="space-y-3" data-no-translate lang="fr">
+      <Entete compteur={compteur} />
+      <button type="button" className="labo-carte" data-flash-carte onClick={retourner} aria-label={verso ? 'Réponse affichée. Touche pour revenir à la question.' : 'Question affichée. Touche pour retourner la carte.'}>
+        <span key={verso} className="labo-carte-face">
+          <span className="labo-kicker">{verso ? 'Réponse' : 'Question'}</span>
+          <span className="labo-carte-texte">{verso ? carte.verso : carte.recto}</span>
+        </span>
+      </button>
+      <BarreAction>
+        {vu ? (
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" className="btn-ghost" data-flash-sais-pas onClick={() => juger(false)}><Touche>←</Touche> Je ne savais pas</button>
+            <button type="button" className="btn-primary" data-flash-sais onClick={() => juger(true)}>Je savais <Touche>→</Touche></button>
+          </div>
+        ) : (
+          <button type="button" className="btn-primary w-full" data-flash-retourner onClick={retourner}>Retourner la carte <Touche>Espace</Touche></button>
+        )}
+      </BarreAction>
+    </section>
+  )
+}

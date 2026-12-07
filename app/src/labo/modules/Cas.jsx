@@ -1,49 +1,64 @@
 // Cas : une mise en situation (contexte court) puis 2 à 5 étapes à choix unique (ex. droit : qualifier les faits, énoncer la règle,
 // appliquer ; management : diagnostic, décision). Correction à chaque étape, score final. +6 XP par étape réussie, +10 si sans faute.
-import { useEffect, useRef, useState } from 'react'
+// Le cas en cours survit au changement d'onglet et au rechargement.
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
-import { melanger } from '../saisie.js'
 import { adresseCours } from '../index.js'
+import { ordreDesChoix, ordreValide } from '../tirage.js'
+import { Astuce, Question, Suite } from './commun.jsx'
 
 const XP_ETAPE = 6
 const XP_PARFAIT = 10
 
-export default function Cas() {
-  const { donnees } = useLabo()
-  const cas = donnees.cas
-  const [courant, setCourant] = useState(0)
-  const [partie, setPartie] = useState(0)
-  const suivant = () => { setCourant((c) => (c + 1) % cas.length); setPartie((p) => p + 1) }
-  return <Partie key={`${courant}-${partie}`} cas={cas[courant]} numero={courant} total={cas.length} suivant={suivant} />
+const neuf = (cas, courant) => ({ courant, ordres: cas.etapes.map((e) => ordreDesChoix(e.choix.length)), i: 0, reponse: null, score: 0, ratees: [] })
+
+function reprendre(liste, r) {
+  if (!r) return null
+  const courant = Number(r.courant)
+  const cas = liste[courant]
+  if (!Number.isInteger(courant) || !cas || cas.id !== r.casId) return null
+  if (!Array.isArray(r.ordres) || r.ordres.length !== cas.etapes.length || !r.ordres.every((o, k) => ordreValide(o, cas.etapes[k].choix.length))) return null
+  const i = Number(r.i)
+  if (!Number.isInteger(i) || i < 0 || i > cas.etapes.length) return null
+  return { courant, ordres: r.ordres, i, reponse: Number.isInteger(r.reponse) ? r.reponse : null, score: Math.max(0, Number(r.score) || 0), ratees: Array.isArray(r.ratees) ? r.ratees.filter((id) => cas.etapes.some((e) => e.id === id)) : [] }
 }
 
-function Partie({ cas, numero, total, suivant }) {
-  const { labo, gagner, badge, resultat } = useLabo()
-  const [etapes] = useState(() => cas.etapes.map((e) => ({ ...e, choix: melanger(e.choix.map((texte, k) => ({ texte, bonne: k === e.bonne }))) })))
-  const [i, setI] = useState(0)
-  const [reponse, setReponse] = useState(null)
-  const [score, setScore] = useState(0)
-  const [ratees, setRatees] = useState([])
-  const refTitre = useRef(null)
-  const refSuite = useRef(null)
-  const fini = i >= etapes.length
-  const e = etapes[i]
+export default function Cas() {
+  const { donnees, reprise } = useLabo()
+  const cas = donnees.cas
+  const [depart, setDepart] = useState(() => reprendre(cas, reprise.lire('cas')))
+  const [courant, setCourant] = useState(depart?.courant || 0)
+  const [partie, setPartie] = useState(0)
+  const suivant = () => { setDepart(null); setCourant((c) => (c + 1) % cas.length); setPartie((p) => p + 1) }
+  return <Partie key={`${courant}-${partie}`} cas={cas[courant]} numero={courant} total={cas.length} suivant={suivant} depart={depart} />
+}
 
-  useEffect(() => { if (i > 0) refTitre.current?.focus() }, [i])
-  useEffect(() => { if (reponse !== null) refSuite.current?.focus() }, [reponse])
+function Partie({ cas, numero, total, suivant, depart }) {
+  const { labo, gagner, badge, resultat, reprise } = useLabo()
+  const [p, setP] = useState(() => depart || neuf(cas, numero))
+  const [avance, setAvance] = useState(false)
+  const nb = cas.etapes.length
+  const fini = p.i >= nb
+  const e = cas.etapes[p.i]
+  const choix = e ? p.ordres[p.i].map((k) => ({ texte: e.choix[k], bonne: k === e.bonne, k })) : []
+
+  useEffect(() => { if (!fini && (p.i > 0 || p.reponse !== null)) reprise.ecrire('cas', { ...p, casId: cas.id }) }, [p]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!fini) return
-    resultat('cas', (score / etapes.length) * 100)
-    if (score === etapes.length) { gagner(XP_PARFAIT, 'cas sans faute'); badge('cas-parfait') }
+    reprise.effacer('cas')
+    resultat('cas', (p.score / nb) * 100)
+    if (p.score === nb) { gagner(XP_PARFAIT, 'cas sans faute'); badge('cas-parfait') }
   }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const repondre = (k) => {
-    if (reponse !== null) return
-    setReponse(k)
-    if (e.choix[k].bonne) { setScore(score + 1); gagner(XP_ETAPE, 'étape réussie') } else setRatees([...ratees, e])
+    if (p.reponse !== null) return
+    const juste = k === e.bonne
+    if (juste) gagner(XP_ETAPE, 'étape réussie')
+    setP({ ...p, reponse: k, score: p.score + (juste ? 1 : 0), ratees: juste ? p.ratees : [...p.ratees, e.id] })
   }
-  const suite = () => { setI(i + 1); setReponse(null) }
+  const suite = () => { setAvance(true); setP({ ...p, i: p.i + 1, reponse: null }) }
+  const refaire = () => { setAvance(false); setP(neuf(cas, numero)) }
 
   const entete = (
     <div className="card p-4 space-y-2" data-no-translate lang="fr">
@@ -54,11 +69,12 @@ function Partie({ cas, numero, total, suivant }) {
   )
 
   if (fini) {
+    const ratees = p.ratees.map((id) => cas.etapes.find((x) => x.id === id)).filter(Boolean)
     return (
       <section className="space-y-3" aria-labelledby="cas-titre" data-no-translate lang="fr" data-cas-fin>
         {entete}
         <div className="card p-4 space-y-3">
-          <p className="text-lg font-semibold" role="status" ref={refTitre} tabIndex={-1}>{score} étape{score > 1 ? 's' : ''} réussie{score > 1 ? 's' : ''} sur {etapes.length}{score === etapes.length ? ' : cas résolu sans faute !' : ''}</p>
+          <p className="text-lg font-semibold" role="status" tabIndex={-1}>{p.score} étape{p.score > 1 ? 's' : ''} réussie{p.score > 1 ? 's' : ''} sur {nb}{p.score === nb ? ' : cas résolu sans faute !' : ''}</p>
           {ratees.length > 0 && (
             <div>
               <h3 className="font-semibold">À revoir</h3>
@@ -74,46 +90,40 @@ function Partie({ cas, numero, total, suivant }) {
             </div>
           )}
           <div className="grid gap-2 sm:grid-cols-2">
-            <button type="button" className="btn-ghost" data-rejouer onClick={() => { setI(0); setReponse(null); setScore(0); setRatees([]) }}>Refaire ce cas</button>
+            <button type="button" className="btn-ghost" data-rejouer onClick={refaire}>Refaire ce cas</button>
             <button type="button" className="btn-primary" data-suivant onClick={suivant}>{total > 1 ? 'Cas suivant' : 'Rejouer'}</button>
           </div>
+          {numero + 1 === total && <Suite module="cas" rejouer={suivant} libelleRejouer={total > 1 ? 'Rejouer la série' : 'Rejouer'} focus={false} />}
         </div>
       </section>
     )
   }
 
   return (
-    <section className="space-y-3" aria-labelledby="cas-titre" data-no-translate lang="fr">
-      {entete}
-      <div className="card p-4 space-y-3">
-        <ol className="labo-etapes" aria-label="Étapes du cas">
-          {etapes.map((x, k) => <li key={x.id} className="labo-etape-pastille" aria-current={k === i ? 'step' : undefined}>{k + 1}<span className="sr-only"> sur {etapes.length}</span></li>)}
-        </ol>
-        <p className="text-sm labo-doux" data-cas-etape>Étape {i + 1} sur {etapes.length}{e.titre ? ` : ${e.titre}` : ''}</p>
-        <p className="font-semibold leading-snug" ref={refTitre} tabIndex={-1} data-cas-question>{e.question}</p>
-        <ul className="space-y-2">
-          {e.choix.map((c, k) => {
-            const choisi = reponse === k
-            const classe = reponse === null ? '' : c.bonne ? 'labo-juste' : choisi ? 'labo-faux' : ''
-            return (
-              <li key={k}>
-                <button type="button" className={`labo-reponse ${classe}`} data-choix={c.bonne ? 'bonne' : 'mauvaise'} disabled={reponse !== null} onClick={() => repondre(k)}>
-                  <span>{c.texte}</span>
-                  {reponse !== null && (c.bonne || choisi) && <span className="labo-pm-etat">{c.bonne ? '✓ Bonne réponse' : '✗ Ta réponse'}</span>}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-        <div role="status" aria-live="polite">
-          {reponse !== null && (
-            <div className="space-y-3" data-explication>
-              <p className="text-sm"><strong>{e.choix[reponse].bonne ? 'Bien joué. ' : 'Pas tout à fait. '}</strong>{e.explication}</p>
-              <button type="button" className="btn-primary w-full" ref={refSuite} data-suite onClick={suite}>{i + 1 < etapes.length ? 'Étape suivante' : 'Voir mon score'}</button>
+    <>
+      {p.i === 0 && p.reponse === null && <Astuce cle="cas">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
+      <Question
+        key={`${p.i}-${e.id}`}
+        q={e}
+        choix={choix}
+        reponse={p.reponse}
+        onRepondre={repondre}
+        onSuite={suite}
+        libelleSuite={p.i + 1 < nb ? 'Étape suivante' : 'Voir mon score'}
+        avance={avance}
+        attrQuestion={{ 'data-cas-question': '' }}
+        enTete={(
+          <>
+            {entete}
+            <div className="card p-4 space-y-2">
+              <ol className="labo-etapes" aria-label="Étapes du cas">
+                {cas.etapes.map((x, k) => <li key={x.id} className="labo-etape-pastille" aria-current={k === p.i ? 'step' : undefined}>{k + 1}<span className="sr-only"> sur {nb}</span></li>)}
+              </ol>
+              <p className="text-sm labo-doux" data-cas-etape>Étape {p.i + 1} sur {nb}{e.titre ? ` : ${e.titre}` : ''}</p>
             </div>
-          )}
-        </div>
-      </div>
-    </section>
+          </>
+        )}
+      />
+    </>
   )
 }
