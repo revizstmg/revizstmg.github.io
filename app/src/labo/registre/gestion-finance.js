@@ -139,7 +139,7 @@ export default [
     theme: 'gf-t2',
     sections: [13, 14],
     chapitre: 'Financer l’entreprise et rester solvable',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'liquiditeSolvabilite',
     donnees: () => import('../data/gf-financement-solvabilite.json'),
     cours: [
