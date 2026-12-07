@@ -307,3 +307,8 @@ Règles (test `tests/chapitres-programme.test.js`) : chaque section du thème es
 - [ ] Générateur : `rng` uniquement, valeurs propres, contrat respecté, test de cohérence.
 - [ ] Aucun tiret long ; phrases courtes ; tutoiement.
 - [ ] Tests ci-dessus verts ; parcours Playwright ajouté ; PR ouverte (ne pas fusionner).
+
+## 10. Gestion-Finance : onze Labos, un par chapitre du programme
+
+`app/src/labo/registre/gestion-finance.js` déclare un Labo riche par chapitre de `chapitresProgramme/gestion-finance.js` (thèmes gf-t1, gf-t2, gf-t3) : règles comptables, TVA, facture et paie, immobilisations et inventaire, système d'information, FRNG et BFR, SIG, CAF et ratios, financement et solvabilité, seuil de rentabilité, coûts et décision, budgets et investissement. Chaque section du chapitre est couverte par des éléments portant `section`. Niveaux visés : au moins 24 flashcards, 30 QCM, 30 vrai/faux, 3 jeux « classer » de 10 éléments ou plus, 4 cas, des « + ou − », et un module `calcul` de 6 à 15 lignes dont l'énoncé change de scénario d'une partie à l'autre (variantes dans `generateurs/gestion-finance.js`).
+Les QCM sont tirés dix par dix parmi tous ceux du Labo : rien à régler. Tests : `tests/labo-contenu.test.js` (qualité du contenu), `tests/labo-gf.test.js` (réponses des générateurs recalculées sur 200 tirages), `tests/parcours/labo-gf.spec.js` (un parcours par thème, 360 px, axe).
