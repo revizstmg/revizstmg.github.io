@@ -105,6 +105,8 @@ function Partie({ liste, depart, rejouer }) {
   }
 
   return (
+    <>
+    {p.i === 0 && p.reponse === null && <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
     <Question
       key={`${p.i}-${q.id}`}
       q={q}
@@ -126,5 +128,6 @@ function Partie({ liste, depart, rejouer }) {
         </div>
       )}
     />
+    </>
   )
 }

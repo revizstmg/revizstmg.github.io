@@ -96,3 +96,7 @@ export function genererTva(rng) {
     },
   }
 }
+
+// Champs facultatifs du moteur (voir docs/LABO.md) : `retours` (explication de CHAQUE mauvaise réponse) sur la question 1, `niveau` sur toutes.
+DONNEES_TEST.qcm[0].retours = ['', 'Retour ciblé du piège A de la question 1.', 'Retour ciblé du piège B de la question 1.', 'Retour ciblé du piège C de la question 1.']
+DONNEES_TEST.qcm.forEach((x, i) => { x.niveau = (i % 3) + 1 })
