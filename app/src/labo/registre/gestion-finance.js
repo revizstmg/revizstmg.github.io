@@ -46,7 +46,7 @@ export default [
     theme: 'gf-t1',
     sections: [10, 22, 11, 12, 20],
     chapitre: 'La facture, les règlements et les charges de personnel',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'facturePaie',
     donnees: () => import('../data/gf-facture-paie.json'),
     cours: [
