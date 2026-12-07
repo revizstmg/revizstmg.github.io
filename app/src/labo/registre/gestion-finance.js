@@ -65,7 +65,7 @@ export default [
     theme: 'gf-t1',
     sections: [2, 14, 7, 23, 13, 15, 16],
     chapitre: 'Immobilisations, amortissements, stocks et travaux d’inventaire',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'inventaire',
     donnees: () => import('../data/gf-immos-inventaire.json'),
     cours: [
