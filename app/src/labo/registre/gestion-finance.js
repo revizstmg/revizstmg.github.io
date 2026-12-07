@@ -101,7 +101,7 @@ export default [
     theme: 'gf-t2',
     sections: [0, 1, 2, 3, 4, 5, 7, 16],
     chapitre: 'L’équilibre financier : FRNG, BFR et trésorerie',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'equilibre',
     donnees: () => import('../data/gf-equilibre.json'),
     cours: [
