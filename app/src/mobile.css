@@ -119,3 +119,9 @@
 html.cookies-visibles body { padding-bottom: 5.5rem; }
 @media (max-width: 767px) { html.cookies-visibles body { padding-bottom: 9.5rem; } }
 
+
+/* Très petits téléphones : le logo rétrécit pour ne pas passer sous les icônes d'état (synchronisation, série). */
+@media (max-width: 380px) {
+  .mobile-header-row > a:first-of-type { font-size: 1.25rem; white-space: nowrap; }
+  .mobile-header-row { gap: 4px; }
+}

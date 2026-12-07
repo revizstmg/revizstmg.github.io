@@ -12,6 +12,7 @@ import ChapterControl from '../components/ChapterControl.jsx'
 import CourseTutor from '../components/CourseTutor.jsx'
 import PasAPas from '../components/PasAPas.jsx'
 import { aPasAPas } from '../data/pasapas.js'
+import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme/index.js'
 import { courseText } from '../data/examenPersonnalise.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom'
@@ -59,7 +60,11 @@ function ChapitreCours() {
   const catDe = (c) => (c?.section?.group || 'cours')
   const memeCategorie = chapters.filter((c) => catDe(c) === catDe(chapter))
   const rangDansCategorie = Math.max(1, memeCategorie.indexOf(chapter) + 1)
+  // Thèmes regroupés en chapitres du programme : « Chapitre 2 · 3/9 », comme dans la liste du thème.
+  const groupeProgramme = (CHAPITRES_PROGRAMME[tid] || []).findIndex((g) => g.sections.includes(chapter?.idx))
   const catKey = { cours: 'catCourse', approf: 'catDeep', methode: 'catMethod', cas: 'catCases' }[catDe(chapter)] || 'chapter'
+
+  const numerotation = groupeProgramme >= 0 ? `${t('chapter')} ${groupeProgramme + 1} · ${CHAPITRES_PROGRAMME[tid][groupeProgramme].sections.indexOf(chapter.idx) + 1}/${CHAPITRES_PROGRAMME[tid][groupeProgramme].sections.length}` : `${t(catKey)} ${rangDansCategorie}/${memeCategorie.length}`
 
   // Jeux affichés : ceux du chapitre + des flashcards générées à partir des
   // notions de la section (disponibles partout, pas seulement dans l'app).
@@ -103,7 +108,7 @@ function ChapitreCours() {
   const defBox = sectionDefinitions(chapter.section, tid, sid, chapter.idx)
   const TABS = [
     { id: 'cours', icon: '📖', key: 'tabLesson' },
-    { id: 'defs', icon: '📚', key: 'tabDefs' },
+    ...(defBox.defs.length ? [{ id: 'defs', icon: '📚', key: 'tabDefs' }] : []),
     ...(aPasAPas(sid) ? [{ id: 'pas', icon: '🪜', key: 'tabLesson', label: 'Pas à pas' }] : []),
     { id: 'exos', icon: '🎮', key: 'tabExercises' },
   ]
@@ -147,7 +152,7 @@ function ChapitreCours() {
 
       <header className="page-hero page-hero-compact flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="chapter-kicker text-[0.7rem] font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--editorial-gold)' }}><CourseText text={theme.name} /> · {t(catKey)} {rangDansCategorie}/{memeCategorie.length}</p>
+          <p className="chapter-kicker text-[0.7rem] font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--editorial-gold)' }}><CourseText text={theme.name} /> · {numerotation}</p>
           <h1 className="font-display text-2xl font-medium leading-tight"><CourseText text={chapter.title} /></h1>
         </div>
         <div className="chapter-hero-actions no-print flex shrink-0 items-center gap-1.5">
