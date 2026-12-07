@@ -114,7 +114,7 @@ describe('Labo de test (fixture) : sert de modèle et de banc d’essai du valid
 })
 
 describe('moteur : onglets pilotés par les données', () => {
-  it('les huit modules ont un onglet, et l’onglet par défaut est le premier module déclaré', () => {
+  it('les huit modules ont un onglet ; l’onglet par défaut est le parcours, le premier exercice le premier module déclaré', () => {
     expect(MODULES).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'])
     expect(new Set(ONGLETS.map((o) => o.id)).size).toBe(8)
     expect(premierOnglet(getLabo('gf-sig-caf'))).toBe('escalier')

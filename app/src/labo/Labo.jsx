@@ -221,35 +221,7 @@ function LaboOuvert({ labo, onglet }) {
           </ol>
         </nav>
         <h1 className={`font-display font-medium leading-tight ${complet ? 'text-2xl' : 'text-xl'}`}><span aria-hidden>{labo.emoji} </span>{labo.titre}</h1>
-        {complet ? (
-          <>
-            <div className="mt-3" data-labo-niveau>
-              <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
-              <div className="labo-xp" role="progressbar" aria-label="Progression vers le prochain titre" aria-valuemin={0} aria-valuemax={100} aria-valuenow={titre.pct}><span style={{ width: `${titre.pct}%` }} /></div>
-              <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
-            </div>
-            {badges.length > 0 && <details className="mt-3" data-labo-badges>
-              <summary className="labo-resume">Mes badges ({nbBadges} sur {badges.length})</summary>
-              <ul className="mt-2 space-y-1.5">
-                {badges.map((b) => (
-                  <li key={b.id} className="text-sm">
-                    <strong>{b.nom}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span>
-                    <span className="block text-xs labo-doux">{b.quoi}</span>
-                  </li>
-                ))}
-              </ul>
-            </details>}
-            <nav className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Liens vers le cours">
-              {labo.cours.map((c, i) => (
-                <Link key={c.idx} to={adresseCours(labo, c.idx)} data-labo-cours={i === 0 ? 'principal' : undefined} className={i === 0 ? 'btn-ghost labo-lien-cours' : 'lien-retour'}>
-                  {i === 0 && <span aria-hidden>📖 </span>}{c.libelle}
-                </Link>
-              ))}
-            </nav>
-          </>
-        ) : (
-          <p className="mt-1 text-sm" data-labo-niveau>{titre.nom} <span className="labo-doux">· {titre.xp} XP</span></p>
-        )}
+        <p className="mt-1 text-sm" data-labo-niveau>{titre.nom} <span className="labo-doux">· {titre.xp} XP</span></p>
       </header>
 
       <div role="tablist" aria-label="Exercices du Labo" className="labo-onglets" style={{ '--labo-n': Math.min(Math.max(barre.length, 1), 6), '--labo-colonnes': barre.length > 6 ? 4 : 3 }}>
@@ -285,6 +257,34 @@ function LaboOuvert({ labo, onglet }) {
           </LaboCtx.Provider>
         )}
       </div>
+
+      {complet && donnees && (
+        <section className="card p-4 space-y-3" aria-label="Niveau, badges et cours" data-labo-niveau-detail data-no-translate lang="fr">
+          <div>
+            <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
+            <div className="labo-xp" role="progressbar" aria-label="Progression vers le prochain titre" aria-valuemin={0} aria-valuemax={100} aria-valuenow={titre.pct}><span style={{ width: `${titre.pct}%` }} /></div>
+            <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
+          </div>
+          {badges.length > 0 && <details data-labo-badges>
+            <summary className="labo-resume">Mes badges ({nbBadges} sur {badges.length})</summary>
+            <ul className="mt-2 space-y-1.5">
+              {badges.map((b) => (
+                <li key={b.id} className="text-sm">
+                  <strong>{b.nom}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span>
+                  <span className="block text-xs labo-doux">{b.quoi}</span>
+                </li>
+              ))}
+            </ul>
+          </details>}
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Liens vers le cours">
+            {labo.cours.map((c, i) => (
+              <Link key={c.idx} to={adresseCours(labo, c.idx)} data-labo-cours={i === 0 ? 'principal' : undefined} className={i === 0 ? 'btn-ghost labo-lien-cours' : 'lien-retour'}>
+                {i === 0 && <span aria-hidden>📖 </span>}{c.libelle}
+              </Link>
+            ))}
+          </nav>
+        </section>
+      )}
 
       <div className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
         {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}</p>)}
