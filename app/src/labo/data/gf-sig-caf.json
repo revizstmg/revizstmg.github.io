@@ -6,259 +6,302 @@
       "id": "f1",
       "recto": "Que sont les soldes intermédiaires de gestion (SIG) ?",
       "verso": "Les étapes de la formation du résultat, du chiffre d’affaires au résultat net. Ils se lisent « en cascade » : chaque solde sert à calculer le suivant.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Comment calcule-t-on la marge commerciale ?",
       "verso": "Ventes de marchandises − coût d’achat des marchandises vendues (achats ± variation de stocks de marchandises). Elle ne concerne que les entreprises qui revendent des marchandises.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "Comment calcule-t-on la production de l’exercice ?",
       "verso": "Production vendue + production stockée + production immobilisée.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Que signifie une production stockée négative ?",
       "verso": "Le stock de produits a diminué : l’entreprise a vendu plus qu’elle n’a produit. Elle se retranche de la production vendue.",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "f5",
       "recto": "Que contiennent les consommations intermédiaires (consommations en provenance de tiers) ?",
       "verso": "Achats de matières premières et approvisionnements ± variation de stocks + autres achats et charges externes : tout ce que l’entreprise consomme pour produire.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Comment calcule-t-on la valeur ajoutée (VA) ?",
       "verso": "Marge commerciale + production de l’exercice − consommations intermédiaires. C’est la richesse créée par l’entreprise elle-même.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Entre qui la valeur ajoutée est-elle répartie ?",
       "verso": "Entre les salariés (charges de personnel), l’État (impôts et taxes), les prêteurs (charges financières), les associés (dividendes) et l’entreprise elle-même (autofinancement).",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Comment calcule-t-on l’excédent brut d’exploitation (EBE) ?",
       "verso": "VA + subventions d’exploitation − impôts, taxes et versements assimilés − charges de personnel. C’est la performance d’exploitation « pure », avant amortissements, financement et impôt sur les bénéfices.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "Comment calcule-t-on le résultat d’exploitation (RE) ?",
       "verso": "EBE + reprises et transferts de charges + produits de cession d’immobilisations + autres produits − dotations aux amortissements et provisions − VNC des immobilisations cédées − autres charges.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "Comment calcule-t-on le résultat financier ?",
       "verso": "Produits financiers − charges financières.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Comment calcule-t-on le résultat courant avant impôts (RCAI) ?",
       "verso": "Résultat d’exploitation + résultat financier.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f12",
       "recto": "Comment calcule-t-on le résultat exceptionnel ?",
       "verso": "Produits exceptionnels − charges exceptionnelles.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Comment calcule-t-on le résultat net (RN) ?",
       "verso": "RCAI + résultat exceptionnel − participation des salariés − impôts sur les bénéfices.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Qu’est-ce que la capacité d’autofinancement (CAF) ?",
       "verso": "La ressource que l’entreprise tire de son activité et qu’elle peut consacrer à investir, à rembourser ses dettes ou à verser des dividendes. Ce n’est pas un SIG : elle se calcule à part.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f15",
       "recto": "Quelle est la formule de la CAF par la méthode additive ?",
       "verso": "Résultat net + dotations aux amortissements et provisions − reprises − produits de cession + VNC des éléments cédés.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f16",
       "recto": "Quelle est la formule de la CAF par la méthode soustractive ?",
       "verso": "EBE + autres produits + produits financiers encaissables + produits exceptionnels encaissables − autres charges − charges financières décaissables − charges exceptionnelles décaissables − participation − impôts sur les bénéfices.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f17",
       "recto": "Pourquoi la CAF n’est-elle pas égale au résultat net ?",
       "verso": "Parce qu’on corrige le résultat net des charges et produits calculés (sans mouvement d’argent) : on ajoute les dotations et la VNC, on retire les reprises et les produits de cession.",
-      "section": 10
+      "section": 10,
+      "niveau": 2
     },
     {
       "id": "f18",
       "recto": "Comment calcule-t-on le taux de variation du chiffre d’affaires ?",
       "verso": "(CA de l’année N − CA de l’année N−1) ÷ CA de l’année N−1 × 100. On divise par l’année de départ, N−1.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "Comment calcule-t-on le taux de valeur ajoutée ?",
       "verso": "VA ÷ chiffre d’affaires × 100. Il indique la richesse créée dans 100 € de chiffre d’affaires.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f20",
       "recto": "Comment calcule-t-on le taux d’EBE ?",
       "verso": "EBE ÷ chiffre d’affaires × 100. Il mesure la profitabilité de l’exploitation.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f21",
       "recto": "Comment calcule-t-on le taux de marge bénéficiaire (taux de marge nette) ?",
       "verso": "Résultat net ÷ chiffre d’affaires × 100. Sur 100 € de chiffre d’affaires, il indique combien l’entreprise garde en résultat net.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f22",
       "recto": "Quelle différence entre profitabilité et rentabilité ?",
       "verso": "La profitabilité rapporte un résultat au chiffre d’affaires. La rentabilité rapporte un résultat aux capitaux investis (rentabilité économique : résultat d’exploitation ÷ capitaux investis ; financière : résultat net ÷ capitaux propres).",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "f23",
       "recto": "À quoi sert un ratio ?",
       "verso": "À rapprocher deux grandeurs pour rendre un chiffre interprétable et comparable. Un chiffre brut ne dit rien, un ratio compare.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f24",
       "recto": "Quelles sont les trois familles de ratios ?",
       "verso": "Structure (solidité), rotation (rapidité du cycle) et rentabilité (efficacité).",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f25",
       "recto": "Comment calcule-t-on l'autonomie financière ?",
       "verso": "Capitaux propres ÷ total du passif (ou du bilan). Un repère indicatif : au-delà de 30 %, c'est rassurant.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f26",
       "recto": "Comment calcule-t-on le taux d'endettement ?",
       "verso": "Dettes financières ÷ capitaux propres. Repère indicatif : inférieur à 1, sans seuil universel.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f27",
       "recto": "Comment calcule-t-on la durée de stockage ?",
       "verso": "Stock moyen ÷ coût d'achat des marchandises vendues × 360, en jours. La rotation des stocks est l'inverse : le nombre de renouvellements.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f28",
       "recto": "Comment calcule-t-on le délai clients ?",
       "verso": "Créances clients ÷ chiffre d'affaires TTC × 360, en jours. Plus il est court, mieux c'est.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f29",
       "recto": "Comment calcule-t-on la rentabilité commerciale (taux de marge nette) ?",
       "verso": "Résultat net ÷ chiffre d'affaires × 100. Le plus élevé possible.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f30",
       "recto": "Comment calcule-t-on la rentabilité économique ? Qui s'y intéresse ?",
       "verso": "Résultat d'exploitation ÷ capitaux investis (× 100). Elle mesure l'efficacité de l'outil de production, quel que soit le financement : elle intéresse le dirigeant.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "f31",
       "recto": "Comment calcule-t-on la rentabilité financière ? Qui s'y intéresse ?",
       "verso": "Résultat net ÷ capitaux propres (× 100). Elle mesure ce que gagnent les apporteurs de capitaux pour leur mise : elle intéresse l'actionnaire.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "f32",
       "recto": "Quand l'effet de levier est-il positif ? Et quand parle-t-on d'effet de massue ?",
       "verso": "Levier positif : rentabilité économique > coût de la dette. Effet de massue (levier négatif) : rentabilité économique < coût de la dette.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f33",
       "recto": "Comment répondre à une question sur un ratio ?",
       "verso": "En trois temps : formule, calcul (avec l'unité), interprétation (« cela signifie que… donc c'est bon ou inquiétant car… »).",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f34",
       "recto": "Les seuils de 30 %, de 1 ou de 4 ans sont-ils des obligations légales ?",
       "verso": "Non : ce sont des repères indicatifs, à situer dans le secteur et selon l'évolution.",
-      "section": 18
+      "section": 18,
+      "niveau": 2
     },
     {
       "id": "f35",
       "recto": "Sur l’exemple d’une pizza vendue 10 € avec 3 € d’ingrédients, quelle est la valeur ajoutée ?",
       "verso": "10 − 3 = 7 € : la richesse créée par la pizzeria, à partager entre ceux qui ont contribué à la créer.",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "f36",
       "recto": "Que forme la somme des valeurs ajoutées d’un pays ?",
       "verso": "Son PIB (produit intérieur brut).",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "f37",
       "recto": "Pourquoi le partage de la valeur ajoutée est-il un enjeu ?",
       "verso": "Plus la part des salariés ou des associés est grande, moins il reste d’autofinancement, donc d’investissement futur.",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "f38",
       "recto": "À quoi sert la CAF pour l’entreprise ?",
       "verso": "À investir sans trop s’endetter, rembourser ses emprunts ou verser des dividendes. Elle rassure les banques.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f39",
       "recto": "Comment calcule-t-on la capacité de remboursement ?",
       "verso": "Dettes financières ÷ CAF, en années. Un repère indicatif : inférieur à 4 ans.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f40",
       "recto": "Quelles sont les étapes de la méthode « SIG et CAF » ?",
       "verso": "1) Calculer la VA. 2) Descendre à l’EBE. 3) Calculer la CAF. 4) Interpréter : part des salaires dans la VA, niveau de l’EBE, capacité à investir ou rembourser.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f41",
       "recto": "Dans l’exemple de Delta, quelle part de la VA les charges de personnel absorbent-elles ?",
       "verso": "220 000 ÷ 350 000, soit environ 63 % : cohérent pour une entreprise de main-d’œuvre.",
-      "section": 15
+      "section": 15,
+      "niveau": 1
     },
     {
       "id": "f42",
       "recto": "Qu’est-ce que l’effet de levier de l’endettement ?",
       "verso": "L’endettement peut augmenter la rentabilité financière des associés, mais il peut aussi l’aggraver en cas de difficulté.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f43",
       "recto": "Pourquoi le levier est-il un risque ?",
       "verso": "Il amplifie dans les deux sens : plus on s’endette, plus on gagne si tout va bien, plus on perd si l’activité se dégrade.",
-      "section": 12
+      "section": 12,
+      "niveau": 2
     }
   ],
   "plusMoins": [
@@ -304,7 +347,8 @@
         }
       ],
       "formule": "VA = Marge commerciale + Production de l’exercice − Consommations intermédiaires",
-      "piege": "La VA se calcule avant toute rémunération : ni salaires, ni impôts, ni amortissements n’y sont retirés."
+      "piege": "La VA se calcule avant toute rémunération : ni salaires, ni impôts, ni amortissements n’y sont retirés.",
+      "niveau": 1
     },
     {
       "id": "ebe",
@@ -354,7 +398,8 @@
         }
       ],
       "formule": "EBE = Valeur ajoutée + Subventions d’exploitation − Impôts, taxes et versements assimilés − Charges de personnel",
-      "piege": "L’EBE est calculé avant les dotations aux amortissements et avant toute opération financière."
+      "piege": "L’EBE est calculé avant les dotations aux amortissements et avant toute opération financière.",
+      "niveau": 2
     },
     {
       "id": "re",
@@ -416,7 +461,8 @@
         }
       ],
       "formule": "RE = EBE + Reprises et transferts de charges + Produits de cession + Autres produits − Dotations − VNC des immobilisations cédées − Autres charges",
-      "piege": "Le produit de cession et la VNC vont ensemble : on ajoute l’un et on retire l’autre."
+      "piege": "Le produit de cession et la VNC vont ensemble : on ajoute l’un et on retire l’autre.",
+      "niveau": 3
     },
     {
       "id": "rn",
@@ -460,7 +506,8 @@
         }
       ],
       "formule": "RN = RCAI + Résultat exceptionnel − Participation des salariés − Impôts sur les bénéfices",
-      "piege": "Ne retire pas deux fois la même charge : tout ce qui est plus haut dans la cascade est déjà pris en compte."
+      "piege": "Ne retire pas deux fois la même charge : tout ce qui est plus haut dans la cascade est déjà pris en compte.",
+      "niveau": 2
     },
     {
       "id": "cafadd",
@@ -516,7 +563,8 @@
         }
       ],
       "formule": "CAF = Résultat net + Dotations aux amortissements et provisions − Reprises − Produits de cession + VNC des éléments cédés",
-      "piege": "On corrige uniquement les éléments calculés et la cession : ni EBE, ni impôt supplémentaire."
+      "piege": "On corrige uniquement les éléments calculés et la cession : ni EBE, ni impôt supplémentaire.",
+      "niveau": 3
     },
     {
       "id": "cafsous",
@@ -596,7 +644,8 @@
         }
       ],
       "formule": "CAF = EBE + Autres produits + Produits financiers encaissables + Produits exceptionnels encaissables − Autres charges − Charges financières décaissables − Charges exceptionnelles décaissables − Participation − Impôts sur les bénéfices",
-      "piege": "Seuls les produits encaissables et les charges décaissables comptent : les dotations, les reprises et la cession restent à l’écart."
+      "piege": "Seuls les produits encaissables et les charges décaissables comptent : les dotations, les reprises et la cession restent à l’écart.",
+      "niveau": 3
     }
   ],
   "qcm": [
@@ -613,7 +662,14 @@
       "indice": "La VA mesure la richesse créée : on part de ce qui est produit et on retire ce qui vient de tiers.",
       "explication": "La VA = marge commerciale + production de l’exercice − consommations en provenance de tiers. Les charges de personnel ne se retirent qu’ensuite, pour obtenir l’EBE.",
       "notion": "Formule de la valeur ajoutée",
-      "section": 9
+      "section": 9,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Le chiffre d’affaires et les charges de personnel n’interviennent pas dans la VA : le personnel se retire plus bas, pour l’EBE.",
+        "Retirer le personnel et les impôts conduit à l’EBE (sans subventions), pas à la VA.",
+        "L’EBE vient après la VA : on ne part pas de lui pour la calculer."
+      ]
     },
     {
       "id": "q2",
@@ -628,11 +684,18 @@
       "indice": "Sans marchandises, VA = production − consommations intermédiaires.",
       "explication": "VA = 800 000 − 500 000 = 300 000 €.",
       "notion": "Calcul de la valeur ajoutée",
-      "section": 9
+      "section": 9,
+      "niveau": 2,
+      "retours": [
+        "",
+        "800 000 € est la production : il faut retirer les consommations.",
+        "Tu as additionné au lieu de retrancher.",
+        "500 000 € est le montant des consommations : la VA est la différence."
+      ]
     },
     {
       "id": "q3",
-      "question": "Quel solde ne dépend ni de la politique d’amortissement, ni du mode de financement, ni de l’impôt sur les bénéfices ?",
+      "question": "Parmi ces soldes, lequel ne dépend ni de la politique d'amortissement, ni du mode de financement, ni de l'impôt sur les bénéfices ?",
       "choix": [
         "L’excédent brut d’exploitation",
         "Le résultat net",
@@ -643,7 +706,14 @@
       "indice": "Cherche le solde calculé avant les dotations aux amortissements.",
       "explication": "L’EBE se calcule avant les dotations, avant le résultat financier et avant l’impôt : c’est la performance d’exploitation la plus « pure ».",
       "notion": "Rôle de l’EBE",
-      "section": 8
+      "section": 8,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Le résultat net dépend de l’amortissement, du résultat financier et de l’impôt.",
+        "Le résultat d’exploitation retire déjà les dotations aux amortissements.",
+        "Le RCAI intègre le résultat financier, donc le mode de financement."
+      ]
     },
     {
       "id": "q4",
@@ -658,7 +728,14 @@
       "indice": "EBE = VA + subventions − impôts et taxes − charges de personnel.",
       "explication": "EBE = 520 000 + 30 000 − 20 000 − 380 000 = 150 000 €. Oublier les subventions donne 120 000 €.",
       "notion": "Calcul de l’EBE",
-      "section": 8
+      "section": 8,
+      "niveau": 2,
+      "retours": [
+        "",
+        "120 000 € : tu as oublié d’ajouter les subventions d’exploitation.",
+        "170 000 € : tu as oublié de retirer les impôts et taxes.",
+        "190 000 € : tu as ajouté les impôts et taxes au lieu de les retirer."
+      ]
     },
     {
       "id": "q5",
@@ -673,7 +750,14 @@
       "indice": "Pense aux charges qui diminuent le résultat sans faire sortir d’argent.",
       "explication": "La perte est comptable. La CAF ajoute les dotations (charges calculées). Si elles dépassent la perte, la CAF reste positive.",
       "notion": "CAF et résultat net",
-      "section": 10
+      "section": 10,
+      "niveau": 2,
+      "retours": [
+        "",
+        "La méthode additive part bien du résultat net, pas du résultat d’exploitation.",
+        "Les dotations, charges non décaissées, s’ajoutent au résultat net : elles augmentent la CAF par rapport au résultat.",
+        "Une CAF peut être négative si l’activité ne dégage pas de ressources."
+      ]
     },
     {
       "id": "q6",
@@ -688,7 +772,8 @@
       "indice": "On ajoute les charges non décaissées et on retire les produits non encaissés et la cession.",
       "explication": "Dotations et VNC sont des charges calculées : on les ajoute. Reprises et produits de cession : on les retire.",
       "notion": "Formule de la CAF additive",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "q7",
@@ -703,7 +788,14 @@
       "indice": "CAF = RN + dotations − reprises − produit de cession + VNC.",
       "explication": "60 000 + 90 000 − 10 000 − 25 000 + 15 000 = 130 000 €.",
       "notion": "Calcul de la CAF additive",
-      "section": 10
+      "section": 10,
+      "niveau": 2,
+      "retours": [
+        "",
+        "140 000 € : tu as oublié le produit de cession et la VNC.",
+        "150 000 € : tu as seulement ajouté les dotations, sans retirer les reprises ni le produit de cession, ni ajouter la VNC.",
+        "100 000 € : la VNC est une charge calculée, elle s’ajoute au lieu de se retirer."
+      ]
     },
     {
       "id": "q8",
@@ -718,7 +810,8 @@
       "indice": "Pense au dénominateur : chiffre d’affaires d’un côté, capitaux de l’autre.",
       "explication": "Taux de marge bénéficiaire = RN ÷ CA (profitabilité). Rentabilité économique = résultat d’exploitation ÷ capitaux investis.",
       "notion": "Profitabilité et rentabilité",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "q9",
@@ -733,7 +826,14 @@
       "indice": "Divise la variation par le chiffre d’affaires de départ.",
       "explication": "(2 400 000 − 2 000 000) ÷ 2 000 000 × 100 = +20 %. Diviser par 2 400 000 donne 16,7 %, une erreur fréquente.",
       "notion": "Taux de variation du CA",
-      "section": 17
+      "section": 17,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Tu as divisé par le chiffre d’affaires de l’année N (2 400 000 €) au lieu de N−1.",
+        "83,3 % : tu as calculé N−1 ÷ N, un rapport et non une variation.",
+        "120 % : tu as calculé N ÷ N−1 sans retirer 100 %."
+      ]
     },
     {
       "id": "q10",
@@ -748,7 +848,8 @@
       "indice": "Les trois taux du cours (VA, EBE, marge) ont le même dénominateur.",
       "explication": "Taux d’EBE = EBE ÷ CA × 100 : la part du chiffre d’affaires qui reste après les consommations, les impôts et les charges de personnel.",
       "notion": "Taux d’EBE",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "q11",
@@ -763,7 +864,8 @@
       "indice": "Taux de VA = VA ÷ CA × 100.",
       "explication": "Un taux de VA de 40 % signifie que 100 € de chiffre d’affaires créent 40 € de richesse.",
       "notion": "Taux de valeur ajoutée",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "q12",
@@ -778,7 +880,14 @@
       "indice": "Qu’est-ce qui se retire de l’EBE pour obtenir le résultat d’exploitation ?",
       "explication": "Les charges de personnel et les subventions sont déjà dans l’EBE, et le résultat financier n’est pas dans le résultat d’exploitation. Ce sont les dotations qui l’alourdissent.",
       "notion": "Du résultat EBE au résultat d’exploitation",
-      "section": 8
+      "section": 8,
+      "niveau": 3,
+      "retours": [
+        "",
+        "Les subventions sont déjà dans l’EBE : leur faiblesse n’explique pas un résultat d’exploitation négatif.",
+        "Les charges de personnel sont déjà retirées pour obtenir l’EBE, qui est positif.",
+        "Le résultat financier n’entre pas dans le résultat d’exploitation."
+      ]
     },
     {
       "id": "q13",
@@ -793,7 +902,8 @@
       "indice": "La cascade part de l’activité et descend vers le résultat final.",
       "explication": "Les SIG se calculent en cascade : chaque solde sert au suivant.",
       "notion": "Ordre de la cascade des SIG",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "q14",
@@ -808,7 +918,14 @@
       "indice": "Calcule d’abord le résultat financier, puis ajoute-le avec son signe.",
       "explication": "Résultat financier = 10 000 − 50 000 = −40 000 ; RCAI = 200 000 − 40 000 = 160 000 €.",
       "notion": "Résultat financier et RCAI",
-      "section": 8
+      "section": 8,
+      "niveau": 2,
+      "retours": [
+        "",
+        "240 000 € : tu as ajouté la valeur absolue du résultat financier, qui est négatif (−40 000 €).",
+        "140 000 € : tu as retiré à la fois les produits et les charges financières.",
+        "260 000 € : tu as tout additionné."
+      ]
     },
     {
       "id": "q15",
@@ -823,7 +940,8 @@
       "indice": "La CAF mesure ce que l’activité courante génère.",
       "explication": "La cession d’une immobilisation est une opération en capital : son produit n’entre pas dans la capacité d’autofinancement.",
       "notion": "Cession et CAF",
-      "section": 10
+      "section": 10,
+      "niveau": 3
     },
     {
       "id": "q16",
@@ -838,7 +956,8 @@
       "indice": "Compare la VNC aux dotations aux amortissements.",
       "explication": "La VNC a diminué le résultat net sans décaissement : on la rajoute, comme les dotations.",
       "notion": "VNC et CAF",
-      "section": 10
+      "section": 10,
+      "niveau": 3
     },
     {
       "id": "q17",
@@ -853,7 +972,8 @@
       "indice": "Taux de marge bénéficiaire = RN ÷ CA × 100.",
       "explication": "C’est une mesure de profitabilité : elle rapporte le résultat net au chiffre d’affaires.",
       "notion": "Interpréter le taux de marge",
-      "section": 18
+      "section": 18,
+      "niveau": 3
     },
     {
       "id": "q18",
@@ -868,7 +988,14 @@
       "indice": "Un taux compare deux grandeurs : les deux peuvent évoluer dans des sens opposés.",
       "explication": "Le chiffre d’affaires monte mais l’EBE en proportion baisse : l’entreprise garde moins de résultat d’exploitation pour 100 € de ventes.",
       "notion": "Interpréter une évolution de taux",
-      "section": 17
+      "section": 17,
+      "niveau": 3,
+      "retours": [
+        "",
+        "Un taux qui baisse alors que le chiffre d’affaires monte ne permet pas d’affirmer que l’EBE a augmenté.",
+        "Le taux d’EBE baisse dès que l’EBE progresse moins vite que le chiffre d’affaires.",
+        "La CAF dépend aussi du résultat net et des dotations : rien ne permet de l’affirmer."
+      ]
     },
     {
       "id": "q19",
@@ -883,7 +1010,8 @@
       "indice": "Le nom de la méthode vient de ce qu’on retire des charges d’un solde déjà positif.",
       "explication": "La méthode soustractive part de l’EBE, la méthode additive part du résultat net. Les deux donnent le même résultat.",
       "notion": "CAF soustractive",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "q20",
@@ -898,7 +1026,8 @@
       "indice": "Une variation de stock négative signifie que le stock a baissé.",
       "explication": "Production stockée négative = déstockage : elle se retranche de la production vendue pour obtenir la production de l’exercice.",
       "notion": "Production stockée",
-      "section": 8
+      "section": 8,
+      "niveau": 3
     },
     {
       "id": "q21",
@@ -913,7 +1042,8 @@
       "indice": "Capitaux propres ÷ total du passif.",
       "explication": "250 000 ÷ 1 000 000 = 0,25, soit 25 % : en dessous du repère indicatif de 30 %.",
       "notion": "Autonomie financière",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "q22",
@@ -928,7 +1058,8 @@
       "indice": "Dettes financières ÷ capitaux propres.",
       "explication": "200 000 ÷ 250 000 = 0,8 : inférieur à 1, repère plutôt favorable.",
       "notion": "Taux d'endettement",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "q23",
@@ -943,7 +1074,14 @@
       "indice": "Les dettes financières sont rapportées aux capitaux propres.",
       "explication": "Un ratio de 1,8 signale une forte dépendance et une fragilité en cas de hausse des taux.",
       "notion": "Interprétation",
-      "section": 6
+      "section": 6,
+      "niveau": 3,
+      "retours": [
+        "Un taux d’endettement élevé signale au contraire une forte dépendance aux banques.",
+        "",
+        "Le ratio rapporte des dettes aux capitaux propres : il ne parle pas de trésorerie.",
+        "Le ratio a un sens, à condition de l’interpréter."
+      ]
     },
     {
       "id": "q24",
@@ -958,7 +1096,14 @@
       "indice": "Créances ÷ CA TTC × 360.",
       "explication": "90 000 ÷ 720 000 × 360 = 45 jours : les clients paient en moyenne à 45 jours.",
       "notion": "Délai clients",
-      "section": 18
+      "section": 18,
+      "niveau": 2,
+      "retours": [
+        "12,5 jours : tu as multiplié par 100 au lieu de 360.",
+        "",
+        "Tu as inversé le rapport : c’est créances ÷ CA TTC.",
+        "Vérifie la puissance de 10 : 0,125 × 360 = 45."
+      ]
     },
     {
       "id": "q25",
@@ -973,7 +1118,14 @@
       "indice": "Résultat net ÷ capitaux propres × 100.",
       "explication": "40 000 ÷ 250 000 × 100 = 16 %.",
       "notion": "Rentabilité financière",
-      "section": 11
+      "section": 11,
+      "niveau": 2,
+      "retours": [
+        "Tu as inversé le rapport : c’est résultat net ÷ capitaux propres.",
+        "",
+        "Vérifie la virgule : 40 000 ÷ 250 000 = 0,16.",
+        "40 % ne correspond pas : divise 40 000 par 250 000."
+      ]
     },
     {
       "id": "q26",
@@ -988,7 +1140,14 @@
       "indice": "Résultat d'exploitation ÷ capitaux investis × 100.",
       "explication": "60 000 ÷ 500 000 × 100 = 12 %.",
       "notion": "Rentabilité économique",
-      "section": 11
+      "section": 11,
+      "niveau": 2,
+      "retours": [
+        "Tu as inversé le rapport : c’est résultat d’exploitation ÷ capitaux investis.",
+        "",
+        "16 % est la rentabilité financière (résultat net ÷ capitaux propres).",
+        "Vérifie la virgule : 0,12 × 100 = 12 %."
+      ]
     },
     {
       "id": "q27",
@@ -1003,7 +1162,8 @@
       "indice": "Compare la rentabilité au coût de la dette.",
       "explication": "Chaque euro emprunté rapporte 12 % pour 4 % de coût : les 8 % d'écart profitent aux associés.",
       "notion": "Effet de levier",
-      "section": 12
+      "section": 12,
+      "niveau": 3
     },
     {
       "id": "q28",
@@ -1018,7 +1178,14 @@
       "indice": "L'argent emprunté coûte plus qu'il ne rapporte.",
       "explication": "La rentabilité économique est inférieure au coût de la dette : l'endettement appauvrit les associés et fragilise l'entreprise.",
       "notion": "Effet de massue",
-      "section": 12
+      "section": 12,
+      "niveau": 3,
+      "retours": [
+        "Le levier est positif si la rentabilité économique dépasse le coût de la dette : ici 3 % < 4 %.",
+        "",
+        "Il y a bien un effet : l’écart entre 3 % et 4 % est négatif.",
+        "L’écart est négatif : les associés y perdent."
+      ]
     },
     {
       "id": "q29",
@@ -1033,7 +1200,8 @@
       "indice": "Il regarde ce que sa mise lui rapporte.",
       "explication": "La rentabilité financière rapporte le résultat net aux capitaux propres, donc à la mise des apporteurs de capitaux.",
       "notion": "Rentabilité financière",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "q30",
@@ -1048,7 +1216,14 @@
       "indice": "Un chiffre juste mais non interprété.",
       "explication": "Il faut conclure : formule, calcul, puis interprétation. Sans elle, on perd la moitié des points.",
       "notion": "Méthode",
-      "section": 18
+      "section": 18,
+      "niveau": 3,
+      "retours": [
+        "",
+        "L’interprétation manque aussi : la formule seule ne suffirait pas.",
+        "Le chiffre d’affaires TTC est un détail de méthode : la question porte sur la démarche.",
+        "La réponse est incomplète : formule, calcul et interprétation sont attendus."
+      ]
     },
     {
       "id": "q31",
@@ -1063,7 +1238,8 @@
       "indice": "Pense à comparer.",
       "explication": "Un ratio n'a de sens que comparé : au secteur d'activité et à l'évolution dans le temps.",
       "notion": "Contexte sectoriel",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "q32",
@@ -1078,7 +1254,8 @@
       "indice": "On rapporte le stock à ce qui a été consommé.",
       "explication": "Durée de stockage = stock moyen ÷ coût d'achat des marchandises vendues × 360, en jours.",
       "notion": "Durée de stockage",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "q33",
@@ -1093,7 +1270,8 @@
       "indice": "Retire toutes les consommations en provenance de tiers.",
       "explication": "VA = 500 000 − (180 000 + 60 000) = 260 000 €.",
       "notion": "Valeur ajoutée",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "q34",
@@ -1108,7 +1286,8 @@
       "indice": "Ce qu’elle produit moins ce qu’elle a acheté.",
       "explication": "10 − 3 = 7 € : c’est la valeur ajoutée.",
       "notion": "Valeur ajoutée",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "q35",
@@ -1123,7 +1302,8 @@
       "indice": "Leurs achats sont déjà retirés pour calculer la VA.",
       "explication": "La VA se partage entre salariés, État, prêteurs, associés et entreprise. Les fournisseurs sont payés par les consommations.",
       "notion": "Répartition de la VA",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "q36",
@@ -1138,7 +1318,8 @@
       "indice": "Ajoute les charges non décaissées.",
       "explication": "CAF = 40 000 + 25 000 = 65 000 €.",
       "notion": "CAF",
-      "section": 10
+      "section": 10,
+      "niveau": 2
     },
     {
       "id": "q37",
@@ -1153,7 +1334,8 @@
       "indice": "Dettes financières ÷ CAF.",
       "explication": "240 000 ÷ 80 000 = 3 ans, sous le repère de 4 ans.",
       "notion": "Capacité de remboursement",
-      "section": 18
+      "section": 18,
+      "niveau": 2
     },
     {
       "id": "q38",
@@ -1168,11 +1350,12 @@
       "indice": "CAF = résultat net + dotations.",
       "explication": "35 000 + 25 000 = 60 000 €.",
       "notion": "CAF",
-      "section": 15
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "q39",
-      "question": "Pour Gamma (voir ci-dessus), quel est l’EBE ?",
+      "question": "Gamma : production 500 000 €, consommations en provenance de tiers 200 000 €, charges de personnel 180 000 €, impôts et taxes 20 000 €, dotations 25 000 €. Quel est l'EBE ?",
       "choix": [
         "300 000 €",
         "120 000 €",
@@ -1183,22 +1366,8 @@
       "indice": "D’abord la VA : 500 000 − 200 000.",
       "explication": "VA = 300 000 € ; EBE = 300 000 − 20 000 − 180 000 = 100 000 €.",
       "notion": "EBE",
-      "section": 15
-    },
-    {
-      "id": "q40",
-      "question": "Rentabilité économique de 4 %, taux d’emprunt de 6 %. Quel effet ?",
-      "choix": [
-        "Un effet de levier positif",
-        "Un effet de massue",
-        "Aucun effet",
-        "Un gain pour les associés"
-      ],
-      "bonne": 1,
-      "indice": "Compare la rentabilité au coût de la dette.",
-      "explication": "La rentabilité économique est inférieure au coût de la dette : effet de massue.",
-      "notion": "Effet de levier",
-      "section": 12
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "q41",
@@ -1213,7 +1382,8 @@
       "indice": "Résultat d’exploitation ÷ capitaux investis.",
       "explication": "90 000 ÷ 600 000 × 100 = 15 %.",
       "notion": "Rentabilité économique",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     },
     {
       "id": "q42",
@@ -1228,7 +1398,8 @@
       "indice": "Résultat net ÷ capitaux propres.",
       "explication": "30 000 ÷ 150 000 × 100 = 20 %.",
       "notion": "Rentabilité financière",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     },
     {
       "id": "q43",
@@ -1243,7 +1414,8 @@
       "indice": "Capitaux propres ÷ total du passif.",
       "explication": "300 000 ÷ 1 000 000 = 30 %, le repère indicatif du cours.",
       "notion": "Autonomie financière",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "q44",
@@ -1258,7 +1430,8 @@
       "indice": "Stock moyen ÷ coût d’achat × 360.",
       "explication": "20 000 ÷ 240 000 × 360 = 30 jours.",
       "notion": "Durée de stockage",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "q45",
@@ -1273,7 +1446,8 @@
       "indice": "Créances ÷ CA TTC × 360.",
       "explication": "60 000 ÷ 360 000 × 360 = 60 jours.",
       "notion": "Délai clients",
-      "section": 18
+      "section": 18,
+      "niveau": 2
     },
     {
       "id": "q46",
@@ -1288,7 +1462,8 @@
       "indice": "Compare ce qui est comparable.",
       "explication": "Les créances sont TTC : on les rapporte à un chiffre d’affaires TTC.",
       "notion": "Délai clients",
-      "section": 18
+      "section": 18,
+      "niveau": 3
     }
   ],
   "vraiFaux": [
@@ -1297,336 +1472,384 @@
       "texte": "La CAF est un solde intermédiaire de gestion.",
       "vrai": false,
       "explication": "La CAF n’est pas un SIG : elle se calcule à part, à partir du résultat net (méthode additive) ou de l’EBE (méthode soustractive).",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "La valeur ajoutée mesure la richesse créée par l’entreprise.",
       "vrai": true,
       "explication": "Elle compare ce que l’entreprise produit à ce qu’elle consomme en provenance de tiers.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "Les charges de personnel se retirent pour calculer la valeur ajoutée.",
       "vrai": false,
       "explication": "Elles se retirent ensuite, pour passer de la valeur ajoutée à l’EBE.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "L’EBE est calculé avant les dotations aux amortissements.",
       "vrai": true,
       "explication": "Les dotations ne se retirent qu’au résultat d’exploitation.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Un résultat net négatif entraîne toujours une CAF négative.",
       "vrai": false,
       "explication": "Les dotations, charges non décaissées, sont ajoutées dans la CAF : elle peut rester positive malgré une perte.",
-      "section": 10
+      "section": 10,
+      "niveau": 3
     },
     {
       "id": "v6",
       "texte": "Les dotations aux amortissements sont des charges non décaissables.",
       "vrai": true,
       "explication": "Elles constatent la perte de valeur d’un bien sans sortie d’argent.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "La méthode additive de la CAF part du résultat net.",
       "vrai": true,
       "explication": "On ajoute les dotations et la VNC, on retire les reprises et les produits de cession.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v8",
       "texte": "La méthode soustractive de la CAF part de l’EBE.",
       "vrai": true,
       "explication": "On y ajoute les produits encaissables et on en retire les charges décaissables, la participation et l’impôt.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v9",
       "texte": "Une production stockée négative augmente la production de l’exercice.",
       "vrai": false,
       "explication": "Elle la diminue : le stock a baissé, l’entreprise a vendu plus qu’elle n’a produit.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v10",
       "texte": "Le taux de variation du chiffre d’affaires se calcule en divisant par le chiffre d’affaires de l’année N.",
       "vrai": false,
       "explication": "On divise par le chiffre d’affaires de l’année de départ, N−1.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v11",
       "texte": "Le taux de marge bénéficiaire rapporte le résultat net au chiffre d’affaires.",
       "vrai": true,
       "explication": "Taux de marge bénéficiaire = RN ÷ CA × 100.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "La profitabilité rapporte un résultat au chiffre d’affaires.",
       "vrai": true,
       "explication": "La rentabilité, elle, rapporte un résultat aux capitaux investis.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v13",
       "texte": "La rentabilité économique rapporte le résultat d’exploitation aux capitaux investis.",
       "vrai": true,
       "explication": "La rentabilité financière rapporte le résultat net aux capitaux propres.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "Le résultat financier est égal aux charges financières moins les produits financiers.",
       "vrai": false,
       "explication": "C’est l’inverse : produits financiers − charges financières.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "Le RCAI additionne le résultat d’exploitation et le résultat financier.",
       "vrai": true,
       "explication": "RCAI = résultat d’exploitation + résultat financier.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Les reprises sur provisions sont ajoutées au résultat net pour obtenir la CAF additive.",
       "vrai": false,
       "explication": "Ce sont des produits calculés, sans encaissement : on les retire.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v17",
       "texte": "Dans la méthode additive de la CAF, on ajoute la VNC des éléments cédés.",
       "vrai": true,
       "explication": "La VNC est une charge calculée qui a diminué le résultat net sans décaissement.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "Le produit de cession d’une immobilisation fait partie de la CAF.",
       "vrai": false,
       "explication": "C’est une opération en capital : on le retire dans la méthode additive.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v19",
       "texte": "Une entreprise peut avoir un EBE positif et un résultat net négatif.",
       "vrai": true,
       "explication": "Les dotations, les charges financières ou l’impôt peuvent dépasser l’EBE.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v20",
       "texte": "Le taux de valeur ajoutée se calcule en rapportant la VA au chiffre d’affaires.",
       "vrai": true,
       "explication": "Taux de VA = VA ÷ CA × 100.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v21",
       "texte": "L’impôt sur les bénéfices se retire du RCAI pour obtenir le résultat net.",
       "vrai": true,
       "explication": "RN = RCAI + résultat exceptionnel − participation − impôts sur les bénéfices.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "La valeur ajoutée est partagée entre les salariés, l’État, les prêteurs, les associés et l’entreprise.",
       "vrai": true,
       "explication": "C’est la répartition de la valeur ajoutée entre les parties prenantes.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "Un ratio rapproche deux grandeurs pour les rendre comparables.",
       "vrai": true,
       "explication": "Il rend un chiffre interprétable.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "L'autonomie financière se calcule en divisant les dettes financières par les capitaux propres.",
       "vrai": false,
       "explication": "L'autonomie financière, c'est capitaux propres ÷ total du passif. La formule citée est le taux d'endettement.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v25",
       "texte": "Un taux d'endettement inférieur à 1 est un repère plutôt favorable.",
       "vrai": true,
       "explication": "Les dettes financières sont alors inférieures aux capitaux propres. Ce n'est pas un seuil légal.",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "v26",
       "texte": "Le délai clients se calcule à partir du chiffre d'affaires TTC.",
       "vrai": true,
       "explication": "Les créances clients sont aussi TTC : délai clients = créances ÷ CA TTC × 360.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v27",
       "texte": "La rentabilité économique mesure l'efficacité de l'outil de production, quel que soit son financement.",
       "vrai": true,
       "explication": "Elle rapporte le résultat d'exploitation aux capitaux investis.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v28",
       "texte": "La rentabilité financière = résultat d'exploitation ÷ capitaux investis.",
       "vrai": false,
       "explication": "C'est la rentabilité économique. La rentabilité financière = résultat net ÷ capitaux propres.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v29",
       "texte": "L'effet de levier est positif quand la rentabilité économique dépasse le coût de la dette.",
       "vrai": true,
       "explication": "L'écart profite alors aux associés.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v30",
       "texte": "L'endettement est sans risque tant que l'entreprise gagne de l'argent.",
       "vrai": false,
       "explication": "Le levier amplifie dans les deux sens : on perd plus si l'activité se dégrade.",
-      "section": 12
+      "section": 12,
+      "niveau": 3
     },
     {
       "id": "v31",
       "texte": "Les repères de 30 % ou de 4 ans sont des obligations légales universelles.",
       "vrai": false,
       "explication": "Ce sont des repères indicatifs, à contextualiser selon le secteur.",
-      "section": 18
+      "section": 18,
+      "niveau": 3
     },
     {
       "id": "v32",
       "texte": "Un ratio n'a de sens que s'il est comparé (au secteur, à l'évolution).",
       "vrai": true,
       "explication": "45 jours de délai clients est bon dans le BTP, mauvais en restauration.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v33",
       "texte": "La rotation des stocks est l'inverse de la durée de stockage : c'est le nombre de renouvellements.",
       "vrai": true,
       "explication": "Rotation = coût d'achat des marchandises vendues ÷ stock moyen (en nombre de fois).",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "v34",
       "texte": "Au bac, calculer le ratio suffit pour obtenir tous les points.",
       "vrai": false,
       "explication": "Il faut conclure : formule, calcul, interprétation.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v35",
       "texte": "La somme des valeurs ajoutées d’un pays forme son PIB.",
       "vrai": true,
       "explication": "La VA mesure la richesse créée.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v36",
       "texte": "Plus la part de la valeur ajoutée versée aux associés augmente, plus l’autofinancement diminue.",
       "vrai": true,
       "explication": "Ce qui est partagé n’est plus gardé pour investir.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v37",
       "texte": "La CAF permet à l’entreprise d’investir sans trop s’endetter.",
       "vrai": true,
       "explication": "C’est le « carburant » qu’elle produit elle-même.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v38",
       "texte": "La capacité de remboursement est égale aux dettes financières divisées par la CAF.",
       "vrai": true,
       "explication": "Un repère indicatif est une durée inférieure à 4 ans.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v39",
       "texte": "Un effet de massue apparaît quand la rentabilité économique est inférieure au coût de la dette.",
       "vrai": true,
       "explication": "L’endettement appauvrit alors les associés.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v40",
       "texte": "L’effet de levier amplifie les gains comme les pertes.",
       "vrai": true,
       "explication": "C’est pourquoi l’endettement est un risque.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v41",
       "texte": "Pour Delta, la CAF (80 000 €) dépasse le résultat net (50 000 €) grâce aux amortissements.",
       "vrai": true,
       "explication": "CAF = 50 000 + 30 000.",
-      "section": 15
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "v42",
       "texte": "L’EBE de Delta est de 350 000 €.",
       "vrai": false,
       "explication": "350 000 € est la valeur ajoutée. L’EBE vaut 350 000 − 10 000 − 220 000 = 120 000 €.",
-      "section": 15
+      "section": 15,
+      "niveau": 3
     },
     {
       "id": "v43",
       "texte": "Pour la méthode SIG et CAF, on calcule d’abord la CAF, puis l’EBE, puis la valeur ajoutée.",
       "vrai": false,
       "explication": "On suit l’ordre de la cascade : VA, EBE, puis CAF.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v44",
       "texte": "L’autonomie financière rapporte les capitaux propres au total du passif.",
       "vrai": true,
       "explication": "Elle mesure l’indépendance vis-à-vis des banques.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v45",
       "texte": "Un taux d’endettement de 1,8 signifie que l’entreprise est peu dépendante des banques.",
       "vrai": false,
       "explication": "Elle doit 1,80 € pour 1 € de capitaux propres : elle est très dépendante des banques.",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "v46",
       "texte": "Le délai clients se calcule avec le chiffre d’affaires hors taxes.",
       "vrai": false,
       "explication": "Il se calcule avec le chiffre d’affaires TTC, car les créances sont TTC.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v47",
       "texte": "La rentabilité financière intéresse surtout le dirigeant.",
       "vrai": false,
       "explication": "Elle intéresse l’actionnaire. Le dirigeant regarde la rentabilité économique.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v48",
       "texte": "Un ratio ne s’interprète qu’en le situant dans son secteur et son évolution.",
       "vrai": true,
       "explication": "Les repères sont indicatifs, pas des obligations légales.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     }
   ],
   "analyse": {
@@ -1754,7 +1977,8 @@
         }
       ],
       "explication": "Structure : solidité. Rotation : rapidité du cycle. Rentabilité : efficacité.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -1823,7 +2047,8 @@
         }
       ],
       "explication": "Économique : point de vue de l'entreprise. Financière : point de vue de l'associé.",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     },
     {
       "id": "c3",
@@ -1892,7 +2117,8 @@
         }
       ],
       "explication": "Levier positif si la rentabilité économique dépasse le coût de la dette, massue sinon.",
-      "section": 12
+      "section": 12,
+      "niveau": 2
     },
     {
       "id": "c4",
@@ -1934,7 +2160,7 @@
         },
         {
           "id": "e4",
-          "texte": "Le solde indépendant de l’amortissement, des dettes et de l’impôt",
+          "texte": "Le solde qui retire les charges de personnel de la valeur ajoutée",
           "categorie": "ebe"
         },
         {
@@ -1944,7 +2170,7 @@
         },
         {
           "id": "e6",
-          "texte": "Calculé avant les dotations aux amortissements",
+          "texte": "Calculé avant les dotations, après les charges de personnel",
           "categorie": "ebe"
         },
         {
@@ -1959,7 +2185,7 @@
         },
         {
           "id": "e9",
-          "texte": "Il retire les dotations aux amortissements",
+          "texte": "Premier solde qui retire les dotations aux amortissements",
           "categorie": "re"
         },
         {
@@ -1979,7 +2205,8 @@
         }
       ],
       "explication": "Les SIG descendent l’escalier marche par marche : VA, EBE, résultat d’exploitation, résultat courant, résultat net.",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "c5",
@@ -2060,7 +2287,8 @@
         }
       ],
       "explication": "Le partage de la VA est un enjeu : plus pour les uns, moins d’autofinancement pour l’entreprise.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "c6",
@@ -2084,11 +2312,6 @@
         {
           "id": "e1",
           "texte": "Taux de marge nette",
-          "categorie": "haut"
-        },
-        {
-          "id": "e2",
-          "texte": "Autonomie financière",
           "categorie": "haut"
         },
         {
@@ -2145,7 +2368,8 @@
         }
       ],
       "explication": "Les repères (30 %, 1, 4 ans) sont indicatifs : on les situe dans le secteur.",
-      "section": 18
+      "section": 18,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -2196,7 +2420,8 @@
           "explication": "Emprunter à 4 % pour gagner 12 % enrichit les associés : l'endettement joue en levier.",
           "section": 12
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k2",
@@ -2245,7 +2470,8 @@
           "explication": "Les intérêts d'une dette élevée pèsent davantage si les taux montent ou si l'activité faiblit.",
           "section": 12
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k3",
@@ -2322,7 +2548,8 @@
           "explication": "La CAF est le carburant que l’entreprise produit elle-même.",
           "section": 10
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k4",
@@ -2385,7 +2612,8 @@
           "explication": "Le levier fonctionne dans les deux sens.",
           "section": 12
         }
-      ]
+      ],
+      "niveau": 3
     }
   ]
 }

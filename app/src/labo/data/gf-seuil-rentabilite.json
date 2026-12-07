@@ -6,151 +6,176 @@
       "id": "f1",
       "recto": "Comment distingue-t-on une charge fixe d'une charge variable ?",
       "verso": "Test : que se passe-t-il si l'activité double ? Les charges variables doublent (matières, marchandises, énergie des machines). Les charges fixes ne bougent pas (loyer, assurance, salaire du gérant).",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Que devient la charge fixe par unité quand on produit plus ?",
       "verso": "Elle diminue : on répartit la charge sur plus de produits. Une charge fixe est fixe par période, pas par unité.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "Qu'est-ce que la marge sur coût variable (MCV) ?",
       "verso": "Chiffre d'affaires − charges variables. Elle sert d'abord à couvrir les charges fixes, puis à faire du bénéfice.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Comment calcule-t-on le taux de MCV ?",
       "verso": "Taux de MCV = MCV ÷ chiffre d'affaires (× 100). Il reste stable tant que la structure des coûts ne change pas.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f5",
       "recto": "Comment obtient-on le résultat avec la MCV ?",
       "verso": "Résultat = marge sur coût variable − charges fixes.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Qu'est-ce que le seuil de rentabilité ?",
       "verso": "Le chiffre d'affaires minimum pour que le résultat soit nul. En dessous on perd, au-dessus on gagne : la MCV couvre exactement les charges fixes.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Comment calcule-t-on le seuil de rentabilité en euros ?",
       "verso": "Charges fixes ÷ taux de MCV.",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Comment calcule-t-on le seuil de rentabilité en quantité ?",
       "verso": "Charges fixes ÷ MCV unitaire (prix − coût variable unitaire).",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "Comment trouve-t-on la quantité pour atteindre un bénéfice visé ?",
       "verso": "(Charges fixes + bénéfice visé) ÷ MCV unitaire.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "Qu'est-ce que le point mort ?",
       "verso": "Le seuil de rentabilité exprimé en temps : (seuil ÷ CA annuel) × 360 jours.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Quelle différence entre taux de marge et taux de marque ?",
       "verso": "Taux de marge = marge ÷ coût d'achat. Taux de marque = marge ÷ prix de vente. Le taux de marge est toujours supérieur au taux de marque.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f12",
       "recto": "Qu’est-ce qu’une charge variable ? Donne des exemples.",
       "verso": "Une charge qui varie proportionnellement au volume : matières premières, marchandises, commissions sur ventes. À zéro production, elle est nulle.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Qu’est-ce qu’une charge fixe ? Donne des exemples.",
       "verso": "Une charge stable quel que soit le volume, dans une certaine limite : loyer, salaires fixes, assurances, amortissements. Il faut la payer même sans vendre.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Qu’est-ce que le raisonnement « à la marge » ?",
       "verso": "Tant que le prix couvre le coût variable, une vente supplémentaire contribue à couvrir les charges fixes, même si elle paraît peu rentable.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "f15",
       "recto": "Pourquoi une marge positive ne suffit-elle pas toujours pour gagner de l’argent ?",
       "verso": "Si le volume ne couvre pas les charges fixes, l’entreprise perd malgré une marge positive : marge ≠ bénéfice tant que le seuil n’est pas franchi.",
-      "section": 1
+      "section": 1,
+      "niveau": 2
     },
     {
       "id": "f16",
       "recto": "Comment obtient-on le résultat à partir du chiffre d’affaires ?",
       "verso": "Résultat = CA − charges variables − charges fixes, soit MCV − charges fixes.",
-      "section": 2
+      "section": 2,
+      "niveau": 1
     },
     {
       "id": "f17",
       "recto": "Que vaut le résultat au seuil de rentabilité ?",
       "verso": "Zéro : la marge sur coût variable couvre exactement les charges fixes. C’est le résultat qui est nul, pas la marge.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f18",
       "recto": "Comment vérifier un seuil de rentabilité en euros ?",
       "verso": "Seuil × taux de MCV doit redonner les charges fixes : 150 000 × 0,40 = 60 000 €.",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "Quand utilise-t-on le taux de MCV, et quand la MCV unitaire ?",
       "verso": "Totaux annuels : taux de MCV, seuil en euros. Prix et coût par unité : MCV unitaire, seuil en quantité.",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "f20",
       "recto": "Comment calcule-t-on la marge commerciale ?",
       "verso": "Marge = prix de vente HT − coût d’achat HT. C’est un montant en euros.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f21",
       "recto": "Comment retrouve-t-on un prix de vente à partir du coût et du taux de marge ?",
       "verso": "Prix de vente = coût d’achat × (1 + taux de marge). Exemple : 60 × 1,667 ≈ 100 €.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f22",
       "recto": "Pourquoi le taux de marge est-il toujours supérieur au taux de marque ?",
       "verso": "La même marge est rapportée à une base plus petite : le coût d’achat, inférieur au prix de vente.",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "f23",
       "recto": "Pour un achat à 60 € et une vente à 100 €, que valent la marge, le taux de marge et le taux de marque ?",
       "verso": "Marge 40 € ; taux de marge 40 ÷ 60 = 66,7 % ; taux de marque 40 ÷ 100 = 40 %.",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "f24",
       "recto": "Sur l’exemple du food-truck (8 € le burger, 3 € de coût variable, 4 000 € de charges fixes), quel est le seuil ?",
       "verso": "MCV unitaire 5 € ; seuil = 4 000 ÷ 5 = 800 burgers par mois (environ 36 par jour ouvré).",
-      "section": 7
+      "section": 7,
+      "niveau": 2
     },
     {
       "id": "f25",
       "recto": "Quels leviers font baisser le seuil ou aident à le dépasser ?",
       "verso": "Augmenter le prix, baisser le coût variable (MCV plus forte), baisser les charges fixes, augmenter le volume.",
-      "section": 7
+      "section": 7,
+      "niveau": 1
     }
   ],
   "qcm": [
@@ -167,7 +192,8 @@
       "indice": "Elles varient avec le volume.",
       "explication": "Les charges variables suivent le volume : matières, ingrédients et emballages doublent avec l'activité.",
       "notion": "Charges variables",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "q2",
@@ -182,7 +208,8 @@
       "indice": "Elle est due même sans vendre.",
       "explication": "L'assurance (comme le loyer ou l'emplacement) ne dépend pas du nombre de burgers vendus.",
       "notion": "Charges fixes",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "q3",
@@ -197,7 +224,14 @@
       "indice": "MCV = CA − charges variables.",
       "explication": "MCV = 200 000 − 120 000 = 80 000 €. Taux = 80 000 ÷ 200 000 = 40 %.",
       "notion": "MCV et taux de MCV",
-      "section": 4
+      "section": 4,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Le taux de MCV est 80 ÷ 200 = 40 % ; 60 % est la part des charges variables.",
+        "120 000 € sont les charges variables : retire-les du CA pour obtenir la MCV.",
+        "Tu as additionné CA et charges variables au lieu de les soustraire."
+      ]
     },
     {
       "id": "q4",
@@ -212,11 +246,18 @@
       "indice": "Charges fixes ÷ taux de MCV (40 %).",
       "explication": "50 000 ÷ 0,40 = 125 000 € de chiffre d'affaires.",
       "notion": "Seuil de rentabilité",
-      "section": 2
+      "section": 2,
+      "niveau": 2,
+      "retours": [
+        "50 000 € : tu as recopié les charges fixes sans diviser par le taux de MCV.",
+        "62 500 € : tu as divisé par 0,80 ; le taux de MCV est 40 %.",
+        "",
+        "Revérifie le taux de MCV (80 000 ÷ 200 000) avant de diviser les charges fixes."
+      ]
     },
     {
       "id": "q5",
-      "question": "Pour cette même entreprise, quel est le résultat ?",
+      "question": "CA 200 000 € ; charges variables 120 000 € ; charges fixes 50 000 €. Quel est le résultat ?",
       "choix": [
         "30 000 €",
         "50 000 €",
@@ -227,7 +268,8 @@
       "indice": "Résultat = MCV − charges fixes.",
       "explication": "80 000 − 50 000 = 30 000 €.",
       "notion": "Résultat",
-      "section": 2
+      "section": 2,
+      "niveau": 2
     },
     {
       "id": "q6",
@@ -242,11 +284,18 @@
       "indice": "Calcule d'abord la MCV unitaire.",
       "explication": "MCV unitaire = 8 − 3 = 5 €. Seuil = 4 000 ÷ 5 = 800 burgers par mois.",
       "notion": "Seuil en quantité",
-      "section": 16
+      "section": 16,
+      "niveau": 2,
+      "retours": [
+        "Tu as divisé par le prix de vente (8 €) au lieu de la MCV unitaire.",
+        "",
+        "Tu as divisé par le coût variable (3 €) au lieu de la MCV unitaire.",
+        "Tu as recopié les charges fixes : il reste à les diviser par la MCV unitaire (5 €)."
+      ]
     },
     {
       "id": "q7",
-      "question": "Avec ces mêmes données, combien de burgers pour un bénéfice de 2 000 € ?",
+      "question": "Prix 8 € ; coût variable 3 € ; charges fixes 4 000 € par mois. Combien de burgers pour un bénéfice de 2 000 € ?",
       "choix": [
         "800",
         "1 000",
@@ -257,7 +306,14 @@
       "indice": "(Charges fixes + bénéfice visé) ÷ MCV unitaire.",
       "explication": "(4 000 + 2 000) ÷ 5 = 1 200 burgers.",
       "notion": "Objectif de bénéfice",
-      "section": 7
+      "section": 7,
+      "niveau": 2,
+      "retours": [
+        "800 burgers est le seuil : le résultat y est nul, il faut ajouter le bénéfice visé.",
+        "Il faut ajouter 2 000 € (et non 1 000 €) aux charges fixes avant de diviser.",
+        "",
+        "1 600 : tu as ajouté les charges fixes deux fois."
+      ]
     },
     {
       "id": "q8",
@@ -272,7 +328,14 @@
       "indice": "Seuil = 150 000 €, puis (seuil ÷ CA) × 360.",
       "explication": "150 000 ÷ 200 000 × 360 = 270 jours : environ fin septembre.",
       "notion": "Point mort",
-      "section": 5
+      "section": 5,
+      "niveau": 2,
+      "retours": [
+        "135 jours : tu as multiplié par 180 au lieu de 360.",
+        "150 est le seuil en milliers d’euros, pas un nombre de jours.",
+        "",
+        "360 jours supposerait un seuil égal au CA annuel : il est inférieur ici."
+      ]
     },
     {
       "id": "q9",
@@ -287,7 +350,8 @@
       "indice": "La MCV couvre exactement les charges fixes.",
       "explication": "Au seuil, MCV = charges fixes : le résultat est nul (pas la marge).",
       "notion": "Résultat au seuil",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "q10",
@@ -302,7 +366,8 @@
       "indice": "Marge ≠ bénéfice tant que le seuil n'est pas franchi.",
       "explication": "La MCV doit couvrir les charges fixes avant de produire un bénéfice : sous le seuil, on perd.",
       "notion": "Marge et bénéfice",
-      "section": 1
+      "section": 1,
+      "niveau": 3
     },
     {
       "id": "q11",
@@ -317,7 +382,14 @@
       "indice": "Taux de marque = marge ÷ prix de vente.",
       "explication": "Marge = 40 €. Taux de marque = 40 ÷ 100 = 40 %. Le taux de marge (40 ÷ 60) vaut 66,7 %.",
       "notion": "Taux de marque",
-      "section": 17
+      "section": 17,
+      "niveau": 2,
+      "retours": [
+        "",
+        "60 % est la part du coût d’achat dans le prix de vente.",
+        "66,7 % est le taux de marge (marge ÷ coût d’achat) ; le taux de marque se rapporte au prix de vente.",
+        "166,7 % : tu as divisé le prix de vente par le coût d’achat."
+      ]
     },
     {
       "id": "q12",
@@ -332,7 +404,14 @@
       "indice": "Données unitaires : raisonne en quantités.",
       "explication": "Prix et coût unitaires : MCV unitaire, seuil en quantité. Totaux annuels : taux de MCV, seuil en euros.",
       "notion": "Choix de la formule",
-      "section": 16
+      "section": 16,
+      "niveau": 2,
+      "retours": [
+        "Le taux de MCV sert quand on a des totaux annuels ; ici les données sont unitaires.",
+        "",
+        "La formule est inversée : on divise les charges fixes par la MCV.",
+        "Cette formule ne donne pas un seuil."
+      ]
     },
     {
       "id": "q13",
@@ -347,7 +426,8 @@
       "indice": "Pose-toi la question : si l’activité double ?",
       "explication": "La farine se consomme à chaque baguette : elle est variable. Les trois autres restent stables.",
       "notion": "Charges variables",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "q14",
@@ -362,7 +442,8 @@
       "indice": "Divise le loyer par le nombre d’articles.",
       "explication": "2 000 ÷ 1 000 = 2 € puis 2 000 ÷ 2 000 = 1 € : la charge fixe unitaire diminue quand le volume augmente.",
       "notion": "Charge fixe unitaire",
-      "section": 3
+      "section": 3,
+      "niveau": 2
     },
     {
       "id": "q15",
@@ -377,7 +458,8 @@
       "indice": "Prix − coût variable.",
       "explication": "20 − 8 = 12 € par T-shirt pour couvrir les charges fixes puis faire du bénéfice.",
       "notion": "MCV unitaire",
-      "section": 4
+      "section": 4,
+      "niveau": 2
     },
     {
       "id": "q16",
@@ -392,7 +474,8 @@
       "indice": "MCV ÷ chiffre d’affaires.",
       "explication": "MCV = 60 000 € ; taux = 60 000 ÷ 150 000 = 40 %.",
       "notion": "Taux de MCV",
-      "section": 4
+      "section": 4,
+      "niveau": 2
     },
     {
       "id": "q17",
@@ -407,7 +490,14 @@
       "indice": "Taux de MCV = 120 000 ÷ 300 000.",
       "explication": "Taux de MCV = 40 % ; seuil = 90 000 ÷ 0,40 = 225 000 €. Diviser par 60 % (le taux de charges variables) donnerait 150 000 €, ce qui est faux.",
       "notion": "Seuil en euros",
-      "section": 2
+      "section": 2,
+      "niveau": 2,
+      "retours": [
+        "150 000 € : tu as divisé par le taux de charges variables (60 %) au lieu du taux de MCV.",
+        "270 000 € : revérifie le taux de MCV (120 000 ÷ 300 000).",
+        "",
+        "90 000 € : tu as recopié les charges fixes sans les diviser par le taux."
+      ]
     },
     {
       "id": "q18",
@@ -422,7 +512,14 @@
       "indice": "Divise par le taux écrit en décimal.",
       "explication": "90 000 ÷ 0,30 = 300 000 €. Multiplier donnerait 27 000 €, ce qui est faux.",
       "notion": "Seuil en euros",
-      "section": 5
+      "section": 5,
+      "niveau": 2,
+      "retours": [
+        "Tu as multiplié par 0,30 au lieu de diviser.",
+        "",
+        "120 000 € : revérifie le taux de MCV, qui est de 30 %, soit 0,30.",
+        "63 000 € : tu as appliqué le taux des charges variables (70 %) au lieu de diviser par le taux de MCV."
+      ]
     },
     {
       "id": "q19",
@@ -437,11 +534,12 @@
       "indice": "MCV unitaire = 6 − 2.",
       "explication": "MCV unitaire 4 € ; seuil = 3 000 ÷ 4 = 750 crêpes.",
       "notion": "Seuil en quantité",
-      "section": 7
+      "section": 7,
+      "niveau": 2
     },
     {
       "id": "q20",
-      "question": "Pour ce stand (MCV unitaire 4 €, charges fixes 3 000 €), combien de crêpes faut-il vendre pour 1 000 € de bénéfice ?",
+      "question": "Un stand vend des crêpes 6 € ; coût variable 2 € ; charges fixes 3 000 € par mois. Combien de crêpes pour 1 000 € de bénéfice ?",
       "choix": [
         "1 000 crêpes",
         "750 crêpes",
@@ -452,7 +550,8 @@
       "indice": "(Charges fixes + bénéfice visé) ÷ MCV unitaire.",
       "explication": "(3 000 + 1 000) ÷ 4 = 1 000 crêpes.",
       "notion": "Bénéfice visé",
-      "section": 7
+      "section": 7,
+      "niveau": 2
     },
     {
       "id": "q21",
@@ -467,7 +566,8 @@
       "indice": "MCV unitaire d’abord.",
       "explication": "MCV unitaire = 5 € ; seuil = 2 500 ÷ 5 = 500 unités.",
       "notion": "Seuil en quantité",
-      "section": 16
+      "section": 16,
+      "niveau": 2
     },
     {
       "id": "q22",
@@ -482,7 +582,8 @@
       "indice": "Charges fixes ÷ taux de MCV.",
       "explication": "50 000 ÷ 0,25 = 200 000 €.",
       "notion": "Seuil en euros",
-      "section": 16
+      "section": 16,
+      "niveau": 2
     },
     {
       "id": "q23",
@@ -497,7 +598,8 @@
       "indice": "Seuil ÷ CA annuel × 360.",
       "explication": "120 000 ÷ 240 000 × 360 = 180 jours : le seuil est atteint à mi-année.",
       "notion": "Point mort",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "q24",
@@ -512,7 +614,8 @@
       "indice": "270 jours sur une année de 360 jours.",
       "explication": "Le bénéfice se fait sur le dernier trimestre : le seuil est atteint environ fin septembre.",
       "notion": "Point mort",
-      "section": 5
+      "section": 5,
+      "niveau": 3
     },
     {
       "id": "q25",
@@ -527,7 +630,8 @@
       "indice": "Les charges fixes sont déjà couvertes.",
       "explication": "Au-delà du seuil, chaque unité apporte sa MCV unitaire en bénéfice.",
       "notion": "Seuil de rentabilité",
-      "section": 0
+      "section": 0,
+      "niveau": 2
     },
     {
       "id": "q26",
@@ -542,7 +646,14 @@
       "indice": "Marge ÷ coût d’achat.",
       "explication": "Marge = 20 € ; taux de marge = 20 ÷ 80 = 25 %. Le taux de marque vaut 20 %.",
       "notion": "Taux de marge",
-      "section": 17
+      "section": 17,
+      "niveau": 2,
+      "retours": [
+        "",
+        "20 % est le taux de marque (marge ÷ prix de vente).",
+        "80 % est le coût d’achat en pourcentage du prix de vente.",
+        "125 % : tu as divisé le prix de vente par le coût d’achat."
+      ]
     },
     {
       "id": "q27",
@@ -557,7 +668,14 @@
       "indice": "Marge ÷ prix de vente.",
       "explication": "Marge = 30 € ; taux de marque = 30 ÷ 80 = 37,5 %. Le taux de marge vaut 60 %.",
       "notion": "Taux de marque",
-      "section": 17
+      "section": 17,
+      "niveau": 2,
+      "retours": [
+        "",
+        "60 % est le taux de marge (30 ÷ 50) : on a divisé par le coût d’achat.",
+        "30 est la marge en euros, pas un pourcentage.",
+        "160 % : tu as divisé le prix de vente par le coût d’achat."
+      ]
     },
     {
       "id": "q28",
@@ -572,7 +690,8 @@
       "indice": "Même marge, base de calcul différente.",
       "explication": "Le taux de marge rapporte la marge au coût d’achat, plus petit : il est toujours supérieur.",
       "notion": "Taux de marge et de marque",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "q29",
@@ -587,7 +706,14 @@
       "indice": "Prix = coût × (1 + taux de marge).",
       "explication": "40 × 1,50 = 60 €.",
       "notion": "Prix de vente",
-      "section": 17
+      "section": 17,
+      "niveau": 2,
+      "retours": [
+        "",
+        "90 € : tu as ajouté 50 € au lieu de 50 % du coût.",
+        "80 € : tu as doublé le coût d’achat.",
+        "20 € est la marge : il faut l’ajouter au coût d’achat."
+      ]
     },
     {
       "id": "q30",
@@ -602,7 +728,8 @@
       "indice": "Il s’agit d’une charge fixe.",
       "explication": "Le loyer est une charge fixe : on le retire après la MCV pour obtenir le résultat.",
       "notion": "MCV",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "q31",
@@ -617,7 +744,8 @@
       "indice": "Chaque vente rapporte au-delà de son coût variable.",
       "explication": "Tant que le prix couvre le coût variable, la vente contribue aux charges fixes.",
       "notion": "Raisonnement à la marge",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "q32",
@@ -632,7 +760,14 @@
       "indice": "Calcule MCV totale − charges fixes.",
       "explication": "400 × 5 − 4 000 = −2 000 € : une perte, car le volume ne couvre pas les charges fixes.",
       "notion": "Seuil en quantité",
-      "section": 0
+      "section": 0,
+      "niveau": 3,
+      "retours": [
+        "400 burgers est la moitié du seuil : le résultat est négatif.",
+        "",
+        "Le résultat nul correspond à 800 burgers.",
+        "Le point mort suppose que le seuil est atteint ; ici il ne l’est pas."
+      ]
     },
     {
       "id": "q33",
@@ -647,7 +782,8 @@
       "indice": "Le seuil = charges fixes ÷ MCV.",
       "explication": "Moins de charges fixes ou plus de MCV font baisser le seuil.",
       "notion": "Leviers",
-      "section": 7
+      "section": 7,
+      "niveau": 1
     },
     {
       "id": "q34",
@@ -662,7 +798,8 @@
       "indice": "C’est la vérification classique.",
       "explication": "150 000 × 0,40 = 60 000 € : la MCV couvre exactement les charges fixes.",
       "notion": "Vérification du seuil",
-      "section": 16
+      "section": 16,
+      "niveau": 2
     }
   ],
   "vraiFaux": [
@@ -671,231 +808,256 @@
       "texte": "Les charges variables restent stables quel que soit le volume d'activité.",
       "vrai": false,
       "explication": "Ce sont les charges fixes qui sont stables. Les charges variables suivent le volume.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "La charge fixe par unité diminue quand la production augmente.",
       "vrai": true,
       "explication": "On répartit la même charge sur plus de produits.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "MCV = chiffre d'affaires − charges variables.",
       "vrai": true,
       "explication": "Elle sert à couvrir les charges fixes, puis à faire du bénéfice.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "Au seuil de rentabilité, la marge sur coût variable est nulle.",
       "vrai": false,
       "explication": "C'est le résultat qui est nul : la MCV couvre exactement les charges fixes.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Seuil en quantité = charges fixes ÷ MCV unitaire.",
       "vrai": true,
       "explication": "On raisonne en unités quand l'énoncé donne un prix et un coût unitaires.",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "v6",
       "texte": "Seuil en euros = charges fixes ÷ MCV unitaire.",
       "vrai": false,
       "explication": "Pour un seuil en euros, on divise par le taux de MCV.",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "Un produit à marge positive ne peut jamais faire perdre d'argent à l'entreprise.",
       "vrai": false,
       "explication": "Si le volume ne couvre pas les charges fixes, l'entreprise perd quand même.",
-      "section": 1
+      "section": 1,
+      "niveau": 3
     },
     {
       "id": "v8",
       "texte": "Le taux de marge est toujours supérieur au taux de marque.",
       "vrai": true,
       "explication": "La marge est rapportée au coût d'achat, plus petit que le prix de vente.",
-      "section": 17
+      "section": 17,
+      "niveau": 3
     },
     {
       "id": "v9",
       "texte": "Le taux de marque se calcule en divisant la marge par le coût d'achat.",
       "vrai": false,
       "explication": "C'est le taux de marge. Le taux de marque divise par le prix de vente.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v10",
       "texte": "Le taux de MCV reste stable quand l'activité varie, tant que la structure des coûts ne change pas.",
       "vrai": true,
       "explication": "On peut donc prévoir le résultat pour tout chiffre d'affaires.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v11",
       "texte": "Le point mort exprime le seuil de rentabilité sous forme de date.",
       "vrai": true,
       "explication": "Point mort = (seuil ÷ CA annuel) × 360.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "Le salaire fixe du gérant est une charge variable.",
       "vrai": false,
       "explication": "Il ne dépend pas du volume : c'est une charge fixe.",
-      "section": 3
-    },
-    {
-      "id": "v13",
-      "texte": "Le salaire du gérant est une charge fixe.",
-      "vrai": true,
-      "explication": "Il ne varie pas avec le volume de ventes.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "Les matières premières sont des charges variables.",
       "vrai": true,
       "explication": "Elles suivent le volume produit.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "À zéro production, les charges variables sont nulles.",
       "vrai": true,
       "explication": "Elles varient proportionnellement au volume.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Les charges fixes doivent être payées même sans vendre.",
       "vrai": true,
       "explication": "Loyer, assurance, amortissements.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v17",
       "texte": "Une charge fixe est fixe par unité produite.",
       "vrai": false,
       "explication": "Elle est fixe par période : par unité, elle diminue quand on produit plus.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "Tant que le prix couvre le coût variable, une vente contribue aux charges fixes.",
       "vrai": true,
       "explication": "C’est le raisonnement à la marge.",
-      "section": 1
+      "section": 1,
+      "niveau": 1
     },
     {
       "id": "v19",
       "texte": "Au seuil de rentabilité, le résultat est nul.",
       "vrai": true,
       "explication": "La MCV couvre exactement les charges fixes.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v20",
       "texte": "En dessous du seuil de rentabilité, l’entreprise gagne de l’argent.",
       "vrai": false,
       "explication": "En dessous, on perd ; au-dessus, on gagne.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v21",
       "texte": "Le taux de MCV se calcule en divisant la MCV par le chiffre d’affaires.",
       "vrai": true,
       "explication": "Exemple : 80 000 ÷ 200 000 = 40 %.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "Résultat = marge sur coût variable − charges fixes.",
       "vrai": true,
       "explication": "C’est la formule de passage de la MCV au résultat.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "Le loyer entre dans le calcul de la marge sur coût variable.",
       "vrai": false,
       "explication": "C’est une charge fixe : on la retire après la MCV.",
-      "section": 4
+      "section": 4,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "Avec 90 000 € de charges fixes et un taux de MCV de 30 %, le seuil est de 27 000 €.",
       "vrai": false,
       "explication": "90 000 ÷ 0,30 = 300 000 € : on divise, on ne multiplie pas.",
-      "section": 5
+      "section": 5,
+      "niveau": 3
     },
     {
       "id": "v25",
       "texte": "Seuil en euros × taux de MCV = charges fixes.",
       "vrai": true,
       "explication": "C’est la vérification du calcul du seuil.",
-      "section": 16
+      "section": 16,
+      "niveau": 1
     },
     {
       "id": "v26",
       "texte": "Le point mort suppose une activité régulière sur l’année.",
       "vrai": true,
       "explication": "On le calcule sur 360 jours ou 12 mois.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v27",
       "texte": "Un point mort de 180 jours signifie que le seuil est atteint à la moitié de l’année de 360 jours.",
       "vrai": true,
       "explication": "180 ÷ 360 = 0,5.",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "v28",
       "texte": "Le coût variable unitaire d’un burger est une charge fixe.",
       "vrai": false,
       "explication": "Il est variable : il suit le nombre de burgers.",
-      "section": 7
+      "section": 7,
+      "niveau": 1
     },
     {
       "id": "v29",
       "texte": "Avec une MCV unitaire de 5 € et 4 000 € de charges fixes, 800 burgers suffisent pour gagner 2 000 €.",
       "vrai": false,
       "explication": "800 burgers donnent un résultat nul. Il en faut (4 000 + 2 000) ÷ 5 = 1 200.",
-      "section": 7
+      "section": 7,
+      "niveau": 3
     },
     {
       "id": "v30",
       "texte": "La marge commerciale est le prix de vente HT moins le coût d’achat HT.",
       "vrai": true,
       "explication": "C’est un montant en euros.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v31",
       "texte": "Un taux de marque de 40 % signifie que la marge représente 40 % du prix de vente.",
       "vrai": true,
       "explication": "Taux de marque = marge ÷ prix de vente.",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "v32",
       "texte": "Vendre 80 € un produit acheté 50 € donne un taux de marque de 37,5 %.",
       "vrai": true,
       "explication": "30 ÷ 80 = 0,375.",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "v33",
       "texte": "Marge, taux de marge et taux de marque sont trois noms de la même notion.",
       "vrai": false,
       "explication": "La marge est un montant ; les deux taux sont des pourcentages calculés sur des bases différentes.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     }
   ],
   "classer": [
@@ -968,7 +1130,8 @@
         }
       ],
       "explication": "Variable : proportionnelle au volume. Fixe : stable par période, même sans vendre.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -1041,7 +1204,8 @@
         }
       ],
       "explication": "Totaux : taux de MCV et euros. Unitaires : MCV unitaire et quantité. Date : point mort.",
-      "section": 16
+      "section": 16,
+      "niveau": 2
     },
     {
       "id": "c3",
@@ -1094,7 +1258,7 @@
         },
         {
           "id": "e7",
-          "texte": "Marge de 20 € sur un coût de 80 € : 25 %",
+          "texte": "Se rapporte à ce que l’entreprise a payé",
           "categorie": "tmarge"
         },
         {
@@ -1114,7 +1278,7 @@
         },
         {
           "id": "e11",
-          "texte": "Marge de 20 € sur un prix de 100 € : 20 %",
+          "texte": "Se rapporte à ce que paie le client",
           "categorie": "tmarque"
         },
         {
@@ -1124,7 +1288,8 @@
         }
       ],
       "explication": "Même marge, deux bases de calcul : le coût d’achat pour le taux de marge, le prix de vente pour le taux de marque.",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "c4",
@@ -1219,7 +1384,8 @@
         }
       ],
       "explication": "Sous le seuil on perd, au seuil le résultat est nul, au-dessus on gagne.",
-      "section": 5
+      "section": 5,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1284,7 +1450,8 @@
           "explication": "Baisser les charges fixes ou le coût variable, ou augmenter le prix, augmente la marge ou réduit ce qu'il faut couvrir.",
           "section": 7
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k2",
@@ -1347,7 +1514,8 @@
           "explication": "MCV = 250 000 × 40 % = 100 000 €. Résultat = 100 000 − 60 000 = 40 000 €.",
           "section": 4
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k3",
@@ -1424,7 +1592,8 @@
           "explication": "Plus de MCV unitaire (16 − 6 = 10 €) donne 2 700 ÷ 10 = 270 bougies.",
           "section": 7
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k4",
@@ -1501,7 +1670,8 @@
           "explication": "Au seuil, la MCV couvre exactement les charges fixes.",
           "section": 16
         }
-      ]
+      ],
+      "niveau": 3
     }
   ],
   "plusMoins": [
@@ -1540,7 +1710,8 @@
           "signe": "x",
           "note": "Une charge fixe."
         }
-      ]
+      ],
+      "niveau": 1
     },
     {
       "id": "resultat-mcv",
@@ -1571,7 +1742,8 @@
           "signe": "x",
           "note": "Il mesure un chiffre d’affaires, pas un élément du résultat."
         }
-      ]
+      ],
+      "niveau": 1
     }
   ]
 }

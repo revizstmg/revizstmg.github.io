@@ -6,163 +6,190 @@
       "id": "f1",
       "recto": "Quelle différence entre coût complet et coût partiel ?",
       "verso": "Coût complet : toutes les charges, variables et fixes, réparties sur les produits. Coût partiel (variable) : seulement les charges variables.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Quand utiliser le coût complet ? Et le coût partiel ?",
       "verso": "Coût complet : fixer un prix de vente durable, vérifier la rentabilité d'un produit. Coût partiel : décision ponctuelle (commande exceptionnelle, prix promotionnel, sous-traiter).",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "Quelle différence entre charges directes et indirectes ?",
       "verso": "Les directes s'affectent sans calcul (matière première, main-d'œuvre de fabrication). Les indirectes (loyer, électricité, administration) sont communes à plusieurs produits et se répartissent.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Qu'est-ce qu'un centre d'analyse et une unité d'œuvre ?",
       "verso": "Un centre d'analyse regroupe des charges indirectes (approvisionnement, production, distribution). L'unité d'œuvre mesure son activité (heure de main-d'œuvre, heure-machine, nombre de produits).",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f5",
       "recto": "Comment calcule-t-on le coût d'unité d'œuvre ?",
       "verso": "Total du centre ÷ nombre d'unités d'œuvre. On l'impute ensuite à chaque produit selon sa consommation.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Comment calcule-t-on le coût complet ?",
       "verso": "Coût complet = charges directes + charges indirectes réparties (via le coût d'unité d'œuvre).",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Comment fixe-t-on un prix de vente à partir du coût complet ?",
       "verso": "On applique la marge visée : prix = coût complet × (1 + taux de marge).",
-      "section": 15
+      "section": 15,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Qu'est-ce que le coût marginal ?",
       "verso": "Le coût de la dernière unité produite : combien coûte une unité de plus. Tant que la structure n'est pas saturée, il est essentiellement variable.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "Quelle est la limite du raisonnement au coût marginal ?",
       "verso": "Si la commande oblige à franchir un palier (nouvelle machine, heures supplémentaires majorées), une charge fixe apparaît : le coût marginal grimpe et la décision peut s'inverser.",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "f10",
       "recto": "Que dit le raisonnement à la marge pour une commande ponctuelle ?",
       "verso": "Si le prix couvre le coût variable, chaque unité contribue aux charges fixes déjà payées. Vendre durablement sous le coût complet, en revanche, ne couvrirait plus les charges fixes.",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "f11",
       "recto": "Que signifie « faire ou faire faire » ?",
       "verso": "Choisir entre produire soi-même ou acheter à l'extérieur (sous-traitance). On compare le prix externe au coût réellement évité en arrêtant (charges variables + charges fixes spécifiques évitables).",
-      "section": 10
+      "section": 10,
+      "niveau": 2
     },
     {
       "id": "f12",
       "recto": "Quels sont les avantages et les limites de la sous-traitance ?",
       "verso": "Avantages : recentrage sur son métier, coûts fixes réduits. Limites : dépendance, risque de perte de compétence.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Qu’est-ce qu’un compte de résultat différentiel ?",
       "verso": "Un compte de résultat qui classe les charges par comportement (variables, fixes) pour faire apparaître la MCV et le résultat : l’outil de synthèse des coûts pour décider.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Comment lit-on un compte de résultat différentiel (CA 200 000 €, charges variables 120 000 €, charges fixes 60 000 €) ?",
       "verso": "MCV = 80 000 € soit 40 % du CA ; résultat = 80 000 − 60 000 = 20 000 €.",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     },
     {
       "id": "f15",
       "recto": "Comment prévoir le résultat pour un autre chiffre d’affaires ?",
       "verso": "Le taux de MCV reste stable : à 250 000 € de CA, MCV = 100 000 € et résultat = 100 000 − 60 000 = 40 000 €.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "f16",
       "recto": "Qu’est-ce que le levier d’exploitation ?",
       "verso": "Comme les charges fixes ne bougent pas, une hausse du chiffre d’affaires augmente le résultat beaucoup plus vite : +25 % de CA peut doubler le résultat.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "f17",
       "recto": "Qu’est-ce qu’une charge directe ? Donne des exemples.",
       "verso": "Une charge affectée à un produit sans calcul de répartition : matière première, main-d’œuvre de fabrication.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f18",
       "recto": "Qu’est-ce qu’une charge indirecte ? Donne des exemples.",
       "verso": "Une charge commune à plusieurs produits, qui demande une répartition : loyer, électricité, administration.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "Quels sont les centres d’analyse classiques ?",
       "verso": "L’approvisionnement, la production et la distribution.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f20",
       "recto": "Quelles unités d’œuvre peut-on utiliser ?",
       "verso": "Une heure de main-d’œuvre, une heure-machine ou un nombre de produits.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "f21",
       "recto": "Centre production : 30 000 € pour 1 500 heures-machine. Que vaut l’unité d’œuvre, et quelle charge pour un produit qui consomme 3 heures ?",
       "verso": "30 000 ÷ 1 500 = 20 €/h ; 3 × 20 = 60 € de charges indirectes de production.",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "f22",
       "recto": "Pourquoi le coût marginal est-il souvent inférieur au coût complet moyen ?",
       "verso": "Parce que les charges fixes sont déjà couvertes : une unité de plus ne coûte essentiellement que ses charges variables.",
-      "section": 9
+      "section": 9,
+      "niveau": 2
     },
     {
       "id": "f23",
       "recto": "Qu’est-ce qu’une charge fixe évitable ?",
       "verso": "Une charge fixe spécifique qui disparaît si l’on arrête de produire. Seules les charges évitables comptent dans la comparaison « faire ou faire faire ».",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f24",
       "recto": "Quels critères qualitatifs ajouter à la comparaison « faire ou faire faire » ?",
       "verso": "La qualité, les délais, la dépendance vis-à-vis du fournisseur et la stratégie de l’entreprise.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "f25",
       "recto": "Quel est le réflexe pour choisir un coût selon la décision ?",
       "verso": "Décision de long terme ou tarif : coût complet. Décision ponctuelle « en plus » : coût variable et raisonnement à la marge.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "f26",
       "recto": "Quelles sont les étapes pour fixer un prix de vente à partir du coût complet ?",
       "verso": "1) Coût d’unité d’œuvre et charges indirectes. 2) Coût complet = directes + indirectes. 3) Appliquer la marge visée. 4) Commenter : prix durable ou décision ponctuelle.",
-      "section": 15
+      "section": 15,
+      "niveau": 1
     },
     {
       "id": "f27",
       "recto": "Quelles sont les trois étapes pour calculer un coût complet ?",
       "verso": "1) Recenser les charges directes. 2) Répartir les indirectes avec le coût d’unité d’œuvre. 3) Additionner.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     }
   ],
   "qcm": [
@@ -179,7 +206,14 @@
       "indice": "Compare le prix au coût variable.",
       "explication": "18 − 15 = 3 € par unité : la commande contribue aux charges fixes déjà payées (tant que la structure n'est pas saturée).",
       "notion": "Décision ponctuelle",
-      "section": 6
+      "section": 6,
+      "niveau": 3,
+      "retours": [
+        "À court terme, c’est le coût variable (15 €) qui compte, pas le coût complet.",
+        "",
+        "Exiger le coût complet vaut pour un tarif durable, pas pour une commande ponctuelle.",
+        "La marge de 3 € par unité contribue aux charges fixes : elle est utile."
+      ]
     },
     {
       "id": "q2",
@@ -194,7 +228,14 @@
       "indice": "Compare le prix proposé au coût marginal.",
       "explication": "30 − 22 = 8 € : rentable à la marge, même si le prix est inférieur au coût complet.",
       "notion": "Coût marginal",
-      "section": 9
+      "section": 9,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Le signe est inversé : 30 − 22 = +8.",
+        "16 € = 38 − 22 : tu as comparé le coût complet au coût marginal.",
+        "30 € est le prix : il faut en retirer le coût marginal."
+      ]
     },
     {
       "id": "q3",
@@ -209,7 +250,14 @@
       "indice": "Total du centre ÷ nombre d'unités d'œuvre.",
       "explication": "30 000 ÷ 1 500 = 20 € par heure-machine.",
       "notion": "Coût d'unité d'œuvre",
-      "section": 8
+      "section": 8,
+      "niveau": 2,
+      "retours": [
+        "",
+        "45 €/h ne correspond pas : coût de l’unité d’œuvre = total ÷ nombre d’heures.",
+        "50 €/h ne correspond pas : refais la division 30 000 ÷ 1 500.",
+        "1 500 est le nombre d’unités d’œuvre, pas le coût de l’une d’elles."
+      ]
     },
     {
       "id": "q4",
@@ -224,7 +272,8 @@
       "indice": "Coût de l'unité d'œuvre × quantité consommée.",
       "explication": "3 × 20 = 60 € de charges indirectes de production.",
       "notion": "Imputation",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "q5",
@@ -239,7 +288,14 @@
       "indice": "Coût complet = directes + indirectes.",
       "explication": "24 + 7,50 = 31,50 € par article.",
       "notion": "Coût complet",
-      "section": 18
+      "section": 18,
+      "niveau": 2,
+      "retours": [
+        "24 € : il manque les charges indirectes.",
+        "7,50 € : il manque les charges directes.",
+        "",
+        "32,50 € : erreur d’addition (24 + 7,50 = 31,50)."
+      ]
     },
     {
       "id": "q6",
@@ -254,7 +310,14 @@
       "indice": "Prix = coût complet × 1,25.",
       "explication": "31,50 × 1,25 = 39,375, soit 39,38 € HT. Ce prix couvre toutes les charges.",
       "notion": "Prix de vente",
-      "section": 15
+      "section": 15,
+      "niveau": 2,
+      "retours": [
+        "31,50 € est le coût complet : il faut appliquer la marge de 25 %.",
+        "",
+        "Vérifie l’arrondi : 39,375 donne 39,38.",
+        "56,70 € : tu as multiplié par 1,80."
+      ]
     },
     {
       "id": "q7",
@@ -269,7 +332,14 @@
       "indice": "Ne compare que les coûts qui disparaissent vraiment.",
       "explication": "Coût évité = 12 + 1 = 13 € < 15 € : mieux vaut continuer à produire.",
       "notion": "Faire ou faire faire",
-      "section": 10
+      "section": 10,
+      "niveau": 2,
+      "retours": [
+        "16 € est le coût complet, mais 3 € de charges fixes subsistent : ils ne sont pas économisés.",
+        "",
+        "Les charges fixes qui subsistent ne disparaissent pas si on arrête.",
+        "On peut décider : coût évité (13 €) contre prix externe (15 €)."
+      ]
     },
     {
       "id": "q8",
@@ -278,13 +348,14 @@
         "Le coût marginal",
         "Le coût variable seul",
         "Le coût complet",
-        "Le coût d'une unité de plus"
+        "Le coût d’unité d’œuvre"
       ],
       "bonne": 2,
       "indice": "Le prix doit couvrir toutes les charges.",
       "explication": "Le coût complet inclut charges variables et fixes : il garantit un prix soutenable durablement.",
       "notion": "Choix du coût",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "q9",
@@ -299,7 +370,14 @@
       "indice": "Vérifie la capacité avant d'accepter.",
       "explication": "Un palier à franchir crée une charge fixe supplémentaire : le coût marginal augmente et la décision peut changer.",
       "notion": "Limite du coût marginal",
-      "section": 9
+      "section": 9,
+      "niveau": 3,
+      "retours": [
+        "Une machine supplémentaire est une charge fixe : le coût marginal n’est plus seulement variable.",
+        "",
+        "Le coût marginal ne devient pas nul : il augmente.",
+        "On ne refuse pas systématiquement : on recalcule avec la nouvelle charge fixe."
+      ]
     },
     {
       "id": "q10",
@@ -314,7 +392,14 @@
       "indice": "Elle est commune à plusieurs produits.",
       "explication": "L'électricité de l'atelier doit être répartie entre les produits : c'est une charge indirecte.",
       "notion": "Charges indirectes",
-      "section": 8
+      "section": 8,
+      "niveau": 2,
+      "retours": [
+        "Le bois d’une chaise s’affecte directement à ce produit.",
+        "Le salaire de l’ouvrier qui assemble les tables s’affecte directement à ce produit.",
+        "",
+        "Le vernis d’une table s’affecte directement à ce produit."
+      ]
     },
     {
       "id": "q11",
@@ -329,7 +414,14 @@
       "indice": "Distingue une commande ponctuelle d'un tarif durable.",
       "explication": "Le raisonnement à la marge vaut pour une décision ponctuelle. Durablement, il faut couvrir toutes les charges.",
       "notion": "Coût complet et prix durable",
-      "section": 6
+      "section": 6,
+      "niveau": 2,
+      "retours": [
+        "Vendre durablement sous le coût complet ne couvre pas les charges fixes : c’est risqué.",
+        "",
+        "Le raisonnement à la marge ne vaut que pour une commande ponctuelle.",
+        "Le coût variable ne dépend pas du prix de vente."
+      ]
     },
     {
       "id": "q12",
@@ -344,7 +436,8 @@
       "indice": "Prix moins coût variable.",
       "explication": "25 − 18 = 7 € par unité, qui contribue aux charges fixes déjà payées.",
       "notion": "Coût partiel",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "q13",
@@ -359,7 +452,14 @@
       "indice": "Compare le prix au coût variable.",
       "explication": "Le prix ne couvre même pas le coût variable : chaque unité aggrave la perte.",
       "notion": "Raisonnement à la marge",
-      "section": 6
+      "section": 6,
+      "niveau": 2,
+      "retours": [
+        "Elle ne contribue pas : le prix est inférieur au coût variable.",
+        "",
+        "Le résultat diminue : chaque unité vendue aggrave la perte.",
+        "Le coût complet ne baisse pas parce qu’on vend à perte."
+      ]
     },
     {
       "id": "q14",
@@ -374,11 +474,12 @@
       "indice": "C’est une décision ponctuelle.",
       "explication": "Pour une décision ponctuelle, on raisonne avec le coût variable.",
       "notion": "Coût partiel",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "q15",
-      "question": "Centre distribution : 24 000 € pour 800 produits expédiés. Quel est le coût de l’unité d’œuvre ?",
+      "question": "Centre distribution : 24 000 € pour 800 produits (l’unité d’œuvre est le produit). Quel est le coût de l’unité d’œuvre ?",
       "choix": [
         "30 €",
         "3,33 €",
@@ -387,9 +488,10 @@
       ],
       "bonne": 0,
       "indice": "Total du centre ÷ nombre d’unités d’œuvre.",
-      "explication": "24 000 ÷ 800 = 30 € par produit expédié.",
+      "explication": "24 000 ÷ 800 = 30 € par produit.",
       "notion": "Unité d’œuvre",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "q16",
@@ -404,7 +506,8 @@
       "indice": "Consommation × coût d’unité d’œuvre.",
       "explication": "4 × 20 = 80 €.",
       "notion": "Imputation",
-      "section": 8
+      "section": 8,
+      "niveau": 2
     },
     {
       "id": "q17",
@@ -419,7 +522,8 @@
       "indice": "Une division, puis une multiplication.",
       "explication": "Total du centre ÷ unités d’œuvre, puis imputation selon la consommation.",
       "notion": "Charges indirectes",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "q18",
@@ -434,7 +538,14 @@
       "indice": "Prix = coût × (1 + taux de marge).",
       "explication": "26 × 1,30 = 33,80 €. Diviser par 0,70 (taux de marque) donnerait 37,14 €.",
       "notion": "Prix de vente",
-      "section": 18
+      "section": 18,
+      "niveau": 2,
+      "retours": [
+        "26,30 € : tu as ajouté 0,30 € au lieu de 30 %.",
+        "37,14 € : tu as divisé par 0,70 (taux de marque) au lieu de multiplier par 1,30.",
+        "",
+        "34 € est un arrondi à la louche : le calcul exact donne 33,80 €."
+      ]
     },
     {
       "id": "q19",
@@ -449,7 +560,8 @@
       "indice": "Consommation en heures × coût de l’heure.",
       "explication": "12 × 0,5 = 6 € de charges indirectes par article.",
       "notion": "Imputation",
-      "section": 15
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "q20",
@@ -464,7 +576,8 @@
       "indice": "Directes + indirectes.",
       "explication": "12 + 8 + 6 = 26 €.",
       "notion": "Coût complet",
-      "section": 15
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "q21",
@@ -479,7 +592,8 @@
       "indice": "Prix = coût × 1,25.",
       "explication": "26 × 1,25 = 32,50 €.",
       "notion": "Prix de vente",
-      "section": 15
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "q22",
@@ -494,7 +608,8 @@
       "indice": "Les charges fixes sont déjà couvertes.",
       "explication": "Une unité de plus ne coûte que ses charges variables : c’est le coût marginal.",
       "notion": "Coût marginal",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "q23",
@@ -509,7 +624,14 @@
       "indice": "Compare le prix au coût marginal.",
       "explication": "20 € < 22 € : chaque unité coûte plus qu’elle ne rapporte.",
       "notion": "Coût marginal",
-      "section": 9
+      "section": 9,
+      "niveau": 3,
+      "retours": [
+        "",
+        "Une commande à 20 € coûte 22 € au coût marginal : accepter la perte n’est jamais bon.",
+        "Le coût complet ne sert pas à décider d’une commande ponctuelle.",
+        "On peut décider : prix (20 €) contre coût marginal (22 €)."
+      ]
     },
     {
       "id": "q24",
@@ -524,7 +646,8 @@
       "indice": "Une unité de plus ne demande pas de nouveau loyer.",
       "explication": "Les charges fixes sont déjà payées : le coût marginal est essentiellement variable.",
       "notion": "Coût marginal",
-      "section": 9
+      "section": 9,
+      "niveau": 3
     },
     {
       "id": "q25",
@@ -539,11 +662,18 @@
       "indice": "Compare le prix externe au coût réellement évité.",
       "explication": "Coût évité = 10 + (5 − 4) = 11 € < 12 € : mieux vaut continuer à produire.",
       "notion": "Faire ou faire faire",
-      "section": 10
+      "section": 10,
+      "niveau": 3,
+      "retours": [
+        "",
+        "Le coût complet (15 €) n’est pas le bon repère : 4 € de charges fixes subsistent.",
+        "Seul 1 € de charges fixes disparaît (5 − 4).",
+        "On peut décider : coût évité 11 € contre prix externe 12 €."
+      ]
     },
     {
       "id": "q26",
-      "question": "Même situation, mais le fournisseur propose 10,50 €. Que faire ?",
+      "question": "Fabriquer en interne coûte 10 € de charges variables et 5 € de charges fixes par unité, dont 4 € subsistent même si on arrête. Le fournisseur propose 10,50 €. Que faire ?",
       "choix": [
         "Acheter : 10,50 € est inférieur au coût évité de 11 €",
         "Continuer à produire : 11 € est inférieur à 10,50 €",
@@ -554,7 +684,14 @@
       "indice": "Le coût évité reste de 11 €.",
       "explication": "10,50 € < 11 € : l’achat externe coûte moins que ce que l’on économise en arrêtant.",
       "notion": "Faire ou faire faire",
-      "section": 10
+      "section": 10,
+      "niveau": 3,
+      "retours": [
+        "",
+        "11 € n’est pas inférieur à 10,50 € : l’inégalité est inversée.",
+        "Le raisonnement porte sur le coût évité (11 €), pas sur le coût complet (15 €).",
+        "On peut décider : 10,50 € contre 11 €."
+      ]
     },
     {
       "id": "q27",
@@ -569,7 +706,8 @@
       "indice": "On se concentre sur ce qu’on sait faire.",
       "explication": "Recentrage sur son métier et coûts fixes réduits ; la contrepartie est la dépendance.",
       "notion": "Sous-traitance",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "q28",
@@ -584,7 +722,8 @@
       "indice": "Un tiers produit à ta place.",
       "explication": "Dépendance et risque de perte de compétence sont les limites de la sous-traitance.",
       "notion": "Sous-traitance",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "q29",
@@ -599,11 +738,18 @@
       "indice": "MCV − charges fixes.",
       "explication": "MCV = 60 000 € ; résultat = 60 000 − 40 000 = 20 000 €.",
       "notion": "Résultat différentiel",
-      "section": 11
+      "section": 11,
+      "niveau": 2,
+      "retours": [
+        "",
+        "60 000 € est la MCV : il reste à retirer les charges fixes.",
+        "110 000 € : tu as retiré les charges fixes du CA sans retirer les charges variables.",
+        "50 000 € : tu as retiré les charges fixes des charges variables."
+      ]
     },
     {
       "id": "q30",
-      "question": "La même entreprise passe à 200 000 € de CA (taux de MCV stable à 40 %). Quel est le résultat ?",
+      "question": "Une entreprise a un taux de MCV de 40 % et 40 000 € de charges fixes. Quel est son résultat pour un CA de 200 000 € ?",
       "choix": [
         "80 000 €",
         "40 000 €",
@@ -614,7 +760,8 @@
       "indice": "MCV = 200 000 × 40 %.",
       "explication": "MCV = 80 000 € ; résultat = 80 000 − 40 000 = 40 000 €.",
       "notion": "Prévision du résultat",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     },
     {
       "id": "q31",
@@ -629,7 +776,8 @@
       "indice": "Seules les charges variables augmentent.",
       "explication": "Les charges fixes ne bougeant pas, la MCV supplémentaire va en entier au résultat.",
       "notion": "Levier d’exploitation",
-      "section": 11
+      "section": 11,
+      "niveau": 3
     },
     {
       "id": "q32",
@@ -644,7 +792,8 @@
       "indice": "Charges variables ÷ CA.",
       "explication": "120 000 ÷ 200 000 = 60 % ; le taux de MCV est de 40 %.",
       "notion": "Compte différentiel",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     }
   ],
   "vraiFaux": [
@@ -653,224 +802,256 @@
       "texte": "Les charges directes s'affectent à un produit sans calcul de répartition.",
       "vrai": true,
       "explication": "Matière première et main-d'œuvre de fabrication, par exemple.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "Les charges indirectes sont communes à plusieurs produits et demandent une répartition.",
       "vrai": true,
       "explication": "Elles passent par les centres d'analyse et les unités d'œuvre.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "Le coût complet ne comprend que les charges variables.",
       "vrai": false,
       "explication": "Il comprend toutes les charges, variables et fixes.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "Le coût partiel sert surtout aux décisions ponctuelles.",
       "vrai": true,
       "explication": "Commande exceptionnelle, prix promotionnel, sous-traitance ponctuelle.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Le coût marginal est le coût de la dernière unité produite.",
       "vrai": true,
       "explication": "C'est le coût d'une unité de plus.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v6",
       "texte": "Même en dépassant la capacité de production, le coût marginal reste égal aux charges variables.",
       "vrai": false,
       "explication": "Franchir un palier fait apparaître une charge fixe : le coût marginal grimpe.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "Accepter une commande ponctuelle à un prix supérieur au coût variable améliore le résultat (structure non saturée).",
       "vrai": true,
       "explication": "Chaque unité contribue aux charges fixes déjà payées.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v8",
       "texte": "Vendre durablement sous le coût complet permet de couvrir toutes les charges.",
       "vrai": false,
       "explication": "Les charges fixes ne seraient plus couvertes à terme.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v9",
       "texte": "Pour « faire ou faire faire », on compare le prix externe à toutes les charges fixes internes.",
       "vrai": false,
       "explication": "On compare au coût réellement évité : charges variables et charges fixes spécifiques évitables.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v10",
       "texte": "Sous-traiter peut réduire les coûts fixes mais crée une dépendance.",
       "vrai": true,
       "explication": "Il y a aussi un risque de perte de compétence.",
-      "section": 10
+      "section": 10,
+      "niveau": 3
     },
     {
       "id": "v11",
       "texte": "Coût d'unité d'œuvre = nombre d'unités d'œuvre ÷ total du centre.",
       "vrai": false,
       "explication": "C'est l'inverse : total du centre ÷ nombre d'unités d'œuvre.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "Le coût complet sert à fixer un prix de vente.",
       "vrai": true,
       "explication": "Il permet aussi de vérifier la rentabilité d'un produit.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     },
     {
       "id": "v13",
       "texte": "Le coût partiel ne retient que les charges variables.",
       "vrai": true,
       "explication": "Il sert surtout aux décisions ponctuelles.",
-      "section": 6
+      "section": 6,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "Le coût complet comprend les charges directes et les charges indirectes réparties.",
       "vrai": true,
       "explication": "Coût complet = directes + indirectes réparties.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "La main-d’œuvre de fabrication est une charge directe.",
       "vrai": true,
       "explication": "Elle s’affecte à un produit sans calcul.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Le loyer d’un atelier commun à plusieurs produits est une charge indirecte.",
       "vrai": true,
       "explication": "Il demande une répartition.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v17",
       "texte": "Un centre d’analyse regroupe des charges indirectes.",
       "vrai": true,
       "explication": "Approvisionnement, production, distribution.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "L’unité d’œuvre peut être une heure-machine.",
       "vrai": true,
       "explication": "Ou une heure de main-d’œuvre, ou un nombre de produits.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v19",
       "texte": "Le coût d’unité d’œuvre se calcule en divisant le total du centre par le nombre d’unités d’œuvre.",
       "vrai": true,
       "explication": "Exemple : 30 000 ÷ 1 500 = 20 €/h.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v20",
       "texte": "Les charges directes passent par des centres d’analyse.",
       "vrai": false,
       "explication": "Ce sont les charges indirectes qui y passent.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "v21",
       "texte": "Le coût marginal est souvent bien inférieur au coût complet moyen.",
       "vrai": true,
       "explication": "Les charges fixes sont déjà couvertes.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "Si une commande impose de franchir un palier, une charge fixe apparaît.",
       "vrai": true,
       "explication": "Le coût marginal grimpe et la décision peut s’inverser.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "À la marge, une commande dont le prix est inférieur au coût marginal améliore le résultat.",
       "vrai": false,
       "explication": "Chaque unité coûte alors plus qu’elle ne rapporte.",
-      "section": 9
+      "section": 9,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "Pour « faire ou faire faire », on compare le prix externe aux coûts réellement évités.",
       "vrai": true,
       "explication": "Charges variables et charges fixes évitables.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v25",
       "texte": "Les charges fixes qui subsistent après l’arrêt de la production sont économisées.",
       "vrai": false,
       "explication": "Elles subsistent : elles ne sont pas évitées.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v26",
       "texte": "La sous-traitance peut faire perdre des compétences à l’entreprise.",
       "vrai": true,
       "explication": "C’est une de ses limites, avec la dépendance.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v27",
       "texte": "Produire soi-même permet de garder la maîtrise du savoir-faire.",
       "vrai": true,
       "explication": "En contrepartie, cela mobilise des ressources.",
-      "section": 10
+      "section": 10,
+      "niveau": 1
     },
     {
       "id": "v28",
       "texte": "Le compte de résultat différentiel classe les charges en variables et en fixes.",
       "vrai": true,
       "explication": "Il fait apparaître la MCV.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v29",
       "texte": "Le levier d’exploitation signifie que le résultat varie moins vite que le chiffre d’affaires.",
       "vrai": false,
       "explication": "Il varie plus vite, car les charges fixes ne bougent pas.",
-      "section": 11
+      "section": 11,
+      "niveau": 1
     },
     {
       "id": "v30",
       "texte": "Avec 60 000 € de charges fixes et un taux de MCV de 40 %, un CA de 250 000 € donne un résultat de 40 000 €.",
       "vrai": true,
       "explication": "250 000 × 40 % − 60 000 = 40 000 €.",
-      "section": 11
+      "section": 11,
+      "niveau": 2
     },
     {
       "id": "v31",
       "texte": "Prix de vente = coût complet × (1 + taux de marge).",
       "vrai": true,
       "explication": "Exemple : 31,50 × 1,25 ≈ 39,38 €.",
-      "section": 15
+      "section": 15,
+      "niveau": 2
     },
     {
       "id": "v32",
       "texte": "Le coût d’unité d’œuvre sert à répartir les charges directes.",
       "vrai": false,
       "explication": "Il sert à répartir les charges indirectes.",
-      "section": 18
+      "section": 18,
+      "niveau": 1
     }
   ],
   "classer": [
@@ -942,7 +1123,8 @@
         }
       ],
       "explication": "Direct : affecté sans calcul. Indirect : réparti via les centres d'analyse.",
-      "section": 8
+      "section": 8,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -1011,7 +1193,8 @@
         }
       ],
       "explication": "Long terme ou tarif : coût complet. Décision ponctuelle « en plus » : coût variable.",
-      "section": 6
+      "section": 6,
+      "niveau": 2
     },
     {
       "id": "c3",
@@ -1094,7 +1277,8 @@
         }
       ],
       "explication": "On recense les directes, on répartit les indirectes avec le coût d’unité d’œuvre, puis on additionne.",
-      "section": 18
+      "section": 18,
+      "niveau": 2
     },
     {
       "id": "c4",
@@ -1181,7 +1365,8 @@
         }
       ],
       "explication": "À la marge, on compare le prix au coût variable (ou marginal), pas au coût complet.",
-      "section": 6
+      "section": 6,
+      "niveau": 3
     },
     {
       "id": "c5",
@@ -1260,7 +1445,8 @@
         }
       ],
       "explication": "On ne compare que les coûts réellement évités (charges variables et charges fixes évitables), puis on ajoute l’analyse qualitative.",
-      "section": 10
+      "section": 10,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1325,7 +1511,8 @@
           "explication": "31,50 × 1,25 = 39,375, arrondi à 39,38 €.",
           "section": 15
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k2",
@@ -1374,7 +1561,8 @@
           "explication": "Une nouvelle machine ou des heures supplémentaires majorées feraient grimper le coût marginal.",
           "section": 9
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k3",
@@ -1451,7 +1639,8 @@
           "explication": "Il faut ajouter qualité, délais, dépendance et stratégie.",
           "section": 10
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k4",
@@ -1528,7 +1717,8 @@
           "explication": "Les charges fixes restent à 90 000 € : toute la MCV supplémentaire va au résultat.",
           "section": 11
         }
-      ]
+      ],
+      "niveau": 3
     }
   ],
   "plusMoins": [
@@ -1567,7 +1757,8 @@
           "signe": "x",
           "note": "Elle n’entre pas dans un coût."
         }
-      ]
+      ],
+      "niveau": 1
     },
     {
       "id": "resultat-diff",
@@ -1598,7 +1789,8 @@
           "signe": "x",
           "note": "Il mesure un chiffre d’affaires particulier, pas un élément du résultat."
         }
-      ]
+      ],
+      "niveau": 1
     }
   ]
 }

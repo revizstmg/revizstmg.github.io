@@ -6,151 +6,176 @@
       "id": "f1",
       "recto": "À quoi sert la gestion budgétaire ?",
       "verso": "À prévoir l'activité en chiffres (budgets) pour piloter, éviter les mauvaises surprises (rupture de trésorerie, sur-stock) et fixer des objectifs.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Dans quel ordre s'enchaînent les budgets ?",
       "verso": "Ventes, production, approvisionnements, trésorerie.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "Qu'est-ce que le budget des ventes ?",
       "verso": "Le point de départ de tous les budgets : quantités × prix prévus.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Que prévoit le budget de production ?",
       "verso": "Ce qu'il faut fabriquer pour servir les ventes, en tenant compte des stocks.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f5",
       "recto": "À quoi sert le budget de trésorerie ?",
       "verso": "À suivre encaissements et décaissements mois par mois pour repérer les périodes de tension. C'est le plus décisif pour la survie à court terme.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Qu'est-ce que l'analyse des écarts ?",
       "verso": "Comparer le prévu et le réalisé pour comprendre et réagir : c'est le cœur du contrôle de gestion.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Comment calcule-t-on un écart ?",
       "verso": "Écart = Réel − Prévu.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Quand un écart est-il favorable ou défavorable ?",
       "verso": "Favorable : le réel est meilleur que prévu (plus de ventes, moins de coûts). Défavorable : le réel est moins bon (moins de ventes, plus de coûts).",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "D'où peut venir un écart sur le chiffre d'affaires ?",
       "verso": "D'un effet quantité (plus ou moins d'unités vendues) ou d'un effet prix (vendu plus ou moins cher). Décomposer permet d'identifier la cause.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "Quelles sont les étapes d'une analyse d'écart ?",
       "verso": "Calculer (réel − prévu), qualifier (favorable ou défavorable), chercher la cause (quantité ou prix), puis décider d'une action corrective.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Qu'est-ce que le délai de récupération d'un investissement ?",
       "verso": "Le temps nécessaire pour que les gains cumulés remboursent le montant investi : montant investi ÷ gain annuel (gains constants). Plus il est court, moins le risque est élevé.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f12",
       "recto": "Quels critères qualitatifs juger en plus d'un investissement ?",
       "verso": "Cohérence avec la stratégie, qualité, emploi, environnement, image. Un projet au délai plus long peut être préférable s'il est stratégiquement décisif.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Qu’est-ce que le budget des approvisionnements ?",
       "verso": "Le budget des achats de matières nécessaires pour fabriquer ce que prévoit le budget de production.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Pourquoi tous les budgets partent-ils des ventes prévues ?",
       "verso": "Les ventes déterminent la production, donc les approvisionnements, donc les encaissements et décaissements de la trésorerie.",
-      "section": 12
+      "section": 12,
+      "niveau": 2
     },
     {
       "id": "f15",
       "recto": "Que révèle un solde négatif dans le budget de trésorerie ?",
       "verso": "Une période de tension : le gérant peut négocier à l’avance un découvert ou décaler des paiements.",
-      "section": 12
+      "section": 12,
+      "niveau": 2
     },
     {
       "id": "f16",
       "recto": "Pourquoi un glacier prépare-t-il un budget ?",
       "verso": "Il sait que février est calme et juillet explosif : sans prévision, il se retrouve à sec en hiver.",
-      "section": 12
+      "section": 12,
+      "niveau": 2
     },
     {
       "id": "f17",
       "recto": "Un écart positif est-il toujours favorable ?",
       "verso": "Non. Écart = réel − prévu. Sur des ventes, un écart positif est favorable ; sur des charges, un écart positif est défavorable.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f18",
       "recto": "Qu’est-ce qu’un effet quantité et un effet prix ?",
       "verso": "Effet quantité : on a vendu plus ou moins d’unités. Effet prix : on a vendu plus ou moins cher.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "Que faire si les quantités chutent alors que les prix tiennent ?",
       "verso": "Agir sur la demande (promotion, communication), pas sur les prix.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f20",
       "recto": "Que faut-il faire après avoir calculé et qualifié un écart ?",
       "verso": "Chercher la cause (quantité ou prix), puis décider d’une action corrective.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f21",
       "recto": "Que vaut l’écart pour des ventes prévues de 100 000 € et réalisées de 92 000 € ?",
       "verso": "92 000 − 100 000 = −8 000 € : un écart défavorable.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f22",
       "recto": "Qu’est-ce qu’investir ?",
       "verso": "Engager de l’argent aujourd’hui pour des gains futurs, en comparant le coût aux flux de trésorerie attendus.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f23",
       "recto": "Quel délai de récupération pour 60 000 € investis et 20 000 € de gains par an ?",
       "verso": "60 000 ÷ 20 000 = 3 ans. Au-delà, l’investissement devient bénéficiaire.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "f24",
       "recto": "Pourquoi un délai de récupération court limite-t-il le risque ?",
       "verso": "L’argent investi est récupéré plus vite : l’entreprise reste exposée moins longtemps.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "f25",
       "recto": "Pourquoi ne juge-t-on pas un investissement sur le seul délai ?",
       "verso": "Parce que les critères qualitatifs comptent aussi : stratégie, qualité, emploi, environnement, image.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     }
   ],
   "qcm": [
@@ -167,7 +192,14 @@
       "indice": "Écart = réel − prévu.",
       "explication": "92 000 − 100 000 = −8 000 € : les ventes sont inférieures aux prévisions, l'écart est défavorable.",
       "notion": "Écart sur ventes",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Le signe est inversé : 92 000 − 100 000 = −8 000.",
+        "",
+        "Moins de ventes que prévu : l’écart est défavorable.",
+        "Le signe est inversé, et le calcul est réel − prévu."
+      ]
     },
     {
       "id": "q2",
@@ -182,7 +214,14 @@
       "indice": "Pour une charge, plus que prévu est mauvais.",
       "explication": "Écart = +5 000 € : les coûts sont plus élevés que prévu, donc l'écart est défavorable.",
       "notion": "Écart sur charges",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Un écart positif sur une charge est défavorable.",
+        "",
+        "Dépenser davantage que prévu n’est jamais favorable.",
+        "L’écart a un sens : on le calcule puis on le qualifie."
+      ]
     },
     {
       "id": "q3",
@@ -197,7 +236,14 @@
       "indice": "Moins de coûts que prévu.",
       "explication": "Écart de −3 000 € sur des charges : on a dépensé moins que prévu, c'est favorable.",
       "notion": "Écart favorable",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Dépenser moins que prévu est un écart favorable.",
+        "",
+        "L’écart est de −3 000 € : il n’est pas nul.",
+        "On peut qualifier : moins de coûts que prévu."
+      ]
     },
     {
       "id": "q4",
@@ -212,7 +258,8 @@
       "indice": "Tout part de ce que l'on pense vendre.",
       "explication": "Les ventes prévues déterminent la production, puis les approvisionnements, enfin la trésorerie.",
       "notion": "Enchaînement des budgets",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q5",
@@ -227,7 +274,8 @@
       "indice": "La trésorerie résume tous les autres.",
       "explication": "Ventes, puis production, approvisionnements et enfin trésorerie.",
       "notion": "Ordre des budgets",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q6",
@@ -242,7 +290,8 @@
       "indice": "Il suit les encaissements et décaissements mois par mois.",
       "explication": "Le budget de trésorerie montre un solde négatif ces mois-là : le gérant peut négocier un découvert à l'avance.",
       "notion": "Budget de trésorerie",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q7",
@@ -257,7 +306,14 @@
       "indice": "L'écart vient de l'effet quantité.",
       "explication": "Décomposer l'écart identifie la cause : ici la demande, donc on agit sur la promotion et la communication.",
       "notion": "Cause d'un écart",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Les prix ont tenu : ils ne sont pas la cause de l’écart.",
+        "",
+        "Les amortissements n’expliquent pas une baisse des quantités vendues.",
+        "Les impôts n’expliquent pas une baisse des quantités vendues."
+      ]
     },
     {
       "id": "q8",
@@ -272,7 +328,8 @@
       "indice": "Montant investi ÷ gain annuel.",
       "explication": "60 000 ÷ 20 000 = 3 ans : après 3 ans, les gains cumulés remboursent la mise.",
       "notion": "Délai de récupération",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "q9",
@@ -287,7 +344,14 @@
       "indice": "On récupère vite sa mise.",
       "explication": "Un délai court limite le risque : c'est un critère de prudence.",
       "notion": "Risque et délai",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "Un délai court limite le risque, il ne l’augmente pas.",
+        "",
+        "Le risque dépend de la durée d’exposition : un délai plus court le réduit.",
+        "Le cours établit le lien : plus c’est court, moins c’est risqué."
+      ]
     },
     {
       "id": "q10",
@@ -302,7 +366,14 @@
       "indice": "Le délai de récupération n'est pas le seul critère.",
       "explication": "Stratégie, qualité, emploi, environnement et image se croisent avec le délai de récupération.",
       "notion": "Critères qualitatifs",
-      "section": 14
+      "section": 14,
+      "niveau": 3,
+      "retours": [
+        "Le délai ne suffit pas : les critères qualitatifs comptent aussi.",
+        "",
+        "Le délai reste un critère de prudence.",
+        "Un délai de récupération n’est pas un motif de refuser tout investissement."
+      ]
     },
     {
       "id": "q11",
@@ -317,7 +388,8 @@
       "indice": "On parle de budgets, donc de prévisions.",
       "explication": "La gestion budgétaire prévoit pour piloter, éviter les mauvaises surprises et fixer des objectifs.",
       "notion": "Gestion budgétaire",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q12",
@@ -332,7 +404,8 @@
       "indice": "Quantités × prix prévus.",
       "explication": "2 000 × 15 = 30 000 €.",
       "notion": "Budget des ventes",
-      "section": 12
+      "section": 12,
+      "niveau": 2
     },
     {
       "id": "q13",
@@ -347,7 +420,8 @@
       "indice": "On produit, puis on prévoit les achats.",
       "explication": "L’ordre est : ventes, production, approvisionnements, trésorerie.",
       "notion": "Ordre des budgets",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q14",
@@ -362,7 +436,8 @@
       "indice": "Ce qu’il faut fabriquer pour servir les ventes.",
       "explication": "Il prévoit la fabrication nécessaire pour les ventes, en tenant compte des stocks.",
       "notion": "Budget de production",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q15",
@@ -377,7 +452,8 @@
       "indice": "Il repère les mois tendus.",
       "explication": "Il suit les encaissements et décaissements mois par mois pour repérer les périodes de tension.",
       "notion": "Budget de trésorerie",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "q16",
@@ -392,7 +468,8 @@
       "indice": "Il anticipe la période difficile.",
       "explication": "Prévoir permet de réagir avant la rupture de trésorerie.",
       "notion": "Budget de trésorerie",
-      "section": 12
+      "section": 12,
+      "niveau": 3
     },
     {
       "id": "q17",
@@ -407,7 +484,8 @@
       "indice": "Réel − prévu, puis qualifie.",
       "explication": "90 000 − 80 000 = +10 000 € : on a vendu plus que prévu, l’écart est favorable.",
       "notion": "Écart",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "q18",
@@ -422,7 +500,14 @@
       "indice": "Plus de charges que prévu, est-ce bon ?",
       "explication": "46 000 − 40 000 = +6 000 € : l’écart est positif mais défavorable, car les charges dépassent la prévision.",
       "notion": "Écart",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Le signe est inversé : 46 000 − 40 000 = +6 000.",
+        "Positif sur une charge : défavorable (on dépense plus).",
+        "",
+        "Le signe est inversé : réel − prévu = +6 000."
+      ]
     },
     {
       "id": "q19",
@@ -437,7 +522,14 @@
       "indice": "Le réel est moins bon.",
       "explication": "20 000 − 30 000 = −10 000 € : un résultat plus faible que prévu est défavorable.",
       "notion": "Écart",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Le résultat a baissé : écart négatif, défavorable.",
+        "",
+        "Un résultat réel plus faible que prévu est défavorable.",
+        "Le signe est inversé : 20 000 − 30 000 = −10 000."
+      ]
     },
     {
       "id": "q20",
@@ -452,7 +544,8 @@
       "indice": "Moins de charges que prévu.",
       "explication": "57 000 − 60 000 = −3 000 € : on a dépensé moins que prévu, l’écart est favorable.",
       "notion": "Écart",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "q21",
@@ -467,7 +560,8 @@
       "indice": "On compare le réalisé au prévu.",
       "explication": "Écart = réel − prévu. On le qualifie ensuite selon qu’il s’agit d’un produit ou d’une charge.",
       "notion": "Écart",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q22",
@@ -482,7 +576,14 @@
       "indice": "Ce n’est pas le nombre d’unités qui a changé.",
       "explication": "Un effet prix : les unités ont été vendues moins cher que prévu.",
       "notion": "Décomposer un écart",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Les quantités sont conformes : l’écart ne vient pas d’elles.",
+        "Le stock n’intervient pas dans un écart sur le chiffre d’affaires.",
+        "La TVA n’entre pas dans le chiffre d’affaires."
+      ]
     },
     {
       "id": "q23",
@@ -497,7 +598,8 @@
       "indice": "Avant de comprendre, on mesure.",
       "explication": "Les étapes : calculer, qualifier, chercher la cause, décider d’une action corrective.",
       "notion": "Analyse d’écart",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q24",
@@ -512,7 +614,14 @@
       "indice": "Le réel est moins bon que prévu.",
       "explication": "Un coût plus élevé que prévu est moins bon : l’écart est défavorable.",
       "notion": "Écart défavorable",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Un coût inférieur au prévu est un écart favorable.",
+        "Un coût égal au prévu donne un écart nul.",
+        "Une vente supplémentaire concerne le chiffre d’affaires, pas un coût."
+      ]
     },
     {
       "id": "q25",
@@ -527,7 +636,14 @@
       "indice": "Montant investi ÷ gain annuel.",
       "explication": "150 000 ÷ 25 000 = 6 ans.",
       "notion": "Délai de récupération",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "0,17 an : tu as inversé le rapport.",
+        "12 ans : revérifie la division 150 000 ÷ 25 000.",
+        "",
+        "60 ans : revérifie la division 150 000 ÷ 25 000."
+      ]
     },
     {
       "id": "q26",
@@ -542,7 +658,14 @@
       "indice": "Divise le montant par le gain annuel.",
       "explication": "45 000 ÷ 9 000 = 5 ans.",
       "notion": "Délai de récupération",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "",
+        "9 ans : 9 000 € est le gain annuel, pas le délai.",
+        "0,2 an : tu as inversé le rapport.",
+        "4,5 ans : tu as mal lu le gain annuel (9 000 €)."
+      ]
     },
     {
       "id": "q27",
@@ -557,7 +680,8 @@
       "indice": "Plus il est court, moins le risque est élevé.",
       "explication": "Le délai le plus court limite le risque : le projet A.",
       "notion": "Délai de récupération",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "q28",
@@ -572,7 +696,14 @@
       "indice": "Les critères qualitatifs ne se mesurent pas par un seul calcul.",
       "explication": "Le délai de récupération est un critère chiffré. Stratégie, emploi, image sont qualitatifs.",
       "notion": "Critères qualitatifs",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "La cohérence avec la stratégie est un critère qualitatif.",
+        "L’image de l’entreprise est un critère qualitatif.",
+        "",
+        "L’effet sur l’emploi est un critère qualitatif."
+      ]
     },
     {
       "id": "q29",
@@ -587,7 +718,8 @@
       "indice": "On pense au futur.",
       "explication": "On compare le coût aux flux de trésorerie attendus.",
       "notion": "Investir",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "q30",
@@ -602,7 +734,8 @@
       "indice": "La mise est déjà récupérée.",
       "explication": "Passé le délai de récupération, les gains cumulés dépassent la mise.",
       "notion": "Délai de récupération",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "q31",
@@ -617,7 +750,8 @@
       "indice": "Ce sont des gains futurs.",
       "explication": "On compare le coût de l’investissement aux flux de trésorerie attendus.",
       "notion": "Flux de trésorerie",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "q32",
@@ -632,7 +766,14 @@
       "indice": "2 × 20 000 déjà récupérés.",
       "explication": "60 000 − 40 000 = 20 000 € : l’investissement sera récupéré à la fin de la 3e année.",
       "notion": "Délai de récupération",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "",
+        "40 000 € : ce sont les gains déjà cumulés, pas le reste à récupérer.",
+        "60 000 € est le montant investi : il faut retirer les gains cumulés.",
+        "Rien n’est encore entièrement récupéré après 2 ans : 40 000 € sur 60 000 €."
+      ]
     }
   ],
   "vraiFaux": [
@@ -641,217 +782,248 @@
       "texte": "Les budgets s'enchaînent à partir des ventes prévues.",
       "vrai": true,
       "explication": "Les ventes déterminent la production, puis les approvisionnements et la trésorerie.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "Le budget de trésorerie est le plus décisif pour la survie à court terme.",
       "vrai": true,
       "explication": "Il repère les périodes de tension avant qu'elles arrivent.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "Écart = Prévu − Réel.",
       "vrai": false,
       "explication": "Écart = Réel − Prévu.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "Un écart défavorable signifie que le réel est moins bon que prévu.",
       "vrai": true,
       "explication": "Moins de ventes ou plus de coûts que prévu.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Un écart positif est toujours favorable.",
       "vrai": false,
       "explication": "Sur une charge, un écart positif (plus de dépenses que prévu) est défavorable.",
-      "section": 13
+      "section": 13,
+      "niveau": 3
     },
     {
       "id": "v6",
       "texte": "L'analyse des écarts est au cœur du contrôle de gestion.",
       "vrai": true,
       "explication": "Elle compare le prévu et le réalisé pour comprendre et réagir.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "Un écart sur le chiffre d'affaires peut venir d'un effet quantité ou d'un effet prix.",
       "vrai": true,
       "explication": "Décomposer l'écart permet de choisir le bon levier.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v8",
       "texte": "Délai de récupération = gain annuel ÷ montant investi.",
       "vrai": false,
       "explication": "C'est l'inverse : montant investi ÷ gain annuel.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v9",
       "texte": "Plus le délai de récupération est court, moins le risque est élevé.",
       "vrai": true,
       "explication": "C'est un critère de prudence.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v10",
       "texte": "Le délai de récupération est le seul critère pour juger un investissement.",
       "vrai": false,
       "explication": "On l'associe à des critères qualitatifs : stratégie, qualité, emploi, environnement, image.",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "v11",
       "texte": "Le budget de production tient compte des stocks.",
       "vrai": true,
       "explication": "Il prévoit ce qu'il faut fabriquer pour servir les ventes.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "Le budget des ventes multiplie les quantités prévues par les prix prévus.",
       "vrai": true,
       "explication": "C’est le point de départ des budgets.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v13",
       "texte": "Le budget de production se prépare avant le budget des ventes.",
       "vrai": false,
       "explication": "Tout part des ventes prévues.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "Le budget des approvisionnements prévoit les achats de matières nécessaires.",
       "vrai": true,
       "explication": "Il suit le budget de production.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "Le budget de trésorerie détaille les encaissements et les décaissements mois par mois.",
       "vrai": true,
       "explication": "Il repère les périodes de tension.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Un commerce saisonnier peut repérer ses mois difficiles à l’avance grâce au budget de trésorerie.",
       "vrai": true,
       "explication": "Un solde négatif en janvier ou février se prévoit.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "v17",
       "texte": "Des charges réelles inférieures aux charges prévues donnent un écart favorable.",
       "vrai": true,
       "explication": "On a dépensé moins que prévu.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "Un résultat réel supérieur au résultat prévu donne un écart favorable.",
       "vrai": true,
       "explication": "Le réel est meilleur que prévu.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v19",
       "texte": "Des ventes réelles inférieures aux ventes prévues donnent un écart défavorable.",
       "vrai": true,
       "explication": "Le réel est moins bon que prévu.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v20",
       "texte": "L’écart de −8 000 € sur les ventes est favorable.",
       "vrai": false,
       "explication": "On a moins vendu que prévu : défavorable.",
-      "section": 13
+      "section": 13,
+      "niveau": 3
     },
     {
       "id": "v21",
       "texte": "Un effet prix correspond à un écart de quantités vendues.",
       "vrai": false,
       "explication": "C’est l’effet quantité. L’effet prix concerne le prix de vente.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "Décomposer un écart permet d’identifier la cause et le bon levier.",
       "vrai": true,
       "explication": "Quantité ou prix : l’action corrective n’est pas la même.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "Après avoir qualifié un écart, il faut chercher la cause puis décider d’une action corrective.",
       "vrai": true,
       "explication": "C’est la démarche de l’analyse d’écart.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "Si les quantités chutent alors que les prix tiennent, on agit d’abord sur les prix.",
       "vrai": false,
       "explication": "On agit sur la demande : promotion, communication.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v25",
       "texte": "Investir, c’est engager de l’argent aujourd’hui pour des gains futurs.",
       "vrai": true,
       "explication": "On compare le coût aux flux attendus.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v26",
       "texte": "Avec 60 000 € investis et 20 000 € de gains annuels, le délai de récupération est de 3 ans.",
       "vrai": true,
       "explication": "60 000 ÷ 20 000 = 3.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "v27",
       "texte": "Au-delà du délai de récupération, l’investissement devient bénéficiaire.",
       "vrai": true,
       "explication": "La mise est récupérée.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v28",
       "texte": "Le délai de récupération est un critère de prudence.",
       "vrai": true,
       "explication": "Plus il est court, plus le risque est faible.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v29",
       "texte": "Un projet au délai plus long peut être préférable s’il est stratégiquement décisif.",
       "vrai": true,
       "explication": "Les critères qualitatifs comptent.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v30",
       "texte": "Les critères qualitatifs d’un investissement incluent l’emploi, l’environnement et l’image.",
       "vrai": true,
       "explication": "Avec la stratégie et la qualité.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v31",
       "texte": "Si les gains annuels doublent (gains constants), le délai de récupération est divisé par deux.",
       "vrai": true,
       "explication": "Délai = montant investi ÷ gain annuel.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     }
   ],
   "classer": [
@@ -922,7 +1094,8 @@
         }
       ],
       "explication": "Favorable : le réel est meilleur que prévu. Défavorable : il est moins bon.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -999,7 +1172,8 @@
         }
       ],
       "explication": "Ventes, production, approvisionnements, trésorerie : un enchaînement logique.",
-      "section": 12
+      "section": 12,
+      "niveau": 1
     },
     {
       "id": "c3",
@@ -1082,7 +1256,8 @@
         }
       ],
       "explication": "Un écart est favorable quand le réel est meilleur que prévu : plus de ventes, moins de coûts.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "c4",
@@ -1165,7 +1340,8 @@
         }
       ],
       "explication": "Délai de récupération = montant investi ÷ gain annuel (gains constants).",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "c5",
@@ -1203,11 +1379,6 @@
           "categorie": "quanti"
         },
         {
-          "id": "e5",
-          "texte": "Gain annuel de 20 000 €",
-          "categorie": "quanti"
-        },
-        {
           "id": "e6",
           "texte": "Coût de l’investissement",
           "categorie": "quanti"
@@ -1236,15 +1407,11 @@
           "id": "e11",
           "texte": "Effet sur l’image de l’entreprise",
           "categorie": "quali"
-        },
-        {
-          "id": "e12",
-          "texte": "Renforcement de l’image et de la stratégie",
-          "categorie": "quali"
         }
       ],
       "explication": "Le délai seul ne suffit pas : un projet stratégiquement décisif peut être préférable.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     }
   ],
   "cas": [
@@ -1295,7 +1462,8 @@
           "explication": "Tout part des ventes prévues.",
           "section": 12
         }
-      ]
+      ],
+      "niveau": 1
     },
     {
       "id": "k2",
@@ -1344,7 +1512,8 @@
           "explication": "La cause est l'effet quantité, pas l'effet prix.",
           "section": 13
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k3",
@@ -1393,7 +1562,8 @@
           "explication": "A est moins risqué (3 ans), mais un projet stratégiquement décisif peut être préférable.",
           "section": 14
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k4",
@@ -1470,7 +1640,8 @@
           "explication": "−7 + 40 − 30 = 3 k€.",
           "section": 12
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k5",
@@ -1547,7 +1718,8 @@
           "explication": "Quand les quantités chutent et que les prix tiennent, on agit sur la demande.",
           "section": 13
         }
-      ]
+      ],
+      "niveau": 3
     }
   ],
   "plusMoins": [
@@ -1580,7 +1752,8 @@
           "signe": "x",
           "note": "Il concerne l’investissement, pas le calcul d’un écart."
         }
-      ]
+      ],
+      "niveau": 1
     }
   ]
 }

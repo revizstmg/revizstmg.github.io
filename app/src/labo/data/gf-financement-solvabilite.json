@@ -6,163 +6,176 @@
       "id": "f1",
       "recto": "Qu'est-ce que l'autofinancement ?",
       "verso": "La part de la CAF conservée après distribution : CAF − dividendes versés. Il préserve l'autonomie mais a un coût d'opportunité.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Que signifie financer par augmentation de capital ?",
       "verso": "Un financement externe par fonds propres : l'argent n'est pas remboursé, mais l'arrivée de nouveaux associés dilue le pouvoir des anciens.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f3",
       "recto": "Que permet l'emprunt bancaire, et à quel prix ?",
       "verso": "Un financement externe par dette : il permet l'effet de levier, mais coûte des intérêts et augmente le risque.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Qu'est-ce que le crédit-bail (leasing) ?",
       "verso": "La location d'un bien avec option d'achat : pas d'apport, souple, mais plus cher au total.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f5",
       "recto": "Quelle est la règle d'or du financement ?",
       "verso": "Financer les emplois durables par des ressources durables (fonds propres, emprunts à long terme), jamais par des découverts : c'est un FRNG positif.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Quelle différence entre financement interne et externe ?",
       "verso": "Interne : la CAF (autonomie). Externe : capital (fonds propres), emprunt (dette), crédit-bail. Le bon choix combine plusieurs sources.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f7",
       "recto": "Quelle différence entre liquidité et solvabilité ?",
       "verso": "Liquidité : payer ses dettes à court terme, à l'échéance. Solvabilité : rembourser l'ensemble de ses dettes, même en cas de cessation d'activité.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f8",
       "recto": "Comment calcule-t-on la liquidité générale ?",
       "verso": "Actif circulant ÷ dettes à court terme. Un résultat supérieur à 1 est souhaitable.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "Comment calcule-t-on l'autonomie financière ?",
       "verso": "Capitaux propres ÷ total du bilan. Au-delà de 30 %, c'est rassurant (repère indicatif).",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "Comment calcule-t-on la capacité de remboursement ?",
       "verso": "Dettes financières ÷ CAF : le nombre d'années de CAF pour rembourser. Repère : sous 4 ans.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Comment calcule-t-on la solvabilité générale ?",
       "verso": "Total de l'actif ÷ total des dettes. Au-dessus de 1, l'actif comptable dépasse les dettes, mais ce repère n'est ni une obligation légale ni une garantie de paiement.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f12",
       "recto": "Peut-on être solvable mais peu liquide ?",
       "verso": "Oui : c'est le paradoxe « riche mais sans un sou ». Les banques regardent surtout la capacité de remboursement.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "f13",
       "recto": "Qu’est-ce que la CAF ?",
       "verso": "Les ressources générées par l’activité de l’entreprise. L’autofinancement en est la part conservée après distribution des dividendes.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Pourquoi l’autofinancement a-t-il un coût d’opportunité ?",
       "verso": "Il n’y a aucun intérêt à verser à un prêteur, mais l’argent conservé n’est pas utilisé autrement (par exemple distribué aux associés).",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f15",
       "recto": "Quels sont les trois critères de choix d’un financement ?",
       "verso": "Son coût, sa disponibilité et le risque qu’il fait porter à l’entreprise.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f16",
       "recto": "Quelle est la nature de chaque source de financement ?",
       "verso": "Autofinancement : interne. Capital : externe, par fonds propres. Emprunt : externe, par dette. Crédit-bail : location avec option d’achat.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f17",
       "recto": "Que signifie « diluer le pouvoir des anciens associés » ?",
       "verso": "Les nouveaux associés qui apportent du capital partagent le pouvoir : la part des anciens diminue.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f18",
       "recto": "Pourquoi le crédit-bail est-il souple mais coûteux ?",
       "verso": "On ne verse pas d’apport pour acquérir le bien, mais le coût total de la location est plus élevé que celui d’un achat.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f19",
       "recto": "Pourquoi ne faut-il pas financer un investissement durable par un découvert ?",
       "verso": "Un découvert est une ressource de court terme et coûteuse. La règle d’or demande des ressources durables.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f20",
       "recto": "Quel lien entre la règle d’or du financement et le FRNG ?",
       "verso": "Financer les emplois durables par des ressources durables conduit à un FRNG positif.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "f21",
       "recto": "Comment le bon choix de financement se construit-il ?",
       "verso": "En combinant les trois familles : interne (CAF), fonds propres (capital) et dette (emprunt).",
-      "section": 13
-    },
-    {
-      "id": "f22",
-      "recto": "Quel est le paradoxe « rentable mais sans un sou » ?",
-      "verso": "Être solvable (posséder plus que ses dettes) mais peu liquide (ne pas pouvoir payer à l’échéance).",
-      "section": 14
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "f23",
       "recto": "Comment les banques jugent-elles une demande de prêt ?",
       "verso": "Surtout sur la capacité de remboursement : au-delà d’environ 4 ans de CAF, le risque est jugé élevé.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "f24",
       "recto": "Que donne une capacité de remboursement avec 200 000 € de dettes financières et 40 000 € de CAF ?",
       "verso": "200 000 ÷ 40 000 = 5 ans : c’est élevé, la banque sera prudente pour un nouveau prêt.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "f25",
       "recto": "Les repères de 1, de 30 % et de 4 ans sont-ils des obligations légales ?",
       "verso": "Non : ce sont des repères d’analyse indicatifs, ni une garantie de paiement ni une obligation légale universelle.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "f26",
       "recto": "Que faut-il regarder en plus de la valeur d’un ratio ?",
       "verso": "Son évolution dans le temps.",
-      "section": 14
-    },
-    {
-      "id": "f27",
-      "recto": "Que mesure la solvabilité générale et quel repère utilise-t-on ?",
-      "verso": "Total de l’actif ÷ total des dettes. Au-dessus de 1, l’actif comptable dépasse les dettes.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     }
   ],
   "qcm": [
@@ -179,7 +192,14 @@
       "indice": "CAF − dividendes.",
       "explication": "65 000 − 15 000 = 50 000 € conservés dans l'entreprise.",
       "notion": "Autofinancement",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Tu as recopié les dividendes : il faut les retirer de la CAF.",
+        "",
+        "Tu as recopié la CAF sans retirer les dividendes distribués.",
+        "Tu as ajouté les dividendes au lieu de les retirer."
+      ]
     },
     {
       "id": "q2",
@@ -194,7 +214,14 @@
       "indice": "Un emploi durable demande une ressource durable.",
       "explication": "Les emplois durables se financent par des ressources durables, jamais par des découverts.",
       "notion": "Règle d'or",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Un découvert est une ressource de court terme : il ne finance pas un emploi durable.",
+        "",
+        "Un retard de paiement aux fournisseurs est une ressource de court terme, instable et risquée.",
+        "Un escompte accordé aux clients est un coût, pas une ressource durable."
+      ]
     },
     {
       "id": "q3",
@@ -209,7 +236,14 @@
       "indice": "De nouveaux associés arrivent.",
       "explication": "L'argent n'est pas remboursé, mais le pouvoir des anciens est dilué par l'arrivée de nouveaux associés.",
       "notion": "Augmentation de capital",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Les fonds propres ne sont jamais remboursés aux nouveaux associés.",
+        "",
+        "Les intérêts concernent l’emprunt, pas l’augmentation de capital.",
+        "L’augmentation de capital renforce plutôt les capitaux propres, donc l’autonomie financière."
+      ]
     },
     {
       "id": "q4",
@@ -221,10 +255,11 @@
         "L'augmentation de capital"
       ],
       "bonne": 1,
-      "indice": "Location avec option d'achat.",
+      "indice": "Le nom anglais de ce mode de financement est « leasing ».",
       "explication": "Le crédit-bail est souple et sans apport, mais plus cher au total.",
       "notion": "Crédit-bail",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q5",
@@ -239,7 +274,14 @@
       "indice": "Pas d'intérêt à verser à un prêteur.",
       "explication": "L'autofinancement préserve l'autonomie, mais il reste limité aux ressources conservées et a un coût d'opportunité.",
       "notion": "Autofinancement",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Il n’y a pas d’intérêt à verser, mais il a un coût d’opportunité : l’argent conservé n’est pas utilisé autrement.",
+        "Il est limité aux ressources conservées par l’entreprise.",
+        "",
+        "La dilution du pouvoir concerne l’augmentation de capital."
+      ]
     },
     {
       "id": "q6",
@@ -254,7 +296,8 @@
       "indice": "Dettes financières ÷ CAF.",
       "explication": "200 000 ÷ 40 000 = 5 ans : au-dessus du repère de 4 ans, la banque sera prudente.",
       "notion": "Capacité de remboursement",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "q7",
@@ -269,7 +312,8 @@
       "indice": "Actif circulant ÷ dettes à court terme.",
       "explication": "300 000 ÷ 200 000 = 1,5 : supérieur à 1, l'entreprise peut payer ses dettes à court terme.",
       "notion": "Liquidité générale",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "q8",
@@ -284,7 +328,14 @@
       "indice": "Total de l'actif ÷ total des dettes.",
       "explication": "900 000 ÷ 600 000 = 1,5 : l'actif comptable dépasse les dettes (repère, pas une garantie).",
       "notion": "Solvabilité générale",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "Tu as inversé le rapport : c’est total de l’actif ÷ total des dettes.",
+        "",
+        "300 000 € est l’écart : la solvabilité générale est un rapport.",
+        "Vérifie le calcul : 900 000 ÷ 600 000 = 1,5."
+      ]
     },
     {
       "id": "q9",
@@ -292,14 +343,21 @@
       "choix": [
         "Elle est solvable mais peu liquide",
         "Elle est liquide mais insolvable",
-        "Elle est ni liquide ni solvable",
+        "Elle n’est ni liquide ni solvable",
         "Elle est liquide et solvable"
       ],
       "bonne": 0,
       "indice": "Elle a de la valeur, mais pas d'argent disponible à l'échéance.",
       "explication": "La liquidité, c'est payer à temps ; la solvabilité, c'est pouvoir tout rembourser. On peut être l'une sans l'autre.",
       "notion": "Liquidité et solvabilité",
-      "section": 14
+      "section": 14,
+      "niveau": 3,
+      "retours": [
+        "",
+        "Elle n’a pas d’argent à l’échéance : elle n’est pas liquide.",
+        "Elle possède des biens de valeur : elle est solvable.",
+        "Son compte est vide le jour du loyer : elle n’est pas liquide."
+      ]
     },
     {
       "id": "q10",
@@ -314,7 +372,14 @@
       "indice": "Compare au repère de 30 %.",
       "explication": "Les capitaux propres ne représentent que 25 % du bilan : l'entreprise dépend davantage de ses créanciers. Le seuil est indicatif.",
       "notion": "Autonomie financière",
-      "section": 14
+      "section": 14,
+      "niveau": 3,
+      "retours": [
+        "",
+        "25 % est inférieur au repère de 30 % : ce n’est pas rassurant.",
+        "Ce ratio mesure l’indépendance financière : il ne dit pas que l’entreprise est insolvable.",
+        "Le ratio a un sens : il se compare au repère et au secteur."
+      ]
     },
     {
       "id": "q11",
@@ -329,7 +394,14 @@
       "indice": "Le repère habituel est de 4 ans.",
       "explication": "Au-delà de 4 ans de CAF, le risque est jugé élevé : la banque devient prudente.",
       "notion": "Interprétation",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "5 ans dépasse le repère de 4 ans : le risque est jugé plus élevé.",
+        "",
+        "La capacité de remboursement est un nombre d’années, pas un remboursement immédiat.",
+        "Elle se calcule justement parce qu’il y a des dettes financières."
+      ]
     },
     {
       "id": "q12",
@@ -344,7 +416,8 @@
       "indice": "CAF moins dividendes.",
       "explication": "Autofinancement = 90 000 − 30 000 = 60 000 €.",
       "notion": "Autofinancement",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "q13",
@@ -359,7 +432,14 @@
       "indice": "Tout a été distribué.",
       "explication": "40 000 − 40 000 = 0 : rien n’est conservé dans l’entreprise.",
       "notion": "Autofinancement",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "Tu as recopié la CAF : les dividendes se retirent.",
+        "Tu as ajouté les dividendes au lieu de les retirer.",
+        "",
+        "Tu as retiré les dividendes deux fois."
+      ]
     },
     {
       "id": "q14",
@@ -374,7 +454,8 @@
       "indice": "De nouveaux associés apportent de l’argent.",
       "explication": "L’augmentation de capital est un financement externe par fonds propres.",
       "notion": "Modes de financement",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q15",
@@ -389,7 +470,8 @@
       "indice": "Il faut le rembourser avec des intérêts.",
       "explication": "L’emprunt bancaire est un financement externe par dette.",
       "notion": "Modes de financement",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q16",
@@ -404,7 +486,8 @@
       "indice": "On gagne plus avec l’argent emprunté qu’il ne coûte, si la rentabilité économique est supérieure au taux.",
       "explication": "L’emprunt permet l’effet de levier, avec un coût (intérêts) et plus de risque.",
       "notion": "Emprunt",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q17",
@@ -419,7 +502,8 @@
       "indice": "L’argent vient de l’entreprise elle-même.",
       "explication": "L’autofinancement préserve l’autonomie mais reste limité aux ressources conservées.",
       "notion": "Autofinancement",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q18",
@@ -434,7 +518,8 @@
       "indice": "On loue le bien avec option d’achat.",
       "explication": "Pas d’apport et de la souplesse, mais un coût total plus élevé.",
       "notion": "Crédit-bail",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q19",
@@ -449,7 +534,8 @@
       "indice": "Durable avec durable.",
       "explication": "Fonds propres et emprunts à long terme financent les emplois durables.",
       "notion": "Règle d’or",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q20",
@@ -464,7 +550,8 @@
       "indice": "Ressources stables au-dessus des emplois stables.",
       "explication": "Respecter la règle d’or conduit à un FRNG positif.",
       "notion": "Règle d’or",
-      "section": 13
+      "section": 13,
+      "niveau": 3
     },
     {
       "id": "q21",
@@ -479,7 +566,14 @@
       "indice": "Actif circulant ÷ dettes à court terme.",
       "explication": "240 000 ÷ 300 000 = 0,8, inférieur à 1.",
       "notion": "Liquidité générale",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Tu as inversé le rapport : c’est actif circulant ÷ dettes à court terme.",
+        "60 000 € est l’écart : la liquidité générale est un rapport.",
+        "0,2 : tu as divisé l’écart par les dettes au lieu de diviser l’actif circulant."
+      ]
     },
     {
       "id": "q22",
@@ -494,7 +588,8 @@
       "indice": "Le repère souhaitable est supérieur à 1.",
       "explication": "Sous 1, l’actif circulant ne couvre pas les dettes à court terme.",
       "notion": "Liquidité générale",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "q23",
@@ -509,7 +604,14 @@
       "indice": "Total actif ÷ total des dettes.",
       "explication": "500 000 ÷ 625 000 = 0,8 : l’actif comptable ne couvre pas les dettes.",
       "notion": "Solvabilité générale",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Tu as inversé le rapport : c’est total de l’actif ÷ total des dettes.",
+        "Tu as ajouté 1 : la solvabilité générale est un rapport, pas une variation.",
+        "125 000 € est l’écart entre dettes et actif : ce n’est pas un rapport."
+      ]
     },
     {
       "id": "q24",
@@ -524,7 +626,8 @@
       "indice": "Dettes financières ÷ CAF.",
       "explication": "120 000 ÷ 40 000 = 3 ans, sous le repère de 4 ans.",
       "notion": "Capacité de remboursement",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "q25",
@@ -539,7 +642,8 @@
       "indice": "Divise les dettes par la CAF.",
       "explication": "360 000 ÷ 60 000 = 6 ans : au-delà de 4 ans, le risque est jugé élevé.",
       "notion": "Capacité de remboursement",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "q26",
@@ -554,7 +658,8 @@
       "indice": "Capitaux propres ÷ total du bilan.",
       "explication": "420 000 ÷ 1 200 000 = 35 %, au-dessus du repère indicatif de 30 %.",
       "notion": "Autonomie financière",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "q27",
@@ -569,7 +674,14 @@
       "indice": "C’est une question de court terme.",
       "explication": "La liquidité mesure la capacité à payer ses dettes à court terme.",
       "notion": "Liquidité",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "",
+        "L’autonomie financière mesure l’indépendance, pas le paiement à l’échéance.",
+        "La solvabilité concerne l’ensemble des dettes, à long terme.",
+        "La rentabilité financière mesure un rendement, pas la capacité de payer."
+      ]
     },
     {
       "id": "q28",
@@ -584,7 +696,14 @@
       "indice": "Elle concerne l’ensemble des dettes.",
       "explication": "La solvabilité est la capacité à rembourser l’ensemble de ses dettes.",
       "notion": "Solvabilité",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "La liquidité concerne le court terme.",
+        "La rentabilité rapporte un résultat aux capitaux, elle ne parle pas de remboursement.",
+        "",
+        "La profitabilité rapporte un résultat au chiffre d’affaires."
+      ]
     },
     {
       "id": "q29",
@@ -599,7 +718,8 @@
       "indice": "Dettes financières et CAF.",
       "explication": "Au-delà d’environ 4 ans de CAF, le risque est jugé élevé.",
       "notion": "Capacité de remboursement",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "q30",
@@ -614,7 +734,14 @@
       "indice": "Aucun seuil n’est universel.",
       "explication": "Les repères d’analyse ne sont ni des obligations légales ni des garanties de paiement.",
       "notion": "Repères d’analyse",
-      "section": 14
+      "section": 14,
+      "niveau": 2,
+      "retours": [
+        "",
+        "Le cours précise qu’aucun de ces repères n’est une obligation légale.",
+        "La loi ne fixe pas ce seuil.",
+        "Ce n’est pas une règle du plan comptable : c’est un repère d’analyse."
+      ]
     },
     {
       "id": "q31",
@@ -629,7 +756,8 @@
       "indice": "L’argent vient de l’entreprise elle-même.",
       "explication": "Utiliser ses ressources conservées est de l’autofinancement : pas d’intérêt, mais un coût d’opportunité.",
       "notion": "Autofinancement",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "q32",
@@ -644,7 +772,14 @@
       "indice": "Commence par calculer l’autofinancement.",
       "explication": "Autofinancement = 80 000 € ; reste = 200 000 − 80 000 = 120 000 €.",
       "notion": "Plan de financement",
-      "section": 13
+      "section": 13,
+      "niveau": 2,
+      "retours": [
+        "",
+        "100 000 € est la CAF : il faut d’abord retirer les dividendes pour obtenir l’autofinancement.",
+        "180 000 € : tu as seulement retiré les dividendes de l’investissement.",
+        "80 000 € est l’autofinancement : il reste à le retirer de l’investissement."
+      ]
     }
   ],
   "vraiFaux": [
@@ -653,224 +788,256 @@
       "texte": "Autofinancement = CAF − dividendes distribués.",
       "vrai": true,
       "explication": "C'est la part de la CAF que l'entreprise conserve.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "Une augmentation de capital doit être remboursée aux nouveaux associés.",
       "vrai": false,
       "explication": "Les fonds propres ne sont pas remboursés, mais le pouvoir des anciens associés est dilué.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "L'emprunt permet l'effet de levier mais coûte des intérêts.",
       "vrai": true,
       "explication": "C'est un financement par dette : plus de rentabilité possible, plus de risque.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v4",
       "texte": "Le crédit-bail coûte moins cher au total que l'achat.",
       "vrai": false,
       "explication": "Il est souple et sans apport, mais plus cher au total.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v5",
       "texte": "Financer un investissement durable par un découvert respecte la règle d'or.",
       "vrai": false,
       "explication": "Les emplois durables doivent être financés par des ressources durables.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v6",
       "texte": "La liquidité concerne le court terme, la solvabilité l'ensemble des dettes.",
       "vrai": true,
       "explication": "Liquidité : payer à temps. Solvabilité : pouvoir tout rembourser.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "Une liquidité générale supérieure à 1 est souhaitable.",
       "vrai": true,
       "explication": "L'actif circulant couvre alors les dettes à court terme.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "v8",
       "texte": "Capacité de remboursement = CAF ÷ dettes financières.",
       "vrai": false,
       "explication": "C'est l'inverse : dettes financières ÷ CAF, en années.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v9",
       "texte": "Au-delà de 4 ans de CAF, les banques jugent le risque élevé.",
       "vrai": true,
       "explication": "C'est un repère indicatif, pas une règle légale.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "v10",
       "texte": "Une solvabilité générale supérieure à 1 garantit que les dettes seront payées.",
       "vrai": false,
       "explication": "Ce repère n'est ni une obligation légale universelle ni une garantie de paiement.",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "v11",
       "texte": "Une entreprise peut être solvable mais peu liquide.",
       "vrai": true,
       "explication": "Le paradoxe « riche mais sans un sou ».",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "L'autonomie financière se calcule en rapportant les capitaux propres au total du bilan.",
       "vrai": true,
       "explication": "Au-delà de 30 %, c'est un repère rassurant.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v13",
       "texte": "L’autofinancement oblige à payer des intérêts à un prêteur.",
       "vrai": false,
       "explication": "Il n’y a pas d’intérêt, mais un coût d’opportunité.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "L’autofinancement est limité aux ressources conservées par l’entreprise.",
       "vrai": true,
       "explication": "C’est sa principale limite.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "L’augmentation de capital est un financement externe par fonds propres.",
       "vrai": true,
       "explication": "Pas de remboursement, mais un partage du pouvoir.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "L’arrivée de nouveaux associés dilue le pouvoir des anciens.",
       "vrai": true,
       "explication": "C’est l’inconvénient de l’augmentation de capital.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v17",
       "texte": "L’emprunt bancaire est un financement par dette.",
       "vrai": true,
       "explication": "Il coûte des intérêts et augmente le risque.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v18",
       "texte": "Le crédit-bail est une location avec option d’achat.",
       "vrai": true,
       "explication": "Aussi appelé leasing.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v19",
       "texte": "Le crédit-bail demande un gros apport initial.",
       "vrai": false,
       "explication": "Il n’y a pas d’apport : c’est son avantage.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v20",
       "texte": "Le bon choix de financement combine souvent plusieurs sources.",
       "vrai": true,
       "explication": "Interne, fonds propres et dette.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v21",
       "texte": "Respecter la règle d’or aboutit à un FRNG positif.",
       "vrai": true,
       "explication": "Les ressources durables dépassent alors les emplois durables.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "Une liquidité générale inférieure à 1 est souhaitable.",
       "vrai": false,
       "explication": "Le repère souhaitable est supérieur à 1.",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "v23",
       "texte": "Une entreprise peut posséder beaucoup de biens et manquer de liquidités.",
       "vrai": true,
       "explication": "C’est solvable mais peu liquide.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "Une capacité de remboursement de 3 ans est jugée préoccupante par les banques.",
       "vrai": false,
       "explication": "Elle est sous le repère de 4 ans.",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "v25",
       "texte": "Une capacité de remboursement de 5 ans dépasse le repère de 4 ans.",
       "vrai": true,
       "explication": "La banque sera prudente.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "v26",
       "texte": "Une autonomie financière de 35 % dépasse le repère indicatif de 30 %.",
       "vrai": true,
       "explication": "C’est rassurant.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     },
     {
       "id": "v27",
       "texte": "Les repères de 1, de 30 % et de 4 ans sont des obligations légales universelles.",
       "vrai": false,
       "explication": "Ce sont des repères indicatifs.",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "v28",
       "texte": "Il faut aussi juger l’évolution d’un ratio dans le temps.",
       "vrai": true,
       "explication": "Une valeur isolée ne suffit pas.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v29",
       "texte": "La liquidité générale se calcule en divisant l’actif circulant par les dettes à court terme.",
       "vrai": true,
       "explication": "Un résultat supérieur à 1 est souhaitable.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v30",
       "texte": "La solvabilité générale rapporte le total de l’actif au total des dettes.",
       "vrai": true,
       "explication": "Au-dessus de 1, l’actif comptable dépasse les dettes.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "v31",
       "texte": "L’autofinancement a un coût d’opportunité.",
       "vrai": true,
       "explication": "Même sans intérêt, l’argent conservé n’est pas utilisé autrement.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "v32",
       "texte": "Un emprunt est sans risque si l’entreprise est rentable.",
       "vrai": false,
       "explication": "Il augmente le risque : le levier amplifie les pertes comme les gains.",
-      "section": 13
+      "section": 13,
+      "niveau": 3
     }
   ],
   "classer": [
@@ -951,7 +1118,8 @@
         }
       ],
       "explication": "Chaque source a son prix : autonomie limitée, dilution, risque de la dette ou surcoût du crédit-bail.",
-      "section": 13
+      "section": 13,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -1020,7 +1188,8 @@
         }
       ],
       "explication": "Liquidité : court terme. Solvabilité : ensemble des dettes.",
-      "section": 14
+      "section": 14,
+      "niveau": 1
     },
     {
       "id": "c3",
@@ -1052,7 +1221,7 @@
         },
         {
           "id": "e2",
-          "texte": "Aucun intérêt versé à un prêteur",
+          "texte": "L’argent vient de l’entreprise elle-même : ni prêteur ni nouvel associé",
           "categorie": "interne"
         },
         {
@@ -1097,7 +1266,7 @@
         },
         {
           "id": "e11",
-          "texte": "Aucun apport initial",
+          "texte": "Des loyers sont versés pendant la location du bien",
           "categorie": "location"
         },
         {
@@ -1107,7 +1276,8 @@
         }
       ],
       "explication": "Chaque source a son prix : autonomie, dilution, intérêts ou surcoût.",
-      "section": 13
+      "section": 13,
+      "niveau": 2
     },
     {
       "id": "c4",
@@ -1198,7 +1368,8 @@
         }
       ],
       "explication": "Au-delà d’environ 4 ans de CAF, les banques jugent le risque élevé (repère indicatif).",
-      "section": 14
+      "section": 14,
+      "niveau": 3
     },
     {
       "id": "c5",
@@ -1285,7 +1456,8 @@
         }
       ],
       "explication": "La liquidité se juge à court terme ; la solvabilité à long terme ; l’autonomie et la capacité de remboursement complètent le diagnostic.",
-      "section": 14
+      "section": 14,
+      "niveau": 2
     }
   ],
   "cas": [
@@ -1336,7 +1508,8 @@
           "explication": "Il est souple et sans apport, mais plus coûteux au total.",
           "section": 13
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k2",
@@ -1385,7 +1558,8 @@
           "explication": "180 000 ÷ 120 000 = 1,5 : supérieur à 1, elle peut payer ses dettes à court terme.",
           "section": 14
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k3",
@@ -1462,7 +1636,8 @@
           "explication": "Pas d’apport, mais un coût total plus élevé.",
           "section": 13
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k4",
@@ -1525,7 +1700,8 @@
           "explication": "450 000 ÷ 1 500 000 = 30 %.",
           "section": 14
         }
-      ]
+      ],
+      "niveau": 3
     }
   ],
   "plusMoins": [
@@ -1558,7 +1734,8 @@
           "signe": "x",
           "note": "C’est un financement externe."
         }
-      ]
+      ],
+      "niveau": 1
     }
   ]
 }
