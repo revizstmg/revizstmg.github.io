@@ -468,3 +468,16 @@ test('mouvement réduit : pas d’animation de retournement', async ({ page }) =
   expect(await page.evaluate(() => window.__n())).toBe(anims)
   expect(erreurs).toEqual([])
 })
+
+// La pastille « +2 XP » ne doit jamais flotter sur le contenu : elle reste en bas de l'écran, au-dessus de la barre d'onglets.
+test('la pastille d’XP est en bas de l’écran et ne couvre pas la carte retournée', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 })
+  await preparer(page)
+  await page.goto(`${LABO}/flashcards`); await attendreAccueil(page)
+  await page.locator('[data-flash-carte]').click()
+  const toast = page.locator('.labo-toast').first()
+  await expect(toast).toBeVisible()
+  const t = await toast.boundingBox(), c = await page.locator('[data-flash-carte]').boundingBox()
+  expect(t.y).toBeGreaterThan(780 * 0.6)
+  expect(t.y).toBeGreaterThan(c.y + c.height - 1) // sous la carte, jamais dessus
+})
