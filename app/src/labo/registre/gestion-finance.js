@@ -194,7 +194,7 @@ export default [
     theme: 'gf-t3',
     sections: [12, 13, 14],
     chapitre: 'Prévoir et contrôler : budgets, écarts et investissements',
-    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
+    modules: ['flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'],
     generateur: 'budgets',
     donnees: () => import('../data/gf-budgets-investissement.json'),
     cours: [
