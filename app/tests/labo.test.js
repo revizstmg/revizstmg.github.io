@@ -296,7 +296,7 @@ describe('Labo : registre', () => {
     expect(l.matiere).toBe('gestion-finance')
     for (const idx of [8, 9, 10, 15, 17, 6, 11, 12, 18]) expect(laboDuChapitre('gf-t2', idx)?.id).toBe('gf-sig-caf')
     for (const idx of [0, 1, 13, 14]) expect(laboDuChapitre('gf-t2', idx)?.id).not.toBe('gf-sig-caf')
-    expect(laboDuChapitre('gf-t1', 8)).toBeNull()
+    expect(laboDuChapitre('gf-t1', 8)?.id).toBe('gf-compta-regles')
     expect(labosDuTheme('gf-t2')).toHaveLength(3)
     expect(labosDuTheme('autre')).toHaveLength(0)
     expect(adresseCours(l, l.cours[0].idx)).toBe('/subject/gestion-finance/theme/gf-t2/chapter/8')
