@@ -635,7 +635,6 @@ function genererEquilibre(rng = Math.random) {
     },
   }
 }
-const entre = (rng, a, b) => a + (b - a) * rng()
 
 // 6. Ratios : autonomie, endettement, rentabilités, délai clients, marge nette.
 function genererRatios(rng = Math.random) {
