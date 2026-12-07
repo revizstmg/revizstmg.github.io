@@ -227,6 +227,7 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   test.setTimeout(180000)
   const erreurs = await preparer(page)
   await page.goto(`${LABO}/calcul`); await attendreAccueil(page)
+  await expect(page.locator('[data-compte] tbody tr').first()).toBeVisible() // contenu chargé avant de lire les chiffres
   // Le compte de résultat est lu à l'écran : les réponses attendues sont recalculées ici, indépendamment du moteur.
   const lire = async () => {
     const lignes = await page.locator('[data-compte] tbody tr').evaluateAll((trs) => trs.map((tr) => [tr.querySelector('th').textContent.trim(), tr.querySelector('td').textContent]))
