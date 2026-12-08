@@ -1,0 +1,606 @@
+{
+  "id": "lng-de-articles-genres",
+  "titre": "Articles, genres et pluriels",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Les trois genres en allemand",
+      "verso": "der (masculin), die (féminin), das (neutre). Au pluriel : toujours die."
+    },
+    {
+      "id": "f2",
+      "recto": "Terminaisons féminines : -ung, -heit, -keit, -schaft",
+      "verso": "die Zeitung, die Freiheit, die Möglichkeit, die Gesellschaft : toujours féminin."
+    },
+    {
+      "id": "f3",
+      "recto": "Terminaisons féminines : -ion, -tät, -ur",
+      "verso": "die Nation, die Universität, die Kultur : féminin (mots d’origine latine)."
+    },
+    {
+      "id": "f4",
+      "recto": "Terminaisons neutres : -chen, -lein, -ment, -um",
+      "verso": "das Mädchen, das Fräulein, das Dokument, das Praktikum : neutre."
+    },
+    {
+      "id": "f5",
+      "recto": "Genre masculin : jours, mois, saisons",
+      "verso": "der Montag, der Januar, der Sommer : masculin. Aussi les points cardinaux : der Norden."
+    },
+    {
+      "id": "f6",
+      "recto": "Noms d’agent en -er",
+      "verso": "der Lehrer, der Verkäufer, der Fahrer : masculin ; féminin en -in : die Lehrerin."
+    },
+    {
+      "id": "f7",
+      "recto": "Les infinitifs nominalisés",
+      "verso": "Ils sont neutres : das Essen (le repas), das Lesen (la lecture), das Leben (la vie)."
+    },
+    {
+      "id": "f8",
+      "recto": "L’article indéfini",
+      "verso": "ein (masc. et neutre), eine (féminin). Pas de pluriel : on omet l’article ou on dit keine / einige."
+    },
+    {
+      "id": "f9",
+      "recto": "La négation du nom : kein",
+      "verso": "Kein se décline comme ein : kein Computer, keine Zeit, kein Geld, keine Kinder."
+    },
+    {
+      "id": "f10",
+      "recto": "Pluriel en -e (avec ou sans tréma)",
+      "verso": "der Tag, die Tage ; der Stuhl, die Stühle ; die Hand, die Hände."
+    },
+    {
+      "id": "f11",
+      "recto": "Pluriel en -en ou -n",
+      "verso": "die Frau, die Frauen ; die Tasche, die Taschen ; la plupart des noms féminins."
+    },
+    {
+      "id": "f12",
+      "recto": "Pluriel en -er (tréma si possible)",
+      "verso": "das Kind, die Kinder ; das Buch, die Bücher ; das Haus, die Häuser."
+    },
+    {
+      "id": "f13",
+      "recto": "Pluriel en -s",
+      "verso": "Souvent pour les mots d’origine étrangère : das Auto, die Autos ; das Hotel, die Hotels."
+    },
+    {
+      "id": "f14",
+      "recto": "Noms sans changement au pluriel",
+      "verso": "Les noms en -er, -el, -en masculins ou neutres : der Lehrer, die Lehrer ; das Zimmer, die Zimmer."
+    },
+    {
+      "id": "f15",
+      "recto": "Les articles aux quatre cas : masculin",
+      "verso": "Nom. der / ein ; Akk. den / einen ; Dat. dem / einem ; Gen. des / eines."
+    },
+    {
+      "id": "f16",
+      "recto": "Les noms composés",
+      "verso": "Le genre vient du dernier mot : die Arbeit + der Platz = der Arbeitsplatz."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Welcher Artikel passt zu « Zeitung » ?",
+      "choix": [
+        "der",
+        "die",
+        "das",
+        "den"
+      ],
+      "bonne": 1,
+      "indice": "Regarde la terminaison.",
+      "explication": "Die Zeitung : -ung est toujours féminin.",
+      "retours": [
+        "Les noms en -ung sont féminins.",
+        "",
+        "Ce serait pour un nom neutre.",
+        "Den est l’accusatif masculin."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q2",
+      "question": "Quel est l’article de « Mädchen » ?",
+      "choix": [
+        "das",
+        "die",
+        "der",
+        "den"
+      ],
+      "bonne": 0,
+      "indice": "Suffixe -chen.",
+      "explication": "Les diminutifs en -chen sont neutres : das Mädchen.",
+      "retours": [
+        "",
+        "Le sens est féminin, mais -chen rend le mot neutre.",
+        "Ce n’est pas masculin.",
+        "Den est l’accusatif masculin."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q3",
+      "question": "Der Plural von « das Kind » ist :",
+      "choix": [
+        "die Kinds",
+        "die Kinden",
+        "die Kindes",
+        "die Kinder"
+      ],
+      "bonne": 3,
+      "indice": "Pluriel en -er.",
+      "explication": "Das Kind, die Kinder.",
+      "retours": [
+        "Pas de -s sur ce nom.",
+        "Ce nom ne prend pas -en au pluriel.",
+        "Kindes est un génitif singulier.",
+        ""
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q4",
+      "question": "Welcher Artikel passt zu « Freiheit » ?",
+      "choix": [
+        "der",
+        "das",
+        "die",
+        "dem"
+      ],
+      "bonne": 2,
+      "indice": "Suffixes féminins.",
+      "explication": "Die Freiheit : -heit donne le féminin.",
+      "retours": [
+        "-heit est un suffixe féminin.",
+        "Ce n’est pas neutre.",
+        "",
+        "Dem est un datif."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q5",
+      "question": "« Montag » est :",
+      "choix": [
+        "feminin",
+        "maskulin",
+        "neutral",
+        "immer plural"
+      ],
+      "bonne": 1,
+      "indice": "Der Montag, der Dienstag.",
+      "explication": "Der Montag : tous les jours de la semaine sont masculins.",
+      "retours": [
+        "Les jours sont masculins.",
+        "",
+        "Les jours ne sont pas neutres.",
+        "Un jour est singulier."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q6",
+      "question": "Der Plural von « das Auto » ist :",
+      "choix": [
+        "die Autos",
+        "die Auten",
+        "die Auter",
+        "die Äuter"
+      ],
+      "bonne": 0,
+      "indice": "Mot emprunté.",
+      "explication": "Mots d’origine étrangère : -s.",
+      "retours": [
+        "",
+        "Auten n’existe pas.",
+        "Pas de -er pour ce nom.",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q7",
+      "question": "Welcher Satz ist richtig?",
+      "choix": [
+        "Ich habe ein Computer.",
+        "Ich habe eine Computer.",
+        "Ich habe einem Computer.",
+        "Ich habe einen Computer."
+      ],
+      "bonne": 3,
+      "indice": "Objet direct masculin.",
+      "explication": "Accusatif masculin : einen Computer.",
+      "retours": [
+        "Computer est masculin : il faut einen à l’accusatif.",
+        "Eine est un féminin.",
+        "Einem est un datif, ici il faut l’accusatif.",
+        ""
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q8",
+      "question": "Welches Wort ist weiblich ?",
+      "choix": [
+        "der Lehrer",
+        "das Dokument",
+        "die Universität",
+        "der Sommer"
+      ],
+      "bonne": 2,
+      "indice": "Suffixe -tät.",
+      "explication": "-tät donne le féminin.",
+      "retours": [
+        "Le suffixe -er indique souvent le masculin.",
+        "Le suffixe -ment est neutre.",
+        "",
+        "Les saisons sont masculines."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q9",
+      "question": "Welcher Satz ist richtig?",
+      "choix": [
+        "Er hat kein Zeit.",
+        "Er hat keine Zeit.",
+        "Er hat keinen Zeit.",
+        "Er hat nicht Zeit."
+      ],
+      "bonne": 1,
+      "indice": "Zeit est féminin.",
+      "explication": "Kein se décline comme ein : keine Zeit.",
+      "retours": [
+        "Zeit est féminin : keine Zeit.",
+        "",
+        "Keinen est pour un masculin à l’accusatif.",
+        "On nie un nom précédé de ein par kein, pas par nicht."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q10",
+      "question": "Welches Nomen ändert sich im Plural nicht ?",
+      "choix": [
+        "der Lehrer",
+        "die Frau",
+        "das Kind",
+        "das Auto"
+      ],
+      "bonne": 0,
+      "indice": "Noms en -er, -el, -en.",
+      "explication": "Les noms masculins en -er sont invariables : die Lehrer.",
+      "retours": [
+        "",
+        "Le pluriel est en -en : die Frauen.",
+        "Le pluriel est en -er : die Kinder.",
+        "Le pluriel est en -s : die Autos."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q11",
+      "question": "Der Arbeitsplatz est un mot :",
+      "choix": [
+        "féminin, comme Arbeit",
+        "neutre, comme Arbeitsmarkt",
+        "pluriel",
+        "masculin, comme Platz"
+      ],
+      "bonne": 3,
+      "indice": "Dernier mot du composé.",
+      "explication": "Le genre est celui du dernier élément : der Platz.",
+      "retours": [
+        "Le genre vient du dernier mot.",
+        "Marché n’est pas neutre ici : le dernier mot décide.",
+        "Platz est singulier.",
+        ""
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q12",
+      "question": "Welcher Artikel passt zu « Essen » (das Gericht ou le repas) ?",
+      "choix": [
+        "der",
+        "die",
+        "das",
+        "dem"
+      ],
+      "bonne": 2,
+      "indice": "Un nom venu d’un verbe.",
+      "explication": "Das Essen : infinitif nominalisé, donc neutre.",
+      "retours": [
+        "Un infinitif nominalisé est neutre.",
+        "Ce n’est pas féminin.",
+        "",
+        "Dem est un datif."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q13",
+      "question": "Quel pluriel est correct ?",
+      "choix": [
+        "die Fräuen",
+        "die Frauen",
+        "die Fraus",
+        "die Frauer"
+      ],
+      "bonne": 1,
+      "indice": "Pluriel en -en.",
+      "explication": "Die Frau, die Frauen : pluriel faible.",
+      "retours": [
+        "Pas de tréma sur ce nom.",
+        "",
+        "Pas de -s ici.",
+        "Cette terminaison n’existe pas pour ce nom."
+      ],
+      "notion": "Articles, genres et pluriels"
+    },
+    {
+      "id": "q14",
+      "question": "Der Plural von « der Tag » ist :",
+      "choix": [
+        "die Tage",
+        "die Täge",
+        "die Tags",
+        "die Taken"
+      ],
+      "bonne": 0,
+      "indice": "Pluriel en -e.",
+      "explication": "Der Tag, die Tage.",
+      "retours": [
+        "",
+        "Tage ne prend pas de tréma.",
+        "Pas de -s sur ce nom.",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Articles, genres et pluriels"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Les noms en -ung sont toujours féminins.",
+      "vrai": true,
+      "explication": "Die Zeitung, die Wohnung, die Lösung."
+    },
+    {
+      "id": "v2",
+      "texte": "Les jours de la semaine sont féminins.",
+      "vrai": false,
+      "explication": "Ils sont masculins : der Montag, der Dienstag."
+    },
+    {
+      "id": "v3",
+      "texte": "Das Mädchen est neutre.",
+      "vrai": true,
+      "explication": "-chen donne le neutre."
+    },
+    {
+      "id": "v4",
+      "texte": "Au pluriel, l’article défini est toujours « die ».",
+      "vrai": true,
+      "explication": "Die Kinder, die Frauen, die Tage."
+    },
+    {
+      "id": "v5",
+      "texte": "Le pluriel de « das Auto » est « die Auten ».",
+      "vrai": false,
+      "explication": "Das Auto, die Autos."
+    },
+    {
+      "id": "v6",
+      "texte": "« Kein » se décline comme « ein ».",
+      "vrai": true,
+      "explication": "Ein / kein, eine / keine."
+    },
+    {
+      "id": "v7",
+      "texte": "« Die Lehrer » est le pluriel de « der Lehrer ».",
+      "vrai": true,
+      "explication": "Les noms en -er sont invariables."
+    },
+    {
+      "id": "v8",
+      "texte": "Les noms en -keit sont masculins.",
+      "vrai": false,
+      "explication": "Die Möglichkeit : féminin."
+    },
+    {
+      "id": "v9",
+      "texte": "Le genre d’un nom composé est celui du premier mot.",
+      "vrai": false,
+      "explication": "C’est celui du dernier mot."
+    },
+    {
+      "id": "v10",
+      "texte": "« Die Universität » est féminin.",
+      "vrai": true,
+      "explication": "-tät = féminin."
+    },
+    {
+      "id": "v11",
+      "texte": "Les saisons (Sommer, Winter) sont neutres.",
+      "vrai": false,
+      "explication": "Ce sont des masculins : der Sommer."
+    },
+    {
+      "id": "v12",
+      "texte": "On utilise « ein » avec les noms au pluriel.",
+      "vrai": false,
+      "explication": "Au pluriel, pas d’article indéfini."
+    },
+    {
+      "id": "v13",
+      "texte": "« Das Hotel » fait « die Hotels » au pluriel.",
+      "vrai": true,
+      "explication": "Mot étranger : -s."
+    },
+    {
+      "id": "v14",
+      "texte": "« Das Buch » fait « die Büchen » au pluriel.",
+      "vrai": false,
+      "explication": "Das Buch, die Bücher."
+    },
+    {
+      "id": "v15",
+      "texte": "Les infinitifs nominalisés sont neutres.",
+      "vrai": true,
+      "explication": "Das Essen, das Lesen."
+    },
+    {
+      "id": "v16",
+      "texte": "Der Artikel von « Gesellschaft » ist « der ».",
+      "vrai": false,
+      "explication": "Die Gesellschaft : suffixe -schaft."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Der, die ou das ?",
+      "consigne": "Range chaque nom selon son genre.",
+      "categories": [
+        {
+          "id": "der",
+          "libelle": "der"
+        },
+        {
+          "id": "die",
+          "libelle": "die"
+        },
+        {
+          "id": "das",
+          "libelle": "das"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Sommer",
+          "categorie": "der"
+        },
+        {
+          "id": "e2",
+          "texte": "Dienstag",
+          "categorie": "der"
+        },
+        {
+          "id": "e3",
+          "texte": "Lehrer",
+          "categorie": "der"
+        },
+        {
+          "id": "e4",
+          "texte": "Zeitung",
+          "categorie": "die"
+        },
+        {
+          "id": "e5",
+          "texte": "Freiheit",
+          "categorie": "die"
+        },
+        {
+          "id": "e6",
+          "texte": "Möglichkeit",
+          "categorie": "die"
+        },
+        {
+          "id": "e7",
+          "texte": "Nation",
+          "categorie": "die"
+        },
+        {
+          "id": "e8",
+          "texte": "Mädchen",
+          "categorie": "das"
+        },
+        {
+          "id": "e9",
+          "texte": "Dokument",
+          "categorie": "das"
+        },
+        {
+          "id": "e10",
+          "texte": "Praktikum",
+          "categorie": "das"
+        }
+      ],
+      "explication": "Les suffixes -ung, -heit, -keit, -ion sont féminins ; -chen, -ment, -um neutres ; les jours et saisons masculins."
+    },
+    {
+      "id": "c2",
+      "titre": "Formation du pluriel",
+      "consigne": "Range chaque nom selon la terminaison de son pluriel.",
+      "categories": [
+        {
+          "id": "e",
+          "libelle": "Pluriel en -e"
+        },
+        {
+          "id": "en",
+          "libelle": "Pluriel en -en ou -n"
+        },
+        {
+          "id": "er",
+          "libelle": "Pluriel en -er"
+        },
+        {
+          "id": "s",
+          "libelle": "Pluriel en -s"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "der Tag (Tage)",
+          "categorie": "e"
+        },
+        {
+          "id": "e2",
+          "texte": "der Stuhl (Stühle)",
+          "categorie": "e"
+        },
+        {
+          "id": "e3",
+          "texte": "die Frau (Frauen)",
+          "categorie": "en"
+        },
+        {
+          "id": "e4",
+          "texte": "die Tasche (Taschen)",
+          "categorie": "en"
+        },
+        {
+          "id": "e5",
+          "texte": "das Kind (Kinder)",
+          "categorie": "er"
+        },
+        {
+          "id": "e6",
+          "texte": "das Buch (Bücher)",
+          "categorie": "er"
+        },
+        {
+          "id": "e7",
+          "texte": "das Auto (Autos)",
+          "categorie": "s"
+        },
+        {
+          "id": "e8",
+          "texte": "das Hotel (Hotels)",
+          "categorie": "s"
+        }
+      ],
+      "explication": "Plusieurs règles se combinent : les féminins prennent -en, les emprunts -s."
+    }
+  ]
+}
