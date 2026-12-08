@@ -25,4 +25,8 @@ export default [
   base('viaggi', 'Labo : la ville, les transports et les voyages en italien', '✈️', 'Se repérer en ville, voyager, réserver un hôtel : cartes, QCM, vrai/faux et classements.', 'La ville, les transports et les voyages'),
   base('cibo', 'Labo : la nourriture et le restaurant en italien', '🍝', 'Repas, ingrédients, commander au restaurant, faire les courses : cartes, QCM, vrai/faux et classements.', 'La nourriture et le restaurant'),
   base('quotidiano', 'Labo : la vie quotidienne, la famille et les loisirs en italien', '🏠', 'Famille, maison, journée type, vêtements et loisirs : cartes, QCM, vrai/faux et classements.', 'La vie quotidienne, la famille et les loisirs'),
+  base('articoli', 'Labo : articles et prépositions articulées en italien', '🔤', 'Articles définis et indéfinis, prépositions simples et articulées (del, nel, sullo…) : cartes, QCM, vrai/faux et classements.', 'Articles et prépositions articulées'),
+  base('presente', 'Labo : le présent, les verbes irréguliers et réfléchis en italien', '⏱️', 'Présent de l’indicatif : verbes réguliers (-are, -ere, -ire), irréguliers (essere, avere, andare, fare, potere…) et réfléchis : cartes, QCM, vrai/faux et classements.', 'Le présent, les verbes irréguliers et réfléchis'),
+  base('passato', 'Labo : le passato prossimo (avoir ou être, accord) en italien', '⏪', 'Auxiliaire essere ou avere, participes passés réguliers et irréguliers, accord du participe : cartes, QCM, vrai/faux et classements.', 'Le passato prossimo'),
+  base('imperfetto', 'Labo : l’imparfait et son opposition au passé composé en italien', '🕰️', 'Imperfetto (formes et emplois) et choix entre imperfetto et passato prossimo : cartes, QCM, vrai/faux et classements.', 'L’imperfetto et le passato prossimo'),
 ]
