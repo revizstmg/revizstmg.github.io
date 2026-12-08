@@ -1,0 +1,627 @@
+{
+ "id": "lng-es-subjuntivo",
+ "titre": "le subjonctif présent",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Comment forme-t-on le subjonctif présent ?",
+   "verso": "1re pers. du présent de l’indicatif, sans -o, avec la voyelle opposée : -ar → e, es, e, emos, éis, en ; -er/-ir → a, as, a, amos, áis, an."
+  },
+  {
+   "id": "f2",
+   "recto": "Subjonctif présent de hablar ?",
+   "verso": "hable, hables, hable, hablemos, habléis, hablen"
+  },
+  {
+   "id": "f3",
+   "recto": "Subjonctif présent de comer ?",
+   "verso": "coma, comas, coma, comamos, comáis, coman"
+  },
+  {
+   "id": "f4",
+   "recto": "Subjonctif présent de vivir ?",
+   "verso": "viva, vivas, viva, vivamos, viváis, vivan"
+  },
+  {
+   "id": "f5",
+   "recto": "Subjonctif présent de ser ?",
+   "verso": "sea, seas, sea, seamos, seáis, sean"
+  },
+  {
+   "id": "f6",
+   "recto": "Subjonctif présent de ir ?",
+   "verso": "vaya, vayas, vaya, vayamos, vayáis, vayan"
+  },
+  {
+   "id": "f7",
+   "recto": "Subjonctif présent de estar ?",
+   "verso": "esté, estés, esté, estemos, estéis, estén"
+  },
+  {
+   "id": "f8",
+   "recto": "Subjonctif présent de saber, haber ?",
+   "verso": "sepa ; haya (hay → haya)"
+  },
+  {
+   "id": "f9",
+   "recto": "Subjonctif présent de tener, hacer, decir (yo) ?",
+   "verso": "tenga, haga, diga (radical de la 1re personne : tengo, hago, digo)"
+  },
+  {
+   "id": "f10",
+   "recto": "Subjonctif présent de querer et poder (yo / nosotros) ?",
+   "verso": "quiera / queramos ; pueda / podamos (diphtongue sauf nosotros et vosotros)"
+  },
+  {
+   "id": "f11",
+   "recto": "Subjonctif présent de dormir (yo / nosotros) ?",
+   "verso": "duerma / durmamos (u devient ue, puis u)"
+  },
+  {
+   "id": "f12",
+   "recto": "Après « quiero que », « espero que », quel mode ?",
+   "verso": "Le subjonctif : Quiero que vengas."
+  },
+  {
+   "id": "f13",
+   "recto": "Après « creo que », quel mode ?",
+   "verso": "L’indicatif : Creo que viene. Mais « no creo que » + subjonctif : No creo que venga."
+  },
+  {
+   "id": "f14",
+   "recto": "« Ojalá » est suivi de quel mode ?",
+   "verso": "Le subjonctif : Ojalá haga buen tiempo."
+  },
+  {
+   "id": "f15",
+   "recto": "« Cuando » + futur : quel mode ?",
+   "verso": "Le subjonctif : Cuando llegues, llámame."
+  },
+  {
+   "id": "f16",
+   "recto": "Même sujet : « quiero que » ou infinitif ?",
+   "verso": "Infinitif : Quiero ir. Sujets différents : Quiero que vayas."
+  },
+  {
+   "id": "f17",
+   "recto": "« Es importante que » + ?",
+   "verso": "Le subjonctif : Es importante que estudies."
+  },
+  {
+   "id": "f18",
+   "recto": "« Para que » + ?",
+   "verso": "Le subjonctif : Te llamo para que vengas."
+  },
+  {
+   "id": "f19",
+   "recto": "« Dudo que » vs « No dudo que » ?",
+   "verso": "Dudo que + subjonctif ; no dudo que + indicatif."
+  },
+  {
+   "id": "f20",
+   "recto": "Impératif négatif de hablar (tú) ?",
+   "verso": "No hables (subjonctif)."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Quiero que tú _____ conmigo. » (venir)",
+   "choix": [
+    "vengas",
+    "viene",
+    "venir",
+    "ven"
+   ],
+   "bonne": 0,
+   "indice": "Quiero que + subjonctif.",
+   "explication": "Vengas : subjonctif de venir.",
+   "notion": "Subjuntivo",
+   "retours": [
+    "",
+    "Non : après « quiero que », on emploie le subjonctif.",
+    "Non : l’infinitif ne s’emploie pas après « que » avec un autre sujet.",
+    "Non : c’est l’impératif, pas le subjonctif."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "¿Cuál es el subjuntivo de « hablar » (yo)?",
+   "choix": [
+    "hable",
+    "hablo",
+    "hablé",
+    "habla"
+   ],
+   "bonne": 0,
+   "indice": "-ar prend un e.",
+   "explication": "Hable : voyelle opposée.",
+   "notion": "Formation",
+   "retours": [
+    "",
+    "Non : c’est le présent de l’indicatif.",
+    "Non : c’est l’indéfini, pas le subjonctif.",
+    "Non : c’est la 3e pers. de l’indicatif."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « Creo que él _____ razón. »",
+   "choix": [
+    "tiene",
+    "tenga",
+    "tener",
+    "tuviera"
+   ],
+   "bonne": 0,
+   "indice": "Creo que + certitude.",
+   "explication": "Creer que + indicatif.",
+   "notion": "Indicativo/subjuntivo",
+   "retours": [
+    "",
+    "Non : « creo que » est suivi de l’indicatif.",
+    "Non : l’infinitif ne convient pas.",
+    "Non : le subjonctif imparfait ne convient pas."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "Completa : « No creo que él _____ razón. »",
+   "choix": [
+    "tiene",
+    "tendrá",
+    "tenga",
+    "tenía"
+   ],
+   "bonne": 2,
+   "indice": "Négation de la croyance.",
+   "explication": "No creer que + subjonctif.",
+   "notion": "Subjuntivo",
+   "retours": [
+    "Non : « no creo que » est suivi du subjonctif.",
+    "Non : le futur ne convient pas.",
+    "",
+    "Non : l’imparfait ne convient pas."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "¿Cuál es el subjuntivo de « ir » (ellos)?",
+   "choix": [
+    "va",
+    "vas",
+    "ir",
+    "vayan"
+   ],
+   "bonne": 3,
+   "indice": "Radical vay-.",
+   "explication": "Vaya, vayas, vaya, vayamos, vayáis, vayan.",
+   "notion": "Irregulares",
+   "retours": [
+    "Non : c’est la 3e pers. de l’indicatif.",
+    "Non : c’est la 2e pers. de l’indicatif.",
+    "Non : c’est l’infinitif.",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "Completa : « Ojalá _____ buen tiempo mañana. »",
+   "choix": [
+    "hace",
+    "hará",
+    "haga",
+    "hizo"
+   ],
+   "bonne": 2,
+   "indice": "Souhait.",
+   "explication": "Ojalá + subjonctif.",
+   "notion": "Ojalá",
+   "retours": [
+    "Non : ojalá exige le subjonctif.",
+    "Non : le futur ne s’emploie pas après ojalá.",
+    "",
+    "Non : l’indéfini ne convient pas."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "Completa : « Cuando _____ a casa, te llamaré. » (llegar, yo)",
+   "choix": [
+    "llego",
+    "llegaré",
+    "llegaba",
+    "llegue"
+   ],
+   "bonne": 3,
+   "indice": "Moment à venir.",
+   "explication": "Cuando + subjonctif présent pour le futur.",
+   "notion": "Cuando",
+   "retours": [
+    "Non : cuando + futur utilise le subjonctif.",
+    "Non : on met le futur dans l’autre proposition.",
+    "Non : l’imparfait ne convient pas.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "Completa : « Es necesario que nosotros _____ más. » (estudiar)",
+   "choix": [
+    "estudiamos",
+    "estudiemos",
+    "estudien",
+    "estudiar"
+   ],
+   "bonne": 1,
+   "indice": "Nosotros + -ar.",
+   "explication": "Estudiemos : -emos.",
+   "notion": "Impersonal",
+   "retours": [
+    "Non : après « es necesario que », on emploie le subjonctif.",
+    "",
+    "Non : accord faux avec « nosotros ».",
+    "Non : l’infinitif ne convient pas après « que »."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "¿Cuál es el subjuntivo de « poder » (nosotros)?",
+   "choix": [
+    "puedamos",
+    "podamos",
+    "puedan",
+    "podremos"
+   ],
+   "bonne": 1,
+   "indice": "Pas de diphtongue pour nosotros.",
+   "explication": "Pueda / podamos.",
+   "notion": "Verbes à diphtongue",
+   "retours": [
+    "Non : pas de diphtongue pour nosotros.",
+    "",
+    "Non : c’est la 3e pers. du pluriel.",
+    "Non : c’est le futur."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "Completa : « Te llamo para que _____ a la fiesta. » (venir, tú)",
+   "choix": [
+    "vienes",
+    "vengas",
+    "vendrás",
+    "vengamos"
+   ],
+   "bonne": 1,
+   "indice": "But de l’action.",
+   "explication": "Para que + subjonctif.",
+   "notion": "Para que",
+   "retours": [
+    "Non : « para que » appelle le subjonctif.",
+    "",
+    "Non : le futur ne s’emploie pas.",
+    "Non : accord faux avec « tú »."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "Para dar una orden negativa a « tú », dices…",
+   "choix": [
+    "No habla",
+    "No hables",
+    "No hablas",
+    "No hablar"
+   ],
+   "bonne": 1,
+   "indice": "Négatif = subjonctif.",
+   "explication": "No hables = ne parle pas.",
+   "notion": "Imperativo",
+   "retours": [
+    "Non : forme de l’indicatif.",
+    "",
+    "Non : indicatif, pas d’impératif.",
+    "Non : l’infinitif est impersonnel."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « Espero que tú _____ feliz. » (ser)",
+   "choix": [
+    "eres",
+    "es",
+    "ser",
+    "seas"
+   ],
+   "bonne": 3,
+   "indice": "Souhait.",
+   "explication": "Seas = subjonctif de ser.",
+   "notion": "Irregulares",
+   "retours": [
+    "Non : espero que + subjonctif.",
+    "Non : c’est l’indicatif, il faut le subjonctif.",
+    "Non : l’infinitif ne convient pas.",
+    ""
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "¿Cuál es el subjuntivo de « dormir » (yo)?",
+   "choix": [
+    "duermo",
+    "durma",
+    "duerma",
+    "dormiría"
+   ],
+   "bonne": 2,
+   "indice": "Voyelle opposée et diphtongue.",
+   "explication": "Duerma, duermas, duerma, durmamos, durmáis, duerman.",
+   "notion": "Diptongo",
+   "retours": [
+    "Non : c’est le présent de l’indicatif.",
+    "Non : la diphtongue est conservée pour yo.",
+    "",
+    "Non : c’est le conditionnel."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "¿Cuál es la frase correcta?",
+   "choix": [
+    "Quiero que voy al cine.",
+    "Quiero que ir al cine.",
+    "Quiero que yo voy al cine.",
+    "Quiero ir al cine."
+   ],
+   "bonne": 3,
+   "indice": "Même sujet.",
+   "explication": "Quiero + infinitif quand le sujet est le même.",
+   "notion": "Même sujet",
+   "retours": [
+    "Non : même sujet = infinitif.",
+    "Non : l’infinitif ne suit pas « que ».",
+    "Non : même sujet = infinitif.",
+    ""
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Après « quiero que », on emploie le subjonctif.",
+   "vrai": true,
+   "explication": "Oui : Quiero que vengas."
+  },
+  {
+   "id": "v2",
+   "texte": "Après « creo que », on emploie le subjonctif.",
+   "vrai": false,
+   "explication": "Non : indicatif : creo que viene."
+  },
+  {
+   "id": "v3",
+   "texte": "« Hable » est le subjonctif présent de hablar (yo).",
+   "vrai": true,
+   "explication": "Oui : voyelle opposée."
+  },
+  {
+   "id": "v4",
+   "texte": "« Ojalá » est suivi de l’indicatif.",
+   "vrai": false,
+   "explication": "Non : il demande le subjonctif."
+  },
+  {
+   "id": "v5",
+   "texte": "« Sea » est le subjonctif de ser.",
+   "vrai": true,
+   "explication": "Oui : irrégulier."
+  },
+  {
+   "id": "v6",
+   "texte": "« Vaya » est le subjonctif de ir.",
+   "vrai": true,
+   "explication": "Oui : vaya, vayas…"
+  },
+  {
+   "id": "v7",
+   "texte": "« Cuando » + futur utilise l’indicatif.",
+   "vrai": false,
+   "explication": "Non : subjonctif : Cuando llegues."
+  },
+  {
+   "id": "v8",
+   "texte": "« Para que » est suivi du subjonctif.",
+   "vrai": true,
+   "explication": "Oui : te llamo para que vengas."
+  },
+  {
+   "id": "v9",
+   "texte": "« No hables » est un impératif négatif.",
+   "vrai": true,
+   "explication": "Oui : subjonctif."
+  },
+  {
+   "id": "v10",
+   "texte": "« Es importante que estudias » est correct.",
+   "vrai": false,
+   "explication": "Non : après « es importante que », on met le subjonctif : estudies."
+  },
+  {
+   "id": "v11",
+   "texte": "« Dudo que » est suivi de l’indicatif.",
+   "vrai": false,
+   "explication": "Non : subjonctif."
+  },
+  {
+   "id": "v12",
+   "texte": "« Tenga » est le subjonctif présent de tener.",
+   "vrai": true,
+   "explication": "Oui : radical de la 1re pers."
+  },
+  {
+   "id": "v13",
+   "texte": "« Quiero que voy » est correct.",
+   "vrai": false,
+   "explication": "Non : quiero que vaya, ou quiero ir."
+  },
+  {
+   "id": "v14",
+   "texte": "« Pueda » est le subjonctif de poder.",
+   "vrai": true,
+   "explication": "Oui : diphtongue sauf nosotros/vosotros."
+  },
+  {
+   "id": "v15",
+   "texte": "« Estudiamos » est le subjonctif de estudiar (nosotros).",
+   "vrai": false,
+   "explication": "Non : estudiemos."
+  },
+  {
+   "id": "v16",
+   "texte": "« Esté » est le subjonctif de estar.",
+   "vrai": true,
+   "explication": "Oui : accent à la 1re et 3e personne."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Indicatif ou subjonctif ?",
+   "consigne": "Range chaque phrase selon le mode du verbe à compléter.",
+   "categories": [
+    {
+     "id": "ind",
+     "libelle": "Indicatif"
+    },
+    {
+     "id": "sub",
+     "libelle": "Subjonctif"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Creo que ___ (venir).",
+     "categorie": "ind"
+    },
+    {
+     "id": "e2",
+     "texte": "Es verdad que ___ (estar) enfermo.",
+     "categorie": "ind"
+    },
+    {
+     "id": "e3",
+     "texte": "Sé que ___ (tener) razón.",
+     "categorie": "ind"
+    },
+    {
+     "id": "e4",
+     "texte": "Pienso que ___ (ser) buena idea.",
+     "categorie": "ind"
+    },
+    {
+     "id": "e5",
+     "texte": "Quiero que ___ (venir).",
+     "categorie": "sub"
+    },
+    {
+     "id": "e6",
+     "texte": "Ojalá ___ (llover).",
+     "categorie": "sub"
+    },
+    {
+     "id": "e7",
+     "texte": "Dudo que ___ (venir).",
+     "categorie": "sub"
+    },
+    {
+     "id": "e8",
+     "texte": "Es importante que ___ (estudiar).",
+     "categorie": "sub"
+    }
+   ],
+   "explication": "Certitude : indicatif ; souhait, doute, opinion personnelle ou nécessité : subjonctif."
+  },
+  {
+   "id": "c2",
+   "titre": "Le subjonctif irrégulier",
+   "consigne": "Range chaque forme selon son verbe.",
+   "categories": [
+    {
+     "id": "ser",
+     "libelle": "Ser"
+    },
+    {
+     "id": "ir",
+     "libelle": "Ir"
+    },
+    {
+     "id": "estar",
+     "libelle": "Estar"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "sea",
+     "categorie": "ser"
+    },
+    {
+     "id": "e2",
+     "texte": "seamos",
+     "categorie": "ser"
+    },
+    {
+     "id": "e3",
+     "texte": "sean",
+     "categorie": "ser"
+    },
+    {
+     "id": "e4",
+     "texte": "vaya",
+     "categorie": "ir"
+    },
+    {
+     "id": "e5",
+     "texte": "vayamos",
+     "categorie": "ir"
+    },
+    {
+     "id": "e6",
+     "texte": "vayan",
+     "categorie": "ir"
+    },
+    {
+     "id": "e7",
+     "texte": "esté",
+     "categorie": "estar"
+    },
+    {
+     "id": "e8",
+     "texte": "estemos",
+     "categorie": "estar"
+    },
+    {
+     "id": "e9",
+     "texte": "estén",
+     "categorie": "estar"
+    }
+   ],
+   "explication": "Ser : sea… ; ir : vaya… ; estar : esté…"
+  }
+ ]
+}

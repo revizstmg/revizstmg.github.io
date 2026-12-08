@@ -482,9 +482,9 @@
   },
   {
    "id": "v16",
-   "texte": "« La semana que viene » est un marqueur du futur.",
-   "vrai": true,
-   "explication": "Oui : la semaine prochaine."
+   "texte": "« La semana que viene » est un marqueur du passé.",
+   "vrai": false,
+   "explication": "Non : c’est la semaine prochaine, donc le futur."
   }
  ],
  "classer": [
