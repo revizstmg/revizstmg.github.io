@@ -9,14 +9,18 @@ import { CarteVF } from './VraiFaux.jsx'
 import { Exercice } from './Classer.jsx'
 import { Lecteur } from './Lecture.jsx'
 import { evaluer, planDuTexte, trouverQuestion } from '../lecture.js'
+import CarteQuestion from '../epreuve/Question.jsx'
+import { Riche } from '../epreuve/Riche.jsx'
+import { epreuveDeVersion } from '../epreuve/epreuve.js'
+import { corrigerQuestion } from '../epreuve/corriger.js'
 
 const PASSAGES = 3
-const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer', lecture: 'Lecture' }
+const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer', lecture: 'Lecture', epreuve: 'Épreuve' }
 
 const construire = (erreurs) => erreurs.map((e) => ({ type: e.m, id: e.id, suite: e.suite, essais: 0 }))
 
 export default function Erreurs() {
-  const { erreurs, nbErreurs, donnees, noter } = useLabo()
+  const { erreurs, nbErreurs, donnees, noter, epreuves, labo } = useLabo()
   const [file, setFile] = useState(() => construire(erreurs))
   const [bilan, setBilan] = useState({ vus: 0, sortis: 0 })
   const [seance, setSeance] = useState(0)
@@ -60,6 +64,7 @@ export default function Erreurs() {
       {courant.type === 'vf' && <RevueVF key={cle} s={donnees.vraiFaux.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'flash' && <RevueFlash key={cle} carte={donnees.flashcards.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'lecture' && <RevueLecture key={cle} item={trouverQuestion(donnees, courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
+      {courant.type === 'epreuve' && <RevueEpreuve key={cle} item={courant.id} epreuves={epreuves} labo={labo} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'classer' && (() => { const k = donnees.classer.findIndex((x) => x.id === courant.id); return <Exercice key={cle} exercice={donnees.classer[k]} numero={k} total={donnees.classer.length} revue suivant={suivant} aVerifie={repondu} /> })()}
     </div>
   )
@@ -142,4 +147,25 @@ function RevueLecture({ item, compteur, repondu, suivant }) {
     if (!avant.fini && apres.fini) repondu(apres.juste)
   }
   return <Lecteur texte={item.texte} q={item.question} qi={item.rang} planQ={plan} rep={rep} onRep={surReponse} onSuite={suivant} libelleSuite="Suivant" entete={<Entete compteur={compteur} />} />
+}
+
+// Une question d'épreuve à revoir : la même carte qu'en mode guidé (indice, vérifier, correction tout de suite).
+function RevueEpreuve({ item, epreuves, labo, compteur, repondu, suivant }) {
+  const [vid, cle] = String(item).split('|')
+  const ep = epreuveDeVersion(epreuves, vid)
+  const ex = ep.exercices.find((x) => x.questions.some((q) => `${x.id}.${q.id}` === cle))
+  const q = ex.questions.find((x) => `${ex.id}.${x.id}` === cle)
+  const [valeur, setValeur] = useState(undefined)
+  const [verifie, setVerifie] = useState(false)
+  const [indice, setIndice] = useState(false)
+  const res = verifie ? corrigerQuestion(q, valeur) : null
+  const verifier = () => { if (verifie) return; setVerifie(true); repondu(corrigerQuestion(q, valeur).statut === 'juste') }
+  return (
+    <div className="space-y-3" data-no-translate lang="fr">
+      <Entete compteur={compteur} />
+      <div className="ep-enonce"><p className="ep-riche"><strong>{ex.titre}</strong></p><Riche texte={ex.enonce} /></div>
+      <CarteQuestion idQ={`r-${cle.replace('.', '-')}`} q={q} ex={ex} numero={ex.questions.indexOf(q) + 1} mode="guide" valeur={valeur} onChange={setValeur} labo={labo} graine={vid} verifie={verifie} res={res} onVerifier={verifier} indice={indice} onIndice={() => setIndice((i) => !i)} />
+      {verifie && <BarreAction><button type="button" className="btn-primary w-full" onClick={suivant} data-erreurs-suivant>Suivant</button></BarreAction>}
+    </div>
+  )
 }

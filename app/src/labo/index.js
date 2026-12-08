@@ -86,7 +86,7 @@ export const epreuveDuChapitre = (themeId, idx) => [...lesLabos(), ...lecturesDe
 
 // Onglets réellement affichés : déclarés ET garnis. Sans données (pas encore chargées), seul l'escalier est jugé.
 export function ongletsDisponibles(labo, donnees, entreprise) {
-  return ongletsDeclares(labo).filter((o) => o.module === 'epreuve' ? aEpreuve(labo) : (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise))))
+  return ongletsDeclares(labo).filter((o) => o.module === 'epreuve' ? aEpreuve(labo) : (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise)))
 }
 
 // Onglet ouvert par /labo/:id : le parcours du chapitre ; la compréhension écrite s'ouvre directement sur le choix du niveau.

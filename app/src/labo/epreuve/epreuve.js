@@ -164,8 +164,7 @@ export function validerEpreuve(ep, { sections = null, total = NOTE_SUR, prefixe 
       nQ += 1
       if (!TYPES.includes(q.type)) { pb.push(`${k} : type « ${q.type} » inconnu (${TYPES.join(', ')})`); continue }
       if (q.points !== undefined && !(q.points > 0 && q.points <= 10 && (q.points * 4) % 1 === 0)) pb.push(`${k} : points invalides (multiple de 0,25)`)
-      somme += pointsDe(q)
-      if (!TYPES_GUIDE.includes(q.type) && !texte(q.explication, 10)) pb.push(`${k} : explication manquante`)
+      if (!TYPES_GUIDE.includes(q.type)) somme += pointsDe(q)
       if (TYPES_GUIDE.includes(q.type) && !texte(q.explication, 10)) pb.push(`${k} : explication manquante`)
       if (sections !== null && q.section !== undefined && !(Number.isInteger(q.section) && q.section >= 0 && q.section < sections)) pb.push(`${k} : section inexistante`)
       if (!TYPES_GUIDE.includes(q.type) && !texte(q.enonce, 3) && !['tableauSignes', 'lectureGraphique', 'point'].includes(q.type)) pb.push(`${k} : consigne manquante`)
@@ -193,7 +192,7 @@ export function validerEpreuve(ep, { sections = null, total = NOTE_SUR, prefixe 
     }
   }
   if (nQ < 3) pb.push(`${e} : au moins 3 questions`)
-  if (Math.abs(somme - total) > 1e-9) pb.push(`${e} : le barème doit faire ${total} points (${somme} trouvés)`)
+  if (Math.abs(somme - total) > 1e-9) pb.push(`${e} : le barème (hors QCM et vrai/faux du mode guidé) doit faire ${total} points (${somme} trouvés)`)
   if (/[—–]/.test(JSON.stringify(ep))) pb.push(`${e} : tiret long (— ou –) dans le contenu`)
   return pb
 }

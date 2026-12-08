@@ -82,7 +82,7 @@ function corrigerSignes(q, rep) {
   let bons = 0
   let remplies = 0
   const cases = lignes.map((l, r) => l.signes.map((att, c) => {
-    const fixe = (l.fixes || []).includes(c)
+    const fixe = (l.fixes || []).includes(c) || normSigne(att) === ''
     const donne = fixe ? normSigne(att) : normSigne(rep?.[r]?.[c])
     const bon = donne === normSigne(att)
     if (!fixe) { total += 1; if (bon) bons += 1; if (donne) remplies += 1 }
