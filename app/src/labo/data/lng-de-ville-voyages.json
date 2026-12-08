@@ -154,7 +154,7 @@
         "Der Zug ist um acht Uhr abfahren."
       ],
       "bonne": 2,
-      "indice": "Séparable.",
+      "indice": "Verbe à particule séparable.",
       "explication": "Abfahren est séparable : fährt ... ab.",
       "retours": [
         "Le préfixe ab se sépare et va à la fin.",
@@ -214,7 +214,7 @@
         "tout droit"
       ],
       "bonne": 3,
-      "indice": "Gerade.",
+      "indice": "Un mot proche de droit.",
       "explication": "Gerade = droit.",
       "retours": [
         "Gauche : links.",
@@ -314,7 +314,7 @@
         "wird Gleis"
       ],
       "bonne": 2,
-      "indice": "En route.",
+      "indice": "Un train qui roule est en route.",
       "explication": "Unterwegs sein : être en route.",
       "retours": [
         "Un train n’est pas un aéroport.",
