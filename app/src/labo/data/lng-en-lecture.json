@@ -1,0 +1,764 @@
+{
+ "id": "lng-en-lecture",
+ "langue": "en",
+ "dir": "ltr",
+ "niveaux": {
+  "A2": [
+   {
+    "id": "en-a2-1",
+    "titre": "My flat and my street",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "I live in a small flat in the centre of Lyon with my brother Tom. Our flat has two bedrooms, a kitchen and a living room. It is quiet inside, but the street is very noisy in the morning because of the market.",
+     "In the evening, I often go to the park near our building. It is a public place, and everybody can enter it for free. I run there with my friend Clara on Saturdays.",
+     "Last week, Tom put a big sign on the front door. It said: “Please do not leave bikes in the hall.” Our neighbour, Mrs Lopez, was not happy. She has a baby and she needs space for the pushchair. Now we all keep our bikes in the small yard behind the building, and everybody is happy.",
+     "I like my flat because it is my private space, but I also love the city because there are always people to meet."
+    ],
+    "glossaire": [
+     {
+      "mot": "noisy",
+      "sens": "bruyant"
+     },
+     {
+      "mot": "sign",
+      "sens": "panneau, affichette"
+     },
+     {
+      "mot": "pushchair",
+      "sens": "poussette"
+     },
+     {
+      "mot": "yard",
+      "sens": "petite cour"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Who does the narrator live with?",
+      "choix": [
+       "Mrs Lopez",
+       "His or her parents",
+       "A friend called Clara",
+       "His or her brother"
+      ],
+      "bonne": 3,
+      "explication": "Le texte dit : « I live in a small flat in the centre of Lyon with my brother Tom. »",
+      "retours": [
+       "Mrs Lopez est une voisine.",
+       "Les parents ne sont pas mentionnés.",
+       "Clara est une amie avec qui il ou elle court, pas une colocataire.",
+       ""
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The park is free for everybody.",
+      "vrai": true,
+      "justification": "It is a public place, and everybody can enter it for free.",
+      "explication": "Le parc est un lieu public gratuit : la phrase du texte le dit clairement.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The narrator runs in the park with Tom on Saturdays.",
+      "vrai": false,
+      "justification": "I run there with my friend Clara on Saturdays.",
+      "explication": "C'est avec son amie Clara que le narrateur court, pas avec Tom.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Why was Mrs Lopez not happy?",
+      "choix": [
+       "Tom put a sign in the park.",
+       "The street is noisy in the morning.",
+       "The bikes were in the hall and she needs space for her pushchair.",
+       "Her baby does not like the yard."
+      ],
+      "bonne": 2,
+      "explication": "Le texte explique : « She has a baby and she needs space for the pushchair. »",
+      "retours": [
+       "Le panneau est sur la porte d'entrée de l'immeuble, pas dans le parc.",
+       "Le bruit du marché n'est pas la cause de son mécontentement.",
+       "",
+       "La cour est la solution trouvée, pas le problème."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "yard",
+      "q": "What does “yard” mean in the text?",
+      "choix": [
+       "a shop in the market",
+       "a long street",
+       "a room in a flat",
+       "a small outside space behind a building"
+      ],
+      "bonne": 3,
+      "explication": "« The small yard behind the building » est un espace extérieur : une petite cour.",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "Tom puts a sign on the front door.",
+       "Mrs Lopez is not happy.",
+       "The neighbours keep their bikes in the yard.",
+       "Everybody is happy."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does the narrator think about the city at the end?",
+      "choix": [
+       "The city is too noisy to live in.",
+       "Private space is good, but meeting people is good too.",
+       "A flat is better than a park.",
+       "Neighbours are a problem."
+      ],
+      "bonne": 1,
+      "explication": "La dernière phrase : « I like my flat because it is my private space, but I also love the city because there are always people to meet. »",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-a2-2",
+    "titre": "The old railway station",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "My grandfather Peter was born in a small town called Wexbury, in the north of England. He tells me stories about the old railway station every time I visit him.",
+     "When he was a boy, the station was the heart of the town. Trains carried coal, fish and letters, and many families worked there. His father was a ticket seller. Then, in 1985, the station closed because fewer people took the train. The building stayed empty for many years.",
+     "Last summer, the town council decided to open a small museum in it. There are old photos, tickets, uniforms and a model train. My grandfather gave them his father's blue cap.",
+     "On Sunday we visited the museum together. He showed me a photo of the station in 1958 and he smiled. “Here is my father,” he said. “Don't forget this place.” I won't forget it. Now I understand why the past is important for a town."
+    ],
+    "glossaire": [
+     {
+      "mot": "ticket seller",
+      "sens": "vendeur de billets"
+     },
+     {
+      "mot": "council",
+      "sens": "conseil municipal"
+     },
+     {
+      "mot": "cap",
+      "sens": "casquette"
+     },
+     {
+      "mot": "coal",
+      "sens": "charbon"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Why did the station close in 1985?",
+      "choix": [
+       "The town was too small.",
+       "There was a fire.",
+       "Fewer people took the train.",
+       "The council wanted a museum."
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit : « the station closed because fewer people took the train ».",
+      "retours": [
+       "La taille de la ville n'est pas donnée comme raison.",
+       "Aucun incendie n'est mentionné.",
+       "",
+       "Le musée n'est décidé que bien plus tard, l'été dernier."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The grandfather's father sold tickets.",
+      "vrai": true,
+      "justification": "His father was a ticket seller.",
+      "explication": "La phrase du texte indique directement le métier du père.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The museum opened in the 1990s.",
+      "vrai": false,
+      "justification": "Last summer, the town council decided to open a small museum in it.",
+      "explication": "Le musée a été décidé l'été dernier, pas dans les années 1990.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "council",
+      "q": "What does “council” mean in the text?",
+      "choix": [
+       "a train company",
+       "a group of people who run a town",
+       "a family",
+       "a school class"
+      ],
+      "bonne": 1,
+      "explication": "« The town council decided to open a museum » : le conseil municipal dirige la ville.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What did the grandfather give to the museum?",
+      "choix": [
+       "An old photo of 1958",
+       "A model train",
+       "His father's blue cap",
+       "A ticket"
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit : « My grandfather gave them his father's blue cap. »",
+      "retours": [
+       "La photo de 1958 est montrée à l'élève, pas donnée.",
+       "Le train miniature est déjà dans le musée, sans précision de donateur.",
+       "",
+       "Aucun billet n'est donné."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "Trains carry coal, fish and letters.",
+       "The station closes.",
+       "The building stays empty.",
+       "The town opens a museum."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Why does the grandfather smile in front of the photo?",
+      "choix": [
+       "He sees his father in it.",
+       "He likes trains.",
+       "He is tired.",
+       "He wants to visit Lyon."
+      ],
+      "bonne": 0,
+      "explication": "Il dit « Here is my father » en montrant la photo : il sourit en revoyant son père.",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-a2-3",
+    "titre": "Book or film?",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "Last weekend, I read a novel called The Silver Door. It is about a girl, Mia, who finds a magic door in her school library. Behind the door there is another world with talking animals and a very old king. The book is long, but I loved it.",
+     "Then my friend Sam told me, “There is a film of the story! Let's watch it tonight.” We watched it at his house.",
+     "The film was fun, but it was different. In the book, Mia is shy and she goes to the magic world alone. In the film, she is brave and her brother goes with her. Also, the king is young in the film!",
+     "I prefer the book because I can imagine the characters in my own way. Sam prefers the film because the music and the colours are beautiful. We disagree, but that is fine. Now we plan to read the second book together and to watch the second film next month. Stories are better when you can share them."
+    ],
+    "glossaire": [
+     {
+      "mot": "novel",
+      "sens": "roman"
+     },
+     {
+      "mot": "shy",
+      "sens": "timide"
+     },
+     {
+      "mot": "brave",
+      "sens": "courageux"
+     },
+     {
+      "mot": "disagree",
+      "sens": "ne pas être d'accord"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Where does Mia find the magic door?",
+      "choix": [
+       "In her house",
+       "In her school library",
+       "In the forest",
+       "In a cinema"
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit : « a magic door in her school library ».",
+      "retours": [
+       "Elle trouve la porte à l'école, pas chez elle.",
+       "",
+       "La forêt n'est pas mentionnée ; l'autre monde est derrière la porte.",
+       "Le cinéma n'apparaît pas : le film est vu chez Sam."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The friends watched the film at the cinema.",
+      "vrai": false,
+      "justification": "We watched it at his house.",
+      "explication": "Ils ont regardé le film chez Sam, pas au cinéma.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "In the film, Mia's brother goes with her.",
+      "vrai": true,
+      "justification": "In the film, she is brave and her brother goes with her.",
+      "explication": "La phrase du texte décrit cette différence avec le livre.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "shy",
+      "q": "What does “shy” mean in the text?",
+      "choix": [
+       "not confident with other people",
+       "very tall",
+       "full of energy",
+       "angry"
+      ],
+      "bonne": 0,
+      "explication": "Mia est timide dans le livre (« shy »), mais courageuse dans le film : l'adjectif s'oppose à « brave ».",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Why does Sam prefer the film?",
+      "choix": [
+       "Because the book is too long",
+       "Because of the music and the colours",
+       "Because Mia is shy",
+       "Because the king is old"
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit : « Sam prefers the film because the music and the colours are beautiful. »",
+      "retours": [
+       "Le narrateur dit que le livre est long mais ne dit pas que Sam n'aime pas lire.",
+       "",
+       "La timidité de Mia est dans le livre, pas une raison donnée par Sam.",
+       "Le roi est jeune dans le film, pas vieux."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What is different in the film?",
+      "choix": [
+       "The magic door is in a house.",
+       "Mia has no brother.",
+       "The king is young.",
+       "There are no animals."
+      ],
+      "bonne": 2,
+      "explication": "Le texte précise : « the king is young in the film! »",
+      "retours": [
+       "La porte est dans la bibliothèque de l'école.",
+       "Dans le film, son frère l'accompagne.",
+       "",
+       "Les animaux parlants ne sont pas supprimés dans le film d'après le texte."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "The narrator reads the novel.",
+       "Sam talks about the film.",
+       "They watch the film.",
+       "They plan to see the second film."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-a2-4",
+    "titre": "An email from Jack",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Hi Léa,",
+     "Thank you for your email. You asked me how I talk to my friends, so here is my answer.",
+     "At school, we cannot use our phones in class, but at lunch we send messages in our class group chat. We share photos, homework and jokes. My mum prefers phone calls. She says that a voice is warmer than a text.",
+     "My grandma lives in Canada, so we have a video call every Sunday morning. She is not good with technology, and sometimes she turns the camera to the ceiling! We laugh a lot. Last week, my brother wrote a letter to her with a drawing, and she was very happy to get a real letter in the post.",
+     "I think we need all of them: messages are quick, calls are warm and letters are special. How do you talk to your friends in France? Write to me soon!",
+     "Best wishes,",
+     "Jack"
+    ],
+    "glossaire": [
+     {
+      "mot": "ceiling",
+      "sens": "plafond"
+     },
+     {
+      "mot": "in the post",
+      "sens": "par la poste"
+     },
+     {
+      "mot": "warm",
+      "sens": "chaleureux"
+     },
+     {
+      "mot": "quick",
+      "sens": "rapide"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "When do the students use their phones at school?",
+      "choix": [
+       "At lunch",
+       "In class",
+       "Only at home",
+       "Never"
+      ],
+      "bonne": 0,
+      "explication": "Le texte dit : « we cannot use our phones in class, but at lunch we send messages ».",
+      "retours": [
+       "",
+       "C'est justement interdit en classe.",
+       "Ils écrivent pendant la pause déjeuner à l'école.",
+       "Ils utilisent bien leur téléphone à midi."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Jack's mum prefers messages.",
+      "vrai": false,
+      "justification": "My mum prefers phone calls.",
+      "explication": "La mère de Jack préfère les appels, car la voix est plus chaleureuse.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Jack's grandma lives in Canada.",
+      "vrai": true,
+      "justification": "My grandma lives in Canada, so we have a video call every Sunday morning.",
+      "explication": "La phrase du texte donne le pays et l'habitude des appels vidéo.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "warmer",
+      "q": "What does “warmer” mean in the text?",
+      "choix": [
+       "faster",
+       "hotter in temperature",
+       "longer",
+       "friendlier and more personal"
+      ],
+      "bonne": 3,
+      "explication": "La mère pense qu'une voix est plus chaleureuse (« warmer ») qu'un texto : le mot est au sens figuré.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Why does the grandma turn the camera to the ceiling?",
+      "choix": [
+       "She is not good with technology.",
+       "She does not like video calls.",
+       "She wants to show the ceiling.",
+       "She is angry."
+      ],
+      "bonne": 0,
+      "explication": "Le texte dit : « She is not good with technology, and sometimes she turns the camera to the ceiling! »",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Why was the grandma happy last week?",
+      "choix": [
+       "She had a video call.",
+       "She got a real letter with a drawing.",
+       "She received a phone.",
+       "She visited Jack."
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit : « she was very happy to get a real letter in the post ».",
+      "retours": [
+       "L'appel vidéo a lieu le dimanche, ce n'est pas la raison de sa joie la semaine dernière.",
+       "",
+       "Aucun téléphone n'est offert.",
+       "Elle vit au Canada et ne vient pas dans le texte."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What is Jack's opinion?",
+      "choix": [
+       "Phones are bad for families.",
+       "Letters are better than all the rest.",
+       "Messages, calls and letters are all useful.",
+       "Video calls are too difficult."
+      ],
+      "bonne": 2,
+      "explication": "Jack conclut : « we need all of them: messages are quick, calls are warm and letters are special ».",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-a2-5",
+    "titre": "Zoe sells her clothes",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "Zoe is sixteen and she wants to sell her old clothes online. She makes an account on a website for second-hand clothes. First, she needs a password. Her first idea is “zoe123”, but her teacher, Mr Clark, says it is not safe. “Use a long password with letters, numbers and symbols,” he says. “And never give it to a friend.”",
+     "Zoe also takes photos of her clothes. She does not show her face or her address in the photos.",
+     "A buyer sends her a message: “Please give me your phone number and your bank code.” Zoe stops. She knows that real buyers do not ask for this. She tells Mr Clark and he helps her block the person.",
+     "In the end, Zoe sells a jacket and two T-shirts to people from her town. She gives the clothes to them at the school gate and they pay with cash. She earns thirty euros. “The internet is useful,” she says, “but I must be careful.”"
+    ],
+    "glossaire": [
+     {
+      "mot": "second-hand",
+      "sens": "d'occasion"
+     },
+     {
+      "mot": "safe",
+      "sens": "sûr"
+     },
+     {
+      "mot": "block",
+      "sens": "bloquer"
+     },
+     {
+      "mot": "earn",
+      "sens": "gagner (de l'argent)"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What does Mr Clark say about passwords?",
+      "choix": [
+       "Do not use a password.",
+       "Use your name and a number.",
+       "Share it with a friend.",
+       "Use a long password with letters, numbers and symbols."
+      ],
+      "bonne": 3,
+      "explication": "Mr Clark dit : « Use a long password with letters, numbers and symbols. »",
+      "retours": [
+       "Zoe a besoin d'un mot de passe pour son compte.",
+       "« zoe123 » est justement l'idée que le professeur juge peu sûre.",
+       "Il dit au contraire de ne jamais le donner à un ami.",
+       ""
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Zoe shows her face and her address in the photos.",
+      "vrai": false,
+      "justification": "She does not show her face or her address in the photos.",
+      "explication": "Zoe protège ses informations personnelles : elle ne montre ni son visage ni son adresse.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "A buyer asks for Zoe's bank code.",
+      "vrai": true,
+      "justification": "A buyer sends her a message: “Please give me your phone number and your bank code.”",
+      "explication": "Le message du faux acheteur demande le numéro de téléphone et le code bancaire.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "block",
+      "q": "What does “block” mean in the text?",
+      "choix": [
+       "to open a website",
+       "to buy something",
+       "to stop a person from contacting you",
+       "to take a photo"
+      ],
+      "bonne": 2,
+      "explication": "Mr Clark aide Zoe à « bloquer » la personne : elle ne pourra plus la contacter.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "How does Zoe give the clothes to the buyers?",
+      "choix": [
+       "At the park",
+       "By post",
+       "In a shop",
+       "At the school gate"
+      ],
+      "bonne": 3,
+      "explication": "Le texte dit : « She gives the clothes to them at the school gate ».",
+      "retours": [
+       "Le parc n'est pas mentionné.",
+       "Rien n'est envoyé par la poste.",
+       "Elle donne les vêtements en main propre, pas en boutique.",
+       ""
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "Zoe chooses a safe password.",
+       "Zoe takes photos of her clothes.",
+       "A buyer asks for her bank code.",
+       "Zoe talks to Mr Clark."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does Zoe learn?",
+      "choix": [
+       "The internet is dangerous.",
+       "The internet is useful, but she must be careful.",
+       "Second-hand clothes are expensive.",
+       "Teachers do not help."
+      ],
+      "bonne": 1,
+      "explication": "Elle conclut : « The internet is useful, but I must be careful. »",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-a2-6",
+    "titre": "A school trip to Strasbourg",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Last month, my class went to Strasbourg for two days. Our teacher, Ms Bernard, wanted to show us the European Parliament. We took a train at seven in the morning and we arrived at ten.",
+     "In the Parliament, a guide spoke to us in French and English. She explained that people from twenty-seven countries work there. They speak many different languages, so there are interpreters in every meeting. I tried a headset and I heard a speech in German translated into French. It was amazing!",
+     "The guide also told us that citizens of the European Union can live, study and work in another country of the Union.",
+     "In the afternoon, we walked in the old town and ate a tarte flambée. In the evening, our group slept in a youth hostel with students from Poland. We talked about our schools and our favourite music. I want to study in another European country one day."
+    ],
+    "glossaire": [
+     {
+      "mot": "interpreter",
+      "sens": "interprète"
+     },
+     {
+      "mot": "headset",
+      "sens": "casque audio"
+     },
+     {
+      "mot": "youth hostel",
+      "sens": "auberge de jeunesse"
+     },
+     {
+      "mot": "citizen",
+      "sens": "citoyen"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "How long was the school trip?",
+      "choix": [
+       "One week",
+       "One day",
+       "Two days",
+       "Three days"
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit : « my class went to Strasbourg for two days ».",
+      "retours": [
+       "Le séjour dure deux jours, pas une semaine.",
+       "Le séjour dure deux jours.",
+       "",
+       "Le séjour dure deux jours, pas trois."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Why are there interpreters in the Parliament?",
+      "choix": [
+       "The meetings are very long.",
+       "The guide speaks only English.",
+       "The students do not understand.",
+       "People speak many different languages."
+      ],
+      "bonne": 3,
+      "explication": "Le texte explique : « They speak many different languages, so there are interpreters in every meeting. »",
+      "retours": [
+       "La durée des réunions n'est pas évoquée.",
+       "Le guide parle français et anglais.",
+       "Les interprètes servent aux réunions, pas aux élèves.",
+       ""
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "The narrator heard a speech in German translated into French.",
+      "vrai": true,
+      "justification": "I tried a headset and I heard a speech in German translated into French.",
+      "explication": "Le narrateur a essayé le casque de traduction : c'est écrit tel quel.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "People from twenty countries work in the Parliament.",
+      "vrai": false,
+      "justification": "She explained that people from twenty-seven countries work there.",
+      "explication": "Le texte parle de vingt-sept pays, pas de vingt.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "headset",
+      "q": "What does “headset” mean in the text?",
+      "choix": [
+       "a hotel room",
+       "a type of train",
+       "a device with earphones to listen",
+       "a guide book"
+      ],
+      "bonne": 2,
+      "explication": "Avec le « headset », l'élève entend la traduction du discours : c'est un casque audio.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What can EU citizens do?",
+      "choix": [
+       "Speak only one language",
+       "Vote only in their own town",
+       "Travel without a passport everywhere in the world",
+       "Live, study and work in another EU country"
+      ],
+      "bonne": 3,
+      "explication": "Le guide dit que les citoyens de l'Union peuvent « live, study and work in another country of the Union ».",
+      "retours": [
+       "Les langues multiples sont une caractéristique de l'Union, pas une restriction.",
+       "Les citoyens peuvent vivre dans un autre pays de l'Union.",
+       "Le texte ne parle pas de voyager sans passeport dans le monde entier.",
+       ""
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "The class takes the train.",
+       "They visit the Parliament.",
+       "They walk in the old town.",
+       "They sleep in a youth hostel."
+      ],
+      "niveau": 2
+     }
+    ]
+   }
+  ]
+ }
+}
