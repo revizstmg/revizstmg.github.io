@@ -10,7 +10,7 @@ const mots = (t) => t.texte.join(' ').split(/\s+/).filter(Boolean).length
 
 describe('lecture espagnol', () => {
   it('registre et en-tête', () => {
-    expect(registre).toHaveLength(1)
+    expect(registre.length).toBeGreaterThanOrEqual(1)
     expect(registre[0].id).toBe('lng-es-lecture')
     expect(data).toMatchObject({ id: 'lng-es-lecture', langue: 'es', dir: 'ltr' })
   })

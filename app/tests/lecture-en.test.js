@@ -10,7 +10,7 @@ describe('Labo lecture anglais', () => {
     expect(lecture.id).toBe('lng-en-lecture')
     expect(lecture.langue).toBe('en')
     expect(lecture.dir).toBe('ltr')
-    expect(registre.map((e) => e.id)).toEqual(['lng-en-lecture'])
+    expect(registre[0].id).toBe('lng-en-lecture') // les Labos d’exercices viennent ensuite
     expect(Object.keys(lecture.niveaux)).toEqual(['A2', 'B1', 'B2'])
   })
   const ids = new Set()
