@@ -1,0 +1,621 @@
+{
+ "id": "lng-es-vocab-medios",
+ "titre": "vocabulaire des médias et de l’information",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "los medios de comunicación",
+   "verso": "les médias. Ej. : Los medios de comunicación informan al público."
+  },
+  {
+   "id": "f2",
+   "recto": "el periódico, el diario",
+   "verso": "le journal. Ej. : Leo el periódico cada mañana."
+  },
+  {
+   "id": "f3",
+   "recto": "la prensa",
+   "verso": "la presse. Ej. : La prensa digital crece."
+  },
+  {
+   "id": "f4",
+   "recto": "la noticia",
+   "verso": "la nouvelle, l’information. Ej. : Es una noticia importante."
+  },
+  {
+   "id": "f5",
+   "recto": "el titular",
+   "verso": "le titre d’un article (de journal). Ej. : El titular dice que sube la luz."
+  },
+  {
+   "id": "f6",
+   "recto": "el artículo, el reportaje",
+   "verso": "l’article, le reportage. Ej. : Escribió un reportaje sobre el paro."
+  },
+  {
+   "id": "f7",
+   "recto": "la entrevista",
+   "verso": "l’interview, l’entretien. Ej. : Hicieron una entrevista al presidente."
+  },
+  {
+   "id": "f8",
+   "recto": "el telediario",
+   "verso": "le journal télévisé. Ej. : Veo el telediario a las nueve."
+  },
+  {
+   "id": "f9",
+   "recto": "la cadena de televisión",
+   "verso": "la chaîne de télévision. Ej. : Es una cadena pública."
+  },
+  {
+   "id": "f10",
+   "recto": "el programa, la emisión",
+   "verso": "l’émission. Ej. : Mi programa favorito es de cocina."
+  },
+  {
+   "id": "f11",
+   "recto": "la radio, el locutor",
+   "verso": "la radio, le présentateur radio. Ej. : El locutor lee las noticias."
+  },
+  {
+   "id": "f12",
+   "recto": "el anuncio, la publicidad",
+   "verso": "l’annonce, la publicité. Ej. : Hay demasiada publicidad en la tele."
+  },
+  {
+   "id": "f13",
+   "recto": "el periodista, la periodista",
+   "verso": "le journaliste. Ej. : La periodista cubre la guerra."
+  },
+  {
+   "id": "f14",
+   "recto": "la fuente",
+   "verso": "la source (et la fontaine). Ej. : Hay que comprobar la fuente."
+  },
+  {
+   "id": "f15",
+   "recto": "las noticias falsas, el bulo",
+   "verso": "les fausses informations, la rumeur. Ej. : Los bulos se difunden en redes."
+  },
+  {
+   "id": "f16",
+   "recto": "la libertad de prensa",
+   "verso": "la liberté de la presse. Ej. : La libertad de prensa es un derecho."
+  },
+  {
+   "id": "f17",
+   "recto": "la audiencia",
+   "verso": "l’audience. Ej. : El programa tiene mucha audiencia."
+  },
+  {
+   "id": "f18",
+   "recto": "el influencer, la influencer",
+   "verso": "l’influenceur. Ej. : Los influencers promocionan marcas."
+  },
+  {
+   "id": "f19",
+   "recto": "suscribirse",
+   "verso": "s’abonner. Ej. : Me suscribo a un canal de YouTube."
+  },
+  {
+   "id": "f20",
+   "recto": "informarse",
+   "verso": "s’informer. Ej. : Me informo por internet."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "¿Cómo se dice « les fausses informations » en español?",
+   "choix": [
+    "las notas de prensa",
+    "las noticias falsas",
+    "las noticias antiguas",
+    "las cadenas falsas"
+   ],
+   "bonne": 1,
+   "indice": "On les appelle aussi bulos.",
+   "explication": "Falso = faux ; noticia = information.",
+   "notion": "Information",
+   "retours": [
+    "Non : une nota de prensa est un communiqué de presse.",
+    "",
+    "Non : antiguas veut dire anciennes.",
+    "Non : une cadena est une chaîne, pas une information."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "« El titular » de un periódico es…",
+   "choix": [
+    "le propriétaire du journal",
+    "le directeur de la rédaction",
+    "la photo de la une",
+    "le gros titre"
+   ],
+   "bonne": 3,
+   "indice": "Ce sont les premiers mots que l’on lit.",
+   "explication": "El titular = le titre principal ; aussi « le titulaire ».",
+   "notion": "Presse",
+   "retours": [
+    "Non : le propriétaire se dit « el propietario ».",
+    "Non : le directeur se dit « el director ».",
+    "Non : photo = foto.",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "Un « periodista » es una persona que…",
+   "choix": [
+    "vend des journaux seulement",
+    "livre le courrier",
+    "écrit ou présente des informations",
+    "répare des radios"
+   ],
+   "bonne": 2,
+   "indice": "Il travaille pour un média.",
+   "explication": "Periodista = journaliste.",
+   "notion": "Presse",
+   "retours": [
+    "Non : le vendeur se dit « vendedor de periódicos ».",
+    "Non : courrier = cartero.",
+    "",
+    "Non : cela se dit « técnico »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "« La audiencia » de un programa es…",
+   "choix": [
+    "la salle du tribunal",
+    "la durée de l’émission",
+    "le prix de l’émission",
+    "le nombre de personnes qui le regardent"
+   ],
+   "bonne": 3,
+   "indice": "On mesure ce chiffre en télévision.",
+   "explication": "Audiencia = audience.",
+   "notion": "Médias",
+   "retours": [
+    "Non : ce sens existe aussi, mais ici on parle de média.",
+    "Non : durée se dit « duración ».",
+    "Non : prix = precio.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "¿Qué es « el telediario »?",
+   "choix": [
+    "le journal papier",
+    "la publicité",
+    "le journal télévisé",
+    "la météo seulement"
+   ],
+   "bonne": 2,
+   "indice": "Tele + diario.",
+   "explication": "El telediario informe chaque jour.",
+   "notion": "Télévision",
+   "retours": [
+    "Non : journal papier = periódico.",
+    "Non : publicité = anuncio, publicidad.",
+    "",
+    "Non : météo = el tiempo."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "« Suscribirse » significa…",
+   "choix": [
+    "s’abonner",
+    "se désabonner",
+    "s’inscrire à l’école",
+    "souscrire un prêt seulement"
+   ],
+   "bonne": 0,
+   "indice": "Pour recevoir les contenus.",
+   "explication": "Suscribirse a una revista.",
+   "notion": "Abonnement",
+   "retours": [
+    "",
+    "Non : se désabonner se dit « darse de baja ».",
+    "Non : à l’école on dit « matricularse ».",
+    "Non : le verbe est plus général."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "Un « bulo » es…",
+   "choix": [
+    "une fausse rumeur",
+    "un taureau",
+    "un bureau",
+    "un ballon"
+   ],
+   "bonne": 0,
+   "indice": "Il circule beaucoup sur les réseaux.",
+   "explication": "Bulo = rumeur, fake news.",
+   "notion": "Information",
+   "retours": [
+    "",
+    "Non : taureau se dit « toro ».",
+    "Non : bureau = oficina.",
+    "Non : ballon = balón."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "« El locutor » trabaja en…",
+   "choix": [
+    "la radio",
+    "una farmacia",
+    "un hotel",
+    "un banco"
+   ],
+   "bonne": 0,
+   "indice": "Il parle au micro.",
+   "explication": "Locutor = présentateur.",
+   "notion": "Radio",
+   "retours": [
+    "",
+    "Non : un pharmacien se dit « farmacéutico ».",
+    "Non : un réceptionniste se dit « recepcionista ».",
+    "Non : un employé se dit « empleado de banco »."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "Para comprobar si una noticia es verdadera, hay que verificar…",
+   "choix": [
+    "la fuente",
+    "el color",
+    "el precio",
+    "el tamaño de la letra"
+   ],
+   "bonne": 0,
+   "indice": "D’où vient l’information ?",
+   "explication": "La fuente = la source.",
+   "notion": "Vérification",
+   "retours": [
+    "",
+    "Non : color n’a rien à voir.",
+    "Non : le prix ne prouve pas la vérité.",
+    "Non : la taille ne dit rien de la fiabilité."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "La « publicidad » sirve para…",
+   "choix": [
+    "informer sur la météo",
+    "corriger un texte",
+    "promouvoir un produit",
+    "fermer un journal"
+   ],
+   "bonne": 2,
+   "indice": "Elle veut te faire acheter.",
+   "explication": "Publicidad = publicité.",
+   "notion": "Publicité",
+   "retours": [
+    "Non : cela se fait dans « el tiempo ».",
+    "Non : cela se dit « corregir ».",
+    "",
+    "Non : sans rapport."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "« Informarse » significa…",
+   "choix": [
+    "se former",
+    "se déformer",
+    "se renseigner par la police",
+    "s’informer"
+   ],
+   "bonne": 3,
+   "indice": "Chercher de l’information.",
+   "explication": "Me informo = je m’informe.",
+   "notion": "Information",
+   "retours": [
+    "Non : se former se dit « formarse ».",
+    "Non : déformer = deformar.",
+    "Non : sens trop précis et erroné.",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "« Un influencer » es una persona…",
+   "choix": [
+    "qui souffre d’une grippe",
+    "qui travaille à la mairie",
+    "qui a de l’influence sur les réseaux",
+    "qui vend des journaux"
+   ],
+   "bonne": 2,
+   "indice": "Mot anglais utilisé tel quel.",
+   "explication": "Los influencers promocionan productos.",
+   "notion": "Réseaux",
+   "retours": [
+    "Non : grippe = gripe.",
+    "Non : mairie = ayuntamiento.",
+    "",
+    "Non : cela se dit « vendedor de periódicos »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "« La libertad de prensa » significa que los medios pueden…",
+   "choix": [
+    "publier des mensonges légalement",
+    "être gratuits",
+    "fermer le soir",
+    "informer sans censure"
+   ],
+   "bonne": 3,
+   "indice": "Sans pression de l’État.",
+   "explication": "Libertad = liberté.",
+   "notion": "Droits",
+   "retours": [
+    "Non : la liberté ne justifie pas la diffamation.",
+    "Non : gratuit = gratuito.",
+    "Non : sans rapport.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "¿Qué es « una entrevista »?",
+   "choix": [
+    "une entrée",
+    "un entretien ou une interview",
+    "une rencontre sportive",
+    "une vue"
+   ],
+   "bonne": 1,
+   "indice": "Questions et réponses.",
+   "explication": "Una entrevista de trabajo ou de periodista.",
+   "notion": "Médias",
+   "retours": [
+    "Non : entrée se dit « entrada ».",
+    "",
+    "Non : cela se dit « partido » ou « encuentro ».",
+    "Non : vue se dit « vista »."
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« El periódico » es un medio de comunicación impreso o digital.",
+   "vrai": true,
+   "explication": "Oui : journal."
+  },
+  {
+   "id": "v2",
+   "texte": "« Un bulo » es una información verificada.",
+   "vrai": false,
+   "explication": "Non : un bulo est une rumeur, une fausse information."
+  },
+  {
+   "id": "v3",
+   "texte": "« El telediario » informa en televisión.",
+   "vrai": true,
+   "explication": "Oui : journal télévisé."
+  },
+  {
+   "id": "v4",
+   "texte": "« La publicidad » no tiene ningún objetivo comercial.",
+   "vrai": false,
+   "explication": "Non : elle vise à vendre."
+  },
+  {
+   "id": "v5",
+   "texte": "« Un titular » es el título principal de un artículo.",
+   "vrai": true,
+   "explication": "Oui : gros titre."
+  },
+  {
+   "id": "v6",
+   "texte": "« La fuente » es el origen de una información.",
+   "vrai": true,
+   "explication": "Oui : source."
+  },
+  {
+   "id": "v7",
+   "texte": "« Un locutor » trabaja siempre en la prensa escrita.",
+   "vrai": false,
+   "explication": "Non : il travaille à la radio ou à la télé."
+  },
+  {
+   "id": "v8",
+   "texte": "« Suscribirse » es darse de baja de un servicio.",
+   "vrai": false,
+   "explication": "Non : suscribirse = s’abonner."
+  },
+  {
+   "id": "v9",
+   "texte": "« La audiencia » es el público que sigue un programa.",
+   "vrai": true,
+   "explication": "Oui : audience."
+  },
+  {
+   "id": "v10",
+   "texte": "« Los medios de comunicación » son solo las redes sociales.",
+   "vrai": false,
+   "explication": "Non : presse, radio, télé et internet."
+  },
+  {
+   "id": "v11",
+   "texte": "« Un reportaje » es un trabajo periodístico en profundidad.",
+   "vrai": true,
+   "explication": "Oui : reportage."
+  },
+  {
+   "id": "v12",
+   "texte": "« La libertad de prensa » es un derecho en las democracias.",
+   "vrai": true,
+   "explication": "Oui : liberté d’informer."
+  },
+  {
+   "id": "v13",
+   "texte": "« Informarse » es dejar de leer noticias.",
+   "vrai": false,
+   "explication": "Non : s’informer, c’est chercher des informations."
+  },
+  {
+   "id": "v14",
+   "texte": "« Un influencer » tiene muchos seguidores en las redes sociales.",
+   "vrai": true,
+   "explication": "Oui : influenceur."
+  },
+  {
+   "id": "v15",
+   "texte": "« Una noticia falsa » dice siempre la verdad.",
+   "vrai": false,
+   "explication": "Non : elle est trompeuse."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Quel média ?",
+   "consigne": "Range chaque élément dans le bon média.",
+   "categories": [
+    {
+     "id": "pr",
+     "libelle": "Presse écrite"
+    },
+    {
+     "id": "tv",
+     "libelle": "Télévision"
+    },
+    {
+     "id": "ra",
+     "libelle": "Radio"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "el titular",
+     "categorie": "pr"
+    },
+    {
+     "id": "e2",
+     "texte": "la portada",
+     "categorie": "pr"
+    },
+    {
+     "id": "e3",
+     "texte": "el artículo",
+     "categorie": "pr"
+    },
+    {
+     "id": "e4",
+     "texte": "el telediario",
+     "categorie": "tv"
+    },
+    {
+     "id": "e5",
+     "texte": "la cadena",
+     "categorie": "tv"
+    },
+    {
+     "id": "e6",
+     "texte": "el presentador",
+     "categorie": "tv"
+    },
+    {
+     "id": "e7",
+     "texte": "el locutor",
+     "categorie": "ra"
+    },
+    {
+     "id": "e8",
+     "texte": "la emisora",
+     "categorie": "ra"
+    },
+    {
+     "id": "e9",
+     "texte": "la tertulia radiofónica",
+     "categorie": "ra"
+    }
+   ],
+   "explication": "Titre, une et article = presse ; JT, chaîne et présentateur = télé ; locuteur, station et débat radiophonique = radio."
+  },
+  {
+   "id": "c2",
+   "titre": "Fiable ou douteux ?",
+   "consigne": "Range chaque indice : est-ce un signe d’information fiable ou douteuse ?",
+   "categories": [
+    {
+     "id": "fi",
+     "libelle": "Plutôt fiable"
+    },
+    {
+     "id": "du",
+     "libelle": "Plutôt douteux"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "tiene varias fuentes",
+     "categorie": "fi"
+    },
+    {
+     "id": "e2",
+     "texte": "cita a expertos",
+     "categorie": "fi"
+    },
+    {
+     "id": "e3",
+     "texte": "está firmado por un periodista",
+     "categorie": "fi"
+    },
+    {
+     "id": "e4",
+     "texte": "aparece en un medio reconocido",
+     "categorie": "fi"
+    },
+    {
+     "id": "e5",
+     "texte": "no tiene autor",
+     "categorie": "du"
+    },
+    {
+     "id": "e6",
+     "texte": "usa muchas mayúsculas y exclamaciones",
+     "categorie": "du"
+    },
+    {
+     "id": "e7",
+     "texte": "promete algo increíble",
+     "categorie": "du"
+    },
+    {
+     "id": "e8",
+     "texte": "se comparte sin fuente",
+     "categorie": "du"
+    }
+   ],
+   "explication": "Des sources claires, des experts et une signature rassurent ; l’anonymat et le sensationnalisme alertent."
+  }
+ ]
+}
