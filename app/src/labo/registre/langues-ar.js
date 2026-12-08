@@ -29,4 +29,10 @@ export default [
   exo('environnement', 'vocabulaire de l’environnement et du climat', '🌍', 'Paysages, pollution, énergies et météo en arabe, avec voyelles.', 'Vocabulaire · environnement et climat', () => import('../data/lng-ar-environnement.json')),
   exo('ville-voyages', 'vocabulaire de la ville et des voyages', '🧳', 'Ville, transports, voyage, directions et commerces en arabe.', 'Vocabulaire · ville et voyages', () => import('../data/lng-ar-ville-voyages.json')),
   exo('quotidien-famille', 'vocabulaire du quotidien et de la famille', '🏠', 'Famille, maison, nourriture, temps et vêtements en arabe.', 'Vocabulaire · quotidien et famille', () => import('../data/lng-ar-quotidien-famille.json')),
+  exo('alphabet', 'l’alphabet et les lettres', '🔤', 'Lettres, formes, voyelles courtes et longues, signes : flashcards, QCM, vrai/faux, classements.', 'Alphabet et écriture', () => import('../data/lng-ar-alphabet.json')),
+  exo('articles', 'l’article ال et les lettres solaires et lunaires', '☀️', 'Article défini, lettres solaires et lunaires, indéfini et tanwīn.', 'Grammaire · l’article', () => import('../data/lng-ar-articles.json')),
+  exo('phrases', 'la phrase nominale, la phrase verbale et les questions', '🗣️', 'Phrase nominale et verbale, ordre des mots, mots interrogatifs.', 'Grammaire · la phrase', () => import('../data/lng-ar-phrases.json')),
+  exo('pluriels', 'pluriels sains et brisés, duel', '📚', 'Pluriel masculin et féminin sain, pluriel brisé, duel et accord.', 'Grammaire · pluriels et duel', () => import('../data/lng-ar-pluriels.json')),
+  exo('genre-accord', 'genre et accord du nom et de l’adjectif', '⚖️', 'Masculin, féminin, couleurs, démonstratifs et accord de l’adjectif.', 'Grammaire · genre et accord', () => import('../data/lng-ar-genre-accord.json')),
+  exo('verbes', 'accompli et inaccompli : conjuguer les verbes', '⏳', 'Accompli, inaccompli, futur, racines et impératif.', 'Grammaire · le verbe', () => import('../data/lng-ar-verbes.json')),
 ]

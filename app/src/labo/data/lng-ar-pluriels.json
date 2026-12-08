@@ -1,0 +1,583 @@
+{
+  "id": "lng-ar-pluriels",
+  "titre": "Pluriels sains et brisés, duel",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment forme-t-on le pluriel masculin sain ?",
+      "verso": "On ajoute ـُونَ (nominatif) ou ـِينَ (génitif, accusatif) : مُعَلِّم → مُعَلِّمُونَ (enseignants)."
+    },
+    {
+      "id": "f2",
+      "recto": "Comment forme-t-on le pluriel féminin sain ?",
+      "verso": "On remplace ة par ـَات : طَالِبَة → طَالِبَات (étudiantes), شَرِكَة → شَرِكَات (sociétés)."
+    },
+    {
+      "id": "f3",
+      "recto": "Qu’est-ce qu’un pluriel brisé ?",
+      "verso": "Un pluriel où le mot change de forme interne, sans suffixe : كِتَاب → كُتُب (livres), رَجُل → رِجَال (hommes)."
+    },
+    {
+      "id": "f4",
+      "recto": "Comment forme-t-on le duel ?",
+      "verso": "On ajoute ـَانِ (nominatif) ou ـَيْنِ : كِتَاب → كِتَابَانِ (deux livres), طَالِبَة → طَالِبَتَانِ."
+    },
+    {
+      "id": "f5",
+      "recto": "Quel est le pluriel de بَيْت (maison) ?",
+      "verso": "بُيُوت (buyūt), un pluriel brisé."
+    },
+    {
+      "id": "f6",
+      "recto": "Quel est le pluriel de مَدِينَة (ville) ?",
+      "verso": "مُدُن (mudun), un pluriel brisé."
+    },
+    {
+      "id": "f7",
+      "recto": "Quel est le pluriel de وَلَد (garçon) ?",
+      "verso": "أَوْلَاد (awlād), un pluriel brisé."
+    },
+    {
+      "id": "f8",
+      "recto": "Quel est le pluriel de صَدِيق (ami) ?",
+      "verso": "أَصْدِقَاء (aṣdiqāʾ), un pluriel brisé."
+    },
+    {
+      "id": "f9",
+      "recto": "Quel est le pluriel de مُوَظَّف (employé) ?",
+      "verso": "مُوَظَّفُونَ (muwaẓẓafūna), pluriel masculin sain."
+    },
+    {
+      "id": "f10",
+      "recto": "Quel est le pluriel de سَيَّارَة (voiture) ?",
+      "verso": "سَيَّارَات (sayyārāt), pluriel féminin sain."
+    },
+    {
+      "id": "f11",
+      "recto": "Quel est le pluriel de يَوْم (jour) ?",
+      "verso": "أَيَّام (ayyām), un pluriel brisé."
+    },
+    {
+      "id": "f12",
+      "recto": "Quel est le pluriel de مَدْرَسَة (école) ?",
+      "verso": "مَدَارِس (madāris), un pluriel brisé."
+    },
+    {
+      "id": "f13",
+      "recto": "Comment accorde-t-on l’adjectif d’un pluriel non humain ?",
+      "verso": "L’adjectif se met au féminin singulier : كُتُبٌ جَدِيدَةٌ (des livres nouveaux), سَيَّارَاتٌ كَبِيرَةٌ."
+    },
+    {
+      "id": "f14",
+      "recto": "Comment accorde-t-on l’adjectif d’un pluriel de personnes ?",
+      "verso": "Il se met aussi au pluriel : مُوَظَّفُونَ جُدُدٌ ou مُوَظَّفُونَ مُجْتَهِدُونَ."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quel est le pluriel de كِتَاب (livre) ?",
+      "choix": [
+        "كِتَابُونَ",
+        "كُتُب (pluriel brisé)",
+        "كِتَابَات",
+        "كِتَابَانِ"
+      ],
+      "bonne": 1,
+      "indice": "C’est un pluriel brisé.",
+      "explication": "Le pluriel de كِتَاب est كُتُب.",
+      "retours": [
+        "Non : ـُونَ sert pour des personnes de sexe masculin.",
+        "",
+        "Non : كِتَابَات existe comme autre mot (écrits), ce n’est pas le pluriel usuel de « livre ».",
+        "Non : c’est le duel, « deux livres »."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q2",
+      "question": "Quel est le pluriel de مُعَلِّم (enseignant) au nominatif ?",
+      "choix": [
+        "مُعَلِّمَات",
+        "مُعَلِّمَانِ",
+        "مُعَلِّمُونَ",
+        "مَعَالِم"
+      ],
+      "bonne": 2,
+      "indice": "Pour des hommes, on ajoute ـُونَ.",
+      "explication": "مُعَلِّم → مُعَلِّمُونَ.",
+      "retours": [
+        "Non : c’est le pluriel féminin, « enseignantes ».",
+        "Non : c’est le duel, « deux enseignants ».",
+        "",
+        "Non : مَعَالِم est le pluriel de مَعْلَم (point de repère), un autre mot."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q3",
+      "question": "Quel est le pluriel de طَالِبَة (étudiante) ?",
+      "choix": [
+        "طُلَّاب",
+        "طَالِبَات (féminin sain)",
+        "طَالِبُونَ",
+        "طَالِبَتَانِ"
+      ],
+      "bonne": 1,
+      "indice": "On remplace ة par ـَات.",
+      "explication": "طَالِبَة → طَالِبَات.",
+      "retours": [
+        "Non : طُلَّاب est le pluriel de طَالِب (étudiants, masculin).",
+        "",
+        "Non : ـُونَ est un pluriel masculin.",
+        "Non : c’est le duel, « deux étudiantes »."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q4",
+      "question": "Quel mot est un pluriel brisé ?",
+      "choix": [
+        "مُهَنْدِسُونَ",
+        "رِجَال",
+        "مُوَظَّفَات",
+        "سَيَّارَتَانِ"
+      ],
+      "bonne": 1,
+      "indice": "Le mot change de forme, il ne reçoit pas de suffixe.",
+      "explication": "رِجَال, pluriel de رَجُل, est brisé.",
+      "retours": [
+        "Non : c’est un pluriel masculin sain.",
+        "",
+        "Non : c’est un pluriel féminin sain.",
+        "Non : c’est un duel."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q5",
+      "question": "Quel est le duel de كِتَاب ?",
+      "choix": [
+        "كُتُبٌ",
+        "كِتَابُونَ",
+        "كِتَابَةٌ",
+        "كِتَابَانِ"
+      ],
+      "bonne": 3,
+      "indice": "Le duel se termine par ـَانِ.",
+      "explication": "Duel : كِتَابَانِ, « deux livres ».",
+      "retours": [
+        "Non : c’est le pluriel, pas le duel.",
+        "Non : ـُونَ est un pluriel masculin sain.",
+        "Non : كِتَابَة veut dire « écriture ».",
+        ""
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q6",
+      "question": "Quel est le pluriel de سَيَّارَة ?",
+      "choix": [
+        "سَيَّارُونَ",
+        "سَيَّارَتَانِ",
+        "سَيَّارَات (féminin sain)",
+        "سَيَّارِينَ"
+      ],
+      "bonne": 2,
+      "indice": "Mot féminin : pluriel en ـَات.",
+      "explication": "سَيَّارَة → سَيَّارَات.",
+      "retours": [
+        "Non : ـُونَ est réservé aux personnes masculines.",
+        "Non : c’est le duel.",
+        "",
+        "Non : ـِينَ est un pluriel masculin de personnes."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q7",
+      "question": "Quel est le pluriel de بَيْت ?",
+      "choix": [
+        "بَيْتُونَ",
+        "بَيْتَانِ",
+        "بَيْتَةٌ",
+        "بُيُوت"
+      ],
+      "bonne": 3,
+      "indice": "C’est un pluriel brisé.",
+      "explication": "بَيْت → بُيُوت.",
+      "retours": [
+        "Non : ـُونَ ne convient pas à une chose.",
+        "Non : c’est le duel.",
+        "Non : ce mot n’existe pas.",
+        ""
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « les nouveaux livres » ?",
+      "choix": [
+        "الكُتُبُ الجَدِيدُونَ",
+        "الكِتَابُ الجَدِيدَةُ",
+        "الكُتُبُ الجَدِيدَانِ",
+        "الكُتُبُ الجَدِيدَةُ"
+      ],
+      "bonne": 3,
+      "indice": "Pluriel non humain : adjectif au féminin singulier.",
+      "explication": "الكُتُبُ (pluriel non humain) + الجَدِيدَةُ (féminin singulier).",
+      "retours": [
+        "Non : ـُونَ est un pluriel de personnes.",
+        "Non : le nom est au singulier masculin, l’adjectif au féminin.",
+        "Non : l’adjectif est au duel, il doit être au féminin singulier.",
+        ""
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q9",
+      "question": "Quel est le pluriel masculin sain de مُوَظَّف au nominatif ?",
+      "choix": [
+        "مُوَظَّفُونَ",
+        "مُوَظَّفِينَ",
+        "مُوَظَّفَات",
+        "مُوَظَّفَانِ"
+      ],
+      "bonne": 0,
+      "indice": "Le nominatif prend ـُونَ.",
+      "explication": "Au nominatif, ـُونَ : مُوَظَّفُونَ.",
+      "retours": [
+        "",
+        "Non : ـِينَ sert au génitif et à l’accusatif, pas au nominatif.",
+        "Non : c’est le féminin.",
+        "Non : c’est le duel."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q10",
+      "question": "Quel est le pluriel de يَوْم (jour) ?",
+      "choix": [
+        "أَيَّام",
+        "يَوْمَات",
+        "يَوْمُونَ",
+        "يَوْمَانِ"
+      ],
+      "bonne": 0,
+      "indice": "C’est un pluriel brisé.",
+      "explication": "يَوْم → أَيَّام.",
+      "retours": [
+        "",
+        "Non : ce n’est pas la forme usuelle.",
+        "Non : ـُونَ est réservé aux personnes.",
+        "Non : c’est le duel, « deux jours »."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q11",
+      "question": "Quel est le pluriel de صَدِيق (ami) ?",
+      "choix": [
+        "أَصْدِقَاء",
+        "صَدِيقَات",
+        "صَدِيقَانِ",
+        "صَدِيقَتَانِ"
+      ],
+      "bonne": 0,
+      "indice": "C’est un pluriel brisé en أَفْعِلَاء.",
+      "explication": "صَدِيق → أَصْدِقَاء.",
+      "retours": [
+        "",
+        "Non : c’est le féminin, « amies ».",
+        "Non : c’est le duel.",
+        "Non : c’est le duel féminin."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q12",
+      "question": "Quel mot est au duel ?",
+      "choix": [
+        "طَالِبَتَانِ",
+        "طَالِبَات",
+        "طُلَّاب",
+        "طَالِبُونَ"
+      ],
+      "bonne": 0,
+      "indice": "Le duel se termine par ـَانِ ou ـَيْنِ.",
+      "explication": "طَالِبَتَانِ = deux étudiantes.",
+      "retours": [
+        "",
+        "Non : c’est un pluriel féminin sain.",
+        "Non : c’est un pluriel brisé.",
+        "Non : c’est un pluriel masculin sain."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q13",
+      "question": "Quel est le pluriel de مَدِينَة (ville) ?",
+      "choix": [
+        "مَدِينُونَ",
+        "مَدِينَتَانِ",
+        "مُدُن",
+        "مَدِينَاتٌ"
+      ],
+      "bonne": 2,
+      "indice": "C’est un pluriel brisé.",
+      "explication": "مَدِينَة → مُدُن.",
+      "retours": [
+        "Non : ـُونَ est un pluriel masculin de personnes.",
+        "Non : c’est le duel.",
+        "",
+        "Non : le pluriel usuel est brisé."
+      ],
+      "notion": "Pluriels"
+    },
+    {
+      "id": "q14",
+      "question": "Avec un pluriel non humain comme كُتُب, l’adjectif se met…",
+      "choix": [
+        "au masculin pluriel",
+        "au féminin singulier",
+        "au duel",
+        "au féminin pluriel, toujours"
+      ],
+      "bonne": 1,
+      "indice": "Pense à كُتُبٌ جَدِيدَةٌ.",
+      "explication": "Pluriel non humain : adjectif féminin singulier.",
+      "retours": [
+        "Non : c’est réservé aux personnes.",
+        "",
+        "Non : le duel ne concerne que deux éléments.",
+        "Non : la règle usuelle est le féminin singulier."
+      ],
+      "notion": "Pluriels"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le pluriel de مُعَلِّم est مُعَلِّمُونَ.",
+      "vrai": true,
+      "explication": "Oui : pluriel masculin sain."
+    },
+    {
+      "id": "v2",
+      "texte": "Le pluriel de كِتَاب est كِتَابُونَ.",
+      "vrai": false,
+      "explication": "Faux : c’est كُتُب, un pluriel brisé."
+    },
+    {
+      "id": "v3",
+      "texte": "Le pluriel de طَالِبَة est طَالِبَات.",
+      "vrai": true,
+      "explication": "Oui : ة est remplacé par ـَات."
+    },
+    {
+      "id": "v4",
+      "texte": "Le pluriel féminin sain se termine par ـُونَ.",
+      "vrai": false,
+      "explication": "Faux : il se termine par ـَات ; ـُونَ est le masculin."
+    },
+    {
+      "id": "v5",
+      "texte": "Les pluriels brisés changent la forme interne du mot : رَجُل → رِجَال.",
+      "vrai": true,
+      "explication": "Oui : رَجُل devient رِجَال."
+    },
+    {
+      "id": "v6",
+      "texte": "Le duel désigne trois personnes ou plus.",
+      "vrai": false,
+      "explication": "Faux : le duel désigne deux éléments exactement."
+    },
+    {
+      "id": "v7",
+      "texte": "Le duel de كِتَاب est كِتَابَانِ.",
+      "vrai": true,
+      "explication": "Oui : on ajoute ـَانِ."
+    },
+    {
+      "id": "v8",
+      "texte": "Le pluriel de مُوَظَّف est مُوَظَّفَات.",
+      "vrai": false,
+      "explication": "Faux : مُوَظَّفَات est le féminin ; le masculin est مُوَظَّفُونَ."
+    },
+    {
+      "id": "v9",
+      "texte": "Le pluriel de مَدْرَسَة est مَدَارِس.",
+      "vrai": true,
+      "explication": "Oui : c’est un pluriel brisé."
+    },
+    {
+      "id": "v10",
+      "texte": "Le pluriel de يَوْم est يَوْمَات.",
+      "vrai": false,
+      "explication": "Faux : le pluriel est أَيَّام."
+    },
+    {
+      "id": "v11",
+      "texte": "Le pluriel de بَيْت est بُيُوت.",
+      "vrai": true,
+      "explication": "Oui : pluriel brisé de بَيْت."
+    },
+    {
+      "id": "v12",
+      "texte": "Le pluriel de رَجُل est رَجُلُونَ.",
+      "vrai": false,
+      "explication": "Faux : le pluriel est رِجَال."
+    },
+    {
+      "id": "v13",
+      "texte": "Après un pluriel non humain, l’adjectif est au féminin singulier : كُتُبٌ جَدِيدَةٌ.",
+      "vrai": true,
+      "explication": "Oui : c’est la règle usuelle de l’accord."
+    },
+    {
+      "id": "v14",
+      "texte": "Le pluriel masculin sain peut s’employer pour des choses : سَيَّارُونَ.",
+      "vrai": false,
+      "explication": "Faux : ـُونَ est réservé aux personnes masculines."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Sain masculin, sain féminin ou brisé",
+      "consigne": "Range chaque pluriel selon son type.",
+      "categories": [
+        {
+          "id": "sm",
+          "libelle": "Pluriel masculin sain"
+        },
+        {
+          "id": "sf",
+          "libelle": "Pluriel féminin sain"
+        },
+        {
+          "id": "br",
+          "libelle": "Pluriel brisé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "مُوَظَّفُونَ",
+          "categorie": "sm"
+        },
+        {
+          "id": "e2",
+          "texte": "مُهَنْدِسُونَ",
+          "categorie": "sm"
+        },
+        {
+          "id": "e3",
+          "texte": "مُعَلِّمُونَ",
+          "categorie": "sm"
+        },
+        {
+          "id": "e4",
+          "texte": "طَالِبَات",
+          "categorie": "sf"
+        },
+        {
+          "id": "e5",
+          "texte": "شَرِكَات",
+          "categorie": "sf"
+        },
+        {
+          "id": "e6",
+          "texte": "سَيَّارَات",
+          "categorie": "sf"
+        },
+        {
+          "id": "e7",
+          "texte": "كُتُب",
+          "categorie": "br"
+        },
+        {
+          "id": "e8",
+          "texte": "رِجَال",
+          "categorie": "br"
+        },
+        {
+          "id": "e9",
+          "texte": "بُيُوت",
+          "categorie": "br"
+        },
+        {
+          "id": "e10",
+          "texte": "أَيَّام",
+          "categorie": "br"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Singulier, duel ou pluriel",
+      "consigne": "Range chaque mot selon son nombre.",
+      "categories": [
+        {
+          "id": "sg",
+          "libelle": "Singulier"
+        },
+        {
+          "id": "du",
+          "libelle": "Duel"
+        },
+        {
+          "id": "pl",
+          "libelle": "Pluriel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "كِتَابٌ",
+          "categorie": "sg"
+        },
+        {
+          "id": "e2",
+          "texte": "طَالِبَةٌ",
+          "categorie": "sg"
+        },
+        {
+          "id": "e3",
+          "texte": "شَرِكَةٌ",
+          "categorie": "sg"
+        },
+        {
+          "id": "e4",
+          "texte": "بَيْتَانِ",
+          "categorie": "du"
+        },
+        {
+          "id": "e5",
+          "texte": "وَلَدَانِ",
+          "categorie": "du"
+        },
+        {
+          "id": "e6",
+          "texte": "سَيَّارَتَانِ",
+          "categorie": "du"
+        },
+        {
+          "id": "e7",
+          "texte": "مُدُنٌ",
+          "categorie": "pl"
+        },
+        {
+          "id": "e8",
+          "texte": "أَصْدِقَاءُ",
+          "categorie": "pl"
+        },
+        {
+          "id": "e9",
+          "texte": "مُعَلِّمُونَ",
+          "categorie": "pl"
+        }
+      ]
+    }
+  ]
+}

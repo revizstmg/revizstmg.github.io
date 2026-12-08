@@ -1,0 +1,562 @@
+{
+  "id": "lng-ar-genre-accord",
+  "titre": "Genre et accord du nom et de l’adjectif",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment forme-t-on le féminin d’un nom ou d’un adjectif ?",
+      "verso": "En général en ajoutant ة au masculin : طَالِب → طَالِبَة (étudiante), كَبِير → كَبِيرَة (grande)."
+    },
+    {
+      "id": "f2",
+      "recto": "Comment l’adjectif s’accorde-t-il avec le nom ?",
+      "verso": "En genre, en nombre et en défini : الطَّالِبَةُ الجَدِيدَةُ (la nouvelle étudiante)."
+    },
+    {
+      "id": "f3",
+      "recto": "Citez des noms féminins qui ne finissent pas par ة.",
+      "verso": "أُمّ (mère), شَمْس (soleil), يَد (main), عَيْن (œil), أَرْض (terre) sont féminins."
+    },
+    {
+      "id": "f4",
+      "recto": "Citez un nom masculin qui finit par ة.",
+      "verso": "خَلِيفَة (calife) et أُسَامَة (Oussama, prénom) sont masculins malgré la ة finale."
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on « ceci » au masculin et au féminin ?",
+      "verso": "هَذَا (hādhā) pour un masculin : هَذَا كِتَابٌ. هَذِهِ (hādhihi) pour un féminin : هَذِهِ سَيَّارَةٌ."
+    },
+    {
+      "id": "f6",
+      "recto": "Comment dit-on « il » et « elle » ?",
+      "verso": "هُوَ (huwa) pour « il » et هِيَ (hiya) pour « elle »."
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « grand » et « grande » ?",
+      "verso": "كَبِير (kabīr) au masculin, كَبِيرَة (kabīra) au féminin."
+    },
+    {
+      "id": "f8",
+      "recto": "Quel est le féminin de أَحْمَر (rouge) ?",
+      "verso": "حَمْرَاء (ḥamrāʾ). Les couleurs ont un féminin en فَعْلَاء."
+    },
+    {
+      "id": "f9",
+      "recto": "Quel est le féminin de أَبْيَض (blanc) ?",
+      "verso": "بَيْضَاء (bayḍāʾ)."
+    },
+    {
+      "id": "f10",
+      "recto": "Quel est le féminin de أَزْرَق (bleu) ?",
+      "verso": "زَرْقَاء (zarqāʾ)."
+    },
+    {
+      "id": "f11",
+      "recto": "Quel est le féminin de مُدِير (directeur) ?",
+      "verso": "مُدِيرَة (mudīra, directrice)."
+    },
+    {
+      "id": "f12",
+      "recto": "Quel est le féminin de طَبِيب (médecin) ?",
+      "verso": "طَبِيبَة (ṭabība, femme médecin)."
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « La directrice est contente » ?",
+      "verso": "المُدِيرَةُ سَعِيدَةٌ (al-mudīratu saʿīdatun) : le nom et l’adjectif sont au féminin."
+    },
+    {
+      "id": "f14",
+      "recto": "Comment dit-on « Le directeur est content » ?",
+      "verso": "المُدِيرُ سَعِيدٌ (al-mudīru saʿīdun) : nom et adjectif au masculin."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quel est le féminin de مُدِير (directeur) ?",
+      "choix": [
+        "مُدِيرُونَ",
+        "مُدِيرَة (avec ة)",
+        "مُدِيرَانِ",
+        "إِدَارَة"
+      ],
+      "bonne": 1,
+      "indice": "On ajoute ة.",
+      "explication": "مُدِير → مُدِيرَة.",
+      "retours": [
+        "Non : c’est le pluriel masculin, « directeurs ».",
+        "",
+        "Non : c’est le duel masculin, « deux directeurs ».",
+        "Non : إِدَارَة veut dire « administration »."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q2",
+      "question": "Complète : هَذِهِ سَيَّارَةٌ ........ (cette voiture est nouvelle).",
+      "choix": [
+        "جَدِيدَانِ",
+        "جُدُدٌ",
+        "جَدِيدَةٌ",
+        "أَجَدُّ"
+      ],
+      "bonne": 2,
+      "indice": "L’adjectif suit le genre du nom.",
+      "explication": "سَيَّارَة est féminin : جَدِيدَة.",
+      "retours": [
+        "Non : c’est un duel masculin, il y a une seule voiture.",
+        "Non : c’est un pluriel, il y a une seule voiture.",
+        "",
+        "Non : c’est un comparatif, « plus nouveau »."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q3",
+      "question": "Quel démonstratif convient à مَدْرَسَة (école) ?",
+      "choix": [
+        "هَذَا",
+        "هَذِهِ (féminin)",
+        "هَؤُلَاءِ",
+        "هُوَ"
+      ],
+      "bonne": 1,
+      "indice": "مَدْرَسَة finit par ة.",
+      "explication": "مَدْرَسَة est féminin : هَذِهِ مَدْرَسَةٌ.",
+      "retours": [
+        "Non : هَذَا s’emploie avec un masculin.",
+        "",
+        "Non : c’est le démonstratif des pluriels de personnes.",
+        "Non : هُوَ est le pronom « il », pas un démonstratif."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q4",
+      "question": "Quel est le féminin de أَزْرَق (bleu) ?",
+      "choix": [
+        "أَزْرَقَة",
+        "زَرْقَاء",
+        "زَرْقَان",
+        "أَزْرَقَات"
+      ],
+      "bonne": 1,
+      "indice": "Les couleurs font فَعْلَاء.",
+      "explication": "أَزْرَق → زَرْقَاء.",
+      "retours": [
+        "Non : les couleurs ne reçoivent pas simplement ة.",
+        "",
+        "Non : ce n’est pas une forme féminine.",
+        "Non : ـَات est un pluriel féminin."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q5",
+      "question": "Quelle expression est correcte (« la nouvelle étudiante ») ?",
+      "choix": [
+        "الطَّالِبَةُ الجَدِيدَانِ",
+        "طَالِبَةٌ جَدِيدَةٌ",
+        "الطَّالِبُ الجَدِيدَةُ",
+        "الطَّالِبَةُ الجَدِيدَةُ"
+      ],
+      "bonne": 3,
+      "indice": "Nom et adjectif s’accordent en tout.",
+      "explication": "Nom défini féminin + adjectif défini féminin.",
+      "retours": [
+        "Non : l’adjectif est au duel, il doit être féminin singulier.",
+        "Non : le groupe est indéfini, « une nouvelle étudiante ».",
+        "Non : le nom est masculin, l’adjectif féminin.",
+        ""
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q6",
+      "question": "Quel nom est masculin malgré la ة finale ?",
+      "choix": [
+        "مَدْرَسَة",
+        "سَيَّارَة",
+        "خَلِيفَة",
+        "طَالِبَة"
+      ],
+      "bonne": 2,
+      "indice": "C’est un titre historique.",
+      "explication": "خَلِيفَة (calife) est masculin.",
+      "retours": [
+        "Non : مَدْرَسَة est féminin (école).",
+        "Non : سَيَّارَة est féminin (voiture).",
+        "",
+        "Non : طَالِبَة est féminin (étudiante)."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q7",
+      "question": "Quel mot est féminin sans avoir de ة ?",
+      "choix": [
+        "قَمَر",
+        "كِتَاب",
+        "رَجُل",
+        "شَمْس"
+      ],
+      "bonne": 3,
+      "indice": "Le soleil est féminin en arabe.",
+      "explication": "شَمْس est un féminin sans ة.",
+      "retours": [
+        "Non : قَمَر (lune) est masculin.",
+        "Non : كِتَاب est masculin.",
+        "Non : رَجُل est masculin.",
+        ""
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q8",
+      "question": "Quel est le féminin de أَحْمَر (rouge) ?",
+      "choix": [
+        "أَحْمَرَة",
+        "حَمْرَان",
+        "حَمْرَات",
+        "حَمْرَاء (couleur)"
+      ],
+      "bonne": 3,
+      "indice": "Même modèle que بَيْضَاء.",
+      "explication": "أَحْمَر → حَمْرَاء.",
+      "retours": [
+        "Non : ce n’est pas la forme des couleurs.",
+        "Non : ce n’est pas une forme féminine.",
+        "Non : ـَات est un pluriel.",
+        ""
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q9",
+      "question": "Traduis « La directrice est contente ».",
+      "choix": [
+        "المُدِيرَةُ سَعِيدَةٌ",
+        "المُدِيرُ سَعِيدَةٌ",
+        "المُدِيرَةُ سَعِيدُونَ",
+        "المُدِيرُونَ سَعِيدَةٌ"
+      ],
+      "bonne": 0,
+      "indice": "Les deux mots sont au féminin.",
+      "explication": "Nom et adjectif au féminin.",
+      "retours": [
+        "",
+        "Non : nom masculin, adjectif féminin.",
+        "Non : l’adjectif est au pluriel masculin.",
+        "Non : le nom est au pluriel masculin."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q10",
+      "question": "Quel est le féminin de طَبِيب ?",
+      "choix": [
+        "طَبِيبَة",
+        "طَبِيبَات",
+        "أَطِبَّاء",
+        "طَبِيبَان"
+      ],
+      "bonne": 0,
+      "indice": "On ajoute ة.",
+      "explication": "طَبِيب → طَبِيبَة.",
+      "retours": [
+        "",
+        "Non : c’est le pluriel féminin, « femmes médecins ».",
+        "Non : c’est le pluriel brisé, « médecins ».",
+        "Non : c’est le duel masculin."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q11",
+      "question": "Complète : الكُتُبُ ........ (les livres sont nouveaux).",
+      "choix": [
+        "جَدِيدَةٌ",
+        "جَدِيدُونَ",
+        "جَدِيدَانِ",
+        "جَدِيدَتَانِ"
+      ],
+      "bonne": 0,
+      "indice": "Pluriel non humain : féminin singulier.",
+      "explication": "كُتُب : adjectif féminin singulier.",
+      "retours": [
+        "",
+        "Non : ـُونَ est un pluriel de personnes.",
+        "Non : c’est un duel masculin.",
+        "Non : c’est un duel féminin."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q12",
+      "question": "Quel pronom signifie « il » ?",
+      "choix": [
+        "هُوَ",
+        "هِيَ",
+        "هُمْ",
+        "أَنْتَ"
+      ],
+      "bonne": 0,
+      "indice": "Le masculin singulier de la 3e personne.",
+      "explication": "هُوَ = il.",
+      "retours": [
+        "",
+        "Non : هِيَ veut dire « elle ».",
+        "Non : هُمْ veut dire « ils ».",
+        "Non : أَنْتَ veut dire « tu » (masculin)."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q13",
+      "question": "Quel mot est masculin ?",
+      "choix": [
+        "مُوَظَّفَة",
+        "طَبِيبَة",
+        "مُهَنْدِس (masculin)",
+        "مُعَلِّمَة"
+      ],
+      "bonne": 2,
+      "indice": "Pas de ة finale.",
+      "explication": "مُهَنْدِس est le masculin.",
+      "retours": [
+        "Non : ce mot est féminin, « employée ».",
+        "Non : ce mot est féminin, « femme médecin ».",
+        "",
+        "Non : ce mot est féminin, « enseignante »."
+      ],
+      "notion": "Genre et accord"
+    },
+    {
+      "id": "q14",
+      "question": "Quel est le féminin de مُوَظَّف (employé) ?",
+      "choix": [
+        "مُوَظَّفَان",
+        "مُوَظَّفَة",
+        "مُوَظَّفُونَ",
+        "وَظِيفَة"
+      ],
+      "bonne": 1,
+      "indice": "On ajoute ة.",
+      "explication": "مُوَظَّف → مُوَظَّفَة.",
+      "retours": [
+        "Non : c’est le duel masculin.",
+        "",
+        "Non : c’est le pluriel masculin.",
+        "Non : وَظِيفَة veut dire « emploi, poste »."
+      ],
+      "notion": "Genre et accord"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Pour former le féminin, on ajoute généralement ة au masculin : طَالِب → طَالِبَة.",
+      "vrai": true,
+      "explication": "Oui : c’est la règle générale."
+    },
+    {
+      "id": "v2",
+      "texte": "L’adjectif ne s’accorde pas avec le nom en arabe.",
+      "vrai": false,
+      "explication": "Faux : il s’accorde en genre, en nombre et en défini."
+    },
+    {
+      "id": "v3",
+      "texte": "شَمْس est un nom féminin, bien qu’il ne finisse pas par ة.",
+      "vrai": true,
+      "explication": "Oui : le soleil est féminin en arabe."
+    },
+    {
+      "id": "v4",
+      "texte": "خَلِيفَة est un nom féminin parce qu’il finit par ة.",
+      "vrai": false,
+      "explication": "Faux : خَلِيفَة (calife) est masculin."
+    },
+    {
+      "id": "v5",
+      "texte": "Le féminin de أَبْيَض est بَيْضَاء.",
+      "vrai": true,
+      "explication": "Oui : les couleurs ont un féminin en فَعْلَاء."
+    },
+    {
+      "id": "v6",
+      "texte": "Le féminin de أَحْمَر est أَحْمَرَة.",
+      "vrai": false,
+      "explication": "Faux : c’est حَمْرَاء."
+    },
+    {
+      "id": "v7",
+      "texte": "On dit هَذِهِ سَيَّارَةٌ جَدِيدَةٌ.",
+      "vrai": true,
+      "explication": "Oui : démonstratif, nom et adjectif au féminin."
+    },
+    {
+      "id": "v8",
+      "texte": "On dit هَذَا سَيَّارَةٌ جَدِيدَةٌ.",
+      "vrai": false,
+      "explication": "Faux : سَيَّارَة est féminin, il faut هَذِهِ."
+    },
+    {
+      "id": "v9",
+      "texte": "هُوَ signifie « il » et هِيَ signifie « elle ».",
+      "vrai": true,
+      "explication": "Oui : ce sont les pronoms de la 3e personne."
+    },
+    {
+      "id": "v10",
+      "texte": "هِيَ signifie « il ».",
+      "vrai": false,
+      "explication": "Faux : هِيَ signifie « elle »."
+    },
+    {
+      "id": "v11",
+      "texte": "L’adjectif d’un nom défini porte aussi l’article : المُدِيرَةُ الجَدِيدَةُ.",
+      "vrai": true,
+      "explication": "Oui : il s’accorde aussi en défini."
+    },
+    {
+      "id": "v12",
+      "texte": "Dans المُدِيرَةُ سَعِيدٌ, l’accord est correct.",
+      "vrai": false,
+      "explication": "Faux : المُدِيرَة est féminin, l’adjectif doit être سَعِيدَةٌ."
+    },
+    {
+      "id": "v13",
+      "texte": "مُهَنْدِسَة est le féminin de مُهَنْدِس.",
+      "vrai": true,
+      "explication": "Oui : on ajoute ة."
+    },
+    {
+      "id": "v14",
+      "texte": "Un nom masculin se termine toujours par ة.",
+      "vrai": false,
+      "explication": "Faux : en général, le masculin n’a pas de ة."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Masculin ou féminin",
+      "consigne": "Range chaque nom dans le bon genre.",
+      "categories": [
+        {
+          "id": "m",
+          "libelle": "Masculin"
+        },
+        {
+          "id": "f",
+          "libelle": "Féminin"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "مُدِيرٌ",
+          "categorie": "m"
+        },
+        {
+          "id": "e2",
+          "texte": "خَلِيفَةٌ",
+          "categorie": "m",
+          "explication": "خَلِيفَة est masculin malgré la ة."
+        },
+        {
+          "id": "e3",
+          "texte": "رَجُلٌ",
+          "categorie": "m"
+        },
+        {
+          "id": "e4",
+          "texte": "كِتَابٌ",
+          "categorie": "m"
+        },
+        {
+          "id": "e5",
+          "texte": "مَدْرَسَةٌ",
+          "categorie": "f"
+        },
+        {
+          "id": "e6",
+          "texte": "شَمْسٌ",
+          "categorie": "f",
+          "explication": "شَمْس est féminin sans ة."
+        },
+        {
+          "id": "e7",
+          "texte": "أُمٌّ",
+          "categorie": "f"
+        },
+        {
+          "id": "e8",
+          "texte": "مَدِينَةٌ",
+          "categorie": "f"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Quel démonstratif ?",
+      "consigne": "Choisis هَذَا ou هَذِهِ selon le genre du nom.",
+      "categories": [
+        {
+          "id": "m",
+          "libelle": "هَذَا (masculin)"
+        },
+        {
+          "id": "f",
+          "libelle": "هَذِهِ (féminin)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "كِتَاب",
+          "categorie": "m"
+        },
+        {
+          "id": "e2",
+          "texte": "مَكْتَب",
+          "categorie": "m"
+        },
+        {
+          "id": "e3",
+          "texte": "بَيْت",
+          "categorie": "m"
+        },
+        {
+          "id": "e4",
+          "texte": "قَلَم",
+          "categorie": "m"
+        },
+        {
+          "id": "e5",
+          "texte": "سَيَّارَة",
+          "categorie": "f"
+        },
+        {
+          "id": "e6",
+          "texte": "طَاوِلَة",
+          "categorie": "f"
+        },
+        {
+          "id": "e7",
+          "texte": "حَقِيبَة",
+          "categorie": "f"
+        },
+        {
+          "id": "e8",
+          "texte": "مَدِينَة",
+          "categorie": "f"
+        }
+      ]
+    }
+  ]
+}
