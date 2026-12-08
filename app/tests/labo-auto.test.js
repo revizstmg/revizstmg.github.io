@@ -78,6 +78,8 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
       for (const q of d.qcm) {
         expect(q.choix.length, `${nom} ${q.id}`).toBeGreaterThanOrEqual(2)
         expect(new Set(q.choix.map(cle)).size, `${nom} ${q.id} : choix en double`).toBe(q.choix.length)
+        const cc = q.choix.map(cle)
+        expect(cc.some((x, i) => cc.some((y, j) => i !== j && (' ' + y + ' ').includes(' ' + x + ' '))), `${nom} ${q.id} : un choix contenu dans un autre (deux bonnes réponses possibles)`).toBe(false)
         expect(Number.isInteger(q.bonne) && q.bonne >= 0 && q.bonne < q.choix.length, `${nom} ${q.id}`).toBe(true)
         expect(q.question.length, nom).toBeGreaterThan(3)
         expect(q.explication.length, nom).toBeGreaterThan(3)

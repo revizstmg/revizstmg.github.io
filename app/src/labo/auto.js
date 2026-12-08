@@ -79,6 +79,10 @@ export function contenuAuto(chapitre, theme) {
     const textes = (choix || []).map(net)
     if (!q || textes.length < 2 || textes.some((t) => !t) || /\*/.test(q + textes.join('') + net(explication)) || new Set(textes.map(cle)).size !== textes.length) return
     if (!Number.isInteger(bonne) || bonne < 0 || bonne >= textes.length) return
+    // Deux bonnes réponses possibles : un choix contenu dans un autre (« Dissuasion » / « Dissuasion nucléaire »), ou un énoncé qui renvoie à un contexte absent.
+    const cles = textes.map(cle)
+    if (cles.some((a, i) => cles.some((b, j) => i !== j && (' ' + b + ' ').includes(' ' + a + ' ')))) return
+    if (/\b(ce même|cette même|ce dernier|cette dernière|ces deux|ci-dessus|ci-dessous)\b/i.test(q)) return
     if (questions.has(cle(q)) || out.qcm.length >= PLAFOND.qcm) return
     questions.add(cle(q))
     out.qcm.push({ id: `q${out.qcm.length + 1}`, question: q, choix: textes, bonne, explication: net(explication) || `La bonne réponse : ${textes[bonne]}.`, section: idx })

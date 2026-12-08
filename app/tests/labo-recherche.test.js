@@ -22,6 +22,11 @@ describe('recherche de chapitre du Labo', () => {
     expect(chercher(plans, 'gestion seuil').map((r) => r.ligne.cle)).toEqual(['b'])
     expect(chercher(plans, 'seuil caf')).toEqual([])
   })
+  it('tolère une faute de frappe (mots de 4 lettres et plus)', () => {
+    expect(chercher(plans, 'sueil').map((r) => r.ligne.cle)).toEqual(['b'])
+    expect(chercher(plans, 'rentabilte').map((r) => r.ligne.cle)).toEqual(['b'])
+    expect(chercher(plans, 'xyz')).toEqual([])
+  })
   it('requête vide : aucun résultat', () => {
     expect(chercher(plans, '  ')).toEqual([])
   })
