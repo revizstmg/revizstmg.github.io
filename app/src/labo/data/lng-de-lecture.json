@@ -503,8 +503,8 @@
           },
           {
             "type": "vocab",
-            "mot": "mitbringen",
-            "q": "Was bedeutet „mitbringen“ im Text?",
+            "mot": "Bring deine Gitarre mit",
+            "q": "Was bedeutet „Bring deine Gitarre mit“ im Text?",
             "choix": [
               "apporter",
               "oublier",
