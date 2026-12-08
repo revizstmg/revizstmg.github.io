@@ -1,0 +1,710 @@
+{
+ "id": "lng-en-prepositions",
+ "titre": "prepositions and phrasal verbs",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "at + heure",
+   "verso": "at 6 o’clock, at noon, at night",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "on + jour / date",
+   "verso": "on Monday, on 5th May, on my birthday",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "in + mois, année, saison",
+   "verso": "in June, in 2020, in winter, in the morning",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "at / on / in (lieu)",
+   "verso": "at the bus stop (point), on the table (surface), in the room (volume)",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "by",
+   "verso": "by car, by Friday (au plus tard), by + agent",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "for / since / during",
+   "verso": "for + durée, since + point de départ, during + période",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "between / among",
+   "verso": "between deux, among plusieurs",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "to be good at",
+   "verso": "être bon en : She is good at maths.",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "to be interested in",
+   "verso": "s’intéresser à : I am interested in music.",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "to depend on",
+   "verso": "dépendre de : It depends on the weather.",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "to look for",
+   "verso": "chercher (to look at = regarder)",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "to wait for",
+   "verso": "attendre",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "to listen to",
+   "verso": "écouter",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "to look after",
+   "verso": "s’occuper de",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "to give up",
+   "verso": "abandonner, renoncer",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "to find out",
+   "verso": "découvrir, se renseigner",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "to turn on / off",
+   "verso": "allumer / éteindre",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "to take off",
+   "verso": "décoller ; enlever (un vêtement)",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "to set up",
+   "verso": "créer, installer : to set up a company",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "to carry on",
+   "verso": "continuer",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "to look forward to",
+   "verso": "attendre avec impatience (+ -ing)",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "to run out of",
+   "verso": "ne plus avoir de : We ran out of milk.",
+   "section": 0
+  },
+  {
+   "id": "f23",
+   "recto": "to deal with",
+   "verso": "s’occuper de, traiter",
+   "section": 0
+  },
+  {
+   "id": "f24",
+   "recto": "to get on with",
+   "verso": "s’entendre avec",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "\"The shop opens ___ nine o’clock.\"",
+   "choix": [
+    "in",
+    "on",
+    "by",
+    "at"
+   ],
+   "bonne": 3,
+   "indice": "Une heure précise.",
+   "explication": "At + heure.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "In s’emploie avec les mois et les années.",
+    "On s’emploie avec les jours et les dates.",
+    "By = avant ou au plus tard à.",
+    ""
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"My birthday is ___ 5th May.\"",
+   "choix": [
+    "in",
+    "at",
+    "on",
+    "by"
+   ],
+   "bonne": 2,
+   "indice": "Une date précise.",
+   "explication": "On + date.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "In s’emploie avec un mois.",
+    "At s’emploie avec une heure ou un point.",
+    "",
+    "By = au plus tard."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "\"We are going on holiday ___ August.\"",
+   "choix": [
+    "in",
+    "at",
+    "since",
+    "on"
+   ],
+   "bonne": 0,
+   "indice": "On parle d’un mois de l’année.",
+   "explication": "In + mois.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "At s’emploie avec une heure.",
+    "Since indique un point de départ.",
+    "On s’emploie avec un jour précis."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "\"I have lived here ___ 2015.\"",
+   "choix": [
+    "since",
+    "in",
+    "for",
+    "during"
+   ],
+   "bonne": 0,
+   "indice": "Point de départ.",
+   "explication": "Since + date.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "In 2015 sans have lived ne convient pas avec la durée.",
+    "For est suivi d’une durée.",
+    "During est suivi d’un nom d’événement."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "\"She is waiting ___ the bus.\"",
+   "choix": [
+    "to",
+    "at",
+    "on",
+    "for"
+   ],
+   "bonne": 3,
+   "indice": "Verbe attendre.",
+   "explication": "To wait for.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Wait est suivi de for.",
+    "At indique un lieu.",
+    "On indique une surface.",
+    ""
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "\"He is good ___ maths.\"",
+   "choix": [
+    "in",
+    "on",
+    "at",
+    "with"
+   ],
+   "bonne": 2,
+   "indice": "Une compétence.",
+   "explication": "Good at + nom.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Good in est rare : on dit good at.",
+    "Good on n’existe pas ici.",
+    "",
+    "Good with = habile avec."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "\"I’m interested ___ cinema.\"",
+   "choix": [
+    "for",
+    "on",
+    "in",
+    "at"
+   ],
+   "bonne": 2,
+   "indice": "Un centre d’intérêt.",
+   "explication": "Interested in + nom.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Interested for n’existe pas.",
+    "Interested on n’existe pas.",
+    "",
+    "Interested at n’existe pas."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Which phrasal verb means \"abandonner\" ?",
+   "choix": [
+    "give out",
+    "give up",
+    "give away",
+    "give back"
+   ],
+   "bonne": 1,
+   "indice": "Idée d’arrêter.",
+   "explication": "Give up = abandonner.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Give out = distribuer.",
+    "",
+    "Give away = donner gratuitement.",
+    "Give back = rendre."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "\"Please ___ the light. It’s dark.\"",
+   "choix": [
+    "turn on",
+    "turn over",
+    "turn down",
+    "turn off"
+   ],
+   "bonne": 0,
+   "indice": "Il faut allumer.",
+   "explication": "Turn on = allumer.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "Turn over = retourner.",
+    "Turn down = baisser ou refuser.",
+    "Turn off = éteindre."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "\"The plane takes ___ at ten.\"",
+   "choix": [
+    "in",
+    "up",
+    "off",
+    "out"
+   ],
+   "bonne": 2,
+   "indice": "Pour un avion qui quitte le sol.",
+   "explication": "Take off = décoller.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Take in = comprendre ou accueillir.",
+    "Take up = commencer une activité.",
+    "",
+    "Take out = sortir."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "\"We ran ___ milk, so I went to the shop.\"",
+   "choix": [
+    "over",
+    "out of",
+    "down",
+    "off"
+   ],
+   "bonne": 1,
+   "indice": "Plus de lait.",
+   "explication": "Run out of = ne plus avoir de.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Run over = écraser.",
+    "",
+    "Run down = critiquer.",
+    "Run off = s’enfuir."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "\"I’m looking forward ___ you.\"",
+   "choix": [
+    "to see",
+    "at seeing",
+    "to seeing",
+    "for seeing"
+   ],
+   "bonne": 2,
+   "indice": "Après to, forme en -ing.",
+   "explication": "Look forward to + -ing.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Look forward to est suivi de -ing.",
+    "La préposition est to.",
+    "",
+    "La préposition est to."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"She is looking ___ her keys.\"",
+   "choix": [
+    "at",
+    "for",
+    "after",
+    "up"
+   ],
+   "bonne": 1,
+   "indice": "Verbe chercher.",
+   "explication": "Look for = chercher.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Look at = regarder.",
+    "",
+    "Look after = s’occuper de.",
+    "Look up = chercher dans un dictionnaire."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "\"The match was cancelled ___ the rain.\"",
+   "choix": [
+    "since",
+    "because of",
+    "instead",
+    "despite"
+   ],
+   "bonne": 1,
+   "indice": "Suivi d’un nom.",
+   "explication": "Because of + nom.",
+   "notion": "Prepositions and phrasal verbs",
+   "section": 0,
+   "retours": [
+    "Since est suivi d’une proposition, pas d’un nom.",
+    "",
+    "Instead n’est pas suivi directement d’un nom ainsi.",
+    "Despite = malgré, ce qui change le sens."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"At\" is used with a precise time.",
+   "vrai": true,
+   "explication": "at six o’clock.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"In\" is used with days of the week.",
+   "vrai": false,
+   "explication": "On Monday.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "\"For\" is followed by a duration.",
+   "vrai": true,
+   "explication": "for three weeks.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"Since\" is followed by a duration.",
+   "vrai": false,
+   "explication": "Since + point de départ ; for + durée.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"Listen\" is followed by \"to\".",
+   "vrai": true,
+   "explication": "Listen to music.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"Look for\" means \"to search\".",
+   "vrai": true,
+   "explication": "Look for = chercher.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"I am agree with you\" is correct.",
+   "vrai": false,
+   "explication": "I agree with you.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"Look forward to\" is followed by -ing.",
+   "vrai": true,
+   "explication": "Looking forward to meeting you.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"Turn off\" means to switch on.",
+   "vrai": false,
+   "explication": "Turn off = éteindre.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"Take off\" can mean to remove clothes.",
+   "vrai": true,
+   "explication": "Take off your coat.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"On\" is used with months.",
+   "vrai": false,
+   "explication": "In June.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"Between\" is used for two things or people.",
+   "vrai": true,
+   "explication": "between you and me.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"Give up\" means to continue.",
+   "vrai": false,
+   "explication": "Give up = abandonner.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"Depend of\" is correct.",
+   "vrai": false,
+   "explication": "Depend on.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"Find out\" means to discover a piece of information.",
+   "vrai": true,
+   "explication": "I found out the answer.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"By Friday\" means \"no later than Friday\".",
+   "vrai": true,
+   "explication": "Avant vendredi au plus tard.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"Wait\" is followed by \"for\".",
+   "vrai": true,
+   "explication": "Wait for the bus.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "\"At the table\" means on top of the table.",
+   "vrai": false,
+   "explication": "On the table = sur la table ; at the table = à table.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "At, on or in?",
+   "consigne": "Range chaque expression avec sa préposition.",
+   "categories": [
+    {
+     "id": "at",
+     "libelle": "at"
+    },
+    {
+     "id": "on",
+     "libelle": "on"
+    },
+    {
+     "id": "in",
+     "libelle": "in"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "six o’clock",
+     "categorie": "at",
+     "id": "e1"
+    },
+    {
+     "texte": "night",
+     "categorie": "at",
+     "id": "e2"
+    },
+    {
+     "texte": "the weekend",
+     "categorie": "at",
+     "id": "e3"
+    },
+    {
+     "texte": "Monday",
+     "categorie": "on",
+     "id": "e4"
+    },
+    {
+     "texte": "5th May",
+     "categorie": "on",
+     "id": "e5"
+    },
+    {
+     "texte": "my birthday",
+     "categorie": "on",
+     "id": "e6"
+    },
+    {
+     "texte": "June",
+     "categorie": "in",
+     "id": "e7"
+    },
+    {
+     "texte": "2020",
+     "categorie": "in",
+     "id": "e8"
+    },
+    {
+     "texte": "the morning",
+     "categorie": "in",
+     "id": "e9"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Phrasal verb meanings",
+   "consigne": "Range chaque verbe à particule selon son sens.",
+   "categories": [
+    {
+     "id": "st",
+     "libelle": "Commencer ou créer"
+    },
+    {
+     "id": "end",
+     "libelle": "Arrêter ou finir"
+    },
+    {
+     "id": "go",
+     "libelle": "Continuer"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "set up",
+     "categorie": "st",
+     "id": "e1"
+    },
+    {
+     "texte": "take up",
+     "categorie": "st",
+     "id": "e2"
+    },
+    {
+     "texte": "start off",
+     "categorie": "st",
+     "id": "e3"
+    },
+    {
+     "texte": "give up",
+     "categorie": "end",
+     "id": "e4"
+    },
+    {
+     "texte": "run out",
+     "categorie": "end",
+     "id": "e5"
+    },
+    {
+     "texte": "break off",
+     "categorie": "end",
+     "id": "e6"
+    },
+    {
+     "texte": "carry on",
+     "categorie": "go",
+     "id": "e7"
+    },
+    {
+     "texte": "keep on",
+     "categorie": "go",
+     "id": "e8"
+    },
+    {
+     "texte": "go on",
+     "categorie": "go",
+     "id": "e9"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

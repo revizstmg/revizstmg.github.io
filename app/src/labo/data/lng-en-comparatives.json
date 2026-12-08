@@ -1,0 +1,688 @@
+{
+ "id": "lng-en-comparatives",
+ "titre": "comparatives and superlatives",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Adjectif court : comparatif",
+   "verso": "adjectif + -er + than : taller than",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "Adjectif court : superlatif",
+   "verso": "the + adjectif + -est : the tallest",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "Adjectif long : comparatif",
+   "verso": "more + adjectif + than : more expensive than",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "Adjectif long : superlatif",
+   "verso": "the most + adjectif : the most expensive",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "good",
+   "verso": "better : the best",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "bad",
+   "verso": "worse : the worst",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "far",
+   "verso": "farther ou further : the farthest ou furthest",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "little",
+   "verso": "less : the least",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "much / many",
+   "verso": "more : the most",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "Doublement de la consonne",
+   "verso": "big → bigger → the biggest ; hot → hotter",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Adjectifs en -y",
+   "verso": "y devient i : happy → happier → the happiest",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "Égalité",
+   "verso": "as + adjectif + as : She is as tall as her brother.",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Infériorité",
+   "verso": "not as … as ou less … than : It is less expensive than the other.",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "the … the …",
+   "verso": "plus… plus… : The more you practise, the better you get.",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "Évolution",
+   "verso": "comparatif répété : It is getting warmer and warmer.",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Pas de double comparatif",
+   "verso": "jamais : more taller (juste taller)",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "Adjectifs à deux syllabes en -y, -er, -le, -ow",
+   "verso": "souvent -er : easier, cleverer, simpler",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Comparatif d’adverbe",
+   "verso": "more + adverbe : more quickly ; fast → faster",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "Superlatif et in / of",
+   "verso": "the biggest city in the world / the best of all",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "Very et much",
+   "verso": "much + comparatif : much better (pas very better)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Complete: \"This book is ___ than that one.\"",
+   "choix": [
+    "most interesting",
+    "more interesting",
+    "so interesting",
+    "interestinger"
+   ],
+   "bonne": 1,
+   "indice": "Adjectif de quatre syllabes.",
+   "explication": "Adjectif long : more + adjectif.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Most interesting est un superlatif sans the.",
+    "",
+    "So interesting n’exprime pas de comparaison avec than.",
+    "Interesting est un adjectif long : more + adjectif."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "Complete: \"She is the ___ student in the class.\"",
+   "choix": [
+    "taller",
+    "tallest",
+    "more tall",
+    "most tall"
+   ],
+   "bonne": 1,
+   "indice": "Adjectif court + the.",
+   "explication": "The + -est.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Le superlatif demande the + -est.",
+    "",
+    "More ne s’utilise pas avec un adjectif court.",
+    "Most ne s’utilise pas avec un adjectif court."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "\"My sister is ___ than me.\"",
+   "choix": [
+    "more tall",
+    "taller",
+    "as tall",
+    "the tallest"
+   ],
+   "bonne": 1,
+   "indice": "Comparaison de deux personnes.",
+   "explication": "Taller than.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Tall est court : -er.",
+    "",
+    "Il faudrait as devant.",
+    "Superlatif, pas comparatif."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "The comparative of \"good\" is...",
+   "choix": [
+    "best",
+    "gooder",
+    "better",
+    "more good"
+   ],
+   "bonne": 2,
+   "indice": "Irrégulier.",
+   "explication": "Good, better, best.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Best est le superlatif.",
+    "Good est irrégulier.",
+    "",
+    "Good est irrégulier."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "The superlative of \"bad\" is...",
+   "choix": [
+    "the most bad",
+    "the worse",
+    "the worst",
+    "the baddest"
+   ],
+   "bonne": 2,
+   "indice": "Irrégulier.",
+   "explication": "Bad, worse, worst.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Bad est irrégulier.",
+    "Worse est le comparatif.",
+    "",
+    "Bad est irrégulier."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "Complete: \"Paris is not as big ___ London.\"",
+   "choix": [
+    "that",
+    "as",
+    "than",
+    "like"
+   ],
+   "bonne": 1,
+   "indice": "Égalité ou infériorité.",
+   "explication": "Not as … as = pas aussi … que.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Cette forme est incorrecte.",
+    "",
+    "Not as … as, pas than.",
+    "Like ne s’emploie pas ici."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "Today is hotter than yesterday.",
+    "Today is the hotter than yesterday.",
+    "Today is hoter than yesterday.",
+    "Today is more hot than yesterday."
+   ],
+   "bonne": 0,
+   "indice": "Doublement de t.",
+   "explication": "Hot, hotter.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "",
+    "Pas de the avec than.",
+    "La consonne finale doit être doublée.",
+    "Hot est court : -er."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "It is the more expensive hotel in town.",
+    "It is most expensive hotel in town.",
+    "It is the expensivest hotel in town.",
+    "It is the most expensive hotel in town."
+   ],
+   "bonne": 3,
+   "indice": "Superlatif d’un adjectif long.",
+   "explication": "The most + adjectif.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Il faut le superlatif.",
+    "Il faut the.",
+    "Expensive est long : the most.",
+    ""
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "\"The ___ you study, the better your marks are.\"",
+   "choix": [
+    "much",
+    "many",
+    "more",
+    "most"
+   ],
+   "bonne": 2,
+   "indice": "Plus… plus…",
+   "explication": "The more …, the better …",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Much ne se place pas ici.",
+    "Many ne s’emploie pas ici.",
+    "",
+    "The most est un superlatif."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "The comparative of \"happy\" is...",
+   "choix": [
+    "happier",
+    "more happy",
+    "happyer",
+    "happiest"
+   ],
+   "bonne": 0,
+   "indice": "y devient i.",
+   "explication": "Happy, happier, happiest.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "",
+    "Les adjectifs en -y suivent -ier.",
+    "Le y devient i.",
+    "Happiest est un superlatif."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "\"Mark runs ___ than Tom.\"",
+   "choix": [
+    "fastly",
+    "most fast",
+    "faster",
+    "more fast"
+   ],
+   "bonne": 2,
+   "indice": "Adverbe court.",
+   "explication": "Fast, faster.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Fast est aussi un adverbe, sans -ly.",
+    "Most fast est incorrect.",
+    "",
+    "Fast prend -er."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "Which sentence is incorrect?",
+   "choix": [
+    "This is much better than that.",
+    "This is more better than that.",
+    "This is better than that.",
+    "This is far better than that."
+   ],
+   "bonne": 1,
+   "indice": "Cherche le double comparatif.",
+   "explication": "More better est un double comparatif.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Phrase correcte.",
+    "",
+    "Phrase correcte.",
+    "Phrase correcte."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"This is the ___ film I have ever seen.\"",
+   "choix": [
+    "worse",
+    "worst",
+    "most bad",
+    "baddest"
+   ],
+   "bonne": 1,
+   "indice": "Superlatif irrégulier.",
+   "explication": "The worst.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "Worse est le comparatif.",
+    "",
+    "Bad est irrégulier.",
+    "Bad est irrégulier."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "\"Tokyo is the biggest city ___ the world.\"",
+   "choix": [
+    "on",
+    "in",
+    "of",
+    "at"
+   ],
+   "bonne": 1,
+   "indice": "Après un superlatif de lieu.",
+   "explication": "The biggest city in the world.",
+   "notion": "Comparatives and superlatives",
+   "section": 0,
+   "retours": [
+    "On ne convient pas ici.",
+    "",
+    "In s’emploie avec un lieu : in the world.",
+    "At ne convient pas ici."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"More taller\" is a correct comparative.",
+   "vrai": false,
+   "explication": "Tall prend -er : taller.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "The superlative of \"good\" is \"the best\".",
+   "vrai": true,
+   "explication": "Good, better, best.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "\"As tall as\" expresses equality.",
+   "vrai": true,
+   "explication": "Same height.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"Big\" becomes \"bigger\" in the comparative.",
+   "vrai": true,
+   "explication": "Doublement du g.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"The most easy\" is correct.",
+   "vrai": false,
+   "explication": "Easy : the easiest.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"Far\" can become \"farther\" or \"further\".",
+   "vrai": true,
+   "explication": "Les deux formes existent.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"Less\" is the comparative of \"little\".",
+   "vrai": true,
+   "explication": "Little, less, least.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"This is the more expensive shop in town\" is correct.",
+   "vrai": false,
+   "explication": "Superlatif : the most expensive.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"Than\" is used after a comparative.",
+   "vrai": true,
+   "explication": "taller than.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"Happy\" becomes \"happier\".",
+   "vrai": true,
+   "explication": "Le y devient i.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"This book is very better than that one.\"",
+   "vrai": false,
+   "explication": "Very ne se met pas avec un comparatif : much better.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"The worse\" is the superlative of \"bad\".",
+   "vrai": false,
+   "explication": "Worse est le comparatif ; the worst est le superlatif.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"The more you read, the more you learn\" is correct.",
+   "vrai": true,
+   "explication": "Plus… plus…",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"Beautiful\" becomes \"beautifuler\".",
+   "vrai": false,
+   "explication": "Beautiful : more beautiful.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"In\" is used after a superlative with a place.",
+   "vrai": true,
+   "explication": "The tallest building in the world.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"Not as old as\" means \"younger than\".",
+   "vrai": true,
+   "explication": "Moins âgé que.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"Hot\" becomes \"hoter\".",
+   "vrai": false,
+   "explication": "Hot : hotter.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "Comparatives of long adjectives use \"more\".",
+   "vrai": true,
+   "explication": "more interesting.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Short or long adjective?",
+   "consigne": "Range chaque adjectif selon la formation du comparatif.",
+   "categories": [
+    {
+     "id": "er",
+     "libelle": "Comparatif en -er"
+    },
+    {
+     "id": "more",
+     "libelle": "Comparatif avec more"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "tall",
+     "categorie": "er",
+     "id": "e1"
+    },
+    {
+     "texte": "small",
+     "categorie": "er",
+     "id": "e2"
+    },
+    {
+     "texte": "cheap",
+     "categorie": "er",
+     "id": "e3"
+    },
+    {
+     "texte": "old",
+     "categorie": "er",
+     "id": "e4"
+    },
+    {
+     "texte": "fast",
+     "categorie": "er",
+     "id": "e5"
+    },
+    {
+     "texte": "expensive",
+     "categorie": "more",
+     "id": "e6"
+    },
+    {
+     "texte": "interesting",
+     "categorie": "more",
+     "id": "e7"
+    },
+    {
+     "texte": "beautiful",
+     "categorie": "more",
+     "id": "e8"
+    },
+    {
+     "texte": "difficult",
+     "categorie": "more",
+     "id": "e9"
+    },
+    {
+     "texte": "dangerous",
+     "categorie": "more",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Regular or irregular?",
+   "consigne": "Range chaque comparatif.",
+   "categories": [
+    {
+     "id": "reg",
+     "libelle": "Régulier"
+    },
+    {
+     "id": "irr",
+     "libelle": "Irrégulier"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "taller",
+     "categorie": "reg",
+     "id": "e1"
+    },
+    {
+     "texte": "bigger",
+     "categorie": "reg",
+     "id": "e2"
+    },
+    {
+     "texte": "happier",
+     "categorie": "reg",
+     "id": "e3"
+    },
+    {
+     "texte": "more modern",
+     "categorie": "reg",
+     "id": "e4"
+    },
+    {
+     "texte": "cheaper",
+     "categorie": "reg",
+     "id": "e5"
+    },
+    {
+     "texte": "better",
+     "categorie": "irr",
+     "id": "e6"
+    },
+    {
+     "texte": "worse",
+     "categorie": "irr",
+     "id": "e7"
+    },
+    {
+     "texte": "less",
+     "categorie": "irr",
+     "id": "e8"
+    },
+    {
+     "texte": "further",
+     "categorie": "irr",
+     "id": "e9"
+    },
+    {
+     "texte": "farther",
+     "categorie": "irr",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

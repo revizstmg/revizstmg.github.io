@@ -31,4 +31,8 @@ export default [
   labo('lng-en-future', 'Labo : future and conditionals', '🔮', 'Flashcards, QCM, vrai/faux et classements sur le futur et le conditionnel (types 0, 1, 2 et 3).', 'Anglais : le futur et les phrases conditionnelles', () => import('../data/lng-en-future.json')),
   labo('lng-en-modals', 'Labo : modal verbs', '🧩', 'Flashcards, QCM, vrai/faux et classements sur les modaux : can, must, should, may, might, would…', 'Anglais : les verbes modaux', () => import('../data/lng-en-modals.json')),
   labo('lng-en-passive', 'Labo : the passive voice', '🔁', 'Flashcards, QCM, vrai/faux et classements sur la voix passive à tous les temps.', 'Anglais : la voix passive', () => import('../data/lng-en-passive.json')),
+  labo('lng-en-reported', 'Labo : reported speech', '💬', 'Flashcards, QCM, vrai/faux et classements sur le discours rapporté : temps, pronoms, questions et ordres.', 'Anglais : le discours rapporté', () => import('../data/lng-en-reported.json')),
+  labo('lng-en-comparatives', 'Labo : comparatives and superlatives', '📏', 'Flashcards, QCM, vrai/faux et classements sur les comparatifs et superlatifs.', 'Anglais : comparatifs et superlatifs', () => import('../data/lng-en-comparatives.json')),
+  labo('lng-en-prepositions', 'Labo : prepositions and phrasal verbs', '🔗', 'Flashcards, QCM, vrai/faux et classements sur les prépositions de temps, de lieu et les verbes à particule.', 'Anglais : prépositions et phrasal verbs', () => import('../data/lng-en-prepositions.json')),
+  labo('lng-en-connectors', 'Labo : connectors and linking words', '🧵', 'Flashcards, QCM, vrai/faux et classements sur les connecteurs logiques et les mots de liaison.', 'Anglais : connecteurs logiques et mots de liaison', () => import('../data/lng-en-connectors.json')),
 ]
