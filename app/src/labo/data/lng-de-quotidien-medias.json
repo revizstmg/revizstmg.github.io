@@ -1,0 +1,605 @@
+{
+  "id": "lng-de-quotidien-medias",
+  "titre": "Vocabulaire du quotidien et des médias",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "der Alltag",
+      "verso": "La vie quotidienne. Ex. : Im Alltag stehe ich um sieben Uhr auf."
+    },
+    {
+      "id": "f2",
+      "recto": "aufstehen / schlafen gehen",
+      "verso": "Se lever / aller dormir. Séparable : Ich stehe um 7 Uhr auf."
+    },
+    {
+      "id": "f3",
+      "recto": "frühstücken / zu Mittag essen",
+      "verso": "Prendre le petit déjeuner / déjeuner. Das Frühstück, das Mittagessen, das Abendessen."
+    },
+    {
+      "id": "f4",
+      "recto": "die Familie / die Eltern / die Geschwister",
+      "verso": "La famille / les parents / les frères et sœurs."
+    },
+    {
+      "id": "f5",
+      "recto": "die Freizeit",
+      "verso": "Le temps libre. Die Freizeitaktivität : l’activité de loisir."
+    },
+    {
+      "id": "f6",
+      "recto": "das Hobby",
+      "verso": "Le loisir préféré. Pluriel : die Hobbys. Ex. : Mein Hobby ist Lesen."
+    },
+    {
+      "id": "f7",
+      "recto": "die Zeitung",
+      "verso": "Le journal. Die Zeitschrift : le magazine."
+    },
+    {
+      "id": "f8",
+      "recto": "das Fernsehen / der Fernseher",
+      "verso": "La télévision (média) / le téléviseur (appareil)."
+    },
+    {
+      "id": "f9",
+      "recto": "die Nachrichten",
+      "verso": "Les informations (journal télévisé). Toujours au pluriel dans ce sens."
+    },
+    {
+      "id": "f10",
+      "recto": "der Beitrag / der Artikel",
+      "verso": "L’article, la contribution (journal ou réseaux)."
+    },
+    {
+      "id": "f11",
+      "recto": "die Werbung",
+      "verso": "La publicité. Die Werbung im Fernsehen nervt viele Leute."
+    },
+    {
+      "id": "f12",
+      "recto": "der Journalist / die Journalistin",
+      "verso": "Le journaliste, la journaliste."
+    },
+    {
+      "id": "f13",
+      "recto": "im Internet surfen / etwas posten",
+      "verso": "Naviguer / publier quelque chose sur un réseau."
+    },
+    {
+      "id": "f14",
+      "recto": "der Nachbar / die Nachbarin",
+      "verso": "Le voisin, la voisine. Les noms faibles : den Nachbarn à l’accusatif."
+    },
+    {
+      "id": "f15",
+      "recto": "einkaufen gehen",
+      "verso": "Aller faire les courses. Ex. : Am Samstag gehe ich einkaufen."
+    },
+    {
+      "id": "f16",
+      "recto": "die Wohnung / das Haus",
+      "verso": "L’appartement / la maison. Ich wohne in einer Wohnung."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Wie sagt man « se lever » ?",
+      "choix": [
+        "aufmachen",
+        "aufstehen",
+        "anziehen",
+        "aufhören"
+      ],
+      "bonne": 1,
+      "indice": "Verbe séparable avec auf.",
+      "explication": "Aufstehen est séparable : ich stehe ... auf.",
+      "retours": [
+        "Aufmachen veut dire ouvrir.",
+        "",
+        "Anziehen veut dire s’habiller.",
+        "Aufhören veut dire arrêter."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q2",
+      "question": "Was ist « die Zeitung » ?",
+      "choix": [
+        "Le journal",
+        "Le temps",
+        "Le magazine",
+        "La télévision"
+      ],
+      "bonne": 0,
+      "indice": "Pas la revue.",
+      "explication": "Die Zeitung : publication quotidienne.",
+      "retours": [
+        "",
+        "Le temps se dit die Zeit.",
+        "Magazine : die Zeitschrift.",
+        "Télévision : das Fernsehen."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q3",
+      "question": "Ich ___ jeden Tag um sieben Uhr auf.",
+      "choix": [
+        "stehst",
+        "steht",
+        "stand",
+        "stehe"
+      ],
+      "bonne": 3,
+      "indice": "Sujet ich.",
+      "explication": "Aufstehen est séparable : ich stehe um sieben Uhr auf.",
+      "retours": [
+        "Stehst va avec du, pas avec ich.",
+        "Steht va avec er/sie/es/ihr.",
+        "Stand est un Präteritum, la phrase est au présent.",
+        ""
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q4",
+      "question": "Wie nennt man die Menschen, die neben mir wohnen ?",
+      "choix": [
+        "Eltern",
+        "Kollegen",
+        "Nachbarn",
+        "Gäste"
+      ],
+      "bonne": 2,
+      "indice": "Nah + Bar : proche habitant.",
+      "explication": "Der Nachbar, die Nachbarn.",
+      "retours": [
+        "Les parents sont dans la famille.",
+        "Les collègues travaillent avec moi.",
+        "",
+        "Les invités viennent temporairement."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q5",
+      "question": "Das Hobby von Maria ist Lesen. Sie ___ gern Bücher.",
+      "choix": [
+        "lesst",
+        "liest",
+        "lest",
+        "lese"
+      ],
+      "bonne": 1,
+      "indice": "Verbe fort.",
+      "explication": "Lesen : er/sie liest (e devient ie).",
+      "retours": [
+        "Lesst n’existe pas.",
+        "",
+        "Le verbe est irrégulier : lesen devient liest.",
+        "Lese va avec ich."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q6",
+      "question": "Quelle est la traduction de « die Nachrichten » ?",
+      "choix": [
+        "les informations",
+        "les lettres",
+        "les nouvelles personnes",
+        "les voisins"
+      ],
+      "bonne": 0,
+      "indice": "Mot au pluriel.",
+      "explication": "Die Nachrichten : le journal télévisé, les actualités.",
+      "retours": [
+        "",
+        "Lettres : die Briefe.",
+        "Pas de sens ici.",
+        "Voisins : die Nachbarn."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q7",
+      "question": "Er sieht gern fern. Das heißt :",
+      "choix": [
+        "Il aime voir loin.",
+        "Il aime lire le journal.",
+        "Il aime écouter la radio.",
+        "Il aime regarder la télévision."
+      ],
+      "bonne": 3,
+      "indice": "Fernsehen.",
+      "explication": "Fernsehen : verbe séparable, ich sehe fern.",
+      "retours": [
+        "C’est une traduction littérale à éviter : fernsehen est un verbe.",
+        "Lire le journal : Zeitung lesen.",
+        "Radio hören.",
+        ""
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q8",
+      "question": "Wie sagt man « le temps libre » ?",
+      "choix": [
+        "die Arbeit",
+        "die Schule",
+        "die Freizeit",
+        "die Pause"
+      ],
+      "bonne": 2,
+      "indice": "Pense à libre.",
+      "explication": "Frei + Zeit.",
+      "retours": [
+        "Le travail : un mot à ne pas confondre avec les loisirs.",
+        "L’école, lieu d’apprentissage.",
+        "",
+        "La pause, un court arrêt."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q9",
+      "question": "Der Journalist schreibt ___ Artikel.",
+      "choix": [
+        "dem",
+        "einen",
+        "des",
+        "die"
+      ],
+      "bonne": 1,
+      "indice": "Objet direct d’un nom masculin.",
+      "explication": "Accusatif masculin singulier : einen Artikel.",
+      "retours": [
+        "Dem est le datif, il faut l’accusatif.",
+        "",
+        "Des est le génitif, pas l’objet direct.",
+        "Die n’est pas la forme du masculin à l’accusatif."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q10",
+      "question": "Ich ___ am Samstag einkaufen.",
+      "choix": [
+        "gehe",
+        "gehst",
+        "geht",
+        "ging"
+      ],
+      "bonne": 0,
+      "indice": "Sujet ich.",
+      "explication": "Einkaufen gehen : ich gehe einkaufen.",
+      "retours": [
+        "",
+        "Gehst va avec du.",
+        "Geht va avec er/sie/es/ihr.",
+        "Ging est un Präteritum, la phrase est au présent."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q11",
+      "question": "Was versteht man unter « Werbung » ?",
+      "choix": [
+        "Information",
+        "Nachrichten",
+        "Unterhaltung",
+        "Publicité"
+      ],
+      "bonne": 3,
+      "indice": "Spots dans les pauses.",
+      "explication": "Die Werbung vante des produits.",
+      "retours": [
+        "Information : die Information.",
+        "Nachrichten : informations.",
+        "Unterhaltung : divertissement.",
+        ""
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q12",
+      "question": "Meine ___ wohnen in Hamburg : Vater und Mutter.",
+      "choix": [
+        "Geschwister",
+        "Enkel",
+        "Eltern",
+        "Nachbarn"
+      ],
+      "bonne": 2,
+      "indice": "Vater + Mutter.",
+      "explication": "Die Eltern : le père et la mère.",
+      "retours": [
+        "Ce sont frères et sœurs.",
+        "Ce sont des petits-enfants.",
+        "",
+        "Ce sont des voisins."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q13",
+      "question": "Welches Wort passt zu « Medien » ?",
+      "choix": [
+        "Küche",
+        "Fernsehen",
+        "Bahnhof",
+        "Frühstück"
+      ],
+      "bonne": 1,
+      "indice": "Un média informe.",
+      "explication": "La télévision est un média.",
+      "retours": [
+        "La cuisine est dans la maison.",
+        "",
+        "La gare est pour les trains.",
+        "Le petit déjeuner est un repas."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    },
+    {
+      "id": "q14",
+      "question": "Der Plural von « Hobby » ist :",
+      "choix": [
+        "Hobbys",
+        "Hobbies",
+        "Hobbyen",
+        "Hobbyn"
+      ],
+      "bonne": 0,
+      "indice": "Terminaison -s.",
+      "explication": "Hobby, Hobbys (-s pour les emprunts).",
+      "retours": [
+        "",
+        "Orthographe anglaise, non utilisée en allemand standard.",
+        "Cette forme n’existe pas.",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Vocabulaire du quotidien et des médias"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Die Zeitung ist ein Medium.",
+      "vrai": true,
+      "explication": "Presse écrite = média."
+    },
+    {
+      "id": "v2",
+      "texte": "« Die Freizeit » bedeutet « le travail ».",
+      "vrai": false,
+      "explication": "Freizeit = temps libre."
+    },
+    {
+      "id": "v3",
+      "texte": "Frühstück isst man am Morgen.",
+      "vrai": true,
+      "explication": "Das Frühstück : petit déjeuner."
+    },
+    {
+      "id": "v4",
+      "texte": "Aufstehen ist ein untrennbares Verb.",
+      "vrai": false,
+      "explication": "Aufstehen est séparable."
+    },
+    {
+      "id": "v5",
+      "texte": "Der Nachbar wohnt neben mir.",
+      "vrai": true,
+      "explication": "Der Nachbar = le voisin."
+    },
+    {
+      "id": "v6",
+      "texte": "« Die Nachrichten » gibt es nur im Radio.",
+      "vrai": false,
+      "explication": "Les informations passent aussi à la TV et sur Internet."
+    },
+    {
+      "id": "v7",
+      "texte": "Die Eltern sind Mutter und Vater.",
+      "vrai": true,
+      "explication": "Eltern = parents."
+    },
+    {
+      "id": "v8",
+      "texte": "Werbung will etwas verkaufen.",
+      "vrai": true,
+      "explication": "Die Werbung = la publicité."
+    },
+    {
+      "id": "v9",
+      "texte": "Der Plural von « Hobby » ist « Hobbys ».",
+      "vrai": true,
+      "explication": "Pluriel en -s."
+    },
+    {
+      "id": "v10",
+      "texte": "« Fernsehen » ist ein trennbares Verb.",
+      "vrai": true,
+      "explication": "Ich sehe fern."
+    },
+    {
+      "id": "v11",
+      "texte": "Ein Journalist repariert Computer.",
+      "vrai": false,
+      "explication": "Il écrit ou informe."
+    },
+    {
+      "id": "v12",
+      "texte": "« Das Haus » und « die Wohnung » sind das Gleiche.",
+      "vrai": false,
+      "explication": "Maison et appartement sont différents."
+    },
+    {
+      "id": "v13",
+      "texte": "Am Wochenende hat man oft mehr Freizeit.",
+      "vrai": true,
+      "explication": "Le week-end laisse du temps libre."
+    },
+    {
+      "id": "v14",
+      "texte": "« Einkaufen » heißt auf Französisch « se promener ».",
+      "vrai": false,
+      "explication": "Einkaufen = faire des achats."
+    },
+    {
+      "id": "v15",
+      "texte": "Ein Artikel kann in der Zeitung stehen.",
+      "vrai": true,
+      "explication": "L’article de presse."
+    },
+    {
+      "id": "v16",
+      "texte": "« Die Geschwister » sind die Kinder der Eltern.",
+      "vrai": true,
+      "explication": "Frères et sœurs."
+    },
+    {
+      "id": "v17",
+      "texte": "« Die Zeitung » ist ein Fernsehgerät.",
+      "vrai": false,
+      "explication": "Die Zeitung est un journal, le téléviseur est der Fernseher."
+    },
+    {
+      "id": "v18",
+      "texte": "« Das Frühstück » isst man am Abend.",
+      "vrai": false,
+      "explication": "Das Frühstück est le petit déjeuner, le soir c’est das Abendessen."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Médias : papier, écran ou audio",
+      "consigne": "Range chaque média dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "pap",
+          "libelle": "Papier"
+        },
+        {
+          "id": "ecr",
+          "libelle": "Écran"
+        },
+        {
+          "id": "aud",
+          "libelle": "Audio"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "die Zeitung",
+          "categorie": "pap"
+        },
+        {
+          "id": "e2",
+          "texte": "die Zeitschrift",
+          "categorie": "pap"
+        },
+        {
+          "id": "e3",
+          "texte": "das Buch",
+          "categorie": "pap"
+        },
+        {
+          "id": "e4",
+          "texte": "das Fernsehen",
+          "categorie": "ecr"
+        },
+        {
+          "id": "e5",
+          "texte": "das soziale Netzwerk",
+          "categorie": "ecr"
+        },
+        {
+          "id": "e6",
+          "texte": "das Internet",
+          "categorie": "ecr"
+        },
+        {
+          "id": "e7",
+          "texte": "das Radio",
+          "categorie": "aud"
+        },
+        {
+          "id": "e8",
+          "texte": "der Podcast",
+          "categorie": "aud"
+        },
+        {
+          "id": "e9",
+          "texte": "das Hörbuch",
+          "categorie": "aud"
+        }
+      ],
+      "explication": "Papier, écran ou son : trois formes de médias."
+    },
+    {
+      "id": "c2",
+      "titre": "Famille ou voisinage ?",
+      "consigne": "Range chaque mot : famille ou entourage.",
+      "categories": [
+        {
+          "id": "fam",
+          "libelle": "Famille"
+        },
+        {
+          "id": "ent",
+          "libelle": "Entourage"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "die Mutter",
+          "categorie": "fam"
+        },
+        {
+          "id": "e2",
+          "texte": "der Vater",
+          "categorie": "fam"
+        },
+        {
+          "id": "e3",
+          "texte": "die Schwester",
+          "categorie": "fam"
+        },
+        {
+          "id": "e4",
+          "texte": "die Großmutter",
+          "categorie": "fam"
+        },
+        {
+          "id": "e5",
+          "texte": "der Nachbar",
+          "categorie": "ent"
+        },
+        {
+          "id": "e6",
+          "texte": "die Freundin",
+          "categorie": "ent"
+        },
+        {
+          "id": "e7",
+          "texte": "der Kollege",
+          "categorie": "ent"
+        },
+        {
+          "id": "e8",
+          "texte": "der Mitschüler",
+          "categorie": "ent"
+        }
+      ],
+      "explication": "La famille a des liens de parenté ; l’entourage regroupe voisins, amis et collègues."
+    }
+  ]
+}

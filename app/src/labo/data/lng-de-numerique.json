@@ -1,0 +1,612 @@
+{
+  "id": "lng-de-numerique",
+  "titre": "Vocabulaire du numérique",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "der Computer / der Rechner",
+      "verso": "L’ordinateur. Der Laptop : l’ordinateur portable."
+    },
+    {
+      "id": "f2",
+      "recto": "das Internet / das Netz",
+      "verso": "Internet, le réseau. Ex. : im Internet surfen."
+    },
+    {
+      "id": "f3",
+      "recto": "die Datei",
+      "verso": "Le fichier. Ex. : eine Datei herunterladen (télécharger)."
+    },
+    {
+      "id": "f4",
+      "recto": "herunterladen / hochladen",
+      "verso": "Télécharger (vers soi) / téléverser. Verbes à particule séparable : Ich lade die Datei herunter."
+    },
+    {
+      "id": "f5",
+      "recto": "das Passwort",
+      "verso": "Le mot de passe. Pluriel : die Passwörter."
+    },
+    {
+      "id": "f6",
+      "recto": "der Datenschutz",
+      "verso": "La protection des données personnelles. Ex. : Der Datenschutz ist wichtig."
+    },
+    {
+      "id": "f7",
+      "recto": "die App",
+      "verso": "L’application mobile. Ex. : eine App installieren."
+    },
+    {
+      "id": "f8",
+      "recto": "das soziale Netzwerk",
+      "verso": "Le réseau social. Ex. : Instagram ist ein soziales Netzwerk."
+    },
+    {
+      "id": "f9",
+      "recto": "die Nachricht",
+      "verso": "Le message, l’information. Ex. : eine Nachricht schicken."
+    },
+    {
+      "id": "f10",
+      "recto": "die E-Mail",
+      "verso": "Le courriel, féminin : die E-Mail. Verbes : eine E-Mail schreiben, schicken."
+    },
+    {
+      "id": "f11",
+      "recto": "der Bildschirm",
+      "verso": "L’écran. Pluriel : die Bildschirme."
+    },
+    {
+      "id": "f12",
+      "recto": "die Tastatur / die Maus",
+      "verso": "Le clavier / la souris."
+    },
+    {
+      "id": "f13",
+      "recto": "online einkaufen",
+      "verso": "Acheter en ligne. Der Onlinehandel : le commerce en ligne."
+    },
+    {
+      "id": "f14",
+      "recto": "die Sicherheit",
+      "verso": "La sécurité. Ex. : die Sicherheit der Daten."
+    },
+    {
+      "id": "f15",
+      "recto": "der Nutzer / die Nutzerin",
+      "verso": "L’utilisateur, l’utilisatrice. Verbe : nutzen (utiliser)."
+    },
+    {
+      "id": "f16",
+      "recto": "das Update",
+      "verso": "La mise à jour. Verbe : aktualisieren."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Wie sagt man « le fichier » ?",
+      "choix": [
+        "das Daten",
+        "die Datei",
+        "der Dateien",
+        "das Datum"
+      ],
+      "bonne": 1,
+      "indice": "Article féminin.",
+      "explication": "Die Datei, féminin.",
+      "retours": [
+        "Das Daten n’existe pas ; au pluriel : die Daten, les données.",
+        "",
+        "C’est une forme de pluriel, pas le singulier.",
+        "Das Datum est la date, pas le fichier."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q2",
+      "question": "Er ___ die Datei aus dem Internet herunter.",
+      "choix": [
+        "lädt",
+        "laden",
+        "lädst",
+        "ladet"
+      ],
+      "bonne": 0,
+      "indice": "Particule séparable en fin de phrase.",
+      "explication": "Herunterladen se sépare : er lädt ... herunter (voyelle a devient ä).",
+      "retours": [
+        "",
+        "Laden va avec wir/sie, pas avec er.",
+        "Lädst va avec du.",
+        "Ladet va avec ihr, pas avec er."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q3",
+      "question": "Quel mot désigne le mot de passe ?",
+      "choix": [
+        "der Benutzername",
+        "das Wörterbuch",
+        "die Datei",
+        "das Passwort"
+      ],
+      "bonne": 3,
+      "indice": "Mot emprunté à l’anglais.",
+      "explication": "Das Passwort, neutre.",
+      "retours": [
+        "Le nom d’utilisateur, pas le mot de passe.",
+        "Le dictionnaire.",
+        "Le fichier.",
+        ""
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q4",
+      "question": "Was bedeutet « der Bildschirm » ?",
+      "choix": [
+        "La souris",
+        "Le clavier",
+        "L’écran",
+        "Le serveur"
+      ],
+      "bonne": 2,
+      "indice": "On y voit des images.",
+      "explication": "Bild (image) + Schirm (paravent).",
+      "retours": [
+        "La souris se dit die Maus.",
+        "Le clavier se dit die Tastatur.",
+        "",
+        "Le serveur se dit der Server."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q5",
+      "question": "Welcher Satz ist richtig?",
+      "choix": [
+        "Ich habe eine Nachricht schicken.",
+        "Ich habe eine Nachricht geschickt.",
+        "Ich bin eine Nachricht geschickt.",
+        "Ich habe geschickt eine Nachricht."
+      ],
+      "bonne": 1,
+      "indice": "Le participe est à la fin.",
+      "explication": "Perfekt : haben + participe passé en fin.",
+      "retours": [
+        "Il faut le participe passé geschickt.",
+        "",
+        "Schicken se conjugue avec haben.",
+        "Le participe passé va en fin de phrase."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q6",
+      "question": "« Datenschutz » bedeutet :",
+      "choix": [
+        "protection des données",
+        "vente de données",
+        "perte de données",
+        "traitement de texte"
+      ],
+      "bonne": 0,
+      "indice": "Schützen : protéger.",
+      "explication": "Schutz = protection.",
+      "retours": [
+        "",
+        "Cela se dit Datenverkauf.",
+        "Perte de données : Datenverlust.",
+        "Textverarbeitung."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q7",
+      "question": "Wie heißt der Artikel von « E-Mail » ?",
+      "choix": [
+        "der",
+        "das",
+        "den",
+        "die"
+      ],
+      "bonne": 3,
+      "indice": "Comme die Post.",
+      "explication": "Die E-Mail, féminin.",
+      "retours": [
+        "On dit la E-Mail, comme la Post.",
+        "Ce serait pour un mot neutre.",
+        "Den est l’accusatif masculin.",
+        ""
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q8",
+      "question": "Er surft jeden Abend ___ Internet.",
+      "choix": [
+        "in",
+        "am",
+        "im",
+        "zum"
+      ],
+      "bonne": 2,
+      "indice": "In + dem = ?",
+      "explication": "Im Internet : in dem Internet, datif.",
+      "retours": [
+        "Il faut un article contracté : im = in dem.",
+        "Am = an dem, pas de sens ici.",
+        "",
+        "Zum = zu dem, ne convient pas."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q9",
+      "question": "Wie sagt man « mettre à jour » ?",
+      "choix": [
+        "herunterladen",
+        "aktualisieren",
+        "löschen",
+        "speichern"
+      ],
+      "bonne": 1,
+      "indice": "Pense à actuel.",
+      "explication": "Das Update, aktualisieren.",
+      "retours": [
+        "C’est télécharger.",
+        "",
+        "C’est supprimer.",
+        "C’est enregistrer."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q10",
+      "question": "Ein soziales Netzwerk ist zum Beispiel :",
+      "choix": [
+        "Instagram",
+        "Excel",
+        "Windows",
+        "Word"
+      ],
+      "bonne": 0,
+      "indice": "Où partage-t-on des photos ?",
+      "explication": "Instagram est un réseau social.",
+      "retours": [
+        "",
+        "Excel est un tableur.",
+        "Windows est un système d’exploitation.",
+        "Word est un traitement de texte."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q11",
+      "question": "Quel verbe signifie « supprimer » ?",
+      "choix": [
+        "speichern",
+        "senden",
+        "öffnen",
+        "löschen"
+      ],
+      "bonne": 3,
+      "indice": "Le contraire d’enregistrer.",
+      "explication": "Löschen = supprimer, effacer.",
+      "retours": [
+        "Speichern veut dire enregistrer.",
+        "Senden veut dire envoyer.",
+        "Öffnen veut dire ouvrir.",
+        ""
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q12",
+      "question": "Der Laptop ist :",
+      "choix": [
+        "ein Drucker",
+        "ein Handy",
+        "ein tragbarer Computer",
+        "ein Bildschirm"
+      ],
+      "bonne": 2,
+      "indice": "On le porte.",
+      "explication": "Laptop = ordinateur portable.",
+      "retours": [
+        "L’imprimante se dit der Drucker.",
+        "Le portable téléphone se dit das Handy.",
+        "",
+        "C’est l’écran."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q13",
+      "question": "Online einkaufen heißt :",
+      "choix": [
+        "vendre en magasin",
+        "acheter par Internet",
+        "télécharger un jeu",
+        "envoyer un colis"
+      ],
+      "bonne": 1,
+      "indice": "Online = en ligne.",
+      "explication": "Einkaufen = faire des achats.",
+      "retours": [
+        "Cela se dit im Geschäft verkaufen.",
+        "",
+        "Cela se dit ein Spiel herunterladen.",
+        "Cela se dit ein Paket schicken."
+      ],
+      "notion": "Vocabulaire du numérique"
+    },
+    {
+      "id": "q14",
+      "question": "Die Maus und die Tastatur sind :",
+      "choix": [
+        "Eingabegeräte",
+        "Betriebssysteme",
+        "Netzwerke",
+        "Programme"
+      ],
+      "bonne": 0,
+      "indice": "Ce sont des périphériques d’entrée.",
+      "explication": "On saisit des données avec : Eingabegeräte.",
+      "retours": [
+        "",
+        "Un système d’exploitation est un logiciel.",
+        "Un réseau relie des appareils.",
+        "Un programme est un logiciel."
+      ],
+      "notion": "Vocabulaire du numérique"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Die E-Mail ist ein feminines Substantiv.",
+      "vrai": true,
+      "explication": "Die E-Mail, féminin."
+    },
+    {
+      "id": "v2",
+      "texte": "« Herunterladen » ist ein trennbares Verb.",
+      "vrai": true,
+      "explication": "On dit : Ich lade die Datei herunter."
+    },
+    {
+      "id": "v3",
+      "texte": "Das Passwort sollte man jedem Freund sagen.",
+      "vrai": false,
+      "explication": "Un mot de passe est personnel et secret."
+    },
+    {
+      "id": "v4",
+      "texte": "Die Maus ist ein Tier und ein Computerteil.",
+      "vrai": true,
+      "explication": "Le mot a deux sens : l’animal et le périphérique."
+    },
+    {
+      "id": "v5",
+      "texte": "« Der Bildschirm » heißt auf Französisch « le clavier ».",
+      "vrai": false,
+      "explication": "Der Bildschirm = l’écran."
+    },
+    {
+      "id": "v6",
+      "texte": "Mit einer App kann man ein Programm auf dem Handy benutzen.",
+      "vrai": true,
+      "explication": "Die App est une application mobile."
+    },
+    {
+      "id": "v7",
+      "texte": "« Löschen » bedeutet « enregistrer ».",
+      "vrai": false,
+      "explication": "Löschen = supprimer ; speichern = enregistrer."
+    },
+    {
+      "id": "v8",
+      "texte": "Der Datenschutz soll persönliche Daten schützen.",
+      "vrai": true,
+      "explication": "Datenschutz = protection des données personnelles."
+    },
+    {
+      "id": "v9",
+      "texte": "Man schreibt « das E-Mail » immer mit neutralem Artikel.",
+      "vrai": false,
+      "explication": "En Allemagne et en Autriche, on dit surtout die E-Mail."
+    },
+    {
+      "id": "v10",
+      "texte": "Ein Nutzer ist jemand, der etwas benutzt.",
+      "vrai": true,
+      "explication": "Nutzer vient de nutzen."
+    },
+    {
+      "id": "v11",
+      "texte": "Beim Onlinehandel kauft man im Geschäft.",
+      "vrai": false,
+      "explication": "Onlinehandel : commerce en ligne, pas en magasin."
+    },
+    {
+      "id": "v12",
+      "texte": "« Hochladen » ist das Gegenteil von « herunterladen ».",
+      "vrai": true,
+      "explication": "Téléverser et télécharger sont des contraires."
+    },
+    {
+      "id": "v13",
+      "texte": "Das Update installiert eine neuere Version.",
+      "vrai": true,
+      "explication": "Une mise à jour apporte une version plus récente."
+    },
+    {
+      "id": "v14",
+      "texte": "« Die Nachricht » kann « le message » oder « l’information » bedeuten.",
+      "vrai": true,
+      "explication": "Die Nachricht = le message ou l’info."
+    },
+    {
+      "id": "v15",
+      "texte": "Der Plural von « die Datei » ist « die Daten ».",
+      "vrai": false,
+      "explication": "Le pluriel est die Dateien ; die Daten = les données."
+    },
+    {
+      "id": "v16",
+      "texte": "Ein soziales Netzwerk ist ein Bildschirmtyp.",
+      "vrai": false,
+      "explication": "C’est un service en ligne, pas un écran."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Matériel ou logiciel ?",
+      "consigne": "Range chaque élément : matériel (Hardware), logiciel/application ou action.",
+      "categories": [
+        {
+          "id": "mat",
+          "libelle": "Matériel"
+        },
+        {
+          "id": "log",
+          "libelle": "Programme ou service"
+        },
+        {
+          "id": "act",
+          "libelle": "Action"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "der Bildschirm",
+          "categorie": "mat"
+        },
+        {
+          "id": "e2",
+          "texte": "die Tastatur",
+          "categorie": "mat"
+        },
+        {
+          "id": "e3",
+          "texte": "die Maus",
+          "categorie": "mat"
+        },
+        {
+          "id": "e4",
+          "texte": "der Drucker",
+          "categorie": "mat"
+        },
+        {
+          "id": "e5",
+          "texte": "die App",
+          "categorie": "log"
+        },
+        {
+          "id": "e6",
+          "texte": "das soziale Netzwerk",
+          "categorie": "log"
+        },
+        {
+          "id": "e7",
+          "texte": "das Betriebssystem",
+          "categorie": "log"
+        },
+        {
+          "id": "e8",
+          "texte": "herunterladen",
+          "categorie": "act"
+        },
+        {
+          "id": "e9",
+          "texte": "löschen",
+          "categorie": "act"
+        },
+        {
+          "id": "e10",
+          "texte": "speichern",
+          "categorie": "act"
+        }
+      ],
+      "explication": "Un objet physique est du matériel ; un programme tourne sur l’appareil ; un verbe est une action."
+    },
+    {
+      "id": "c2",
+      "titre": "Genre des mots d’informatique",
+      "consigne": "Range chaque nom avec le bon article.",
+      "categories": [
+        {
+          "id": "der",
+          "libelle": "der"
+        },
+        {
+          "id": "die",
+          "libelle": "die"
+        },
+        {
+          "id": "das",
+          "libelle": "das"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Computer",
+          "categorie": "der"
+        },
+        {
+          "id": "e2",
+          "texte": "Bildschirm",
+          "categorie": "der"
+        },
+        {
+          "id": "e3",
+          "texte": "Laptop",
+          "categorie": "der"
+        },
+        {
+          "id": "e4",
+          "texte": "Datei",
+          "categorie": "die"
+        },
+        {
+          "id": "e5",
+          "texte": "E-Mail",
+          "categorie": "die"
+        },
+        {
+          "id": "e6",
+          "texte": "Tastatur",
+          "categorie": "die"
+        },
+        {
+          "id": "e7",
+          "texte": "Maus",
+          "categorie": "die"
+        },
+        {
+          "id": "e8",
+          "texte": "Internet",
+          "categorie": "das"
+        },
+        {
+          "id": "e9",
+          "texte": "Passwort",
+          "categorie": "das"
+        },
+        {
+          "id": "e10",
+          "texte": "Update",
+          "categorie": "das"
+        }
+      ],
+      "explication": "Beaucoup d’emprunts à l’anglais en -er sont masculins, les mots en -ei et -ur féminins."
+    }
+  ]
+}
