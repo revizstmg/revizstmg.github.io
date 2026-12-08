@@ -14,7 +14,7 @@ describe('Labo lecture arabe', () => {
     expect(d.id).toBe('lng-ar-lecture')
     expect(d.langue).toBe('ar')
     expect(d.dir).toBe('rtl')
-    expect(Object.keys(d.niveaux).length).toBeGreaterThan(0)
+    expect(Object.keys(d.niveaux)).toEqual(['A2', 'B1', 'B2'])
     expect(entrees.map((e) => e.id)).toEqual(['lng-ar-lecture'])
   })
   it('6 textes par niveau, un par axe, ids uniques', () => {
