@@ -1587,6 +1587,885 @@
      }
     ]
    }
+  ],
+  "B2": [
+   {
+    "id": "en-b2-1",
+    "titre": "Watched, but safe?",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Last year, the council of a medium-sized town installed forty new surveillance cameras in its central streets. The decision, presented as a response to a rise in petty theft, was approved with little debate. Today, however, a growing number of residents wonder whether safety has been bought at the price of freedom.",
+     "Supporters of the cameras make a simple argument: if you have nothing to hide, you have nothing to fear. They point out that the footage helped police identify two burglars in the first six months, and that shopkeepers report feeling more secure at closing time. For many elderly people, the cameras are a reassuring presence. Moreover, public space is, by definition, a place where anyone can see us; why should a camera change anything?",
+     "Critics reply that there is a difference between being seen by a passer-by and being recorded, stored and analysed. A glance disappears in a second, whereas a recording can be kept for months and cross-checked with other data. They also fear that the technology will not stay confined to its original purpose. “Nobody would have accepted these cameras if we had been told that, one day, they might recognise faces,” argues a local lawyer, Naomi Ellis. “Once the equipment is installed, it is tempting to find new uses for it.”",
+     "The debate is further complicated by evidence that cameras do not always prevent crime; they sometimes merely move it a few streets away. A recent survey of residents showed that sixty per cent felt safer, yet only a third believed that the cameras had actually reduced offences. In other words, the feeling of security may matter as much as security itself.",
+     "Between these two positions, the council has proposed a compromise: recordings will be erased after thirty days, the cameras will be removed from the park where children play, and an independent committee will check how the images are used every year. Whether these guarantees will be enough remains to be seen. What is clear is that the question concerns more than one town. Each time we accept a little less privacy in exchange for a little more convenience, we redraw the boundary between the private and the public, and we should do so knowingly rather than by default."
+    ],
+    "glossaire": [
+     {
+      "mot": "petty theft",
+      "sens": "petits vols"
+     },
+     {
+      "mot": "footage",
+      "sens": "images enregistrées"
+     },
+     {
+      "mot": "cross-checked",
+      "sens": "recoupé"
+     },
+     {
+      "mot": "offence",
+      "sens": "infraction"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What is the main question raised by the article?",
+      "choix": [
+       "Whether security justifies a loss of privacy in public spaces",
+       "Whether the police should be more numerous",
+       "How to repair broken cameras",
+       "Whether shops should close earlier"
+      ],
+      "bonne": 0,
+      "explication": "Le texte s'interroge sur le prix de la sécurité : « whether safety has been bought at the price of freedom ».",
+      "retours": [
+       "",
+       "Les effectifs de police ne sont pas discutés.",
+       "Les caméras sont neuves et fonctionnent.",
+       "Les horaires des commerces ne sont pas en cause."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Supporters say the cameras helped identify burglars.",
+      "vrai": true,
+      "justification": "They point out that the footage helped police identify two burglars in the first six months, and that shopkeepers report feeling more secure at closing time.",
+      "explication": "Les partisans citent l'aide à l'identification de deux cambrioleurs.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "A survey showed that most residents think crime has fallen.",
+      "vrai": false,
+      "justification": "A recent survey of residents showed that sixty per cent felt safer, yet only a third believed that the cameras had actually reduced offences.",
+      "explication": "Seul un tiers pense que les infractions ont baissé, même si 60 % se sentent plus en sécurité.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "confined to",
+      "q": "What does “confined to” mean in the text?",
+      "choix": [
+       "opposed to",
+       "connected with",
+       "hidden from",
+       "limited to"
+      ],
+      "bonne": 3,
+      "explication": "« The technology will not stay confined to its original purpose » : la crainte est qu'elle ne reste pas limitée à son but initial.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "What does Naomi Ellis suggest with her remark about face recognition?",
+      "choix": [
+       "Citizens may have accepted the cameras without foreseeing their later uses.",
+       "The cameras already recognise faces.",
+       "Lawyers should install the cameras.",
+       "Face recognition is illegal."
+      ],
+      "bonne": 0,
+      "explication": "Elle dit que personne n'aurait accepté les caméras si on avait annoncé qu'elles pourraient reconnaître les visages : l'usage peut déborder le but initial.",
+      "retours": [
+       "",
+       "Elle emploie le conditionnel « might » : c'est une possibilité, pas un fait.",
+       "Elle est juriste, mais cela n'a pas de lien avec l'installation.",
+       "Le texte ne parle pas d'une interdiction légale."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "What does the survey result suggest?",
+      "choix": [
+       "Everybody dislikes cameras.",
+       "Feeling safe and being safe are not the same thing.",
+       "The cameras should be doubled.",
+       "Residents do not trust the survey."
+      ],
+      "bonne": 1,
+      "explication": "Le texte conclut : « the feeling of security may matter as much as security itself ».",
+      "retours": [
+       "Soixante pour cent des habitants se sentent plus en sécurité.",
+       "",
+       "Aucun avis n'est donné sur le doublement.",
+       "La confiance dans le sondage n'est pas discutée."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "Which measure is part of the council's compromise?",
+      "choix": [
+       "The committee will be chosen by the council only.",
+       "Cameras will be added in the park.",
+       "Recordings will be erased after thirty days.",
+       "Face recognition will be introduced."
+      ],
+      "bonne": 2,
+      "explication": "Le texte énumère : « recordings will be erased after thirty days ».",
+      "retours": [
+       "Le comité est dit « independent ».",
+       "Les caméras seront retirées du parc.",
+       "",
+       "La reconnaissance faciale est une crainte, pas une mesure."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What is the writer's final message?",
+      "choix": [
+       "The debate concerns only one town.",
+       "Cameras should be banned.",
+       "Convenience is more important than privacy.",
+       "Reduced privacy should be a conscious choice."
+      ],
+      "bonne": 3,
+      "explication": "La phrase finale invite à redessiner la frontière « knowingly rather than by default ».",
+      "retours": [
+       "Il écrit que la question concerne « more than one town ».",
+       "L'auteur ne réclame pas l'interdiction.",
+       "Il ne met pas la commodité au-dessus de la vie privée.",
+       ""
+      ],
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "en-b2-2",
+    "titre": "What to do with the old mill?",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "On the edge of the town of Calderbridge stands a huge brick building with a chimney taller than the church. For nearly a century, the Hargreaves cotton mill employed up to six hundred people, most of them women. It closed in 1983, and ever since, its windows have been broken, its floors invaded by pigeons and its future debated in council chambers. Now a developer has offered to turn it into luxury flats, and the town is divided.",
+     "Those in favour of the project insist that a ruin helps nobody. The site is dangerous, the roof is partly collapsed, and the council cannot afford repairs. The developer promises to keep the facade and the chimney, to create two hundred homes and to build a small park. “Memory is not preserved by letting a building rot,” says a local councillor. “If we wait any longer, there will be nothing left to remember.”",
+     "Opponents, however, argue that a facade is not a memory. They fear that the mill will become a pretty postcard stripped of its meaning. Among them is Edith Marsh, eighty-four, who worked there from the age of fourteen. “We spent ten hours a day next to machines so loud that we spoke in sign language,” she recalls. “I do not want it to be a place where rich people have breakfast. I want the children of this town to know what their grandmothers did.”",
+     "A third option has recently emerged. A group of former workers, historians and teachers has proposed a heritage centre, with a museum of textile history, workshops for schools and a café run by a local cooperative. The idea is attractive, but funding is uncertain, and experts warn that such centres often struggle to attract enough visitors to survive. The mill, they say, would need to be more than a museum: a living place, with offices and studios, where the past and present coexist.",
+     "What the dispute reveals is that heritage is not simply a matter of stones. It is a negotiation between those who want to preserve the past, those who want to use the land, and those who want to give it meaning. Perhaps the best solution lies in compromise: converting part of the site into housing, so that the building lives, while devoting another part to the story of the people who gave it life. Whatever is decided, the voices of the former workers, who are growing fewer every year, should be heard before it is too late."
+    ],
+    "glossaire": [
+     {
+      "mot": "mill",
+      "sens": "filature, usine textile"
+     },
+     {
+      "mot": "rot",
+      "sens": "pourrir"
+     },
+     {
+      "mot": "heritage",
+      "sens": "patrimoine"
+     },
+     {
+      "mot": "stripped of",
+      "sens": "privé de"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What is the main issue discussed in the text?",
+      "choix": [
+       "Why pigeons live in buildings",
+       "How to reopen the cotton factory",
+       "Who owns the church",
+       "How to preserve the memory of a closed mill while using the site"
+      ],
+      "bonne": 3,
+      "explication": "Le texte oppose plusieurs usages du site tout en cherchant comment en préserver la mémoire.",
+      "retours": [
+       "Les pigeons ne sont qu'un détail de l'état de ruine.",
+       "Personne ne propose de rouvrir l'usine.",
+       "L'église n'est citée que pour comparer la hauteur de la cheminée.",
+       ""
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The mill closed in the 1980s.",
+      "vrai": true,
+      "justification": "It closed in 1983, and ever since, its windows have been broken, its floors invaded by pigeons and its future debated in council chambers.",
+      "explication": "La date de fermeture est donnée dans le texte.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The developer wants to destroy the whole building.",
+      "vrai": false,
+      "justification": "The developer promises to keep the facade and the chimney, to create two hundred homes and to build a small park.",
+      "explication": "Le promoteur propose de conserver la façade et la cheminée.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Why does Edith Marsh oppose the project?",
+      "choix": [
+       "She wants to work in the mill again.",
+       "She dislikes the park.",
+       "She fears the mill will lose the story of the workers' lives.",
+       "She believes the building is safe."
+      ],
+      "bonne": 2,
+      "explication": "Elle ne veut pas d'un lieu pour « rich people » et souhaite que les enfants sachent ce que leurs grands-mères ont fait.",
+      "retours": [
+       "Elle évoque le passé, pas un retour au travail.",
+       "Le parc n'est pas sa préoccupation.",
+       "",
+       "Le texte dit que le site est dangereux."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "stripped of",
+      "q": "What does “stripped of” mean in the text?",
+      "choix": [
+       "made for",
+       "covered with",
+       "compared with",
+       "deprived of"
+      ],
+      "bonne": 3,
+      "explication": "Une « façade stripped of its meaning » est une façade privée de sa signification.",
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "What warning do experts give about the heritage centre?",
+      "choix": [
+       "It may not attract enough visitors to survive.",
+       "It will be too expensive for tourists.",
+       "It cannot include a café.",
+       "It would damage the chimney."
+      ],
+      "bonne": 0,
+      "explication": "Les experts préviennent que de tels centres ont du mal à attirer assez de visiteurs.",
+      "retours": [
+       "",
+       "Le prix d'entrée n'est pas évoqué.",
+       "Le café fait partie de la proposition.",
+       "La cheminée n'est pas menacée par ce projet."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What compromise does the writer suggest?",
+      "choix": [
+       "Demolishing the mill and building a park",
+       "Housing in one part and a place of memory in another",
+       "Keeping the building empty",
+       "Selling it to the highest bidder"
+      ],
+      "bonne": 1,
+      "explication": "L'auteur propose de convertir une partie en logements et de consacrer une autre partie à l'histoire des ouvrières et ouvriers.",
+      "retours": [
+       "Aucune démolition n'est proposée.",
+       "",
+       "Un bâtiment vide est justement le problème.",
+       "L'auteur ne défend pas une vente au plus offrant."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "The mill closes.",
+       "A developer proposes luxury flats.",
+       "A group proposes a heritage centre.",
+       "The writer suggests a compromise."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-b2-3",
+    "titre": "When seeing is no longer believing",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "A few months ago, a short video circulated on social networks showing a well-known head of state announcing an unexpected measure. Within hours, it had been viewed millions of times. Then journalists proved that the video was entirely synthetic: the voice, the face and even the background had been generated by software. By then, however, the damage was done; for many viewers, the correction came too late, or never came at all.",
+     "Such fabrications, sometimes called “deepfakes”, are not entirely new, for photographs have been retouched since the nineteenth century. What has changed is the quality, the speed and the cost. Anyone with a laptop can now produce images that would have required a film studio a decade ago. Consequently, we face a paradox: the more convincing the tools become, the less we can trust what we see.",
+     "Some experts consider that the danger is overestimated. They remind us that rumours have always existed, and that societies have learnt to cope with propaganda, forged documents and hoaxes. Besides, a fake can be refuted, whereas a feeling of doubt is harder to cure. This is precisely where the second, subtler risk lies. When people know that anything can be falsified, a politician caught on camera can simply claim that the recording is fake. Truth is then threatened not only by lies but also by the general suspicion that nothing is certain.",
+     "What can be done? Technical solutions exist: watermarks that mark generated content, tools that detect traces of manipulation, and platforms that label doubtful clips. Yet none of these is perfect, and the forgers are constantly improving. Laws may also help, provided that they target malicious uses rather than creative ones; after all, the same technology allows an actor to appear younger in a film or a museum to bring a historical figure to life.",
+     "The most lasting remedy is probably educational. Citizens need to learn to ask simple questions: who published this, what is the source, who benefits? Schools should train young people to compare sources instead of reacting to the first image that moves them. This does not mean becoming cynical. A healthy sceptic is not someone who believes nothing, but someone who is willing to wait for proof before sharing."
+    ],
+    "glossaire": [
+     {
+      "mot": "hoax",
+      "sens": "canular"
+     },
+     {
+      "mot": "forged",
+      "sens": "falsifié"
+     },
+     {
+      "mot": "watermark",
+      "sens": "filigrane"
+     },
+     {
+      "mot": "refuted",
+      "sens": "réfuté"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What is the “paradox” mentioned in the second paragraph?",
+      "choix": [
+       "Studios are more expensive than laptops.",
+       "Fakes are cheaper but less convincing.",
+       "The better fakes become, the less we can trust images.",
+       "Photographs are more reliable than before."
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit : « the more convincing the tools become, the less we can trust what we see ».",
+      "retours": [
+       "La comparaison coût/studio est un détail, pas le paradoxe.",
+       "Les faux sont à la fois moins chers et plus convaincants.",
+       "",
+       "Le texte dit l'inverse : la confiance baisse."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Photographs have been retouched since the nineteenth century.",
+      "vrai": true,
+      "justification": "Such fabrications, sometimes called “deepfakes”, are not entirely new, for photographs have been retouched since the nineteenth century.",
+      "explication": "Le texte rappelle que la manipulation d'images est ancienne.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The video of the head of state was genuine.",
+      "vrai": false,
+      "justification": "Then journalists proved that the video was entirely synthetic: the voice, the face and even the background had been generated by software.",
+      "explication": "Les journalistes ont prouvé que la vidéo était entièrement synthétique.",
+      "niveau": 1
+     },
+     {
+      "type": "inference",
+      "q": "What is the “second, subtler risk”?",
+      "choix": [
+       "Fakes will become illegal.",
+       "Real evidence can be dismissed as fake.",
+       "People will stop using social networks.",
+       "Journalists will invent news."
+      ],
+      "bonne": 1,
+      "explication": "Le texte explique qu'un politique pris sur le fait peut dire que l'enregistrement est faux : la vérité est menacée par le doute général.",
+      "retours": [
+       "Les lois sont évoquées plus loin comme solution.",
+       "",
+       "Le texte ne prévoit pas cet abandon.",
+       "Les journalistes sont ceux qui démontrent la fausseté."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "cope with",
+      "q": "What does “cope with” mean in the text?",
+      "choix": [
+       "get rid of",
+       "be afraid of",
+       "manage to deal with",
+       "hide from"
+      ],
+      "bonne": 2,
+      "explication": "« Societies have learnt to cope with propaganda » : elles ont appris à y faire face.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What condition does the writer set for new laws?",
+      "choix": [
+       "They should be written by platforms.",
+       "They should ban all video editing.",
+       "They should apply only to actors.",
+       "They should target malicious uses, not creative ones."
+      ],
+      "bonne": 3,
+      "explication": "Le texte dit : « provided that they target malicious uses rather than creative ones ».",
+      "retours": [
+       "Rien n'est dit sur les rédacteurs de la loi.",
+       "L'auteur n'est pas favorable à une interdiction générale.",
+       "Les acteurs ne sont qu'un exemple d'usage légitime.",
+       ""
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What is the writer's conclusion?",
+      "choix": [
+       "Education to compare sources is the most lasting remedy.",
+       "Technology will solve the problem soon.",
+       "Nobody should believe anything.",
+       "Social networks must disappear."
+      ],
+      "bonne": 0,
+      "explication": "L'auteur écrit que le remède le plus durable est « probably educational » : apprendre à questionner les sources.",
+      "retours": [
+       "",
+       "Il juge que les outils techniques ne sont pas parfaits.",
+       "Il dit que le scepticisme sain n'est pas du cynisme.",
+       "Il ne demande pas la disparition des réseaux."
+      ],
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "en-b2-4",
+    "titre": "Green words, grey facts",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Walk down any supermarket aisle and you will meet an army of green words: “natural”, “eco-friendly”, “planet-friendly”, “carbon-conscious”. Packages are decorated with leaves, and plastic bottles proudly announce that they are “100% recyclable”. Over the last decade, as consumers have grown more concerned about the climate, companies have discovered that sustainability sells. The difficulty is that communication does not always match practice.",
+     "This gap has a name: greenwashing. It occurs when an organisation spends more effort on appearing environmentally responsible than on actually reducing its impact. The techniques are often subtle. A company may highlight one small virtue, such as a recycled label, while ignoring the larger damage of its production. It may use vague claims that cannot be checked, or invent its own certificates with a reassuring logo. Sometimes the claim is technically true but misleading: a bottle may indeed be recyclable in theory, even though no facility in the country can recycle it.",
+     "Why do companies take the risk? In the short term, the benefits are tempting: a more attractive image, higher prices and fewer questions. Yet the strategy is fragile. In an age of social media, a single investigation by a journalist or an association can reveal the contradiction and damage a reputation built over years. Customers who feel deceived are rarely forgiving, and some countries now impose fines on firms whose environmental claims are unproven.",
+     "It would be unfair, however, to suspect every green message. Many businesses sincerely invest in cleaner production, and a genuine improvement deserves to be communicated; silence would help no one. The question is how to do so honestly. Experts advise precise statements supported by figures (“packaging reduced by thirty per cent since last year”) rather than slogans, together with independent verification and the admission of remaining weaknesses. Paradoxically, a company that says “we are not perfect, but here is what we are doing” often earns more trust than one claiming to be flawless.",
+     "For consumers, the best protection is a habit of questioning: What exactly is being claimed? Who verified it? What is not being said? The answers will not always be simple, but the effort is worthwhile. In a world saturated with persuasive messages, critical reading is no longer a luxury; it is a form of citizenship."
+    ],
+    "glossaire": [
+     {
+      "mot": "aisle",
+      "sens": "rayon, allée"
+     },
+     {
+      "mot": "claim",
+      "sens": "affirmation, allégation"
+     },
+     {
+      "mot": "fine",
+      "sens": "amende"
+     },
+     {
+      "mot": "flawless",
+      "sens": "sans défaut"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "How does the writer define greenwashing?",
+      "choix": [
+       "Cleaning products with water",
+       "Spending more effort on looking green than on reducing impact",
+       "Selling only recycled products",
+       "Banning plastic bottles"
+      ],
+      "bonne": 1,
+      "explication": "Définition donnée : « spends more effort on appearing environmentally responsible than on actually reducing its impact ».",
+      "retours": [
+       "Le mot n'a aucun lien avec le lavage au sens propre.",
+       "",
+       "Ce serait l'inverse du greenwashing.",
+       "Le texte ne parle pas d'interdiction."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "A claim can be technically true and still misleading.",
+      "vrai": true,
+      "justification": "Sometimes the claim is technically true but misleading: a bottle may indeed be recyclable in theory, even though no facility in the country can recycle it.",
+      "explication": "Le texte donne l'exemple de la bouteille recyclable en théorie.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Companies are never punished for false environmental claims.",
+      "vrai": false,
+      "justification": "Customers who feel deceived are rarely forgiving, and some countries now impose fines on firms whose environmental claims are unproven.",
+      "explication": "Des amendes existent dans certains pays et les clients sont peu indulgents.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "fragile",
+      "q": "What does “fragile” mean in the text?",
+      "choix": [
+       "easily damaged",
+       "very expensive",
+       "long-lasting",
+       "well known"
+      ],
+      "bonne": 0,
+      "explication": "« The strategy is fragile » : elle peut vite s'effondrer si le mensonge est révélé.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Why does a company that admits imperfections often gain more trust?",
+      "choix": [
+       "Customers prefer imperfect products.",
+       "Honesty looks more credible than a claim to be perfect.",
+       "Laws oblige companies to be imperfect.",
+       "Admissions reduce prices."
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit qu'une entreprise qui avoue ses faiblesses « often earns more trust » que celle qui se prétend sans défaut : la franchise est plus crédible.",
+      "retours": [
+       "Il s'agit de crédibilité de la communication, pas de préférence pour les défauts.",
+       "",
+       "Aucune loi n'impose cela.",
+       "Les prix ne sont pas évoqués."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "Which advice do experts give for honest communication?",
+      "choix": [
+       "Avoid mentioning improvements",
+       "Use bigger logos",
+       "Use precise figures and independent verification",
+       "Create your own certificate"
+      ],
+      "bonne": 2,
+      "explication": "Les experts conseillent des « precise statements supported by figures » et une vérification indépendante.",
+      "retours": [
+       "Le texte juge légitime de communiquer les vraies améliorations.",
+       "Un logo plus grand relève des techniques de greenwashing.",
+       "",
+       "Les certificats inventés sont une technique critiquée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does the last sentence suggest?",
+      "choix": [
+       "Consumers should ignore green products.",
+       "Advertising should be banned.",
+       "Only experts can understand claims.",
+       "Critical reading is part of being a responsible citizen."
+      ],
+      "bonne": 3,
+      "explication": "La phrase finale dit que la lecture critique est « a form of citizenship ».",
+      "retours": [
+       "Il ne recommande pas d'ignorer les produits verts.",
+       "L'auteur ne demande pas d'interdire la publicité.",
+       "Au contraire, il encourage les consommateurs à se poser des questions.",
+       ""
+      ],
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "en-b2-5",
+    "titre": "Should the vote go online?",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "In an era when we can book a flight, open a bank account or consult a doctor from a smartphone, it seems almost old-fashioned to vote with paper and an envelope. Every election, turnout statistics prompt the same question: if citizens can do everything else online, why not allow them to vote the same way? The idea has enthusiastic defenders, but also serious critics.",
+     "The case for online voting rests mainly on participation. Young people, travellers and people with reduced mobility find it easier to vote from home, and some countries have noticed a modest increase in turnout among them. Counting would be faster and cheaper, and mistakes in filling in a ballot could be reduced. Advocates also argue that refusing the digital option sends a message of distrust towards a generation that lives online.",
+     "Yet the objections are weighty. The first concerns security. A polling booth, with its curtain and its observers, is a simple but effective device: it guarantees that each citizen votes alone, in secret and without pressure. At home, nothing prevents a relative, an employer or a stranger from looking over a shoulder. Furthermore, an election must be verifiable by anyone, whereas software is understood by very few people. If a system were hacked, it could be difficult to prove it, and even harder to repair the loss of confidence.",
+     "A second objection is about equality. Not every citizen owns a recent device or feels comfortable with technology. A shift to digital voting might therefore widen the gap between those who are connected and those who are not, precisely when democracy needs to include everyone. It is worth noting that the aim of an election is not merely to be efficient; it is to be accepted by the losers as well as the winners, and trust depends partly on the simplicity of the process.",
+     "Perhaps the wisest path is gradual. Several countries have chosen to experiment with limited trials, for instance for citizens living abroad, while keeping the traditional ballot for everyone else. Others invest in the “easy” parts of democracy, such as online registration to vote or digital consultations on local projects, which do not affect the secrecy of the ballot. These steps recognise that technology can strengthen participation without replacing the symbolic act of going to the polling station, where citizens meet, queue and, for a few minutes, are equal."
+    ],
+    "glossaire": [
+     {
+      "mot": "turnout",
+      "sens": "taux de participation"
+     },
+     {
+      "mot": "ballot",
+      "sens": "bulletin de vote, scrutin"
+     },
+     {
+      "mot": "polling booth",
+      "sens": "isoloir"
+     },
+     {
+      "mot": "hacked",
+      "sens": "piraté"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What is the main argument in favour of online voting?",
+      "choix": [
+       "It could increase participation.",
+       "It is more mysterious.",
+       "It removes the need for elections.",
+       "It is older than paper voting."
+      ],
+      "bonne": 0,
+      "explication": "Le texte dit que l'argument repose « mainly on participation ».",
+      "retours": [
+       "",
+       "Le texte ne décrit rien de mystérieux.",
+       "Il ne s'agit pas de supprimer les élections.",
+       "Le vote papier est l'ancien système."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "In a polling booth, voters are protected from pressure.",
+      "vrai": true,
+      "justification": "A polling booth, with its curtain and its observers, is a simple but effective device: it guarantees that each citizen votes alone, in secret and without pressure.",
+      "explication": "La phrase du texte décrit cette garantie de l'isoloir.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The writer says that all citizens are comfortable with technology.",
+      "vrai": false,
+      "justification": "Not every citizen owns a recent device or feels comfortable with technology.",
+      "explication": "Le texte souligne l'inégalité d'accès au numérique.",
+      "niveau": 1
+     },
+     {
+      "type": "inference",
+      "q": "Why would a hacked system be especially damaging?",
+      "choix": [
+       "It would be cheaper to repair.",
+       "It would make voting faster.",
+       "It would increase turnout.",
+       "It could be hard to prove and would damage trust."
+      ],
+      "bonne": 3,
+      "explication": "Le texte dit qu'il serait difficile de prouver le piratage et de « repair the loss of confidence ».",
+      "retours": [
+       "Le coût n'est pas l'enjeu principal.",
+       "La rapidité n'est pas l'enjeu après un piratage.",
+       "Rien ne suggère une hausse de la participation.",
+       ""
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "weighty",
+      "q": "What does “weighty” mean in the text?",
+      "choix": [
+       "serious and important",
+       "heavy to carry",
+       "expensive",
+       "unusual"
+      ],
+      "bonne": 0,
+      "explication": "« The objections are weighty » : les objections sont sérieuses et ont du poids.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does the writer suggest at the end?",
+      "choix": [
+       "Replace paper ballots immediately",
+       "Experiment gradually while keeping the traditional vote",
+       "Abandon digital tools completely",
+       "Vote only abroad"
+      ],
+      "bonne": 1,
+      "explication": "Le dernier paragraphe recommande un chemin graduel avec des essais limités tout en gardant le bulletin traditionnel.",
+      "retours": [
+       "L'auteur est prudent et refuse un remplacement immédiat.",
+       "",
+       "Il encourage les outils numériques non liés au secret du vote.",
+       "Les citoyens à l'étranger ne sont qu'un exemple d'essai."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does the polling station represent, according to the last sentence?",
+      "choix": [
+       "An old building",
+       "A place for tests",
+       "A place where citizens meet and are equal",
+       "A place to register online"
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit que dans le bureau de vote les citoyens « meet, queue and, for a few minutes, are equal ».",
+      "retours": [
+       "L'adjectif « old » n'est pas la valeur mise en avant.",
+       "Le bureau de vote n'est pas un lieu de test.",
+       "",
+       "L'inscription en ligne est citée comme étape numérique distincte."
+      ],
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "en-b2-6",
+    "titre": "The commuter between two countries",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Every weekday at six forty, Lucas Meyer leaves his house in a French village, drives twenty minutes, and crosses a border without noticing. There is no barrier, no queue, only a blue sign with a circle of yellow stars. He then works for a company in Luxembourg, earns a salary that would be much harder to find at home, and returns each evening to a country where his rent is lower. Lucas is one of the hundreds of thousands of cross-border workers who make daily use of what the European Union calls free movement.",
+     "At first sight, his situation illustrates the benefits of integration. The absence of border controls within the Schengen area saves him an hour a day. His qualifications are recognised in both countries, and his employer can recruit from a pool of candidates far wider than the local population. Regions that were once peripheral, divided by history, now share a labour market, and entire local economies depend on it.",
+     "Nevertheless, this arrangement is not as simple as the blue sign suggests. Lucas pays income tax in one country and local taxes in another, and he has to understand two social security systems. When the pandemic led certain countries to close their borders, thousands of workers like him suddenly found themselves unable to reach their jobs or were forced to wait for exemptions. Moreover, residents on both sides sometimes complain that the system creates inequalities: housing prices rise near the border, and some local employers struggle to hire because of higher salaries across the frontier.",
+     "These tensions help explain why the European project provokes mixed feelings. Supporters see in Lucas the proof of a concrete Europe, one that improves everyday life without grand speeches. Sceptics reply that integration moves faster than the ability of citizens and institutions to adapt, and that the benefits are unevenly distributed. Both views contain some truth, which is perhaps why they are rarely resolved by slogans.",
+     "For his part, Lucas has no strong political theory. “I just see that it works for me,” he says, “but I would not like it if tomorrow someone told me that I had to queue at the border again.” His remark is revealing. People rarely notice an achievement until it is threatened. What the Union offers is not a utopia, but a framework in which neighbours can cooperate; its success will depend on the willingness of citizens to keep improving it rather than to take it for granted."
+    ],
+    "glossaire": [
+     {
+      "mot": "cross-border worker",
+      "sens": "travailleur frontalier"
+     },
+     {
+      "mot": "exemption",
+      "sens": "dérogation"
+     },
+     {
+      "mot": "peripheral",
+      "sens": "périphérique"
+     },
+     {
+      "mot": "utopia",
+      "sens": "utopie"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What does Lucas's daily journey illustrate?",
+      "choix": [
+       "The end of national taxes",
+       "The danger of long commutes",
+       "The failure of the Schengen area",
+       "The practical effects of free movement in the EU"
+      ],
+      "bonne": 3,
+      "explication": "Le texte le présente comme un utilisateur quotidien de « free movement ».",
+      "retours": [
+       "Il paie encore des impôts dans deux pays.",
+       "Le trajet ne dure que vingt minutes.",
+       "Au contraire, Schengen lui fait gagner du temps.",
+       ""
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "There is a barrier at the border Lucas crosses.",
+      "vrai": false,
+      "justification": "There is no barrier, no queue, only a blue sign with a circle of yellow stars.",
+      "explication": "Il n'y a ni barrière ni file d'attente à cette frontière.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Lucas's qualifications are recognised in both countries.",
+      "vrai": true,
+      "justification": "His qualifications are recognised in both countries, and his employer can recruit from a pool of candidates far wider than the local population.",
+      "explication": "Le texte mentionne la reconnaissance des qualifications des deux côtés.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "peripheral",
+      "q": "What does “peripheral” mean in the text?",
+      "choix": [
+       "well governed",
+       "very rich",
+       "far from the centre",
+       "dangerous"
+      ],
+      "bonne": 2,
+      "explication": "Les régions « once peripheral » étaient éloignées des centres économiques.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "Why did the pandemic cause problems for workers like Lucas?",
+      "choix": [
+       "Employers stopped recruiting.",
+       "Salaries were reduced by law.",
+       "Schengen was abolished for ever.",
+       "Closed borders made it hard to reach their jobs."
+      ],
+      "bonne": 3,
+      "explication": "Le texte dit que des milliers de travailleurs étaient « unable to reach their jobs » à cause de la fermeture de frontières.",
+      "retours": [
+       "Le texte ne parle pas d'arrêt des recrutements.",
+       "Aucune loi sur les salaires n'est mentionnée.",
+       "Le texte ne dit pas que Schengen a été supprimé définitivement.",
+       ""
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What complaint do residents sometimes make?",
+      "choix": [
+       "Housing prices rise and some employers struggle to hire.",
+       "The blue sign is ugly.",
+       "Borders are always closed.",
+       "Taxes are too low."
+      ],
+      "bonne": 0,
+      "explication": "Le texte cite la hausse du prix des logements et la difficulté des employeurs locaux à recruter.",
+      "retours": [
+       "",
+       "Le panneau est neutre dans le texte.",
+       "Les frontières sont ouvertes en temps normal.",
+       "Les impôts ne sont pas jugés trop bas."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does Lucas's final remark reveal?",
+      "choix": [
+       "He strongly supports one political party.",
+       "People notice a benefit mostly when it is threatened.",
+       "He wants to change jobs.",
+       "He dislikes Luxembourg."
+      ],
+      "bonne": 1,
+      "explication": "L'auteur commente : « People rarely notice an achievement until it is threatened. »",
+      "retours": [
+       "Lucas dit qu'il n'a pas de théorie politique forte.",
+       "",
+       "Rien n'indique qu'il souhaite changer d'emploi.",
+       "Il apprécie plutôt la situation actuelle."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "What is the writer's view of the European Union?",
+      "choix": [
+       "It has failed completely.",
+       "It is a perfect utopia.",
+       "It is a useful framework that needs to be improved, not taken for granted.",
+       "It is useful only for workers."
+      ],
+      "bonne": 2,
+      "explication": "La conclusion dit que ce n'est pas une utopie mais un cadre dont le succès dépend de la volonté de l'améliorer.",
+      "retours": [
+       "Il montre les avantages concrets.",
+       "L'auteur écrit explicitement « not a utopia ».",
+       "",
+       "Il évoque les citoyens en général."
+      ],
+      "niveau": 3
+     }
+    ]
+   }
   ]
  }
 }
