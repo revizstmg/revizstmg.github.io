@@ -71,9 +71,26 @@ export function bilanMatiere(lignes, prog) {
 // Recherche d'un chapitre : insensible aux accents et à la casse ; tous les mots saisis doivent se retrouver (titre, thème ou matière).
 export const normaliser = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
+// Distance d'édition ≤ 1 (une lettre en trop, en moins, changée ou deux lettres échangées) : « sueil » retrouve « seuil ».
+function procheDe(a, b) {
+  if (a === b) return true
+  if (Math.abs(a.length - b.length) > 1) return false
+  let i = 0
+  while (i < a.length && i < b.length && a[i] === b[i]) i++
+  if (a.length === b.length) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
+  return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i)
+}
+
 export function chercher(plans, requete, limite = 30) {
   const mots = normaliser(requete).split(' ').filter(Boolean)
   if (!mots.length) return []
+  const exact = chercherAvec(plans, mots, limite, (champs, m) => champs.includes(m))
+  if (exact.length) return exact
+  // Rien de trouvé : on tolère une faute de frappe sur les mots d'au moins 4 lettres.
+  return chercherAvec(plans, mots, limite, (champs, m) => champs.includes(m) || (m.length >= 4 && champs.split(' ').some((w) => procheDe(w, m))))
+}
+
+function chercherAvec(plans, mots, limite, ok) {
   const trouves = []
   for (const { matiere, themes } of plans) {
     for (const t of themes) {
@@ -81,7 +98,7 @@ export function chercher(plans, requete, limite = 30) {
         for (const ligne of g.lignes) {
           const titre = normaliser(ligne.titre)
           const champs = `${titre} ${normaliser(t.titre)} ${normaliser(matiere.short || matiere.name)}`
-          if (!mots.every((m) => champs.includes(m))) continue
+          if (!mots.every((m) => ok(champs, m))) continue
           const rang = mots.every((m) => titre.includes(m)) ? 0 : 1
           trouves.push({ rang, matiere, theme: t.titre, ligne })
         }
