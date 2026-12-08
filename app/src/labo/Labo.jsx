@@ -10,7 +10,8 @@ import { getLabo, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDe
 import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
-import { enregistrerResultat, etatLabo, etapesParcours, lireProgression, ecrireProgression, noterJour, noterOuverture } from './progression.js'
+import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo, etapesParcours, lireProgression, ecrireProgression, noterJour, noterOuverture, niveauxMaitrises } from './progression.js'
+import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
 import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour } from './xp.js'
@@ -23,9 +24,10 @@ const VraiFaux = lazy(() => import('./modules/VraiFaux.jsx'))
 const Classer = lazy(() => import('./modules/Classer.jsx'))
 const Cas = lazy(() => import('./modules/Cas.jsx'))
 const CalculGuide = lazy(() => import('./modules/CalculGuide.jsx'))
+const Lecture = lazy(() => import('./modules/Lecture.jsx'))
 const Parcours = lazy(() => import('./modules/Parcours.jsx'))
 const Erreurs = lazy(() => import('./modules/Erreurs.jsx'))
-const MODULES = { parcours: Parcours, erreurs: Erreurs, escalier: Escalier, flashcards: Flashcards, 'plus-moins': PlusOuMoins, qcm: Qcm, 'vrai-faux': VraiFaux, classer: Classer, cas: Cas, calcul: CalculGuide }
+const MODULES = { parcours: Parcours, erreurs: Erreurs, escalier: Escalier, flashcards: Flashcards, 'plus-moins': PlusOuMoins, qcm: Qcm, 'vrai-faux': VraiFaux, classer: Classer, cas: Cas, calcul: CalculGuide, lecture: Lecture }
 
 const DUREE_TOAST_MS = 2600
 
@@ -149,6 +151,17 @@ function LaboOuvert({ labo, onglet }) {
     if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast('Chapitre maîtrisé !', 'niveau')
   }, [compte, labo, toast])
 
+  // Compréhension écrite : le niveau choisi (modifiable à tout moment) et le résultat d'un texte (progression par niveau).
+  const choisirNiveau = useCallback((niveau) => {
+    setProgression(ecrireProgression(compte, choisirNiveauLecture(lireProgression(compte), labo.id, niveau)))
+  }, [compte, labo.id])
+  const resultatTexte = useCallback((niveau, texteId, score) => {
+    const avant = lireProgression(compte)
+    const apres = ecrireProgression(compte, enregistrerLecture(avant, labo.id, niveau, texteId, score))
+    setProgression(apres)
+    if (!niveauxMaitrises(avant, labo.id).includes(niveau) && niveauxMaitrises(apres, labo.id).includes(niveau)) toast(`Niveau ${niveau} maîtrisé !`, 'niveau')
+  }, [compte, labo.id, toast])
+
   // Dernier Labo ouvert (bouton « Reprendre » de l'espace Labo).
   useEffect(() => { try { ecrireProgression(compte, noterOuverture(lireProgression(compte), labo, adresseLabo(labo))) } catch { /* reprise secondaire */ } }, [compte, labo])
 
@@ -163,7 +176,7 @@ function LaboOuvert({ labo, onglet }) {
   const itemsErreurs = useMemo(() => {
     const brut = erreursDuLabo(suivi, labo.id)
     if (!donnees) return brut
-    const liste = { qcm: donnees.qcm, vf: donnees.vraiFaux, flash: donnees.flashcards, classer: donnees.classer }
+    const liste = { qcm: donnees.qcm, vf: donnees.vraiFaux, flash: donnees.flashcards, classer: donnees.classer, lecture: toutesLesQuestions(donnees) }
     return brut.filter((e) => Array.isArray(liste[e.m]) && liste[e.m].some((x) => x.id === e.id))
   }, [suivi, labo.id, donnees])
   const nbErreurs = itemsErreurs.length
@@ -178,8 +191,8 @@ function LaboOuvert({ labo, onglet }) {
 
   const contexte = useMemo(() => ({
     labo, generateur, donnees, entreprise, nouvelleEntreprise, memoire, etat, gagner, badge, meilleur, resultat, toast,
-    compte, progression, etapes, aller, reprise, astuces, noter, erreurs: itemsErreurs, nbErreurs,
-  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast, compte, progression, etapes, aller, reprise, astuces, noter, itemsErreurs, nbErreurs])
+    compte, progression, etapes, aller, reprise, astuces, noter, erreurs: itemsErreurs, nbErreurs, choisirNiveau, resultatTexte,
+  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast, compte, progression, etapes, aller, reprise, astuces, noter, itemsErreurs, nbErreurs, choisirNiveau, resultatTexte])
 
   const titre = titreDe(etat.xp, titres)
   const badges = badgesDuLabo(onglets.map((o) => o.module))

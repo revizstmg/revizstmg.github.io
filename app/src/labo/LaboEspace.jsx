@@ -9,8 +9,8 @@ import { subjectsForProf, subjectsForTrack } from '../data/tracks.js'
 import { chargerMatiere, getSubject, matiereChargee } from '../data/index.js'
 import Contenu from '../content/Contenu.jsx'
 import Introuvable from '../pages/Introuvable.jsx'
-import { bilanMatiere, lignesDuPlan, matiereDuLabo, plan } from './espace.js'
-import { LIBELLES_ETAT, aRevoir, badgesEspace, etatLabo, jauge, lireProgression, serie } from './progression.js'
+import { bilanMatiere, lignesDuPlan, matiereDuLabo, matiereLangues, plan } from './espace.js'
+import { LIBELLES_ETAT, aRevoir, badgesEspace, etatLabo, jauge, lireProgression, niveauLecture, serie } from './progression.js'
 import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
 import { adresseLabo } from './index.js'
@@ -27,7 +27,7 @@ function Barre({ valeur, nom }) {
   return <div className="labo-xp" role="progressbar" aria-label={nom} aria-valuemin={0} aria-valuemax={100} aria-valuenow={valeur}><span style={{ width: `${valeur}%` }} /></div>
 }
 
-// Les matières qui ont un Labo pour cet élève : celles de sa filière, sans langues ni EPS.
+// Les matières qui ont un Labo pour cet élève : celles de sa filière ; les langues seulement avec leurs Labos de compréhension écrite, jamais l'EPS.
 function useMatieres() {
   const { state } = useStore()
   const prof = state.account?.role === 'prof'
@@ -43,9 +43,10 @@ export default function LaboEspace() {
   // Charge les matières l'une après l'autre : les cartes sont là tout de suite, les nombres arrivent ensuite.
   useEffect(() => {
     let vivant = true
-    const calculer = (id) => { if (vivant && matiereChargee(id)) setLignes((l) => (l[id] ? l : { ...l, [id]: lignesDuPlan(plan(id)) })) }
+    const calculer = (id) => { if (vivant && (matiereLangues(id) || matiereChargee(id))) setLignes((l) => (l[id] ? l : { ...l, [id]: lignesDuPlan(plan(id)) })) }
     ;(async () => {
       for (const m of matieres) {
+        if (matiereLangues(m.id)) { calculer(m.id); continue } // pas de contenu de matière à charger
         try { await chargerMatiere(m.id) } catch { continue }
         await new Promise((r) => setTimeout(r, 0))
         calculer(m.id)
@@ -130,7 +131,7 @@ export default function LaboEspace() {
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-xl" style={{ backgroundColor: `${m.color}22` }} aria-hidden>{m.icon || '📘'}</span>
                     <span className="font-display text-sm font-semibold leading-tight">{m.short || m.name}</span>
                   </span>
-                  <span className="text-xs labo-doux" data-labo-compte>{b ? `${pluriel(b.total, 'chapitre', 'chapitres')} · ${pluriel(b.maitrises, 'maîtrisé', 'maîtrisés')}` : 'Chargement…'}</span>
+                  <span className="text-xs labo-doux" data-labo-compte>{b ? `${matiereLangues(m.id) ? pluriel(b.total, 'langue', 'langues') : pluriel(b.total, 'chapitre', 'chapitres')} · ${pluriel(b.maitrises, 'maîtrisé', 'maîtrisés')}` : 'Chargement…'}</span>
                   {b && b.total > 0 && <Barre valeur={b.pct} nom={`Maîtrise en ${m.short || m.name}`} />}
                 </Link>
               </li>
@@ -148,6 +149,7 @@ export function LaboMatiere() {
   const m = getSubject(matiere)
   if (!state.track) return <Navigate to="/" replace />
   if (!m || !matiereDuLabo(m)) return <Introuvable />
+  if (matiereLangues(m.id)) return <Chapitres matiere={m} />
   return <Contenu matieres={[m.id]}><Chapitres matiere={m} /></Contenu>
 }
 
@@ -156,6 +158,7 @@ function Chapitres({ matiere }) {
   const themes = useMemo(() => plan(matiere.id), [matiere.id])
   const bilan = bilanMatiere(lignesDuPlan(themes), prog)
   const nom = matiere.short || matiere.name
+  const langues = matiereLangues(matiere.id)
   return (
     <div className="labo space-y-4" data-labo-matiere-page data-no-translate lang="fr">
       <header className="card p-4">
@@ -166,7 +169,7 @@ function Chapitres({ matiere }) {
           </ol>
         </nav>
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{matiere.icon || '📘'} </span>{nom}</h1>
-        <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, 'chapitre', 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
+        <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, langues ? 'langue' : 'chapitre', langues ? 'langues' : 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
       </header>
       {themes.length === 0 && <p className="card p-4">Pas encore de Labo pour cette matière.</p>}
       {themes.map((t) => (
@@ -191,6 +194,7 @@ function Ligne({ ligne, prog, suivi }) {
   const e = etatLabo(prog, labo.id, labo.modules)
   const { pct } = jauge(prog, labo.id, labo.modules)
   const revoir = aRevoir(prog, labo.id, labo.modules, nbErreurs(suivi, labo.id))
+  const niveau = labo.modules.includes('lecture') ? niveauLecture(prog, labo.id) : null
   return (
     <li>
       <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-no-translate lang="fr" className="card block min-h-[64px] space-y-1.5 p-3">
@@ -198,6 +202,7 @@ function Ligne({ ligne, prog, suivi }) {
         <span className="flex flex-wrap items-center gap-x-3 text-xs">
           {ligne.riche && <span className="font-semibold" data-labo-riche><span aria-hidden>⭐ </span>riche</span>}
           <span className={e.etat === 'maitrise' ? 'labo-ok' : 'labo-doux'}>{LIBELLES_ETAT[e.etat]}{e.etat === 'en-cours' ? ` · ${pct} %` : ''}</span>
+          {niveau && <span className="font-semibold" data-labo-niveau-lecture>Niveau {niveau}</span>}
           {revoir && <span className="font-semibold" data-labo-a-revoir={revoir.raison}><span aria-hidden>🔁 </span>À revoir{revoir.raison === 'erreurs' ? ` : ${pluriel(revoir.n, 'erreur', 'erreurs')}` : ` : fait il y a ${Math.round(revoir.jours / 7)} sem.`}</span>}
         </span>
         <Barre valeur={pct} nom={`${ligne.titre} : ${LIBELLES_ETAT[e.etat]}`} />

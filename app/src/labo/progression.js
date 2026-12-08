@@ -6,8 +6,11 @@
 //  - s'il a un QCM : meilleur score au QCM ≥ 80 % ;
 //  - s'il a du Vrai/Faux : meilleure manche ≥ 80 % de bonnes réponses, sur au moins 8 réponses (ou toutes les phrases s'il y en a moins) ;
 //  - s'il a du Classer, un Cas ou un Calcul guidé : au moins un de ces modules réussi à ≥ 80 % ;
+//  - s'il a de la lecture (compréhension écrite des langues) : un niveau (A2, B1 ou B2) maîtrisé, c'est-à-dire au moins
+//    MIN_TEXTES_MAITRISE (4) textes de ce niveau réussis à 80 % ou plus ;
 //  - sinon (flashcards, + ou −, escalier seulement) : avoir fait au moins un de ses modules.
 import { todayKey, addDays, daysBetween } from '../data/srs.js'
+import { MIN_TEXTES_MAITRISE, NIVEAUX, NIVEAU_OK } from './lecture.js'
 
 export const CLE_PROGRESSION = 'stmg_labo_prog_v1'
 export const SEUIL_MAITRISE = 80
@@ -22,6 +25,17 @@ let copie = {}
 
 const pct = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)))
 
+// Lecture d'un Labo de compréhension écrite : niveau choisi et résultat par texte ({ niveau, meilleur, parties }).
+function lectureProprete(x) {
+  if (!x || typeof x !== 'object') return null
+  const niveau = NIVEAUX.includes(x.niveau) ? x.niveau : null
+  const textes = {}
+  for (const [id, r] of Object.entries(x.textes && typeof x.textes === 'object' && !Array.isArray(x.textes) ? x.textes : {})) {
+    if (r && typeof r === 'object' && NIVEAUX.includes(r.niveau)) textes[id] = { niveau: r.niveau, meilleur: pct(r.meilleur), parties: Math.max(1, Math.round(Number(r.parties) || 1)) }
+  }
+  return niveau || Object.keys(textes).length ? { niveau, textes } : null
+}
+
 function proprete(e) {
   const labos = {}
   if (e?.labos && typeof e.labos === 'object' && !Array.isArray(e.labos)) {
@@ -32,6 +46,8 @@ function proprete(e) {
         if (r && typeof r === 'object') modules[m] = { meilleur: pct(r.meilleur), parties: Math.max(1, Math.round(Number(r.parties) || 1)) }
       }
       labos[id] = { modules, derniere: typeof l.derniere === 'string' ? l.derniere : null }
+      const lecture = lectureProprete(l.lecture)
+      if (lecture) labos[id].lecture = lecture
     }
   }
   const jours = Array.isArray(e?.jours) ? [...new Set(e.jours.filter((j) => /^\d{4}-\d{2}-\d{2}$/.test(j)))].sort().slice(-MAX_JOURS) : []
@@ -72,7 +88,7 @@ export function enregistrerResultat(prog, laboId, module, score, jour = todayKey
   const l = p.labos[laboId] || { modules: {}, derniere: null }
   const avant = l.modules[module]
   const modules = { ...l.modules, [module]: { meilleur: Math.max(avant?.meilleur || 0, pct(score)), parties: (avant?.parties || 0) + 1 } }
-  return noterJour({ ...p, labos: { ...p.labos, [laboId]: { modules, derniere: jour } } }, jour)
+  return noterJour({ ...p, labos: { ...p.labos, [laboId]: { ...l, modules, derniere: jour } } }, jour)
 }
 
 // Une journée d'activité dans le Labo (pour la série).
@@ -102,6 +118,7 @@ export function criteres(modules) {
   const c = []
   if (m.includes('qcm')) c.push({ id: 'qcm', libelle: 'QCM à 80 % ou plus', modules: ['qcm'] })
   if (m.includes('vraiFaux')) c.push({ id: 'vraiFaux', libelle: 'Vrai/faux à 80 % ou plus', modules: ['vraiFaux'] })
+  if (m.includes('lecture')) c.push({ id: 'comprehension', libelle: `Un niveau maîtrisé : ${MIN_TEXTES_MAITRISE} textes à ${NIVEAU_OK} % ou plus`, modules: ['lecture'], lecture: true })
   const pratique = MODULES_PRATIQUE.filter((x) => m.includes(x))
   if (pratique.length) c.push({ id: 'pratique', libelle: 'Un exercice réussi à 80 % ou plus', modules: pratique })
   if (!c.length) {
@@ -114,7 +131,7 @@ export function criteres(modules) {
 // État d'un Labo : { etat: 'pas-commence' | 'en-cours' | 'maitrise', pct, criteres: [{ …, ok }] }.
 export function etatLabo(prog, laboId, modules) {
   const l = prog?.labos?.[laboId]
-  const liste = criteres(modules).map((c) => ({ ...c, ok: c.modules.some((x) => { const r = l?.modules?.[x]; return !!r && (c.sansSeuil || r.meilleur >= SEUIL_MAITRISE) }) }))
+  const liste = criteres(modules).map((c) => ({ ...c, ok: c.lecture ? niveauxMaitrises(prog, laboId).length > 0 : c.modules.some((x) => { const r = l?.modules?.[x]; return !!r && (c.sansSeuil || r.meilleur >= SEUIL_MAITRISE) }) }))
   const faits = Object.keys(l?.modules || {}).length
   if (!faits) return { etat: 'pas-commence', pct: 0, criteres: liste }
   const ok = liste.filter((c) => c.ok).length
@@ -137,7 +154,7 @@ export function badgesEspace({ maitrises = 0, serieJours = 0 } = {}) {
 // ---------- Parcours guidé et jauge de maîtrise ----------
 
 // Ordre pédagogique du parcours : la vue d'ensemble, puis du plus léger au plus exigeant.
-export const ORDRE_PARCOURS = ['escalier', 'flashcards', 'qcm', 'vraiFaux', 'classer', 'plusMoins', 'cas', 'calcul']
+export const ORDRE_PARCOURS = ['escalier', 'flashcards', 'qcm', 'vraiFaux', 'classer', 'plusMoins', 'cas', 'calcul', 'lecture']
 const SANS_SEUIL = ['escalier', 'flashcards', 'plusMoins'] // « fait » suffit (pas de score à atteindre)
 
 // Les étapes du parcours d'un Labo : [{ module, etat: 'a-faire' | 'en-cours' | 'maitrise', meilleur, parties }].
@@ -149,6 +166,7 @@ export function etapesParcours(prog, laboId, modules, enCours = () => false) {
     const parties = r?.parties || 0
     const meilleur = r ? r.meilleur : null
     let etat = 'a-faire'
+    if (module === 'lecture') { if (niveauxMaitrises(prog, laboId).length) etat = 'maitrise'; else if (r || enCours(module)) etat = 'en-cours' } else
     if (r && (SANS_SEUIL.includes(module) || r.meilleur >= SEUIL_MAITRISE)) etat = 'maitrise'
     else if (r || enCours(module)) etat = 'en-cours'
     return { module, etat, meilleur, parties }
@@ -168,7 +186,7 @@ export function etapeARejouer(etapes) {
   return [...etapes].sort((a, b) => (a.meilleur ?? 101) - (b.meilleur ?? 101))[0] || null
 }
 
-const NOMS_MODULES = { qcm: 'QCM', vraiFaux: 'Vrai/Faux', classer: 'Classer', cas: 'Cas', calcul: 'Calcul guidé', flashcards: 'Flashcards', plusMoins: '+ ou −', escalier: 'Escalier' }
+const NOMS_MODULES = { qcm: 'QCM', vraiFaux: 'Vrai/Faux', classer: 'Classer', cas: 'Cas', calcul: 'Calcul guidé', lecture: 'Lire et répondre', flashcards: 'Flashcards', plusMoins: '+ ou −', escalier: 'Escalier' }
 export const nomDuModule = (m) => NOMS_MODULES[m] || m
 
 // Jauge de maîtrise d'un Labo (0 à 100) et ce qui manque, en phrases courtes. Chaque critère de la règle de maîtrise compte
@@ -180,6 +198,13 @@ export function jauge(prog, laboId, modules) {
   let somme = 0
   const manque = []
   for (const c of liste) {
+    if (c.lecture) {
+      const b = meilleurNiveauLecture(prog, laboId)
+      const ok = b.reussis >= MIN_TEXTES_MAITRISE
+      somme += ok ? 1 : Math.min(b.reussis / MIN_TEXTES_MAITRISE, 1)
+      if (!ok) manque.push(`${MIN_TEXTES_MAITRISE} textes à ${NIVEAU_OK} % dans un niveau${b.reussis ? ` (${b.niveau} : ${b.reussis} sur ${MIN_TEXTES_MAITRISE})` : ''}`)
+      continue
+    }
     const scores = c.modules.map((x) => l?.modules?.[x]).filter(Boolean)
     const meilleur = scores.length ? Math.max(...scores.map((r) => r.meilleur)) : null
     const ok = scores.length > 0 && (c.sansSeuil || meilleur >= SEUIL_MAITRISE)
@@ -207,4 +232,42 @@ export function aRevoir(prog, laboId, modules, nbErr = 0, aujourdhui = todayKey(
     if (jours >= JOURS_REVISION) return { raison: 'ancien', jours }
   }
   return null
+}
+
+// ---------- Compréhension écrite : niveau choisi, résultat par texte, maîtrise d'un niveau ----------
+
+const lectureDe = (prog, laboId) => prog?.labos?.[laboId]?.lecture || { niveau: null, textes: {} }
+
+// Niveau choisi pour ce Labo (une langue) par ce compte, ou null.
+export const niveauLecture = (prog, laboId) => lectureDe(prog, laboId).niveau
+
+export function choisirNiveauLecture(prog, laboId, niveau) {
+  if (!NIVEAUX.includes(niveau)) return proprete(prog)
+  const p = proprete(prog)
+  const l = p.labos[laboId] || { modules: {}, derniere: null }
+  return proprete({ ...p, labos: { ...p.labos, [laboId]: { ...l, lecture: { niveau, textes: lectureDe(p, laboId).textes } } } })
+}
+
+// Résultat d'un texte (score en %) : garde le meilleur, compte les parties, compte aussi comme module « lecture » et comme journée.
+export function enregistrerLecture(prog, laboId, niveau, texteId, score, jour = todayKey()) {
+  const base = enregistrerResultat(prog, laboId, 'lecture', score, jour)
+  const l = lectureDe(base, laboId)
+  const avant = l.textes[texteId]
+  const textes = { ...l.textes, [texteId]: { niveau, meilleur: Math.max(avant?.meilleur || 0, pct(score)), parties: (avant?.parties || 0) + 1 } }
+  return proprete({ ...base, labos: { ...base.labos, [laboId]: { ...base.labos[laboId], lecture: { niveau: l.niveau || niveau, textes } } } })
+}
+
+export const resultatTexte = (prog, laboId, texteId) => lectureDe(prog, laboId).textes[texteId] || null
+
+// Textes réussis (à NIVEAU_OK % ou plus) d'un niveau ; `ids` : ne compte que les textes encore présents dans le contenu.
+export function reussisDuNiveau(prog, laboId, niveau, ids = null) {
+  return Object.entries(lectureDe(prog, laboId).textes).filter(([id, r]) => r.niveau === niveau && r.meilleur >= NIVEAU_OK && (!ids || ids.includes(id))).length
+}
+export const niveauxMaitrises = (prog, laboId) => NIVEAUX.filter((n) => reussisDuNiveau(prog, laboId, n) >= MIN_TEXTES_MAITRISE)
+
+// Le niveau le plus avancé (nombre de textes réussis) : { niveau, reussis }.
+export function meilleurNiveauLecture(prog, laboId) {
+  let meilleur = { niveau: lectureDe(prog, laboId).niveau || NIVEAUX[0], reussis: 0 }
+  for (const n of NIVEAUX) { const r = reussisDuNiveau(prog, laboId, n); if (r > meilleur.reussis) meilleur = { niveau: n, reussis: r } }
+  return meilleur
 }

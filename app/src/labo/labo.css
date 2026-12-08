@@ -133,3 +133,52 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 
 /* La pastille d'XP passe au-dessus de la barre d'action collée en bas (sur mobile, la barre du site est dessous) */
 @media (max-width: 767px) { body:has(.labo-barre-action) .labo-toasts { bottom: calc(10.75rem + env(safe-area-inset-bottom, 0px)); } }
+
+/* Compréhension écrite (langues) : choix du niveau, liste des textes, texte et questions */
+.labo-lec-niveau { display: flex; align-items: center; gap: .9rem; width: 100%; min-height: 72px; padding: .75rem; color: var(--c-ink); background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+.labo-lec-niveau[aria-pressed='true'] { border-color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-ink); }
+.labo-lec-niveau:disabled { opacity: .6; }
+.labo-lec-niveau-nom { flex: none; display: grid; place-items: center; width: 3.5rem; height: 3.5rem; font-size: 1.5rem; font-weight: 800; background: var(--c-ink); color: var(--c-card); border-radius: 8px; }
+.labo-lec-ligne { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 64px; padding: .6rem .75rem; color: var(--c-ink); background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+.labo-lec-ligne[data-etat='reussi'] { border-color: var(--labo-ok); }
+.labo-lec-etat { flex: none; max-width: 36%; text-align: right; font-size: .85rem; line-height: 1.25; }
+.labo-lec-recommencer { display: block; min-height: 44px; margin-top: .25rem; padding: .25rem .5rem; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; color: var(--c-accent-texte); }
+
+.labo-lec { display: grid; gap: .75rem; }
+.labo-lec-onglets { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; position: sticky; top: .25rem; z-index: 25; padding: .35rem; background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 10px; }
+.labo-lec-onglet { min-height: 48px; font-weight: 700; color: var(--c-ink); background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+.labo-lec-onglet[aria-pressed='true'] { background: var(--c-ink); color: var(--c-card); border-color: var(--c-ink); }
+.labo-lec-grille { display: grid; gap: .75rem; }
+.labo-lec[data-vue='texte'] .labo-lec-questions, .labo-lec[data-vue='questions'] .labo-lec-texte { display: none; }
+.labo-lec-texte { padding: 1rem; }
+.labo-lec-outils { display: flex; flex-direction: column; gap: .5rem; padding-bottom: .5rem; border-bottom: 1px solid color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.labo-lec-boutons { display: flex; flex-wrap: wrap; gap: .5rem; }
+.labo-lec-bouton { min-height: 44px; min-width: 44px; padding: .25rem .8rem; font-weight: 700; }
+.labo-lec-glossaire { margin: .75rem 0 0; padding: .6rem .75rem; display: grid; gap: .4rem; background: color-mix(in srgb, var(--c-accent) 10%, var(--c-card)); border: 1px solid var(--labo-trait); border-radius: 8px; font-size: .95rem; }
+.labo-lec-glossaire div { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+.labo-lec-glossaire dt { font-weight: 700; }
+.labo-lec-glossaire dd { margin: 0; }
+.labo-lec-corps { margin-top: .75rem; font-size: var(--lec-taille, 1.05rem); line-height: 1.7; color: var(--c-ink); }
+.labo-lec-corps p { margin: 0 0 .9em; }
+.labo-lec-corps[dir='rtl'] { line-height: 2.1; font-family: 'Noto Naskh Arabic', 'Amiri', 'Geeza Pro', 'Segoe UI', 'Arial', serif; text-align: right; }
+.labo-lec-corps[dir='rtl'] p { font-size: 1.1em; }
+.labo-lec [dir='rtl'] { font-family: 'Noto Naskh Arabic', 'Amiri', 'Geeza Pro', 'Segoe UI', 'Arial', serif; }
+.labo-lec-surligne { background: #fde68a; color: #1c1917; border-radius: 3px; padding: .05em .15em; box-decoration-break: clone; -webkit-box-decoration-break: clone; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+html.dark .labo-lec-surligne { background: #854d0e; color: #fff; }
+.labo-lec-vf .labo-reponse-ligne { justify-content: center; width: 100%; font-weight: 700; }
+.labo-lec-ordre-ligne { list-style: none; display: flex; align-items: center; gap: .6rem; padding: .5rem .6rem; background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+.labo-lec-ordre-ligne.labo-juste { background: var(--labo-ok-fond); border-color: var(--labo-ok); }
+.labo-lec-ordre-ligne.labo-faux { background: var(--labo-ko-fond); border-color: var(--labo-ko); }
+.labo-lec-ordre-rang { flex: none; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; font-weight: 800; font-size: .85rem; background: var(--c-ink); color: var(--c-card); border-radius: 6px; }
+.labo-lec-fleches { flex: none; display: flex; gap: .35rem; }
+.labo-lec-fleche { min-height: 44px; min-width: 44px; padding: 0; font-weight: 700; }
+.labo-lec-fleche:disabled { opacity: .35; }
+.labo-lec [data-ordre-correct] ol { margin: 0; }
+
+/* Grand écran : le texte à gauche (il suit la lecture), la question à droite ; plus d'onglets */
+@media (min-width: 1024px) {
+  .labo-lec-onglets { display: none; }
+  .labo-lec-grille { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  .labo-lec[data-vue] .labo-lec-questions, .labo-lec[data-vue] .labo-lec-texte { display: block; }
+  .labo-lec-texte { position: sticky; top: .75rem; max-height: calc(100vh - 1.5rem); overflow-y: auto; }
+}

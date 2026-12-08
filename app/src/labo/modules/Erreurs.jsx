@@ -7,9 +7,11 @@ import { ordreDesChoix } from '../tirage.js'
 import { Astuce, BarreAction, Question, Suite, Touche, useRaccourcis } from './commun.jsx'
 import { CarteVF } from './VraiFaux.jsx'
 import { Exercice } from './Classer.jsx'
+import { Lecteur } from './Lecture.jsx'
+import { evaluer, planDuTexte, trouverQuestion } from '../lecture.js'
 
 const PASSAGES = 3
-const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer' }
+const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer', lecture: 'Lecture' }
 
 const construire = (erreurs) => erreurs.map((e) => ({ type: e.m, id: e.id, suite: e.suite, essais: 0 }))
 
@@ -57,6 +59,7 @@ export default function Erreurs() {
       {courant.type === 'qcm' && <RevueQcm key={cle} q={donnees.qcm.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'vf' && <RevueVF key={cle} s={donnees.vraiFaux.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'flash' && <RevueFlash key={cle} carte={donnees.flashcards.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
+      {courant.type === 'lecture' && <RevueLecture key={cle} item={trouverQuestion(donnees, courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'classer' && (() => { const k = donnees.classer.findIndex((x) => x.id === courant.id); return <Exercice key={cle} exercice={donnees.classer[k]} numero={k} total={donnees.classer.length} revue suivant={suivant} aVerifie={repondu} /> })()}
     </div>
   )
@@ -126,4 +129,17 @@ function RevueFlash({ carte, compteur, repondu, suivant }) {
       </BarreAction>
     </section>
   )
+}
+
+// Une question de lecture à revoir : le texte reste à côté, comme dans la partie.
+function RevueLecture({ item, compteur, repondu, suivant }) {
+  const [plan] = useState(() => planDuTexte(item.texte)[item.rang])
+  const [rep, setRep] = useState(null)
+  const surReponse = (r) => {
+    const avant = evaluer(item.texte, item.question, rep)
+    const apres = evaluer(item.texte, item.question, r)
+    setRep(r)
+    if (!avant.fini && apres.fini) repondu(apres.juste)
+  }
+  return <Lecteur texte={item.texte} q={item.question} qi={item.rang} planQ={plan} rep={rep} onRep={surReponse} onSuite={suivant} libelleSuite="Suivant" entete={<Entete compteur={compteur} />} />
 }

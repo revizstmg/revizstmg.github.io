@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useT, usePublicText } from '../i18n.js'
 import { useStore } from '../store.jsx'
 import { normalizeStudyLanguages } from '../data/studyLanguages.js'
@@ -9,10 +9,13 @@ import enPdf from '../../resources/langues/guide-en.pdf?url'
 import esPdf from '../../resources/langues/guide-es.pdf?url'
 import itPdf from '../../resources/langues/guide-it.pdf?url'
 import arPdf from '../../resources/langues/guide-ar.pdf?url'
+import { OutilReserve } from '../components/PastillePremium.jsx'
+import { labosLecture, adresseLabo } from '../labo/index.js'
 import ExercicesManuel from '../components/ExercicesManuel.jsx'
 import LanguesModes from '../components/LanguesModes.jsx'
 import { lireCode } from '../data/languesModes.js'
 import './Languages.css'
+const TITRE_LABO_LECTURE = '🧪 Labo : compréhension écrite' // texte du Labo (français, hors traduction)
 const pdfs = {de:dePdf,en:enPdf,es:esPdf,it:itPdf,ar:arPdf}
 const guides = catalogue.map(g => ({...g,pdf:pdfs[g.id]}))
 
@@ -38,6 +41,7 @@ export default function Languages({ langueInitiale = null }) {
   <header className="page-hero language-hero"><p className="kicker">L’atelier des langues</p><h1 className="font-display text-3xl sm:text-4xl">Ose prendre la parole.</h1><p lang="fr" data-no-translate className="mt-2 max-w-xl text-sm">Des modes pour jouer, des guides à garder et des voix à écouter.</p></header>
   <nav aria-label="Choisir une langue" className="language-choices">{guides.map(g=><button key={g.id} type="button" aria-pressed={language===g.id} onClick={()=>{setLanguage(g.id);setVideoLevel('all');retenirLangue(g.id)}}>{names[g.id]}<span dir="auto">{g.label}</span></button>)}</nav>
   <LanguesModes langue={language} nomLangue={names[guide.id]} defiTexte={params.get('defi') || ''} />
+  {(()=>{const labo=labosLecture().find(l=>l.langue===language);return labo?<OutilReserve icone="🧪" titre={TITRE_LABO_LECTURE}><Link to={adresseLabo(labo)} data-labo-lecture-lien={labo.id} data-no-translate lang="fr" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold underline underline-offset-4" style={{color:'var(--c-accent-texte)'}}><span aria-hidden>🧪</span>Labo : compréhension écrite</Link></OutilReserve>:null})()}
   <details className="language-guide-details"><summary lang="fr" data-no-translate className="card cursor-pointer p-4 font-semibold">Le guide PDF de {names[guide.id]} · {guide.stats.lessons} leçons, {guide.stats.exercises} exercices corrigés</summary>
   <section className="language-feature mt-3" aria-labelledby="language-guide-title">
    <div className="language-cover" aria-hidden="true"><span>RÉVIZSTMG · LES GUIDES</span><strong>{names[guide.id]}</strong><span dir="auto">{guide.label}</span><i>Écouter.<br/>Parler.<br/>Recommencer.</i><span>Cours · exercices · corrigés</span></div>
