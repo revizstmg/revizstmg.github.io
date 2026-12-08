@@ -1,0 +1,682 @@
+{
+ "id": "lng-it-falsi-amici",
+ "titre": "les faux amis français-italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "i parenti",
+   "verso": "les proches, la famille élargie (pas « les parents » : i genitori)",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "i genitori",
+   "verso": "les parents (père et mère)",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "la camera",
+   "verso": "la chambre (pas « la caméra » : la telecamera)",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "il burro",
+   "verso": "le beurre (pas « le burro »)",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "il cognome",
+   "verso": "le nom de famille (pas « le surnom » : il soprannome)",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "il sale",
+   "verso": "le sel (pas « sale » : sporco)",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "sporco",
+   "verso": "sale",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "noioso",
+   "verso": "ennuyeux, rasoir (pas « noyeux »)",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "annoiarsi",
+   "verso": "s’ennuyer",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "il mobile",
+   "verso": "le meuble (et le téléphone mobile)",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "pretendere",
+   "verso": "exiger (pas « prétendre » : sostenere)",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "firma",
+   "verso": "la signature (pas « firme » : l’azienda, la ditta)",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "la fattoria",
+   "verso": "la ferme (pas « la factorerie »)",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "la macchina",
+   "verso": "la voiture ; aussi la machine",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "il caldo",
+   "verso": "la chaleur ; aussi « chaud »",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "la stanza",
+   "verso": "la pièce (pas « la stance »)",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "la libreria",
+   "verso": "la librairie ou la bibliothèque (le meuble) ; la bibliothèque publique = la biblioteca",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "il giornale / la giornata",
+   "verso": "le journal / la journée",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "« I miei parenti vengono a Natale » : qui vient ?",
+   "choix": [
+    "mes seuls parents, père et mère",
+    "mes voisins",
+    "mes collègues",
+    "mes proches, la famille élargie"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : père et mère se dit genitori.",
+    "Non : voisin se dit vicino.",
+    "Non : collègue se dit collega.",
+    ""
+   ],
+   "indice": "Parenti n’est pas parents.",
+   "explication": "I parenti désignent oncles, tantes, cousins, etc.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "Come si dice « les parents » (père et mère) ?",
+   "choix": [
+    "i parenti",
+    "i padroni",
+    "i genitori",
+    "i padri"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : parenti = la famille élargie.",
+    "Non : padroni = les maîtres, les patrons.",
+    "",
+    "Non : padri = les pères."
+   ],
+   "indice": "Genere = engendrer.",
+   "explication": "I genitori sont père et mère.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "« Ho prenotato una camera » : qu’a-t-on réservé ?",
+   "choix": [
+    "une caméra",
+    "une chambre",
+    "une salle de réunion",
+    "un chambre froide"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : caméra se dit telecamera.",
+    "",
+    "Non : cela se dirait sala riunioni.",
+    "Non : cela se dirait cella frigorifera."
+   ],
+   "indice": "Dans un hôtel.",
+   "explication": "La camera est la chambre.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "Che cos’è il « burro » ?",
+   "choix": [
+    "un âne",
+    "le beurre",
+    "un ravin",
+    "un coffre"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : âne se dit asino.",
+    "",
+    "Non : ravin se dit burrone.",
+    "Non : coffre se dit baule."
+   ],
+   "indice": "On le tartine.",
+   "explication": "Il burro est le beurre.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "« Il mio cognome è Rossi » : Rossi est…",
+   "choix": [
+    "mon nom de famille",
+    "mon surnom",
+    "mon prénom",
+    "mon adresse"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : surnom se dit soprannome.",
+    "Non : prénom se dit nome.",
+    "Non : adresse se dit indirizzo."
+   ],
+   "indice": "Nome + cognome.",
+   "explication": "Il cognome est le nom de famille.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "« Aggiungi un po’ di sale » : on ajoute…",
+   "choix": [
+    "une salle",
+    "de l’eau sale",
+    "du sucre",
+    "du sel"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : salle se dit sala.",
+    "Non : sale se dit sporco.",
+    "Non : sucre se dit zucchero.",
+    ""
+   ],
+   "indice": "On l’ajoute pour assaisonner un plat.",
+   "explication": "Il sale est le sel ; sale se dit sporco.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Come si dice « sale » (pas propre) ?",
+   "choix": [
+    "sale",
+    "salato",
+    "sporco",
+    "sano"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : sale = sel.",
+    "Non : salato = salé.",
+    "",
+    "Non : sano = sain."
+   ],
+   "indice": "Pense à la saleté.",
+   "explication": "Sporco = sale, pas propre.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "« Il film è noioso » : le film est…",
+   "choix": [
+    "bruyant",
+    "nouveau",
+    "ennuyeux",
+    "noir"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : bruyant se dit rumoroso.",
+    "Non : nouveau se dit nuovo.",
+    "",
+    "Non : noir se dit nero."
+   ],
+   "indice": "Annoiarsi = s’ennuyer.",
+   "explication": "Noioso = ennuyeux.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "« Ho comprato un mobile nuovo » : on a acheté…",
+   "choix": [
+    "un téléphone mobile uniquement",
+    "un meuble",
+    "un ordinateur portable",
+    "une voiture"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : le sens courant est meuble.",
+    "",
+    "Non : portable se dit portatile.",
+    "Non : voiture se dit macchina."
+   ],
+   "indice": "Le salon en contient plusieurs.",
+   "explication": "Il mobile est le meuble.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "« Pretendo una risposta » signifie…",
+   "choix": [
+    "j’exige une réponse",
+    "je prétends avoir une réponse",
+    "je prépare une réponse",
+    "je propose une réponse"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : prétendre se dit sostenere.",
+    "Non : préparer se dit preparare.",
+    "Non : proposer se dit proporre."
+   ],
+   "indice": "Pretendere = exiger.",
+   "explication": "Pretendere signifie exiger, réclamer.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "Qual è il significato di « firma » ?",
+   "choix": [
+    "la firme",
+    "la fermeture",
+    "la ferme",
+    "la signature"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : firme se dit azienda ou ditta.",
+    "Non : fermeture se dit chiusura.",
+    "Non : ferme se dit fattoria.",
+    ""
+   ],
+   "indice": "On la met en bas d’un contrat.",
+   "explication": "La firma est la signature.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "Dove vive il contadino ?",
+   "choix": [
+    "nella factory",
+    "nella fanteria",
+    "nella farmacia",
+    "nella fattoria"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : factory se dit fabbrica.",
+    "Non : fanteria signifie infanterie.",
+    "Non : farmacia signifie pharmacie.",
+    ""
+   ],
+   "indice": "On y trouve des animaux, à la campagne.",
+   "explication": "La fattoria est la ferme.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "« È una giornata fredda » : on parle de…",
+   "choix": [
+    "un journal",
+    "une matinée",
+    "une journée",
+    "une nuit"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : journal se dit giornale.",
+    "Non : matinée se dit mattinata.",
+    "",
+    "Non : nuit se dit notte."
+   ],
+   "indice": "Du lever au coucher du soleil.",
+   "explication": "La giornata est la journée.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "« La stanza è piccola » : on parle d’…",
+   "choix": [
+    "une stance",
+    "une pièce",
+    "un étage",
+    "une chaise"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : stance est un terme de poésie.",
+    "",
+    "Non : étage se dit piano.",
+    "Non : chaise se dit sedia."
+   ],
+   "indice": "Dans une maison.",
+   "explication": "La stanza est une pièce.",
+   "notion": "Faux amis",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« I genitori » sont père et mère.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "« I parenti » signifie exactement « les parents » (père et mère).",
+   "vrai": false,
+   "explication": "Faux : parenti = la famille élargie.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "« Burro » signifie « beurre ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "« Cognome » signifie « surnom ».",
+   "vrai": false,
+   "explication": "Faux : nom de famille ; surnom = soprannome.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "« Camera » signifie « chambre ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "« Sale » signifie « sale » en italien.",
+   "vrai": false,
+   "explication": "Faux : sale = sel ; sale se dit sporco.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "« Noioso » signifie « bruyant ».",
+   "vrai": false,
+   "explication": "Faux : noioso = ennuyeux.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "« Annoiarsi » signifie « s’ennuyer ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "« Pretendere » signifie « exiger ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "« Firma » est une entreprise.",
+   "vrai": false,
+   "explication": "Faux : firma = signature.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "« Mobile » peut signifier « meuble ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "« Fattoria » signifie « ferme ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "« Giornale » signifie « journée ».",
+   "vrai": false,
+   "explication": "Faux : giornale = journal ; giornata = journée.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "« Stanza » signifie « pièce ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "« Libreria » désigne toujours la bibliothèque municipale.",
+   "vrai": false,
+   "explication": "Faux : c’est la librairie ou le meuble ; la bibliothèque = biblioteca.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "« Sporco » signifie « sale ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Vrai ami ou faux ami ?",
+   "consigne": "Le mot italien a-t-il le même sens que le mot français qui lui ressemble ?",
+   "categories": [
+    {
+     "id": "v",
+     "libelle": "Vrai ami (même sens)"
+    },
+    {
+     "id": "f",
+     "libelle": "Faux ami (sens différent)"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "il ristorante",
+     "categorie": "v"
+    },
+    {
+     "id": "c1e2",
+     "texte": "la famiglia",
+     "categorie": "v"
+    },
+    {
+     "id": "c1e3",
+     "texte": "il computer",
+     "categorie": "v"
+    },
+    {
+     "id": "c1e4",
+     "texte": "importante",
+     "categorie": "v"
+    },
+    {
+     "id": "c1e5",
+     "texte": "il burro (beurre)",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e6",
+     "texte": "la camera (chambre)",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e7",
+     "texte": "i parenti (proches)",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e8",
+     "texte": "il cognome (nom)",
+     "categorie": "f"
+    }
+   ],
+   "explication": "Restaurant, famille, ordinateur et important ressemblent au français et ont le même sens ; burro, camera, parenti et cognome ne veulent pas dire ce qu’on croit.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Le mot italien ou le mot français ?",
+   "consigne": "Range chaque phrase selon le mot qui convient en italien pour traduire l’idée.",
+   "categories": [
+    {
+     "id": "s",
+     "libelle": "sporco"
+    },
+    {
+     "id": "n",
+     "libelle": "sale (sel)"
+    },
+    {
+     "id": "g",
+     "libelle": "genitori"
+    },
+    {
+     "id": "p",
+     "libelle": "parenti"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "Une chemise sale",
+     "categorie": "s"
+    },
+    {
+     "id": "c2e2",
+     "texte": "Des mains sales",
+     "categorie": "s"
+    },
+    {
+     "id": "c2e3",
+     "texte": "Du sel sur les pâtes",
+     "categorie": "n"
+    },
+    {
+     "id": "c2e4",
+     "texte": "Ajouter du sel dans la soupe",
+     "categorie": "n"
+    },
+    {
+     "id": "c2e5",
+     "texte": "Mon père et ma mère",
+     "categorie": "g"
+    },
+    {
+     "id": "c2e6",
+     "texte": "Les parents de mes élèves",
+     "categorie": "g"
+    },
+    {
+     "id": "c2e7",
+     "texte": "Mes oncles et mes cousins",
+     "categorie": "p"
+    },
+    {
+     "id": "c2e8",
+     "texte": "Toute la famille élargie",
+     "categorie": "p"
+    }
+   ],
+   "explication": "Sporco traduit « sale » (pas propre), il sale traduit « sel », genitori père et mère, parenti la famille élargie.",
+   "section": 0
+  }
+ ]
+}
