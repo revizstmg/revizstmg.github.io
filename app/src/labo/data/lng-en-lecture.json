@@ -759,6 +759,834 @@
      }
     ]
    }
+  ],
+  "B1": [
+   {
+    "id": "en-b1-1",
+    "titre": "From the kitchen table to the coworking space",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "When my company closed its office last year, I thought working from home would be a dream. No traffic, no noisy colleagues, and I could wear my slippers all day. However, after two weeks I realised that my flat was not designed for this.",
+     "My laptop was on the kitchen table, so every meal reminded me of my emails. My flatmate, who is a nurse and works night shifts, needed silence in the morning, but that was exactly when I had my video meetings. We started to argue about small things, and I felt tired all the time. Worst of all, I could not stop working: it was always just one more message before bed.",
+     "So I looked for another solution. A friend told me about a coworking space in a former factory near the river. For a small monthly fee, I get a desk, fast internet and free coffee. At first I hesitated because I did not want to spend more money. Yet I soon noticed that I was more productive, and that the boundary between work and home was clear again: when I leave the building at six, I stop working. I also met a graphic designer and a young accountant, and we now have lunch together every Thursday.",
+     "Of course, working from home still has advantages. I save time on the way to the office and I can cook a proper lunch. That is why I now go to the coworking space three days a week and stay at home the other two. Having both a private space and a shared space has changed my life."
+    ],
+    "glossaire": [
+     {
+      "mot": "flatmate",
+      "sens": "colocataire"
+     },
+     {
+      "mot": "fee",
+      "sens": "tarif, frais"
+     },
+     {
+      "mot": "boundary",
+      "sens": "limite, frontière"
+     },
+     {
+      "mot": "hesitate",
+      "sens": "hésiter"
+     },
+     {
+      "mot": "argue",
+      "sens": "se disputer"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What is the main idea of the text?",
+      "choix": [
+       "Working from home is always better than working in an office.",
+       "The narrator found a balance between working at home and in a shared space.",
+       "The narrator lost a job because of a flatmate.",
+       "Coworking spaces are too expensive for most people."
+      ],
+      "bonne": 1,
+      "explication": "Le texte se termine par : « Having both a private space and a shared space has changed my life. » L'auteur alterne domicile et espace partagé.",
+      "retours": [
+       "Au contraire, le télétravail total lui a posé problème.",
+       "",
+       "Il n'a pas perdu son emploi : son entreprise a fermé son bureau.",
+       "Il a hésité à cause du prix, mais il juge finalement l'expérience positive."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The narrator's flatmate works at night.",
+      "vrai": true,
+      "justification": "My flatmate, who is a nurse and works night shifts, needed silence in the morning, but that was exactly when I had my video meetings.",
+      "explication": "Le texte précise que la colocataire est infirmière et travaille de nuit.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The narrator goes to the coworking space every day.",
+      "vrai": false,
+      "justification": "That is why I now go to the coworking space three days a week and stay at home the other two.",
+      "explication": "L'auteur y va trois jours par semaine seulement.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "boundary",
+      "q": "What does “boundary” mean in the text?",
+      "choix": [
+       "a clear limit between two things",
+       "a long distance",
+       "a type of desk",
+       "a lack of money"
+      ],
+      "bonne": 0,
+      "explication": "« The boundary between work and home was clear again » : on parle de la limite entre vie professionnelle et vie privée.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Why did the narrator hesitate at first?",
+      "choix": [
+       "The coworking space was too far.",
+       "He or she did not want to spend more money.",
+       "He or she disliked the people.",
+       "The internet was slow."
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit : « I hesitated because I did not want to spend more money. »",
+      "retours": [
+       "La distance n'est jamais un problème dans le texte.",
+       "",
+       "Les personnes rencontrées ensuite sont décrites positivement.",
+       "Le coworking offre au contraire un internet rapide."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Why can the narrator now “stop working” more easily?",
+      "choix": [
+       "The flatmate takes the laptop away.",
+       "The company has reduced the working hours.",
+       "Leaving the building at six marks the end of the working day.",
+       "The coworking space closes at noon."
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit : « when I leave the building at six, I stop working ». La séparation physique crée la limite que le domicile n'offrait pas.",
+      "retours": [
+       "Le colocataire n'intervient pas à ce sujet.",
+       "Rien ne parle d'un changement d'horaires par l'entreprise.",
+       "",
+       "Le texte ne donne aucun horaire de fermeture à midi."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "The company closes its office.",
+       "The narrator argues with the flatmate.",
+       "A friend talks about a coworking space.",
+       "The narrator has lunch with new friends."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-b1-2",
+    "titre": "The orchard that came back",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "In the village of Lowfield, there is a hill that nobody visited for decades. Until two years ago, it was covered with brambles and the remains of a stone wall. Then Margaret Hale, a retired primary school teacher, found an old photograph in her attic. It showed dozens of villagers harvesting apples in a large orchard, and on the back someone had written: “Autumn 1951 – our hill”.",
+     "Margaret was curious. She asked the older residents, and several of them remembered the orchard. One man said that his grandmother used to make cider there and sell it at the market. Another explained that the trees had been planted by the village after the war, to give people work and food. Over the years the orchard was neglected because it was no longer profitable, and a few trees died during a hard winter.",
+     "Margaret did not want this story to disappear. She organised a meeting in the village hall, and about forty people came. Together they decided to clear the hill and replant the trees, choosing local varieties of apples that were in danger of disappearing. Some farmers lent tools, and pupils from the school took part on Wednesdays. The town council agreed to pay for a small information board.",
+     "Last October, the village held its first harvest festival for seventy years. Children tasted apples with strange names, and an old woman cried when she smelled the cider. “It is not only a place to grow fruit,” said Margaret. “It is a way of remembering who we are, and of showing young people that this hill belongs to them.”"
+    ],
+    "glossaire": [
+     {
+      "mot": "orchard",
+      "sens": "verger"
+     },
+     {
+      "mot": "brambles",
+      "sens": "ronces"
+     },
+     {
+      "mot": "harvest",
+      "sens": "récolte, récolter"
+     },
+     {
+      "mot": "neglected",
+      "sens": "laissé à l'abandon"
+     },
+     {
+      "mot": "attic",
+      "sens": "grenier"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What did Margaret find in her attic?",
+      "choix": [
+       "An old photograph of the orchard",
+       "A map of the village",
+       "A recipe for cider",
+       "A letter from the council"
+      ],
+      "bonne": 0,
+      "explication": "Le texte dit : « Margaret Hale... found an old photograph in her attic. It showed dozens of villagers harvesting apples ».",
+      "retours": [
+       "",
+       "Aucune carte n'est mentionnée.",
+       "La grand-mère d'un habitant faisait du cidre, mais Margaret ne trouve pas de recette.",
+       "Le conseil intervient plus tard pour financer un panneau."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The orchard was planted after the war.",
+      "vrai": true,
+      "justification": "Another explained that the trees had been planted by the village after the war, to give people work and food.",
+      "explication": "Un habitant explique que les arbres ont été plantés après la guerre.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The orchard disappeared because of a fire.",
+      "vrai": false,
+      "justification": "Over the years the orchard was neglected because it was no longer profitable, and a few trees died during a hard winter.",
+      "explication": "Le verger a été abandonné car il n'était plus rentable, et non à cause d'un incendie.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "profitable",
+      "q": "What does “profitable” mean in the text?",
+      "choix": [
+       "beautiful to look at",
+       "very old",
+       "easy to find",
+       "bringing enough money"
+      ],
+      "bonne": 3,
+      "explication": "Le verger a été négligé car il n'était plus « profitable » : il ne rapportait plus assez.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "How did the village help the project?",
+      "choix": [
+       "Farmers lent tools, pupils took part and the council paid for a board.",
+       "The government built a new road.",
+       "A company bought the hill.",
+       "Only retired people worked on the hill."
+      ],
+      "bonne": 0,
+      "explication": "Le texte cite : « Some farmers lent tools, and pupils from the school took part... The town council agreed to pay for a small information board. »",
+      "retours": [
+       "",
+       "Aucune route n'est construite.",
+       "La colline reste un projet de village, pas une vente.",
+       "Des écoliers et des agriculteurs participent aussi."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "What does Margaret mean when she says “this hill belongs to them”?",
+      "choix": [
+       "The pupils own the land legally.",
+       "Young people should feel part of the village's history.",
+       "Children must work every day on the hill.",
+       "The council will give the hill to the school."
+      ],
+      "bonne": 1,
+      "explication": "Margaret parle d'une façon de « se souvenir de qui nous sommes » ; le mot « belongs » est affectif, pas juridique.",
+      "retours": [
+       "Il s'agit d'appartenance symbolique, pas de propriété légale.",
+       "",
+       "Les écoliers aident le mercredi, pas tous les jours.",
+       "Rien ne parle d'un don de la colline à l'école."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "Margaret finds the photograph.",
+       "The residents hold a meeting.",
+       "The villagers replant the hill.",
+       "The first harvest festival takes place."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-b1-3",
+    "titre": "Is the series too good to be true?",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "I have just finished watching all three seasons of Harbour Lights, a drama about a family of fishermen in a small coastal town. I was born and raised in a place like that, so I started the first episode with a bit of suspicion. To my surprise, I loved it. The actors speak with the right accent, the boats look real and the cold wind almost blows out of the screen.",
+     "However, as the series went on, I noticed some things that are far from reality. First, nobody in the show ever seems to worry about money, even though fishing quotas and fuel prices are a constant problem for real fishermen. Second, the young main character, Danny, becomes the captain of a boat after only one year, which would be impossible in real life. And third, every conflict is solved in forty-five minutes, with a hug on the pier.",
+     "My uncle, who has worked on trawlers for thirty years, says that the series is “like a postcard”. He enjoys it, but he thinks that it hides the hard parts of the job: the long nights, the accidents and the uncertainty. “If they showed all that, nobody would watch,” he adds with a smile.",
+     "This raises an interesting question: does a story have to be realistic to be valuable? I do not think so. A fiction can help viewers feel emotions and discover a world they do not know, even if it simplifies things. The risk begins when people forget that they are watching a story. After a few episodes, some of my classmates told me that they wanted to move to a fishing village. I warned them: you can enjoy the postcard, but you should also read the real news from the harbour."
+    ],
+    "glossaire": [
+     {
+      "mot": "fishermen",
+      "sens": "pêcheurs"
+     },
+     {
+      "mot": "quota",
+      "sens": "quota de pêche"
+     },
+     {
+      "mot": "trawler",
+      "sens": "chalutier"
+     },
+     {
+      "mot": "pier",
+      "sens": "jetée"
+     },
+     {
+      "mot": "suspicion",
+      "sens": "méfiance"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What does the writer think of Harbour Lights?",
+      "choix": [
+       "It is a documentary.",
+       "It is completely realistic.",
+       "It is boring and badly acted.",
+       "It is enjoyable but it simplifies reality."
+      ],
+      "bonne": 3,
+      "explication": "L'auteur dit avoir aimé la série, mais il relève des éléments « far from reality ».",
+      "retours": [
+       "Le texte parle d'un « drama », donc d'une fiction.",
+       "Il liste justement plusieurs aspects irréalistes.",
+       "Il dit que les acteurs et les décors sont convaincants.",
+       ""
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "In the series, the characters worry about money all the time.",
+      "vrai": false,
+      "justification": "First, nobody in the show ever seems to worry about money, even though fishing quotas and fuel prices are a constant problem for real fishermen.",
+      "explication": "Dans la série, personne ne semble s'inquiéter de l'argent, contrairement à la réalité.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The writer's uncle compares the series to a postcard.",
+      "vrai": true,
+      "justification": "My uncle, who has worked on trawlers for thirty years, says that the series is “like a postcard”.",
+      "explication": "La phrase du texte reprend la comparaison de l'oncle.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "raises",
+      "q": "What does “raises” mean in the text?",
+      "choix": [
+       "makes taller",
+       "lifts with the hands",
+       "brings up",
+       "pays"
+      ],
+      "bonne": 2,
+      "explication": "« This raises an interesting question » : l'expression signifie « soulève une question ».",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "Why does the uncle say “If they showed all that, nobody would watch”?",
+      "choix": [
+       "He did not see the series.",
+       "He thinks the series is too long.",
+       "He dislikes his job.",
+       "Real working conditions are too hard to be entertaining."
+      ],
+      "bonne": 3,
+      "explication": "Il parle des « long nights, accidents and uncertainty » : ces aspects difficiles feraient fuir le public, d'où la version « carte postale ».",
+      "retours": [
+       "Il la regarde puisqu'il en parle comme d'une « carte postale ».",
+       "La longueur n'est pas critiquée.",
+       "Il apprécie la série et le sourire montre qu'il plaisante gentiment.",
+       ""
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "What is the writer's warning to classmates?",
+      "choix": [
+       "Enjoy the story but also read real news.",
+       "Do not watch fiction at all.",
+       "Move to a fishing village immediately.",
+       "Believe everything in the series."
+      ],
+      "bonne": 0,
+      "explication": "La conclusion : « you can enjoy the postcard, but you should also read the real news from the harbour ».",
+      "retours": [
+       "",
+       "L'auteur défend la valeur de la fiction.",
+       "Il met en garde ceux qui veulent y déménager sans connaître la réalité.",
+       "Il demande au contraire de garder l'esprit critique."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Which sentence best summarises the last paragraph?",
+      "choix": [
+       "Fiction should always be realistic.",
+       "Fiction is valuable if viewers remember it is a story.",
+       "Young people should not watch series.",
+       "Real news is more fun than fiction."
+      ],
+      "bonne": 1,
+      "explication": "Le dernier paragraphe dit que le risque commence « when people forget that they are watching a story ».",
+      "retours": [
+       "Il écrit que la fiction n'a pas à être réaliste pour être utile.",
+       "",
+       "Il ne s'oppose pas aux séries pour les jeunes.",
+       "Il ne compare pas le plaisir des deux."
+      ],
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "en-b1-4",
+    "titre": "The day our office went quiet",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Last spring, a small marketing agency in Bristol decided to replace most of its emails with a team chat application. The manager, Priya Shah, hoped that people would communicate faster and that the inbox, full of long messages and copied colleagues, would finally empty.",
+     "The first weeks were a success. Questions were answered in minutes and the team shared funny pictures during breaks. But by the third month, the agency's staff were receiving around three hundred notifications a day. Some employees checked the chat at dinner, others felt guilty if they did not answer immediately, and meetings were often interrupted by a ping. “I used to write one email and wait for the answer,” explained Tom, a designer. “Now I am always half-working, and I never finish anything.”",
+     "Priya decided to organise a workshop where everyone could say what they thought. The results surprised her: although the chat was useful for quick questions, most people wanted clearer rules. After two hours of discussion, the agency created three simple principles. First, urgent matters go by phone. Second, the chat is used only between nine and five, and notifications are turned off outside these hours. Third, any decision that concerns a client must be written in an email so that there is a record.",
+     "Six months later, the atmosphere has changed. Employees say that they are less stressed and that they have more time for deep work. Priya's conclusion is that no tool is good or bad by itself. “What matters is how we use it,” she says. “Technology can connect people, but without limits it can also exhaust them.”"
+    ],
+    "glossaire": [
+     {
+      "mot": "notification",
+      "sens": "notification"
+     },
+     {
+      "mot": "ping",
+      "sens": "petit signal sonore"
+     },
+     {
+      "mot": "workshop",
+      "sens": "atelier"
+     },
+     {
+      "mot": "record",
+      "sens": "trace écrite"
+     },
+     {
+      "mot": "exhaust",
+      "sens": "épuiser"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Why did the agency introduce a team chat?",
+      "choix": [
+       "To avoid meetings completely",
+       "To save money on telephones",
+       "To communicate faster and reduce emails",
+       "To advertise to clients"
+      ],
+      "bonne": 2,
+      "explication": "Le texte dit que la directrice espérait que les gens « would communicate faster » et que la boîte mail se vide.",
+      "retours": [
+       "Les réunions existent encore dans le texte.",
+       "Les coûts de téléphone ne sont pas évoqués.",
+       "",
+       "Il s'agit d'un outil interne."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "After three months, the staff received about three hundred notifications a day.",
+      "vrai": true,
+      "justification": "But by the third month, the agency's staff were receiving around three hundred notifications a day.",
+      "explication": "Le texte donne ce chiffre, qui explique la fatigue des employés.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The agency decided to stop using the chat completely.",
+      "vrai": false,
+      "justification": "After two hours of discussion, the agency created three simple principles.",
+      "explication": "L'agence a posé des règles pour mieux l'utiliser, sans la supprimer.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does Tom mean by “Now I am always half-working”?",
+      "choix": [
+       "He works only half of the day.",
+       "He is constantly interrupted and cannot concentrate.",
+       "He has less work than before.",
+       "He prefers to work at night."
+      ],
+      "bonne": 1,
+      "explication": "Il ajoute : « I never finish anything ». Les notifications l'empêchent de se concentrer.",
+      "retours": [
+       "Il ne parle pas d'un temps partiel.",
+       "",
+       "Le contraire : il est submergé.",
+       "Aucune préférence horaire n'est exprimée."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "exhaust",
+      "q": "What does “exhaust” mean in the text?",
+      "choix": [
+       "to measure",
+       "to stop a machine",
+       "to make someone very tired",
+       "to send"
+      ],
+      "bonne": 2,
+      "explication": "« It can also exhaust them » : sans limites, la technologie épuise les personnes, c'est le sens du verbe.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Which rule is NOT one of the three principles?",
+      "choix": [
+       "Client decisions are written in an email.",
+       "Urgent matters go by phone.",
+       "Notifications are off outside nine to five.",
+       "Everyone must answer every message in five minutes."
+      ],
+      "bonne": 3,
+      "explication": "Les trois principes sont le téléphone pour l'urgence, le chat de neuf à dix-sept heures et l'e-mail pour les décisions clients ; aucun délai de cinq minutes n'est imposé.",
+      "retours": [
+       "Cette règle existe bien dans le texte.",
+       "Cette règle existe bien dans le texte.",
+       "Cette règle existe bien dans le texte.",
+       ""
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "What is Priya's opinion about technology?",
+      "choix": [
+       "Its value depends on how people use it.",
+       "It is dangerous and should be avoided.",
+       "It always makes people more efficient.",
+       "It is useful only for designers."
+      ],
+      "bonne": 0,
+      "explication": "Elle conclut : « What matters is how we use it ».",
+      "retours": [
+       "",
+       "Elle ne rejette pas l'outil.",
+       "Elle montre que l'efficacité n'est pas automatique.",
+       "Le texte ne limite pas l'usage aux designers."
+      ],
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "en-b1-5",
+    "titre": "A click for the youth centre",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "When the town council announced that the Riverside Youth Centre would close at the end of the year to save money, Hannah, a seventeen-year-old student, was shocked. She had played table tennis there since she was ten, and she knew that many teenagers had nowhere else to meet after school. That evening, she created an online petition and shared it with her classmates.",
+     "The petition spread much faster than she had expected. Within two days, it had two thousand signatures, and a local radio station mentioned it. Hannah was proud, but she also received angry messages from strangers who said that young people should not discuss public budgets. A few comments were even insulting. “At first I wanted to delete everything,” she admits. “Then my history teacher reminded me that disagreement is part of democracy. The important thing is to answer politely and with facts.”",
+     "Hannah soon understood that online support is not enough. With three friends, she contacted the council and asked for a meeting. They prepared a short presentation with figures: the number of members, the activities, and the cost of the centre compared with the whole budget. They also invited local shops to explain how the centre kept teenagers busy and safe.",
+     "At the meeting, the mayor listened carefully. She did not promise anything, but she agreed to reduce the opening hours instead of closing the centre completely, and to create a youth committee where young people could give their opinions. Hannah is not entirely satisfied. “We did not win everything,” she says, “but we showed that a click can start something, and that real conversation can finish it.”"
+    ],
+    "glossaire": [
+     {
+      "mot": "petition",
+      "sens": "pétition"
+     },
+     {
+      "mot": "signature",
+      "sens": "signature"
+     },
+     {
+      "mot": "budget",
+      "sens": "budget"
+     },
+     {
+      "mot": "committee",
+      "sens": "comité"
+     },
+     {
+      "mot": "insulting",
+      "sens": "insultant"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Why did Hannah create a petition?",
+      "choix": [
+       "She wanted to become mayor.",
+       "The youth centre was going to close.",
+       "She was angry with her teacher.",
+       "She wanted a new table tennis table."
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit que le centre « would close at the end of the year to save money » et que Hannah a lancé une pétition le soir même.",
+      "retours": [
+       "Aucune ambition électorale n'est évoquée.",
+       "",
+       "Son professeur l'aide au contraire.",
+       "Le matériel sportif n'est pas le sujet."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The petition received two thousand signatures in two days.",
+      "vrai": true,
+      "justification": "Within two days, it had two thousand signatures, and a local radio station mentioned it.",
+      "explication": "La phrase donne le chiffre et la durée.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Everybody supported Hannah online.",
+      "vrai": false,
+      "justification": "Hannah was proud, but she also received angry messages from strangers who said that young people should not discuss public budgets.",
+      "explication": "Elle a aussi reçu des messages hostiles.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What advice did the history teacher give?",
+      "choix": [
+       "Answer politely and use facts.",
+       "Delete the petition.",
+       "Ignore all the comments.",
+       "Stop talking to the council."
+      ],
+      "bonne": 0,
+      "explication": "Le professeur lui rappelle que le désaccord fait partie de la démocratie : « answer politely and with facts ».",
+      "retours": [
+       "",
+       "Hannah avait envie de tout supprimer, mais ce n'est pas le conseil du professeur.",
+       "Le professeur recommande de répondre.",
+       "Le professeur ne décourage pas le contact avec la mairie."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "disagreement",
+      "q": "What does “disagreement” mean in the text?",
+      "choix": [
+       "an official document",
+       "a difference of opinion",
+       "a sort of meeting",
+       "a shop"
+      ],
+      "bonne": 1,
+      "explication": "« Disagreement is part of democracy » : le désaccord, c'est quand on n'est pas du même avis.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "What does Hannah mean by “a click can start something, and that real conversation can finish it”?",
+      "choix": [
+       "Meetings are better than all online tools.",
+       "Clicking is useless.",
+       "Online action is a beginning, but dialogue is needed to get results.",
+       "The mayor refused to talk."
+      ],
+      "bonne": 2,
+      "explication": "Elle a obtenu des résultats seulement après avoir rencontré la mairie : le clic lance le mouvement, la discussion aboutit.",
+      "retours": [
+       "Elle ne rejette pas les outils en ligne ; elle les combine avec la rencontre.",
+       "Le clic a bien lancé le mouvement.",
+       "",
+       "La maire a au contraire écouté et fait des concessions."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Put the events in order.",
+      "elements": [
+       "The council announces the closing.",
+       "Hannah starts a petition.",
+       "Hannah and her friends meet the council.",
+       "The mayor agrees to a compromise."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "en-b1-6",
+    "titre": "A semester abroad",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Dear Julien,",
+     "I am writing to you from Galway, in the west of Ireland, where I have been studying for three months. As you know, I got a place on the Erasmus programme, which finances part of the stay for students who study in another European country. I am so glad that I applied!",
+     "The beginning was not easy. I had to fill in lots of forms before I left: one for my university, one for the grant and one for my health insurance. In the end, I only needed my European health card, which is valid in all the countries of the Union. My landlord also asked me for a deposit, and the bank in Ireland did not open an account for me immediately. Fortunately, the international office at my university helped me.",
+     "What I like most is the mix of nationalities. In my class there are Spanish, Polish, German and Portuguese students, and English is our common language. We often cook together on Sunday evenings, and I have learnt more about the history of Europe from these conversations than from my textbooks. For example, a Polish friend explained to me why the fall of the Berlin Wall is so important for her family, and I told her about the creation of the European Union.",
+     "Of course, I sometimes miss home. The weather is rainy, and I find the accent difficult. But I feel that I am becoming more independent, and I am improving my English every day. Next year, you should apply too: it is a chance that does not come twice.",
+     "I hope to hear from you soon.",
+     "Best wishes,",
+     "Camille"
+    ],
+    "glossaire": [
+     {
+      "mot": "grant",
+      "sens": "bourse"
+     },
+     {
+      "mot": "landlord",
+      "sens": "propriétaire (qui loue)"
+     },
+     {
+      "mot": "deposit",
+      "sens": "caution"
+     },
+     {
+      "mot": "insurance",
+      "sens": "assurance"
+     },
+     {
+      "mot": "apply",
+      "sens": "poser sa candidature"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "What is the purpose of Camille's email?",
+      "choix": [
+       "To tell a friend about her experience abroad",
+       "To ask for money",
+       "To complain about her university",
+       "To invite Julien to Poland"
+      ],
+      "bonne": 0,
+      "explication": "Camille décrit son séjour et conclut en suggérant à Julien de candidater : « Next year, you should apply too ».",
+      "retours": [
+       "",
+       "Elle ne demande aucun argent.",
+       "Elle exprime surtout de la satisfaction.",
+       "La Pologne n'est évoquée que pour une amie."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Camille studies in the west of Ireland.",
+      "vrai": true,
+      "justification": "I am writing to you from Galway, in the west of Ireland, where I have been studying for three months.",
+      "explication": "Le texte situe Galway dans l'ouest de l'Irlande.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "The bank opened an account for her immediately.",
+      "vrai": false,
+      "justification": "My landlord also asked me for a deposit, and the bank in Ireland did not open an account for me immediately.",
+      "explication": "La banque n'a pas ouvert son compte tout de suite.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "grant",
+      "q": "What does “grant” mean in the text?",
+      "choix": [
+       "a bank card",
+       "a type of exam",
+       "a university building",
+       "money given to students"
+      ],
+      "bonne": 3,
+      "explication": "Le programme Erasmus « finances part of the stay » : une bourse est une aide financière.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "What does Camille like most about her stay?",
+      "choix": [
+       "Meeting students from different countries",
+       "The Irish weather",
+       "Her textbooks",
+       "The accent"
+      ],
+      "bonne": 0,
+      "explication": "Elle écrit : « What I like most is the mix of nationalities ».",
+      "retours": [
+       "",
+       "Elle dit que le temps est pluvieux.",
+       "Elle a plus appris par les conversations que par ses manuels.",
+       "Elle trouve l'accent difficile."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Why does Camille say “it is a chance that does not come twice”?",
+      "choix": [
+       "She will never come back.",
+       "She thinks Julien should not miss the opportunity.",
+       "Erasmus lasts only two years.",
+       "She did not enjoy the stay."
+      ],
+      "bonne": 1,
+      "explication": "Elle recommande à Julien de postuler : l'expression souligne une occasion rare.",
+      "retours": [
+       "Le texte ne dit pas qu'elle ne reviendra jamais.",
+       "",
+       "Aucune limite de durée n'est mentionnée.",
+       "Elle est enthousiaste."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "What did the students learn from their conversations?",
+      "choix": [
+       "Irish grammar",
+       "How to cook Spanish food",
+       "More about European history",
+       "How to open a bank account"
+      ],
+      "bonne": 2,
+      "explication": "Camille dit avoir appris plus sur l'histoire de l'Europe par ces conversations que dans ses livres.",
+      "retours": [
+       "La grammaire n'est pas citée.",
+       "Ils cuisinent ensemble mais ne parlent pas de cours de cuisine.",
+       "",
+       "Le compte bancaire est un problème administratif séparé."
+      ],
+      "niveau": 2
+     }
+    ]
+   }
   ]
  }
 }
