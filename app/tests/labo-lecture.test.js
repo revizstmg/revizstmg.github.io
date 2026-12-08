@@ -28,7 +28,7 @@ describe('contenu des Labos de compréhension écrite (fichiers lng-<l>-lecture.
     const ids = ENTREES.filter((e) => e.modules.includes('lecture')).map((e) => e.id).sort()
     const presents = Object.keys(fichiers).map((c) => /(lng-[a-z]+-lecture)\.json$/.exec(c)[1]).sort()
     expect(ids).toEqual(presents)
-    for (const [l, liste] of Object.entries(PAR_LANGUE)) for (const e of liste) { expect(e.matiere).toBe('langues'); expect(e.langue).toBe(l); expect(e.id).toBe(`lng-${l}-lecture`) }
+    for (const [l, liste] of Object.entries(PAR_LANGUE)) for (const e of liste) { expect(e.matiere).toBe('langues'); expect(e.langue).toBe(l); if (e.modules.includes('lecture')) expect(e.id).toBe(`lng-${l}-lecture`) }
   })
 })
 

@@ -26,9 +26,9 @@ describe('registre des Labos : un fichier par matière', () => {
   it('les générateurs ont les mêmes fichiers par matière que le registre', () => {
     expect(Object.keys(GENERATEURS_PAR_MATIERE).sort()).toEqual(Object.keys(PAR_MATIERE).sort())
   })
-  it('seul Gestion-Finance a des Labos riches pour l’instant (un par chapitre du programme), et aucun Labo de test n’est en production', () => {
+  it('Gestion-Finance a ses onze Labos riches (un par chapitre du programme), les langues ont leurs Labos d’exercices, et aucun Labo de test n’est en production', () => {
     // Les Labos de compréhension écrite des langues (module « lecture ») ont leur propre validation : tests/labo-lecture.test.js.
-    const riches = ENTREES.filter((e) => !e.modules.includes('lecture'))
+    const riches = ENTREES.filter((e) => !e.modules.includes('lecture') && e.matiere !== 'langues')
     expect(riches.every((e) => e.matiere === 'gestion-finance')).toBe(true)
     expect(riches).toHaveLength(11)
     expect(getLabo(ENTREE_TEST.id)).toBeNull()
