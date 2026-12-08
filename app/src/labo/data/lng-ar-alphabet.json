@@ -1,0 +1,651 @@
+{
+  "id": "lng-ar-alphabet",
+  "titre": "L’alphabet et les lettres",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Combien de lettres compte l’alphabet arabe ?",
+      "verso": "28 lettres, qui sont toutes des consonnes (ou des consonnes qui peuvent aussi noter une voyelle longue : ا و ي)."
+    },
+    {
+      "id": "f2",
+      "recto": "Dans quel sens écrit-on l’arabe ?",
+      "verso": "De droite à gauche. Les chiffres (٠١٢٣٤٥٦٧٨٩) s’écrivent en revanche de gauche à droite."
+    },
+    {
+      "id": "f3",
+      "recto": "Quelles lettres ne se lient jamais à la lettre qui les suit ?",
+      "verso": "Six lettres : ا (alif), د (dāl), ذ (dhāl), ر (rāʾ), ز (zāy) et و (wāw). Après elles, on laisse un petit espace dans le mot."
+    },
+    {
+      "id": "f4",
+      "recto": "Quelles sont les trois voyelles longues ?",
+      "verso": "ا (ā), و (ū) et ي (ī) : par exemple كِتَاب (kitāb), نُور (nūr), كَبِير (kabīr)."
+    },
+    {
+      "id": "f5",
+      "recto": "Quelles sont les trois voyelles courtes ?",
+      "verso": "La fatḥa ـَ (a), la kasra ـِ (i) et la ḍamma ـُ (u), écrites au-dessus ou au-dessous de la lettre."
+    },
+    {
+      "id": "f6",
+      "recto": "Que note le sukūn ـْ ?",
+      "verso": "L’absence de voyelle après la consonne : مَدْرَسَة (mad-ra-sa), la lettre د n’est suivie d’aucune voyelle."
+    },
+    {
+      "id": "f7",
+      "recto": "Que note la shadda ـّ ?",
+      "verso": "Le doublement de la consonne : مُعَلِّم (mu-ʿal-lim) se prononce avec un ل double."
+    },
+    {
+      "id": "f8",
+      "recto": "Que note la tāʾ marbūṭa ة ?",
+      "verso": "Le plus souvent un mot féminin, en fin de mot : مَدْرَسَة (madrasa), طَالِبَة (ṭāliba). Elle ne se lie qu’à la lettre qui la précède."
+    },
+    {
+      "id": "f9",
+      "recto": "Comment distingue-t-on les lettres ب ت ث ?",
+      "verso": "Elles ont la même forme de base ; seuls les points changent : ب un point dessous, ت deux points dessus, ث trois points dessus."
+    },
+    {
+      "id": "f10",
+      "recto": "Comment distingue-t-on les lettres ج ح خ ?",
+      "verso": "Par le point : ج un point dessous, ح aucun point, خ un point dessus."
+    },
+    {
+      "id": "f11",
+      "recto": "Qu’est-ce que le tanwīn ?",
+      "verso": "Le double signe en fin de mot qui marque l’indéfini : ـً (-an), ـٌ (-un), ـٍ (-in). Exemple : كِتَابٌ (kitābun) = un livre."
+    },
+    {
+      "id": "f12",
+      "recto": "Combien de formes peut avoir une lettre liée ?",
+      "verso": "Quatre : isolée, initiale, médiane et finale. Exemple pour ب : ب، بـ، ـبـ، ـب."
+    },
+    {
+      "id": "f13",
+      "recto": "Quel son note la lettre ع (ʿayn) ?",
+      "verso": "Un son guttural, produit au fond de la gorge, qui n’existe pas en français. Exemple : عَرَبِيّ (ʿarabī)."
+    },
+    {
+      "id": "f14",
+      "recto": "Que note la hamza ء ?",
+      "verso": "Un coup de glotte, une brève coupure du souffle, comme dans « sʾal ». Exemple : سُؤَال (suʾāl) = question."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Dans quel sens lit-on un texte arabe ?",
+      "choix": [
+        "De gauche à droite",
+        "De droite à gauche",
+        "De haut en bas, colonne par colonne",
+        "Dans les deux sens, selon la ligne choisie par l’auteur"
+      ],
+      "bonne": 1,
+      "indice": "Le début d’une ligne est à droite de la page.",
+      "explication": "L’écriture arabe va de droite à gauche.",
+      "retours": [
+        "Non : c’est le sens du français ; l’arabe se lit dans l’autre sens.",
+        "",
+        "Non : l’arabe s’écrit en lignes, pas en colonnes.",
+        "Non : le sens est toujours le même, de droite à gauche."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q2",
+      "question": "Quelle lettre ne se lie pas à la lettre qui la suit ?",
+      "choix": [
+        "ب (bāʾ)",
+        "س (sīn)",
+        "د (dāl)",
+        "م (mīm)"
+      ],
+      "bonne": 2,
+      "indice": "Il y en a six : ا د ذ ر ز و.",
+      "explication": "د fait partie des six lettres qui ne se lient pas à la suivante.",
+      "retours": [
+        "Non : le ب se lie à droite et à gauche (بَيْت).",
+        "Non : le س se lie des deux côtés.",
+        "",
+        "Non : le م se lie des deux côtés."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q3",
+      "question": "Quel signe note la voyelle courte « i » ?",
+      "choix": [
+        "La fatḥa ـَ",
+        "La kasra ـِ, écrite sous la lettre",
+        "La ḍamma ـُ",
+        "Le sukūn ـْ"
+      ],
+      "bonne": 1,
+      "indice": "Ce signe s’écrit sous la lettre.",
+      "explication": "La kasra, écrite sous la lettre, note la voyelle « i » : بِ se lit bi.",
+      "retours": [
+        "Non : la fatḥa note « a ».",
+        "",
+        "Non : la ḍamma note « u ».",
+        "Non : le sukūn note l’absence de voyelle."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q4",
+      "question": "Que note la shadda dans مُعَلِّم (muʿallim) ?",
+      "choix": [
+        "Une voyelle longue",
+        "Un ل doublé",
+        "Une lettre muette",
+        "Un coup de glotte"
+      ],
+      "bonne": 1,
+      "indice": "Le signe ـّ se place au-dessus de la lettre ل.",
+      "explication": "La shadda indique que la consonne est doublée : mu-ʿal-lim.",
+      "retours": [
+        "Non : une voyelle longue s’écrit avec ا و ou ي.",
+        "",
+        "Non : la lettre est prononcée deux fois, pas muette.",
+        "Non : le coup de glotte se note par la hamza ء."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q5",
+      "question": "Combien de points porte la lettre ث (thāʾ) ?",
+      "choix": [
+        "Un seul, en dessous",
+        "Deux, au-dessus",
+        "Trois, en dessous",
+        "Trois, au-dessus"
+      ],
+      "bonne": 3,
+      "indice": "Compare avec ب et ت.",
+      "explication": "ث a trois points au-dessus ; ب un dessous ; ت deux dessus.",
+      "retours": [
+        "Non : un point dessous, c’est le ب.",
+        "Non : deux points dessus, c’est le ت.",
+        "Non : trois points dessous ne correspondent à aucune lettre de base.",
+        ""
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q6",
+      "question": "Quelle lettre note le son « kh » (comme la jota espagnole) ?",
+      "choix": [
+        "ح",
+        "ج",
+        "خ",
+        "ك"
+      ],
+      "bonne": 2,
+      "indice": "C’est la lettre avec un point au-dessus.",
+      "explication": "خ (khāʾ) se prononce « kh ».",
+      "retours": [
+        "Non : ح (ḥāʾ) est un « h » soufflé du fond de la gorge.",
+        "Non : ج (jīm) note le son « j ».",
+        "",
+        "Non : ك (kāf) note le son « k »."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q7",
+      "question": "Dans كِتَاب (kitāb), quelle lettre allonge la voyelle « a » ?",
+      "choix": [
+        "Le tāʾ ت",
+        "Le bāʾ ب",
+        "Le kāf ك",
+        "L’alif ا"
+      ],
+      "bonne": 3,
+      "indice": "Les voyelles longues s’écrivent ا و ي.",
+      "explication": "L’alif ا allonge la voyelle : kitāb.",
+      "retours": [
+        "Non : ت est une consonne (t).",
+        "Non : ب est une consonne (b).",
+        "Non : ك est une consonne (k).",
+        ""
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q8",
+      "question": "Comment se lit مَدْرَسَة ?",
+      "choix": [
+        "mudarrisa",
+        "maktaba",
+        "darasa",
+        "madrasa"
+      ],
+      "bonne": 3,
+      "indice": "Lis les voyelles courtes une à une.",
+      "explication": "مَدْرَسَة se lit ma-dra-sa et veut dire « école ».",
+      "retours": [
+        "Non : مُدَرِّسَة (mudarrisa) veut dire « enseignante ».",
+        "Non : مَكْتَبَة (maktaba) veut dire « bibliothèque ».",
+        "Non : دَرَسَ (darasa) veut dire « il a étudié ».",
+        ""
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q9",
+      "question": "Que marque la tāʾ marbūṭa dans طَالِبَة (ṭāliba) ?",
+      "choix": [
+        "Le féminin du mot",
+        "Le pluriel du mot",
+        "Le duel du mot",
+        "Une question"
+      ],
+      "bonne": 0,
+      "indice": "طَالِب est l’étudiant, طَالِبَة est…",
+      "explication": "La ة marque le plus souvent le féminin : étudiante.",
+      "retours": [
+        "",
+        "Non : le pluriel se marque autrement (ـُونَ, ـَات ou une forme brisée).",
+        "Non : le duel se marque par ـَانِ.",
+        "Non : une question commence par هَلْ ou un mot interrogatif."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q10",
+      "question": "Combien de formes différentes une lettre liée peut-elle prendre au maximum ?",
+      "choix": [
+        "Quatre",
+        "Deux",
+        "Trois",
+        "Six"
+      ],
+      "bonne": 0,
+      "indice": "Compte : seule, au début, au milieu, à la fin.",
+      "explication": "Quatre formes : isolée, initiale, médiane et finale.",
+      "retours": [
+        "",
+        "Non : il y en a plus que deux (isolée et liée).",
+        "Non : on compte aussi la forme isolée, donc quatre.",
+        "Non : il y a quatre formes : isolée, initiale, médiane, finale."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q11",
+      "question": "Quel signe note la terminaison indéfinie « -un » ?",
+      "choix": [
+        "Le double ḍamma ـٌ",
+        "Le double fatḥa ـً",
+        "Le double kasra ـٍ",
+        "La shadda ـّ"
+      ],
+      "bonne": 0,
+      "indice": "Le « u » correspond à la ḍamma.",
+      "explication": "ـٌ (tanwīn ḍamm) se prononce « -un » : كِتَابٌ (kitābun).",
+      "retours": [
+        "",
+        "Non : ـً note « -an ».",
+        "Non : ـٍ note « -in ».",
+        "Non : la shadda double la consonne."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q12",
+      "question": "Parmi ces lettres, laquelle se lie à la lettre qui la suit ?",
+      "choix": [
+        "ك (kāf)",
+        "ر (rāʾ)",
+        "ز (zāy)",
+        "و (wāw)"
+      ],
+      "bonne": 0,
+      "indice": "Trois de ces lettres font partie des six lettres isolées.",
+      "explication": "ك se lie des deux côtés, contrairement à ر ز و.",
+      "retours": [
+        "",
+        "Non : ر ne se lie pas à la suivante.",
+        "Non : ز ne se lie pas à la suivante.",
+        "Non : و ne se lie pas à la suivante."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q13",
+      "question": "Comment distingue-t-on ج, ح et خ ?",
+      "choix": [
+        "Par leur longueur uniquement",
+        "Par une voyelle courte placée au-dessus",
+        "Par un point : dessous (ج), aucun (ح), dessus (خ)",
+        "Par la couleur de l’encre"
+      ],
+      "bonne": 2,
+      "indice": "Regarde où se trouve le point.",
+      "explication": "ج un point dessous, ح aucun point, خ un point dessus.",
+      "retours": [
+        "Non : leur forme de base est la même ; seul le point change.",
+        "Non : les voyelles courtes ne servent pas à distinguer les lettres.",
+        "",
+        "Non : la couleur ne change rien à une lettre."
+      ],
+      "notion": "Alphabet arabe"
+    },
+    {
+      "id": "q14",
+      "question": "Quelle lettre note le son « ch » comme dans « chat » ?",
+      "choix": [
+        "س (sīn)",
+        "ش (shīn)",
+        "ص (ṣād)",
+        "ز (zāy)"
+      ],
+      "bonne": 1,
+      "indice": "Elle a trois points au-dessus.",
+      "explication": "ش (shīn) se prononce « ch ».",
+      "retours": [
+        "Non : س note « s ».",
+        "",
+        "Non : ص note un « s » emphatique.",
+        "Non : ز note « z »."
+      ],
+      "notion": "Alphabet arabe"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "L’alphabet arabe compte 28 lettres.",
+      "vrai": true,
+      "explication": "Oui : l’alphabet arabe compte 28 lettres."
+    },
+    {
+      "id": "v2",
+      "texte": "L’arabe s’écrit de gauche à droite.",
+      "vrai": false,
+      "explication": "Faux : l’arabe s’écrit de droite à gauche."
+    },
+    {
+      "id": "v3",
+      "texte": "La lettre ر (rāʾ) ne se lie pas à la lettre suivante.",
+      "vrai": true,
+      "explication": "Oui : ر fait partie des six lettres qui ne se lient pas à la suivante."
+    },
+    {
+      "id": "v4",
+      "texte": "La lettre ب (bāʾ) ne se lie jamais à la lettre suivante.",
+      "vrai": false,
+      "explication": "Faux : ب se lie à droite et à gauche, comme dans بَيْت."
+    },
+    {
+      "id": "v5",
+      "texte": "La fatḥa ـَ note la voyelle courte « a ».",
+      "vrai": true,
+      "explication": "Oui : la fatḥa se place au-dessus de la lettre et note « a »."
+    },
+    {
+      "id": "v6",
+      "texte": "Le sukūn ـْ note une voyelle longue.",
+      "vrai": false,
+      "explication": "Faux : le sukūn note l’absence de voyelle après la consonne."
+    },
+    {
+      "id": "v7",
+      "texte": "Dans مُعَلِّم, la shadda indique que la lettre ل est doublée.",
+      "vrai": true,
+      "explication": "Oui : la shadda double la consonne, donc mu-ʿal-lim."
+    },
+    {
+      "id": "v8",
+      "texte": "La lettre ث porte deux points au-dessus.",
+      "vrai": false,
+      "explication": "Faux : ث porte trois points ; ce sont les deux points de la lettre ت."
+    },
+    {
+      "id": "v9",
+      "texte": "Les lettres ب et ت ont la même forme de base ; seuls les points changent.",
+      "vrai": true,
+      "explication": "Oui : un point dessous pour ب, deux points dessus pour ت."
+    },
+    {
+      "id": "v10",
+      "texte": "Il y a cinq voyelles longues en arabe.",
+      "vrai": false,
+      "explication": "Faux : il y en a trois (ا و ي), comme il y a trois voyelles courtes."
+    },
+    {
+      "id": "v11",
+      "texte": "Dans la plupart des textes (journaux, livres), les voyelles courtes ne sont pas écrites.",
+      "vrai": true,
+      "explication": "Oui : on lit en reconnaissant les mots ; les voyelles courtes sont réservées aux textes pour débutants et au Coran."
+    },
+    {
+      "id": "v12",
+      "texte": "La tāʾ marbūṭa ة peut se lier à la lettre qui la suit.",
+      "vrai": false,
+      "explication": "Faux : elle se trouve toujours à la fin du mot, donc rien ne la suit."
+    },
+    {
+      "id": "v13",
+      "texte": "Le tanwīn ـً se prononce « -an ».",
+      "vrai": true,
+      "explication": "Oui : ـً note la terminaison « -an » d’un mot indéfini."
+    },
+    {
+      "id": "v14",
+      "texte": "Le mot مَدْرَسَة se lit « mudarris ».",
+      "vrai": false,
+      "explication": "Faux : مَدْرَسَة se lit « madrasa » (école)."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Lettres liées ou non liées",
+      "consigne": "Range chaque lettre selon qu’elle se lie ou non à la lettre qui la suit.",
+      "categories": [
+        {
+          "id": "lie",
+          "libelle": "Se lie à la suivante"
+        },
+        {
+          "id": "nonlie",
+          "libelle": "Ne se lie pas à la suivante"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "ب (bāʾ)",
+          "categorie": "lie",
+          "explication": "ب se lie : بَيْت."
+        },
+        {
+          "id": "e2",
+          "texte": "س (sīn)",
+          "categorie": "lie"
+        },
+        {
+          "id": "e3",
+          "texte": "م (mīm)",
+          "categorie": "lie"
+        },
+        {
+          "id": "e4",
+          "texte": "ك (kāf)",
+          "categorie": "lie"
+        },
+        {
+          "id": "e5",
+          "texte": "ن (nūn)",
+          "categorie": "lie"
+        },
+        {
+          "id": "e6",
+          "texte": "ا (alif)",
+          "categorie": "nonlie",
+          "explication": "ا ne se lie jamais à la suivante."
+        },
+        {
+          "id": "e7",
+          "texte": "د (dāl)",
+          "categorie": "nonlie"
+        },
+        {
+          "id": "e8",
+          "texte": "ر (rāʾ)",
+          "categorie": "nonlie"
+        },
+        {
+          "id": "e9",
+          "texte": "ز (zāy)",
+          "categorie": "nonlie"
+        },
+        {
+          "id": "e10",
+          "texte": "و (wāw)",
+          "categorie": "nonlie"
+        }
+      ],
+      "explication": "Seules six lettres ne se lient pas à la suivante : ا د ذ ر ز و."
+    },
+    {
+      "id": "c2",
+      "titre": "Voyelles et signes",
+      "consigne": "Range chaque élément : voyelle courte, voyelle longue ou autre signe.",
+      "categories": [
+        {
+          "id": "courte",
+          "libelle": "Voyelle courte"
+        },
+        {
+          "id": "longue",
+          "libelle": "Voyelle longue"
+        },
+        {
+          "id": "signe",
+          "libelle": "Autre signe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "فَتْحَة ـَ (fatḥa)",
+          "categorie": "courte"
+        },
+        {
+          "id": "e2",
+          "texte": "كَسْرَة ـِ (kasra)",
+          "categorie": "courte"
+        },
+        {
+          "id": "e3",
+          "texte": "ضَمَّة ـُ (ḍamma)",
+          "categorie": "courte"
+        },
+        {
+          "id": "e4",
+          "texte": "ا dans كِتَاب (ā)",
+          "categorie": "longue"
+        },
+        {
+          "id": "e5",
+          "texte": "و dans نُور (ū)",
+          "categorie": "longue"
+        },
+        {
+          "id": "e6",
+          "texte": "ي dans كَبِير (ī)",
+          "categorie": "longue"
+        },
+        {
+          "id": "e7",
+          "texte": "سُكُون ـْ (sukūn)",
+          "categorie": "signe",
+          "explication": "Le sukūn note l’absence de voyelle."
+        },
+        {
+          "id": "e8",
+          "texte": "شَدَّة ـّ (shadda)",
+          "categorie": "signe",
+          "explication": "La shadda double la consonne."
+        },
+        {
+          "id": "e9",
+          "texte": "تَنْوِين ـٌ (tanwīn)",
+          "categorie": "signe",
+          "explication": "Le tanwīn marque l’indéfini."
+        }
+      ]
+    },
+    {
+      "id": "c3",
+      "titre": "Les points des lettres",
+      "consigne": "Range chaque lettre selon son nombre de points.",
+      "categories": [
+        {
+          "id": "un",
+          "libelle": "Un seul point"
+        },
+        {
+          "id": "deux",
+          "libelle": "Deux points"
+        },
+        {
+          "id": "trois",
+          "libelle": "Trois points"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "ب (bāʾ)",
+          "categorie": "un"
+        },
+        {
+          "id": "e2",
+          "texte": "ج (jīm)",
+          "categorie": "un"
+        },
+        {
+          "id": "e3",
+          "texte": "خ (khāʾ)",
+          "categorie": "un"
+        },
+        {
+          "id": "e4",
+          "texte": "ن (nūn)",
+          "categorie": "un"
+        },
+        {
+          "id": "e5",
+          "texte": "ت (tāʾ)",
+          "categorie": "deux"
+        },
+        {
+          "id": "e6",
+          "texte": "ق (qāf)",
+          "categorie": "deux"
+        },
+        {
+          "id": "e7",
+          "texte": "ي (yāʾ)",
+          "categorie": "deux"
+        },
+        {
+          "id": "e8",
+          "texte": "ث (thāʾ)",
+          "categorie": "trois"
+        },
+        {
+          "id": "e9",
+          "texte": "ش (shīn)",
+          "categorie": "trois"
+        }
+      ]
+    }
+  ]
+}

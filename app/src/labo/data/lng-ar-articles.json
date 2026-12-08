@@ -1,0 +1,573 @@
+{
+  "id": "lng-ar-articles",
+  "titre": "L’article ال et les lettres solaires et lunaires",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment exprime-t-on « le », « la », « les » en arabe ?",
+      "verso": "Par le préfixe ال (al-) collé au nom : كِتَاب (un livre) devient الكِتَاب (le livre)."
+    },
+    {
+      "id": "f2",
+      "recto": "Quelles sont les lettres solaires ?",
+      "verso": "Quatorze : ت ث د ذ ر ز س ش ص ض ط ظ ل ن. Devant elles, le ل de ال n’est pas prononcé."
+    },
+    {
+      "id": "f3",
+      "recto": "Quelles sont les lettres lunaires ?",
+      "verso": "Quatorze : ا ب ج ح خ ع غ ف ق ك م ه و ي. Devant elles, le ل de ال se prononce."
+    },
+    {
+      "id": "f4",
+      "recto": "Que se passe-t-il devant une lettre solaire ?",
+      "verso": "Le ل ne se prononce pas ; la lettre solaire est doublée (shadda). الشَّمْس se lit ash-shams, pas al-shams."
+    },
+    {
+      "id": "f5",
+      "recto": "Comment lit-on القَمَر (la lune) ?",
+      "verso": "al-qamar : le ق est une lettre lunaire, donc le ل se prononce."
+    },
+    {
+      "id": "f6",
+      "recto": "Pourquoi dit-on « soleil » et « lune » ?",
+      "verso": "Parce que الشَّمْس (le soleil) commence par une lettre solaire et القَمَر (la lune) par une lettre lunaire."
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « un livre » (indéfini) ?",
+      "verso": "كِتَابٌ (kitābun) : il n’y a pas d’article, c’est le tanwīn ـٌ en fin de mot qui marque l’indéfini."
+    },
+    {
+      "id": "f8",
+      "recto": "Peut-on mettre ال et le tanwīn sur le même mot ?",
+      "verso": "Non : ال rend le mot défini, le tanwīn l’indéfini. On dit الكِتَابُ (le livre) ou كِتَابٌ (un livre)."
+    },
+    {
+      "id": "f9",
+      "recto": "Que devient l’adjectif d’un nom défini ?",
+      "verso": "Il prend aussi ال : الكِتَابُ الجَدِيدُ (le livre nouveau)."
+    },
+    {
+      "id": "f10",
+      "recto": "Quelle différence entre الكِتَابُ الجَدِيدُ et الكِتَابُ جَدِيدٌ ?",
+      "verso": "Le premier est un groupe (le nouveau livre) ; le second est une phrase complète : « Le livre est nouveau »."
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on « la voiture » ?",
+      "verso": "السَّيَّارَة (as-sayyāra) : س est une lettre solaire, donc on double le س."
+    },
+    {
+      "id": "f12",
+      "recto": "Comment dit-on « la maison » ?",
+      "verso": "البَيْت (al-bayt) : ب est une lettre lunaire, donc le ل se prononce."
+    },
+    {
+      "id": "f13",
+      "recto": "Un nom propre prend-il ال ?",
+      "verso": "En général non : مُحَمَّد, بَارِيس, فَرَنْسَا. Mais certains noms de pays prennent ال : المَغْرِب, العِرَاق."
+    },
+    {
+      "id": "f14",
+      "recto": "Comment dit-on « l’étudiante » ?",
+      "verso": "الطَّالِبَة (aṭ-ṭāliba) : ط est une lettre solaire, donc le ط est doublé."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Comment lit-on الشَّمْس (le soleil) ?",
+      "choix": [
+        "al-shams",
+        "ash-shams",
+        "as-shams",
+        "al-qamar"
+      ],
+      "bonne": 1,
+      "indice": "La shadda sur le ش te montre la lettre doublée.",
+      "explication": "ال + ش (solaire) : on ne lit pas le ل, on double le ش.",
+      "retours": [
+        "Non : devant la lettre solaire ش, le ل ne se prononce pas.",
+        "",
+        "Non : la lettre doublée est le ش, donc on dit ash-.",
+        "Non : c’est la lecture de القَمَر, la lune."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q2",
+      "question": "Laquelle de ces lettres est une lettre solaire ?",
+      "choix": [
+        "ب (bāʾ)",
+        "ج (jīm)",
+        "ن (nūn), dans النَّهْر",
+        "م (mīm)"
+      ],
+      "bonne": 2,
+      "indice": "Les lettres solaires sont aussi des sons de la langue qui touche les dents.",
+      "explication": "ن est solaire : النَّهْر (an-nahr), « le fleuve ».",
+      "retours": [
+        "Non : ب est lunaire : البَيْت (al-bayt).",
+        "Non : ج est lunaire : الجَبَل (al-jabal).",
+        "",
+        "Non : م est lunaire : المَدِينَة (al-madīna)."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q3",
+      "question": "Comment lit-on القَمَر (la lune) ?",
+      "choix": [
+        "aq-qamar",
+        "al-qamar",
+        "a-qamar",
+        "ul-qamar"
+      ],
+      "bonne": 1,
+      "indice": "Pense à « la lune ».",
+      "explication": "ق est lunaire : le ل se prononce, al-qamar.",
+      "retours": [
+        "Non : ق est une lettre lunaire, le ل se prononce.",
+        "",
+        "Non : le ل de ال ne disparaît pas devant une lettre lunaire.",
+        "Non : le mot ال se lit al-, avec la voyelle a."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q4",
+      "question": "Quel mot commence par une lettre lunaire (après ال) ?",
+      "choix": [
+        "الدَّرْس",
+        "الكِتَاب",
+        "الرَّجُل",
+        "الطَّالِب"
+      ],
+      "bonne": 1,
+      "indice": "Après ال, regarde la première vraie lettre du mot.",
+      "explication": "ك est lunaire : al-kitāb ; les autres commencent par د ر ط, lettres solaires.",
+      "retours": [
+        "Non : د est solaire (ad-dars).",
+        "",
+        "Non : ر est solaire (ar-rajul).",
+        "Non : ط est solaire (aṭ-ṭālib)."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q5",
+      "question": "Quel mot est à la forme indéfinie ?",
+      "choix": [
+        "الرَّجُلُ",
+        "السَّيَّارَةُ",
+        "الحَدِيقَةُ",
+        "مَدِينَةٌ"
+      ],
+      "bonne": 3,
+      "indice": "L’indéfini se marque par un double signe final.",
+      "explication": "مَدِينَةٌ (madīnatun) est indéfini : « une ville ».",
+      "retours": [
+        "Non : ال rend le mot défini, « l’homme ».",
+        "Non : ال rend le mot défini, « la voiture ».",
+        "Non : ال rend le mot défini, « le jardin ».",
+        ""
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q6",
+      "question": "Pourquoi y a-t-il une shadda dans النُّور ?",
+      "choix": [
+        "Le ل est une lettre muette dans ce mot",
+        "Le mot est au pluriel",
+        "Le ن est solaire, il est doublé",
+        "Le mot est un nom propre"
+      ],
+      "bonne": 2,
+      "indice": "Cherche la première lettre du mot après ال.",
+      "explication": "ال + ن (solaire) : an-nūr, avec un ن doublé.",
+      "retours": [
+        "Non : la shadda est sur le ن, pas sur le ل.",
+        "Non : النُّور est au singulier, « la lumière ».",
+        "",
+        "Non : un nom propre n’a pas ال."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q7",
+      "question": "Comment dit-on « la maison » ?",
+      "choix": [
+        "الغُرْفَة",
+        "المَطْبَخ",
+        "الحَدِيقَة",
+        "البَيْت"
+      ],
+      "bonne": 3,
+      "indice": "Le mot défini commence par ال.",
+      "explication": "ال + بَيْت : al-bayt, « la maison ».",
+      "retours": [
+        "Non : الغُرْفَة veut dire « la chambre ».",
+        "Non : المَطْبَخ veut dire « la cuisine ».",
+        "Non : الحَدِيقَة veut dire « le jardin ».",
+        ""
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q8",
+      "question": "Quel mot est défini ?",
+      "choix": [
+        "رَجُلٌ",
+        "مَدِينَةٌ",
+        "شَارِعٌ",
+        "الطَّالِبُ"
+      ],
+      "bonne": 3,
+      "indice": "Un nom défini commence par ال.",
+      "explication": "الطَّالِبُ commence par ال : c’est « l’étudiant ».",
+      "retours": [
+        "Non : le tanwīn montre que le mot est indéfini.",
+        "Non : le tanwīn final marque l’indéfini.",
+        "Non : le tanwīn final marque l’indéfini.",
+        ""
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q9",
+      "question": "Comment dit-on « le nouvel étudiant » (un groupe, pas une phrase) ?",
+      "choix": [
+        "الطَّالِبُ الجَدِيدُ",
+        "الطَّالِبُ جَدِيدٌ",
+        "طَالِبَةٌ جَدِيدَةٌ",
+        "الطَّالِبَةُ الجَدِيدَةُ"
+      ],
+      "bonne": 0,
+      "indice": "L’adjectif prend ال comme le nom défini.",
+      "explication": "Nom défini + adjectif défini : الطَّالِبُ الجَدِيدُ.",
+      "retours": [
+        "",
+        "Non : c’est une phrase, « l’étudiant est nouveau ».",
+        "Non : c’est un groupe indéfini au féminin, « une nouvelle étudiante ».",
+        "Non : c’est le féminin, « la nouvelle étudiante »."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q10",
+      "question": "Que signifie الكِتَابُ جَدِيدٌ ?",
+      "choix": [
+        "Le livre est nouveau",
+        "Le nouveau livre",
+        "Un livre nouveau",
+        "Il était nouveau"
+      ],
+      "bonne": 0,
+      "indice": "L’adjectif n’a pas ال : c’est un attribut.",
+      "explication": "Nom défini + adjectif indéfini : phrase nominale, « le livre est nouveau ».",
+      "retours": [
+        "",
+        "Non : ce serait الكِتَابُ الجَدِيدُ, avec ال sur l’adjectif.",
+        "Non : ce serait كِتَابٌ جَدِيدٌ.",
+        "Non : le passé demande le verbe كَانَ."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q11",
+      "question": "Dans quel mot l’article ال est-il assimilé (le ل n’est pas lu) ?",
+      "choix": [
+        "السَّيَّارَة",
+        "الحَاسُوب",
+        "المَدِينَة",
+        "العَمَل"
+      ],
+      "bonne": 0,
+      "indice": "Cherche une lettre solaire.",
+      "explication": "س est solaire : as-sayyāra, avec un س doublé.",
+      "retours": [
+        "",
+        "Non : ح est lunaire, on lit al-ḥāsūb.",
+        "Non : م est lunaire, on lit al-madīna.",
+        "Non : ع est lunaire, on lit al-ʿamal."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q12",
+      "question": "Combien de lettres solaires y a-t-il ?",
+      "choix": [
+        "14",
+        "12",
+        "10",
+        "16"
+      ],
+      "bonne": 0,
+      "indice": "28 lettres, moitié-moitié.",
+      "explication": "Il y a 14 lettres solaires et 14 lettres lunaires.",
+      "retours": [
+        "",
+        "Non : il y en a quatorze, comme de lettres lunaires.",
+        "Non : il y en a quatorze.",
+        "Non : il y en a quatorze, la moitié des 28 lettres."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q13",
+      "question": "Pourquoi كِتَابٌ n’a-t-il pas ال ?",
+      "choix": [
+        "C’est un nom propre",
+        "C’est un verbe",
+        "Il est indéfini (tanwīn)",
+        "Il commence par une lettre lunaire"
+      ],
+      "bonne": 2,
+      "indice": "Regarde la terminaison du mot.",
+      "explication": "Le tanwīn final ـٌ marque l’indéfini ; avec ال, il disparaît : الكِتَابُ.",
+      "retours": [
+        "Non : كِتَاب est un nom commun.",
+        "Non : كِتَاب est un nom (livre).",
+        "",
+        "Non : cela décide de la prononciation de ال, pas de sa présence."
+      ],
+      "notion": "Article défini"
+    },
+    {
+      "id": "q14",
+      "question": "Dans الشَّارِع (la rue), la première lettre après ال est…",
+      "choix": [
+        "lunaire (ش), on lit al-shāriʿ",
+        "solaire : ash-shāriʿ",
+        "solaire (ا), on lit aa-shāriʿ",
+        "muette, on lit al-āriʿ"
+      ],
+      "bonne": 1,
+      "indice": "Compare avec الشَّمْس.",
+      "explication": "ش est une lettre solaire : ash-shāriʿ.",
+      "retours": [
+        "Non : ش est solaire.",
+        "",
+        "Non : le ا appartient à ال, il ne compte pas.",
+        "Non : ش est bien prononcée."
+      ],
+      "notion": "Article défini"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le préfixe ال se place avant le nom pour dire « le », « la » ou « les ».",
+      "vrai": true,
+      "explication": "Oui : ال est l’article défini, invariable en genre et en nombre."
+    },
+    {
+      "id": "v2",
+      "texte": "On prononce toujours le ل de ال.",
+      "vrai": false,
+      "explication": "Faux : devant une lettre solaire, il n’est pas prononcé (ash-shams)."
+    },
+    {
+      "id": "v3",
+      "texte": "Devant la lettre ش, le ل de ال ne se prononce pas : on dit ash-shams.",
+      "vrai": true,
+      "explication": "Oui : ش est solaire, donc on double le ش."
+    },
+    {
+      "id": "v4",
+      "texte": "La lettre م est une lettre solaire.",
+      "vrai": false,
+      "explication": "Faux : م est lunaire : المَدِينَة (al-madīna)."
+    },
+    {
+      "id": "v5",
+      "texte": "Le mot القَمَر se lit « al-qamar ».",
+      "vrai": true,
+      "explication": "Oui : ق est lunaire, le ل est prononcé."
+    },
+    {
+      "id": "v6",
+      "texte": "Un nom indéfini porte ال et un tanwīn en même temps.",
+      "vrai": false,
+      "explication": "Faux : ال et le tanwīn ne vont pas ensemble."
+    },
+    {
+      "id": "v7",
+      "texte": "كِتَابٌ signifie « un livre ».",
+      "vrai": true,
+      "explication": "Oui : le tanwīn marque l’indéfini."
+    },
+    {
+      "id": "v8",
+      "texte": "L’arabe a un article indéfini qui s’écrit comme un mot séparé (comme « un » en français).",
+      "vrai": false,
+      "explication": "Faux : l’indéfini se marque par le tanwīn en fin de mot, sans mot séparé."
+    },
+    {
+      "id": "v9",
+      "texte": "Les lettres ت ث د ذ ر ز س ش sont toutes des lettres solaires.",
+      "vrai": true,
+      "explication": "Oui : elles font partie des quatorze lettres solaires."
+    },
+    {
+      "id": "v10",
+      "texte": "La lettre ب est une lettre solaire.",
+      "vrai": false,
+      "explication": "Faux : ب est lunaire : البَيْت (al-bayt)."
+    },
+    {
+      "id": "v11",
+      "texte": "Dans الكِتَابُ الجَدِيدُ, l’adjectif prend aussi l’article.",
+      "vrai": true,
+      "explication": "Oui : l’adjectif d’un nom défini est lui aussi défini."
+    },
+    {
+      "id": "v12",
+      "texte": "الكِتَابُ جَدِيدٌ veut dire « Le nouveau livre ».",
+      "vrai": false,
+      "explication": "Faux : c’est une phrase, « Le livre est nouveau »."
+    },
+    {
+      "id": "v13",
+      "texte": "La lettre ن est une lettre solaire.",
+      "vrai": true,
+      "explication": "Oui : النَّهْر se lit an-nahr."
+    },
+    {
+      "id": "v14",
+      "texte": "Le mot البَيْت se lit « abbayt ».",
+      "vrai": false,
+      "explication": "Faux : ب est lunaire, on lit « al-bayt »."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Solaire ou lunaire ?",
+      "consigne": "Regarde la première lettre après ال : range le mot selon la prononciation de l’article.",
+      "categories": [
+        {
+          "id": "sol",
+          "libelle": "Lettre solaire : on double la lettre"
+        },
+        {
+          "id": "lun",
+          "libelle": "Lettre lunaire : on lit al-"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "السيارة",
+          "categorie": "sol",
+          "explication": "س est solaire : as-sayyāra."
+        },
+        {
+          "id": "e2",
+          "texte": "الرجل",
+          "categorie": "sol"
+        },
+        {
+          "id": "e3",
+          "texte": "النهر",
+          "categorie": "sol"
+        },
+        {
+          "id": "e4",
+          "texte": "التذكرة",
+          "categorie": "sol"
+        },
+        {
+          "id": "e5",
+          "texte": "الدرس",
+          "categorie": "sol"
+        },
+        {
+          "id": "e6",
+          "texte": "القمر",
+          "categorie": "lun",
+          "explication": "ق est lunaire : al-qamar."
+        },
+        {
+          "id": "e7",
+          "texte": "الباب",
+          "categorie": "lun"
+        },
+        {
+          "id": "e8",
+          "texte": "الجبل",
+          "categorie": "lun"
+        },
+        {
+          "id": "e9",
+          "texte": "المدينة",
+          "categorie": "lun"
+        },
+        {
+          "id": "e10",
+          "texte": "الكتاب",
+          "categorie": "lun"
+        }
+      ],
+      "explication": "Les lettres solaires doublent la consonne suivante ; les lunaires gardent le ل."
+    },
+    {
+      "id": "c2",
+      "titre": "Défini ou indéfini ?",
+      "consigne": "Range chaque mot selon qu’il est défini (avec ال) ou indéfini (avec tanwīn).",
+      "categories": [
+        {
+          "id": "def",
+          "libelle": "Défini"
+        },
+        {
+          "id": "indef",
+          "libelle": "Indéfini"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "كِتَابٌ",
+          "categorie": "indef"
+        },
+        {
+          "id": "e2",
+          "texte": "البَيْتُ",
+          "categorie": "def"
+        },
+        {
+          "id": "e3",
+          "texte": "مَدِينَةٌ",
+          "categorie": "indef"
+        },
+        {
+          "id": "e4",
+          "texte": "الطَّالِبُ",
+          "categorie": "def"
+        },
+        {
+          "id": "e5",
+          "texte": "رَجُلٌ",
+          "categorie": "indef"
+        },
+        {
+          "id": "e6",
+          "texte": "السَّيَّارَةُ",
+          "categorie": "def"
+        },
+        {
+          "id": "e7",
+          "texte": "شَارِعٌ",
+          "categorie": "indef"
+        },
+        {
+          "id": "e8",
+          "texte": "المَطَارُ",
+          "categorie": "def"
+        }
+      ]
+    }
+  ]
+}

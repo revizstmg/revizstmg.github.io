@@ -1,0 +1,578 @@
+{
+  "id": "lng-ar-verbes",
+  "titre": "Accompli et inaccompli : conjuguer les verbes",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Qu’est-ce que l’accompli (الماضِي) ?",
+      "verso": "Le temps de l’action terminée : كَتَبَ (il a écrit), ذَهَبَ (il est allé). On le conjugue avec des suffixes."
+    },
+    {
+      "id": "f2",
+      "recto": "Qu’est-ce que l’inaccompli (المُضَارِع) ?",
+      "verso": "Le temps de l’action en cours ou habituelle : يَكْتُبُ (il écrit), يَذْهَبُ (il va). On le conjugue avec des préfixes."
+    },
+    {
+      "id": "f3",
+      "recto": "Comment conjugue-t-on كَتَبَ à l’accompli ?",
+      "verso": "كَتَبْتُ (j’ai écrit), كَتَبْتَ (tu as écrit, m.), كَتَبْتِ (tu as écrit, f.), كَتَبَ (il), كَتَبَتْ (elle), كَتَبْنَا (nous)."
+    },
+    {
+      "id": "f4",
+      "recto": "Quels sont les préfixes de l’inaccompli ?",
+      "verso": "أَ je (أَكْتُبُ), نَ nous (نَكْتُبُ), تَ tu ou elle (تَكْتُبُ), يَ il (يَكْتُبُ)."
+    },
+    {
+      "id": "f5",
+      "recto": "Qu’est-ce qu’une racine ?",
+      "verso": "Trois consonnes qui portent le sens : ك-ت-ب (écrire) donne كَتَبَ, كِتَاب (livre), كَاتِب (écrivain), مَكْتَب (bureau)."
+    },
+    {
+      "id": "f6",
+      "recto": "Comment forme-t-on le futur ?",
+      "verso": "Avec سَـ ou سَوْفَ devant l’inaccompli : سَأَكْتُبُ ou سَوْفَ أَكْتُبُ (j’écrirai)."
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « il a étudié » et « il étudie » ?",
+      "verso": "دَرَسَ (accompli) et يَدْرُسُ (inaccompli), de la racine د-ر-س."
+    },
+    {
+      "id": "f8",
+      "recto": "Comment dit-on « il a mangé » et « il mange » ?",
+      "verso": "أَكَلَ (accompli) et يَأْكُلُ (inaccompli), de la racine أ-ك-ل."
+    },
+    {
+      "id": "f9",
+      "recto": "Comment dit-on « il a lu » et « il lit » ?",
+      "verso": "قَرَأَ (accompli) et يَقْرَأُ (inaccompli), de la racine ق-ر-أ."
+    },
+    {
+      "id": "f10",
+      "recto": "Comment dit-on « il est allé » et « il va » ?",
+      "verso": "ذَهَبَ (accompli) et يَذْهَبُ (inaccompli), de la racine ذ-ه-ب."
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on « il a travaillé » et « il travaille » ?",
+      "verso": "عَمِلَ (accompli) et يَعْمَلُ (inaccompli), de la racine ع-م-ل."
+    },
+    {
+      "id": "f12",
+      "recto": "Comment forme-t-on l’impératif ?",
+      "verso": "À partir de l’inaccompli, sans le préfixe : تَكْتُبُ → اُكْتُبْ (écris !), تَدْرُسُ → اُدْرُسْ (étudie !)."
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « j’ai étudié » et « j’étudie » ?",
+      "verso": "دَرَسْتُ (accompli, suffixe ـْتُ) et أَدْرُسُ (inaccompli, préfixe أَ)."
+    },
+    {
+      "id": "f14",
+      "recto": "Comment dit-on « nous allons » ?",
+      "verso": "نَذْهَبُ (nadhhabu) : le préfixe نَ marque « nous » à l’inaccompli."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle forme est à l’accompli ?",
+      "choix": [
+        "يَدْرُسُ",
+        "ذَهَبَ (accompli)",
+        "سَيَأْكُلُ",
+        "اُكْتُبْ"
+      ],
+      "bonne": 1,
+      "indice": "L’accompli exprime une action terminée.",
+      "explication": "ذَهَبَ = il est allé, accompli.",
+      "retours": [
+        "Non : le préfixe يَ marque l’inaccompli.",
+        "",
+        "Non : سَـ marque le futur.",
+        "Non : c’est l’impératif."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q2",
+      "question": "Comment dit-on « elle a écrit » ?",
+      "choix": [
+        "يَكْتُبُ",
+        "كَتَبْتُ",
+        "كَتَبَتْ",
+        "تَكْتُبُ"
+      ],
+      "bonne": 2,
+      "indice": "À l’accompli, « elle » = ـَتْ.",
+      "explication": "كَتَبَ + ـَتْ : كَتَبَتْ.",
+      "retours": [
+        "Non : c’est l’inaccompli, « il écrit ».",
+        "Non : suffixe ـْتُ, « j’ai écrit ».",
+        "",
+        "Non : c’est l’inaccompli, « elle écrit » ou « tu écris »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q3",
+      "question": "Quel préfixe marque « je » à l’inaccompli ?",
+      "choix": [
+        "يَ",
+        "أَ (je)",
+        "نَ",
+        "تَ"
+      ],
+      "bonne": 1,
+      "indice": "Exemple : أَكْتُبُ.",
+      "explication": "أَ + كْتُبُ : j’écris.",
+      "retours": [
+        "Non : يَ marque « il ».",
+        "",
+        "Non : نَ marque « nous ».",
+        "Non : تَ marque « tu » ou « elle »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q4",
+      "question": "Comment dit-on « nous écrivons » ?",
+      "choix": [
+        "يَكْتُبُونَ",
+        "نَكْتُبُ",
+        "أَكْتُبُ",
+        "تَكْتُبُونَ"
+      ],
+      "bonne": 1,
+      "indice": "Le préfixe est نَ.",
+      "explication": "نَ + كْتُبُ : nous écrivons.",
+      "retours": [
+        "Non : c’est « ils écrivent ».",
+        "",
+        "Non : c’est « j’écris ».",
+        "Non : c’est « vous écrivez »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q5",
+      "question": "Quel mot vient de la même racine que كَتَبَ ?",
+      "choix": [
+        "مَطْبَخ",
+        "قَلَم",
+        "كَبِير",
+        "مَكْتَب"
+      ],
+      "bonne": 3,
+      "indice": "Cherche les consonnes ك ت ب dans cet ordre.",
+      "explication": "مَكْتَب (bureau) a les consonnes ك-ت-ب.",
+      "retours": [
+        "Non : مَطْبَخ vient de ط-ب-خ (cuisiner).",
+        "Non : قَلَم vient de ق-ل-م.",
+        "Non : كَبِير vient de ك-ب-ر.",
+        ""
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q6",
+      "question": "Comment dit-on « j’écrirai » ?",
+      "choix": [
+        "كَتَبْتُ",
+        "تَكْتُبُ",
+        "سَأَكْتُبُ",
+        "لَمْ أَكْتُبْ"
+      ],
+      "bonne": 2,
+      "indice": "Le futur utilise سَـ.",
+      "explication": "سَـ + أَكْتُبُ : j’écrirai.",
+      "retours": [
+        "Non : c’est l’accompli, « j’ai écrit ».",
+        "Non : c’est l’inaccompli, « tu écris ».",
+        "",
+        "Non : c’est « je n’ai pas écrit »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie لَمْ أَكْتُبْ ?",
+      "choix": [
+        "Je n’écris pas",
+        "Je n’écrirai pas",
+        "J’ai écrit",
+        "Je n’ai pas écrit"
+      ],
+      "bonne": 3,
+      "indice": "لَمْ nie le passé.",
+      "explication": "لَمْ + inaccompli : négation du passé.",
+      "retours": [
+        "Non : « je n’écris pas » se dit لَا أَكْتُبُ.",
+        "Non : « je n’écrirai pas » se dit لَنْ أَكْتُبَ.",
+        "Non : la phrase est négative.",
+        ""
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « il mange » ?",
+      "choix": [
+        "أَكَلَ",
+        "أَكَلْتُ",
+        "سَنَأْكُلُ",
+        "يَأْكُلُ"
+      ],
+      "bonne": 3,
+      "indice": "Préfixe يَ, sans سَـ.",
+      "explication": "يَ + أْكُلُ : il mange.",
+      "retours": [
+        "Non : c’est l’accompli, « il a mangé ».",
+        "Non : c’est « j’ai mangé ».",
+        "Non : c’est le futur, « nous mangerons ».",
+        ""
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q9",
+      "question": "Comment dit-on « tu as étudié » (à un homme) ?",
+      "choix": [
+        "دَرَسْتَ (tu, m.)",
+        "دَرَسْتُ",
+        "دَرَسَتْ",
+        "تَدْرُسُ"
+      ],
+      "bonne": 0,
+      "indice": "Le suffixe de « tu » masculin est ـْتَ.",
+      "explication": "دَرَسَ + ـْتَ : دَرَسْتَ.",
+      "retours": [
+        "",
+        "Non : ـْتُ veut dire « j’ai étudié ».",
+        "Non : c’est « elle a étudié ».",
+        "Non : c’est l’inaccompli, « tu étudies »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q10",
+      "question": "Comment dit-on « Écris ! » à un homme ?",
+      "choix": [
+        "اُكْتُبْ",
+        "تَكْتُبُ",
+        "كَتَبَ",
+        "يَكْتُبُ"
+      ],
+      "bonne": 0,
+      "indice": "L’impératif se forme sans préfixe.",
+      "explication": "اُكْتُبْ est l’impératif.",
+      "retours": [
+        "",
+        "Non : c’est l’inaccompli, « tu écris ».",
+        "Non : c’est l’accompli, « il a écrit ».",
+        "Non : c’est « il écrit »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q11",
+      "question": "Que signifie سَوْفَ أَذْهَبُ ?",
+      "choix": [
+        "J’irai",
+        "Je suis allé",
+        "Je n’irai pas",
+        "Va !"
+      ],
+      "bonne": 0,
+      "indice": "سَوْفَ marque le futur.",
+      "explication": "سَوْفَ + أَذْهَبُ : j’irai.",
+      "retours": [
+        "",
+        "Non : c’est l’accompli ذَهَبْتُ.",
+        "Non : le futur négatif utilise لَنْ.",
+        "Non : l’impératif est اِذْهَبْ."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q12",
+      "question": "Quel verbe est à l’inaccompli ?",
+      "choix": [
+        "تَعْمَلُ",
+        "عَمِلْتَ",
+        "عَمِلَتْ",
+        "عَمِلُوا"
+      ],
+      "bonne": 0,
+      "indice": "Il commence par un préfixe.",
+      "explication": "تَعْمَلُ : préfixe تَ, inaccompli.",
+      "retours": [
+        "",
+        "Non : suffixe ـْتَ, accompli.",
+        "Non : suffixe ـَتْ, accompli.",
+        "Non : suffixe ـُوا, accompli."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q13",
+      "question": "Comment dit-on « Je lis un livre » ?",
+      "choix": [
+        "قَرَأْتُ كِتَابًا",
+        "اِقْرَأْ كِتَابًا",
+        "أَقْرَأُ كِتَابًا",
+        "يَقْرَأُ كِتَابًا"
+      ],
+      "bonne": 2,
+      "indice": "Inaccompli, première personne.",
+      "explication": "أَقْرَأُ = je lis.",
+      "retours": [
+        "Non : c’est « j’ai lu un livre ».",
+        "Non : c’est l’impératif, « lis un livre ! ».",
+        "",
+        "Non : c’est « il lit un livre »."
+      ],
+      "notion": "Conjugaison"
+    },
+    {
+      "id": "q14",
+      "question": "Quelle valeur a يَدْرُسُ ?",
+      "choix": [
+        "Une action terminée dans le passé",
+        "Une action en cours ou habituelle",
+        "Un ordre",
+        "Une action impossible"
+      ],
+      "bonne": 1,
+      "indice": "C’est un inaccompli.",
+      "explication": "L’inaccompli exprime ce qui est en train de se faire ou habituel.",
+      "retours": [
+        "Non : c’est la valeur de l’accompli.",
+        "",
+        "Non : l’impératif commence sans préfixe.",
+        "Non : le verbe n’exprime pas cela."
+      ],
+      "notion": "Conjugaison"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "كَتَبَ est un verbe à l’accompli.",
+      "vrai": true,
+      "explication": "Oui : « il a écrit »."
+    },
+    {
+      "id": "v2",
+      "texte": "يَكْتُبُ est un verbe à l’accompli.",
+      "vrai": false,
+      "explication": "Faux : le préfixe يَ marque l’inaccompli."
+    },
+    {
+      "id": "v3",
+      "texte": "سَأَكْتُبُ veut dire « j’écrirai ».",
+      "vrai": true,
+      "explication": "Oui : سَـ marque le futur."
+    },
+    {
+      "id": "v4",
+      "texte": "Le futur se forme avec سَـ placé avant un verbe à l’accompli.",
+      "vrai": false,
+      "explication": "Faux : سَـ se place avant l’inaccompli."
+    },
+    {
+      "id": "v5",
+      "texte": "Les mots كَاتِب, كِتَاب et مَكْتَب viennent de la racine ك-ت-ب.",
+      "vrai": true,
+      "explication": "Oui : trois consonnes, un même sens d’écriture."
+    },
+    {
+      "id": "v6",
+      "texte": "مَكْتَب vient de la racine د-ر-س.",
+      "vrai": false,
+      "explication": "Faux : مَكْتَب vient de ك-ت-ب."
+    },
+    {
+      "id": "v7",
+      "texte": "نَكْتُبُ veut dire « nous écrivons ».",
+      "vrai": true,
+      "explication": "Oui : le préfixe نَ marque « nous »."
+    },
+    {
+      "id": "v8",
+      "texte": "Le préfixe أَ à l’inaccompli correspond à « il ».",
+      "vrai": false,
+      "explication": "Faux : أَ correspond à « je »."
+    },
+    {
+      "id": "v9",
+      "texte": "كَتَبْتُ veut dire « j’ai écrit ».",
+      "vrai": true,
+      "explication": "Oui : le suffixe ـْتُ marque « je » à l’accompli."
+    },
+    {
+      "id": "v10",
+      "texte": "كَتَبَتْ veut dire « tu as écrit » (à un homme).",
+      "vrai": false,
+      "explication": "Faux : كَتَبَتْ veut dire « elle a écrit »."
+    },
+    {
+      "id": "v11",
+      "texte": "Pour l’impératif de كَتَبَ, on dit اُكْتُبْ.",
+      "vrai": true,
+      "explication": "Oui : c’est l’ordre « écris ! »."
+    },
+    {
+      "id": "v12",
+      "texte": "L’accompli sert à parler d’une action qui n’est pas encore faite.",
+      "vrai": false,
+      "explication": "Faux : il parle d’une action terminée."
+    },
+    {
+      "id": "v13",
+      "texte": "Dans تَذْهَبُ, le préfixe تَ peut vouloir dire « tu » ou « elle ».",
+      "vrai": true,
+      "explication": "Oui : تَذْهَبُ = tu vas ou elle va."
+    },
+    {
+      "id": "v14",
+      "texte": "سَوْفَ أَذْهَبُ veut dire « je suis allé ».",
+      "vrai": false,
+      "explication": "Faux : سَوْفَ marque le futur, « j’irai »."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Accompli, inaccompli ou futur",
+      "consigne": "Range chaque forme verbale selon son temps.",
+      "categories": [
+        {
+          "id": "acc",
+          "libelle": "Accompli"
+        },
+        {
+          "id": "inacc",
+          "libelle": "Inaccompli"
+        },
+        {
+          "id": "fut",
+          "libelle": "Futur"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "كَتَبَ",
+          "categorie": "acc"
+        },
+        {
+          "id": "e2",
+          "texte": "ذَهَبَتْ",
+          "categorie": "acc"
+        },
+        {
+          "id": "e3",
+          "texte": "دَرَسْنَا",
+          "categorie": "acc"
+        },
+        {
+          "id": "e4",
+          "texte": "يَكْتُبُ",
+          "categorie": "inacc"
+        },
+        {
+          "id": "e5",
+          "texte": "تَأْكُلُ",
+          "categorie": "inacc"
+        },
+        {
+          "id": "e6",
+          "texte": "أَقْرَأُ",
+          "categorie": "inacc"
+        },
+        {
+          "id": "e7",
+          "texte": "سَأَكْتُبُ",
+          "categorie": "fut"
+        },
+        {
+          "id": "e8",
+          "texte": "سَيَذْهَبُ",
+          "categorie": "fut"
+        },
+        {
+          "id": "e9",
+          "texte": "سَوْفَ أَدْرُسُ",
+          "categorie": "fut"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Quelle personne ?",
+      "consigne": "Range chaque verbe à l’accompli selon la personne.",
+      "categories": [
+        {
+          "id": "je",
+          "libelle": "Je"
+        },
+        {
+          "id": "tu",
+          "libelle": "Tu (masculin)"
+        },
+        {
+          "id": "nous",
+          "libelle": "Nous"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "كَتَبْتُ",
+          "categorie": "je"
+        },
+        {
+          "id": "e2",
+          "texte": "ذَهَبْتُ",
+          "categorie": "je"
+        },
+        {
+          "id": "e3",
+          "texte": "دَرَسْتُ",
+          "categorie": "je"
+        },
+        {
+          "id": "e4",
+          "texte": "كَتَبْتَ",
+          "categorie": "tu"
+        },
+        {
+          "id": "e5",
+          "texte": "ذَهَبْتَ",
+          "categorie": "tu"
+        },
+        {
+          "id": "e6",
+          "texte": "دَرَسْتَ",
+          "categorie": "tu"
+        },
+        {
+          "id": "e7",
+          "texte": "كَتَبْنَا",
+          "categorie": "nous"
+        },
+        {
+          "id": "e8",
+          "texte": "ذَهَبْنَا",
+          "categorie": "nous"
+        },
+        {
+          "id": "e9",
+          "texte": "دَرَسْنَا",
+          "categorie": "nous"
+        }
+      ]
+    }
+  ]
+}

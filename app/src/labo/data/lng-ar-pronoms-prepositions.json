@@ -1,0 +1,558 @@
+{
+  "id": "lng-ar-pronoms-prepositions",
+  "titre": "Pronoms, suffixes et prépositions",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Quels sont les pronoms personnels (1re et 2e personnes) ?",
+      "verso": "أَنَا (je), نَحْنُ (nous), أَنْتَ (tu, m.), أَنْتِ (tu, f.), أَنْتُمْ (vous, m. pl.)."
+    },
+    {
+      "id": "f2",
+      "recto": "Quels sont les pronoms personnels de la 3e personne ?",
+      "verso": "هُوَ (il), هِيَ (elle), هُمْ (ils), هُنَّ (elles)."
+    },
+    {
+      "id": "f3",
+      "recto": "Comment dit-on « mon livre » ?",
+      "verso": "كِتَابِي (kitābī) : le suffixe ـِي veut dire « mon, ma, mes »."
+    },
+    {
+      "id": "f4",
+      "recto": "Comment dit-on « ton livre » (à un homme) ?",
+      "verso": "كِتَابُكَ (kitābuka) : le suffixe ـكَ veut dire « ton » (masculin)."
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on « son livre » (de lui) et « son livre » (d’elle) ?",
+      "verso": "كِتَابُهُ (kitābuhu) pour lui, كِتَابُهَا (kitābuhā) pour elle."
+    },
+    {
+      "id": "f6",
+      "recto": "Comment dit-on « notre livre » ?",
+      "verso": "كِتَابُنَا (kitābunā) : le suffixe ـنَا veut dire « notre, nos »."
+    },
+    {
+      "id": "f7",
+      "recto": "Que signifient فِي et مِنْ ?",
+      "verso": "فِي = dans, en, à (lieu) : فِي البَيْتِ. مِنْ = de, depuis (origine) : مِنَ المَدْرَسَةِ."
+    },
+    {
+      "id": "f8",
+      "recto": "Que signifient إِلَى et عَلَى ?",
+      "verso": "إِلَى = vers, à (direction) : إِلَى المَدْرَسَةِ. عَلَى = sur : عَلَى الطَّاوِلَةِ."
+    },
+    {
+      "id": "f9",
+      "recto": "Que signifient مَعَ et عَنْ ?",
+      "verso": "مَعَ = avec : مَعَ صَدِيقِي. عَنْ = à propos de, loin de : عَنِ العَمَلِ."
+    },
+    {
+      "id": "f10",
+      "recto": "Quel est le rôle des prépositions بِ et لِ ?",
+      "verso": "بِ = avec, au moyen de, par : بِالقَلَمِ. لِ = pour, à (possession) : لِلطَّالِبِ."
+    },
+    {
+      "id": "f11",
+      "recto": "Quel cas suit une préposition ?",
+      "verso": "Le génitif : le nom prend la terminaison ـِ (kasra) : فِي البَيْتِ (dans la maison)."
+    },
+    {
+      "id": "f12",
+      "recto": "Comment dit-on « avec moi » et « avec toi » ?",
+      "verso": "مَعِي (maʿī) et مَعَكَ (maʿaka, à un homme). Le pronom se colle à la préposition."
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « pour lui » et « pour elle » ?",
+      "verso": "لَهُ (lahu) et لَهَا (lahā)."
+    },
+    {
+      "id": "f14",
+      "recto": "Comment dit-on « chez moi, j’ai » ?",
+      "verso": "عِنْدِي (ʿindī) : عِنْد + ـِي. عِنْدِي سَيَّارَة = j’ai une voiture."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quel pronom signifie « nous » ?",
+      "choix": [
+        "أَنَا",
+        "نَحْنُ",
+        "هُمْ",
+        "أَنْتُمْ"
+      ],
+      "bonne": 1,
+      "indice": "Première personne du pluriel.",
+      "explication": "نَحْنُ = nous.",
+      "retours": [
+        "Non : أَنَا veut dire « je ».",
+        "",
+        "Non : هُمْ veut dire « ils ».",
+        "Non : أَنْتُمْ veut dire « vous »."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q2",
+      "question": "Que signifie كِتَابُهَا ?",
+      "choix": [
+        "son livre à lui",
+        "mon livre",
+        "son livre à elle",
+        "notre livre"
+      ],
+      "bonne": 2,
+      "indice": "Regarde le suffixe final.",
+      "explication": "ـهَا désigne « elle » : كِتَابُهَا.",
+      "retours": [
+        "Non : « à lui » serait كِتَابُهُ.",
+        "Non : « mon livre » serait كِتَابِي.",
+        "",
+        "Non : « notre livre » serait كِتَابُنَا."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q3",
+      "question": "Comment dit-on « mon livre » ?",
+      "choix": [
+        "كِتَابُكَ",
+        "كِتَابِي",
+        "كِتَابُنَا",
+        "كِتَابُهُ"
+      ],
+      "bonne": 1,
+      "indice": "Le suffixe de « mon » est ـِي.",
+      "explication": "كِتَاب + ـِي : mon livre.",
+      "retours": [
+        "Non : « ton livre ».",
+        "",
+        "Non : « notre livre ».",
+        "Non : « son livre à lui »."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q4",
+      "question": "Quelle préposition signifie « sur » ?",
+      "choix": [
+        "فِي",
+        "عَلَى",
+        "إِلَى",
+        "مِنْ"
+      ],
+      "bonne": 1,
+      "indice": "Pense à عَلَى الطَّاوِلَة.",
+      "explication": "عَلَى = sur.",
+      "retours": [
+        "Non : فِي veut dire « dans ».",
+        "",
+        "Non : إِلَى veut dire « vers, à ».",
+        "Non : مِنْ veut dire « de, depuis »."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q5",
+      "question": "Complète : أَذْهَبُ ........ المَدْرَسَة (je vais à l’école).",
+      "choix": [
+        "مِنْ",
+        "عَنْ",
+        "كَ",
+        "إِلَى"
+      ],
+      "bonne": 3,
+      "indice": "Il s’agit d’une direction.",
+      "explication": "إِلَى indique la direction : vers l’école.",
+      "retours": [
+        "Non : مِنْ veut dire « de, depuis ».",
+        "Non : عَنْ veut dire « à propos de ».",
+        "Non : كَ veut dire « comme ».",
+        ""
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q6",
+      "question": "Que signifie مَعَكَ ?",
+      "choix": [
+        "chez toi",
+        "pour toi",
+        "avec toi (masculin)",
+        "sur toi"
+      ],
+      "bonne": 2,
+      "indice": "La préposition est مَعَ.",
+      "explication": "مَعَ + ـكَ : avec toi.",
+      "retours": [
+        "Non : « chez toi » se dit عِنْدَكَ.",
+        "Non : « pour toi » se dit لَكَ.",
+        "",
+        "Non : « sur toi » se dit عَلَيْكَ."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie لَهَا ?",
+      "choix": [
+        "pour lui",
+        "pour moi",
+        "pour nous",
+        "pour elle"
+      ],
+      "bonne": 3,
+      "indice": "Le suffixe ـهَا désigne « elle ».",
+      "explication": "لِ + ـهَا : pour elle.",
+      "retours": [
+        "Non : « pour lui » se dit لَهُ.",
+        "Non : « pour moi » se dit لِي.",
+        "Non : « pour nous » se dit لَنَا.",
+        ""
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q8",
+      "question": "Après une préposition, le nom est au cas…",
+      "choix": [
+        "nominatif (-u)",
+        "accusatif (-a)",
+        "indéfini (-un)",
+        "génitif (terminaison -i)"
+      ],
+      "bonne": 3,
+      "indice": "فِي البَيْتِ se termine par la kasra.",
+      "explication": "Après une préposition : génitif, voyelle -i.",
+      "retours": [
+        "Non : le nominatif est le cas du sujet.",
+        "Non : l’accusatif est le cas du complément direct.",
+        "Non : l’indéfini est le tanwīn, pas un cas.",
+        ""
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q9",
+      "question": "Que signifie عِنْدَهَا سَيَّارَة ?",
+      "choix": [
+        "Elle a une voiture",
+        "Il a une voiture",
+        "J’ai une voiture",
+        "Nous avons une voiture"
+      ],
+      "bonne": 0,
+      "indice": "Suffixe ـهَا.",
+      "explication": "عِنْدَ + ـهَا : elle a.",
+      "retours": [
+        "",
+        "Non : le suffixe ـهَا désigne « elle ».",
+        "Non : « j’ai » se dit عِنْدِي.",
+        "Non : « nous avons » se dit عِنْدَنَا."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q10",
+      "question": "Quel pronom signifie « vous » (plusieurs personnes) ?",
+      "choix": [
+        "أَنْتُمْ",
+        "أَنْتَ (m.)",
+        "هُمْ",
+        "نَحْنُ"
+      ],
+      "bonne": 0,
+      "indice": "Le pluriel de « tu ».",
+      "explication": "أَنْتُمْ = vous.",
+      "retours": [
+        "",
+        "Non : أَنْتَ veut dire « tu ».",
+        "Non : هُمْ veut dire « ils ».",
+        "Non : نَحْنُ veut dire « nous »."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q11",
+      "question": "Comment dit-on « avec lui » ?",
+      "choix": [
+        "مَعَهُ",
+        "مَعَهَا",
+        "مَعِي",
+        "مَعَنَا"
+      ],
+      "bonne": 0,
+      "indice": "Le suffixe de « lui » est ـهُ.",
+      "explication": "مَعَ + ـهُ : avec lui.",
+      "retours": [
+        "",
+        "Non : « avec elle ».",
+        "Non : « avec moi ».",
+        "Non : « avec nous »."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q12",
+      "question": "Que signifie أَنَا مِنْ تُونِس ?",
+      "choix": [
+        "Je viens de Tunisie",
+        "Je vais en Tunisie",
+        "Je suis avec Tunis",
+        "Je parle de la Tunisie"
+      ],
+      "bonne": 0,
+      "indice": "مِنْ marque l’origine.",
+      "explication": "مِنْ = de, depuis : j’habite ou je viens de Tunisie.",
+      "retours": [
+        "",
+        "Non : « aller vers » se dirait avec إِلَى.",
+        "Non : « avec » se dit مَعَ.",
+        "Non : « parler de » utilise عَنْ."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q13",
+      "question": "Quel suffixe signifie « notre » ?",
+      "choix": [
+        "ـكَ",
+        "ـهَا",
+        "ـنَا",
+        "ـهُ"
+      ],
+      "bonne": 2,
+      "indice": "C’est le même suffixe que dans نَحْنُ.",
+      "explication": "كِتَابُنَا : notre livre.",
+      "retours": [
+        "Non : « ton » (masculin).",
+        "Non : « son » (à elle).",
+        "",
+        "Non : « son » (à lui)."
+      ],
+      "notion": "Pronoms et prépositions"
+    },
+    {
+      "id": "q14",
+      "question": "Comment dit-on « pour nous » ?",
+      "choix": [
+        "مَعَنَا",
+        "لَنَا",
+        "مِنَّا",
+        "عَلَيْنَا"
+      ],
+      "bonne": 1,
+      "indice": "La préposition est لِ.",
+      "explication": "لِ + ـنَا : لَنَا.",
+      "retours": [
+        "Non : « avec nous ».",
+        "",
+        "Non : « de nous ».",
+        "Non : « sur nous »."
+      ],
+      "notion": "Pronoms et prépositions"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "أَنَا signifie « je ».",
+      "vrai": true,
+      "explication": "Oui : pronom de la 1re personne du singulier."
+    },
+    {
+      "id": "v2",
+      "texte": "هِيَ signifie « il ».",
+      "vrai": false,
+      "explication": "Faux : هِيَ signifie « elle »."
+    },
+    {
+      "id": "v3",
+      "texte": "Le suffixe ـِي marque « mon, ma » : بَيْتِي veut dire « ma maison ».",
+      "vrai": true,
+      "explication": "Oui : ـِي est le suffixe de « mon »."
+    },
+    {
+      "id": "v4",
+      "texte": "Le suffixe ـهَا désigne un possesseur masculin.",
+      "vrai": false,
+      "explication": "Faux : ـهَا désigne « elle » ; pour « lui », c’est ـهُ."
+    },
+    {
+      "id": "v5",
+      "texte": "مَعَ signifie « avec ».",
+      "vrai": true,
+      "explication": "Oui : مَعَ صَدِيقِي = avec mon ami."
+    },
+    {
+      "id": "v6",
+      "texte": "عَلَى signifie « dans ».",
+      "vrai": false,
+      "explication": "Faux : عَلَى signifie « sur » ; « dans » se dit فِي."
+    },
+    {
+      "id": "v7",
+      "texte": "Après une préposition, le nom se met au génitif : فِي البَيْتِ.",
+      "vrai": true,
+      "explication": "Oui : le nom prend la terminaison -i."
+    },
+    {
+      "id": "v8",
+      "texte": "إِلَى sert à dire d’où l’on vient.",
+      "vrai": false,
+      "explication": "Faux : إِلَى indique la direction ; l’origine se dit مِنْ."
+    },
+    {
+      "id": "v9",
+      "texte": "مِنْ sert à indiquer l’origine : أَنَا مِنْ بَارِيس.",
+      "vrai": true,
+      "explication": "Oui : « je viens de Paris »."
+    },
+    {
+      "id": "v10",
+      "texte": "لَكَ signifie « avec toi ».",
+      "vrai": false,
+      "explication": "Faux : لَكَ signifie « pour toi » ; « avec toi » se dit مَعَكَ."
+    },
+    {
+      "id": "v11",
+      "texte": "عِنْدِي سَيَّارَة veut dire « J’ai une voiture ».",
+      "vrai": true,
+      "explication": "Oui : عِنْدِي = chez moi, donc j’ai."
+    },
+    {
+      "id": "v12",
+      "texte": "نَحْنُ signifie « ils ».",
+      "vrai": false,
+      "explication": "Faux : نَحْنُ signifie « nous »."
+    },
+    {
+      "id": "v13",
+      "texte": "Le suffixe ـنَا veut dire « notre ».",
+      "vrai": true,
+      "explication": "Oui : كِتَابُنَا = notre livre."
+    },
+    {
+      "id": "v14",
+      "texte": "Avec une préposition, le pronom s’écrit toujours séparé du mot : مَعَ أَنَا.",
+      "vrai": false,
+      "explication": "Faux : le pronom se colle à la préposition : مَعِي."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quelle personne ?",
+      "consigne": "Range chaque pronom selon sa personne.",
+      "categories": [
+        {
+          "id": "p1",
+          "libelle": "1re personne (moi, nous)"
+        },
+        {
+          "id": "p2",
+          "libelle": "2e personne (toi, vous)"
+        },
+        {
+          "id": "p3",
+          "libelle": "3e personne (lui, elle, eux)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "أَنَا",
+          "categorie": "p1"
+        },
+        {
+          "id": "e2",
+          "texte": "نَحْنُ",
+          "categorie": "p1"
+        },
+        {
+          "id": "e3",
+          "texte": "أَنْتَ",
+          "categorie": "p2"
+        },
+        {
+          "id": "e4",
+          "texte": "أَنْتِ",
+          "categorie": "p2"
+        },
+        {
+          "id": "e5",
+          "texte": "أَنْتُمْ",
+          "categorie": "p2"
+        },
+        {
+          "id": "e6",
+          "texte": "هُوَ",
+          "categorie": "p3"
+        },
+        {
+          "id": "e7",
+          "texte": "هِيَ",
+          "categorie": "p3"
+        },
+        {
+          "id": "e8",
+          "texte": "هُمْ",
+          "categorie": "p3"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Sens de la préposition",
+      "consigne": "Range chaque groupe selon ce qu’il exprime.",
+      "categories": [
+        {
+          "id": "lieu",
+          "libelle": "Où est-on ? (position)"
+        },
+        {
+          "id": "orig",
+          "libelle": "D’où vient-on ? (origine)"
+        },
+        {
+          "id": "dir",
+          "libelle": "Vers où va-t-on ? (direction)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "فِي البَيْتِ",
+          "categorie": "lieu"
+        },
+        {
+          "id": "e2",
+          "texte": "عَلَى الطَّاوِلَةِ",
+          "categorie": "lieu"
+        },
+        {
+          "id": "e3",
+          "texte": "مِنْ بَارِيس",
+          "categorie": "orig"
+        },
+        {
+          "id": "e4",
+          "texte": "مِنَ المَدْرَسَةِ",
+          "categorie": "orig"
+        },
+        {
+          "id": "e5",
+          "texte": "إِلَى المَطَارِ",
+          "categorie": "dir"
+        },
+        {
+          "id": "e6",
+          "texte": "إِلَى الفُنْدُقِ",
+          "categorie": "dir"
+        }
+      ]
+    }
+  ]
+}
