@@ -146,6 +146,7 @@ export default function App() {
         <Route path="/labo/auto/:themeId/:idx/:onglet" element={<LaboAuto />} />
         <Route path="/labo/:id" element={<LaboOngletParDefaut />} />
         <Route path="/labo/:id/:onglet" element={<Labo />} />
+        <Route path="/labo/:id/:onglet/:version" element={<Labo />} />
         <Route path="/seance" element={<ContenuFiliere><Seance /></ContenuFiliere>} />
         <Route path="/vacances" element={<Vacances />} />
         <Route path="/parcours-avenir" element={<Avenir />} />

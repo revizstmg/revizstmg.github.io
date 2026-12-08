@@ -15,6 +15,9 @@ import { MIN_TEXTES_MAITRISE, NIVEAUX, NIVEAU_OK } from './lecture.js'
 export const CLE_PROGRESSION = 'stmg_labo_prog_v1'
 export const SEUIL_MAITRISE = 80
 export const MIN_REPONSES_VF = 8
+// Une épreuve compte pour la maîtrise à 14/20, soit 70 % (même valeur que NOTE_MAITRISE dans epreuve/epreuve.js, vérifiée par un test).
+export const SEUIL_EPREUVE = 70
+const seuilDuModule = (m) => (m === 'epreuve' ? SEUIL_EPREUVE : SEUIL_MAITRISE)
 const MAX_JOURS = 400
 
 const MODULES_PRATIQUE = ['classer', 'cas', 'calcul']
@@ -119,6 +122,7 @@ export function criteres(modules) {
   if (m.includes('qcm')) c.push({ id: 'qcm', libelle: 'QCM à 80 % ou plus', modules: ['qcm'] })
   if (m.includes('vraiFaux')) c.push({ id: 'vraiFaux', libelle: 'Vrai/faux à 80 % ou plus', modules: ['vraiFaux'] })
   if (m.includes('lecture')) c.push({ id: 'comprehension', libelle: `Un niveau maîtrisé : ${MIN_TEXTES_MAITRISE} textes à ${NIVEAU_OK} % ou plus`, modules: ['lecture'], lecture: true })
+  if (m.includes('epreuve')) c.push({ id: 'epreuve', libelle: 'Une épreuve à 14/20 ou plus', modules: ['epreuve'], seuil: SEUIL_EPREUVE })
   const pratique = MODULES_PRATIQUE.filter((x) => m.includes(x))
   if (pratique.length) c.push({ id: 'pratique', libelle: 'Un exercice réussi à 80 % ou plus', modules: pratique })
   if (!c.length) {
@@ -131,7 +135,7 @@ export function criteres(modules) {
 // État d'un Labo : { etat: 'pas-commence' | 'en-cours' | 'maitrise', pct, criteres: [{ …, ok }] }.
 export function etatLabo(prog, laboId, modules) {
   const l = prog?.labos?.[laboId]
-  const liste = criteres(modules).map((c) => ({ ...c, ok: c.lecture ? niveauxMaitrises(prog, laboId).length > 0 : c.modules.some((x) => { const r = l?.modules?.[x]; return !!r && (c.sansSeuil || r.meilleur >= SEUIL_MAITRISE) }) }))
+  const liste = criteres(modules).map((c) => ({ ...c, ok: c.lecture ? niveauxMaitrises(prog, laboId).length > 0 : c.modules.some((x) => { const r = l?.modules?.[x]; return !!r && (c.sansSeuil || r.meilleur >= (c.seuil ?? SEUIL_MAITRISE)) }) }))
   const faits = Object.keys(l?.modules || {}).length
   if (!faits) return { etat: 'pas-commence', pct: 0, criteres: liste }
   const ok = liste.filter((c) => c.ok).length
@@ -154,7 +158,7 @@ export function badgesEspace({ maitrises = 0, serieJours = 0 } = {}) {
 // ---------- Parcours guidé et jauge de maîtrise ----------
 
 // Ordre pédagogique du parcours : la vue d'ensemble, puis du plus léger au plus exigeant.
-export const ORDRE_PARCOURS = ['escalier', 'flashcards', 'qcm', 'vraiFaux', 'classer', 'plusMoins', 'cas', 'calcul', 'lecture']
+export const ORDRE_PARCOURS = ['escalier', 'flashcards', 'qcm', 'vraiFaux', 'classer', 'plusMoins', 'cas', 'calcul', 'lecture', 'epreuve']
 const SANS_SEUIL = ['escalier', 'flashcards', 'plusMoins'] // « fait » suffit (pas de score à atteindre)
 
 // Les étapes du parcours d'un Labo : [{ module, etat: 'a-faire' | 'en-cours' | 'maitrise', meilleur, parties }].
@@ -167,7 +171,7 @@ export function etapesParcours(prog, laboId, modules, enCours = () => false) {
     const meilleur = r ? r.meilleur : null
     let etat = 'a-faire'
     if (module === 'lecture') { if (niveauxMaitrises(prog, laboId).length) etat = 'maitrise'; else if (r || enCours(module)) etat = 'en-cours' } else
-    if (r && (SANS_SEUIL.includes(module) || r.meilleur >= SEUIL_MAITRISE)) etat = 'maitrise'
+    if (r && (SANS_SEUIL.includes(module) || r.meilleur >= seuilDuModule(module))) etat = 'maitrise'
     else if (r || enCours(module)) etat = 'en-cours'
     return { module, etat, meilleur, parties }
   })
@@ -186,7 +190,7 @@ export function etapeARejouer(etapes) {
   return [...etapes].sort((a, b) => (a.meilleur ?? 101) - (b.meilleur ?? 101))[0] || null
 }
 
-const NOMS_MODULES = { qcm: 'QCM', vraiFaux: 'Vrai/Faux', classer: 'Classer', cas: 'Cas', calcul: 'Calcul guidé', lecture: 'Lire et répondre', flashcards: 'Flashcards', plusMoins: '+ ou −', escalier: 'Escalier' }
+const NOMS_MODULES = { qcm: 'QCM', vraiFaux: 'Vrai/Faux', classer: 'Classer', cas: 'Cas', calcul: 'Calcul guidé', lecture: 'Lire et répondre', epreuve: 'Épreuve', flashcards: 'Flashcards', plusMoins: '+ ou −', escalier: 'Escalier' }
 export const nomDuModule = (m) => NOMS_MODULES[m] || m
 
 // Jauge de maîtrise d'un Labo (0 à 100) et ce qui manque, en phrases courtes. Chaque critère de la règle de maîtrise compte
@@ -207,13 +211,15 @@ export function jauge(prog, laboId, modules) {
     }
     const scores = c.modules.map((x) => l?.modules?.[x]).filter(Boolean)
     const meilleur = scores.length ? Math.max(...scores.map((r) => r.meilleur)) : null
-    const ok = scores.length > 0 && (c.sansSeuil || meilleur >= SEUIL_MAITRISE)
-    somme += ok ? 1 : meilleur === null || c.sansSeuil ? 0 : Math.min(meilleur / SEUIL_MAITRISE, 1)
+    const seuil = c.seuil ?? SEUIL_MAITRISE
+    const ok = scores.length > 0 && (c.sansSeuil || meilleur >= seuil)
+    somme += ok ? 1 : meilleur === null || c.sansSeuil ? 0 : Math.min(meilleur / seuil, 1)
     if (ok) continue
     const noms = c.modules.map(nomDuModule)
     const essai = meilleur === null ? '' : ` (meilleur : ${meilleur} %)`
     if (c.id === 'qcm') manque.push(`le QCM à ${SEUIL_MAITRISE} %${essai}`)
     else if (c.id === 'vraiFaux') manque.push(`le Vrai/Faux à ${SEUIL_MAITRISE} %${essai}`)
+    else if (c.id === 'epreuve') manque.push(`une épreuve à ${SEUIL_EPREUVE / 5}/20${meilleur === null ? '' : ` (meilleur : ${String(Math.round((meilleur / 5) * 2) / 2).replace('.', ',')}/20)`}`)
     else if (c.id === 'pratique') manque.push(`${noms.length > 1 ? `un exercice (${noms.join(', ')})` : noms[0]} à ${SEUIL_MAITRISE} %${essai}`)
     else manque.push(`un module (${noms.join(', ')})`)
   }
