@@ -1516,6 +1516,839 @@
      }
     ]
    }
+  ],
+  "B2": [
+   {
+    "id": "it-b2-1",
+    "titre": "Telecamere in piazza: sicurezza o sorveglianza?",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Da qualche mese, nel centro storico di una media città italiana, una trentina di telecamere osservano le piazze, i portici e gli ingressi delle scuole. L'amministrazione comunale le ha installate dopo una serie di furti e di episodi di vandalismo, e ha promesso che le immagini sarebbero state conservate soltanto per pochi giorni. Il sindaco ha dichiarato che «chi non ha nulla da nascondere non ha nulla da temere». Una frase che, a ben vedere, merita qualche riflessione. Il provvedimento è stato accolto con favore da alcuni e con perplessità da altri.",
+     "È innegabile che la sicurezza sia un diritto e che molti commercianti si sentano più tranquilli da quando gli apparecchi sono in funzione. Una pensionata intervistata davanti al mercato ha ammesso di uscire la sera più volentieri. Eppure la piazza non è soltanto un luogo da proteggere: è lo spazio in cui i cittadini si incontrano, discutono, a volte protestano. Sapere di essere sempre ripresi può modificare i comportamenti e spingere qualcuno a evitare un'assemblea o una manifestazione per paura di essere schedato.",
+     "Gli esperti di diritto sottolineano che la questione non è se usare le telecamere, ma come. Occorrono regole chiare: chi può consultare le registrazioni, per quanto tempo vengono conservate, che cosa succede se qualcuno le utilizza per scopi diversi da quelli dichiarati. Un cartello ben visibile che avvisa i passanti, inoltre, non è un dettaglio: l'informazione è la condizione minima perché la sorveglianza resti legittima. In diversi paesi europei, dove sistemi analoghi sono in funzione da anni, i controlli sono affidati a un'autorità indipendente, che verifica periodicamente che l'uso delle immagini rispetti le regole.",
+     "Alcuni cittadini propongono una soluzione intermedia: meno apparecchi, ma meglio posizionati, e in più illuminazione migliore, più presenza di operatori nelle strade, più attività culturali nei luoghi ritenuti pericolosi. La sicurezza, sostengono, nasce anche dalla vita sociale, non soltanto dagli occhi elettronici. Il comune ha accettato di organizzare un incontro pubblico entro l'autunno. Sarà l'occasione per verificare se, tra privacy e protezione, sia possibile trovare un equilibrio che non sacrifichi nessuna delle due. Non è una questione che riguardi soltanto chi abita in centro: ciò che si decide oggi per una piazza finirà per valere anche per le altre."
+    ],
+    "glossaire": [
+     {
+      "mot": "schedare",
+      "sens": "ficher"
+     },
+     {
+      "mot": "furto",
+      "sens": "vol"
+     },
+     {
+      "mot": "legittimo",
+      "sens": "légitime"
+     },
+     {
+      "mot": "cartello",
+      "sens": "panneau"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Perché il comune ha installato le telecamere?",
+      "choix": [
+       "Per controllare i turisti.",
+       "Su richiesta delle scuole.",
+       "Dopo furti e atti di vandalismo.",
+       "Per sostituire gli agenti di polizia."
+      ],
+      "bonne": 2,
+      "explication": "« dopo una serie di furti e di episodi di vandalismo ».",
+      "niveau": 1,
+      "retours": [
+       "Les touristes ne sont pas mentionnés.",
+       "Les caméras filment aussi les entrées des écoles, mais la cause est les vols.",
+       "",
+       "Les « operatori nelle strade » sont une proposition de citoyens, pas ce que remplacent les caméras."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Il comune ha promesso di conservare le immagini soltanto per pochi giorni.",
+      "vrai": true,
+      "justification": "L'amministrazione comunale le ha installate dopo una serie di furti e di episodi di vandalismo, e ha promesso che le immagini sarebbero state conservate soltanto per pochi giorni.",
+      "explication": "La promesse porte sur une conservation limitée à quelques jours.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Che atteggiamento ha l'autore verso la frase del sindaco?",
+      "choix": [
+       "La approva senza riserve.",
+       "La ritiene una battuta divertente.",
+       "La considera una minaccia per i commercianti.",
+       "È scettico: pensa che la frase semplifichi un problema più complesso."
+      ],
+      "bonne": 3,
+      "explication": "Il écrit que la phrase « merita qualche riflessione » et développe ensuite les risques pour la liberté d'expression et d'assemblée.",
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "schedato",
+      "q": "Che cosa significa « schedato » nel testo?",
+      "choix": [
+       "Registrato in un archivio come persona da sorvegliare.",
+       "Iscritto a un corso.",
+       "Pagato per un lavoro.",
+       "Ripreso con un telefono."
+      ],
+      "bonne": 0,
+      "explication": "« per paura di essere schedato » : craindre d'être fiché ou enregistré comme suspect.",
+      "niveau": 3
+     },
+     {
+      "type": "vf",
+      "affirmation": "Gli esperti di diritto chiedono di eliminare tutte le telecamere.",
+      "vrai": false,
+      "justification": "Gli esperti di diritto sottolineano che la questione non è se usare le telecamere, ma come.",
+      "explication": "Pour eux, la question est de savoir comment encadrer les caméras, pas de les supprimer.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Secondo il testo, che cosa rende legittima la sorveglianza?",
+      "choix": [
+       "Il consenso del sindaco.",
+       "Regole chiare e un'informazione visibile per i passanti.",
+       "Il numero elevato di telecamere.",
+       "La sola presenza di furti nella zona."
+      ],
+      "bonne": 1,
+      "explication": "« l'informazione è la condizione minima perché la sorveglianza resti legittima ».",
+      "niveau": 2,
+      "retours": [
+       "L'avis du maire n'est pas la condition citée.",
+       "",
+       "Le nombre de caméras n'est pas un critère de légitimité.",
+       "Les vols justifient l'installation mais pas, à eux seuls, la légitimité."
+      ]
+     },
+     {
+      "type": "qcm",
+      "q": "In che cosa consiste la soluzione intermedia proposta da alcuni cittadini?",
+      "choix": [
+       "Più telecamere nelle scuole.",
+       "Chiudere le piazze di notte.",
+       "Meno telecamere e più illuminazione, presenza umana e attività culturali.",
+       "Eliminare ogni controllo."
+      ],
+      "bonne": 2,
+      "explication": "La solution : « meno apparecchi, ma meglio posizionati » avec plus d'éclairage, de présence humaine et d'activités culturelles.",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Metti gli eventi in ordine.",
+      "elements": [
+       "Una serie di furti e vandalismi colpisce il centro.",
+       "Il comune installa le telecamere.",
+       "Esperti e cittadini criticano o propongono alternative.",
+       "Il comune organizza un incontro pubblico."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "it-b2-2",
+    "titre": "I borghi che si svuotano",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "In molte zone dell'Appennino il silenzio è diventato il rumore più forte. I paesi dove un tempo si contavano centinaia di abitanti ne hanno oggi poche decine, per lo più anziani. La scuola ha chiuso, il forno è stato venduto e il bar apre soltanto nei fine settimana. Gli studiosi parlano di «aree interne»: territori lontani dai servizi essenziali, dove vivere diventa, giorno dopo giorno, sempre più difficile. I giovani, quando possono, partono per studiare o lavorare in città e di rado tornano.",
+     "Eppure, quasi per reazione, negli ultimi anni è nata una piccola controtendenza. Alcuni giovani, spesso cresciuti in città, hanno scelto di tornare nel paese dei nonni, attirati da affitti bassi e da una connessione internet finalmente decente. C'è chi lavora a distanza per un'azienda del Nord, chi ha riaperto il forno, chi organizza visite guidate nei vecchi casali. Il progetto più noto è quello di una cooperativa che ha raccolto le testimonianze degli anziani e le ha trasformate in un percorso sonoro: percorrendo i vicoli, il visitatore ascolta la voce di chi ricorda com'era la vita prima dello spopolamento. Da qualche mese la piazza ritrova le voci dei bambini e il bar apre anche il venerdì sera.",
+     "Non mancano le critiche. Qualche abitante teme che il paese diventi una scenografia per turisti, bella da fotografare ma priva di vita reale. Un anziano falegname osserva: «Se la gente viene solo a guardare, il paese si trasforma in un museo, e un museo non ha bisogno di un falegname.» La sua riserva è comprensibile, ma non va letta come un rifiuto: chiede piuttosto che l'accoglienza dei visitatori non prenda il posto delle attività quotidiane.",
+     "Resta una domanda di fondo: ricordare basta per salvare un luogo? Probabilmente no. La memoria dà un senso al territorio, ma servono anche servizi, trasporti, un medico, una scuola. Altrimenti il rischio è di conservare il racconto e di perdere le persone. Per questo la cooperativa ha cominciato a collaborare con il comune per riaprire almeno la scuola elementare, a condizione che otto famiglie si trasferiscano entro due anni. In fondo, la sfida non è scegliere tra passato e futuro, ma tenerli insieme."
+    ],
+    "glossaire": [
+     {
+      "mot": "borgo",
+      "sens": "petit village historique"
+     },
+     {
+      "mot": "spopolamento",
+      "sens": "dépeuplement"
+     },
+     {
+      "mot": "casale",
+      "sens": "ferme, grande maison de campagne"
+     },
+     {
+      "mot": "falegname",
+      "sens": "menuisier"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Che cosa indica l'espressione « aree interne » nel testo?",
+      "choix": [
+       "Zone costiere molto popolate.",
+       "Quartieri centrali delle grandi città.",
+       "Regioni con molte industrie.",
+       "Territori lontani dai servizi essenziali."
+      ],
+      "bonne": 3,
+      "explication": "« territori lontani dai servizi essenziali, dove vivere diventa [...] sempre più difficile ».",
+      "niveau": 1,
+      "retours": [
+       "Le texte parle de l'Apennin, loin de la côte.",
+       "Il s'agit de villages de montagne, pas de centres urbains.",
+       "L'industrie n'est pas mentionnée.",
+       ""
+      ]
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa significa la frase « il silenzio è diventato il rumore più forte » ?",
+      "choix": [
+       "Che l'assenza di persone e di attività si nota più di ogni altra cosa.",
+       "Che i paesi sono molto rumorosi.",
+       "Che gli abitanti non amano parlare.",
+       "Che le campane suonano troppo forte."
+      ],
+      "bonne": 0,
+      "explication": "Image paradoxale : les écoles, le four, le café fermés rendent l'absence de vie plus frappante que n'importe quel bruit.",
+      "niveau": 3
+     },
+     {
+      "type": "vf",
+      "affirmation": "Alcuni giovani sono tornati nel paese dei nonni attirati da affitti bassi e da una connessione decente.",
+      "vrai": true,
+      "justification": "Alcuni giovani, spesso cresciuti in città, hanno scelto di tornare nel paese dei nonni, attirati da affitti bassi e da una connessione internet finalmente decente.",
+      "explication": "C'est ce que dit exactement la phrase.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "In che cosa consiste il progetto della cooperativa?",
+      "choix": [
+       "Un nuovo museo di fotografia.",
+       "Un percorso sonoro con le testimonianze degli anziani.",
+       "Un servizio di trasporto per turisti.",
+       "Un sito internet con ricette locali."
+      ],
+      "bonne": 1,
+      "explication": "« ha raccolto le testimonianze degli anziani e le ha trasformate in un percorso sonoro ».",
+      "niveau": 2,
+      "retours": [
+       "Il s'agit de témoignages enregistrés, pas de photographie.",
+       "",
+       "Le projet n'est pas un service de transport.",
+       "Le texte ne mentionne aucun site de recettes."
+      ]
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa teme l'anziano falegname?",
+      "choix": [
+       "Che i turisti rubino il suo lavoro.",
+       "Che il comune chiuda la scuola.",
+       "Che l'attenzione ai turisti faccia sparire la vita quotidiana del paese.",
+       "Che le fotografie rovinino i casali."
+      ],
+      "bonne": 2,
+      "explication": "Il craint que le village devienne « un museo » : le visiteur remplacerait l'activité quotidienne.",
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "spopolamento",
+      "q": "Che cosa significa « spopolamento » nel testo?",
+      "choix": [
+       "Aumento dei turisti.",
+       "Costruzione di nuove case.",
+       "Chiusura delle strade.",
+       "Calo del numero degli abitanti."
+      ],
+      "bonne": 3,
+      "explication": "« la vita prima dello spopolamento » : avant que le village ne perde ses habitants.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Secondo il testo, ricordare il passato basta da solo a salvare un paese.",
+      "vrai": false,
+      "justification": "La memoria dà un senso al territorio, ma servono anche servizi, trasporti, un medico, una scuola.",
+      "explication": "La mémoire donne du sens, mais il faut aussi des services concrets.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "A quale condizione la scuola elementare potrebbe riaprire?",
+      "choix": [
+       "Che otto famiglie si trasferiscano entro due anni.",
+       "Che il comune riceva fondi europei.",
+       "Che i turisti restino più a lungo.",
+       "Che il falegname vada in pensione."
+      ],
+      "bonne": 0,
+      "explication": "« a condizione che otto famiglie si trasferiscano entro due anni ».",
+      "niveau": 1
+     }
+    ]
+   },
+   {
+    "id": "it-b2-3",
+    "titre": "Se anche le immagini possono mentire",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "Fino a pochi anni fa, davanti a una fotografia ci chiedevamo al massimo se fosse stata ritoccata. Oggi la domanda è più radicale: quell'immagine è stata scattata, oppure è stata generata da un programma di intelligenza artificiale? Un caso recente lo ha mostrato con chiarezza. Una fotografia che ritraeva un presunto incendio vicino a un edificio pubblico è circolata per qualche ora sui social, accompagnata da commenti allarmati. Soltanto più tardi si è scoperto che l'immagine non documentava alcun fatto: era stata creata al computer da un utente che ha dichiarato di voler «vedere fino a dove si sarebbe spinta». Chi aveva condiviso la foto, in buona fede, ha poi faticato a convincere i propri contatti che si trattava di un errore.",
+     "Quell'episodio, apparentemente innocuo, solleva una questione seria. Il problema non è soltanto che le immagini false esistano: sono sempre esistite, dai fotomontaggi dell'Ottocento ai ritocchi di propaganda. La novità sta nella velocità e nella facilità con cui oggi chiunque può produrle, e nella loro qualità sempre più convincente. Se tutto può essere falso, si rischia l'effetto opposto: cominciare a dubitare anche di ciò che è autentico. Un testimone che mostra la prova di un abuso potrebbe sentirsi rispondere che «è soltanto un'immagine creata dall'intelligenza artificiale».",
+     "Che fare, dunque? Le soluzioni proposte sono almeno tre. La prima è tecnica: marchiare automaticamente i contenuti generati, in modo che siano riconoscibili. La seconda è normativa: obbligare le piattaforme a segnalare le immagini sospette e a rimuovere in tempi brevi quelle che causano danni. La terza, forse la più importante, è educativa: abituare i giovani a verificare la fonte, a cercare la stessa notizia su più media, a diffidare delle immagini che suscitano una reazione emotiva troppo immediata.",
+     "Nessuna di queste misure, da sola, basterà. Ma insieme possono ridurre il danno. Non si tratta di diventare sospettosi di tutto, ma di recuperare un'abitudine antica: distinguere tra ciò che si vede e ciò che si sa. Intanto ciascuno di noi può compiere un gesto semplice: prima di condividere una foto sconvolgente, concedersi trenta secondi per chiedersi da dove venga. Il tempo di una domanda è poco, rispetto al prezzo di una menzogna che si diffonde."
+    ],
+    "glossaire": [
+     {
+      "mot": "ritoccare",
+      "sens": "retoucher"
+     },
+     {
+      "mot": "marchiare",
+      "sens": "marquer, étiqueter"
+     },
+     {
+      "mot": "diffidare",
+      "sens": "se méfier"
+     },
+     {
+      "mot": "menzogna",
+      "sens": "mensonge"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Che cosa mostrava la fotografia circolata sui social?",
+      "choix": [
+       "Un incidente stradale in autostrada.",
+       "Un presunto incendio vicino a un edificio pubblico.",
+       "Una manifestazione davanti al comune.",
+       "Un edificio distrutto da un terremoto."
+      ],
+      "bonne": 1,
+      "explication": "« un presunto incendio vicino a un edificio pubblico ».",
+      "niveau": 1,
+      "retours": [
+       "Il n'est pas question d'un accident de la route.",
+       "",
+       "Aucune manifestation n'est évoquée.",
+       "C'était un incendie supposé, pas un séisme."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "L'immagine dell'incendio era stata creata al computer.",
+      "vrai": true,
+      "justification": "Soltanto più tardi si è scoperto che l'immagine non documentava alcun fatto: era stata creata al computer da un utente che ha dichiarato di voler «vedere fino a dove si sarebbe spinta».",
+      "explication": "L'image a été fabriquée par un internaute, sans événement réel.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Secondo l'autore, le immagini false sono un fenomeno completamente nuovo.",
+      "vrai": false,
+      "justification": "Il problema non è soltanto che le immagini false esistano: sono sempre esistite, dai fotomontaggi dell'Ottocento ai ritocchi di propaganda.",
+      "explication": "Les images truquées existent depuis longtemps ; ce qui change, c'est la vitesse et la facilité de production.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Quale rischio prevede l'autore se tutto può essere falso?",
+      "choix": [
+       "Che nessuno usi più i social.",
+       "Che le fotografie diventino troppo costose.",
+       "Che si cominci a dubitare anche delle prove autentiche.",
+       "Che i giornali smettano di pubblicare immagini."
+      ],
+      "bonne": 2,
+      "explication": "« si rischia l'effetto opposto: cominciare a dubitare anche di ciò che è autentico ».",
+      "niveau": 3
+     },
+     {
+      "type": "vocab",
+      "mot": "marchiare",
+      "q": "Che cosa significa « marchiare » nel testo?",
+      "choix": [
+       "Cancellare un'immagine.",
+       "Condividere un video.",
+       "Comprare un programma.",
+       "Contrassegnare un contenuto per renderlo riconoscibile."
+      ],
+      "bonne": 3,
+      "explication": "Marquer automatiquement les contenus générés, « in modo che siano riconoscibili ».",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Quali sono le tre soluzioni indicate dal testo?",
+      "choix": [
+       "Tecnica, normativa ed educativa.",
+       "Economica, politica e militare.",
+       "Fiscale, tecnica e artistica.",
+       "Giudiziaria, educativa e commerciale."
+      ],
+      "bonne": 0,
+      "explication": "Le texte les nomme : tecnica (marquage), normativa (obligations des plateformes), educativa (apprendre à vérifier).",
+      "niveau": 2,
+      "retours": [
+       "",
+       "Aucune mesure économique ou militaire n'est évoquée.",
+       "La fiscalité n'est pas mentionnée.",
+       "Le côté commercial n'apparaît pas."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "L'autore pensa che una sola misura basti a risolvere il problema.",
+      "vrai": false,
+      "justification": "Nessuna di queste misure, da sola, basterà.",
+      "explication": "Il estime au contraire qu'il faut les combiner.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Quale gesto semplice suggerisce l'autore a chi usa i social?",
+      "choix": [
+       "Non condividere mai nessuna foto.",
+       "Fermarsi trenta secondi a chiedersi da dove venga la foto prima di condividerla.",
+       "Chiedere il permesso al proprietario dell'immagine.",
+       "Usare soltanto media stranieri."
+      ],
+      "bonne": 1,
+      "explication": "« concedersi trenta secondi per chiedersi da dove venga ».",
+      "niveau": 1
+     }
+    ]
+   },
+   {
+    "id": "it-b2-4",
+    "titre": "Quando il silenzio costa più di un errore",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Lunedì mattina un'azienda di spedizioni, che chiameremo Alfa Express, ha ricevuto una notizia che nessuno desidera: un guasto informatico aveva bloccato per quarantotto ore la gestione degli ordini e circa quattromila pacchi erano in ritardo. I clienti cominciavano a lamentarsi sui social, e il video di un commerciante furioso, con il magazzino pieno di scatole ferme, aveva già raccolto migliaia di visualizzazioni. Il direttore commerciale, al telefono con i principali clienti, non sapeva ancora che cosa rispondere.",
+     "La direzione aveva davanti due strade. La prima, la più istintiva, consisteva nel tacere in attesa di risolvere il problema, sperando che l'attenzione si spegnesse da sola. La seconda, meno comoda, era parlare subito, ammettendo l'errore anche senza avere ancora tutte le risposte. La responsabile della comunicazione, la dottoressa Serra, ha scelto la seconda. Entro due ore ha pubblicato un messaggio breve: «Abbiamo un problema tecnico che ritarda alcune consegne. Ci dispiace. Stiamo lavorando per risolverlo e domani vi daremo un aggiornamento preciso.»",
+     "Un messaggio di questo tipo non risolve il guasto, ma cambia il clima. I clienti, pur arrabbiati, sapevano che qualcuno li stava ascoltando. Nei giorni successivi l'azienda ha mantenuto la promessa, con un aggiornamento ogni sera, un numero dedicato per i casi urgenti e un piccolo rimborso per le spedizioni più in ritardo. Il commerciante del video ha poi pubblicato una seconda registrazione, in cui riconosceva che l'azienda «almeno non si era nascosta». Alla fine della settimana il numero di messaggi arrabbiati era sceso a meno di un terzo.",
+     "Gli specialisti ricordano che, in una crisi, tre parole contano più di altre: rapidità, trasparenza, coerenza. Rapidità, perché il silenzio lascia spazio alle voci e alle ipotesi peggiori; trasparenza, perché ammettere un errore è meno costoso che farselo smascherare; coerenza, perché ciò che si promette deve essere mantenuto. Non esiste una formula magica, ma questo caso mostra che una comunicazione onesta può proteggere la reputazione meglio di una difesa ostinata. Naturalmente la trasparenza ha un costo, perché espone l'azienda alle critiche, ma il silenzio ne ha uno più alto. La fiducia, in fondo, si costruisce lentamente e si perde in un attimo: conviene trattarla come il bene più prezioso."
+    ],
+    "glossaire": [
+     {
+      "mot": "guasto",
+      "sens": "panne"
+     },
+     {
+      "mot": "smascherare",
+      "sens": "démasquer"
+     },
+     {
+      "mot": "rimborso",
+      "sens": "remboursement"
+     },
+     {
+      "mot": "ostinato",
+      "sens": "obstiné"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Qual era la prima strada considerata dalla direzione?",
+      "choix": [
+       "Pubblicare subito scuse e rimborsi.",
+       "Licenziare il responsabile informatico.",
+       "Tacere in attesa di risolvere il guasto.",
+       "Chiudere i profili sui social."
+      ],
+      "bonne": 2,
+      "explication": "« La prima, la più istintiva, consisteva nel tacere in attesa di risolvere il problema ».",
+      "niveau": 1,
+      "retours": [
+       "C'est la seconde stratégie, choisie par Mme Serra.",
+       "Aucun licenciement n'est mentionné.",
+       "",
+       "La fermeture des profils n'est jamais évoquée."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Il primo messaggio della dottoressa Serra ha risolto il guasto informatico.",
+      "vrai": false,
+      "justification": "Un messaggio di questo tipo non risolve il guasto, ma cambia il clima.",
+      "explication": "Le message n'a pas réparé la panne : il a changé l'ambiance.",
+      "niveau": 1
+     },
+     {
+      "type": "inference",
+      "q": "Perché il messaggio ha cambiato il clima tra i clienti?",
+      "choix": [
+       "Perché prometteva uno sconto immediato.",
+       "Perché nascondeva i veri motivi del ritardo.",
+       "Perché era molto lungo e dettagliato.",
+       "Perché i clienti hanno capito che l'azienda li stava ascoltando."
+      ],
+      "bonne": 3,
+      "explication": "« I clienti, pur arrabbiati, sapevano che qualcuno li stava ascoltando ».",
+      "niveau": 2,
+      "retours": [
+       "Le remboursement vient plus tard, après plusieurs jours.",
+       "Le message reconnaît au contraire le problème technique.",
+       "Le texte précise qu'il était « breve ».",
+       ""
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Nei giorni seguenti l'azienda ha mantenuto la promessa degli aggiornamenti.",
+      "vrai": true,
+      "justification": "Nei giorni successivi l'azienda ha mantenuto la promessa, con un aggiornamento ogni sera, un numero dedicato per i casi urgenti e un piccolo rimborso per le spedizioni più in ritardo.",
+      "explication": "Une mise à jour chaque soir, une ligne dédiée et un petit remboursement.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "smascherare",
+      "q": "Che cosa significa « smascherare » nel testo?",
+      "choix": [
+       "Rivelare pubblicamente una colpa nascosta.",
+       "Applaudire un risultato.",
+       "Sostituire un prodotto.",
+       "Spiegare una regola."
+      ],
+      "bonne": 0,
+      "explication": "« ammettere un errore è meno costoso che farselo smascherare » : être démasqué par d'autres.",
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "Quali sono le tre parole chiave della comunicazione di crisi secondo gli specialisti?",
+      "choix": [
+       "Rapidità, silenzio e coerenza.",
+       "Rapidità, trasparenza e coerenza.",
+       "Prezzo, trasparenza e qualità.",
+       "Pubblicità, difesa e velocità."
+      ],
+      "bonne": 1,
+      "explication": "Le texte les énumère : « rapidità, trasparenza, coerenza ».",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa si deduce dall'ultima frase del testo?",
+      "choix": [
+       "Che la fiducia non ha importanza per le aziende.",
+       "Che la fiducia si ricostruisce in un attimo.",
+       "Che la fiducia dei clienti va protetta con cura perché si perde facilmente.",
+       "Che bisogna evitare di comunicare in caso di crisi."
+      ],
+      "bonne": 2,
+      "explication": "« si costruisce lentamente e si perde in un attimo » : c'est un capital fragile.",
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Metti gli eventi in ordine.",
+      "elements": [
+       "Un guasto informatico blocca la gestione degli ordini.",
+       "Un video di un cliente furioso circola sui social.",
+       "La responsabile pubblica un messaggio entro due ore.",
+       "L'azienda offre aggiornamenti, un numero dedicato e un rimborso."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "it-b2-5",
+    "titre": "Un bilancio deciso dai cittadini",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "Quando il comune di una città di medie dimensioni ha lanciato il suo primo «bilancio partecipativo», pochi si aspettavano grandi risultati. L'idea era semplice: destinare una parte modesta delle risorse, centomila euro, a progetti proposti e votati direttamente dai cittadini attraverso una piattaforma online. In passato iniziative simili si erano spente per mancanza di interesse. Questa volta, invece, in tre settimane sono arrivate più di duecento proposte. Il regolamento prevedeva che ogni idea raccogliesse almeno venti sostegni prima di arrivare al voto finale, per evitare richieste isolate.",
+     "Per quasi un mese il tema è stato discusso anche a scuola, nei bar e sulle bacheche del quartiere. Le categorie erano le più varie: panchine e ombra per i parchi, una biblioteca aperta fino a tardi, una pista ciclabile verso la scuola, un orto condiviso. Il progetto vincitore è stato proposto da un gruppo di studenti di un istituto tecnico: un punto di ricarica solare per i telefoni in piazza, accompagnato da una bacheca digitale con gli eventi del quartiere. Il risultato è interessante non soltanto per l'opera in sé, ma per il modo in cui è nata. I ragazzi hanno dovuto presentare un preventivo, spiegare i vantaggi, rispondere alle obiezioni degli altri utenti.",
+     "Tuttavia, il bilancio partecipativo non è privo di limiti. Chi ha accesso a una buona connessione e sa orientarsi nelle piattaforme partecipa più facilmente; gli anziani e le persone meno abituate agli strumenti digitali rischiano di restare ai margini. Inoltre, una votazione online pone il problema dell'identità: come essere certi che ogni persona voti una sola volta? L'amministrazione ha scelto di richiedere un'identità digitale personale, ma alcuni cittadini temono che i loro dati possano essere utilizzati per altri scopi.",
+     "Per questo, accanto alla piattaforma, il comune ha organizzato incontri nei centri sociali, dove alcuni volontari aiutano chi lo desidera a presentare un'idea o a votare. La partecipazione digitale, in altre parole, funziona meglio quando non sostituisce il dialogo diretto, ma lo prolunga. Il bilancio partecipativo dimostra così che gli strumenti virtuali possono rafforzare la cittadinanza, a condizione di non dimenticare chi rimane fuori dallo schermo."
+    ],
+    "glossaire": [
+     {
+      "mot": "bilancio",
+      "sens": "budget"
+     },
+     {
+      "mot": "preventivo",
+      "sens": "devis, estimation des coûts"
+     },
+     {
+      "mot": "ai margini",
+      "sens": "en marge, exclu"
+     },
+     {
+      "mot": "volontario",
+      "sens": "bénévole"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Quanto denaro era destinato ai progetti dei cittadini?",
+      "choix": [
+       "Un milione di euro.",
+       "Diecimila euro.",
+       "Duecentomila euro.",
+       "Centomila euro."
+      ],
+      "bonne": 3,
+      "explication": "« destinare una parte modesta delle risorse, centomila euro ».",
+      "niveau": 1,
+      "retours": [
+       "Le texte parle d'une part modeste, pas d'un million.",
+       "Dix mille est trop peu par rapport au texte.",
+       "Deux cents est le nombre de propositions, pas le montant.",
+       ""
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "In passato iniziative simili avevano avuto un grande successo.",
+      "vrai": false,
+      "justification": "In passato iniziative simili si erano spente per mancanza di interesse.",
+      "explication": "Elles s'étaient éteintes faute d'intérêt ; cette fois, plus de deux cents propositions sont arrivées.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Che cosa proponeva il progetto vincitore?",
+      "choix": [
+       "Un punto di ricarica solare per telefoni e una bacheca digitale.",
+       "Una pista ciclabile verso la scuola.",
+       "Un orto condiviso nel parco.",
+       "Una biblioteca aperta fino a tardi."
+      ],
+      "bonne": 0,
+      "explication": "Les autres propositions sont citées dans la liste des catégories ; le projet des élèves : « un punto di ricarica solare per i telefoni in piazza ».",
+      "niveau": 2,
+      "retours": [
+       "",
+       "La piste cyclable fait partie des propositions, mais n'a pas gagné.",
+       "Le potager partagé est un autre exemple de proposition.",
+       "La bibliothèque est une autre proposition de la liste."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Gli studenti hanno dovuto presentare un preventivo e rispondere alle obiezioni.",
+      "vrai": true,
+      "justification": "I ragazzi hanno dovuto presentare un preventivo, spiegare i vantaggi, rispondere alle obiezioni degli altri utenti.",
+      "explication": "La phrase le dit : devis, avantages, objections des autres utilisateurs.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "ai margini",
+      "q": "Che cosa significa « ai margini » nel testo?",
+      "choix": [
+       "Al centro dell'attenzione.",
+       "Esclusi o poco coinvolti.",
+       "Molto ricchi.",
+       "In un'altra città."
+      ],
+      "bonne": 1,
+      "explication": "« gli anziani [...] rischiano di restare ai margini » : ils risquent d'être exclus du processus.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Perché il comune ha organizzato incontri nei centri sociali?",
+      "choix": [
+       "Per sostituire la piattaforma online.",
+       "Per vendere nuovi servizi digitali.",
+       "Per aiutare chi ha difficoltà con gli strumenti digitali a partecipare.",
+       "Per controllare chi vota."
+      ],
+      "bonne": 2,
+      "explication": "Les bénévoles aident « chi lo desidera a presentare un'idea o a votare » : on évite l'exclusion numérique.",
+      "niveau": 2,
+      "retours": [
+       "La plateforme reste l'outil principal : les rencontres sont « accanto ».",
+       "Aucun but commercial n'est évoqué.",
+       "",
+       "Le contrôle de l'identité se fait par l'identité numérique, pas dans les centres."
+      ]
+     },
+     {
+      "type": "qcm",
+      "q": "Quale problema solleva la votazione online secondo il testo?",
+      "choix": [
+       "Il costo elevato della piattaforma.",
+       "La scarsità di proposte.",
+       "La lunghezza delle campagne.",
+       "Garantire che ogni persona voti una sola volta."
+      ],
+      "bonne": 3,
+      "explication": "« come essere certi che ogni persona voti una sola volta? »",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa vuole dimostrare l'ultima frase del testo?",
+      "choix": [
+       "Che il digitale rafforza la cittadinanza solo se non esclude nessuno.",
+       "Che il voto online va eliminato.",
+       "Che la partecipazione è inutile.",
+       "Che gli anziani non devono votare."
+      ],
+      "bonne": 0,
+      "explication": "« a condizione di non dimenticare chi rimane fuori dallo schermo ».",
+      "niveau": 3
+     }
+    ]
+   },
+   {
+    "id": "it-b2-6",
+    "titre": "Fuga o circolazione dei talenti?",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Ogni anno decine di migliaia di giovani italiani lasciano il paese per studiare o lavorare altrove, e la maggior parte sceglie un altro stato europeo: Germania, Francia, Spagna, Paesi Bassi. Il dibattito pubblico utilizza spesso l'espressione «fuga di cervelli», che evoca l'immagine di una perdita irreparabile. Ma questa formula, per quanto efficace, rischia di semplificare una realtà più sfumata. Dietro le statistiche, tuttavia, ci sono storie molto diverse tra loro.",
+     "Dal punto di vista dell'individuo, la mobilità europea è una conquista. Grazie alla libera circolazione, un cittadino dell'Unione può risiedere e lavorare in un altro paese senza permesso speciale, e i diplomi ottenuti in uno Stato sono, in linea di massima, riconosciuti negli altri. Programmi come Erasmus hanno trasformato la mobilità da eccezione a esperienza ordinaria per una parte importante degli studenti. Molti ragazzi raccontano che l'esperienza all'estero ha insegnato loro a cavarsela, a parlare un'altra lingua, a guardare il proprio paese con occhi nuovi. Anche le imprese ne traggono vantaggio, perché possono assumere in un mercato più ampio.",
+     "Per i paesi di partenza, però, la situazione è più delicata. Se i giovani laureati partono e non ritornano, l'economia perde competenze che lo Stato ha contribuito a formare. Gli economisti distinguono allora tra «fuga» e «circolazione»: nel secondo caso i talenti partono ma anche tornano, o attirano a loro volta lavoratori stranieri, e il saldo complessivo può essere positivo. Il problema italiano, secondo molti studiosi, è che i ritorni sono ancora troppo pochi. Alcuni paesi hanno risposto con incentivi fiscali per chi rientra, ma i risultati, finora, sono stati disuguali.",
+     "Che cosa dovrebbe fare, allora, un paese che desidera trattenere i propri giovani? Non basterebbe limitare la mobilità: sarebbe contrario ai principi dell'Unione e, soprattutto, controproducente. Servirebbero stipendi più dignitosi, carriere più trasparenti, imprese che investano nella ricerca. In questa prospettiva l'Europa non è il problema, ma lo spazio in cui il problema diventa visibile: ci obbliga a confrontare ciò che offriamo con quello che offrono gli altri e a chiederci perché, a parità di talento, qualcuno preferisca ricominciare altrove. Si tratta, in fondo, di una questione di fiducia nel futuro."
+    ],
+    "glossaire": [
+     {
+      "mot": "cavarsela",
+      "sens": "se débrouiller"
+     },
+     {
+      "mot": "sfumato",
+      "sens": "nuancé"
+     },
+     {
+      "mot": "saldo",
+      "sens": "solde, bilan"
+     },
+     {
+      "mot": "trattenere",
+      "sens": "retenir"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Che cosa evoca l'espressione « fuga di cervelli » ?",
+      "choix": [
+       "Un vantaggio economico garantito.",
+       "Una perdita irreparabile per il paese.",
+       "Un programma di studio europeo.",
+       "Un accordo tra università."
+      ],
+      "bonne": 1,
+      "explication": "« evoca l'immagine di una perdita irreparabile ».",
+      "niveau": 1,
+      "retours": [
+       "L'expression a une connotation négative.",
+       "",
+       "Erasmus est cité à propos de la mobilité, pas de cette formule.",
+       "Aucun accord universitaire n'est mentionné."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Un cittadino dell'Unione può lavorare in un altro paese senza permesso speciale.",
+      "vrai": true,
+      "justification": "Grazie alla libera circolazione, un cittadino dell'Unione può risiedere e lavorare in un altro paese senza permesso speciale, e i diplomi ottenuti in uno Stato sono, in linea di massima, riconosciuti negli altri.",
+      "explication": "C'est l'effet de la libre circulation dans l'Union.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "cavarsela",
+      "q": "Che cosa significa « cavarsela » nel testo?",
+      "choix": [
+       "Fuggire da una situazione.",
+       "Vincere una gara.",
+       "Riuscire a gestire le difficoltà da soli.",
+       "Parlare in pubblico."
+      ],
+      "bonne": 2,
+      "explication": "L'expérience à l'étranger apprend à « cavarsela » : à se débrouiller seul.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "In che cosa si distingue la « circolazione » dalla « fuga » ?",
+      "choix": [
+       "I talenti restano nel paese di partenza.",
+       "I diplomi non sono riconosciuti.",
+       "Lo Stato impedisce ai giovani di partire.",
+       "I talenti partono ma anche tornano o attirano lavoratori stranieri."
+      ],
+      "bonne": 3,
+      "explication": "« nel secondo caso i talenti partono ma anche tornano, o attirano a loro volta lavoratori stranieri ».",
+      "niveau": 2,
+      "retours": [
+       "Dans la « circulation », ils partent, mais reviennent.",
+       "La reconnaissance des diplômes n'est pas le critère distinctif.",
+       "Le texte exclut de limiter la mobilité.",
+       ""
+      ]
+     },
+     {
+      "type": "inference",
+      "q": "Quale sarebbe, secondo l'autore, il problema italiano?",
+      "choix": [
+       "I ritorni sono troppo pochi rispetto alle partenze.",
+       "Che i giovani non vogliano studiare.",
+       "Che l'Unione europea impedisca di assumere.",
+       "Che l'Erasmus sia troppo costoso."
+      ],
+      "bonne": 0,
+      "explication": "« il problema italiano, secondo molti studiosi, è che i ritorni sono ancora troppo pochi ».",
+      "niveau": 2,
+      "retours": [
+       "",
+       "Le texte ne dit pas que les jeunes ne veulent pas étudier.",
+       "L'Union est présentée comme un cadre de liberté.",
+       "Le coût d'Erasmus n'est pas évoqué."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Secondo l'autore, limitare la mobilità sarebbe una buona soluzione.",
+      "vrai": false,
+      "justification": "Non basterebbe limitare la mobilità: sarebbe contrario ai principi dell'Unione e, soprattutto, controproducente.",
+      "explication": "Il juge cette option contraire aux principes de l'Union et contre-productive.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa significa che l'Europa è « lo spazio in cui il problema diventa visibile » ?",
+      "choix": [
+       "Che l'Europa causa la partenza dei giovani.",
+       "Che l'Europa permette di confrontare le condizioni offerte dai diversi paesi.",
+       "Che l'Europa risolve tutti i problemi economici.",
+       "Che il problema esiste solo in Europa."
+      ],
+      "bonne": 1,
+      "explication": "Elle oblige à comparer « ciò che offriamo con quello che offrono gli altri ».",
+      "niveau": 3
+     },
+     {
+      "type": "qcm",
+      "q": "Che cosa servirebbe per trattenere i giovani?",
+      "choix": [
+       "Meno università e più controlli.",
+       "Una moneta nazionale.",
+       "Stipendi dignitosi, carriere trasparenti e investimenti nella ricerca.",
+       "Il divieto di studiare all'estero."
+      ],
+      "bonne": 2,
+      "explication": "« Servirebbero stipendi più dignitosi, carriere più trasparenti, imprese che investano nella ricerca. »",
+      "niveau": 2
+     }
+    ]
+   }
   ]
  }
 }
