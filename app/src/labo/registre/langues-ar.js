@@ -1,3 +1,3 @@
-// Labo de compréhension écrite : arabe. Ajouter ici `entreeLecture('ar')` (voir ../lecture.js) en même temps que
-// data/lng-ar-lecture.json ; voir docs/LABO.md, « Compréhension écrite ».
-export default []
+// Labo de compréhension écrite (ar) : l'entrée vient du moteur (lecture.js), le contenu de data/lng-ar-lecture.json.
+import { entreeLecture } from '../lecture.js'
+export default [entreeLecture('ar')]

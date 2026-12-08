@@ -154,8 +154,9 @@ describe('Labo : plan d’une matière', () => {
     for (const t of themes) { expect(t.groupes).toHaveLength(1); expect(t.groupes[0].titre).toBeNull() }
     expect(lignesDuPlan(themes).every((l) => l.labo.auto && !l.riche)).toBe(true)
   })
-  it('langues et EPS n’ont pas d’espace Labo', () => {
-    for (const id of ['langues', 'p1-langues', 'eps']) { const m = getSubject(id); if (m) expect(matiereDuLabo(m)).toBe(false) }
+  it('l’EPS n’a pas d’espace Labo ; les langues en ont un (compréhension écrite)', () => {
+    expect(matiereDuLabo(getSubject('langues'))).toBe(true)
+    for (const id of ['eps']) { const m = getSubject(id); if (m) expect(matiereDuLabo(m)).toBe(false) }
     expect(matiereDuLabo(getSubject('droit'))).toBe(true)
     expect(plan('eps')).toEqual([])
   })

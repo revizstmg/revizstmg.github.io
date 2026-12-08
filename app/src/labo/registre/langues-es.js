@@ -1,3 +1,3 @@
-// Labo de compréhension écrite : espagnol. Ajouter ici `entreeLecture('es')` (voir ../lecture.js) en même temps que
-// data/lng-es-lecture.json ; voir docs/LABO.md, « Compréhension écrite ».
-export default []
+// Labo de compréhension écrite (es) : l'entrée vient du moteur (lecture.js), le contenu de data/lng-es-lecture.json.
+import { entreeLecture } from '../lecture.js'
+export default [entreeLecture('es')]

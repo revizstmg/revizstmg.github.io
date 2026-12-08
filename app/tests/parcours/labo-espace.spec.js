@@ -37,7 +37,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   await expect(cartes.first()).toBeVisible()
   const ids = await cartes.evaluateAll((l) => l.map((e) => e.dataset.laboMatiere))
   expect(ids).toContain('gestion-finance')
-  expect(ids.filter((i) => /langues|eps/.test(i))).toEqual([]) // pas de Labo pour les langues et l'EPS
+  expect(ids.filter((i) => /eps/.test(i))).toEqual([]) // pas de Labo pour l'EPS (les langues ont la compréhension écrite)
   await expect(page.locator('[data-labo-matiere="gestion-finance"] [data-labo-compte]')).toContainText(/\d+ chapitres? · 0 maîtrisé/)
   await page.locator('[data-labo-matiere="gestion-finance"]').click()
   await expect(page).toHaveURL(/#\/labo\/m\/gestion-finance$/)
@@ -126,7 +126,7 @@ test('routes : /labo/m/… n’est pas un Labo, les anciennes adresses marchent 
   await page.goto('./#/labo/m/droit')
   await expect(page.locator('[data-labo-matiere-page]')).toBeVisible()
   await expect(page.locator('[data-labo]')).toHaveCount(0)
-  await page.goto('./#/labo/m/langues')
+  await page.goto('./#/labo/m/eps')
   await expect(page.locator('[data-labo-matiere-page]')).toHaveCount(0)
   await page.goto('./#/labo/m/nimporte-quoi')
   await expect(page.locator('[data-labo-matiere-page]')).toHaveCount(0)

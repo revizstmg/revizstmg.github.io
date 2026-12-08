@@ -40,7 +40,7 @@ test('choix du niveau : trois cartes, niveau mémorisé par langue, modifiable �
   const erreurs = await preparer(page)
   await installerLecture(page)
   await ouvrir(page)
-  await expect(page).toHaveURL(/#\/labo\/fixture-lecture\/lecture$/) // l'adresse sans onglet ouvre directement la lecture
+  await expect(page).toHaveURL(/#\/labo\/(fixture-lecture|lng-en-lecture)\/lecture$/) // l'adresse sans onglet ouvre directement la lecture
   for (const n of ['A2', 'B1', 'B2']) await expect(niveau(page, n)).toBeVisible()
   await expect(page.locator('[data-lecture-liste]')).toHaveCount(0) // pas de niveau choisi : on demande
   await niveau(page, 'B1').click()
@@ -330,7 +330,7 @@ test('maîtrise : quatre textes réussis maîtrisent le niveau (jauge du parcour
   // Espace Labo : la carte Langues, puis la langue
   await page.goto('./#/labo'); await attendreAccueil(page)
   await expect(page.locator('[data-labo-matiere="langues"]')).toBeVisible()
-  await expect(page.locator('[data-labo-matiere="langues"] [data-labo-compte]')).toContainText(/2 langues? · 1 maîtrisé/)
+  await expect(page.locator('[data-labo-matiere="langues"] [data-labo-compte]')).toContainText(/\d+ langues? · 1 maîtrisé/)
   await expect(page.locator('[data-labo-matiere="eps"]')).toHaveCount(0)
   await page.locator('[data-labo-matiere="langues"]').click()
   await expect(page).toHaveURL(/#\/labo\/m\/langues$/)
@@ -338,7 +338,7 @@ test('maîtrise : quatre textes réussis maîtrisent le niveau (jauge du parcour
   await expect(page.locator('[data-labo-ligne="fixture-lecture"]')).toContainText('Niveau A2')
   await expect(page.locator('[data-labo-ligne="fixture-lecture-ar"]')).toHaveAttribute('data-etat', 'pas-commence')
   await page.locator('[data-labo-ligne="fixture-lecture"]').click()
-  await expect(page).toHaveURL(/#\/labo\/fixture-lecture\/lecture$/)
+  await expect(page).toHaveURL(/#\/labo\/(fixture-lecture|lng-en-lecture)\/lecture$/)
   expect(erreurs).toEqual([])
 })
 
@@ -350,7 +350,7 @@ test('accès depuis le hub des langues : lien « Labo : compréhension écrite �
   await expect(lien).toHaveCount(1)
   await expect(lien).toContainText('Labo : compréhension écrite')
   await lien.click()
-  await expect(page).toHaveURL(/#\/labo\/fixture-lecture\/lecture$/)
+  await expect(page).toHaveURL(/#\/labo\/(fixture-lecture|lng-en-lecture)\/lecture$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('compréhension écrite')
   expect(erreurs).toEqual([])
 })

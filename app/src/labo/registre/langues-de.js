@@ -1,3 +1,3 @@
-// Labo de compréhension écrite : allemand. Ajouter ici `entreeLecture('de')` (voir ../lecture.js) en même temps que
-// data/lng-de-lecture.json ; voir docs/LABO.md, « Compréhension écrite ».
-export default []
+// Labo de compréhension écrite (de) : l'entrée vient du moteur (lecture.js), le contenu de data/lng-de-lecture.json.
+import { entreeLecture } from '../lecture.js'
+export default [entreeLecture('de')]
