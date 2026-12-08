@@ -1,0 +1,767 @@
+{
+ "id": "lng-it-lecture",
+ "langue": "it",
+ "dir": "ltr",
+ "niveaux": {
+  "A2": [
+   {
+    "id": "it-a2-1",
+    "titre": "La mia camera e la piazza",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Mi chiamo Marta e ho sedici anni. Abito a Bologna con i miei genitori e mio fratello Luca. A casa ho una piccola camera: è il mio spazio privato. Lì studio, ascolto la musica e telefono alle amiche. Quando la porta è chiusa, nessuno entra senza bussare.",
+     "Il pomeriggio, però, esco spesso. La piazza vicino a casa mia è il mio posto preferito. C'è una fontana, ci sono molte panchine e ci sono sempre tante persone: i vecchietti giocano a carte, le mamme parlano e i bambini corrono. Anche i miei amici arrivano alle cinque. Prendiamo un gelato e chiacchieriamo per un'ora.",
+     "La sera torno a casa per cena. Mia madre cucina la pasta e tutti mangiamo insieme in cucina. Mi piace avere due luoghi diversi: la mia camera, dove sono tranquilla, e la piazza, dove incontro gli altri."
+    ],
+    "glossaire": [
+     {
+      "mot": "bussare",
+      "sens": "frapper à la porte"
+     },
+     {
+      "mot": "panchina",
+      "sens": "banc"
+     },
+     {
+      "mot": "vecchietto",
+      "sens": "petit vieux, personne âgée"
+     },
+     {
+      "mot": "chiacchierare",
+      "sens": "bavarder"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Dove studia Marta?",
+      "choix": [
+       "Nella sua camera.",
+       "In cucina.",
+       "In piazza.",
+       "A casa di un'amica."
+      ],
+      "bonne": 0,
+      "explication": "« Lì studio, ascolto la musica » : « lì » renvoie à la chambre, l'espace privé de Marta.",
+      "niveau": 1,
+      "retours": [
+       "",
+       "Marta mange en cuisine, mais elle n'y étudie pas.",
+       "La place sert à retrouver les amis.",
+       "Le texte ne parle pas de chez une amie : elle lui téléphone seulement."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Marta abita da sola.",
+      "vrai": false,
+      "justification": "Abito a Bologna con i miei genitori e mio fratello Luca.",
+      "explication": "Marta vit avec ses parents et son frère : elle n'habite pas seule.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Che cosa fanno i vecchietti in piazza?",
+      "choix": [
+       "Mangiano un gelato.",
+       "Giocano a carte.",
+       "Corrono.",
+       "Parlano con i bambini."
+      ],
+      "bonne": 1,
+      "explication": "« i vecchietti giocano a carte ». Les enfants courent et les mamans parlent.",
+      "niveau": 1,
+      "retours": [
+       "Ce sont Marta et ses amis qui prennent une glace.",
+       "",
+       "Ce sont les enfants qui courent.",
+       "Le texte dit seulement que les mamans parlent."
+      ]
+     },
+     {
+      "type": "vocab",
+      "mot": "bussare",
+      "q": "Che cosa significa « bussare » nel testo?",
+      "choix": [
+       "Aprire la finestra.",
+       "Chiudere la porta a chiave.",
+       "Toccare alla porta prima di entrare.",
+       "Chiamare al telefono."
+      ],
+      "bonne": 2,
+      "explication": "« nessuno entra senza bussare » : on frappe à la porte avant d'entrer, pour respecter l'espace privé.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "A che ora arrivano gli amici di Marta in piazza?",
+      "choix": [
+       "Alle quattro.",
+       "Alle sei.",
+       "Alle otto.",
+       "Alle cinque."
+      ],
+      "bonne": 3,
+      "explication": "« Anche i miei amici arrivano alle cinque. »",
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Metti gli eventi in ordine.",
+      "elements": [
+       "Marta esce di casa.",
+       "Marta prende un gelato con gli amici.",
+       "Marta torna a casa.",
+       "Marta mangia la pasta con la famiglia."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Perché a Marta piacciono i due luoghi?",
+      "choix": [
+       "Nella camera è tranquilla, in piazza incontra gli altri.",
+       "Perché in camera può giocare a carte.",
+       "Perché in piazza è sola e tranquilla.",
+       "Perché la piazza è più vicina alla scuola."
+      ],
+      "bonne": 0,
+      "explication": "Dernière phrase : « la mia camera, dove sono tranquilla, e la piazza, dove incontro gli altri ».",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "it-a2-2",
+    "titre": "Le storie del nonno",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "Ogni estate vado a trovare mio nonno Piero in un piccolo paese vicino a Siena. Il paese è antico: ci sono una chiesa di pietra, una torre e un vecchio mulino. Il nonno ci vive da settant'anni e conosce tutte le storie del posto.",
+     "Ieri mattina mi ha mostrato una fotografia in bianco e nero. Nella foto c'è la piazza del paese nel 1960. Non ci sono macchine, ci sono solo carretti e biciclette. «Qui c'era il mercato ogni giovedì» dice il nonno. «Adesso il mercato è il sabato, ma i contadini vendono ancora le stesse cose: formaggio, olio e frutta.»",
+     "Dopo siamo andati a visitare il mulino. Oggi è un piccolo museo e la guida racconta come le persone facevano il pane cento anni fa. I turisti fanno molte domande e scattano foto.",
+     "Mi piace questo posto, perché il passato è ancora vivo. Il nonno dice: «Se non conosci la storia del tuo paese, non conosci un po' anche te stesso.»"
+    ],
+    "glossaire": [
+     {
+      "mot": "mulino",
+      "sens": "moulin"
+     },
+     {
+      "mot": "carretto",
+      "sens": "charrette"
+     },
+     {
+      "mot": "contadino",
+      "sens": "paysan, agriculteur"
+     },
+     {
+      "mot": "scattare una foto",
+      "sens": "prendre une photo"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Dove abita il nonno Piero?",
+      "choix": [
+       "In una grande città.",
+       "In un piccolo paese vicino a Siena.",
+       "Vicino al mare.",
+       "A Siena, in un museo."
+      ],
+      "bonne": 1,
+      "explication": "« un piccolo paese vicino a Siena ».",
+      "niveau": 1,
+      "retours": [
+       "Le texte parle d'un petit village, pas d'une grande ville.",
+       "",
+       "La mer n'est jamais mentionnée.",
+       "Le musée est l'ancien moulin, pas la maison du grand-père."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Nella fotografia ci sono molte macchine.",
+      "vrai": false,
+      "justification": "Non ci sono macchine, ci sono solo carretti e biciclette.",
+      "explication": "Sur la photo de 1960 il n'y a pas de voitures, seulement des charrettes et des vélos.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Quando c'è il mercato oggi?",
+      "choix": [
+       "Il giovedì.",
+       "Ogni giorno.",
+       "Il sabato.",
+       "La domenica."
+      ],
+      "bonne": 2,
+      "explication": "« Adesso il mercato è il sabato » ; le jeudi, c'était avant.",
+      "niveau": 1,
+      "retours": [
+       "Le jeudi, c'était le jour du marché en 1960.",
+       "Le texte ne dit pas que le marché a lieu chaque jour.",
+       "",
+       "La domenica n'est pas citée."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Oggi il vecchio mulino è un museo.",
+      "vrai": true,
+      "justification": "Oggi è un piccolo museo e la guida racconta come le persone facevano il pane cento anni fa.",
+      "explication": "Le moulin est devenu un petit musée où le guide raconte comment on faisait le pain.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "contadini",
+      "q": "Che cosa significa « contadini » nel testo?",
+      "choix": [
+       "Persone che visitano il paese.",
+       "Persone che fanno il pane.",
+       "Persone che guidano i turisti.",
+       "Persone che lavorano la terra."
+      ],
+      "bonne": 3,
+      "explication": "Les « contadini » vendent fromage, huile et fruits : ce sont les agriculteurs.",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Metti gli eventi in ordine.",
+      "elements": [
+       "Il nonno mostra una fotografia.",
+       "Il nonno parla del mercato del giovedì.",
+       "Il narratore e il nonno visitano il mulino.",
+       "La guida racconta come si faceva il pane."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa vuole dire il nonno con l'ultima frase?",
+      "choix": [
+       "Conoscere la storia del paese aiuta a conoscere se stessi.",
+       "Bisogna lasciare il paese per conoscere la storia.",
+       "Il nonno non ama le fotografie.",
+       "Solo i vecchi conoscono la storia."
+      ],
+      "bonne": 0,
+      "explication": "Le grand-père relie la connaissance du passé du village à la connaissance de soi : « non conosci un po' anche te stesso ».",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "it-a2-3",
+    "titre": "La serie televisiva e la pizzeria",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "Davide ha diciassette anni e il sabato lavora in una pizzeria. Gli piace molto una serie televisiva su un grande cuoco di Milano. Nella serie il cuoco urla, rompe i piatti e prepara cene perfette in dieci minuti. Davide guarda ogni episodio e pensa: «Che vita emozionante!»",
+     "Il sabato sera, però, la realtà è diversa. In pizzeria il suo capo, il signor Rossi, è molto calmo. Non urla mai. Tutti parlano piano e lavorano con attenzione. Per fare una buona pizza ci vogliono tempo e pazienza: bisogna preparare la pasta, aspettare e poi cuocere. Davide capisce che nella serie ci sono molte cose false, perché una storia deve essere divertente.",
+     "Ora guarda la serie con un altro sguardo. Si diverte lo stesso, ma non crede a tutto. Dice agli amici: «La televisione racconta storie, non la vita di tutti i giorni. Per conoscere un mestiere bisogna provarlo!»"
+    ],
+    "glossaire": [
+     {
+      "mot": "urlare",
+      "sens": "crier"
+     },
+     {
+      "mot": "cuoco",
+      "sens": "cuisinier"
+     },
+     {
+      "mot": "mestiere",
+      "sens": "métier"
+     },
+     {
+      "mot": "pazienza",
+      "sens": "patience"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Quando lavora Davide?",
+      "choix": [
+       "Ogni sera.",
+       "Il sabato.",
+       "La domenica.",
+       "Il venerdì pomeriggio."
+      ],
+      "bonne": 1,
+      "explication": "« il sabato lavora in una pizzeria ».",
+      "niveau": 1,
+      "retours": [
+       "Le texte dit seulement le samedi.",
+       "",
+       "Le dimanche n'est pas mentionné.",
+       "Le vendredi n'est pas mentionné."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Nella serie il cuoco è molto calmo.",
+      "vrai": false,
+      "justification": "Nella serie il cuoco urla, rompe i piatti e prepara cene perfette in dieci minuti.",
+      "explication": "Dans la série le cuisinier crie et casse les assiettes : il n'est pas calme.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Com'è il capo di Davide, il signor Rossi?",
+      "choix": [
+       "Urla spesso.",
+       "È famoso a Milano.",
+       "È molto calmo.",
+       "È sempre stanco."
+      ],
+      "bonne": 2,
+      "explication": "« il suo capo, il signor Rossi, è molto calmo. Non urla mai. »",
+      "niveau": 1,
+      "retours": [
+       "Au contraire : « Non urla mai ».",
+       "Le cuisinier de la série est à Milan, pas M. Rossi.",
+       "",
+       "Sa fatigue n'est pas mentionnée."
+      ]
+     },
+     {
+      "type": "vocab",
+      "mot": "urla",
+      "q": "Che cosa significa « urla » nel testo?",
+      "choix": [
+       "Parla molto piano.",
+       "Canta una canzone.",
+       "Ascolta con attenzione.",
+       "Parla a voce molto alta."
+      ],
+      "bonne": 3,
+      "explication": "« urla » veut dire « crie » : l'opposé de « parlano piano ».",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Per fare una buona pizza servono tempo e pazienza.",
+      "vrai": true,
+      "justification": "Per fare una buona pizza ci vogliono tempo e pazienza: bisogna preparare la pasta, aspettare e poi cuocere.",
+      "explication": "Le texte le dit presque mot pour mot : il faut préparer la pâte, attendre, puis cuire.",
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Metti gli eventi in ordine.",
+      "elements": [
+       "Davide guarda la serie e pensa che sia emozionante.",
+       "Davide lavora in pizzeria il sabato sera.",
+       "Davide capisce che nella serie ci sono cose false.",
+       "Davide parla con gli amici della televisione."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "Perché Davide non crede più a tutto quello che vede nella serie?",
+      "choix": [
+       "Perché ha visto com'è il lavoro vero in pizzeria.",
+       "Perché la serie non è più divertente.",
+       "Perché il suo capo glielo ha vietato.",
+       "Perché la serie parla di Milano."
+      ],
+      "bonne": 0,
+      "explication": "Il compare la série avec son travail réel : « nella serie ci sono molte cose false ».",
+      "niveau": 2,
+      "retours": [
+       "",
+       "Il continue à s'amuser : « Si diverte lo stesso ».",
+       "Aucune interdiction du patron n'est mentionnée.",
+       "Milan n'est pas la raison de son doute."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "it-a2-4",
+    "titre": "Una prenotazione per iscritto",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Oggetto: richiesta di prenotazione per due notti",
+     "Gentile signor Bianchi,",
+     "mi chiamo Elena Conti e lavoro in un'agenzia di viaggi a Torino. Scrivo per prenotare sei camere doppie per un gruppo di studenti. Arriviamo venerdì 14 giugno e partiamo domenica 16 giugno. Siamo dodici persone: dieci ragazzi e due professori. Gli studenti frequentano una scuola di commercio e studiano anche turismo.",
+     "Vorrei sapere il prezzo di una camera doppia con la colazione. Chiedo anche se c'è un parcheggio per il pullman e se il Wi-Fi è gratuito. Per i ragazzi è molto importante, perché devono preparare una presentazione.",
+     "Può rispondermi entro giovedì? Preferisco una risposta per e-mail, ma se vuole può telefonare dopo le quattro del pomeriggio.",
+     "La ringrazio e Le mando cordiali saluti.",
+     "Elena Conti"
+    ],
+    "glossaire": [
+     {
+      "mot": "prenotare",
+      "sens": "réserver"
+     },
+     {
+      "mot": "gratuito",
+      "sens": "gratuit"
+     },
+     {
+      "mot": "parcheggio",
+      "sens": "parking"
+     },
+     {
+      "mot": "entro",
+      "sens": "avant, au plus tard"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Perché Elena scrive al signor Bianchi?",
+      "choix": [
+       "Per cercare un lavoro.",
+       "Per prenotare delle camere.",
+       "Per ringraziarlo di un viaggio.",
+       "Per vendere un pullman."
+      ],
+      "bonne": 1,
+      "explication": "« Scrivo per prenotare sei camere doppie ».",
+      "niveau": 1,
+      "retours": [
+       "Elle a déjà un travail dans une agence de voyages.",
+       "",
+       "Les remerciements viennent seulement à la fin.",
+       "Elle demande s'il y a un parking pour le car, elle n'en vend pas."
+      ]
+     },
+     {
+      "type": "qcm",
+      "q": "Quando arriva il gruppo?",
+      "choix": [
+       "Domenica 16 giugno.",
+       "Giovedì.",
+       "Venerdì 14 giugno.",
+       "Sabato 15 giugno."
+      ],
+      "bonne": 2,
+      "explication": "« Arriviamo venerdì 14 giugno e partiamo domenica 16 giugno ».",
+      "niveau": 1,
+      "retours": [
+       "Le 16 juin est le jour du départ.",
+       "Jeudi est la date limite pour répondre.",
+       "",
+       "Le samedi 15 est au milieu du séjour."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Il gruppo è di quindici persone.",
+      "vrai": false,
+      "justification": "Siamo dodici persone: dieci ragazzi e due professori.",
+      "explication": "Le groupe compte douze personnes (dix élèves et deux professeurs).",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "gratuito",
+      "q": "Che cosa significa « gratuito » nel testo?",
+      "choix": [
+       "Che costa molto.",
+       "Che è molto veloce.",
+       "Che è vicino.",
+       "Che non si paga."
+      ],
+      "bonne": 3,
+      "explication": "Elle demande si le Wi-Fi est « gratuito » : sans payer.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Perché il Wi-Fi è importante per i ragazzi?",
+      "choix": [
+       "Devono preparare una presentazione.",
+       "Devono prenotare il pullman.",
+       "Vogliono giocare online.",
+       "Devono telefonare ai genitori."
+      ],
+      "bonne": 0,
+      "explication": "« devono preparare una presentazione ».",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Quando Elena preferisce una risposta?",
+      "choix": [
+       "Domenica, per telefono.",
+       "Entro giovedì, per e-mail.",
+       "Venerdì, di persona.",
+       "Subito, al telefono."
+      ],
+      "bonne": 1,
+      "explication": "« Può rispondermi entro giovedì? Preferisco una risposta per e-mail ».",
+      "niveau": 1
+     },
+     {
+      "type": "inference",
+      "q": "Perché Elena scrive « Gentile signor Bianchi » e usa « Lei » ?",
+      "choix": [
+       "Perché il signor Bianchi è un suo amico.",
+       "Perché scrive a un ragazzo.",
+       "Perché la lettera è formale e non conosce bene il signor Bianchi.",
+       "Perché ha paura di lui."
+      ],
+      "bonne": 2,
+      "explication": "« Gentile », « La ringrazio », « cordiali saluti » : le registre est formel, avec le « Lei » de politesse.",
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "it-a2-5",
+    "titre": "Una password sicura",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "Tommaso ha quindici anni e gioca online ogni sera. Un giorno non riesce più a entrare nel suo account: qualcuno ha cambiato la password! Tommaso è preoccupato, perché dentro il gioco ha tanti oggetti e molti amici.",
+     "Chiede aiuto a sua sorella Chiara, che studia informatica. Chiara spiega: «La tua password era tommaso2010. È troppo facile! Chi ti conosce può indovinarla in pochi minuti.» Poi gli dà alcuni consigli. Primo: usare una password lunga, con numeri e lettere. Secondo: non usare la stessa password per due siti. Terzo: non dire mai la password a nessuno, nemmeno agli amici. Quarto: non cliccare su messaggi strani, perché possono essere truffe.",
+     "Con l'aiuto di Chiara, Tommaso scrive al servizio clienti del gioco e recupera l'account dopo due giorni. Adesso ha una password nuova e la scrive solo su un quaderno, in un cassetto chiuso a chiave. Per Tommaso il mondo virtuale è divertente, ma ci vogliono regole per essere al sicuro."
+    ],
+    "glossaire": [
+     {
+      "mot": "indovinare",
+      "sens": "deviner"
+     },
+     {
+      "mot": "truffa",
+      "sens": "arnaque"
+     },
+     {
+      "mot": "recuperare",
+      "sens": "récupérer"
+     },
+     {
+      "mot": "cassetto",
+      "sens": "tiroir"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "Perché Tommaso è preoccupato?",
+      "choix": [
+       "Ha perso il telefono.",
+       "Chiara ha cambiato la sua password.",
+       "Il gioco costa troppo.",
+       "Non riesce più a entrare nel suo account."
+      ],
+      "bonne": 3,
+      "explication": "« non riesce più a entrare nel suo account » : quelqu'un a changé le mot de passe.",
+      "niveau": 1,
+      "retours": [
+       "Le téléphone n'est pas mentionné.",
+       "C'est « qualcuno », un inconnu, qui l'a changé, pas Chiara.",
+       "Le prix du jeu n'est pas évoqué.",
+       ""
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "Chiara consiglia di usare la stessa password per tutti i siti.",
+      "vrai": false,
+      "justification": "Secondo: non usare la stessa password per due siti.",
+      "explication": "Le deuxième conseil est justement de ne pas réutiliser le même mot de passe.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Perché la password di Tommaso era troppo facile?",
+      "choix": [
+       "Chi lo conosce può indovinarla in pochi minuti.",
+       "Era troppo lunga.",
+       "Aveva solo lettere maiuscole.",
+       "Era uguale a quella di Chiara."
+      ],
+      "bonne": 0,
+      "explication": "« Chi ti conosce può indovinarla in pochi minuti ».",
+      "niveau": 2,
+      "retours": [
+       "",
+       "Le problème est qu'elle est trop simple, pas trop longue.",
+       "Rien n'est dit sur les majuscules.",
+       "Le texte ne parle pas du mot de passe de Chiara."
+      ]
+     },
+     {
+      "type": "qcm",
+      "q": "Quanti consigli dà Chiara?",
+      "choix": [
+       "Due.",
+       "Quattro.",
+       "Tre.",
+       "Cinque."
+      ],
+      "bonne": 1,
+      "explication": "Chiara énumère : primo, secondo, terzo, quarto.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "truffe",
+      "q": "Che cosa significa « truffe » nel testo?",
+      "choix": [
+       "Regali dagli amici.",
+       "Giochi nuovi.",
+       "Inganni per rubare soldi o dati.",
+       "Messaggi dei genitori."
+      ],
+      "bonne": 2,
+      "explication": "Les messages étranges peuvent être des « truffe » : des arnaques.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Tommaso recupera il suo account dopo due giorni.",
+      "vrai": true,
+      "justification": "Con l'aiuto di Chiara, Tommaso scrive al servizio clienti del gioco e recupera l'account dopo due giorni.",
+      "explication": "Avec l'aide de Chiara, il récupère son compte après deux jours.",
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Metti gli eventi in ordine.",
+      "elements": [
+       "Tommaso non riesce a entrare nel suo account.",
+       "Chiara dà quattro consigli a Tommaso.",
+       "Tommaso scrive al servizio clienti.",
+       "Tommaso scrive la nuova password su un quaderno."
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "it-a2-6",
+    "titre": "Un anno a Padova",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Camille è una studentessa francese di venti anni. Quest'anno studia economia a Padova con il programma Erasmus. Resta in Italia per nove mesi.",
+     "Camille trova la vita in Italia molto semplice. Per pagare usa la stessa carta e la stessa moneta di Parigi, l'euro. Quando viaggia, non ha bisogno del passaporto: la carta d'identità è sufficiente. Un fine settimana è andata a Vienna con due amici in treno e non ha cambiato soldi.",
+     "All'università ha incontrato studenti di molti paesi: spagnoli, tedeschi, polacchi, portoghesi. Parlano insieme in inglese e un po' in italiano. Ogni mese organizzano una cena internazionale: ognuno porta un piatto del suo paese. Camille ha preparato le crêpes e tutti le hanno trovate squisite.",
+     "Camille dice: «Prima l'Europa mi sembrava lontana e complicata. Adesso so che l'Europa è anche questo: persone diverse che studiano, viaggiano e mangiano insieme.»"
+    ],
+    "glossaire": [
+     {
+      "mot": "moneta",
+      "sens": "monnaie"
+     },
+     {
+      "mot": "carta d'identità",
+      "sens": "carte d'identité"
+     },
+     {
+      "mot": "squisito",
+      "sens": "délicieux"
+     },
+     {
+      "mot": "lontano",
+      "sens": "lointain"
+     }
+    ],
+    "questions": [
+     {
+      "type": "vf",
+      "affirmation": "Camille studia economia a Padova.",
+      "vrai": true,
+      "justification": "Quest'anno studia economia a Padova con il programma Erasmus.",
+      "explication": "Elle étudie l'économie à Padoue dans le cadre d'Erasmus.",
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Per quanto tempo resta in Italia?",
+      "choix": [
+       "Per un anno intero.",
+       "Per un fine settimana.",
+       "Per venti giorni.",
+       "Per nove mesi."
+      ],
+      "bonne": 3,
+      "explication": "« Resta in Italia per nove mesi. » Elle a vingt ans, pas vingt jours.",
+      "niveau": 1,
+      "retours": [
+       "Le texte dit neuf mois, pas un an complet.",
+       "Le week-end est celui du voyage à Vienne.",
+       "Vingt est son âge.",
+       ""
+      ]
+     },
+     {
+      "type": "qcm",
+      "q": "Perché Camille non cambia soldi in Italia?",
+      "choix": [
+       "Usa la stessa moneta, l'euro.",
+       "Ha una carta italiana.",
+       "Paga solo con il passaporto.",
+       "Non compra niente."
+      ],
+      "bonne": 0,
+      "explication": "« la stessa carta e la stessa moneta di Parigi, l'euro ».",
+      "niveau": 1,
+      "retours": [
+       "",
+       "Elle utilise la même carte qu'en France.",
+       "Le passeport n'est pas nécessaire pour voyager.",
+       "Elle paie normalement, elle ne s'abstient pas d'acheter."
+      ]
+     },
+     {
+      "type": "vf",
+      "affirmation": "A Vienna Camille ha cambiato i soldi.",
+      "vrai": false,
+      "justification": "Un fine settimana è andata a Vienna con due amici in treno e non ha cambiato soldi.",
+      "explication": "À Vienne aussi elle a pu payer en euros sans changer d'argent.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "squisite",
+      "q": "Che cosa significa « squisite » nel testo?",
+      "choix": [
+       "Molto care.",
+       "Molto buone.",
+       "Molto piccole.",
+       "Molto calde."
+      ],
+      "bonne": 1,
+      "explication": "« tutti le hanno trovate squisite » : tout le monde a trouvé les crêpes délicieuses.",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Che cosa fanno ogni mese gli studenti?",
+      "choix": [
+       "Un viaggio in treno.",
+       "Un corso di inglese.",
+       "Una cena internazionale con piatti dei loro paesi.",
+       "Una festa all'università di Parigi."
+      ],
+      "bonne": 2,
+      "explication": "« Ogni mese organizzano una cena internazionale: ognuno porta un piatto del suo paese ».",
+      "niveau": 1
+     },
+     {
+      "type": "inference",
+      "q": "Che cosa è cambiato nell'opinione di Camille sull'Europa?",
+      "choix": [
+       "Prima la trovava semplice, ora complicata.",
+       "Prima non parlava di Europa, ora sì.",
+       "Non è cambiato niente.",
+       "Prima la trovava lontana, ora la vede vicina e concreta."
+      ],
+      "bonne": 3,
+      "explication": "« Prima l'Europa mi sembrava lontana e complicata. Adesso so che... »",
+      "niveau": 2
+     }
+    ]
+   }
+  ]
+ }
+}
