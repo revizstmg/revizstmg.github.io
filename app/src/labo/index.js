@@ -5,7 +5,7 @@
 // Le Labo « léger » automatique de chaque chapitre est dans auto.js ; docs/LABO.md décrit tout.
 import { ENTREES } from './registre/index.js'
 
-// Les huit modules du moteur. `module` = nom déclaré dans `modules` d'une entrée, `id` = dernier segment de l'adresse.
+// Les neuf modules du moteur (le dernier, « lecture », sert aux Labos de compréhension écrite des langues). `module` = nom déclaré dans `modules` d'une entrée, `id` = dernier segment de l'adresse.
 export const ONGLETS = [
   { id: 'escalier', module: 'escalier', titre: 'Escalier', icone: '📊' },
   { id: 'flashcards', module: 'flashcards', titre: 'Flashcards', icone: '🃏' },
@@ -15,6 +15,7 @@ export const ONGLETS = [
   { id: 'classer', module: 'classer', titre: 'Classer', icone: '🗂️' },
   { id: 'cas', module: 'cas', titre: 'Cas', icone: '📋' },
   { id: 'calcul', module: 'calcul', titre: 'Calcul guidé', icone: '🧮' },
+  { id: 'lecture', module: 'lecture', titre: 'Lecture', icone: '📖' },
 ]
 export const MODULES = ONGLETS.map((o) => o.module)
 // Une demi-phrase par module, pour le parcours du chapitre.
@@ -27,6 +28,7 @@ export const PHRASES = {
   plusMoins: 'Ajoute ou retire, comme dans la formule.',
   cas: 'Une situation, étape par étape.',
   calcul: 'Calcule avec des chiffres neufs.',
+  lecture: 'Choisis ton niveau, lis, réponds.',
 }
 // Deux onglets propres au moteur (aucun Labo ne les déclare) : l'entrée « Parcours » et la banque « À revoir ».
 export const ONGLET_PARCOURS = { id: 'parcours', module: 'parcours', titre: 'Parcours', icone: '🧭' }
@@ -42,11 +44,18 @@ const laboDeTest = (id) => (typeof location !== 'undefined' && ['localhost', '12
 export const getLabo = (id) => LABOS[id] || laboDeTest(id) || null
 export const lesLabos = () => Object.values(LABOS)
 
+// Labos de compréhension écrite (module « lecture ») : ceux du registre, plus (localhost, tests) ceux que la page déclare.
+const estLecture = (l) => Array.isArray(l?.modules) && l.modules.includes('lecture')
+const lecturesDeTest = () => (typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) ? Object.values(globalThis.__LABOS_TEST__ || {}).filter(estLecture) : [])
+export const labosLecture = () => [...lesLabos().filter(estLecture), ...lecturesDeTest().filter((t) => !LABOS[t.id])]
+// Thèmes où un Labo est proposé : son thème principal, plus `themes` (les langues ont un thème en Terminale et un en Première).
+const desThemes = (l) => [l.theme, ...(l.themes || [])].filter(Boolean)
+
 // Les Labos riches proposés par une page de thème (onglet Outils).
-export const labosDuTheme = (themeId) => lesLabos().filter((l) => l.theme === themeId)
+export const labosDuTheme = (themeId) => [...lesLabos(), ...lecturesDeTest().filter((t) => !LABOS[t.id])].filter((l) => desThemes(l).includes(themeId))
 
 // Le Labo riche d'un chapitre (section d'un thème), ou null.
-export const laboDuChapitre = (themeId, idx) => lesLabos().find((l) => l.theme === themeId && l.sections.includes(Number(idx))) || null
+export const laboDuChapitre = (themeId, idx) => [...lesLabos(), ...lecturesDeTest().filter((t) => !LABOS[t.id])].find((l) => desThemes(l).includes(themeId) && l.sections.includes(Number(idx))) || null
 
 export { chapitreProgrammeDe } from '../data/chapitresProgramme/index.js'
 
@@ -62,6 +71,7 @@ export const ongletsDeclares = (labo) => (labo.modules || []).map((m) => ONGLETS
 export function aContenu(module, donnees, entreprise) {
   if (module === 'escalier') return Array.isArray(entreprise?.escalier) && entreprise.escalier.length > 0
   if (module === 'calcul') return Array.isArray(entreprise?.lignes) && entreprise.lignes.length > 0
+  if (module === 'lecture') return ['A2', 'B1', 'B2'].some((n) => Array.isArray(donnees?.niveaux?.[n]) && donnees.niveaux[n].length > 0)
   const liste = donnees?.[module]
   return Array.isArray(liste) && liste.length > 0
 }
@@ -71,7 +81,7 @@ export function ongletsDisponibles(labo, donnees, entreprise) {
   return ongletsDeclares(labo).filter((o) => (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise)))
 }
 
-// Onglet ouvert par /labo/:id : le parcours du chapitre.
-export const ongletParDefaut = () => ONGLET_PARCOURS.id
+// Onglet ouvert par /labo/:id : le parcours du chapitre ; la compréhension écrite s'ouvre directement sur le choix du niveau.
+export const ongletParDefaut = (labo) => (estLecture(labo) && labo.modules.length === 1 ? 'lecture' : ONGLET_PARCOURS.id)
 // Premier module déclaré (premier exercice du Labo).
 export const premierOnglet = (labo) => ongletsDeclares(labo)[0]?.id || 'qcm'

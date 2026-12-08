@@ -302,9 +302,9 @@ describe('Labo : registre', () => {
     expect(adresseCours(l, l.cours[0].idx)).toBe('/subject/gestion-finance/theme/gf-t2/chapter/8')
     expect(l.cours.map((c) => c.idx)).toEqual([8, 10, 18])
   })
-  it('chaque Labo qui nomme un générateur en a un, et le moteur connaît huit onglets', () => {
+  it('chaque Labo qui nomme un générateur en a un, et le moteur connaît huit onglets d’exercices et la lecture', () => {
     for (const l of Object.values(LABOS)) if (l.generateur) expect(GENERATEURS[l.generateur]).toBeTruthy()
-    expect(ONGLETS.map((o) => o.id)).toEqual(['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul'])
+    expect(ONGLETS.map((o) => o.id)).toEqual(['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul', 'lecture'])
     // Le Labo SIG/CAF déclare ses huit modules, dans l'ordre des onglets
     expect(getLabo('gf-sig-caf').modules).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'])
   })

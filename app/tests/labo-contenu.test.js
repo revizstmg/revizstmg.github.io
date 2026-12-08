@@ -27,14 +27,16 @@ describe('registre des Labos : un fichier par matière', () => {
     expect(Object.keys(GENERATEURS_PAR_MATIERE).sort()).toEqual(Object.keys(PAR_MATIERE).sort())
   })
   it('seul Gestion-Finance a des Labos riches pour l’instant (un par chapitre du programme), et aucun Labo de test n’est en production', () => {
-    expect(ENTREES.every((e) => e.matiere === 'gestion-finance')).toBe(true)
-    expect(ENTREES).toHaveLength(11)
+    // Les Labos de compréhension écrite des langues (module « lecture ») ont leur propre validation : tests/labo-lecture.test.js.
+    const riches = ENTREES.filter((e) => !e.modules.includes('lecture'))
+    expect(riches.every((e) => e.matiere === 'gestion-finance')).toBe(true)
+    expect(riches).toHaveLength(11)
     expect(getLabo(ENTREE_TEST.id)).toBeNull()
   })
 })
 
 describe('Labos riches de production : qualité du contenu', () => {
-  for (const entree of ENTREES) {
+  for (const entree of ENTREES.filter((e) => !e.modules.includes('lecture'))) {
     it(`${entree.id} : conforme (QCM à une seule bonne réponse, indices, sections, doublons, minimums)`, async () => {
       const donnees = (await entree.donnees()).default
       const pb = validerLabo(entree, donnees, { theme: ALL_CHAPTERS[entree.theme], generateurs: GENERATEURS })
@@ -114,9 +116,9 @@ describe('Labo de test (fixture) : sert de modèle et de banc d’essai du valid
 })
 
 describe('moteur : onglets pilotés par les données', () => {
-  it('les huit modules ont un onglet ; l’onglet par défaut est le parcours, le premier exercice le premier module déclaré', () => {
-    expect(MODULES).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'])
-    expect(new Set(ONGLETS.map((o) => o.id)).size).toBe(8)
+  it('les neuf modules (huit exercices de chapitre + la lecture des langues) ont un onglet ; l’onglet par défaut est le parcours, le premier exercice le premier module déclaré', () => {
+    expect(MODULES).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul', 'lecture'])
+    expect(new Set(ONGLETS.map((o) => o.id)).size).toBe(9)
     expect(premierOnglet(getLabo('gf-sig-caf'))).toBe('escalier')
     expect(premierOnglet({ modules: ['qcm', 'cas'] })).toBe('qcm')
     expect(ongletParDefaut(getLabo('gf-sig-caf'))).toBe('parcours')

@@ -3,7 +3,8 @@
 import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { ONGLETS, PHRASES, adresseLabo } from '../index.js'
-import { etapeARejouer, jauge, nomDuModule, prochaineEtape } from '../progression.js'
+import { MIN_TEXTES_MAITRISE } from '../lecture.js'
+import { etapeARejouer, jauge, nomDuModule, prochaineEtape, niveauLecture, reussisDuNiveau } from '../progression.js'
 
 const ICONE = Object.fromEntries(ONGLETS.map((o) => [o.module, o.icone]))
 const ONGLET = Object.fromEntries(ONGLETS.map((o) => [o.module, o.id]))
@@ -16,6 +17,7 @@ function resume(module, r) {
   if (module === 'vraiFaux' && Array.isArray(r.ids)) return `phrase ${Number(r.i) + 1}/${r.ids.length}`
   if (module === 'classer') return `exercice ${Number(r.courant) + 1}`
   if (module === 'cas') return `cas ${Number(r.courant) + 1}`
+  if (module === 'lecture' && Array.isArray(r.plan)) return `question ${Number(r.i) + 1}/${r.plan.length}`
   return null
 }
 
@@ -47,6 +49,7 @@ export default function Parcours() {
         {etapes.map((e) => {
           const enCours = resume(e.module, reprise.lire(e.module))
           const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? `Meilleur : ${e.meilleur} %` : null
+          const niveauLec = e.module === 'lecture' ? niveauLecture(progression, labo.id) : null
           const etat = e.etat === 'maitrise' && SANS_SCORE.includes(e.module) ? '✓ Fait' : LIBELLE_ETAT[e.etat]
           return (
             <li key={e.module}>
@@ -54,7 +57,7 @@ export default function Parcours() {
                 <span className="labo-etape-icone" aria-hidden>{ICONE[e.module]}</span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold leading-snug">{nomDuModule(e.module)}</span>
-                  <span className="block text-sm labo-doux">{PHRASES[e.module]}</span>
+                  <span className="block text-sm labo-doux" data-parcours-phrase>{e.module === 'lecture' && niveauLec ? `Niveau ${niveauLec} · ${reussisDuNiveau(progression, labo.id, niveauLec)} sur ${MIN_TEXTES_MAITRISE} textes réussis` : PHRASES[e.module]}</span>
                 </span>
                 <span className="labo-etape-etat">
                   <span className={e.etat === 'maitrise' ? 'labo-ok' : 'font-semibold'}>{etat}</span>

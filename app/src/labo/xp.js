@@ -33,6 +33,7 @@ export const BADGES = [
 export const BADGES_PLUS = [
   { id: 'classer-parfait', module: 'classer', nom: 'Tout bien rangé', quoi: 'Ranger tous les éléments d’un exercice dans la bonne catégorie, du premier coup.' },
   { id: 'cas-parfait', module: 'cas', nom: 'Cas résolu', quoi: 'Réussir toutes les étapes d’un cas, du premier coup.' },
+  { id: 'lecture-parfaite', module: 'lecture', nom: 'Texte sans faute', quoi: 'Répondre juste à toutes les questions d’un texte.' },
 ]
 export const TOUS_LES_BADGES = [...BADGES, ...BADGES_PLUS]
 // Badges proposés par un Labo : ceux de ses modules affichés.

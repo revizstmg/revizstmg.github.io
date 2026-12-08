@@ -115,3 +115,89 @@ export function validerLabo(entree, donnees, { theme, generateurs = {} } = {}) {
   }
   return pb
 }
+
+// ---------- Compréhension écrite (langues) : schéma `niveaux`, voir docs/LABO.md ----------
+
+export const LONGUEURS_LECTURE = { A2: [120, 200], B1: [200, 320], B2: [320, 450] }
+export const TEXTES_PAR_NIVEAU = 6
+const sansMarques = (t) => String(t ?? '').normalize('NFC').replace(/[ً-ٰٟـ]/g, '').replace(/\s+/g, ' ').trim().toLowerCase()
+
+// Renvoie la liste des problèmes d'un fichier de contenu data/lng-<l>-lecture.json (vide = conforme).
+// `minTextes` : textes par niveau (6 par défaut). `id` : identifiant attendu (lng-<l>-lecture).
+export function validerLecture(donnees, { id, minTextes = TEXTES_PAR_NIVEAU } = {}) {
+  const pb = []
+  const e = donnees?.id || id || 'lecture'
+  if (!donnees || typeof donnees !== 'object') return [`${e} : contenu absent`]
+  if (id && donnees.id !== id) pb.push(`${e} : le champ « id » du JSON doit être « ${id} »`)
+  if (!['en', 'es', 'de', 'it', 'ar'].includes(donnees.langue)) pb.push(`${e} : « langue » doit valoir en, es, de, it ou ar`)
+  if (id && id.startsWith('lng-') && donnees.langue && id !== `lng-${donnees.langue}-lecture`) pb.push(`${e} : l’identifiant doit être lng-${donnees.langue}-lecture`)
+  if (donnees.dir !== (donnees.langue === 'ar' ? 'rtl' : 'ltr')) pb.push(`${e} : « dir » doit valoir ${donnees.langue === 'ar' ? 'rtl' : 'ltr'}`)
+  if (/[—–]/.test(JSON.stringify(donnees))) pb.push(`${e} : tiret long (— ou –) dans le contenu`)
+  const niv = donnees.niveaux
+  if (!niv || typeof niv !== 'object' || JSON.stringify(Object.keys(niv).sort()) !== JSON.stringify(['A2', 'B1', 'B2'])) { pb.push(`${e} : « niveaux » doit avoir exactement A2, B1 et B2`); return pb }
+  const idsTextes = new Set()
+  for (const n of ['A2', 'B1', 'B2']) {
+    const liste = niv[n]
+    if (!Array.isArray(liste) || liste.length < minTextes) { pb.push(`${e} ${n} : ${Array.isArray(liste) ? liste.length : 0} texte(s), minimum ${minTextes}`); if (!Array.isArray(liste)) continue }
+    for (const t of liste) {
+      const tid = `${e} ${n} ${t?.id ?? '?'}`
+      if (!texte(t?.id) || idsTextes.has(t.id)) pb.push(`${tid} : identifiant de texte manquant ou répété`)
+      idsTextes.add(t?.id)
+      if (!texte(t?.titre)) pb.push(`${tid} : titre manquant`)
+      if (!texte(t?.axe)) pb.push(`${tid} : axe culturel manquant`)
+      const paras = t?.texte
+      if (!Array.isArray(paras) || !paras.length || !paras.every((p) => texte(p))) { pb.push(`${tid} : « texte » doit être un tableau de paragraphes non vides`); continue }
+      const mots = paras.join(' ').split(/\s+/).filter(Boolean).length
+      const [min, max] = LONGUEURS_LECTURE[n]
+      if (mots < min || mots > max) pb.push(`${tid} : ${mots} mots, attendu de ${min} à ${max}`)
+      const plat = sansMarques(paras.join(' '))
+      // Glossaire : 3 à 6 mots (facultatif en B2).
+      const g = t.glossaire
+      if (g === undefined && n !== 'B2') pb.push(`${tid} : glossaire manquant (3 à 6 mots)`)
+      if (g !== undefined) {
+        if (!Array.isArray(g) || g.length > 6 || (g.length < 3 && n !== 'B2') || g.some((x) => !texte(x?.mot) || !texte(x?.sens))) pb.push(`${tid} : glossaire invalide (3 à 6 entrées { mot, sens })`)
+        else if (new Set(g.map((x) => cle(x.mot))).size !== g.length) pb.push(`${tid} : glossaire, mot en double`)
+      }
+      const qs = t.questions
+      if (!Array.isArray(qs) || qs.length < 6 || qs.length > 8) { pb.push(`${tid} : ${Array.isArray(qs) ? qs.length : 0} question(s), attendu de 6 à 8`); continue }
+      qs.forEach((q, i) => {
+        const qid = `${tid} Q${i + 1}`
+        const choix = () => {
+          if (!Array.isArray(q.choix) || q.choix.length < 3 || q.choix.length > 5 || !q.choix.every((c) => texte(c))) return pb.push(`${qid} : 3 à 5 choix non vides`)
+          if (new Set(q.choix.map(cle)).size !== q.choix.length) pb.push(`${qid} : choix en double`)
+          if (!entier(q.bonne, 0, q.choix.length)) pb.push(`${qid} : « bonne » doit être l’indice de la seule bonne réponse`)
+          if (q.retours !== undefined && (!Array.isArray(q.retours) || q.retours.length !== q.choix.length || !q.retours.every((r) => r === null || typeof r === 'string'))) pb.push(`${qid} : « retours » doit avoir une entrée par choix`)
+        }
+        if (q?.niveau !== undefined && !entier(q.niveau, 1, 4)) pb.push(`${qid} : « niveau » doit valoir 1, 2 ou 3`)
+        if (q?.passage !== undefined && !plat.includes(sansMarques(q.passage))) pb.push(`${qid} : « passage » absent du texte`)
+        switch (q?.type) {
+          case 'qcm': case 'inference':
+            if (!texte(q.q, 4)) pb.push(`${qid} : question vide`)
+            choix()
+            if (!texte(q.explication, 10)) pb.push(`${qid} : explication vide ou trop courte`)
+            break
+          case 'vocab':
+            if (!texte(q.mot) || !texte(q.q, 4)) pb.push(`${qid} : « mot » ou question vide`)
+            else if (!plat.includes(sansMarques(q.mot))) pb.push(`${qid} : le mot « ${q.mot} » n’est pas dans le texte`)
+            choix()
+            if (!texte(q.explication, 10)) pb.push(`${qid} : explication vide ou trop courte`)
+            break
+          case 'vf':
+            if (!texte(q.affirmation, 4)) pb.push(`${qid} : affirmation vide`)
+            if (typeof q.vrai !== 'boolean') pb.push(`${qid} : « vrai » doit être true ou false`)
+            if (!texte(q.justification, 8)) pb.push(`${qid} : justification vide ou trop courte`)
+            else if (!paras.some((p) => p.includes(q.justification.trim())) && !plat.includes(sansMarques(q.justification))) pb.push(`${qid} : la justification n’est pas copiée mot pour mot dans le texte`)
+            if (!texte(q.explication, 10)) pb.push(`${qid} : explication vide ou trop courte`)
+            break
+          case 'ordre':
+            if (!texte(q.q, 4)) pb.push(`${qid} : consigne vide`)
+            if (!Array.isArray(q.elements) || q.elements.length < 3 || q.elements.length > 6 || !q.elements.every((x) => texte(x)) || new Set(q.elements.map(cle)).size !== q.elements.length) pb.push(`${qid} : « elements » doit lister de 3 à 6 éléments distincts, dans l’ordre juste`)
+            break
+          default:
+            pb.push(`${qid} : type « ${q?.type} » inconnu (qcm, vf, vocab, inference, ordre)`)
+        }
+      })
+    }
+  }
+  return pb
+}
