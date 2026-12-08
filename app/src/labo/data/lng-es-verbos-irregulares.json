@@ -1,0 +1,627 @@
+{
+ "id": "lng-es-verbos-irregulares",
+ "titre": "verbes irréguliers et à diphtongue",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Présent de querer (yo, tú, nosotros) ?",
+   "verso": "quiero, quieres, queremos (e → ie, sauf nosotros et vosotros)"
+  },
+  {
+   "id": "f2",
+   "recto": "Présent de pensar (yo, nosotros) ?",
+   "verso": "pienso, pensamos"
+  },
+  {
+   "id": "f3",
+   "recto": "Présent de empezar (yo, ellos) ?",
+   "verso": "empiezo, empiezan"
+  },
+  {
+   "id": "f4",
+   "recto": "Présent de preferir (yo, nosotros) ?",
+   "verso": "prefiero, preferimos"
+  },
+  {
+   "id": "f5",
+   "recto": "Présent de poder (yo, nosotros) ?",
+   "verso": "puedo, podemos (o → ue)"
+  },
+  {
+   "id": "f6",
+   "recto": "Présent de volver (tú, ellos) ?",
+   "verso": "vuelves, vuelven"
+  },
+  {
+   "id": "f7",
+   "recto": "Présent de dormir (yo, nosotros) ?",
+   "verso": "duermo, dormimos"
+  },
+  {
+   "id": "f8",
+   "recto": "Présent de jugar (yo, nosotros) ?",
+   "verso": "juego, jugamos (u → ue)"
+  },
+  {
+   "id": "f9",
+   "recto": "Présent de pedir (yo, nosotros) ?",
+   "verso": "pido, pedimos (e → i)"
+  },
+  {
+   "id": "f10",
+   "recto": "Présent de repetir (él, nosotros) ?",
+   "verso": "repite, repetimos"
+  },
+  {
+   "id": "f11",
+   "recto": "Présent de tener et venir (yo) ?",
+   "verso": "tengo, vengo (et tú tienes, vienes)"
+  },
+  {
+   "id": "f12",
+   "recto": "Présent de hacer, poner, salir (yo) ?",
+   "verso": "hago, pongo, salgo"
+  },
+  {
+   "id": "f13",
+   "recto": "Présent de decir (yo, tú) ?",
+   "verso": "digo, dices"
+  },
+  {
+   "id": "f14",
+   "recto": "Présent de conocer, traducir (yo) ?",
+   "verso": "conozco, traduzco (-zco)"
+  },
+  {
+   "id": "f15",
+   "recto": "Présent de saber, dar, ver (yo) ?",
+   "verso": "sé, doy, veo"
+  },
+  {
+   "id": "f16",
+   "recto": "Présent de ir (yo, tú, nosotros) ?",
+   "verso": "voy, vas, vamos"
+  },
+  {
+   "id": "f17",
+   "recto": "Présent de oír (yo, ellos) ?",
+   "verso": "oigo, oyen"
+  },
+  {
+   "id": "f18",
+   "recto": "Quelle est la règle des « botas » ?",
+   "verso": "Dans les verbes à diphtongue, nosotros et vosotros ne changent pas : quiero, quieres, quiere, queremos, queréis, quieren."
+  },
+  {
+   "id": "f19",
+   "recto": "Présent de seguir (yo) ?",
+   "verso": "sigo (e → i, gu → g)"
+  },
+  {
+   "id": "f20",
+   "recto": "Présent de costar, encontrar (él) ?",
+   "verso": "cuesta, encuentra"
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "¿Cuál es el presente de « querer » (yo)?",
+   "choix": [
+    "quero",
+    "quiero",
+    "quierio",
+    "querro"
+   ],
+   "bonne": 1,
+   "indice": "Pense à la règle : e → ie.",
+   "explication": "Quiero, quieres, quiere.",
+   "notion": "Diptongación",
+   "retours": [
+    "Non : le radical diphtongue en ie.",
+    "",
+    "Non : forme inexistante.",
+    "Non : forme inexistante."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "¿Cuál es el presente de « poder » (nosotros)?",
+   "choix": [
+    "puedemos",
+    "podemos",
+    "podimos",
+    "puedamos"
+   ],
+   "bonne": 1,
+   "indice": "Nosotros ne diphtongue pas.",
+   "explication": "Puedo, puedes, puede, podemos.",
+   "notion": "Diptongación",
+   "retours": [
+    "Non : pas de diphtongue pour nosotros.",
+    "",
+    "Non : la terminaison est -emos.",
+    "Non : c’est un faux subjonctif."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « Yo _____ a las siete. » (empezar)",
+   "choix": [
+    "empezo",
+    "empiezo",
+    "empeso",
+    "empiezas"
+   ],
+   "bonne": 1,
+   "indice": "Pense à la règle : e → ie.",
+   "explication": "Empiezo : yo.",
+   "notion": "Diptongación",
+   "retours": [
+    "Non : le radical doit diphtonguer.",
+    "",
+    "Non : forme inexistante.",
+    "Non : c’est la forme de tú."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "Completa : « Nosotros _____ a casa a las diez. » (volver)",
+   "choix": [
+    "vuelvemos",
+    "volvamos",
+    "volveremos",
+    "volvemos"
+   ],
+   "bonne": 3,
+   "indice": "Pas de diphtongue.",
+   "explication": "Volvemos : nosotros.",
+   "notion": "Diptongación",
+   "retours": [
+    "Non : nosotros ne diphtongue pas.",
+    "Non : c’est le subjonctif.",
+    "Non : c’est le futur.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "¿Cuál es el presente de « tener » (yo)?",
+   "choix": [
+    "tieno",
+    "teno",
+    "tengo",
+    "tiengo"
+   ],
+   "bonne": 2,
+   "indice": "1re personne irrégulière.",
+   "explication": "Tengo, tienes, tiene.",
+   "notion": "Irregulares en -go",
+   "retours": [
+    "Non : yo a un radical irrégulier -g.",
+    "Non : forme inexistante.",
+    "",
+    "Non : on garde teng- sans diphtongue ici."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "¿Cuál es el presente de « hacer » (yo)?",
+   "choix": [
+    "hazo",
+    "hace",
+    "hacio",
+    "hago"
+   ],
+   "bonne": 3,
+   "indice": "1re personne irrégulière.",
+   "explication": "Hago, haces, hace.",
+   "notion": "Irregulares en -go",
+   "retours": [
+    "Non : forme inexistante.",
+    "Non : c’est la 3e personne.",
+    "Non : forme inexistante.",
+    ""
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "¿Cuál es el presente de « conocer » (yo)?",
+   "choix": [
+    "conoco",
+    "conozo",
+    "conozco",
+    "conoso"
+   ],
+   "bonne": 2,
+   "indice": "Verbes en -cer ou -cir.",
+   "explication": "Conozco, conoces.",
+   "notion": "Irregulares en -zco",
+   "retours": [
+    "Non : forme inexistante.",
+    "Non : forme inexistante.",
+    "",
+    "Non : forme inexistante."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "Completa : « Mis hermanos _____ fútbol los domingos. » (jugar)",
+   "choix": [
+    "juegan",
+    "jugan",
+    "jueguan",
+    "jugamos"
+   ],
+   "bonne": 0,
+   "indice": "Pense à la règle : u → ue.",
+   "explication": "Juego, juegas, juega, jugamos, jugáis, juegan.",
+   "notion": "Jugar",
+   "retours": [
+    "",
+    "Non : u doit diphtonguer en ue.",
+    "Non : forme inexistante.",
+    "Non : c’est « nosotros »."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "Completa : « Yo _____ un café, por favor. » (pedir)",
+   "choix": [
+    "pido",
+    "pedo",
+    "pideo",
+    "pedio"
+   ],
+   "bonne": 0,
+   "indice": "Pense à la règle : e → i.",
+   "explication": "Pido, pides, pide, pedimos.",
+   "notion": "Cambio e-i",
+   "retours": [
+    "",
+    "Non : le radical doit changer e → i.",
+    "Non : forme inexistante.",
+    "Non : forme inexistante."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "¿Cuál es el presente de « decir » (yo)?",
+   "choix": [
+    "digo",
+    "dico",
+    "dezco",
+    "diceo"
+   ],
+   "bonne": 0,
+   "indice": "1re personne irrégulière.",
+   "explication": "Digo, dices, dice.",
+   "notion": "Irregulares",
+   "retours": [
+    "",
+    "Non : le radical est « dig- ».",
+    "Non : forme inexistante.",
+    "Non : forme inexistante."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "¿Cuál es el presente de « ir » (nosotros)?",
+   "choix": [
+    "vamos",
+    "imos",
+    "vayamos",
+    "iremos"
+   ],
+   "bonne": 0,
+   "indice": "Verbe très irrégulier.",
+   "explication": "Voy, vas, va, vamos, vais, van.",
+   "notion": "Ir",
+   "retours": [
+    "",
+    "Non : forme inexistante.",
+    "Non : c’est le subjonctif.",
+    "Non : c’est le futur."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « Ellos _____ hacer los deberes. » (preferir)",
+   "choix": [
+    "preferen",
+    "prefieran",
+    "prefieren",
+    "prefieron"
+   ],
+   "bonne": 2,
+   "indice": "Pense à la règle : e → ie.",
+   "explication": "Prefiero, prefieres, prefiere.",
+   "notion": "Diptongación",
+   "retours": [
+    "Non : le radical diphtongue en ie.",
+    "Non : c’est le subjonctif.",
+    "",
+    "Non : forme inexistante."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "¿Cuál es el presente de « saber » (yo)?",
+   "choix": [
+    "sabo",
+    "sepo",
+    "sepa",
+    "sé"
+   ],
+   "bonne": 3,
+   "indice": "Une seule syllabe.",
+   "explication": "Sé, sabes, sabe.",
+   "notion": "Irregulares",
+   "retours": [
+    "Non : forme inexistante.",
+    "Non : forme inexistante.",
+    "Non : c’est le subjonctif.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "Completa : « Esta camisa _____ treinta euros. » (costar)",
+   "choix": [
+    "costa",
+    "costo",
+    "cuesta",
+    "cuesto"
+   ],
+   "bonne": 2,
+   "indice": "Pense à la règle : o → ue.",
+   "explication": "Cuesta, cuestan.",
+   "notion": "Diptongación",
+   "retours": [
+    "Non : le radical doit diphtonguer en ue.",
+    "Non : c’est la 1re personne.",
+    "",
+    "Non : la terminaison doit être -a pour él."
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Quiero » est le présent de querer (yo).",
+   "vrai": true,
+   "explication": "Oui : e → ie."
+  },
+  {
+   "id": "v2",
+   "texte": "« Quermos » est le présent de querer (nosotros).",
+   "vrai": false,
+   "explication": "Non : queremos (pas de diphtongue)."
+  },
+  {
+   "id": "v3",
+   "texte": "« Tengo » est la forme de yo de tener.",
+   "vrai": true,
+   "explication": "Oui : radical teng-."
+  },
+  {
+   "id": "v4",
+   "texte": "« Hazo » est le présent de hacer (yo).",
+   "vrai": false,
+   "explication": "Non : hago."
+  },
+  {
+   "id": "v5",
+   "texte": "« Puedo » vient de poder.",
+   "vrai": true,
+   "explication": "Oui : o → ue."
+  },
+  {
+   "id": "v6",
+   "texte": "« Duermemos » est le présent de dormir (nosotros).",
+   "vrai": false,
+   "explication": "Non : dormimos, sans diphtongue."
+  },
+  {
+   "id": "v7",
+   "texte": "« Pido » vient de pedir.",
+   "vrai": true,
+   "explication": "Oui : e → i."
+  },
+  {
+   "id": "v8",
+   "texte": "« Juegamos » est le présent de jugar (nosotros).",
+   "vrai": false,
+   "explication": "Non : jugamos."
+  },
+  {
+   "id": "v9",
+   "texte": "« Conozco » vient de conocer.",
+   "vrai": true,
+   "explication": "Oui : -zco."
+  },
+  {
+   "id": "v10",
+   "texte": "« Salgo » est la forme de yo de salir.",
+   "vrai": true,
+   "explication": "Oui : yo en -go."
+  },
+  {
+   "id": "v11",
+   "texte": "« Tiengo » est la forme de yo de tener.",
+   "vrai": false,
+   "explication": "Non : tengo, sans diphtongue."
+  },
+  {
+   "id": "v12",
+   "texte": "« Digo » est le présent de decir (yo).",
+   "vrai": true,
+   "explication": "Oui : dig-."
+  },
+  {
+   "id": "v13",
+   "texte": "« Cuestas » est le présent de costar (él).",
+   "vrai": false,
+   "explication": "Non : cuesta (il, elle) ; cuestas serait « tú »."
+  },
+  {
+   "id": "v14",
+   "texte": "« Prefieren » est le présent de preferir (ellos).",
+   "vrai": true,
+   "explication": "Oui : e → ie."
+  },
+  {
+   "id": "v15",
+   "texte": "« Empiezamos » est correct pour nosotros.",
+   "vrai": false,
+   "explication": "Non : empezamos."
+  },
+  {
+   "id": "v16",
+   "texte": "« Oigo » est le présent de oír (yo).",
+   "vrai": true,
+   "explication": "Oui : oigo."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Quel type d’irrégularité ?",
+   "consigne": "Range chaque verbe (présent, yo).",
+   "categories": [
+    {
+     "id": "ie",
+     "libelle": "e → ie"
+    },
+    {
+     "id": "ue",
+     "libelle": "o → ue"
+    },
+    {
+     "id": "go",
+     "libelle": "yo en -go"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "pienso",
+     "categorie": "ie"
+    },
+    {
+     "id": "e2",
+     "texte": "quiero",
+     "categorie": "ie"
+    },
+    {
+     "id": "e3",
+     "texte": "empiezo",
+     "categorie": "ie"
+    },
+    {
+     "id": "e4",
+     "texte": "puedo",
+     "categorie": "ue"
+    },
+    {
+     "id": "e5",
+     "texte": "vuelvo",
+     "categorie": "ue"
+    },
+    {
+     "id": "e6",
+     "texte": "duermo",
+     "categorie": "ue"
+    },
+    {
+     "id": "e7",
+     "texte": "tengo",
+     "categorie": "go"
+    },
+    {
+     "id": "e8",
+     "texte": "hago",
+     "categorie": "go"
+    },
+    {
+     "id": "e9",
+     "texte": "salgo",
+     "categorie": "go"
+    }
+   ],
+   "explication": "On reconnaît le changement de voyelle ou la forme en -go."
+  },
+  {
+   "id": "c2",
+   "titre": "Diphtongue ou non ?",
+   "consigne": "Range chaque forme : y a-t-il une diphtongue ?",
+   "categories": [
+    {
+     "id": "d",
+     "libelle": "Avec diphtongue"
+    },
+    {
+     "id": "n",
+     "libelle": "Sans diphtongue"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "quieres",
+     "categorie": "d"
+    },
+    {
+     "id": "e2",
+     "texte": "pueden",
+     "categorie": "d"
+    },
+    {
+     "id": "e3",
+     "texte": "pensamos",
+     "categorie": "n"
+    },
+    {
+     "id": "e4",
+     "texte": "volvemos",
+     "categorie": "n"
+    },
+    {
+     "id": "e5",
+     "texte": "duerme",
+     "categorie": "d"
+    },
+    {
+     "id": "e6",
+     "texte": "dormimos",
+     "categorie": "n"
+    },
+    {
+     "id": "e7",
+     "texte": "cierran",
+     "categorie": "d"
+    },
+    {
+     "id": "e8",
+     "texte": "cerramos",
+     "categorie": "n"
+    }
+   ],
+   "explication": "Les formes nosotros et vosotros gardent la voyelle de l’infinitif."
+  }
+ ]
+}
