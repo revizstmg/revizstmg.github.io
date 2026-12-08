@@ -7,6 +7,7 @@ import { nbCasesSignes, signeLisible } from './corriger.js'
 import Courbe from './Courbe.jsx'
 
 const NOMS_CLAVIER = { '[': 'crochet ouvrant', ']': 'crochet fermant', ';': 'point-virgule', '−∞': 'moins l’infini', '+∞': 'plus l’infini', '∪': 'réunion', '−': 'signe moins', ',': 'virgule' }
+const EXEMPLE_INTERVALLE = ['ex : ]−∞ ; 2]', '∪ [5 ; +∞['].join(' ')
 export const CLAVIERS = {
   nombre: ['−', ','],
   intervalle: ['[', ']', ' ; ', '−∞', '+∞', '∪', '−'],
@@ -50,7 +51,7 @@ function SaisieTexte({ q, valeur, onChange, disabled }) {
   return <Champ label={q.label || 'Réponse :'} valeur={valeur} onChange={onChange} placeholder={q.placeholder || 'ta réponse'} disabled={disabled} />
 }
 function SaisieIntervalle({ q, valeur, onChange, disabled }) {
-  return <Champ label={q.label || 'S ='} valeur={valeur} onChange={onChange} clavier={CLAVIERS.intervalle} placeholder="ex : ]−∞ ; 2] ∪ [5 ; +∞[" disabled={disabled} />
+  return <Champ label={q.label || 'S ='} valeur={valeur} onChange={onChange} clavier={CLAVIERS.intervalle} placeholder={EXEMPLE_INTERVALLE} disabled={disabled} />
 }
 
 // Tableau de signes : on touche une case pour choisir +, −, 0 ou ‖ (barre double). Valeurs de x en tête.
