@@ -1,0 +1,709 @@
+{
+ "id": "lng-en-business",
+ "titre": "business vocabulary",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "turnover",
+   "verso": "le chiffre d’affaires (aussi : sales, revenue)",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "profit",
+   "verso": "le bénéfice (profit) ; loss = la perte",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "a shareholder",
+   "verso": "un actionnaire (share = une action)",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "a supplier",
+   "verso": "un fournisseur ; a customer ou client = un client",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "a competitor",
+   "verso": "un concurrent ; competition = la concurrence",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "market share",
+   "verso": "la part de marché",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "a brand",
+   "verso": "une marque (brand image = l’image de marque)",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "a workforce",
+   "verso": "le personnel, la main-d’œuvre de l’entreprise",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "headquarters",
+   "verso": "le siège social (head office)",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "a subsidiary",
+   "verso": "une filiale d’un grand groupe",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "to launch a product",
+   "verso": "lancer un produit sur le marché",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "a merger",
+   "verso": "une fusion de deux entreprises ; a takeover = un rachat",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "a retailer",
+   "verso": "un détaillant (wholesaler = un grossiste)",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "overheads",
+   "verso": "les frais généraux (loyer, électricité…)",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "a start-up",
+   "verso": "une jeune entreprise innovante",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "to go bankrupt",
+   "verso": "faire faillite",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "a trade fair",
+   "verso": "un salon professionnel",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "an invoice",
+   "verso": "une facture ; a receipt = un reçu, un ticket de caisse",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "to deliver",
+   "verso": "livrer (delivery = la livraison)",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "a budget",
+   "verso": "un budget (to be on budget = respecter le budget)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "A company sells more than last year. Which figure is rising?",
+   "choix": [
+    "a loss",
+    "turnover",
+    "a merger",
+    "overheads"
+   ],
+   "bonne": 1,
+   "indice": "Pense au total des ventes.",
+   "explication": "Turnover (ou sales) mesure les ventes d’une période.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Une perte, c’est quand les coûts dépassent les recettes.",
+    "",
+    "Une fusion est un rapprochement d’entreprises, pas un chiffre.",
+    "Overheads désigne les frais généraux, pas les ventes."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "Who owns shares in a company?",
+   "choix": [
+    "A retailer in town",
+    "A shareholder",
+    "A competitor firm",
+    "A supplier of goods"
+   ],
+   "bonne": 1,
+   "indice": "Share = action.",
+   "explication": "A shareholder détient des actions de la société.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Un détaillant vend aux consommateurs.",
+    "",
+    "Un concurrent vend les mêmes produits que vous.",
+    "Un fournisseur vend des produits à l’entreprise, il n’en possède pas."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "What is a \"subsidiary\"?",
+   "choix": [
+    "A company controlled by a larger group",
+    "The head office of a firm",
+    "A person who buys shares in a firm",
+    "A product sold at a lower price"
+   ],
+   "bonne": 0,
+   "indice": "Pense à une société fille.",
+   "explication": "Une subsidiary est une filiale d’un groupe.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "",
+    "Le siège se dit headquarters.",
+    "C’est un shareholder, pas une subsidiary.",
+    "Un produit en promotion, c’est a special offer."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Choose the correct word: \"Our ___ delivers the parts every Monday.\"",
+   "choix": [
+    "competitor",
+    "shareholder",
+    "supplier",
+    "employee"
+   ],
+   "bonne": 2,
+   "indice": "Qui fournit les pièces ?",
+   "explication": "Supplier = fournisseur.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Un concurrent ne vous livre pas vos pièces.",
+    "L’actionnaire ne livre pas de pièces.",
+    "",
+    "Un employé travaille pour l’entreprise, il n’est pas externe."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "Two companies join to form one. This is a...",
+   "choix": [
+    "merger",
+    "takeover bid",
+    "bankruptcy",
+    "launch"
+   ],
+   "bonne": 0,
+   "indice": "Les deux sociétés n’en font plus qu’une.",
+   "explication": "Merger = fusion.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "",
+    "Une OPA est un rachat, pas une union à égalité.",
+    "Bankruptcy = faillite.",
+    "Launch = lancement d’un produit."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "A shop sells goods directly to the public. It is a...",
+   "choix": [
+    "manufacturer",
+    "supplier",
+    "wholesaler",
+    "retailer"
+   ],
+   "bonne": 3,
+   "indice": "Vente au consommateur final.",
+   "explication": "Retailer = détaillant.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Le fabricant produit les biens.",
+    "Le fournisseur vend aux entreprises.",
+    "Le grossiste vend aux commerçants, pas au public.",
+    ""
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Costs such as rent and electricity are called...",
+   "choix": [
+    "profits",
+    "overheads",
+    "sales",
+    "dividends"
+   ],
+   "bonne": 1,
+   "indice": "Ce sont des frais de fonctionnement.",
+   "explication": "Overheads = frais généraux.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Les profits sont ce qui reste après les coûts.",
+    "",
+    "Les ventes sont des recettes, pas des coûts.",
+    "Un dividende est versé aux actionnaires."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "What does \"to go bankrupt\" mean?",
+   "choix": [
+    "To be unable to pay one’s debts",
+    "To become very rich overnight",
+    "To change one’s brand name",
+    "To move to a new office"
+   ],
+   "bonne": 0,
+   "indice": "Une entreprise en grande difficulté.",
+   "explication": "Go bankrupt = faire faillite.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "",
+    "C’est exactement l’inverse.",
+    "Cela n’a rien à voir avec la faillite.",
+    "Cela se dit to relocate."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "The company’s ___ is in Lyon: the managers work there.",
+   "choix": [
+    "workforce",
+    "warehouse or store",
+    "headquarters",
+    "trade fair"
+   ],
+   "bonne": 2,
+   "indice": "Le siège social.",
+   "explication": "Headquarters (HQ) = siège social.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Workforce = le personnel, pas un lieu.",
+    "Warehouse = entrepôt, où l’on stocke les produits.",
+    "",
+    "Un salon professionnel est un événement."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which expression means \"une part de marché\"?",
+   "choix": [
+    "market share",
+    "stock exchange",
+    "market research",
+    "market price"
+   ],
+   "bonne": 0,
+   "indice": "Part = share.",
+   "explication": "Market share désigne la part des ventes d’un secteur.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "",
+    "Stock exchange = la Bourse.",
+    "Market research = étude de marché.",
+    "Market price = prix du marché."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "A start-up is...",
+   "choix": [
+    "a young innovative company",
+    "a very old family firm",
+    "a trade union",
+    "a public bank"
+   ],
+   "bonne": 0,
+   "indice": "Pense à création récente.",
+   "explication": "Start-up = jeune pousse.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "",
+    "Une start-up est récente, pas ancienne.",
+    "Un syndicat se dit a trade union.",
+    "Une start-up n’est pas une banque."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "You receive a document asking you to pay for goods. It is an...",
+   "choix": [
+    "receipt",
+    "invoice",
+    "interview",
+    "advert"
+   ],
+   "bonne": 1,
+   "indice": "On te demande de payer.",
+   "explication": "Invoice = facture.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Le reçu est remis après le paiement.",
+    "",
+    "Un entretien d’embauche.",
+    "Une publicité ne demande pas de paiement."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "Which verb means \"livrer\" ?",
+   "choix": [
+    "deliberate",
+    "deliver",
+    "release",
+    "deposit"
+   ],
+   "bonne": 1,
+   "indice": "Le nom est delivery.",
+   "explication": "To deliver = livrer.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Faux ami : deliberate = délibérer.",
+    "",
+    "To release = libérer ou sortir un produit.",
+    "To deposit = déposer de l’argent."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "What is a \"wholesaler\"?",
+   "choix": [
+    "A shop for health food",
+    "A person who works from home",
+    "A company owned by the State",
+    "A business that sells large quantities to shops"
+   ],
+   "bonne": 3,
+   "indice": "Il vend en gros.",
+   "explication": "Wholesaler = grossiste.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "Le mot ne vient pas de healthy.",
+    "Se dit a freelancer ou a teleworker.",
+    "Se dit a state-owned company.",
+    ""
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "The firm wants to ___ a new smartphone next month.",
+   "choix": [
+    "launch",
+    "lunch",
+    "laugh",
+    "lend"
+   ],
+   "bonne": 0,
+   "indice": "Mettre un produit sur le marché.",
+   "explication": "Launch a product = lancer un produit.",
+   "notion": "Business vocabulary",
+   "section": 0,
+   "retours": [
+    "",
+    "Lunch = le déjeuner (attention à l’orthographe).",
+    "To laugh = rire.",
+    "To lend = prêter."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Turnover means the profit left after paying all costs.",
+   "vrai": false,
+   "explication": "Turnover est le chiffre d’affaires, pas le bénéfice : profit = bénéfice.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "A competitor sells products similar to yours.",
+   "vrai": true,
+   "explication": "Un concurrent propose des produits comparables aux vôtres.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "Headquarters means the main office of a company.",
+   "vrai": true,
+   "explication": "HQ est le siège social.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "A shareholder is someone who works for the firm.",
+   "vrai": false,
+   "explication": "Un shareholder détient des actions ; un salarié est an employee.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "An invoice is a document that asks a customer to pay.",
+   "vrai": true,
+   "explication": "La facture demande le règlement d’un achat.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "A wholesaler sells directly to individual consumers.",
+   "vrai": false,
+   "explication": "Le grossiste vend en gros aux commerçants ; le retailer vend au public.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "A merger is when two companies become one.",
+   "vrai": true,
+   "explication": "Merger = fusion de deux sociétés.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "If a company makes a loss, its costs are lower than its sales.",
+   "vrai": false,
+   "explication": "Une perte survient quand les coûts dépassent les ventes.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "A brand is the name under which a product is sold.",
+   "vrai": true,
+   "explication": "Une marque identifie un produit (Nike, Apple…).",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "A subsidiary is a company which controls a larger group.",
+   "vrai": false,
+   "explication": "C’est l’inverse : la filiale est contrôlée par le groupe.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "A trade fair is an event where firms show their products.",
+   "vrai": true,
+   "explication": "Un salon professionnel permet de présenter des produits aux clients et aux fournisseurs.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "Overheads are the profits paid to shareholders.",
+   "vrai": false,
+   "explication": "Les overheads sont des frais généraux ; les profits distribués sont des dividends.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "A start-up is usually a recently created company.",
+   "vrai": true,
+   "explication": "Une start-up est une jeune entreprise souvent innovante.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"Workforce\" means the machines in a factory.",
+   "vrai": false,
+   "explication": "Workforce = personnel, main-d’œuvre.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "To go bankrupt means to be unable to pay one’s debts.",
+   "vrai": true,
+   "explication": "Faire faillite : ne plus pouvoir payer ses dettes.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "A receipt is a document given after you have paid.",
+   "vrai": true,
+   "explication": "Un reçu prouve le paiement.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"Delivery\" means the same as \"deliberation\".",
+   "vrai": false,
+   "explication": "Delivery est la livraison ; deliberation est la délibération.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "A supplier buys goods from the customer.",
+   "vrai": false,
+   "explication": "Le fournisseur vend des biens ou des matières à l’entreprise.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Who is who?",
+   "consigne": "Range chaque mot dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "in",
+     "libelle": "Dans l’entreprise"
+    },
+    {
+     "id": "out",
+     "libelle": "Hors de l’entreprise"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "employee",
+     "categorie": "in",
+     "id": "e1"
+    },
+    {
+     "texte": "manager",
+     "categorie": "in",
+     "id": "e2"
+    },
+    {
+     "texte": "workforce",
+     "categorie": "in",
+     "id": "e3"
+    },
+    {
+     "texte": "head office",
+     "categorie": "in",
+     "id": "e4"
+    },
+    {
+     "texte": "shareholder",
+     "categorie": "in",
+     "id": "e5"
+    },
+    {
+     "texte": "customer",
+     "categorie": "out",
+     "id": "e6"
+    },
+    {
+     "texte": "supplier",
+     "categorie": "out",
+     "id": "e7"
+    },
+    {
+     "texte": "competitor",
+     "categorie": "out",
+     "id": "e8"
+    },
+    {
+     "texte": "retailer",
+     "categorie": "out",
+     "id": "e9"
+    },
+    {
+     "texte": "bank",
+     "categorie": "out",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Money in or money out?",
+   "consigne": "Classe chaque mot : recette (argent qui entre) ou coût (argent qui sort).",
+   "categories": [
+    {
+     "id": "rec",
+     "libelle": "Recettes"
+    },
+    {
+     "id": "cout",
+     "libelle": "Coûts"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "turnover",
+     "categorie": "rec",
+     "id": "e1"
+    },
+    {
+     "texte": "sales",
+     "categorie": "rec",
+     "id": "e2"
+    },
+    {
+     "texte": "revenue",
+     "categorie": "rec",
+     "id": "e3"
+    },
+    {
+     "texte": "income",
+     "categorie": "rec",
+     "id": "e4"
+    },
+    {
+     "texte": "overheads",
+     "categorie": "cout",
+     "id": "e5"
+    },
+    {
+     "texte": "wages",
+     "categorie": "cout",
+     "id": "e6"
+    },
+    {
+     "texte": "rent",
+     "categorie": "cout",
+     "id": "e7"
+    },
+    {
+     "texte": "expenses",
+     "categorie": "cout",
+     "id": "e8"
+    },
+    {
+     "texte": "costs",
+     "categorie": "cout",
+     "id": "e9"
+    },
+    {
+     "texte": "interest on a loan",
+     "categorie": "cout",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

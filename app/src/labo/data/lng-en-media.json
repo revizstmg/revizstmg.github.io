@@ -1,0 +1,740 @@
+{
+ "id": "lng-en-media",
+ "titre": "media and news",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "the press",
+   "verso": "la presse ; a newspaper = un journal",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "a headline",
+   "verso": "un gros titre",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "a journalist / a reporter",
+   "verso": "un journaliste / un reporter",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "an article",
+   "verso": "un article de presse",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "the news",
+   "verso": "les informations (mot singulier : the news is…)",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "a broadcast",
+   "verso": "une émission diffusée ; to broadcast = diffuser",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "an audience",
+   "verso": "un public, des téléspectateurs",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "a TV channel",
+   "verso": "une chaîne de télévision",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "a podcast",
+   "verso": "un podcast",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "an advert / an ad",
+   "verso": "une publicité",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "a commercial",
+   "verso": "un spot publicitaire (à la télé, à la radio)",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "fake news",
+   "verso": "les fausses informations",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "a source",
+   "verso": "une source d’information",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "a reliable source",
+   "verso": "une source fiable",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "to subscribe to",
+   "verso": "s’abonner à (a subscription = un abonnement)",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "an influencer",
+   "verso": "un influenceur",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "censorship",
+   "verso": "la censure",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "freedom of the press",
+   "verso": "la liberté de la presse",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "an interview",
+   "verso": "une interview, un entretien",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "a magazine",
+   "verso": "un magazine (périodique illustré)",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "the editor",
+   "verso": "le rédacteur en chef, l’éditeur d’un journal",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "a documentary",
+   "verso": "un documentaire",
+   "section": 0
+  },
+  {
+   "id": "f23",
+   "recto": "a viewer / a reader / a listener",
+   "verso": "un téléspectateur / un lecteur / un auditeur",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "A short title at the top of a newspaper article is a...",
+   "choix": [
+    "deadline",
+    "storyline",
+    "guideline",
+    "headline"
+   ],
+   "bonne": 3,
+   "indice": "Au sommet de l’article.",
+   "explication": "Headline = gros titre.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Deadline = date limite.",
+    "Storyline = intrigue d’une histoire.",
+    "Guideline = ligne directrice.",
+    ""
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"The news ___ on at nine o’clock.\"",
+   "choix": [
+    "is",
+    "were",
+    "are",
+    "be"
+   ],
+   "bonne": 0,
+   "indice": "News est indénombrable.",
+   "explication": "The news is… (singulier).",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "",
+    "Le verbe doit être au présent singulier.",
+    "News est singulier malgré le -s.",
+    "Be ne se conjugue pas seul."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "False information spread to mislead people is called...",
+   "choix": [
+    "local news",
+    "fake news",
+    "good news",
+    "breaking news"
+   ],
+   "bonne": 1,
+   "indice": "Informations trompeuses.",
+   "explication": "Fake news = fausses informations.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Local news = informations locales.",
+    "",
+    "Good news = bonne nouvelle.",
+    "Breaking news = dernière minute, pas forcément faux."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Which word means \"un auditeur\" (radio) ?",
+   "choix": [
+    "listener",
+    "viewer",
+    "reader",
+    "spectator"
+   ],
+   "bonne": 0,
+   "indice": "On écoute.",
+   "explication": "Listener = auditeur.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "",
+    "Viewer = téléspectateur.",
+    "Reader = lecteur.",
+    "Spectator = spectateur d’un événement sportif."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "A short film shown on TV to sell a product is a...",
+   "choix": [
+    "quiz show",
+    "commercial",
+    "soap opera",
+    "documentary"
+   ],
+   "bonne": 1,
+   "indice": "Pense à la publicité.",
+   "explication": "Commercial = spot publicitaire.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Un jeu télévisé propose des questions.",
+    "",
+    "Un feuilleton est une fiction.",
+    "Un documentaire informe sur un sujet."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "To pay regularly to receive a magazine, you...",
+   "choix": [
+    "suggest",
+    "subscribe",
+    "suspect",
+    "suppress"
+   ],
+   "bonne": 1,
+   "indice": "Abonnement.",
+   "explication": "Subscribe = s’abonner.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Suggest = suggérer.",
+    "",
+    "Suspect = soupçonner.",
+    "Suppress = supprimer."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "What is a \"reliable source\"?",
+   "choix": [
+    "One written in a long article",
+    "One you can trust",
+    "One you read every day",
+    "One that has many pictures"
+   ],
+   "bonne": 1,
+   "indice": "Fiabilité.",
+   "explication": "Reliable = fiable.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "La longueur ne prouve rien.",
+    "",
+    "Lire souvent ne garantit pas la fiabilité.",
+    "Les photos ne prouvent pas non plus."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Which is a \"broadcaster\"?",
+   "choix": [
+    "Instagram",
+    "BBC",
+    "A reporter",
+    "The Times"
+   ],
+   "bonne": 1,
+   "indice": "Il diffuse des émissions.",
+   "explication": "BBC diffuse radio et télévision.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "C’est un réseau social.",
+    "",
+    "C’est une personne, pas une entreprise de diffusion.",
+    "C’est un journal, pas un diffuseur."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "The article wrote by a journalist.",
+    "The article has write by a journalist.",
+    "The article is writing by a journalist.",
+    "The article was written by a journalist."
+   ],
+   "bonne": 3,
+   "indice": "Passif avec by.",
+   "explication": "Was written by = a été écrit par.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Il faut le passif avec was written.",
+    "Il faut le participe passé written.",
+    "Ce n’est pas le passif.",
+    ""
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which word is a false friend? \"Actually\" means...",
+   "choix": [
+    "currently",
+    "recently",
+    "now",
+    "in fact"
+   ],
+   "bonne": 3,
+   "indice": "Pense à in fact, en réalité.",
+   "explication": "Actually = en réalité, pas actuellement.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Currently = actuellement, c’est le faux ami.",
+    "Recently = récemment.",
+    "Now = maintenant.",
+    ""
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "\"Freedom of the press\" means...",
+   "choix": [
+    "journalists can publish without censorship",
+    "newspapers are free",
+    "the government owns the press",
+    "everyone can write for any newspaper"
+   ],
+   "bonne": 0,
+   "indice": "Liberté de publier.",
+   "explication": "Freedom of the press = liberté de la presse.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "",
+    "Free ne veut pas dire gratuit ici.",
+    "C’est l’inverse.",
+    "Ce n’est pas le sens."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "Who decides which stories appear in a newspaper?",
+   "choix": [
+    "The advertiser",
+    "The editor",
+    "The printer",
+    "The audience"
+   ],
+   "bonne": 1,
+   "indice": "Rédacteur en chef.",
+   "explication": "Editor = rédacteur en chef, pas éditeur au sens français.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "L’annonceur paie une publicité.",
+    "",
+    "L’imprimeur imprime le journal.",
+    "Le public lit, il ne choisit pas les articles."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"An influencer\" is someone who...",
+   "choix": [
+    "writes for a school journal",
+    "sells newspapers",
+    "teaches at university",
+    "has an impact on followers online"
+   ],
+   "bonne": 3,
+   "indice": "Réseaux sociaux.",
+   "explication": "Influencer = influenceur.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Pas forcément influenceur.",
+    "Se dit a newsagent.",
+    "Ce serait a lecturer.",
+    ""
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "A film that shows real events and facts is a...",
+   "choix": [
+    "documentary",
+    "thriller",
+    "comedy",
+    "cartoon"
+   ],
+   "bonne": 0,
+   "indice": "Faits réels.",
+   "explication": "Documentary = documentaire.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "",
+    "Un thriller est une fiction à suspense.",
+    "Une comédie est fictive et drôle.",
+    "Un dessin animé n’est pas réel."
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "Which is the best way to check a piece of news?",
+   "choix": [
+    "Trust the title only",
+    "Compare several reliable sources",
+    "Ask nobody",
+    "Share it quickly"
+   ],
+   "bonne": 1,
+   "indice": "Pense à la vérification des faits.",
+   "explication": "Compare plusieurs sources sûres.",
+   "notion": "Media and news",
+   "section": 0,
+   "retours": [
+    "Le titre peut être trompeur.",
+    "",
+    "Il faut vérifier auprès de sources.",
+    "Partager vite sans vérifier est risqué."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"News\" is a plural word in English.",
+   "vrai": false,
+   "explication": "On dit the news is : le mot est singulier.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "A headline is the title of a newspaper article.",
+   "vrai": true,
+   "explication": "Gros titre.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "A journalist writes or reports the news.",
+   "vrai": true,
+   "explication": "Journalist = journaliste.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"Actually\" means \"actuellement\".",
+   "vrai": false,
+   "explication": "Actually = en fait ; actuellement : currently.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "A subscription is a regular payment to receive a service.",
+   "vrai": true,
+   "explication": "Abonnement.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "A reliable source is one that is often wrong.",
+   "vrai": false,
+   "explication": "Reliable = fiable.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "Fake news can mislead people.",
+   "vrai": true,
+   "explication": "C’est son objectif.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "An editor is a person who edits a journal or a text.",
+   "vrai": true,
+   "explication": "Il relit et choisit le contenu.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "A podcast is an audio programme you can download.",
+   "vrai": true,
+   "explication": "On l’écoute quand on veut.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "A viewer is a person who listens to the radio.",
+   "vrai": false,
+   "explication": "Viewer = téléspectateur ; radio : listener.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "Censorship limits what can be published.",
+   "vrai": true,
+   "explication": "La censure interdit certains contenus.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "A commercial is a short advertisement on TV.",
+   "vrai": true,
+   "explication": "Commercial = spot publicitaire.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"Magazine\" is a false friend of the French word magasin.",
+   "vrai": true,
+   "explication": "Magazine = revue ; magasin se dit shop ou store.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "An audience is a group of people who watch or listen to something.",
+   "vrai": true,
+   "explication": "Public, spectateurs.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "An interview is a conversation where a journalist asks questions.",
+   "vrai": true,
+   "explication": "Interview = entretien, interview.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "Social media posts are always true.",
+   "vrai": false,
+   "explication": "Il faut vérifier les sources.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "A documentary is a made-up story.",
+   "vrai": false,
+   "explication": "Documentary = documentaire, faits réels.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "\"The Times\" is a TV channel.",
+   "vrai": false,
+   "explication": "The Times est un quotidien britannique.",
+   "section": 0
+  },
+  {
+   "id": "v19",
+   "texte": "A listener reads the newspaper every morning.",
+   "vrai": false,
+   "explication": "Un listener écoute ; celui qui lit est a reader.",
+   "section": 0
+  },
+  {
+   "id": "v20",
+   "texte": "A headline is the longest part of an article.",
+   "vrai": false,
+   "explication": "Le titre est court ; le corps du texte est the body.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Print, TV or online?",
+   "consigne": "Range chaque média.",
+   "categories": [
+    {
+     "id": "pr",
+     "libelle": "Presse écrite"
+    },
+    {
+     "id": "tv",
+     "libelle": "Télévision"
+    },
+    {
+     "id": "on",
+     "libelle": "En ligne"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "newspaper",
+     "categorie": "pr",
+     "id": "e1"
+    },
+    {
+     "texte": "magazine",
+     "categorie": "pr",
+     "id": "e2"
+    },
+    {
+     "texte": "headline",
+     "categorie": "pr",
+     "id": "e3"
+    },
+    {
+     "texte": "channel",
+     "categorie": "tv",
+     "id": "e4"
+    },
+    {
+     "texte": "news bulletin",
+     "categorie": "tv",
+     "id": "e5"
+    },
+    {
+     "texte": "reality show",
+     "categorie": "tv",
+     "id": "e6"
+    },
+    {
+     "texte": "blog",
+     "categorie": "on",
+     "id": "e7"
+    },
+    {
+     "texte": "podcast",
+     "categorie": "on",
+     "id": "e8"
+    },
+    {
+     "texte": "influencer",
+     "categorie": "on",
+     "id": "e9"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Information or advertising?",
+   "consigne": "Range chaque élément selon son objectif.",
+   "categories": [
+    {
+     "id": "inf",
+     "libelle": "Informer"
+    },
+    {
+     "id": "adv",
+     "libelle": "Vendre un produit"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "news report",
+     "categorie": "inf",
+     "id": "e1"
+    },
+    {
+     "texte": "documentary",
+     "categorie": "inf",
+     "id": "e2"
+    },
+    {
+     "texte": "weather forecast",
+     "categorie": "inf",
+     "id": "e3"
+    },
+    {
+     "texte": "newspaper article",
+     "categorie": "inf",
+     "id": "e4"
+    },
+    {
+     "texte": "interview of an expert",
+     "categorie": "inf",
+     "id": "e5"
+    },
+    {
+     "texte": "TV commercial",
+     "categorie": "adv",
+     "id": "e6"
+    },
+    {
+     "texte": "billboard",
+     "categorie": "adv",
+     "id": "e7"
+    },
+    {
+     "texte": "sponsored post",
+     "categorie": "adv",
+     "id": "e8"
+    },
+    {
+     "texte": "online banner",
+     "categorie": "adv",
+     "id": "e9"
+    },
+    {
+     "texte": "product placement",
+     "categorie": "adv",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

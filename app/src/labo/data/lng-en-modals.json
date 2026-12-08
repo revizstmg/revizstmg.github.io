@@ -1,0 +1,707 @@
+{
+ "id": "lng-en-modals",
+ "titre": "modal verbs",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Modaux : règle",
+   "verso": "modal + base verbale, sans to, sans -s : She can swim.",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "can",
+   "verso": "capacité, permission : I can swim. Can I open the window ?",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "could",
+   "verso": "capacité passée, demande polie : I could swim at five. Could you help me ?",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "may",
+   "verso": "permission formelle, probabilité : May I come in ?",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "might",
+   "verso": "probabilité faible : It might rain.",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "must",
+   "verso": "obligation forte, forte probabilité : You must wear a seat belt. He must be tired.",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "mustn’t",
+   "verso": "interdiction : You mustn’t smoke here.",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "don’t have to",
+   "verso": "absence d’obligation : You don’t have to come.",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "have to",
+   "verso": "obligation imposée de l’extérieur : I have to wear a uniform.",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "should / ought to",
+   "verso": "conseil : You should see a doctor.",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "shouldn’t",
+   "verso": "déconseillé : You shouldn’t eat so much sugar.",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "would",
+   "verso": "demande polie, conditionnel : Would you like some tea ?",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "need to / needn’t",
+   "verso": "besoin / pas besoin : You needn’t hurry.",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "had better",
+   "verso": "conseil fort : You had better leave now.",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "be able to",
+   "verso": "capacité (tous temps) : I was able to finish.",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "shall",
+   "verso": "proposition : Shall I open the window ?",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "Passé des modaux",
+   "verso": "must have, should have, could have + participe passé",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "should have + participe",
+   "verso": "regret, reproche : You should have called.",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "can’t have + participe",
+   "verso": "déduction négative au passé : He can’t have forgotten.",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "Question avec modal",
+   "verso": "modal + sujet + base : Can you help ?",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "She can speak three languages.",
+    "She can speaks three languages.",
+    "She can to speak three languages.",
+    "She cans speak three languages."
+   ],
+   "bonne": 0,
+   "indice": "Modal + base.",
+   "explication": "Can + base verbale.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "Pas de -s après un modal.",
+    "Pas de to après can.",
+    "Can ne prend jamais de -s."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"You ___ smoke here. It is forbidden.\"",
+   "choix": [
+    "shouldn’t to",
+    "needn’t to",
+    "mustn’t",
+    "don’t have to"
+   ],
+   "bonne": 2,
+   "indice": "Interdiction.",
+   "explication": "Mustn’t = interdit.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Cette forme est incorrecte.",
+    "Cette forme est incorrecte.",
+    "",
+    "Don’t have to = ce n’est pas obligatoire."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "\"You ___ wear a uniform. It’s not compulsory.\"",
+   "choix": [
+    "mustn’t",
+    "can’t",
+    "don’t have to",
+    "shouldn’t"
+   ],
+   "bonne": 2,
+   "indice": "Pas obligatoire.",
+   "explication": "Don’t have to = pas obligé de.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Mustn’t = interdit.",
+    "Can’t = ne pas pouvoir.",
+    "",
+    "Shouldn’t = déconseillé."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Which modal gives advice?",
+   "choix": [
+    "You will wait.",
+    "You can leave.",
+    "You should rest.",
+    "You must pay now."
+   ],
+   "bonne": 2,
+   "indice": "Un conseil.",
+   "explication": "Should = conseil.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Futur ou ordre.",
+    "Permission.",
+    "",
+    "Obligation forte."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "\"___ I open the window?\" (polite request)",
+   "choix": [
+    "Don’t",
+    "Must",
+    "May",
+    "Will"
+   ],
+   "bonne": 2,
+   "indice": "Permission formelle.",
+   "explication": "May I… ? = puis-je… ?",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Don’t ne commence pas une question ici.",
+    "Must exprime l’obligation.",
+    "",
+    "Will serait une proposition ou un futur."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "\"He ___ be at home. His car is outside.\" (probable)",
+   "choix": [
+    "shouldn’t",
+    "can’t",
+    "must",
+    "needn’t"
+   ],
+   "bonne": 2,
+   "indice": "Forte probabilité.",
+   "explication": "Must be = doit être.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Shouldn’t = ne devrait pas.",
+    "Can’t be = ne peut pas être là, ce qui contredit l’indice.",
+    "",
+    "Needn’t = n’a pas besoin."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "\"I ___ swim when I was five.\"",
+   "choix": [
+    "could",
+    "can",
+    "must",
+    "should"
+   ],
+   "bonne": 0,
+   "indice": "Capacité passée.",
+   "explication": "Could = pouvais.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "Can est présent.",
+    "Must ne marque pas une capacité passée.",
+    "Should = devrait."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Which sentence is polite?",
+   "choix": [
+    "Do help me!",
+    "Give me your hand.",
+    "Help me now!",
+    "Could you help me, please?"
+   ],
+   "bonne": 3,
+   "indice": "Demande polie.",
+   "explication": "Could you… ? est poli.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Trop direct.",
+    "Ce n’est pas une demande polie.",
+    "Impératif sec.",
+    ""
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "\"It ___ rain later, but I’m not sure.\"",
+   "choix": [
+    "must",
+    "will",
+    "might",
+    "should be"
+   ],
+   "bonne": 2,
+   "indice": "Probabilité faible.",
+   "explication": "Might = peut-être.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Must exprime une forte certitude.",
+    "Will exprime une certitude.",
+    "",
+    "Should be est une probabilité forte."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "\"You ___ have called me! I was worried.\"",
+   "choix": [
+    "can",
+    "must",
+    "should",
+    "will"
+   ],
+   "bonne": 2,
+   "indice": "Reproche sur le passé.",
+   "explication": "Should have + participe = tu aurais dû.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Can have n’existe pas.",
+    "Must have = déduction, pas un reproche.",
+    "",
+    "Will have + participe est un futur."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "Which sentence is incorrect?",
+   "choix": [
+    "He should go now.",
+    "He has to go now.",
+    "He must go now.",
+    "He musts go now."
+   ],
+   "bonne": 3,
+   "indice": "Cherche une erreur de forme.",
+   "explication": "Must ne prend pas de -s.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Phrase correcte.",
+    "Phrase correcte.",
+    "Phrase correcte.",
+    ""
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "\"Do I ___ wear a helmet?\"",
+   "choix": [
+    "should to",
+    "can to",
+    "have to",
+    "must to"
+   ],
+   "bonne": 2,
+   "indice": "Obligation avec do.",
+   "explication": "Have to s’emploie avec do.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Should n’est jamais suivi de to.",
+    "Can n’est jamais suivi de to.",
+    "",
+    "Must n’est jamais suivi de to."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"___ you like a cup of tea?\"",
+   "choix": [
+    "Would",
+    "Are",
+    "Can",
+    "Did"
+   ],
+   "bonne": 0,
+   "indice": "Offre polie.",
+   "explication": "Would you like… ? = voulez-vous… ?",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "Are ne convient pas avec like.",
+    "Can you like n’existe pas.",
+    "Did exprime le passé, pas une offre."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "\"We ___ leave early tomorrow. The train is at six.\" (obligation)",
+   "choix": [
+    "have to",
+    "would",
+    "can",
+    "might"
+   ],
+   "bonne": 0,
+   "indice": "Obligation externe.",
+   "explication": "Have to = devoir.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "",
+    "Would = conditionnel.",
+    "Can n’exprime pas l’obligation.",
+    "Might = peut-être."
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "\"You ___ worry. Everything is fine.\"",
+   "choix": [
+    "oughtn’t to",
+    "haven’t",
+    "needn’t",
+    "mustn’t"
+   ],
+   "bonne": 2,
+   "indice": "Pas besoin.",
+   "explication": "Needn’t = pas besoin de.",
+   "notion": "Modal verbs",
+   "section": 0,
+   "retours": [
+    "Ought to est rare ici.",
+    "Haven’t ne convient pas avec worry.",
+    "",
+    "Mustn’t = interdit de s’inquiéter, sens trop fort."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"She can to swim\" is correct.",
+   "vrai": false,
+   "explication": "Après can : base sans to.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"Mustn’t\" means \"it is forbidden\".",
+   "vrai": true,
+   "explication": "You mustn’t park here.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "\"Don’t have to\" means \"it is forbidden\".",
+   "vrai": false,
+   "explication": "Don’t have to = pas obligé.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"Should\" is used to give advice.",
+   "vrai": true,
+   "explication": "You should sleep more.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"He cans play the piano\" is correct.",
+   "vrai": false,
+   "explication": "Pas de -s après un modal.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"May I come in?\" is a formal request.",
+   "vrai": true,
+   "explication": "Demande de permission.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"Could\" can be used for polite requests.",
+   "vrai": true,
+   "explication": "Could you open the door ?",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"I must to go\" is correct.",
+   "vrai": false,
+   "explication": "Must + base sans to.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"Might\" shows a strong certainty.",
+   "vrai": false,
+   "explication": "Might = peut-être.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"You should have studied\" expresses a regret or reproach.",
+   "vrai": true,
+   "explication": "Tu aurais dû étudier.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"Do you can swim?\" is correct.",
+   "vrai": false,
+   "explication": "Can swim ? : Can you swim ?",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"Would you like some coffee?\" is a polite offer.",
+   "vrai": true,
+   "explication": "Would you like… ?",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"She must be tired\" can mean \"she is probably tired\".",
+   "vrai": true,
+   "explication": "Déduction.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"Shall I carry your bag?\" is an offer.",
+   "vrai": true,
+   "explication": "Shall I… ? = veux-tu que je… ?",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"You mustn’t come\" means \"you are not obliged to come\".",
+   "vrai": false,
+   "explication": "Mustn’t = interdit.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"Can\" has no past form.",
+   "vrai": false,
+   "explication": "Could est le passé de can pour une capacité.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"Ought to\" is similar to \"should\".",
+   "vrai": true,
+   "explication": "Les deux donnent un conseil.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "\"He should to go\" is correct.",
+   "vrai": false,
+   "explication": "Pas de to après should.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Obligation, advice or possibility?",
+   "consigne": "Range chaque phrase selon le sens du modal.",
+   "categories": [
+    {
+     "id": "obl",
+     "libelle": "Obligation"
+    },
+    {
+     "id": "adv",
+     "libelle": "Conseil"
+    },
+    {
+     "id": "pos",
+     "libelle": "Possibilité"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "You must wear a seat belt.",
+     "categorie": "obl",
+     "id": "e1"
+    },
+    {
+     "texte": "You have to show your ticket.",
+     "categorie": "obl",
+     "id": "e2"
+    },
+    {
+     "texte": "Pupils must arrive on time.",
+     "categorie": "obl",
+     "id": "e3"
+    },
+    {
+     "texte": "You should drink more water.",
+     "categorie": "adv",
+     "id": "e4"
+    },
+    {
+     "texte": "You ought to see a doctor.",
+     "categorie": "adv",
+     "id": "e5"
+    },
+    {
+     "texte": "You had better leave now.",
+     "categorie": "adv",
+     "id": "e6"
+    },
+    {
+     "texte": "It might rain tomorrow.",
+     "categorie": "pos",
+     "id": "e7"
+    },
+    {
+     "texte": "She may be late.",
+     "categorie": "pos",
+     "id": "e8"
+    },
+    {
+     "texte": "They could win the match.",
+     "categorie": "pos",
+     "id": "e9"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Must or don’t have to?",
+   "consigne": "Range chaque phrase : obligation, interdiction ou absence d’obligation.",
+   "categories": [
+    {
+     "id": "must",
+     "libelle": "Obligation (must, have to)"
+    },
+    {
+     "id": "mustnt",
+     "libelle": "Interdit (mustn’t)"
+    },
+    {
+     "id": "no",
+     "libelle": "Pas obligé (don’t have to, needn’t)"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "You must stop at a red light.",
+     "categorie": "must",
+     "id": "e1"
+    },
+    {
+     "texte": "Students have to wear a badge.",
+     "categorie": "must",
+     "id": "e2"
+    },
+    {
+     "texte": "You must show your passport.",
+     "categorie": "must",
+     "id": "e3"
+    },
+    {
+     "texte": "You mustn’t use your phone in class.",
+     "categorie": "mustnt",
+     "id": "e4"
+    },
+    {
+     "texte": "You mustn’t cross the road here.",
+     "categorie": "mustnt",
+     "id": "e5"
+    },
+    {
+     "texte": "You mustn’t touch the wires.",
+     "categorie": "mustnt",
+     "id": "e6"
+    },
+    {
+     "texte": "You don’t have to wear a tie.",
+     "categorie": "no",
+     "id": "e7"
+    },
+    {
+     "texte": "You needn’t come before ten.",
+     "categorie": "no",
+     "id": "e8"
+    },
+    {
+     "texte": "You don’t have to pay to enter.",
+     "categorie": "no",
+     "id": "e9"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

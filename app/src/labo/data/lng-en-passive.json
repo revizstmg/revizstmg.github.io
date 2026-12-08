@@ -1,0 +1,687 @@
+{
+ "id": "lng-en-passive",
+ "titre": "the passive voice",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Passif : formation",
+   "verso": "be (au bon temps) + participe passé : The car is repaired.",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "Passif : quand l’utiliser ?",
+   "verso": "l’agent est inconnu, évident ou sans importance : My bike was stolen.",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "Agent du passif",
+   "verso": "by + agent : The book was written by Orwell.",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "Present simple passif",
+   "verso": "am / is / are + participe : English is spoken here.",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "Past simple passif",
+   "verso": "was / were + participe : The bridge was built in 1890.",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "Present perfect passif",
+   "verso": "has / have been + participe : The room has been cleaned.",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "Future passif",
+   "verso": "will be + participe : The results will be announced.",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "Modal passif",
+   "verso": "modal + be + participe : It must be done.",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "Present continuous passif",
+   "verso": "am/is/are being + participe : The road is being repaired.",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "Actif → passif",
+   "verso": "l’objet de l’actif devient le sujet du passif.",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Verbes à deux compléments",
+   "verso": "She was given a prize. / A prize was given to her.",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "Passif impersonnel",
+   "verso": "It is said that… / He is said to be rich.",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "to get + participe",
+   "verso": "passif familier : He got fired.",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "have something done",
+   "verso": "faire faire quelque chose : I had my hair cut.",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "Question au passif",
+   "verso": "Where was it made ? / When were they invented ?",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Négation au passif",
+   "verso": "The window wasn’t broken.",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "Pas de passif",
+   "verso": "avec les verbes intransitifs : The accident happened (jamais : was happened).",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Participes passés irréguliers",
+   "verso": "made, built, sold, written, taken, given",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "Phrase d’usine",
+   "verso": "Cars are made in factories.",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "Is made of / made from",
+   "verso": "made of = matière visible (wood) ; made from = matière transformée (wine from grapes)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "\"English ___ in many countries.\"",
+   "choix": [
+    "is spoken",
+    "speaks",
+    "is speaking",
+    "has speak"
+   ],
+   "bonne": 0,
+   "indice": "Sujet = ce qui subit l’action.",
+   "explication": "Is spoken = est parlé.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "",
+    "L’anglais ne parle pas : sujet passif.",
+    "Ce n’est pas un passif.",
+    "Il faut le participe passé après has."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"The Mona Lisa ___ by Leonardo da Vinci.\"",
+   "choix": [
+    "did paint",
+    "is painting",
+    "has painted",
+    "was painted"
+   ],
+   "bonne": 3,
+   "indice": "Passé ; le sujet subit l’action.",
+   "explication": "Was painted.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Sujet passif : il faut be + participe.",
+    "Is painting est actif.",
+    "Has painted est actif.",
+    ""
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "\"My phone ___ yesterday.\"",
+   "choix": [
+    "is stealing",
+    "has stolen",
+    "was stolen",
+    "did steal"
+   ],
+   "bonne": 2,
+   "indice": "Passif au passé.",
+   "explication": "Was stolen = a été volé.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Is stealing est actif.",
+    "Has stolen est actif.",
+    "",
+    "Le sujet subit le vol : il faut le passif."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Which sentence is passive?",
+   "choix": [
+    "The letter was sent last week.",
+    "She is sending the letter.",
+    "She sent the letter last week.",
+    "She has sent the letter."
+   ],
+   "bonne": 0,
+   "indice": "Cherche be + participe.",
+   "explication": "The letter was sent = passif.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "",
+    "Phrase active.",
+    "Phrase active.",
+    "Phrase active."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "\"The results ___ tomorrow.\"",
+   "choix": [
+    "will be announced",
+    "are announcing",
+    "will announce",
+    "have announced"
+   ],
+   "bonne": 0,
+   "indice": "Futur passif.",
+   "explication": "Will be + participe.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "",
+    "Phrase active.",
+    "Les résultats ne peuvent pas annoncer.",
+    "Phrase active."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "\"The road ___ at the moment.\"",
+   "choix": [
+    "is repaired",
+    "has been repairing",
+    "repairs",
+    "is being repaired"
+   ],
+   "bonne": 3,
+   "indice": "Action en cours.",
+   "explication": "Is being + participe.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Is repaired = est réparée, sans idée de durée.",
+    "Phrase active.",
+    "Phrase active.",
+    ""
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Active: \"They built this house in 1900.\" Passive:",
+   "choix": [
+    "This house was built in 1900.",
+    "This house had built in 1900.",
+    "This house built in 1900.",
+    "This house is built in 1900."
+   ],
+   "bonne": 0,
+   "indice": "Prétérit actif devient was + participe.",
+   "explication": "Was built.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "",
+    "Had built est actif.",
+    "Il manque was.",
+    "Le prétérit devient was."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "\"The window ___ yet.\" (negative)",
+   "choix": [
+    "isn’t clean",
+    "don’t cleaned",
+    "wasn’t cleaning",
+    "hasn’t been cleaned"
+   ],
+   "bonne": 3,
+   "indice": "Yet : present perfect.",
+   "explication": "Hasn’t been + participe.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Isn’t clean est un adjectif, pas un passif.",
+    "Don’t + participe est incorrect.",
+    "Cette forme est active.",
+    ""
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "\"Where ___ this phone made?\"",
+   "choix": [
+    "has",
+    "did",
+    "does",
+    "was"
+   ],
+   "bonne": 3,
+   "indice": "Passé, sujet singulier.",
+   "explication": "Where was it made ?",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Il faut been ensuite.",
+    "Did ne s’utilise pas avec made au passif.",
+    "Does ne convient pas.",
+    ""
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "The accident happened at six.",
+    "The accident was happening at six by a car.",
+    "The accident was happened at six.",
+    "The accident has been happen at six."
+   ],
+   "bonne": 0,
+   "indice": "Happen est intransitif.",
+   "explication": "Pas de passif avec happen.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "",
+    "Phrase maladroite : pas de by ici.",
+    "Happen est intransitif : pas de passif.",
+    "Participe incorrect."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "\"I had ___ yesterday.\"",
+   "choix": [
+    "my car repairing",
+    "repaired my car",
+    "my car repaired",
+    "to repair my car"
+   ],
+   "bonne": 2,
+   "indice": "Faire faire quelque chose.",
+   "explication": "Have + objet + participe passé.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Il faut le participe passé.",
+    "Cette phrase signifie que j’ai réparé moi-même.",
+    "",
+    "Après had, on ne met pas to + base ici."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "\"Cars ___ in this factory.\"",
+   "choix": [
+    "has made",
+    "are making",
+    "are made",
+    "make"
+   ],
+   "bonne": 2,
+   "indice": "Sujet passif.",
+   "explication": "Are made = sont fabriquées.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Has made est actif et ne s’accorde pas avec cars.",
+    "Phrase active.",
+    "",
+    "Sujet : cars, qui subissent l’action."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"The report ___ by Friday.\"",
+   "choix": [
+    "must been finish",
+    "must be finished",
+    "must finished",
+    "must is finished"
+   ],
+   "bonne": 1,
+   "indice": "Modal passif.",
+   "explication": "Must be + participe.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "Formes incorrectes.",
+    "",
+    "Il faut be avant le participe.",
+    "Pas de verbe conjugué après must."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "\"She ___ a prize at the end of the year.\"",
+   "choix": [
+    "was given",
+    "has give",
+    "is giving",
+    "gave"
+   ],
+   "bonne": 0,
+   "indice": "Passif d’un verbe à deux compléments.",
+   "explication": "Was given.",
+   "notion": "The passive voice",
+   "section": 0,
+   "retours": [
+    "",
+    "Participe incorrect.",
+    "Phrase active.",
+    "Phrase active."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "In the passive, the object of the active sentence becomes the subject.",
+   "vrai": true,
+   "explication": "They built the house : The house was built.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"The cake was eaten by the children\" is a passive sentence.",
+   "vrai": true,
+   "explication": "Was eaten = be + participe.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "\"The film was seen by us\" and \"We saw the film\" mean the same.",
+   "vrai": true,
+   "explication": "Le passif et l’actif disent la même chose.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "The agent of a passive sentence is introduced by \"with\".",
+   "vrai": false,
+   "explication": "Par se dit by.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"My bike was stolen\" is correct.",
+   "vrai": true,
+   "explication": "Was stolen est une forme passive correcte.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"The accident was happened\" is correct.",
+   "vrai": false,
+   "explication": "Happen est intransitif.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"Is being built\" expresses an action in progress in the passive.",
+   "vrai": true,
+   "explication": "Présent continu passif.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"They are build a new bridge\" is a correct passive.",
+   "vrai": false,
+   "explication": "Il faut are building ou is built.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"It must be done today\" is a passive with a modal.",
+   "vrai": true,
+   "explication": "Must be done.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "The past participle is used to form the passive.",
+   "vrai": true,
+   "explication": "Be + participe passé.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"The letters has been sent\" is correct.",
+   "vrai": false,
+   "explication": "Letters est pluriel : have been sent.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"I had my hair cut\" means I cut it myself.",
+   "vrai": false,
+   "explication": "Je l’ai fait couper.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"Made of\" is used for a visible material.",
+   "vrai": true,
+   "explication": "A table made of wood.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "The passive is used only in the past.",
+   "vrai": false,
+   "explication": "On peut l’employer à tous les temps.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"English is spoken in many countries\" is passive.",
+   "vrai": true,
+   "explication": "Is spoken.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"Where were the photos taken?\" is a correct passive question.",
+   "vrai": true,
+   "explication": "Were + sujet + participe.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "In the passive, the verb \"to be\" must always be in the present.",
+   "vrai": false,
+   "explication": "Be s’accorde avec le temps voulu.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "The passive is often used when we don’t know who did the action.",
+   "vrai": true,
+   "explication": "My car was stolen.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Active or passive?",
+   "consigne": "Range chaque phrase : voix active ou passive.",
+   "categories": [
+    {
+     "id": "act",
+     "libelle": "Active"
+    },
+    {
+     "id": "pas",
+     "libelle": "Passive"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "She wrote the report.",
+     "categorie": "act",
+     "id": "e1"
+    },
+    {
+     "texte": "They are building a bridge.",
+     "categorie": "act",
+     "id": "e2"
+    },
+    {
+     "texte": "He has sold his car.",
+     "categorie": "act",
+     "id": "e3"
+    },
+    {
+     "texte": "We will invite them.",
+     "categorie": "act",
+     "id": "e4"
+    },
+    {
+     "texte": "The dog bit the postman.",
+     "categorie": "act",
+     "id": "e5"
+    },
+    {
+     "texte": "The report was written by her.",
+     "categorie": "pas",
+     "id": "e6"
+    },
+    {
+     "texte": "A bridge is being built.",
+     "categorie": "pas",
+     "id": "e7"
+    },
+    {
+     "texte": "His car has been sold.",
+     "categorie": "pas",
+     "id": "e8"
+    },
+    {
+     "texte": "They will be invited.",
+     "categorie": "pas",
+     "id": "e9"
+    },
+    {
+     "texte": "The postman was bitten by the dog.",
+     "categorie": "pas",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Which tense?",
+   "consigne": "Range chaque phrase au passif selon son temps.",
+   "categories": [
+    {
+     "id": "pres",
+     "libelle": "Présent"
+    },
+    {
+     "id": "past",
+     "libelle": "Passé"
+    },
+    {
+     "id": "fut",
+     "libelle": "Futur"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "English is spoken here.",
+     "categorie": "pres",
+     "id": "e1"
+    },
+    {
+     "texte": "Cars are made in Japan.",
+     "categorie": "pres",
+     "id": "e2"
+    },
+    {
+     "texte": "The room is cleaned every day.",
+     "categorie": "pres",
+     "id": "e3"
+    },
+    {
+     "texte": "The house was built in 1900.",
+     "categorie": "past",
+     "id": "e4"
+    },
+    {
+     "texte": "The thief was arrested yesterday.",
+     "categorie": "past",
+     "id": "e5"
+    },
+    {
+     "texte": "The letters were sent on Monday.",
+     "categorie": "past",
+     "id": "e6"
+    },
+    {
+     "texte": "The film will be shown tomorrow.",
+     "categorie": "fut",
+     "id": "e7"
+    },
+    {
+     "texte": "The prize will be given next week.",
+     "categorie": "fut",
+     "id": "e8"
+    },
+    {
+     "texte": "The shop will be opened in May.",
+     "categorie": "fut",
+     "id": "e9"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}
