@@ -1,0 +1,622 @@
+{
+ "id": "lng-es-vocab-familia",
+ "titre": "vocabulaire de la famille et du quotidien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "los padres, los abuelos",
+   "verso": "les parents, les grands-parents. Ej. : Mis abuelos viven en un pueblo."
+  },
+  {
+   "id": "f2",
+   "recto": "el hermano, la hermana",
+   "verso": "le frère, la sœur. Ej. : Tengo dos hermanos."
+  },
+  {
+   "id": "f3",
+   "recto": "el tío, la tía",
+   "verso": "l’oncle, la tante. Ej. : Mi tía vive en Valencia."
+  },
+  {
+   "id": "f4",
+   "recto": "el primo, la prima",
+   "verso": "le cousin, la cousine. Ej. : Mi primo es mayor que yo."
+  },
+  {
+   "id": "f5",
+   "recto": "el sobrino, la sobrina",
+   "verso": "le neveu, la nièce. Ej. : Mi sobrina tiene cinco años."
+  },
+  {
+   "id": "f6",
+   "recto": "el suegro, la suegra",
+   "verso": "le beau-père, la belle-mère. Ej. : Mi suegra cocina muy bien."
+  },
+  {
+   "id": "f7",
+   "recto": "el cuñado, la cuñada",
+   "verso": "le beau-frère, la belle-sœur. Ej. : Mi cuñado trabaja en un banco."
+  },
+  {
+   "id": "f8",
+   "recto": "el vecino, la vecina",
+   "verso": "le voisin, la voisine. Ej. : Los vecinos son amables."
+  },
+  {
+   "id": "f9",
+   "recto": "despertarse, levantarse",
+   "verso": "se réveiller, se lever. Ej. : Me despierto a las siete y me levanto enseguida."
+  },
+  {
+   "id": "f10",
+   "recto": "ducharse, vestirse",
+   "verso": "se doucher, s’habiller. Ej. : Me ducho y me visto."
+  },
+  {
+   "id": "f11",
+   "recto": "desayunar, comer, cenar",
+   "verso": "prendre le petit-déjeuner, le déjeuner, le dîner. Ej. : Ceno a las nueve."
+  },
+  {
+   "id": "f12",
+   "recto": "acostarse, dormirse",
+   "verso": "se coucher, s’endormir. Ej. : Me acuesto tarde."
+  },
+  {
+   "id": "f13",
+   "recto": "la compra, hacer la compra",
+   "verso": "les courses, faire les courses. Ej. : Hago la compra los sábados."
+  },
+  {
+   "id": "f14",
+   "recto": "limpiar, cocinar",
+   "verso": "nettoyer, cuisiner. Ej. : Me toca cocinar hoy."
+  },
+  {
+   "id": "f15",
+   "recto": "el piso, la casa",
+   "verso": "l’appartement, la maison. Ej. : Vivimos en un piso pequeño."
+  },
+  {
+   "id": "f16",
+   "recto": "la cocina, el salón, el dormitorio",
+   "verso": "la cuisine, le salon, la chambre. Ej. : El dormitorio está arriba."
+  },
+  {
+   "id": "f17",
+   "recto": "el cuarto de baño",
+   "verso": "la salle de bains. Ej. : El cuarto de baño está al fondo."
+  },
+  {
+   "id": "f18",
+   "recto": "quedar con amigos",
+   "verso": "donner rendez-vous, se retrouver avec des amis. Ej. : Quedo con mis amigos el viernes."
+  },
+  {
+   "id": "f19",
+   "recto": "el fin de semana",
+   "verso": "le week-end. Ej. : El fin de semana salimos al campo."
+  },
+  {
+   "id": "f20",
+   "recto": "el tiempo libre, el ocio",
+   "verso": "le temps libre, les loisirs. Ej. : En mi tiempo libre leo."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "¿Cómo se dice « beau-père » en español?",
+   "choix": [
+    "el cuñado",
+    "el suegro",
+    "el tío",
+    "el yerno"
+   ],
+   "bonne": 1,
+   "indice": "Parent du conjoint.",
+   "explication": "Suegro, suegra : beau-parent.",
+   "notion": "Famille",
+   "retours": [
+    "Non : el cuñado est le beau-frère.",
+    "",
+    "Non : el tío est l’oncle.",
+    "Non : el yerno est le gendre."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "« Mi cuñada » es…",
+   "choix": [
+    "ma cousine",
+    "ma belle-sœur",
+    "ma belle-mère",
+    "ma nièce"
+   ],
+   "bonne": 1,
+   "indice": "Sœur du conjoint ou épouse du frère.",
+   "explication": "Cuñado, cuñada.",
+   "notion": "Famille",
+   "retours": [
+    "Non : cousine se dit « prima ».",
+    "",
+    "Non : belle-mère = suegra.",
+    "Non : nièce = sobrina."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "Los hijos de mis tíos son mis…",
+   "choix": [
+    "sobrinos",
+    "primos",
+    "nietos",
+    "cuñados"
+   ],
+   "bonne": 1,
+   "indice": "Mêmes grands-parents.",
+   "explication": "Primos = cousins.",
+   "notion": "Famille",
+   "retours": [
+    "Non : les sobrinos sont les enfants de mon frère ou de ma sœur.",
+    "",
+    "Non : les nietos sont les enfants de mes enfants.",
+    "Non : les cuñados sont les beaux-frères ou belles-sœurs."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "« Me levanto a las siete » significa…",
+   "choix": [
+    "je me couche à sept heures",
+    "je me lève à sept heures",
+    "je me lave à sept heures",
+    "je me réveille à sept heures"
+   ],
+   "bonne": 1,
+   "indice": "Verbe pronominal.",
+   "explication": "Levantarse = se lever.",
+   "notion": "Routine",
+   "retours": [
+    "Non : se coucher = acostarse.",
+    "",
+    "Non : se laver = lavarse.",
+    "Non : se réveiller = despertarse."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Por la noche me _____ a las once. »",
+   "choix": [
+    "levanto",
+    "ducho",
+    "despierto",
+    "acuesto"
+   ],
+   "bonne": 3,
+   "indice": "Pense à la règle : dormir.",
+   "explication": "Acostarse = se coucher.",
+   "notion": "Routine",
+   "retours": [
+    "Non : levantarse veut dire se lever.",
+    "Non : ducharse veut dire se doucher.",
+    "Non : despertarse veut dire se réveiller.",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "« Hacer la compra » significa…",
+   "choix": [
+    "faire les devoirs",
+    "faire un achat de voiture",
+    "faire les courses",
+    "faire la cuisine"
+   ],
+   "bonne": 2,
+   "indice": "Au supermarché.",
+   "explication": "Hacer la compra = les courses.",
+   "notion": "Quotidien",
+   "retours": [
+    "Non : devoirs = deberes.",
+    "Non : cela se dit « comprar un coche ».",
+    "",
+    "Non : cuisiner = cocinar."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "« El salón » de una casa es…",
+   "choix": [
+    "la salle à manger",
+    "la salle de bains",
+    "la cuisine",
+    "le salon"
+   ],
+   "bonne": 3,
+   "indice": "Pièce principale.",
+   "explication": "Salón = salon, séjour.",
+   "notion": "Maison",
+   "retours": [
+    "Non : salle à manger = comedor.",
+    "Non : salle de bains = cuarto de baño.",
+    "Non : cuisine = cocina.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "Para dormir vas al…",
+   "choix": [
+    "salón",
+    "cuarto de baño",
+    "dormitorio",
+    "balcón"
+   ],
+   "bonne": 2,
+   "indice": "Pense à la règle : chambre.",
+   "explication": "Dormitorio = chambre.",
+   "notion": "Maison",
+   "retours": [
+    "Non : le salon sert à recevoir ou à se détendre.",
+    "Non : on s’y lave.",
+    "",
+    "Non : le balcon est dehors."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "« Quedar con unos amigos » significa…",
+   "choix": [
+    "retrouver des amis",
+    "rester seul",
+    "quitter ses amis",
+    "inviter des amis à partir"
+   ],
+   "bonne": 0,
+   "indice": "Prise de rendez-vous.",
+   "explication": "Quedar con = donner rendez-vous.",
+   "notion": "Verbes utiles",
+   "retours": [
+    "",
+    "Non : rester seul se dit « quedarse solo ».",
+    "Non : quitter = dejar.",
+    "Non : sans rapport."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "¿Cómo se dice « week-end » en español?",
+   "choix": [
+    "el fin de semana",
+    "el final de la semana",
+    "la semana corta",
+    "el domingo"
+   ],
+   "bonne": 0,
+   "indice": "Fin + semana.",
+   "explication": "Fin de semana.",
+   "notion": "Temps",
+   "retours": [
+    "",
+    "Non : cette tournure n’est pas la forme courante.",
+    "Non : cela n’a pas ce sens.",
+    "Non : c’est seulement le dimanche."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "Los padres de mi padre son mis…",
+   "choix": [
+    "abuelos",
+    "tíos",
+    "suegros",
+    "primos"
+   ],
+   "bonne": 0,
+   "indice": "Deux générations plus haut.",
+   "explication": "Abuelos = grands-parents.",
+   "notion": "Famille",
+   "retours": [
+    "",
+    "Non : les tíos sont les frères et sœurs de mes parents.",
+    "Non : les suegros sont les parents du conjoint.",
+    "Non : les primos sont les enfants des oncles et tantes."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "« Un vecino » es…",
+   "choix": [
+    "un voisin",
+    "un cousin",
+    "un habitant d’un village",
+    "un parent éloigné"
+   ],
+   "bonne": 0,
+   "indice": "Il habite à côté.",
+   "explication": "Vecino = voisin.",
+   "notion": "Vocabulaire",
+   "retours": [
+    "",
+    "Non : cousin se dit « primo ».",
+    "Non : habitant se dit « habitante ».",
+    "Non : parent se dit « pariente »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "« Cocinar » significa…",
+   "choix": [
+    "nettoyer",
+    "faire les courses",
+    "cuisiner",
+    "dîner"
+   ],
+   "bonne": 2,
+   "indice": "Cocina = cuisine.",
+   "explication": "Cocinar = préparer à manger.",
+   "notion": "Quotidien",
+   "retours": [
+    "Non : nettoyer = limpiar.",
+    "Non : courses = compra.",
+    "",
+    "Non : dîner = cenar."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "« Mi tiempo libre » es…",
+   "choix": [
+    "mon temps perdu",
+    "ma liberté",
+    "mon temps de travail",
+    "mon temps libre"
+   ],
+   "bonne": 3,
+   "indice": "Libre = libre.",
+   "explication": "Tiempo libre = loisirs.",
+   "notion": "Loisirs",
+   "retours": [
+    "Non : perdu = perdido.",
+    "Non : liberté = libertad.",
+    "Non : travail = trabajo.",
+    ""
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Un primo » est le fils d’un oncle ou d’une tante.",
+   "vrai": true,
+   "explication": "Oui : cousin."
+  },
+  {
+   "id": "v2",
+   "texte": "« Una suegra » est la mère du conjoint.",
+   "vrai": true,
+   "explication": "Oui : belle-mère."
+  },
+  {
+   "id": "v3",
+   "texte": "« Un cuñado » est un cousin.",
+   "vrai": false,
+   "explication": "Non : cuñado = beau-frère."
+  },
+  {
+   "id": "v4",
+   "texte": "« Levantarse » veut dire se coucher.",
+   "vrai": false,
+   "explication": "Non : levantarse = se lever."
+  },
+  {
+   "id": "v5",
+   "texte": "« Desayunar » veut dire prendre le petit-déjeuner.",
+   "vrai": true,
+   "explication": "Oui, c’est exact."
+  },
+  {
+   "id": "v6",
+   "texte": "« La cena » est le déjeuner.",
+   "vrai": false,
+   "explication": "Non : cena = dîner ; déjeuner = comida/almuerzo."
+  },
+  {
+   "id": "v7",
+   "texte": "« El salón » est une pièce de la maison.",
+   "vrai": true,
+   "explication": "Oui : salon."
+  },
+  {
+   "id": "v8",
+   "texte": "« Un sobrino » est le fils d’un frère ou d’une sœur.",
+   "vrai": true,
+   "explication": "Oui : neveu."
+  },
+  {
+   "id": "v9",
+   "texte": "« Hacer la compra » veut dire faire ses devoirs.",
+   "vrai": false,
+   "explication": "Non : faire les courses."
+  },
+  {
+   "id": "v10",
+   "texte": "« Un piso » peut être un appartement.",
+   "vrai": true,
+   "explication": "Oui, c’est exact."
+  },
+  {
+   "id": "v11",
+   "texte": "« Los abuelos » sont les parents de mes parents.",
+   "vrai": true,
+   "explication": "Oui : grands-parents."
+  },
+  {
+   "id": "v12",
+   "texte": "« Quedar con amigos » veut dire les quitter pour toujours.",
+   "vrai": false,
+   "explication": "Non : les retrouver."
+  },
+  {
+   "id": "v13",
+   "texte": "« El fin de semana » désigne le samedi et le dimanche.",
+   "vrai": true,
+   "explication": "Oui, c’est exact."
+  },
+  {
+   "id": "v14",
+   "texte": "« Acostarse » veut dire se réveiller.",
+   "vrai": false,
+   "explication": "Non : se coucher."
+  },
+  {
+   "id": "v15",
+   "texte": "« La vecina » est la voisine.",
+   "vrai": true,
+   "explication": "Oui, c’est exact."
+  },
+  {
+   "id": "v16",
+   "texte": "« Ducharse » veut dire se coiffer.",
+   "vrai": false,
+   "explication": "Non : se doucher ; se coiffer = peinarse."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Famille proche ou famille par alliance ?",
+   "consigne": "Range chaque mot.",
+   "categories": [
+    {
+     "id": "p",
+     "libelle": "Famille proche"
+    },
+    {
+     "id": "a",
+     "libelle": "Famille par alliance"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "el hermano",
+     "categorie": "p"
+    },
+    {
+     "id": "e2",
+     "texte": "la abuela",
+     "categorie": "p"
+    },
+    {
+     "id": "e3",
+     "texte": "la prima",
+     "categorie": "p"
+    },
+    {
+     "id": "e4",
+     "texte": "el tío",
+     "categorie": "p"
+    },
+    {
+     "id": "e5",
+     "texte": "el suegro",
+     "categorie": "a"
+    },
+    {
+     "id": "e6",
+     "texte": "la cuñada",
+     "categorie": "a"
+    },
+    {
+     "id": "e7",
+     "texte": "el yerno",
+     "categorie": "a"
+    },
+    {
+     "id": "e8",
+     "texte": "la nuera",
+     "categorie": "a"
+    }
+   ],
+   "explication": "Les beaux-parents, beaux-frères, gendres et brus sont de la famille par alliance."
+  },
+  {
+   "id": "c2",
+   "titre": "Matin, midi ou soir ?",
+   "consigne": "Range chaque action de la journée.",
+   "categories": [
+    {
+     "id": "m",
+     "libelle": "Matin"
+    },
+    {
+     "id": "md",
+     "libelle": "Midi"
+    },
+    {
+     "id": "n",
+     "libelle": "Soir"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "despertarse",
+     "categorie": "m"
+    },
+    {
+     "id": "e2",
+     "texte": "ducharse",
+     "categorie": "m"
+    },
+    {
+     "id": "e3",
+     "texte": "desayunar",
+     "categorie": "m"
+    },
+    {
+     "id": "e4",
+     "texte": "comer",
+     "categorie": "md"
+    },
+    {
+     "id": "e5",
+     "texte": "hacer la compra",
+     "categorie": "md"
+    },
+    {
+     "id": "e6",
+     "texte": "cenar",
+     "categorie": "n"
+    },
+    {
+     "id": "e7",
+     "texte": "ver la tele",
+     "categorie": "n"
+    },
+    {
+     "id": "e8",
+     "texte": "acostarse",
+     "categorie": "n"
+    }
+   ],
+   "explication": "On se lève le matin, on mange à midi, on se couche le soir."
+  }
+ ]
+}

@@ -1,0 +1,612 @@
+{
+ "id": "lng-es-ser-estar-hay",
+ "titre": "ser, estar et hay",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Ser ou estar : l’identité, la profession, l’origine ?",
+   "verso": "Ser. Ej. : Soy estudiante. Ella es de Chile."
+  },
+  {
+   "id": "f2",
+   "recto": "Ser ou estar : la localisation d’une personne ou d’un objet précis ?",
+   "verso": "Estar. Ej. : Mi casa está cerca del parque."
+  },
+  {
+   "id": "f3",
+   "recto": "Ser ou estar : un état temporaire (fatigué, content) ?",
+   "verso": "Estar. Ej. : Estoy cansado hoy."
+  },
+  {
+   "id": "f4",
+   "recto": "Ser ou estar : une qualité durable (grand, sympathique) ?",
+   "verso": "Ser. Ej. : Mi hermana es simpática."
+  },
+  {
+   "id": "f5",
+   "recto": "Conjugue ser au présent.",
+   "verso": "soy, eres, es, somos, sois, son"
+  },
+  {
+   "id": "f6",
+   "recto": "Conjugue estar au présent.",
+   "verso": "estoy, estás, está, estamos, estáis, están"
+  },
+  {
+   "id": "f7",
+   "recto": "Quand emploie-t-on « hay » ?",
+   "verso": "Pour dire qu’il y a quelque chose (existence), avec un nom indéfini. Ej. : Hay un banco en la plaza."
+  },
+  {
+   "id": "f8",
+   "recto": "« Hay » varie-t-il au pluriel ?",
+   "verso": "Non, il reste « hay ». Ej. : Hay un libro / Hay dos libros."
+  },
+  {
+   "id": "f9",
+   "recto": "Comment dit-on « Le livre est sur la table » ?",
+   "verso": "El libro está sobre la mesa. (Nom défini : estar, pas hay.)"
+  },
+  {
+   "id": "f10",
+   "recto": "Ser ou estar pour l’heure et la date ?",
+   "verso": "Ser. Ej. : Son las tres. Hoy es martes."
+  },
+  {
+   "id": "f11",
+   "recto": "Ser ou estar avec un gérondif (progressif) ?",
+   "verso": "Estar. Ej. : Estoy estudiando."
+  },
+  {
+   "id": "f12",
+   "recto": "Quelle différence entre « ser listo » et « estar listo » ?",
+   "verso": "Ser listo = être malin, intelligent ; estar listo = être prêt."
+  },
+  {
+   "id": "f13",
+   "recto": "Quelle différence entre « ser rico » et « estar rico » ?",
+   "verso": "Ser rico = être riche ; estar rico = être délicieux (nourriture)."
+  },
+  {
+   "id": "f14",
+   "recto": "Quelle différence entre « ser aburrido » et « estar aburrido » ?",
+   "verso": "Ser aburrido = être ennuyeux ; estar aburrido = s’ennuyer."
+  },
+  {
+   "id": "f15",
+   "recto": "Quelle différence entre « ser malo » et « estar malo » ?",
+   "verso": "Ser malo = être méchant, mauvais ; estar malo = être malade."
+  },
+  {
+   "id": "f16",
+   "recto": "Comment dit-on « il faut + infinitif » ?",
+   "verso": "Hay que + infinitif. Ej. : Hay que estudiar."
+  },
+  {
+   "id": "f17",
+   "recto": "Ser ou estar pour la matière ou la possession ?",
+   "verso": "Ser. Ej. : La mesa es de madera. El coche es de Ana."
+  },
+  {
+   "id": "f18",
+   "recto": "Ser ou estar pour l’état civil ou le résultat d’une action (ouvert, fermé) ?",
+   "verso": "Estar pour le résultat : La tienda está abierta. Ser pour l’état civil durable : Es soltero / Está casado (usage courant avec estar)."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Mi padre _____ profesor de matemáticas. »",
+   "choix": [
+    "está",
+    "es",
+    "hay",
+    "son"
+   ],
+   "bonne": 1,
+   "indice": "Profession = identité.",
+   "explication": "On utilise ser pour la profession : Mi padre es profesor.",
+   "notion": "Ser : profession",
+   "retours": [
+    "Non : la profession se dit avec ser.",
+    "",
+    "Non : hay sert à dire qu’il existe quelque chose, pas à décrire une personne.",
+    "Non : « son » est pour le pluriel, ici « mi padre » est singulier."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "Completa : « Madrid _____ en el centro de España. »",
+   "choix": [
+    "es",
+    "está",
+    "hay",
+    "están"
+   ],
+   "bonne": 1,
+   "indice": "Où se trouve la ville ?",
+   "explication": "Localisation = estar. (On dit aussi : Madrid es la capital.)",
+   "notion": "Estar : localisation",
+   "retours": [
+    "Non : la localisation d’un lieu précis se dit avec estar.",
+    "",
+    "Non : hay s’utilise avec un nom indéfini.",
+    "Non : Madrid est singulier."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « En mi clase _____ veinte alumnos. »",
+   "choix": [
+    "son",
+    "hay",
+    "están",
+    "es"
+   ],
+   "bonne": 1,
+   "indice": "Il y a veinte alumnos.",
+   "explication": "Hay = il y a (invariable).",
+   "notion": "Hay",
+   "retours": [
+    "Non : ser n’exprime pas l’existence avec un nombre indéfini ici.",
+    "",
+    "Non : estar demande un nom défini.",
+    "Non : cela ne s’accorde pas avec « veinte alumnos »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "Completa : « Hoy _____ lunes. »",
+   "choix": [
+    "está",
+    "es",
+    "son",
+    "hay"
+   ],
+   "bonne": 1,
+   "indice": "Le jour de la semaine.",
+   "explication": "Hoy es lunes.",
+   "notion": "Ser : date",
+   "retours": [
+    "Non : pour le jour, on dit « es ».",
+    "",
+    "Non : lunes est singulier ici.",
+    "Non : hay ne se combine pas avec le jour de la semaine."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Ahora ella _____ trabajando en casa. »",
+   "choix": [
+    "es",
+    "hay",
+    "son",
+    "está"
+   ],
+   "bonne": 3,
+   "indice": "C’est une action en cours.",
+   "explication": "Estar + gérondif = le progressif.",
+   "notion": "Estar + gérondif",
+   "retours": [
+    "Non : ser ne se combine pas avec le gérondif.",
+    "Non : hay ne s’utilise pas avec le gérondif.",
+    "Non : pas d’accord avec « ella ».",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "« Estoy aburrido » signifie…",
+   "choix": [
+    "je suis ennuyeux",
+    "je suis fatigué",
+    "je m’ennuie",
+    "je suis malade"
+   ],
+   "bonne": 2,
+   "indice": "Estar = état du moment.",
+   "explication": "Estar aburrido = s’ennuyer.",
+   "notion": "Changement de sens",
+   "retours": [
+    "Non : ce serait « soy aburrido ».",
+    "Non : fatigué se dit « cansado ».",
+    "",
+    "Non : malade se dit « enfermo »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "« Esta paella está muy rica » signifie…",
+   "choix": [
+    "cette paella est très riche en calories",
+    "cette paella est très chère",
+    "cette paella est riche",
+    "cette paella est délicieuse"
+   ],
+   "bonne": 3,
+   "indice": "On parle de goût.",
+   "explication": "Estar rico = délicieux.",
+   "notion": "Changement de sens",
+   "retours": [
+    "Non : « rico » veut dire délicieux avec estar.",
+    "Non : cher se dit « cara ».",
+    "Non : « riche » en argent s’emploie avec ser.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "¿Cuál es correcta?",
+   "choix": [
+    "Hay el libro en la mesa.",
+    "Es el libro en la mesa.",
+    "El libro está en la mesa.",
+    "Están el libro en la mesa."
+   ],
+   "bonne": 2,
+   "indice": "Nom précédé de el = défini.",
+   "explication": "Avec un nom défini (el libro), on emploie estar, pas hay.",
+   "notion": "Hay ou estar",
+   "retours": [
+    "Non : avec un nom défini (el libro), on emploie estar.",
+    "Non : la localisation demande estar.",
+    "",
+    "Non : l’accord est faux (el libro = singulier)."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "Completa : « Mis amigos _____ de Colombia. »",
+   "choix": [
+    "son",
+    "están",
+    "hay",
+    "es"
+   ],
+   "bonne": 0,
+   "indice": "Origine + pluriel.",
+   "explication": "Ser de + pays pour l’origine.",
+   "notion": "Ser : origine",
+   "retours": [
+    "",
+    "Non : l’origine se dit avec ser.",
+    "Non : hay n’exprime pas l’origine.",
+    "Non : le sujet est pluriel."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "Completa : « La puerta _____ cerrada. »",
+   "choix": [
+    "está",
+    "es",
+    "hay",
+    "son"
+   ],
+   "bonne": 0,
+   "indice": "Résultat de l’action de fermer.",
+   "explication": "Estar + participe = état résultat.",
+   "notion": "Estar : résultat",
+   "retours": [
+    "",
+    "Non : le résultat d’une action (porte fermée) se dit avec estar.",
+    "Non : hay ne se combine pas avec un participe de cette façon.",
+    "Non : « puerta » est singulier."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "« Mi hermano es malo » signifie…",
+   "choix": [
+    "mon frère est méchant",
+    "mon frère est malade",
+    "mon frère est fatigué",
+    "mon frère est absent"
+   ],
+   "bonne": 0,
+   "indice": "Ser = qualité.",
+   "explication": "Ser malo = méchant, de mauvaise qualité.",
+   "notion": "Changement de sens",
+   "retours": [
+    "",
+    "Non : malade se dit « está malo ».",
+    "Non : fatigué se dit « está cansado ».",
+    "Non : absent se dit « está ausente »."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « _____ que ahorrar agua. »",
+   "choix": [
+    "Hay",
+    "Es",
+    "Está",
+    "Son"
+   ],
+   "bonne": 0,
+   "indice": "Obligation impersonnelle.",
+   "explication": "Hay que + infinitif = il faut.",
+   "notion": "Hay que",
+   "retours": [
+    "",
+    "Non : « es que » existe mais ne veut pas dire « il faut ».",
+    "Non : estar ne s’emploie pas ainsi.",
+    "Non : son est un pluriel de ser."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "Completa : « El concierto _____ a las nueve. »",
+   "choix": [
+    "está",
+    "hay",
+    "es",
+    "son"
+   ],
+   "bonne": 2,
+   "indice": "L’heure d’un événement.",
+   "explication": "Ser pour les événements : La fiesta es en mi casa.",
+   "notion": "Ser : événement",
+   "retours": [
+    "Non : un événement se situe dans le temps avec ser.",
+    "Non : on dit « hay un concierto » pour dire qu’il existe, pas pour l’heure.",
+    "",
+    "Non : l’accord ne convient pas."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "Completa : « Nosotros _____ muy contentos hoy. »",
+   "choix": [
+    "somos",
+    "hay",
+    "están",
+    "estamos"
+   ],
+   "bonne": 3,
+   "indice": "Content aujourd’hui.",
+   "explication": "Estar + adjectif d’état.",
+   "notion": "Estar : état",
+   "retours": [
+    "Non : être content aujourd’hui est un état temporaire (estar).",
+    "Non : hay n’exprime pas un état.",
+    "Non : « nosotros » demande « estamos ».",
+    ""
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "On dit « Hay dos libros en la mesa ».",
+   "vrai": true,
+   "explication": "Oui : hay est invariable devant un nom indéfini."
+  },
+  {
+   "id": "v2",
+   "texte": "On dit « Los libros hay en la mesa ».",
+   "vrai": false,
+   "explication": "Non : avec un nom défini on emploie estar : Los libros están en la mesa."
+  },
+  {
+   "id": "v3",
+   "texte": "Pour la profession, on emploie ser.",
+   "vrai": true,
+   "explication": "Oui : Soy estudiante."
+  },
+  {
+   "id": "v4",
+   "texte": "Pour la localisation d’une personne, on emploie ser.",
+   "vrai": false,
+   "explication": "Non : on emploie estar."
+  },
+  {
+   "id": "v5",
+   "texte": "« Estar listo » signifie être prêt.",
+   "vrai": true,
+   "explication": "Oui : Estoy listo = je suis prêt."
+  },
+  {
+   "id": "v6",
+   "texte": "« Ser rico » veut dire être délicieux.",
+   "vrai": false,
+   "explication": "Non : ser rico = être riche ; estar rico = être délicieux."
+  },
+  {
+   "id": "v7",
+   "texte": "Avec un gérondif, on emploie estar.",
+   "vrai": true,
+   "explication": "Oui : Estoy comiendo."
+  },
+  {
+   "id": "v8",
+   "texte": "« Hoy es martes » est correct.",
+   "vrai": true,
+   "explication": "Oui : ser pour le jour."
+  },
+  {
+   "id": "v9",
+   "texte": "« Hoy está martes » est correct.",
+   "vrai": false,
+   "explication": "Non : on dit Hoy es martes."
+  },
+  {
+   "id": "v10",
+   "texte": "« Hay que » exprime une obligation impersonnelle.",
+   "vrai": true,
+   "explication": "Oui : Hay que respetar las reglas."
+  },
+  {
+   "id": "v11",
+   "texte": "« Ser » s’emploie pour un état temporaire.",
+   "vrai": false,
+   "explication": "Non : c’est le rôle de estar."
+  },
+  {
+   "id": "v12",
+   "texte": "« Mi hermano es de Sevilla » exprime l’origine.",
+   "vrai": true,
+   "explication": "Oui : ser de + lieu = origine."
+  },
+  {
+   "id": "v13",
+   "texte": "« Estar malo » veut dire être méchant.",
+   "vrai": false,
+   "explication": "Non : estar malo = être malade."
+  },
+  {
+   "id": "v14",
+   "texte": "« El concierto es en el teatro » est correct.",
+   "vrai": true,
+   "explication": "Oui : pour un événement, ser donne le lieu."
+  },
+  {
+   "id": "v15",
+   "texte": "« Soy cansado » veut dire « je suis fatigué ».",
+   "vrai": false,
+   "explication": "Non : on dit « estoy cansado »."
+  },
+  {
+   "id": "v16",
+   "texte": "« ¿Qué hora es? » est la bonne question pour demander l’heure.",
+   "vrai": true,
+   "explication": "Oui : on dit aussi « Son las cinco ». "
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Ser ou estar ?",
+   "consigne": "Quel verbe emploie-t-on dans chaque phrase ?",
+   "categories": [
+    {
+     "id": "ser",
+     "libelle": "Ser"
+    },
+    {
+     "id": "estar",
+     "libelle": "Estar"
+    },
+    {
+     "id": "hay",
+     "libelle": "Hay"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Mi madre ___ médica.",
+     "categorie": "ser"
+    },
+    {
+     "id": "e2",
+     "texte": "Hoy ___ miércoles.",
+     "categorie": "ser"
+    },
+    {
+     "id": "e3",
+     "texte": "Ellos ___ de Perú.",
+     "categorie": "ser"
+    },
+    {
+     "id": "e4",
+     "texte": "La tienda ___ cerrada.",
+     "categorie": "estar"
+    },
+    {
+     "id": "e5",
+     "texte": "Yo ___ estudiando.",
+     "categorie": "estar"
+    },
+    {
+     "id": "e6",
+     "texte": "El banco ___ en la esquina.",
+     "categorie": "estar"
+    },
+    {
+     "id": "e7",
+     "texte": "___ un restaurante cerca.",
+     "categorie": "hay"
+    },
+    {
+     "id": "e8",
+     "texte": "___ muchas personas en la fiesta.",
+     "categorie": "hay"
+    }
+   ],
+   "explication": "Ser : identité, origine, date. Estar : état, localisation précise. Hay : existence."
+  },
+  {
+   "id": "c2",
+   "titre": "Sens selon le verbe",
+   "consigne": "Range chaque phrase selon qu’elle décrit une qualité durable ou un état du moment.",
+   "categories": [
+    {
+     "id": "q",
+     "libelle": "Qualité (ser)"
+    },
+    {
+     "id": "e",
+     "libelle": "État du moment (estar)"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "Es muy inteligente",
+     "categorie": "q"
+    },
+    {
+     "id": "e2",
+     "texte": "Es alto",
+     "categorie": "q"
+    },
+    {
+     "id": "e3",
+     "texte": "Es generoso",
+     "categorie": "q"
+    },
+    {
+     "id": "e4",
+     "texte": "Es español",
+     "categorie": "q"
+    },
+    {
+     "id": "e5",
+     "texte": "Está enfadado",
+     "categorie": "e"
+    },
+    {
+     "id": "e6",
+     "texte": "Está cansada",
+     "categorie": "e"
+    },
+    {
+     "id": "e7",
+     "texte": "Está enferma",
+     "categorie": "e"
+    },
+    {
+     "id": "e8",
+     "texte": "Estamos contentos",
+     "categorie": "e"
+    }
+   ],
+   "explication": "Ser pour ce qui définit la personne ; estar pour ce qui change."
+  }
+ ]
+}
