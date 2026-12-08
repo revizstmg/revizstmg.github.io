@@ -1,0 +1,2447 @@
+{
+ "id": "lng-es-lecture",
+ "langue": "es",
+ "dir": "ltr",
+ "niveaux": {
+  "A2": [
+   {
+    "id": "es-a2-1",
+    "titre": "Un piso compartido",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Me llamo Lucía y tengo diecisiete años. Desde septiembre vivo en Valencia, en un piso compartido con dos compañeras, porque mi instituto está lejos de mi pueblo. Es mi primer año fuera de casa y todavía aprendo a organizarme.",
+     "Mi habitación es pequeña, pero tiene una ventana grande y un escritorio. Allí estudio por las tardes. La cocina y el salón son para todas. Tengo también un armario y una cama muy cómoda. Los sábados hacemos la compra por la mañana, limpiamos el piso por la tarde y cenamos con amigos por la noche.",
+     "A veces escuchamos música, pero a las once apagamos todo, porque los vecinos duermen. Mi barrio tiene un mercado, una biblioteca y un parque. En el parque leo y hablo por teléfono con mi madre. Los domingos descanso y preparo las clases de la semana. Me gusta mucho mi nueva vida."
+    ],
+    "glossaire": [
+     {
+      "mot": "piso compartido",
+      "sens": "colocation (appartement partagé)"
+     },
+     {
+      "mot": "la compra",
+      "sens": "les courses"
+     },
+     {
+      "mot": "vecinos",
+      "sens": "voisins"
+     },
+     {
+      "mot": "apagar",
+      "sens": "éteindre"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Por qué vive Lucía en Valencia?",
+      "choix": [
+       "Porque su instituto está lejos de su pueblo",
+       "Porque trabaja en un mercado",
+       "Porque sus padres viven allí",
+       "Porque quiere vivir sola"
+      ],
+      "bonne": 0,
+      "explication": "Le texte dit : « porque mi instituto está lejos de mi pueblo ».",
+      "retours": [
+       "",
+       "Non : elle n'évoque aucun travail, seulement ses études.",
+       "Non : c'est sa mère qu'elle appelle au téléphone, donc elle vit ailleurs.",
+       "Non : elle vit « con dos compañeras »."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Cómo es la habitación de Lucía?",
+      "choix": [
+       "Grande y sin ventana",
+       "Pequeña, con una ventana grande",
+       "Pequeña y sin escritorio",
+       "Grande, con una cocina"
+      ],
+      "bonne": 1,
+      "explication": "« Mi habitación es pequeña, pero tiene una ventana grande y un escritorio. »",
+      "retours": [
+       "Non : elle est petite.",
+       "",
+       "Non : elle a un bureau (« un escritorio »).",
+       "Non : la cuisine est une pièce commune."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Lucía comparte la cocina y el salón con sus compañeras.",
+      "vrai": true,
+      "justification": "La cocina y el salón son para todas.",
+      "explication": "La cuisine et le salon sont des espaces communs aux trois colocataires.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los sábados la música continúa toda la noche.",
+      "vrai": false,
+      "justification": "A veces escuchamos música, pero a las once apagamos todo, porque los vecinos duermen.",
+      "explication": "À onze heures elles éteignent tout par respect pour les voisins.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "la compra",
+      "q": "¿Qué significa «la compra» en el texto?",
+      "choix": [
+       "Les courses",
+       "La vente",
+       "Le loyer",
+       "La cuisine"
+      ],
+      "bonne": 0,
+      "explication": "« Hacemos la compra por la mañana » : elles font les courses (hacer la compra).",
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué hay en el barrio de Lucía?",
+      "choix": [
+       "Un cine, un mercado y un museo",
+       "Un mercado, una biblioteca y un parque",
+       "Una escuela, un banco y un parque",
+       "Una biblioteca, un hospital y una piscina"
+      ],
+      "bonne": 1,
+      "explication": "« Mi barrio tiene un mercado, una biblioteca y un parque. »",
+      "niveau": 1
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las actividades del sábado.",
+      "elements": [
+       "Hacen la compra",
+       "Limpian el piso",
+       "Cenan con amigos",
+       "Apagan la música"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-a2-2",
+    "titre": "El barrio de mi abuelo",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "Mi abuelo Manuel tiene setenta y ocho años y vive en un barrio de Bilbao junto al río. Cuando era niño, allí había una gran fábrica de barcos. Su padre trabajaba en ella y toda la familia vivía cerca. Los obreros salían a las seis y los niños jugaban en la calle.",
+     "Hoy la fábrica ya no existe. En su lugar hay un museo con fotos, máquinas antiguas y mapas. El domingo pasado fui con mi abuelo y vi una foto de su padre con otros obreros. Mi abuelo se puso muy contento y me contó muchas historias.",
+     "Después caminamos por la calle donde jugaba de niño. Ahora hay tiendas nuevas, un café y una escuela. Mi abuelo me enseña la ventana de su antigua casa. Mi abuelo dice que el barrio ha cambiado mucho, pero que sus recuerdos siguen allí. Yo creo que es importante guardar la memoria de los lugares."
+    ],
+    "glossaire": [
+     {
+      "mot": "fábrica",
+      "sens": "usine"
+     },
+     {
+      "mot": "obreros",
+      "sens": "ouvriers"
+     },
+     {
+      "mot": "recuerdos",
+      "sens": "souvenirs"
+     },
+     {
+      "mot": "antiguo",
+      "sens": "ancien"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Qué había antes en el barrio de Manuel?",
+      "choix": [
+       "Un museo",
+       "Una fábrica de barcos",
+       "Un mercado",
+       "Una escuela"
+      ],
+      "bonne": 1,
+      "explication": "« Cuando era niño, allí había una gran fábrica de barcos. »",
+      "retours": [
+       "Non : le musée est ce qu'il y a aujourd'hui.",
+       "",
+       "Non : le marché n'est pas mentionné.",
+       "Non : l'école est une des choses nouvelles d'aujourd'hui."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué hay hoy en el lugar de la fábrica?",
+      "choix": [
+       "Un parque",
+       "Unas tiendas",
+       "Un museo",
+       "Un puerto"
+      ],
+      "bonne": 2,
+      "explication": "« En su lugar hay un museo con fotos, máquinas antiguas y mapas. »",
+      "retours": [
+       "Non : aucun parc n'est cité.",
+       "Non : les boutiques sont dans la rue où jouait Manuel, pas à la place de l'usine.",
+       "",
+       "Non : le port n'est pas évoqué."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "El padre de Manuel trabajaba en la fábrica.",
+      "vrai": true,
+      "justification": "Su padre trabajaba en ella y toda la familia vivía cerca.",
+      "explication": "Le père de Manuel travaillait à l'usine et la famille habitait près.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Según Manuel, el barrio no ha cambiado.",
+      "vrai": false,
+      "justification": "Mi abuelo dice que el barrio ha cambiado mucho, pero que sus recuerdos siguen allí.",
+      "explication": "Manuel affirme que le quartier a beaucoup changé, mais que ses souvenirs restent.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "recuerdos",
+      "q": "¿Qué significa «recuerdos» en el texto?",
+      "choix": [
+       "Cadeaux",
+       "Souvenirs",
+       "Rêves",
+       "Maisons"
+      ],
+      "bonne": 1,
+      "explication": "« Sus recuerdos siguen allí » : ses souvenirs sont toujours là.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Por qué se puso contento el abuelo en el museo?",
+      "choix": [
+       "Porque vio una foto de su padre",
+       "Porque compró un mapa",
+       "Porque encontró un amigo",
+       "Porque no había gente"
+      ],
+      "bonne": 0,
+      "explication": "Le texte dit que la narratrice a vu « una foto de su padre con otros obreros » et que « mi abuelo se puso muy contento ».",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del domingo.",
+      "elements": [
+       "Van al museo",
+       "Ven una foto del padre de Manuel",
+       "Caminan por la calle de su infancia",
+       "La narradora habla de la memoria de los lugares"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-a2-3",
+    "titre": "El libro y la película",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "A Clara le encantan las novelas de aventuras. Este mes lee un libro sobre un chico que viaja a una isla misteriosa para buscar un tesoro. El libro tiene doscientas páginas y Clara lo lee cada noche antes de dormir.",
+     "Un viernes, su amigo Pablo la invita al cine. Dan la película del mismo libro. Clara acepta enseguida, pero al salir está un poco triste. En la película el chico viaja con un perro y la isla es muy bonita, pero en el libro él va solo y la isla es oscura y peligrosa. El director cambió también algunas escenas.",
+     "Pablo piensa que la película es mejor, porque tiene música y colores. Clara prefiere el libro, porque puede imaginar los personajes a su manera. Al final, los dos están de acuerdo en una cosa: una historia puede ser diferente en cada forma, y las dos son interesantes."
+    ],
+    "glossaire": [
+     {
+      "mot": "tesoro",
+      "sens": "trésor"
+     },
+     {
+      "mot": "peligrosa",
+      "sens": "dangereuse"
+     },
+     {
+      "mot": "a su manera",
+      "sens": "à sa façon"
+     },
+     {
+      "mot": "está de acuerdo",
+      "sens": "est d'accord"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿De qué trata el libro que lee Clara?",
+      "choix": [
+       "De una familia que viaja en tren",
+       "De un chico que busca un tesoro en una isla",
+       "De un perro que se pierde en la ciudad",
+       "De una niña que estudia música"
+      ],
+      "bonne": 1,
+      "explication": "« Un libro sobre un chico que viaja a una isla misteriosa para buscar un tesoro. »",
+      "retours": [
+       "Non : aucun train ni famille n'est mentionné.",
+       "",
+       "Non : le chien apparaît seulement dans le film.",
+       "Non : la musique est un atout du film, pas le sujet du livre."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué diferencia hay entre el libro y la película?",
+      "choix": [
+       "En el libro hay un perro",
+       "En la película el chico va solo",
+       "En la película el chico viaja con un perro",
+       "En el libro la isla es muy bonita"
+      ],
+      "bonne": 2,
+      "explication": "Dans le film « el chico viaja con un perro », dans le livre « él va solo ».",
+      "retours": [
+       "Non : le chien est dans le film.",
+       "Non : il est seul dans le livre.",
+       "",
+       "Non : l'île est belle dans le film, sombre dans le livre."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Clara sale del cine un poco triste.",
+      "vrai": true,
+      "justification": "Clara acepta enseguida, pero al salir está un poco triste.",
+      "explication": "Clara est un peu triste à la sortie, car le film diffère du livre.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Pablo prefiere el libro.",
+      "vrai": false,
+      "justification": "Pablo piensa que la película es mejor, porque tiene música y colores.",
+      "explication": "C'est Pablo qui préfère le film ; Clara préfère le livre.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "peligrosa",
+      "q": "¿Qué significa «peligrosa» en el texto?",
+      "choix": [
+       "Dangereuse",
+       "Lointaine",
+       "Chaude",
+       "Petite"
+      ],
+      "bonne": 0,
+      "explication": "« Oscura y peligrosa » : sombre et dangereuse (peligro = danger).",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué piensan Clara y Pablo al final?",
+      "choix": [
+       "Que el libro es mejor que la película",
+       "Que la película es mejor que el libro",
+       "Que las dos formas de contar la historia son interesantes",
+       "Que no hay que leer novelas"
+      ],
+      "bonne": 2,
+      "explication": "Ils sont d'accord : « una historia puede ser diferente en cada forma, y las dos son interesantes ».",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "Clara lee el libro cada noche",
+       "Pablo invita a Clara al cine",
+       "Clara ve la película",
+       "Clara y Pablo hablan de sus opiniones"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-a2-4",
+    "titre": "De la carta al móvil",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Mi abuela Rosa vive en un pueblo pequeño de Andalucía. Cuando era joven, escribía cartas a su hermana, que trabajaba en Madrid. Tardaban una semana en llegar y mi abuela esperaba cada respuesta con mucha ilusión.",
+     "Hoy yo me comunico de otra manera. Tengo un móvil y escribo mensajes a mis amigos todos los días. También hago videollamadas con mi abuela los domingos. Mi abuela ve mi cara en la pantalla y me enseña sus flores. Es muy rápido y muy cómodo.",
+     "Sin embargo, mi abuela dice que una carta es especial, porque se guarda y se puede leer otra vez. Por eso, para su cumpleaños, voy a escribirle una carta a mano. Creo que va a estar muy contenta. Los mensajes son útiles, pero las cartas son más personales. Además, la letra de cada persona es diferente."
+    ],
+    "glossaire": [
+     {
+      "mot": "carta",
+      "sens": "lettre"
+     },
+     {
+      "mot": "tardar",
+      "sens": "mettre du temps"
+     },
+     {
+      "mot": "videollamada",
+      "sens": "appel vidéo"
+     },
+     {
+      "mot": "a mano",
+      "sens": "à la main"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuánto tardaban en llegar las cartas de Rosa?",
+      "choix": [
+       "Un día",
+       "Una semana",
+       "Un mes",
+       "Una hora"
+      ],
+      "bonne": 1,
+      "explication": "« Tardaban una semana en llegar. »",
+      "retours": [
+       "Non : un jour, c'est la rapidité d'aujourd'hui, pas celle des lettres d'avant.",
+       "",
+       "Non : le texte parle d'une semaine.",
+       "Non : une lettre n'arrive pas en une heure."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Cuándo hace la narradora videollamadas con su abuela?",
+      "choix": [
+       "Los lunes",
+       "Todos los días",
+       "Los domingos",
+       "En su cumpleaños"
+      ],
+      "bonne": 2,
+      "explication": "« También hago videollamadas con mi abuela los domingos. »",
+      "retours": [
+       "Non : le lundi n'est pas mentionné.",
+       "Non : ce sont les messages aux amis qui sont quotidiens.",
+       "",
+       "Non : pour son anniversaire, elle prévoit une lettre."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "La hermana de Rosa trabajaba en Madrid.",
+      "vrai": true,
+      "justification": "Cuando era joven, escribía cartas a su hermana, que trabajaba en Madrid.",
+      "explication": "Rosa écrivait à sa sœur, qui travaillait à Madrid.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Para la abuela, las cartas no son importantes.",
+      "vrai": false,
+      "justification": "Sin embargo, mi abuela dice que una carta es especial, porque se guarda y se puede leer otra vez.",
+      "explication": "Pour la grand-mère, la lettre est spéciale car on la garde et on peut la relire.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "cómodo",
+      "q": "En «es muy rápido y muy cómodo», ¿qué significa «cómodo»?",
+      "choix": [
+       "Pratique, confortable",
+       "Cher",
+       "Difficile",
+       "Silencieux"
+      ],
+      "bonne": 0,
+      "explication": "« Cómodo » signifie pratique ou confortable : les appels sont simples et rapides.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Por qué va a escribir una carta la narradora?",
+      "choix": [
+       "Porque no tiene móvil",
+       "Porque quiere dar un regalo más personal a su abuela",
+       "Porque su abuela no tiene pantalla",
+       "Porque las cartas llegan más rápido"
+      ],
+      "bonne": 1,
+      "explication": "Elle pense que « las cartas son más personales » et veut en écrire une pour l'anniversaire de sa grand-mère.",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los medios de comunicación según el texto (del pasado al futuro).",
+      "elements": [
+       "Rosa escribe cartas a su hermana",
+       "La narradora envía mensajes a sus amigos",
+       "La narradora hace videollamadas con su abuela",
+       "La narradora escribe una carta a mano"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-a2-5",
+    "titre": "Un día sin pantallas",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "En mi instituto hay un reto: pasar un día entero sin pantallas. Mi clase decide participar el sábado. Mis padres también participan. Yo no estoy muy seguro, porque normalmente uso el móvil y el ordenador durante muchas horas.",
+     "Por la mañana me despierto sin mirar el teléfono. Es raro. Desayuno con mi familia y hablamos de nuestros planes. Después salgo a pasear con mi perro y encuentro a una vecina que no veía desde hace meses. Por la tarde juego al fútbol con mis amigos en el parque.",
+     "Por la noche me siento un poco aburrido, pero también más tranquilo. Duermo muy bien. Al día siguiente, mi profesora pregunta: «¿Qué habéis aprendido?». Yo respondo que las pantallas son útiles, pero que es necesario controlar el tiempo. Ahora uso el móvil solo una hora por la tarde y salgo más con mis amigos."
+    ],
+    "glossaire": [
+     {
+      "mot": "reto",
+      "sens": "défi"
+     },
+     {
+      "mot": "pantalla",
+      "sens": "écran"
+     },
+     {
+      "mot": "pasear",
+      "sens": "se promener"
+     },
+     {
+      "mot": "aburrido",
+      "sens": "ennuyé"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Qué reto propone el instituto?",
+      "choix": [
+       "Pasar un día sin pantallas",
+       "Hacer deporte toda la semana",
+       "Aprender un idioma nuevo",
+       "Escribir una carta"
+      ],
+      "bonne": 0,
+      "explication": "« Hay un reto: pasar un día entero sin pantallas. »",
+      "retours": [
+       "",
+       "Non : le sport n'est pas le défi ; il joue seulement au football.",
+       "Non : aucune langue n'est citée.",
+       "Non : l'écriture de lettres n'est pas le sujet."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué hace el narrador por la tarde?",
+      "choix": [
+       "Estudia en la biblioteca",
+       "Juega al fútbol con sus amigos",
+       "Visita a su abuela",
+       "Mira una serie"
+      ],
+      "bonne": 1,
+      "explication": "« Por la tarde juego al fútbol con mis amigos en el parque. »",
+      "retours": [
+       "Non : la bibliothèque n'est pas mentionnée.",
+       "",
+       "Non : il croise une voisine le matin, pas sa grand-mère.",
+       "Non : c'est justement un jour sans écran."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "El narrador está seguro de querer participar en el reto.",
+      "vrai": false,
+      "justification": "Yo no estoy muy seguro, porque normalmente uso el móvil y el ordenador durante muchas horas.",
+      "explication": "Il hésite car il utilise beaucoup son téléphone et son ordinateur.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "El narrador encuentra a una vecina durante el paseo.",
+      "vrai": true,
+      "justification": "Después salgo a pasear con mi perro y encuentro a una vecina que no veía desde hace meses.",
+      "explication": "Pendant la promenade avec son chien, il rencontre une voisine.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "controlar",
+      "q": "En «es necesario controlar el tiempo», ¿qué significa «controlar»?",
+      "choix": [
+       "Gérer, limiter",
+       "Oublier",
+       "Acheter",
+       "Mesurer la température"
+      ],
+      "bonne": 0,
+      "explication": "« Controlar el tiempo » veut dire limiter le temps passé devant les écrans.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué cambia después del reto?",
+      "choix": [
+       "Ya no usa el móvil",
+       "Usa el móvil menos tiempo y sale más",
+       "Usa más el ordenador",
+       "Cambia de instituto"
+      ],
+      "bonne": 1,
+      "explication": "Il dit : « Ahora uso el móvil solo una hora por la tarde y salgo más con mis amigos ».",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del día.",
+      "elements": [
+       "Desayuna con su familia",
+       "Pasea con su perro",
+       "Juega al fútbol",
+       "Duerme muy bien"
+      ],
+      "niveau": 1
+     }
+    ]
+   },
+   {
+    "id": "es-a2-6",
+    "titre": "Un viaje a Bruselas",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Mi clase de segundo hace un viaje a Bruselas en primavera. Bruselas es la capital de Bélgica y también un centro importante de la Unión Europea. Vamos en autobús con dos profesores durante cuatro días. Dormimos en un albergue cerca del centro.",
+     "El lunes visitamos el Parlamento Europeo. Una guía nos explica que hay veintisiete países en la Unión y que los diputados hablan muchos idiomas. En cada mesa hay auriculares para escuchar la traducción. Me parece fascinante.",
+     "El martes probamos el chocolate y las patatas fritas belgas. Pagamos con euros, como en España, y es muy cómodo: no cambiamos dinero. Por la noche, en el albergue, conozco a unos estudiantes alemanes y hablamos en inglés. Me doy cuenta de que tenemos los mismos gustos: música, deporte y videojuegos. Europa no me parece tan lejana ahora."
+    ],
+    "glossaire": [
+     {
+      "mot": "diputados",
+      "sens": "députés"
+     },
+     {
+      "mot": "auriculares",
+      "sens": "écouteurs, casque"
+     },
+     {
+      "mot": "patatas fritas",
+      "sens": "frites"
+     },
+     {
+      "mot": "lejana",
+      "sens": "lointaine"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuántos días dura el viaje?",
+      "choix": [
+       "Dos",
+       "Tres",
+       "Cuatro",
+       "Siete"
+      ],
+      "bonne": 2,
+      "explication": "« Vamos en autobús con dos profesores durante cuatro días. »",
+      "retours": [
+       "Non : « dos » désigne les professeurs, pas les jours.",
+       "Non : le texte indique quatre jours.",
+       "",
+       "Non : sept n'apparaît pas dans le texte."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué visitan el lunes?",
+      "choix": [
+       "Una fábrica de chocolate",
+       "El Parlamento Europeo",
+       "Un museo de arte",
+       "Una escuela alemana"
+      ],
+      "bonne": 1,
+      "explication": "« El lunes visitamos el Parlamento Europeo. »",
+      "retours": [
+       "Non : le chocolat est goûté mardi, pas visité.",
+       "",
+       "Non : aucun musée n'est cité.",
+       "Non : ils rencontrent des étudiants allemands mardi soir."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "En el Parlamento hay auriculares para escuchar la traducción.",
+      "vrai": true,
+      "justification": "En cada mesa hay auriculares para escuchar la traducción.",
+      "explication": "Les députés parlent plusieurs langues : les casques donnent la traduction.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los estudiantes cambian dinero en Bélgica.",
+      "vrai": false,
+      "justification": "Pagamos con euros, como en España, y es muy cómodo: no cambiamos dinero.",
+      "explication": "La Belgique utilise l'euro comme l'Espagne : pas besoin de changer d'argent.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "lejana",
+      "q": "En «Europa no me parece tan lejana», ¿qué significa «lejana»?",
+      "choix": [
+       "Lointaine",
+       "Dangereuse",
+       "Pauvre",
+       "Froide"
+      ],
+      "bonne": 0,
+      "explication": "« Lejana » vient de « lejos » (loin) : l'Europe ne lui semble plus si lointaine.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Por qué Europa le parece menos lejana al narrador?",
+      "choix": [
+       "Porque habla alemán",
+       "Porque descubre que tiene gustos comunes con jóvenes europeos",
+       "Porque vive en Bélgica",
+       "Porque no necesita traducción"
+      ],
+      "bonne": 1,
+      "explication": "Il parle avec des étudiants allemands et constate « tenemos los mismos gustos ».",
+      "niveau": 2
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "Viajan en autobús a Bruselas",
+       "Visitan el Parlamento Europeo",
+       "Prueban el chocolate belga",
+       "Hablan con estudiantes alemanes"
+      ],
+      "niveau": 2
+     }
+    ]
+   }
+  ],
+  "B1": [
+   {
+    "id": "es-b1-1",
+    "titre": "La oficina en el salón",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Hace un año, mi empresa propuso el teletrabajo dos días por semana. Al principio me pareció una idea fantástica: sin atascos, sin prisas por la mañana y con la posibilidad de comer en casa. Sin embargo, pronto descubrí que no todo era tan fácil como imaginaba. Mis compañeros de oficina me decían que era una gran oportunidad, y yo estaba de acuerdo.",
+     "Mi piso es pequeño y no tengo un despacho. Trabajaba en la mesa del salón, de modo que, cuando terminaba la jornada, el ordenador seguía allí, delante de mí. Era difícil separar mi vida profesional de mi vida privada. Además, mi compañero de piso me interrumpía a menudo, aunque sin mala intención.",
+     "Otro problema era la soledad. En la oficina charlaba con mis colegas durante el café; en casa, en cambio, pasaba horas sin hablar con nadie, salvo por videollamada. Al cabo de unas semanas, me sentía cansada y un poco triste sin saber por qué.",
+     "Poco a poco encontré algunas soluciones. Compré un biombo para esconder el escritorio al final del día y acordé con mi compañero unos horarios de silencio. También empecé a salir a pasear a mediodía, para cambiar de aire y encontrarme con otras personas en el parque del barrio.",
+     "Hoy pienso que el teletrabajo tiene ventajas importantes, pero exige disciplina. Si el hogar se convierte en oficina, hay que proteger los momentos de descanso. Y, aunque la tecnología nos permite trabajar en cualquier lugar, no debemos olvidar que el espacio público, con sus encuentros inesperados, sigue siendo necesario."
+    ],
+    "glossaire": [
+     {
+      "mot": "teletrabajo",
+      "sens": "télétravail"
+     },
+     {
+      "mot": "atasco",
+      "sens": "embouteillage"
+     },
+     {
+      "mot": "biombo",
+      "sens": "paravent"
+     },
+     {
+      "mot": "jornada",
+      "sens": "journée de travail"
+     },
+     {
+      "mot": "a menudo",
+      "sens": "souvent"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es la conclusión principal de la autora?",
+      "choix": [
+       "El teletrabajo es perfecto y no tiene problemas",
+       "El teletrabajo es útil, pero exige disciplina y proteger el descanso",
+       "Hay que volver a trabajar siempre en la oficina",
+       "El espacio público ya no es necesario"
+      ],
+      "bonne": 1,
+      "explication": "Elle conclut : « el teletrabajo tiene ventajas importantes, pero exige disciplina » et il faut « proteger los momentos de descanso ».",
+      "retours": [
+       "Non : elle décrit plusieurs difficultés.",
+       "",
+       "Non : elle ne rejette pas le télétravail, elle en voit les avantages.",
+       "Non : elle affirme au contraire que l'espace public « sigue siendo necesario »."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Por qué le resultaba difícil separar vida profesional y vida privada?",
+      "choix": [
+       "Porque trabajaba demasiadas horas",
+       "Porque su jefe la llamaba de noche",
+       "Porque el ordenador seguía delante de ella al terminar la jornada",
+       "Porque no tenía conexión a internet"
+      ],
+      "bonne": 2,
+      "explication": "Elle travaillait dans le salon : « el ordenador seguía allí, delante de mí ».",
+      "retours": [
+       "Non : le texte ne parle pas du nombre d'heures.",
+       "Non : le patron n'est pas mentionné.",
+       "",
+       "Non : la connexion n'est jamais un problème dans le texte."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "La autora tiene un despacho en su piso.",
+      "vrai": false,
+      "justification": "Mi piso es pequeño y no tengo un despacho.",
+      "explication": "Son appartement est petit et elle n'a pas de bureau.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "La autora sale a pasear a mediodía.",
+      "vrai": true,
+      "justification": "También empecé a salir a pasear a mediodía, para cambiar de aire y encontrarme con otras personas en el parque del barrio.",
+      "explication": "Elle sort se promener à midi, pour changer d'air et croiser d'autres personnes.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "a menudo",
+      "q": "En «mi compañero de piso me interrumpía a menudo», ¿qué significa «a menudo»?",
+      "choix": [
+       "Rarement",
+       "Souvent",
+       "Soudain",
+       "Volontairement"
+      ],
+      "bonne": 1,
+      "explication": "« A menudo » signifie « souvent » : le colocataire l'interrompait fréquemment.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Por qué menciona la autora el espacio público al final del texto?",
+      "choix": [
+       "Porque quiere vivir en una plaza",
+       "Porque piensa que salir y encontrar a otras personas sigue siendo necesario",
+       "Porque prefiere trabajar en un parque",
+       "Porque critica a los vecinos"
+      ],
+      "bonne": 1,
+      "explication": "Elle écrit que l'espace public, « con sus encuentros inesperados, sigue siendo necesario ».",
+      "retours": [
+       "Non : il s'agit d'une idée générale, pas d'un souhait de logement.",
+       "",
+       "Non : elle ne dit pas qu'elle travaille au parc, seulement qu'elle s'y promène.",
+       "Non : aucune critique des voisins."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "La empresa propone el teletrabajo",
+       "La autora trabaja en la mesa del salón",
+       "La autora compra un biombo",
+       "La autora empieza a pasear a mediodía"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b1-2",
+    "titre": "La fábrica que volvió a abrir",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "En el barrio marinero de San Telmo, la antigua fábrica de conservas cerró en 1998. Durante décadas, cientos de mujeres trabajaron allí, cortando y envasando pescado desde la madrugada. Cuando la fábrica cerró, el edificio quedó abandonado y muchos vecinos pensaron que lo derribarían para construir apartamentos.",
+     "Sin embargo, un grupo de antiguas trabajadoras y de jóvenes del barrio se organizó para salvarlo. Recogieron firmas, organizaron una exposición de fotos y convencieron al ayuntamiento de que el edificio formaba parte de la historia local. Tras dos años de obras, la fábrica reabrió como centro cultural.",
+     "Hoy el centro ofrece talleres de cerámica, una biblioteca y un pequeño museo. En la sala principal, unas grabaciones permiten escuchar a las trabajadoras contar su vida diaria. Carmen, de ochenta años, explica: «Al principio teníamos vergüenza de hablar, pero ahora sabemos que nuestra historia importa». Cada tarde, un guía voluntario, antiguo vecino del barrio, acompaña a los visitantes por las salas.",
+     "El proyecto ha cambiado también la imagen del barrio. Antes, los jóvenes decían que allí no había nada que hacer; ahora organizan conciertos y proyecciones en el antiguo almacén de la fábrica.",
+     "Algunos vecinos critican que el proyecto haya costado demasiado dinero público. Otros responden que conservar la memoria de un lugar es una inversión, porque atrae visitantes y une a varias generaciones. Lo cierto es que, cada sábado, el patio se llena de niños, abuelos y turistas curiosos."
+    ],
+    "glossaire": [
+     {
+      "mot": "conservas",
+      "sens": "conserves"
+     },
+     {
+      "mot": "derribar",
+      "sens": "démolir"
+     },
+     {
+      "mot": "firmas",
+      "sens": "signatures"
+     },
+     {
+      "mot": "ayuntamiento",
+      "sens": "mairie"
+     },
+     {
+      "mot": "obras",
+      "sens": "travaux"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Qué pensaban muchos vecinos cuando la fábrica cerró?",
+      "choix": [
+       "Que el edificio se convertiría en museo",
+       "Que lo derribarían para construir apartamentos",
+       "Que las trabajadoras volverían pronto",
+       "Que se vendería a una empresa extranjera"
+      ],
+      "bonne": 1,
+      "explication": "« Muchos vecinos pensaron que lo derribarían para construir apartamentos. »",
+      "retours": [
+       "Non : le musée est le résultat final, pas l'idée de départ.",
+       "",
+       "Non : l'usine a fermé définitivement.",
+       "Non : aucune entreprise étrangère n'est mentionnée."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué hicieron las antiguas trabajadoras y los jóvenes para salvar el edificio?",
+      "choix": [
+       "Compraron el edificio",
+       "Hicieron una huelga",
+       "Recogieron firmas y organizaron una exposición de fotos",
+       "Pidieron dinero a una empresa"
+      ],
+      "bonne": 2,
+      "explication": "« Recogieron firmas, organizaron una exposición de fotos y convencieron al ayuntamiento. »",
+      "retours": [
+       "Non : c'est la mairie qui a financé les travaux.",
+       "Non : la grève n'est pas mentionnée.",
+       "",
+       "Non : aucune entreprise n'intervient."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "La fábrica reabrió inmediatamente después de cerrar.",
+      "vrai": false,
+      "justification": "Tras dos años de obras, la fábrica reabrió como centro cultural.",
+      "explication": "Il a fallu deux ans de travaux avant la réouverture comme centre culturel.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "En el centro se pueden escuchar grabaciones de las trabajadoras.",
+      "vrai": true,
+      "justification": "En la sala principal, unas grabaciones permiten escuchar a las trabajadoras contar su vida diaria.",
+      "explication": "Dans la salle principale, des enregistrements racontent la vie quotidienne des ouvrières.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "derribar",
+      "q": "En «lo derribarían para construir apartamentos», ¿qué significa «derribar»?",
+      "choix": [
+       "Rénover",
+       "Agrandir",
+       "Démolir",
+       "Vendre"
+      ],
+      "bonne": 2,
+      "explication": "« Derribar » veut dire démolir : on détruit le bâtiment pour en construire un autre.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué cambio se observa en la actitud de Carmen?",
+      "choix": [
+       "Antes estaba orgullosa, ahora tiene vergüenza",
+       "Antes tenía vergüenza de hablar, ahora piensa que su historia importa",
+       "Siempre ha criticado el proyecto",
+       "Nunca quiso hablar con nadie"
+      ],
+      "bonne": 1,
+      "explication": "Elle dit : « Al principio teníamos vergüenza de hablar, pero ahora sabemos que nuestra historia importa ».",
+      "retours": [
+       "Non : c'est l'inverse.",
+       "",
+       "Non : elle participe aux enregistrements, elle ne critique pas.",
+       "Non : elle parle aujourd'hui."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "La fábrica cierra en 1998",
+       "Un grupo recoge firmas y organiza una exposición",
+       "Hacen dos años de obras",
+       "La fábrica reabre como centro cultural"
+      ],
+      "niveau": 1
+     }
+    ]
+   },
+   {
+    "id": "es-b1-3",
+    "titre": "Un perfil demasiado perfecto",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "Hace unos meses, Alba empezó a seguir a una joven llamada Vera en las redes sociales. Vera publicaba fotos de viajes espectaculares, de desayunos perfectos y de casas luminosas. Tenía más de doscientos mil seguidores, y Alba pensaba que su vida era un sueño.",
+     "Alba no era la única. Sus amigas comentaban las fotos de Vera durante el recreo y algunas incluso copiaban sus peinados y su ropa. Alba empezó a sentirse un poco triste cuando miraba su propia habitación, que le parecía pequeña y desordenada.",
+     "Un día, Alba notó algo extraño: en dos fotos de ciudades distintas, la sombra de una taza de café era exactamente la misma. Se lo contó a su amigo Iván, que estudia informática, y juntos analizaron las imágenes. Descubrieron que muchas de ellas habían sido creadas o retocadas con programas de inteligencia artificial.",
+     "Al principio, Alba se sintió engañada. Después se preguntó por qué le había afectado tanto. «Comparaba mi vida con una ficción», reconoció. Decidió escribir a Vera, pero nunca recibió respuesta. Poco después, el perfil desapareció.",
+     "Desde entonces, Alba sigue a menos cuentas y verifica lo que ve. Iván y ella han creado un pequeño club en el instituto para enseñar a reconocer las imágenes falsas. Alba dice que no todo lo que brilla en una pantalla es real, pero que eso no impide disfrutar de la creatividad, siempre que se sepa de qué se trata."
+    ],
+    "glossaire": [
+     {
+      "mot": "seguidores",
+      "sens": "abonnés, followers"
+     },
+     {
+      "mot": "retocadas",
+      "sens": "retouchées"
+     },
+     {
+      "mot": "engañada",
+      "sens": "trompée"
+     },
+     {
+      "mot": "cuentas",
+      "sens": "comptes"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Qué detalle hizo dudar a Alba?",
+      "choix": [
+       "Un texto con faltas de ortografía",
+       "La sombra idéntica de una taza en dos ciudades distintas",
+       "El número de seguidores",
+       "Un comentario de Iván"
+      ],
+      "bonne": 1,
+      "explication": "« En dos fotos de ciudades distintas, la sombra de una taza de café era exactamente la misma. »",
+      "retours": [
+       "Non : l'orthographe n'est pas mentionnée.",
+       "",
+       "Non : plus de 200 000 abonnés ne l'ont pas fait douter.",
+       "Non : Iván intervient après, pour analyser les images avec elle."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué descubrieron Alba e Iván?",
+      "choix": [
+       "Que Vera era una amiga de Iván",
+       "Que las fotos eran de otra persona",
+       "Que muchas imágenes habían sido creadas o retocadas con inteligencia artificial",
+       "Que Vera vendía productos falsos"
+      ],
+      "bonne": 2,
+      "explication": "« Muchas de ellas habían sido creadas o retocadas con programas de inteligencia artificial. »",
+      "retours": [
+       "Non : rien ne relie Vera à Iván.",
+       "Non : le texte parle d'images créées ou retouchées, pas volées.",
+       "",
+       "Non : la vente de produits n'est pas évoquée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Vera respondió al mensaje de Alba.",
+      "vrai": false,
+      "justification": "Decidió escribir a Vera, pero nunca recibió respuesta.",
+      "explication": "Alba n'a jamais reçu de réponse, puis le profil a disparu.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Iván y Alba crearon un club en el instituto.",
+      "vrai": true,
+      "justification": "Iván y ella han creado un pequeño club en el instituto para enseñar a reconocer las imágenes falsas.",
+      "explication": "Le club sert à apprendre à reconnaître les images fausses.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "engañada",
+      "q": "En «Alba se sintió engañada», ¿qué significa «engañada»?",
+      "choix": [
+       "Fatiguée",
+       "Trompée",
+       "Surprise",
+       "Jalouse"
+      ],
+      "bonne": 1,
+      "explication": "« Engañar » signifie tromper : Alba comprend qu'on lui a présenté une fausse réalité.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Por qué le afectó tanto a Alba el descubrimiento?",
+      "choix": [
+       "Porque perdió dinero",
+       "Porque se comparaba con una vida que no era real",
+       "Porque Vera era su vecina",
+       "Porque Iván se burló de ella"
+      ],
+      "bonne": 1,
+      "explication": "Elle reconnaît : « Comparaba mi vida con una ficción ».",
+      "retours": [
+       "Non : aucune perte d'argent.",
+       "",
+       "Non : Vera est un profil en ligne, sans lien de voisinage.",
+       "Non : Iván l'aide au contraire."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "Alba empieza a seguir a Vera",
+       "Alba nota la sombra idéntica de la taza",
+       "Alba e Iván analizan las imágenes",
+       "Alba e Iván crean un club en el instituto"
+      ],
+      "niveau": 1
+     }
+    ]
+   },
+   {
+    "id": "es-b1-4",
+    "titre": "Carta al director",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Señor director: Le escribo para expresar mi preocupación por la cantidad de publicidad que recibimos cada día. Soy estudiante de comercio y reconozco que la publicidad es necesaria para las empresas, pero creo que se ha vuelto excesiva. Todos los días veo cientos de anuncios en la calle, en la televisión y, sobre todo, en internet.",
+     "Cada vez que abro una aplicación en el móvil, me aparecen anuncios de productos que acabo de buscar. Es como si alguien me siguiera. Mis compañeros opinan lo mismo: aunque algunos anuncios son útiles, otros resultan agresivos y nos hacen gastar dinero que no teníamos previsto.",
+     "Además, me preocupa que no siempre se sepa quién paga un mensaje. Un vídeo que parece la opinión sincera de un youtuber puede ser, en realidad, un anuncio pagado, y muchos jóvenes no lo notan.",
+     "Por otra parte, no todo es negativo. Gracias a la publicidad digital, pequeñas tiendas de mi ciudad han podido darse a conocer fuera del barrio. Mi tía, por ejemplo, vende cerámica artesanal y la mitad de sus clientes la encontró en internet.",
+     "Por eso propongo dos medidas: que las empresas indiquen claramente cuándo un mensaje es publicitario y que los usuarios puedan elegir fácilmente qué datos desean compartir. Así, la comunicación sería más honesta y la confianza de los consumidores aumentaría. Atentamente, Julia Ramos, 18 años."
+    ],
+    "glossaire": [
+     {
+      "mot": "anuncio",
+      "sens": "annonce, publicité"
+     },
+     {
+      "mot": "previsto",
+      "sens": "prévu"
+     },
+     {
+      "mot": "darse a conocer",
+      "sens": "se faire connaître"
+     },
+     {
+      "mot": "datos",
+      "sens": "données"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Por qué escribe Julia al director?",
+      "choix": [
+       "Para vender un producto",
+       "Para expresar su preocupación por el exceso de publicidad",
+       "Para pedir un empleo",
+       "Para felicitar a una empresa"
+      ],
+      "bonne": 1,
+      "explication": "Elle écrit « para expresar mi preocupación por la cantidad de publicidad que recibimos cada día ».",
+      "retours": [
+       "Non : elle ne vend rien dans cette lettre.",
+       "",
+       "Non : elle ne cherche pas d'emploi.",
+       "Non : elle exprime une inquiétude."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué ejemplo da Julia para mostrar un efecto positivo de la publicidad digital?",
+      "choix": [
+       "Los anuncios son siempre útiles",
+       "Su tía encuentra clientes gracias a internet",
+       "Los precios bajan",
+       "Los jóvenes gastan menos"
+      ],
+      "bonne": 1,
+      "explication": "« Mi tía vende cerámica artesanal y la mitad de sus clientes la encontró en internet. »",
+      "retours": [
+       "Non : elle dit que certaines publicités sont utiles, pas toutes.",
+       "",
+       "Non : les prix ne sont pas mentionnés.",
+       "Non : elle dit au contraire que certaines publicités font dépenser plus."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Julia piensa que la publicidad no debe existir.",
+      "vrai": false,
+      "justification": "Soy estudiante de comercio y reconozco que la publicidad es necesaria para las empresas, pero creo que se ha vuelto excesiva.",
+      "explication": "Elle reconnaît que la publicité est nécessaire, mais la juge excessive.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Julia propone que los usuarios puedan elegir qué datos comparten.",
+      "vrai": true,
+      "justification": "Por eso propongo dos medidas: que las empresas indiquen claramente cuándo un mensaje es publicitario y que los usuarios puedan elegir fácilmente qué datos desean compartir.",
+      "explication": "C'est la seconde de ses deux propositions.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "previsto",
+      "q": "En «dinero que no teníamos previsto», ¿qué significa «previsto»?",
+      "choix": [
+       "Gagné",
+       "Prévu",
+       "Caché",
+       "Prêté"
+      ],
+      "bonne": 1,
+      "explication": "« No teníamos previsto » = on n'avait pas prévu cette dépense.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué quiere decir Julia con «es como si alguien me siguiera»?",
+      "choix": [
+       "Que alguien la persigue por la calle",
+       "Que los anuncios parecen adaptarse a lo que ella ha buscado",
+       "Que su móvil está roto",
+       "Que sus compañeros la imitan"
+      ],
+      "bonne": 1,
+      "explication": "Les annonces concernent « productos que acabo de buscar » : elle a l'impression d'être suivie.",
+      "retours": [
+       "Non : l'expression est une comparaison, pas une poursuite réelle.",
+       "",
+       "Non : le téléphone n'est pas en panne.",
+       "Non : ses camarades pensent la même chose, ils ne l'imitent pas."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes de la carta.",
+      "elements": [
+       "Julia presenta su preocupación",
+       "Julia describe los anuncios en su móvil",
+       "Julia da un ejemplo positivo",
+       "Julia propone dos medidas"
+      ],
+      "niveau": 1
+     }
+    ]
+   },
+   {
+    "id": "es-b1-5",
+    "titre": "Un semáforo para el barrio",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "En el barrio de Las Acacias, los vecinos crearon hace un año un grupo de mensajería para avisarse de cortes de agua o de obras. Poco a poco, el grupo se convirtió en algo más: un lugar para debatir los problemas del barrio.",
+     "El mes pasado, una madre contó que su hijo casi había sido atropellado en el paso de peatones frente al colegio, donde no hay semáforo. Muchos vecinos respondieron que habían vivido situaciones parecidas. Enseguida, Marcos, un estudiante de diecisiete años, propuso hacer una petición para pedir un semáforo.",
+     "En una semana, la petición reunió mil doscientas firmas en línea, y varios vecinos añadieron fotos y vídeos del cruce. Marcos redactó una carta para el ayuntamiento y pidió una cita con el concejal de tráfico. «Al principio, pensé que nadie nos escucharía», dice.",
+     "Al principio, algunos vecinos dudaban de la utilidad de la petición. Una señora mayor, que no usa el móvil, recogió firmas en papel en la panadería, y así participó también gente que no está en las redes.",
+     "El concejal los recibió, reconoció el problema y prometió estudiar el caso. Todavía no hay semáforo, pero el ayuntamiento ha reducido la velocidad máxima en esa calle. Marcos reconoce que internet facilita la organización, pero recuerda que lo decisivo fue ir en persona a hablar con las autoridades. «Las firmas nos dieron fuerza, pero la presencia nos dio credibilidad»."
+    ],
+    "glossaire": [
+     {
+      "mot": "atropellado",
+      "sens": "renversé (par un véhicule)"
+     },
+     {
+      "mot": "paso de peatones",
+      "sens": "passage piéton"
+     },
+     {
+      "mot": "concejal",
+      "sens": "conseiller municipal"
+     },
+     {
+      "mot": "firmas",
+      "sens": "signatures"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Para qué se creó el grupo de mensajería al principio?",
+      "choix": [
+       "Para organizar fiestas",
+       "Para avisarse de cortes de agua o de obras",
+       "Para vender objetos usados",
+       "Para criticar al ayuntamiento"
+      ],
+      "bonne": 1,
+      "explication": "Le groupe a été créé « para avisarse de cortes de agua o de obras ».",
+      "retours": [
+       "Non : les fêtes ne sont pas citées.",
+       "",
+       "Non : la vente n'est pas mentionnée.",
+       "Non : la critique de la mairie vient plus tard, avec la pétition."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué consiguieron los vecinos?",
+      "choix": [
+       "Un semáforo nuevo inmediatamente",
+       "Una reducción de la velocidad máxima en esa calle",
+       "La dimisión del concejal",
+       "Un nuevo colegio"
+      ],
+      "bonne": 1,
+      "explication": "« Todavía no hay semáforo, pero el ayuntamiento ha reducido la velocidad máxima en esa calle. »",
+      "retours": [
+       "Non : « todavía no hay semáforo ».",
+       "",
+       "Non : le conseiller les a reçus et a promis d'étudier le dossier.",
+       "Non : l'école n'est pas concernée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "La petición reunió mil doscientas firmas en una semana.",
+      "vrai": true,
+      "justification": "En una semana, la petición reunió mil doscientas firmas en línea, y varios vecinos añadieron fotos y vídeos del cruce.",
+      "explication": "La pétition en ligne a recueilli 1 200 signatures en une semaine.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Según Marcos, internet fue lo único decisivo.",
+      "vrai": false,
+      "justification": "Marcos reconoce que internet facilita la organización, pero recuerda que lo decisivo fue ir en persona a hablar con las autoridades.",
+      "explication": "Pour lui, la démarche en personne a été décisive, pas seulement internet.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "atropellado",
+      "q": "En «casi había sido atropellado», ¿qué significa «atropellado»?",
+      "choix": [
+       "Renversé par un véhicule",
+       "Perdu",
+       "Insulté",
+       "Retardé"
+      ],
+      "bonne": 0,
+      "explication": "« Atropellar » signifie renverser (un piéton) : le danger concerne le passage piéton.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué se puede deducir de la última frase de Marcos?",
+      "choix": [
+       "Que las firmas no sirven para nada",
+       "Que combinar una acción en línea y una acción en persona es más eficaz",
+       "Que prefiere no hablar con las autoridades",
+       "Que internet es peligroso"
+      ],
+      "bonne": 1,
+      "explication": "« Las firmas nos dieron fuerza, pero la presencia nos dio credibilidad » : les deux se complètent.",
+      "retours": [
+       "Non : il dit qu'elles ont « dado fuerza ».",
+       "",
+       "Non : c'est justement ce qu'il a fait.",
+       "Non : il dit que internet facilite l'organisation."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "Una madre cuenta el incidente en el grupo",
+       "Marcos propone una petición",
+       "Marcos pide una cita con el concejal",
+       "El ayuntamiento reduce la velocidad en la calle"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b1-6",
+    "titre": "Prácticas en Lisboa",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Querido Mateo: ¿Cómo estás? Te escribo desde Lisboa, donde llevo tres semanas haciendo mis prácticas gracias a una beca europea. Trabajo en una pequeña agencia de viajes y, aunque al principio me daba miedo, ahora me siento cómodo.",
+     "Mis compañeros son de varios países: una portuguesa, un italiano y una polaca. Hablamos en inglés, pero a veces mezclamos palabras de nuestros idiomas y nos reímos mucho. Lo que más me ha sorprendido es que los horarios son diferentes: aquí se almuerza antes que en España y la jornada acaba más pronto. Los fines de semana, mis compañeros me enseñan la ciudad: hemos subido en los tranvías antiguos y hemos probado los pasteles de nata.",
+     "También he aprendido que los trámites son sencillos. Gracias a la tarjeta sanitaria europea, puedo ir al médico si lo necesito, y como todos usamos el euro, no pierdo dinero cambiando. Mi jefa dice que esas facilidades existen porque los países de la Unión han acordado normas comunes.",
+     "Por las tardes hago un curso de portugués organizado por la universidad. Es gratis para los becarios y entiendo cada día un poco más. Mi jefa me ha dicho que, si sigo así, podré atender a clientes en portugués antes de terminar mis prácticas.",
+     "Todavía no sé si volveré a España o buscaré trabajo en otro país después de mis estudios. Antes pensaba que vivir en el extranjero era un lujo, pero ahora creo que es una oportunidad que debería estar al alcance de todos. Escríbeme pronto y cuéntame cómo va tu curso. Un abrazo, Daniel."
+    ],
+    "glossaire": [
+     {
+      "mot": "beca",
+      "sens": "bourse"
+     },
+     {
+      "mot": "prácticas",
+      "sens": "stage"
+     },
+     {
+      "mot": "trámites",
+      "sens": "démarches administratives"
+     },
+     {
+      "mot": "al alcance de todos",
+      "sens": "accessible à tous"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Por qué está Daniel en Lisboa?",
+      "choix": [
+       "Por vacaciones",
+       "Para hacer prácticas gracias a una beca europea",
+       "Para estudiar medicina",
+       "Porque su familia se ha mudado"
+      ],
+      "bonne": 1,
+      "explication": "« Llevo tres semanas haciendo mis prácticas gracias a una beca europea. »",
+      "retours": [
+       "Non : il y fait un stage.",
+       "",
+       "Non : il travaille dans une agence de voyages.",
+       "Non : sa famille n'est pas mentionnée."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué le ha sorprendido más a Daniel?",
+      "choix": [
+       "La comida",
+       "Los horarios diferentes",
+       "El idioma de sus compañeros",
+       "El precio de los alquileres"
+      ],
+      "bonne": 1,
+      "explication": "« Lo que más me ha sorprendido es que los horarios son diferentes. »",
+      "retours": [
+       "Non : la nourriture n'est pas mentionnée.",
+       "",
+       "Non : ils parlent anglais, ce qui ne le surprend pas.",
+       "Non : les loyers ne sont pas évoqués."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Daniel pierde dinero cambiando euros.",
+      "vrai": false,
+      "justification": "Gracias a la tarjeta sanitaria europea, puedo ir al médico si lo necesito, y como todos usamos el euro, no pierdo dinero cambiando.",
+      "explication": "Le Portugal et l'Espagne utilisent l'euro : il n'a rien à changer.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los compañeros de Daniel hablan inglés entre ellos.",
+      "vrai": true,
+      "justification": "Hablamos en inglés, pero a veces mezclamos palabras de nuestros idiomas y nos reímos mucho.",
+      "explication": "L'anglais sert de langue commune, avec parfois des mots d'autres langues.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "trámites",
+      "q": "En «los trámites son sencillos», ¿qué significa «trámites»?",
+      "choix": [
+       "Voyages",
+       "Démarches administratives",
+       "Salaires",
+       "Vacances"
+      ],
+      "bonne": 1,
+      "explication": "« Trámites » désigne les démarches administratives : carte de santé, argent, etc.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Cómo ha cambiado la opinión de Daniel sobre vivir en el extranjero?",
+      "choix": [
+       "Antes lo veía como una oportunidad, ahora como un lujo",
+       "Antes lo veía como un lujo, ahora como una oportunidad que debería ser accesible a todos",
+       "Siempre ha pensado que es peligroso",
+       "Piensa que solo sirve para aprender inglés"
+      ],
+      "bonne": 1,
+      "explication": "« Antes pensaba que vivir en el extranjero era un lujo, pero ahora creo que es una oportunidad que debería estar al alcance de todos. »",
+      "retours": [
+       "Non : c'est l'inverse.",
+       "",
+       "Non : il se sent à l'aise à Lisbonne.",
+       "Non : il parle de travail, d'amis et de démarches, pas seulement de langue."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las ideas del correo.",
+      "elements": [
+       "Daniel presenta su beca y su trabajo",
+       "Daniel habla de sus compañeros",
+       "Daniel menciona la tarjeta sanitaria y el euro",
+       "Daniel habla de su futuro"
+      ],
+      "niveau": 1
+     }
+    ]
+   }
+  ],
+  "B2": [
+   {
+    "id": "es-b2-1",
+    "titre": "¿De quién es la plaza?",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Cualquier persona que pasee por el centro de una gran ciudad española habrá notado un fenómeno curioso: las plazas, antes espacios de encuentro gratuito, se llenan de terrazas, mesas y sombrillas. Para los hosteleros es una bendición; para muchos vecinos, una forma silenciosa de privatización del espacio público. Quien vive en estos barrios sabe que no es solo una cuestión de metros cuadrados, sino de convivencia.",
+     "Los defensores de las terrazas argumentan, con cierta razón, que la hostelería genera empleo y que una plaza animada es más segura que una plaza vacía. Además, sostienen que, tras la pandemia, ocupar la calle fue una solución razonable para que los negocios sobrevivieran. Nadie discute que fuera necesaria en aquel momento; lo que se discute es que haya pasado de ser una medida excepcional a una costumbre permanente.",
+     "Los críticos, por su parte, señalan que sentarse en una plaza sin consumir se ha vuelto casi imposible. Cuando los bancos escasean y las mesas ocupan el centro, quien no puede pagar un café queda, de hecho, excluido. Algunos adolescentes cuentan que los camareros les piden con frecuencia que se marchen, aunque no molesten a nadie, y que han acabado reuniéndose en lugares menos agradables y menos visibles.",
+     "Algunas ciudades han ensayado fórmulas útiles: fijar un máximo de mesas por plaza, obligar a dejar libre un paso de varios metros e instalar bancos y fuentes públicas sin ninguna obligación de consumir. Tras las primeras quejas, muchos hosteleros han comprobado que una plaza agradable atrae a más clientes, no a menos. Estas experiencias demuestran que el equilibrio es posible, siempre que exista voluntad política y una vigilancia constante de los vecinos.",
+     "Entre ambas posturas cabe una solución intermedia: limitar el número de mesas, reservar zonas sin consumición obligatoria y garantizar que haya bancos suficientes. No se trata de elegir entre el comercio y los ciudadanos, sino de reconocer que un espacio público es, ante todo, un lugar donde cualquiera pueda estar sin tener que justificarse. Si una plaza deja de pertenecer a todos, deja de ser una plaza."
+    ],
+    "glossaire": [
+     {
+      "mot": "hostelero",
+      "sens": "restaurateur, cafetier"
+     },
+     {
+      "mot": "bendición",
+      "sens": "bénédiction, aubaine"
+     },
+     {
+      "mot": "escasear",
+      "sens": "manquer, se faire rare"
+     },
+     {
+      "mot": "consumición",
+      "sens": "consommation (boisson, repas)"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es el problema que plantea el autor?",
+      "choix": [
+       "Las plazas están demasiado vacías",
+       "Las terrazas ocupan cada vez más las plazas y limitan su uso libre",
+       "Los camareros ganan poco dinero",
+       "Los vecinos no quieren ir al centro"
+      ],
+      "bonne": 1,
+      "explication": "Le texte décrit des places qui « se llenan de terrazas » et une « privatización del espacio público ».",
+      "retours": [
+       "Non : c'est le contraire, elles se remplissent de tables.",
+       "",
+       "Non : les salaires ne sont jamais évoqués.",
+       "Non : le problème est que les habitants se sentent exclus, pas qu'ils refusent d'y aller."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué argumento a favor de las terrazas se menciona?",
+      "choix": [
+       "Que son más baratas que los bares",
+       "Que generan empleo y hacen la plaza más segura",
+       "Que reducen el ruido",
+       "Que permiten plantar árboles"
+      ],
+      "bonne": 1,
+      "explication": "Les défenseurs disent que « la hostelería genera empleo y que una plaza animada es más segura ».",
+      "retours": [
+       "Non : les prix ne sont pas comparés.",
+       "",
+       "Non : le bruit n'est pas cité.",
+       "Non : la végétation n'est pas mentionnée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Cuál es la solución que propone el autor?",
+      "choix": [
+       "Prohibir todas las terrazas",
+       "Dejar las terrazas como están",
+       "Limitar las mesas, reservar zonas sin consumición y garantizar bancos",
+       "Cerrar las plazas por la noche"
+      ],
+      "bonne": 2,
+      "explication": "Il propose « limitar el número de mesas, reservar zonas sin consumición obligatoria y garantizar que haya bancos suficientes ».",
+      "retours": [
+       "Non : il ne veut pas choisir entre commerce et citoyens.",
+       "Non : il critique l'état actuel.",
+       "",
+       "Non : cette idée n'apparaît pas."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El autor piensa que las terrazas fueron inútiles durante la pandemia.",
+      "vrai": false,
+      "justification": "Nadie discute que fuera necesaria en aquel momento; lo que se discute es que haya pasado de ser una medida excepcional a una costumbre permanente.",
+      "explication": "L'auteur admet leur utilité à l'époque ; il conteste leur caractère permanent.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Según los críticos, quien no consume tiene dificultades para quedarse en una plaza.",
+      "vrai": true,
+      "justification": "Los críticos, por su parte, señalan que sentarse en una plaza sin consumir se ha vuelto casi imposible.",
+      "explication": "C'est l'argument central des critiques : sans consommation, on se sent exclu.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "escasean",
+      "q": "En «cuando los bancos escasean», ¿qué significa «escasean»?",
+      "choix": [
+       "Se multiplient",
+       "Sont très chers",
+       "Deviennent rares",
+       "Sont abîmés"
+      ],
+      "bonne": 2,
+      "explication": "« Escasear » veut dire manquer, devenir rare : il y a trop peu de bancs.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué sugiere la última frase del texto?",
+      "choix": [
+       "Que las plazas deben tener una fuente",
+       "Que un espacio público pierde su sentido si deja de ser accesible a todos",
+       "Que las plazas son propiedad de los hosteleros",
+       "Que hay que construir más plazas"
+      ],
+      "bonne": 1,
+      "explication": "« Si una plaza deja de pertenecer a todos, deja de ser una plaza » : l'accessibilité définit l'espace public.",
+      "retours": [
+       "Non : aucune fontaine n'est mentionnée.",
+       "",
+       "Non : c'est précisément ce que l'auteur dénonce.",
+       "Non : il parle de l'usage, pas du nombre de places."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del argumento.",
+      "elements": [
+       "Se describe el fenómeno de las terrazas",
+       "Se exponen los argumentos de los defensores",
+       "Se exponen las críticas",
+       "Se propone una solución intermedia"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-2",
+    "titre": "El pueblo bajo el embalse",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "Cuando el nivel del agua baja lo suficiente, el campanario de Valdearroyo asoma de nuevo sobre la superficie del embalse. Durante unas semanas, los visitantes llegan en coche desde ciudades lejanas para fotografiar las ruinas: muros de piedra, restos de calles, el esqueleto de la iglesia. Para ellos es un espectáculo curioso. Para los antiguos habitantes del pueblo, es una herida que se reabre. Algunos incluso bajan del coche y caminan entre los muros, como si visitaran un cementerio.",
+     "En 1962, las autoridades decidieron inundar el valle para construir una presa que proporcionara electricidad y agua a la región. Los vecinos fueron expropiados y trasladados a casas nuevas, a veinte kilómetros, con una indemnización que muchos consideraron insuficiente. Aquella decisión, presentada entonces como un sacrificio necesario por el progreso, rompió familias, cosechas y costumbres que se habían transmitido durante siglos.",
+     "Elena, nieta de uno de los desplazados, recuerda que su abuelo jamás quiso volver a visitar el lugar. «Decía que ver las ruinas era como asistir a su propio funeral», cuenta. Sin embargo, ella ha cambiado de opinión. Junto con otros jóvenes, ha creado una asociación que recoge testimonios orales y fotografías de los antiguos vecinos, con el fin de que la historia del pueblo no quede sumergida otra vez, esta vez en el olvido.",
+     "Los testimonios recogidos hasta ahora revelan detalles que ningún libro de historia menciona. Una antigua panadera recuerda el olor del pan en la plaza el día de la fiesta; un pastor, el nombre de cada campo que ahora yace bajo el agua. Estos recuerdos, aparentemente modestos, dibujan un mapa afectivo del valle que ni los planos oficiales ni las fotografías aéreas podrían reproducir.",
+     "No todos comparten ese entusiasmo. Algunos ancianos temen que la memoria se convierta en un producto turístico y que la tragedia personal de cientos de familias acabe reducida a una postal. Elena lo entiende, pero responde que, si nadie cuenta la historia, otros la contarán por ellos, y probablemente peor. El debate, en el fondo, es el mismo que se plantea en tantos lugares: cómo recordar sin explotar el dolor ajeno."
+    ],
+    "glossaire": [
+     {
+      "mot": "embalse",
+      "sens": "retenue d'eau, lac de barrage"
+     },
+     {
+      "mot": "presa",
+      "sens": "barrage"
+     },
+     {
+      "mot": "expropiar",
+      "sens": "exproprier"
+     },
+     {
+      "mot": "indemnización",
+      "sens": "indemnité"
+     },
+     {
+      "mot": "sumergida",
+      "sens": "submergée"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Por qué decidieron las autoridades inundar el valle en 1962?",
+      "choix": [
+       "Para crear una atracción turística",
+       "Para construir una presa que proporcionara electricidad y agua",
+       "Para proteger la iglesia",
+       "Para evitar una epidemia"
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit : « inundar el valle para construir una presa que proporcionara electricidad y agua a la región ».",
+      "retours": [
+       "Non : le tourisme n'est qu'une conséquence tardive.",
+       "",
+       "Non : l'église a au contraire été submergée.",
+       "Non : aucune épidémie n'est évoquée."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué sentimiento provoca el campanario en los antiguos habitantes?",
+      "choix": [
+       "Orgullo",
+       "Indiferencia",
+       "Dolor, como una herida que se reabre",
+       "Alivio"
+      ],
+      "bonne": 2,
+      "explication": "« Para los antiguos habitantes del pueblo, es una herida que se reabre. »",
+      "retours": [
+       "Non : le texte parle de blessure, pas de fierté.",
+       "Non : ils sont affectés.",
+       "",
+       "Non : rien n'indique du soulagement."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué hace la asociación creada por Elena?",
+      "choix": [
+       "Organiza visitas turísticas de pago",
+       "Pide la demolición de la presa",
+       "Recoge testimonios orales y fotografías de los antiguos vecinos",
+       "Construye casas nuevas"
+      ],
+      "bonne": 2,
+      "explication": "Elle « recoge testimonios orales y fotografías de los antiguos vecinos ».",
+      "retours": [
+       "Non : certains anciens craignent justement la touristification.",
+       "Non : cette demande n'est jamais faite.",
+       "",
+       "Non : les nouvelles maisons étaient liées à l'expropriation, pas à l'association."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los vecinos expropiados recibieron una indemnización que todos consideraron suficiente.",
+      "vrai": false,
+      "justification": "Los vecinos fueron expropiados y trasladados a casas nuevas, a veinte kilómetros, con una indemnización que muchos consideraron insuficiente.",
+      "explication": "Le texte précise que beaucoup ont jugé l'indemnité insuffisante.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El abuelo de Elena nunca quiso volver a ver el pueblo.",
+      "vrai": true,
+      "justification": "Elena, nieta de uno de los desplazados, recuerda que su abuelo jamás quiso volver a visitar el lugar.",
+      "explication": "« Jamás quiso volver » : il a toujours refusé de revenir.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "sumergida",
+      "q": "En «no quede sumergida otra vez, esta vez en el olvido», ¿qué sentido figurado tiene «sumergida»?",
+      "choix": [
+       "Cachée sous l'eau, puis oubliée",
+       "Vendue",
+       "Photographiée",
+       "Reconstruite"
+      ],
+      "bonne": 0,
+      "explication": "Le village a été submergé par l'eau ; Elena joue sur le mot pour dire que son histoire pourrait être « submergée » par l'oubli.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué teme una parte de los ancianos?",
+      "choix": [
+       "Que el embalse se seque",
+       "Que la memoria del pueblo se convierta en un negocio turístico",
+       "Que los jóvenes abandonen la región",
+       "Que nadie visite las ruinas"
+      ],
+      "bonne": 1,
+      "explication": "Ils craignent que « la memoria se convierta en un producto turístico » et que la tragédie soit réduite à une carte postale.",
+      "retours": [
+       "Non : la sécheresse est ce qui fait réapparaître les ruines.",
+       "",
+       "Non : cette inquiétude n'est pas mentionnée.",
+       "Non : au contraire, ils redoutent un excès de visiteurs."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "Las autoridades deciden inundar el valle",
+       "Los vecinos son trasladados a casas nuevas",
+       "Elena crea una asociación de memoria",
+       "Los ancianos debaten sobre el riesgo turístico"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-3",
+    "titre": "Cuando la ficción parece verdad",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "Hace unos años, una pequeña cadena de televisión emitió un falso documental sobre un supuesto pueblo de montaña habitado por una comunidad que, según el relato, jamás había salido del valle. Había entrevistas, mapas, archivos antiguos y hasta un «historiador» que explicaba las costumbres del lugar con total seriedad. Al terminar, cientos de espectadores llamaron para preguntar cómo se llegaba al pueblo. La cadena nunca había tenido tanta audiencia.",
+     "Lo curioso es que, al principio del programa, un rótulo discreto advertía de que se trataba de una ficción. Casi nadie lo leyó, y quienes lo vieron lo olvidaron enseguida, absorbidos por la verosimilitud del relato. Los realizadores, lejos de disculparse, defendieron su obra: sostenían que habían querido demostrar con qué facilidad aceptamos como cierto lo que se parece a un reportaje.",
+     "Resulta revelador que muchos de los que se sintieron engañados no se enfadaran con la cadena, sino consigo mismos. Algunos confesaron que habían compartido el programa con sus amigos como si fuera un descubrimiento extraordinario. Otros admitieron que, en el fondo, preferían la versión misteriosa de la historia a una explicación racional. Esa tendencia a creer lo que nos entretiene es, quizá, más difícil de combatir que cualquier tecnología.",
+     "Este episodio, que hoy podría parecer anecdótico, anticipa un problema mucho más serio. Con las herramientas actuales de edición, cualquiera puede fabricar imágenes o voces tan convincentes que resulta difícil distinguirlas de las auténticas. Si el público no desarrolla un espíritu crítico, la frontera entre la ficción y la realidad corre el riesgo de borrarse.",
+     "Sin embargo, conviene matizar. La ficción no es, en sí misma, un engaño: el cine, la literatura y el teatro nos permiten explorar situaciones imposibles y comprender mejor la realidad. El peligro aparece cuando se oculta el pacto entre el autor y el lector, es decir, cuando alguien presenta como verdad lo que sabe que es inventado. Por eso, más que prohibir las ficciones realistas, sería deseable que aprendiéramos a preguntarnos quién habla, con qué intención y con qué pruebas."
+    ],
+    "glossaire": [
+     {
+      "mot": "falso documental",
+      "sens": "faux documentaire"
+     },
+     {
+      "mot": "rótulo",
+      "sens": "écriteau, bandeau"
+     },
+     {
+      "mot": "verosimilitud",
+      "sens": "vraisemblance"
+     },
+     {
+      "mot": "matizar",
+      "sens": "nuancer"
+     },
+     {
+      "mot": "pacto",
+      "sens": "pacte, accord"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cómo reaccionaron muchos espectadores al terminar el programa?",
+      "choix": [
+       "Llamaron para quejarse de la calidad",
+       "Preguntaron cómo llegar al pueblo",
+       "Pidieron una segunda temporada",
+       "Escribieron al historiador"
+      ],
+      "bonne": 1,
+      "explication": "« Cientos de espectadores llamaron para preguntar cómo se llegaba al pueblo » : ils croyaient le village réel.",
+      "retours": [
+       "Non : ils n'ont pas critiqué la qualité, ils ont cru à l'histoire.",
+       "",
+       "Non : cette demande n'est pas mentionnée.",
+       "Non : l'historien faisait partie de la fiction."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Por qué casi nadie leyó la advertencia?",
+      "choix": [
+       "Porque estaba escrita en otro idioma",
+       "Porque era discreta y los espectadores quedaron absorbidos por el relato",
+       "Porque aparecía al final del programa",
+       "Porque los realizadores la eliminaron"
+      ],
+      "bonne": 1,
+      "explication": "Le panneau était « discreto » et les spectateurs étaient « absorbidos por la verosimilitud del relato ».",
+      "retours": [
+       "Non : la langue n'est pas en cause.",
+       "",
+       "Non : elle apparaissait « al principio del programa ».",
+       "Non : elle existait, mais presque personne ne l'a lue."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Según el autor, ¿cuál es el verdadero peligro de la ficción?",
+      "choix": [
+       "Que sea demasiado larga",
+       "Que se oculte el pacto entre el autor y el lector",
+       "Que sea siempre realista",
+       "Que no sea creativa"
+      ],
+      "bonne": 1,
+      "explication": "« El peligro aparece cuando se oculta el pacto entre el autor y el lector. »",
+      "retours": [
+       "Non : la longueur n'est pas évoquée.",
+       "",
+       "Non : il ne rejette pas les fictions réalistes en soi.",
+       "Non : la créativité n'est pas en cause."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los realizadores pidieron perdón por el programa.",
+      "vrai": false,
+      "justification": "Los realizadores, lejos de disculparse, defendieron su obra: sostenían que habían querido demostrar con qué facilidad aceptamos como cierto lo que se parece a un reportaje.",
+      "explication": "Les réalisateurs ont défendu leur œuvre au lieu de s'excuser.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El autor piensa que la ficción es un engaño en sí misma.",
+      "vrai": false,
+      "justification": "La ficción no es, en sí misma, un engaño: el cine, la literatura y el teatro nos permiten explorar situaciones imposibles y comprender mejor la realidad.",
+      "explication": "Pour l'auteur, la fiction est utile à la compréhension du réel.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "verosimilitud",
+      "q": "En «absorbidos por la verosimilitud del relato», ¿qué significa «verosimilitud»?",
+      "choix": [
+       "Longueur",
+       "Vraisemblance",
+       "Humour",
+       "Violence"
+      ],
+      "bonne": 1,
+      "explication": "« Verosimilitud » (de « verosímil ») désigne ce qui paraît vrai, la vraisemblance.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué quiere decir el autor cuando afirma que el episodio «anticipa un problema mucho más serio»?",
+      "choix": [
+       "Que la televisión desaparecerá",
+       "Que las nuevas tecnologías facilitarán fabricar imágenes falsas difíciles de detectar",
+       "Que los documentales son aburridos",
+       "Que los espectadores serán más críticos"
+      ],
+      "bonne": 1,
+      "explication": "Il ajoute que « cualquiera puede fabricar imágenes o voces tan convincentes que resulta difícil distinguirlas de las auténticas ».",
+      "retours": [
+       "Non : la télévision n'est pas le sujet du problème.",
+       "",
+       "Non : il ne juge pas les documentaires.",
+       "Non : il craint que le public ne devienne plus crédule sans esprit critique."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los elementos del texto.",
+      "elements": [
+       "Se emite el falso documental",
+       "Los realizadores defienden su obra",
+       "Se plantea el riesgo de las imágenes falsas actuales",
+       "Se propone aprender a preguntar quién habla y con qué pruebas"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-4",
+    "titre": "¿Informados o abrumados?",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Nunca antes habíamos tenido acceso a tanta información. Basta con deslizar el dedo por la pantalla para recibir, en pocos minutos, noticias de decenas de países, opiniones de cientos de desconocidos y vídeos de acontecimientos que ocurren en el momento. Sin embargo, esta abundancia, lejos de hacernos más sabios, parece generar el efecto contrario: muchos jóvenes confiesan sentirse cansados, ansiosos y, paradójicamente, peor informados.",
+     "Las razones son múltiples. En primer lugar, la velocidad: las noticias se publican antes de ser verificadas, y las rectificaciones, cuando llegan, apenas se leen. En segundo lugar, los algoritmos de las redes tienden a mostrarnos lo que ya pensamos, de modo que rara vez nos encontramos con puntos de vista distintos. Por último, los titulares sensacionalistas se han convertido en una estrategia comercial: cuanto más alarmante es un mensaje, más clics obtiene.",
+     "Hay, además, un coste psicológico poco visible. Estar permanentemente pendiente de las novedades genera la sensación de que siempre hay algo importante que se nos escapa. Esa ansiedad lleva a revisar el móvil decenas de veces al día, aunque casi nunca aparezca nada realmente relevante. Es, en cierto modo, el precio de una disponibilidad que nadie nos ha pedido, pero que hemos acabado exigiéndonos a nosotros mismos. Algunas escuelas ya enseñan a contrastar las fuentes antes de compartir un mensaje.",
+     "Ante este panorama, algunos defienden la «dieta informativa»: elegir unas pocas fuentes fiables, consultarlas a horas fijas y desconfiar de lo que provoca una reacción emocional inmediata. Otros, en cambio, consideran que la responsabilidad no puede recaer solo en el ciudadano. Reclaman que las plataformas sean más transparentes sobre el funcionamiento de sus algoritmos y que los medios reduzcan la presión por publicar primero en lugar de publicar mejor.",
+     "Quizá la cuestión de fondo sea qué entendemos por «estar informado». Conocer cada novedad no es lo mismo que comprender un acontecimiento. Comprender exige tiempo, contexto y, a menudo, un cierto silencio. Si la comunicación contemporánea nos ofrece lo primero en abundancia, nos corresponde a nosotros, y a quienes diseñan los medios, defender lo segundo."
+    ],
+    "glossaire": [
+     {
+      "mot": "abrumado",
+      "sens": "accablé, submergé"
+     },
+     {
+      "mot": "titular",
+      "sens": "titre (d'article)"
+     },
+     {
+      "mot": "sensacionalista",
+      "sens": "sensationnaliste"
+     },
+     {
+      "mot": "recaer",
+      "sens": "retomber (sur quelqu'un), incomber"
+     },
+     {
+      "mot": "fiable",
+      "sens": "fiable"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es la paradoja que describe el primer párrafo?",
+      "choix": [
+       "Hay más información, pero muchos jóvenes se sienten peor informados",
+       "Hay menos noticias que antes",
+       "Los jóvenes ya no usan pantallas",
+       "Las noticias son siempre falsas"
+      ],
+      "bonne": 0,
+      "explication": "« Esta abundancia, lejos de hacernos más sabios, parece generar el efecto contrario. »",
+      "retours": [
+       "",
+       "Non : le texte dit que l'accès à l'information est sans précédent.",
+       "Non : au contraire, tout passe par l'écran.",
+       "Non : il parle de vérification insuffisante, pas de fausseté systématique."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué efecto tienen los algoritmos según el texto?",
+      "choix": [
+       "Muestran puntos de vista variados",
+       "Nos muestran sobre todo lo que ya pensamos",
+       "Eliminan los titulares sensacionalistas",
+       "Verifican las noticias"
+      ],
+      "bonne": 1,
+      "explication": "Ils « tienden a mostrarnos lo que ya pensamos, de modo que rara vez nos encontramos con puntos de vista distintos ».",
+      "retours": [
+       "Non : c'est l'inverse.",
+       "",
+       "Non : les titres alarmistes sont une stratégie commerciale distincte.",
+       "Non : la vérification n'est pas leur rôle."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué reclaman quienes piensan que la responsabilidad no debe recaer solo en el ciudadano?",
+      "choix": [
+       "Que se prohíban las redes sociales",
+       "Más transparencia de las plataformas y menos presión por publicar primero",
+       "Que los ciudadanos dejen de leer noticias",
+       "Que los jóvenes paguen por informarse"
+      ],
+      "bonne": 1,
+      "explication": "Ils demandent des plateformes plus transparentes et que les médias réduisent « la presión por publicar primero en lugar de publicar mejor ».",
+      "retours": [
+       "Non : aucune interdiction n'est demandée.",
+       "",
+       "Non : ce n'est pas ce qu'ils disent.",
+       "Non : le paiement n'est pas évoqué."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Las rectificaciones suelen leerse tanto como las noticias iniciales.",
+      "vrai": false,
+      "justification": "En primer lugar, la velocidad: las noticias se publican antes de ser verificadas, y las rectificaciones, cuando llegan, apenas se leen.",
+      "explication": "Le texte dit que les rectifications « apenas se leen ».",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "La «dieta informativa» consiste en elegir pocas fuentes fiables.",
+      "vrai": true,
+      "justification": "Ante este panorama, algunos defienden la «dieta informativa»: elegir unas pocas fuentes fiables, consultarlas a horas fijas y desconfiar de lo que provoca una reacción emocional inmediata.",
+      "explication": "C'est la définition donnée : peu de sources, à heures fixes, avec méfiance.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "recaer",
+      "q": "En «la responsabilidad no puede recaer solo en el ciudadano», ¿qué significa «recaer»?",
+      "choix": [
+       "Disparaître",
+       "Retomber sur, incomber à",
+       "Augmenter",
+       "Être partagé"
+      ],
+      "bonne": 1,
+      "explication": "« Recaer en » signifie retomber sur quelqu'un : la responsabilité lui incombe.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué distinción establece el autor en el último párrafo?",
+      "choix": [
+       "Entre televisión y radio",
+       "Entre conocer las novedades y comprender los acontecimientos",
+       "Entre jóvenes y adultos",
+       "Entre noticias locales e internacionales"
+      ],
+      "bonne": 1,
+      "explication": "« Conocer cada novedad no es lo mismo que comprender un acontecimiento. »",
+      "retours": [
+       "Non : ces médias ne sont pas cités.",
+       "",
+       "Non : la génération n'est pas l'opposition centrale.",
+       "Non : le texte ne les oppose pas."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las ideas del texto.",
+      "elements": [
+       "Se constata la paradoja de la abundancia",
+       "Se enumeran las razones del problema",
+       "Se presentan dos tipos de soluciones",
+       "Se reflexiona sobre qué significa estar informado"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-5",
+    "titre": "Votar desde el sofá",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "La posibilidad de votar desde el móvil seduce a muchos jóvenes. En un país donde la abstención es especialmente alta entre los menores de treinta años, no es extraño que algunos partidos propongan el voto electrónico como remedio. Se supone que, si participar costara apenas unos segundos, más gente lo haría. Los defensores de la idea hablan de modernizar la democracia y de adaptarla a los hábitos de una generación que lo hace casi todo desde una pantalla.",
+     "El argumento tiene, sin embargo, varios puntos débiles. Para empezar, no está demostrado que la dificultad práctica sea la causa principal de la abstención. Muchos jóvenes no votan porque desconfían de la política o porque no se sienten representados, y esos obstáculos no desaparecen por el simple hecho de ofrecer una aplicación. Facilitar el voto no es lo mismo que motivarlo.",
+     "Conviene recordar, además, que el acto de votar tiene un valor simbólico. Acudir a un colegio electoral, hacer cola junto a los vecinos y depositar la papeleta en la urna es una experiencia compartida que recuerda que la democracia es una tarea colectiva. Algunos sostienen que ese ritual es anticuado; otros, que contribuye a que las elecciones se perciban como algo serio y no como un trámite más.",
+     "Además, existen riesgos técnicos y democráticos. El voto debe ser secreto, libre y verificable, tres condiciones difíciles de garantizar a distancia. Si alguien vota desde casa, ¿cómo asegurar que nadie lo presiona? Y si un ataque informático alterara los resultados, ¿cómo recuperar la confianza de los ciudadanos? Los especialistas en seguridad advierten de que, en materia electoral, un solo fallo puede tener consecuencias gravísimas.",
+     "Esto no significa que internet no tenga nada que aportar a la vida cívica. Las consultas ciudadanas sobre presupuestos municipales, las plataformas para proponer leyes o los debates en línea con los representantes pueden fortalecer la participación sin comprometer la integridad de una elección. La clave consiste en distinguir las herramientas de deliberación de las de decisión: las primeras pueden ser digitales; las segundas exigen un cuidado extremo. En democracia, la rapidez no debería ser nunca un valor superior a la fiabilidad."
+    ],
+    "glossaire": [
+     {
+      "mot": "abstención",
+      "sens": "abstention"
+     },
+     {
+      "mot": "desconfiar",
+      "sens": "se méfier"
+     },
+     {
+      "mot": "a distancia",
+      "sens": "à distance"
+     },
+     {
+      "mot": "presupuestos",
+      "sens": "budgets"
+     },
+     {
+      "mot": "fiabilidad",
+      "sens": "fiabilité"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es el argumento de quienes defienden el voto electrónico?",
+      "choix": [
+       "Que costaría menos dinero",
+       "Que si votar fuera más rápido, participaría más gente",
+       "Que los resultados serían más justos",
+       "Que los partidos tendrían más afiliados"
+      ],
+      "bonne": 1,
+      "explication": "« Se supone que, si participar costara apenas unos segundos, más gente lo haría. »",
+      "retours": [
+       "Non : le coût de l'organisation n'est pas évoqué.",
+       "",
+       "Non : l'équité des résultats n'est pas l'argument cité.",
+       "Non : les adhérents ne sont pas mentionnés."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Según el autor, ¿por qué no votan muchos jóvenes?",
+      "choix": [
+       "Porque no saben usar la tecnología",
+       "Porque desconfían de la política o no se sienten representados",
+       "Porque votar es muy caro",
+       "Porque no conocen la fecha de las elecciones"
+      ],
+      "bonne": 1,
+      "explication": "« Muchos jóvenes no votan porque desconfían de la política o porque no se sienten representados. »",
+      "retours": [
+       "Non : le texte ne parle pas d'incompétence numérique.",
+       "",
+       "Non : voter n'a pas de coût.",
+       "Non : l'information sur la date n'est pas mentionnée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué diferencia propone el autor al final?",
+      "choix": [
+       "Entre partidos grandes y pequeños",
+       "Entre herramientas de deliberación y herramientas de decisión",
+       "Entre jóvenes y mayores",
+       "Entre votos válidos y nulos"
+      ],
+      "bonne": 1,
+      "explication": "« Distinguir las herramientas de deliberación de las de decisión. »",
+      "retours": [
+       "Non : cette distinction n'apparaît pas.",
+       "",
+       "Non : l'âge n'est pas la distinction proposée.",
+       "Non : les bulletins nuls ne sont pas évoqués."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Según el texto, facilitar el voto garantiza motivarlo.",
+      "vrai": false,
+      "justification": "Facilitar el voto no es lo mismo que motivarlo.",
+      "explication": "L'auteur sépare la facilité pratique de la motivation.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los especialistas advierten de que un solo fallo electoral puede ser muy grave.",
+      "vrai": true,
+      "justification": "Los especialistas en seguridad advierten de que, en materia electoral, un solo fallo puede tener consecuencias gravísimas.",
+      "explication": "C'est un argument sur les risques techniques du vote à distance.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "desconfían",
+      "q": "En «desconfían de la política», ¿qué significa «desconfían»?",
+      "choix": [
+       "Ils s'intéressent",
+       "Ils se méfient",
+       "Ils participent",
+       "Ils se souviennent"
+      ],
+      "bonne": 1,
+      "explication": "« Desconfiar de » veut dire se méfier de.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué piensa el autor de internet en la vida cívica?",
+      "choix": [
+       "Que debe prohibirse",
+       "Que puede ayudar a participar, pero no sustituir sin cuidado a la votación",
+       "Que es la solución definitiva",
+       "Que no sirve para nada"
+      ],
+      "bonne": 1,
+      "explication": "Il admet que les consultations et débats en ligne « pueden fortalecer la participación », mais exige « un cuidado extremo » pour les décisions.",
+      "retours": [
+       "Non : il en reconnaît l'utilité.",
+       "",
+       "Non : il invite à la prudence.",
+       "Non : il lui reconnaît un rôle réel."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del texto.",
+      "elements": [
+       "Se presenta la propuesta del voto electrónico",
+       "Se cuestiona que sea la solución a la abstención",
+       "Se señalan los riesgos técnicos y democráticos",
+       "Se proponen usos digitales alternativos"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-6",
+    "titre": "¿Más españoles o más europeos?",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Hace poco, en una conversación con compañeros de clase, alguien preguntó: «¿Te sientes más español o más europeo?». La respuesta, para mi sorpresa, no fue unánime. Algunos dijeron que, ante todo, pertenecían a su ciudad; otros, que la nacionalidad era un simple papel; y una compañera confesó que jamás se lo había planteado.",
+     "Esta diversidad de respuestas refleja una realidad compleja. Mi generación ha crecido con el euro en el bolsillo, con la libre circulación por casi todo el continente y con programas de intercambio que permiten estudiar en otro país. Para nosotros, esas ventajas parecen normales, hasta el punto de que a veces olvidamos que son recientes. Nuestros abuelos, que conocieron fronteras con aduanas y largas esperas, las perciben como un logro extraordinario.",
+     "Además, las lenguas ocupan un lugar especial en esta identidad. Quien ha vivido en otro país descubre que su manera de hablar, de comer o de saludar, que consideraba universal, es una costumbre más entre muchas. Esa sorpresa, lejos de debilitar el sentimiento de pertenencia, suele hacerlo más consciente: uno aprende lo que es suyo precisamente al compararlo con lo que es de otros.",
+     "No obstante, la Unión Europea también suscita críticas. Muchos ciudadanos consideran que sus instituciones son lejanas, burocráticas y poco transparentes; otros se sienten perjudicados por decisiones económicas que ellos no han votado. En algunos países, estas frustraciones han alimentado movimientos que exigen recuperar la soberanía nacional. Sería un error ignorarlos: el desencanto es un síntoma que conviene escuchar, no un capricho que se pueda descartar.",
+     "Personalmente, creo que no hay contradicción entre sentirse de un lugar concreto y formar parte de un proyecto común. Se puede ser de un pueblo, de una región, de un país y de Europa a la vez, igual que se puede hablar varias lenguas sin renunciar a la propia. Lo que resulta imprescindible es que la construcción europea no sea una promesa abstracta, sino una experiencia que los jóvenes puedan vivir y en la que los ciudadanos puedan influir. De lo contrario, corremos el riesgo de que las ventajas se consideren un derecho adquirido hasta el día en que desaparezcan."
+    ],
+    "glossaire": [
+     {
+      "mot": "unánime",
+      "sens": "unanime"
+     },
+     {
+      "mot": "aduana",
+      "sens": "douane"
+     },
+     {
+      "mot": "suscitar",
+      "sens": "susciter"
+     },
+     {
+      "mot": "soberanía",
+      "sens": "souveraineté"
+     },
+     {
+      "mot": "desencanto",
+      "sens": "désenchantement, désillusion"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cómo respondieron los compañeros a la pregunta inicial?",
+      "choix": [
+       "Todos se sentían europeos",
+       "Todos se sentían españoles",
+       "Las respuestas fueron variadas",
+       "Nadie quiso responder"
+      ],
+      "bonne": 2,
+      "explication": "« La respuesta, para mi sorpresa, no fue unánime » : certains parlent de leur ville, d'autres d'un simple papier.",
+      "retours": [
+       "Non : la réponse n'a pas été unanime.",
+       "Non : même remarque.",
+       "",
+       "Non : plusieurs ont répondu, une seule n'y avait jamais pensé."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Cómo perciben los abuelos las ventajas europeas?",
+      "choix": [
+       "Como algo normal",
+       "Como un logro extraordinario",
+       "Como una amenaza",
+       "Como algo sin importancia"
+      ],
+      "bonne": 1,
+      "explication": "« Nuestros abuelos [...] las perciben como un logro extraordinario » car ils ont connu les douanes et les longues attentes.",
+      "retours": [
+       "Non : c'est la perception des jeunes.",
+       "",
+       "Non : le texte ne les décrit pas comme menacés.",
+       "Non : pour eux c'est une réussite."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué critican muchos ciudadanos de la Unión Europea?",
+      "choix": [
+       "Que sea demasiado pequeña",
+       "Que sus instituciones sean lejanas, burocráticas y poco transparentes",
+       "Que no tenga moneda común",
+       "Que no organice intercambios"
+      ],
+      "bonne": 1,
+      "explication": "« Muchos ciudadanos consideran que sus instituciones son lejanas, burocráticas y poco transparentes. »",
+      "retours": [
+       "Non : la taille n'est pas critiquée.",
+       "",
+       "Non : l'euro est cité comme un acquis.",
+       "Non : les échanges sont cités comme un avantage."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El autor piensa que las críticas a la Unión Europea deben ignorarse.",
+      "vrai": false,
+      "justification": "Sería un error ignorarlos: el desencanto es un síntoma que conviene escuchar, no un capricho que se pueda descartar.",
+      "explication": "Pour l'auteur, ces critiques sont un signal à écouter, pas un caprice.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Para el autor, se puede pertenecer a un pueblo y a Europa a la vez.",
+      "vrai": true,
+      "justification": "Se puede ser de un pueblo, de una región, de un país y de Europa a la vez, igual que se puede hablar varias lenguas sin renunciar a la propia.",
+      "explication": "Pour lui, les appartenances locales et européenne ne s'excluent pas.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "desencanto",
+      "q": "En «el desencanto es un síntoma que conviene escuchar», ¿qué significa «desencanto»?",
+      "choix": [
+       "Enthousiasme",
+       "Désillusion",
+       "Surprise",
+       "Colère soudaine"
+      ],
+      "bonne": 1,
+      "explication": "« Desencanto » est l'état de celui qui a perdu ses illusions : le désenchantement.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué riesgo señala el autor en la última frase?",
+      "choix": [
+       "Que los jóvenes no aprendan idiomas",
+       "Que se olvide el valor de las ventajas europeas hasta que se pierdan",
+       "Que Europa cambie de moneda",
+       "Que los abuelos se enfaden"
+      ],
+      "bonne": 1,
+      "explication": "Il craint que les avantages soient vus comme « un derecho adquirido hasta el día en que desaparezcan ».",
+      "retours": [
+       "Non : les langues sont citées positivement.",
+       "",
+       "Non : l'euro est présenté comme acquis.",
+       "Non : ce n'est pas le sujet."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del texto.",
+      "elements": [
+       "Se plantea una pregunta en clase",
+       "Se describen las ventajas de la generación actual",
+       "Se exponen las críticas a la Unión Europea",
+       "Se da la opinión personal del autor"
+      ],
+      "niveau": 1
+     }
+    ]
+   }
+  ]
+ }
+}
