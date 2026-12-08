@@ -1,0 +1,720 @@
+{
+ "id": "lng-en-work",
+ "titre": "work and employment",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "a job vacancy",
+   "verso": "une offre d’emploi, un poste à pourvoir",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "to apply for a job",
+   "verso": "postuler à un emploi (an applicant = un candidat)",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "a CV (resume in the US)",
+   "verso": "un curriculum vitae",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "a cover letter",
+   "verso": "une lettre de motivation",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "a job interview",
+   "verso": "un entretien d’embauche",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "to hire / to recruit",
+   "verso": "embaucher, recruter",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "to fire / to dismiss",
+   "verso": "licencier, renvoyer un salarié",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "to resign",
+   "verso": "démissionner",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "to retire",
+   "verso": "prendre sa retraite",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "a salary / wages",
+   "verso": "le salaire (salary : mensuel ; wages : payé à l’heure ou à la semaine)",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "a full-time / part-time job",
+   "verso": "un emploi à temps plein / à temps partiel",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "an internship",
+   "verso": "un stage (an intern = un stagiaire)",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "an apprenticeship",
+   "verso": "un apprentissage, une formation en alternance",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "unemployment",
+   "verso": "le chômage (the unemployed = les chômeurs)",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "a trade union",
+   "verso": "un syndicat",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "to go on strike",
+   "verso": "faire grève",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "a deadline",
+   "verso": "une date limite",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "a colleague",
+   "verso": "un collègue (jamais : a college)",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "skills",
+   "verso": "les compétences (soft skills, technical skills)",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "overtime",
+   "verso": "les heures supplémentaires",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "a promotion",
+   "verso": "une promotion, un avancement",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "a career",
+   "verso": "une carrière (pas une « carrière de pierres »)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "You want to leave your job. You...",
+   "choix": [
+    "retire",
+    "resign",
+    "dismiss",
+    "recruit"
+   ],
+   "bonne": 1,
+   "indice": "C’est toi qui décides de partir.",
+   "explication": "Resign = démissionner.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "To retire = prendre sa retraite, à la fin de la vie active.",
+    "",
+    "To dismiss = renvoyer : c’est l’employeur qui décide.",
+    "To recruit = embaucher quelqu’un."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "Which document usually lists your studies and experience?",
+   "choix": [
+    "A contract",
+    "A CV",
+    "A reference",
+    "A payslip"
+   ],
+   "bonne": 1,
+   "indice": "Pense à ton parcours.",
+   "explication": "Le CV résume formation et expérience.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Un contrat définit les conditions d’emploi, pas ton parcours.",
+    "",
+    "Une lettre de recommandation est écrite par une autre personne.",
+    "Le bulletin de paie détaille ton salaire."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "A \"colleague\" is...",
+   "choix": [
+    "a person who is looking for work",
+    "a place where you study after school",
+    "a chief executive",
+    "someone you work with"
+   ],
+   "bonne": 3,
+   "indice": "Pense à un collègue de bureau.",
+   "explication": "Colleague = collègue.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Se dit a jobseeker.",
+    "Faux ami : college = établissement d’enseignement.",
+    "Un chef d’entreprise se dit a CEO.",
+    ""
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "I’m applying for the job of sales assistant.",
+    "I’m applying to the job of sales assistant.",
+    "I’m applying at the job of sales assistant.",
+    "I’m applying the job of sales assistant."
+   ],
+   "bonne": 0,
+   "indice": "Apply est suivi de for.",
+   "explication": "Apply for a job.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "",
+    "On postule for un poste, on applique to une entreprise.",
+    "At ne s’utilise pas après apply pour un poste.",
+    "Il faut la préposition for."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "Which word describes working fewer hours than the normal week?",
+   "choix": [
+    "full-time",
+    "overtime",
+    "long-term",
+    "part-time"
+   ],
+   "bonne": 3,
+   "indice": "Pense à un temps partiel.",
+   "explication": "Part-time = à temps partiel.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Full-time = temps plein.",
+    "Overtime = heures supplémentaires.",
+    "Long-term = à long terme.",
+    ""
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "Workers stop working to protest against their conditions. They are...",
+   "choix": [
+    "in training",
+    "on holiday",
+    "on strike",
+    "on probation"
+   ],
+   "bonne": 2,
+   "indice": "Il y a un conflit social.",
+   "explication": "Go on strike = faire grève.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "In training = en formation.",
+    "On holiday = en vacances.",
+    "",
+    "Période d’essai, rien à voir avec la protestation."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Extra hours worked after the normal day are called...",
+   "choix": [
+    "overtime",
+    "a shift",
+    "a break",
+    "a deadline"
+   ],
+   "bonne": 0,
+   "indice": "Du temps en plus.",
+   "explication": "Overtime = heures supplémentaires.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "",
+    "Un shift est un poste ou une équipe (jour, nuit).",
+    "Une break est une pause.",
+    "Une deadline est une date limite."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Complete: \"She has worked here ___ ten years.\"",
+   "choix": [
+    "for",
+    "during",
+    "since",
+    "ago"
+   ],
+   "bonne": 0,
+   "indice": "Une durée, pas une date.",
+   "explication": "For + durée, since + date.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "",
+    "During est suivi d’un nom d’événement, pas d’une durée chiffrée.",
+    "Since est suivi d’un point de départ (since 2015).",
+    "Ago se place après la durée : ten years ago."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "A student works in a company for six weeks to gain experience. This is an...",
+   "choix": [
+    "interview",
+    "engagement",
+    "internship",
+    "employment"
+   ],
+   "bonne": 2,
+   "indice": "Un stage.",
+   "explication": "Internship = stage.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Un interview est un entretien.",
+    "Engagement = engagement ou fiançailles.",
+    "",
+    "Employment = emploi."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which job title is the head of a company?",
+   "choix": [
+    "receptionist",
+    "CEO",
+    "accountant",
+    "intern"
+   ],
+   "bonne": 1,
+   "indice": "Chief Executive Officer.",
+   "explication": "CEO = directeur général.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Un réceptionniste accueille les visiteurs.",
+    "",
+    "Un comptable tient les comptes.",
+    "Un stagiaire est tout en bas de l’échelle."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "What does \"to be laid off\" mean?",
+   "choix": [
+    "To be promoted to a higher job",
+    "To start a brand new job",
+    "To go on a long holiday",
+    "To lose one’s job because the company cuts staff"
+   ],
+   "bonne": 3,
+   "indice": "Pense à une réduction d’effectifs.",
+   "explication": "Lay off = licencier pour raison économique.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "To be promoted = recevoir une promotion.",
+    "Se dit to start a job.",
+    "Se dit to be on leave.",
+    ""
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "A person who looks for work and has no job is...",
+   "choix": [
+    "retired",
+    "unemployed",
+    "self-employed",
+    "overworked"
+   ],
+   "bonne": 1,
+   "indice": "Pas d’emploi.",
+   "explication": "Unemployed = au chômage.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Retired = à la retraite, pas forcément chômeur.",
+    "",
+    "Self-employed = indépendant, travaille à son compte.",
+    "Overworked = surmené."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "At the end of an interview you say...",
+   "choix": [
+    "Give me the job now.",
+    "See you tomorrow, mate!",
+    "Thank you for your clothes.",
+    "Thank you for your time."
+   ],
+   "bonne": 3,
+   "indice": "Reste poli.",
+   "explication": "Thank you for your time est la formule standard.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Impoli et impératif.",
+    "Trop familier pour un entretien.",
+    "On ne remercie pas pour cela.",
+    ""
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "Which word means \"un avancement\" ?",
+   "choix": [
+    "production",
+    "position",
+    "publicity",
+    "a promotion at work"
+   ],
+   "bonne": 3,
+   "indice": "Moving up in the company.",
+   "explication": "Promotion = avancement.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Production = production.",
+    "Position = poste.",
+    "Publicity = publicité.",
+    ""
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "The ___ is the money you receive every month from your employer.",
+   "choix": [
+    "benefit",
+    "fee",
+    "fare",
+    "salary"
+   ],
+   "bonne": 3,
+   "indice": "Pense à ta fiche de paie.",
+   "explication": "Salary = salaire mensuel.",
+   "notion": "Work and employment",
+   "section": 0,
+   "retours": [
+    "Benefit = avantage ou allocation.",
+    "Fee = honoraires, droits d’inscription.",
+    "Fare = prix d’un trajet.",
+    ""
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "A part-time job means working fewer hours than a full-time job.",
+   "vrai": true,
+   "explication": "Part-time = à temps partiel.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"Colleague\" and \"college\" have the same meaning.",
+   "vrai": false,
+   "explication": "Colleague = collègue ; college = établissement d’enseignement supérieur.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "To resign means that your employer sends you away.",
+   "vrai": false,
+   "explication": "Resign : c’est toi qui pars ; l’employeur, lui, dismisses ou fires.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "An internship is a short work experience for students.",
+   "vrai": true,
+   "explication": "Internship = stage.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "You apply for a job and you apply to a company.",
+   "vrai": true,
+   "explication": "La préposition dépend de ce qui suit : for un poste, to une entreprise.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "Salary is the money you spend each month.",
+   "vrai": false,
+   "explication": "Salary = salaire ; l’argent dépensé se dit expenses ou spending.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "A trade union defends the interests of workers.",
+   "vrai": true,
+   "explication": "Un syndicat représente les salariés.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "If you are unemployed, you have a very good job.",
+   "vrai": false,
+   "explication": "Unemployed = au chômage.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "A deadline is the last moment to finish a task.",
+   "vrai": true,
+   "explication": "Deadline = date limite.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"Overtime\" means holidays paid by the company.",
+   "vrai": false,
+   "explication": "Overtime = heures supplémentaires ; les congés payés se disent paid leave.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "A recruiter is a person who hires staff.",
+   "vrai": true,
+   "explication": "To recruit = recruter.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "A CV is a document that lists your studies and experience.",
+   "vrai": true,
+   "explication": "Le CV présente le parcours du candidat.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "To retire means to change your company.",
+   "vrai": false,
+   "explication": "To retire = prendre sa retraite ; changer d’entreprise : to change jobs.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "Self-employed people work for themselves.",
+   "vrai": true,
+   "explication": "Self-employed = à son compte, indépendant.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"Skills\" are the abilities needed to do a job.",
+   "vrai": true,
+   "explication": "Skills = compétences.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"Wages\" are usually paid once a year.",
+   "vrai": false,
+   "explication": "Wages sont versés à l’heure ou à la semaine ; l’année évoque le salary.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "In English you say \"I have been working here since three years\".",
+   "vrai": false,
+   "explication": "On dit for three years : since est suivi d’une date ou d’un point de départ.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "A vacancy is a job that is available.",
+   "vrai": true,
+   "explication": "Vacancy = poste à pourvoir.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Employer or employee?",
+   "consigne": "Qui fait quoi ?",
+   "categories": [
+    {
+     "id": "er",
+     "libelle": "L’employeur"
+    },
+    {
+     "id": "ee",
+     "libelle": "L’employé"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "hires new staff",
+     "categorie": "er",
+     "id": "e1"
+    },
+    {
+     "texte": "pays the salaries",
+     "categorie": "er",
+     "id": "e2"
+    },
+    {
+     "texte": "dismisses a worker",
+     "categorie": "er",
+     "id": "e3"
+    },
+    {
+     "texte": "offers a job vacancy",
+     "categorie": "er",
+     "id": "e4"
+    },
+    {
+     "texte": "signs the contract for the company",
+     "categorie": "er",
+     "id": "e5"
+    },
+    {
+     "texte": "applies for a job",
+     "categorie": "ee",
+     "id": "e6"
+    },
+    {
+     "texte": "resigns",
+     "categorie": "ee",
+     "id": "e7"
+    },
+    {
+     "texte": "sends a CV",
+     "categorie": "ee",
+     "id": "e8"
+    },
+    {
+     "texte": "goes to an interview as a candidate",
+     "categorie": "ee",
+     "id": "e9"
+    },
+    {
+     "texte": "asks for a promotion",
+     "categorie": "ee",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Job-hunting steps",
+   "consigne": "Range ces mots selon le moment : avant l’entretien, pendant l’entretien, ou une fois embauché.",
+   "categories": [
+    {
+     "id": "av",
+     "libelle": "Avant"
+    },
+    {
+     "id": "pen",
+     "libelle": "Pendant"
+    },
+    {
+     "id": "ap",
+     "libelle": "Après"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "to read the job ad",
+     "categorie": "av",
+     "id": "e1"
+    },
+    {
+     "texte": "to send a cover letter",
+     "categorie": "av",
+     "id": "e2"
+    },
+    {
+     "texte": "to prepare a CV",
+     "categorie": "av",
+     "id": "e3"
+    },
+    {
+     "texte": "to answer questions",
+     "categorie": "pen",
+     "id": "e4"
+    },
+    {
+     "texte": "to shake hands",
+     "categorie": "pen",
+     "id": "e5"
+    },
+    {
+     "texte": "to talk about your skills",
+     "categorie": "pen",
+     "id": "e6"
+    },
+    {
+     "texte": "to sign the contract",
+     "categorie": "ap",
+     "id": "e7"
+    },
+    {
+     "texte": "to start a new job",
+     "categorie": "ap",
+     "id": "e8"
+    },
+    {
+     "texte": "to receive the first salary",
+     "categorie": "ap",
+     "id": "e9"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

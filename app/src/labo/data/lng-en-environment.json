@@ -1,0 +1,706 @@
+{
+ "id": "lng-en-environment",
+ "titre": "environment",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "global warming",
+   "verso": "le réchauffement climatique",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "climate change",
+   "verso": "le changement climatique",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "greenhouse gases",
+   "verso": "les gaz à effet de serre",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "carbon footprint",
+   "verso": "l’empreinte carbone",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "renewable energy",
+   "verso": "l’énergie renouvelable (solar, wind, hydro)",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "fossil fuels",
+   "verso": "les énergies fossiles (coal, oil, gas)",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "to recycle",
+   "verso": "recycler ; recycling = le recyclage",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "waste",
+   "verso": "les déchets (household waste = ordures ménagères)",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "pollution",
+   "verso": "la pollution (air, water, noise)",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "a landfill",
+   "verso": "une décharge",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "sustainable",
+   "verso": "durable ; sustainable development = développement durable",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "endangered species",
+   "verso": "les espèces menacées",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "deforestation",
+   "verso": "la déforestation",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "a drought",
+   "verso": "une sécheresse ; a flood = une inondation",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "to save energy",
+   "verso": "économiser l’énergie",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "to reduce, reuse, recycle",
+   "verso": "réduire, réutiliser, recycler",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "an electric car",
+   "verso": "une voiture électrique",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "single-use plastic",
+   "verso": "le plastique à usage unique",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "a wind farm",
+   "verso": "un parc éolien",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "public transport",
+   "verso": "les transports en commun",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "organic food",
+   "verso": "les produits bio",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "to protect",
+   "verso": "protéger (protection = la protection)",
+   "section": 0
+  },
+  {
+   "id": "f23",
+   "recto": "the ozone layer",
+   "verso": "la couche d’ozone",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Which of these is a renewable energy?",
+   "choix": [
+    "Oil",
+    "Coal",
+    "Natural gas",
+    "Wind power"
+   ],
+   "bonne": 3,
+   "indice": "Ça ne s’épuise pas.",
+   "explication": "Wind, solar et hydro sont renouvelables.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Le pétrole est une énergie fossile.",
+    "Le charbon est une énergie fossile, non renouvelable.",
+    "Le gaz naturel est aussi fossile.",
+    ""
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "Burning coal and oil produces...",
+   "choix": [
+    "organic food",
+    "wind energy",
+    "greenhouse gases",
+    "drinking water"
+   ],
+   "bonne": 2,
+   "indice": "Gaz qui réchauffent la planète.",
+   "explication": "Greenhouse gases = gaz à effet de serre.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Aucun rapport.",
+    "Le vent est une source, pas un produit de combustion.",
+    "",
+    "Brûler du charbon ne produit pas d’eau potable."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "A \"landfill\" is a place where...",
+   "choix": [
+    "animals are protected",
+    "solar panels are made",
+    "trees are planted",
+    "rubbish is buried"
+   ],
+   "bonne": 3,
+   "indice": "Pense aux déchets.",
+   "explication": "Landfill = décharge.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Se dit a nature reserve.",
+    "Les panneaux solaires sont fabriqués en usine.",
+    "Cela se dit a forest ou a tree nursery.",
+    ""
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Which verb means \"recycler\" ?",
+   "choix": [
+    "recall",
+    "recycle",
+    "record",
+    "rescue"
+   ],
+   "bonne": 1,
+   "indice": "Le nom est recycling.",
+   "explication": "To recycle = recycler.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "To recall = rappeler.",
+    "",
+    "To record = enregistrer.",
+    "To rescue = sauver."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "A long period without rain is a...",
+   "choix": [
+    "drought",
+    "flood",
+    "storm",
+    "earthquake"
+   ],
+   "bonne": 0,
+   "indice": "Il manque de l’eau.",
+   "explication": "Drought = sécheresse.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "",
+    "Flood = inondation, c’est l’inverse.",
+    "Storm = orage, tempête.",
+    "Earthquake = tremblement de terre."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "\"Sustainable development\" means...",
+   "choix": [
+    "meeting today’s needs without harming the future",
+    "building as many roads as possible",
+    "using only coal",
+    "making products cheaper"
+   ],
+   "bonne": 0,
+   "indice": "Pense aux générations futures.",
+   "explication": "Sustainable = durable.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "",
+    "Cela ne protège pas l’avenir.",
+    "Le charbon pollue et s’épuise.",
+    "Le prix ne définit pas la durabilité."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Complete: \"We should use public transport ___ driving.\"",
+   "choix": [
+    "instead of",
+    "in spite of",
+    "as well",
+    "because of"
+   ],
+   "bonne": 0,
+   "indice": "Un choix : l’un à la place de l’autre.",
+   "explication": "Instead of = au lieu de.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "",
+    "In spite of exprime l’opposition, pas le choix.",
+    "As well = aussi, ne convient pas ici.",
+    "Because of introduit une cause, pas un remplacement."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Which is NOT good for the environment?",
+   "choix": [
+    "Single-use plastic bags",
+    "Switching off the lights",
+    "Cycling to school",
+    "Buying second-hand clothes"
+   ],
+   "bonne": 0,
+   "indice": "Cherche ce qui pollue.",
+   "explication": "Les sacs plastique jetables sont une source de déchets.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "",
+    "Cela économise l’énergie.",
+    "Le vélo ne pollue pas.",
+    "Cela évite de produire davantage."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "Choose the correct form: \"The number of cars ___ every year.\"",
+   "choix": [
+    "increases are",
+    "be increasing",
+    "is increasing",
+    "are increasing"
+   ],
+   "bonne": 2,
+   "indice": "Sujet : the number.",
+   "explication": "The number of + nom pluriel + verbe au singulier.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Construction impossible.",
+    "Be seul n’est pas conjugué.",
+    "",
+    "The number est singulier : verbe singulier."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "What does \"carbon footprint\" measure?",
+   "choix": [
+    "The CO2 produced by a person or activity",
+    "The weight of a tree",
+    "The amount of recycled paper",
+    "The size of a shoe"
+   ],
+   "bonne": 0,
+   "indice": "Empreinte de CO2.",
+   "explication": "Carbon footprint = empreinte carbone.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "",
+    "Aucun rapport.",
+    "Ce n’est pas l’objet de l’empreinte carbone.",
+    "Faux ami visuel : footprint = empreinte."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "Which word is the odd one out?",
+   "choix": [
+    "solar",
+    "oil",
+    "coal",
+    "gas"
+   ],
+   "bonne": 0,
+   "indice": "Trois sont fossiles.",
+   "explication": "Solar est renouvelable ; les autres sont fossiles.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "",
+    "Le pétrole est un combustible fossile.",
+    "Le charbon est un combustible fossile.",
+    "Le gaz est un combustible fossile."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "\"Endangered species\" are animals or plants which...",
+   "choix": [
+    "cannot be seen at night",
+    "live in the sea only",
+    "eat a lot",
+    "may disappear"
+   ],
+   "bonne": 3,
+   "indice": "En danger.",
+   "explication": "Endangered = menacé d’extinction.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Ce n’est pas la définition.",
+    "Cela n’a rien à voir avec leur menace.",
+    "Aucun rapport.",
+    ""
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "How do you say \"économiser l’énergie\" ?",
+   "choix": [
+    "safe energy",
+    "keep energy home",
+    "save energy",
+    "waste energy"
+   ],
+   "bonne": 2,
+   "indice": "Un verbe de ressources.",
+   "explication": "To save = économiser.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Safe est un adjectif : sûr.",
+    "Cette expression n’existe pas.",
+    "",
+    "Waste = gaspiller, c’est l’inverse."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "If we cut emissions, the planet would be cool.",
+    "If we cut emissions, the planet will be cooler.",
+    "If we will cut emissions, the planet will be cooler.",
+    "If we cutting emissions, the planet is cooler."
+   ],
+   "bonne": 1,
+   "indice": "Type 1 : present simple + will.",
+   "explication": "If + present simple, will + base verbale.",
+   "notion": "Environment",
+   "section": 0,
+   "retours": [
+    "Mauvais enchaînement des temps.",
+    "",
+    "Pas de will dans la proposition en if.",
+    "Le verbe doit être conjugué."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Wind and solar power are renewable energies.",
+   "vrai": true,
+   "explication": "Elles ne s’épuisent pas.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "Coal, oil and gas are renewable energies.",
+   "vrai": false,
+   "explication": "Ce sont des énergies fossiles, qui s’épuisent.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "Recycling helps reduce waste.",
+   "vrai": true,
+   "explication": "On réutilise la matière au lieu de la jeter.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "A landfill is a place where trees grow.",
+   "vrai": false,
+   "explication": "Landfill = décharge.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "Global warming is caused partly by greenhouse gases.",
+   "vrai": true,
+   "explication": "CO2 et méthane retiennent la chaleur.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "Deforestation means planting millions of trees.",
+   "vrai": false,
+   "explication": "Deforestation = abattage des forêts.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "A drought is a period with too much rain.",
+   "vrai": false,
+   "explication": "Drought = sécheresse ; trop de pluie : flood.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "Using public transport can reduce pollution.",
+   "vrai": true,
+   "explication": "Moins de voitures, moins d’émissions.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"Footprint\" in \"carbon footprint\" means an animal’s track.",
+   "vrai": false,
+   "explication": "Ici, c’est l’empreinte laissée par nos activités.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "Sustainable means something that can last over time.",
+   "vrai": true,
+   "explication": "Sustainable = durable.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "Organic food is grown without many chemical products.",
+   "vrai": true,
+   "explication": "Organic = bio.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "Single-use plastic is a good way to reduce waste.",
+   "vrai": false,
+   "explication": "Il augmente les déchets.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "The ozone layer protects the Earth from harmful sun rays.",
+   "vrai": true,
+   "explication": "Les UV sont filtrés par la couche d’ozone.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"Save energy\" means to use more energy.",
+   "vrai": false,
+   "explication": "Save = économiser.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "An electric car produces no exhaust smoke.",
+   "vrai": true,
+   "explication": "Elle n’a pas de pot d’échappement.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "An endangered species is sure to be safe.",
+   "vrai": false,
+   "explication": "Endangered = menacée.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "A wind farm produces electricity.",
+   "vrai": true,
+   "explication": "Elle utilise le vent.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "To reduce, reuse and recycle is a way to protect the environment.",
+   "vrai": true,
+   "explication": "C’est la règle des trois R.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Renewable or fossil?",
+   "consigne": "Range chaque énergie.",
+   "categories": [
+    {
+     "id": "ren",
+     "libelle": "Renouvelable"
+    },
+    {
+     "id": "fos",
+     "libelle": "Fossile"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "solar power",
+     "categorie": "ren",
+     "id": "e1"
+    },
+    {
+     "texte": "wind power",
+     "categorie": "ren",
+     "id": "e2"
+    },
+    {
+     "texte": "hydropower",
+     "categorie": "ren",
+     "id": "e3"
+    },
+    {
+     "texte": "geothermal energy",
+     "categorie": "ren",
+     "id": "e4"
+    },
+    {
+     "texte": "biomass",
+     "categorie": "ren",
+     "id": "e5"
+    },
+    {
+     "texte": "coal",
+     "categorie": "fos",
+     "id": "e6"
+    },
+    {
+     "texte": "oil",
+     "categorie": "fos",
+     "id": "e7"
+    },
+    {
+     "texte": "natural gas",
+     "categorie": "fos",
+     "id": "e8"
+    },
+    {
+     "texte": "petrol",
+     "categorie": "fos",
+     "id": "e9"
+    },
+    {
+     "texte": "diesel",
+     "categorie": "fos",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Good or bad habit?",
+   "consigne": "Range chaque habitude : bonne ou mauvaise pour la planète.",
+   "categories": [
+    {
+     "id": "good",
+     "libelle": "Bonne"
+    },
+    {
+     "id": "bad",
+     "libelle": "Mauvaise"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "turning off the lights",
+     "categorie": "good",
+     "id": "e1"
+    },
+    {
+     "texte": "taking short showers",
+     "categorie": "good",
+     "id": "e2"
+    },
+    {
+     "texte": "sorting rubbish",
+     "categorie": "good",
+     "id": "e3"
+    },
+    {
+     "texte": "cycling to school",
+     "categorie": "good",
+     "id": "e4"
+    },
+    {
+     "texte": "buying local food",
+     "categorie": "good",
+     "id": "e5"
+    },
+    {
+     "texte": "throwing away plastic bottles",
+     "categorie": "bad",
+     "id": "e6"
+    },
+    {
+     "texte": "leaving the tap running",
+     "categorie": "bad",
+     "id": "e7"
+    },
+    {
+     "texte": "flying for a weekend break",
+     "categorie": "bad",
+     "id": "e8"
+    },
+    {
+     "texte": "using a car for short trips",
+     "categorie": "bad",
+     "id": "e9"
+    },
+    {
+     "texte": "wasting food",
+     "categorie": "bad",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

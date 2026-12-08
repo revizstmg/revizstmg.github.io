@@ -1,3 +1,25 @@
-// Labo de compréhension écrite (en) : l'entrée vient du moteur (lecture.js), le contenu de data/lng-en-lecture.json.
+// Labos d’exercices d’anglais : l’entrée de compréhension écrite vient du moteur (lecture.js), le contenu de data/lng-en-*.json.
 import { entreeLecture } from '../lecture.js'
-export default [entreeLecture('en')]
+
+const labo = (id, titre, emoji, resume, chapitre, donnees) => ({
+  id,
+  titre,
+  emoji,
+  resume,
+  matiere: 'langues',
+  langue: 'en',
+  theme: 'lng-en-comp',
+  sections: [0],
+  chapitre,
+  modules: ['flashcards', 'qcm', 'vraiFaux', 'classer'],
+  donnees,
+  cours: [{ libelle: 'Voir le thème de compréhension', idx: 0 }],
+})
+
+export default [
+  entreeLecture('en'),
+  labo('lng-en-business', 'Labo : business vocabulary', '💼', 'Flashcards, QCM, vrai/faux et classements sur le vocabulaire de l’entreprise et du commerce.', 'Anglais : vocabulaire de l’entreprise et du commerce', () => import('../data/lng-en-business.json')),
+  labo('lng-en-work', 'Labo : work and employment', '👔', 'Flashcards, QCM, vrai/faux et classements sur le travail, l’emploi et la recherche d’un poste.', 'Anglais : le travail et l’emploi', () => import('../data/lng-en-work.json')),
+  labo('lng-en-digital', 'Labo : digital world', '💻', 'Flashcards, QCM, vrai/faux et classements sur le numérique, internet et les réseaux sociaux.', 'Anglais : le monde numérique', () => import('../data/lng-en-digital.json')),
+  labo('lng-en-environment', 'Labo : environment', '🌍', 'Flashcards, QCM, vrai/faux et classements sur l’environnement, le climat et le développement durable.', 'Anglais : l’environnement et le développement durable', () => import('../data/lng-en-environment.json')),
+]

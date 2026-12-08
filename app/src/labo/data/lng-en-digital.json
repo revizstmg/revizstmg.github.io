@@ -1,0 +1,700 @@
+{
+ "id": "lng-en-digital",
+ "titre": "digital world",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "a device",
+   "verso": "un appareil (smartphone, tablette…)",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "a screen",
+   "verso": "un écran ; to scroll = faire défiler",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "a password",
+   "verso": "un mot de passe ; to log in = se connecter",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "to download / to upload",
+   "verso": "télécharger (vers soi) / téléverser (vers le web)",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "a link",
+   "verso": "un lien ; to click on = cliquer sur",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "a search engine",
+   "verso": "un moteur de recherche",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "an app (application)",
+   "verso": "une appli",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "social media",
+   "verso": "les réseaux sociaux ; a follower = un abonné",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "a post",
+   "verso": "une publication ; to share = partager",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "a username",
+   "verso": "un nom d’utilisateur, un pseudo",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "online shopping",
+   "verso": "les achats en ligne ; a basket = un panier",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "a hacker",
+   "verso": "un pirate informatique ; hacking = le piratage",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "a virus / malware",
+   "verso": "un virus / un logiciel malveillant",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "to back up",
+   "verso": "sauvegarder (a backup = une sauvegarde)",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "cyberbullying",
+   "verso": "le cyberharcèlement",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "privacy",
+   "verso": "la vie privée ; personal data = les données personnelles",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "artificial intelligence (AI)",
+   "verso": "l’intelligence artificielle",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "a website",
+   "verso": "un site web (a web page = une page web)",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "a browser",
+   "verso": "un navigateur (Chrome, Firefox…)",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "streaming",
+   "verso": "la diffusion en continu (music streaming)",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "an update",
+   "verso": "une mise à jour",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "a feed",
+   "verso": "un fil d’actualité",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "You want to save a file from the internet onto your computer. You...",
+   "choix": [
+    "delete it",
+    "upload it",
+    "scroll it",
+    "download it"
+   ],
+   "bonne": 3,
+   "indice": "Le fichier vient vers toi.",
+   "explication": "Download = télécharger.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "To delete = supprimer.",
+    "Upload = envoyer un fichier vers internet.",
+    "To scroll = faire défiler une page.",
+    ""
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "A person who illegally enters a computer system is a...",
+   "choix": [
+    "hacker",
+    "streamer",
+    "follower",
+    "user"
+   ],
+   "bonne": 0,
+   "indice": "Pense au piratage.",
+   "explication": "Hacker = pirate informatique.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "",
+    "Un streamer diffuse du contenu en direct.",
+    "Un follower est un abonné à un compte.",
+    "Un user est un simple utilisateur."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "What do you need to log in to an account?",
+   "choix": [
+    "A screen and a link",
+    "A basket and a card",
+    "A username and a password",
+    "A feed and a post"
+   ],
+   "bonne": 2,
+   "indice": "Deux informations d’identification.",
+   "explication": "Log in = identifiant et mot de passe.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "Ce sont des éléments d’affichage.",
+    "Ce sont des objets de boutique en ligne.",
+    "",
+    "Ce sont des éléments d’un réseau social, pas d’une connexion."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "\"Privacy\" means...",
+   "choix": [
+    "a company’s secret recipe",
+    "a private school",
+    "a place for private parties",
+    "the right to keep your personal life private"
+   ],
+   "bonne": 3,
+   "indice": "Vie privée.",
+   "explication": "Privacy = intimité, vie privée.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "Se dit a trade secret.",
+    "Rien à voir : private school = école privée.",
+    "Privacy est un droit, pas un lieu.",
+    ""
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "Which word means \"un abonné\" on social media?",
+   "choix": [
+    "follower",
+    "hashtag",
+    "feed",
+    "username"
+   ],
+   "bonne": 0,
+   "indice": "Un nom de personne.",
+   "explication": "Follower = abonné.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "",
+    "Un hashtag est un mot-clé précédé de #.",
+    "Le feed est le fil d’actualité.",
+    "Le username est ton identifiant."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "To make a copy of your files in case of problems, you...",
+   "choix": [
+    "log them out",
+    "back them up",
+    "scroll them",
+    "search them engine"
+   ],
+   "bonne": 1,
+   "indice": "Sauvegarde.",
+   "explication": "Back up = sauvegarder.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "Log out = se déconnecter.",
+    "",
+    "Scroll = faire défiler.",
+    "Cette tournure n’existe pas."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Which word means \"une mise à jour\" ?",
+   "choix": [
+    "update",
+    "upgrade",
+    "upload",
+    "download"
+   ],
+   "bonne": 0,
+   "indice": "Pense à la version la plus récente.",
+   "explication": "Update = mise à jour.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "",
+    "Upgrade = passer à une version supérieure, souvent payante.",
+    "Upload = téléverser un fichier.",
+    "Download = télécharger un fichier."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Repeated harassment of someone on the internet is called...",
+   "choix": [
+    "browsing",
+    "cyberbullying",
+    "streaming",
+    "networking"
+   ],
+   "bonne": 1,
+   "indice": "Harcèlement.",
+   "explication": "Cyberbullying = cyberharcèlement.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "Browsing = naviguer sur le web.",
+    "",
+    "Streaming = diffusion en continu.",
+    "Networking = réseautage professionnel."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "Which program lets you visit websites?",
+   "choix": [
+    "A browser",
+    "A backup",
+    "A virus",
+    "A feed"
+   ],
+   "bonne": 0,
+   "indice": "Chrome, Safari, Firefox.",
+   "explication": "Browser = navigateur.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "",
+    "Une sauvegarde de données.",
+    "Un virus infecte l’ordinateur.",
+    "Un fil d’actualité sur un réseau social."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "\"I’m going to ___ my photos on Instagram.\"",
+   "choix": [
+    "post",
+    "paste",
+    "poke",
+    "pose"
+   ],
+   "bonne": 0,
+   "indice": "Le verbe pour publier.",
+   "explication": "To post = publier.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "",
+    "To paste = coller un texte copié.",
+    "To poke = donner un petit coup, relancer.",
+    "To pose = prendre la pose."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "A fake website asks for your bank details. This is...",
+   "choix": [
+    "a feed",
+    "a scam",
+    "a login",
+    "an update"
+   ],
+   "bonne": 1,
+   "indice": "Pense à une arnaque.",
+   "explication": "Scam = arnaque, phishing = hameçonnage.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "Un feed est un fil d’actualité.",
+    "",
+    "Un login est une connexion.",
+    "Une mise à jour est légitime."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "Which word is closest to \"personal data\"?",
+   "choix": [
+    "computer games",
+    "search results",
+    "information about you",
+    "public holidays"
+   ],
+   "bonne": 2,
+   "indice": "Ce qui te concerne.",
+   "explication": "Personal data = données personnelles.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "Ce n’est pas ce que signifie data.",
+    "Les résultats ne sont pas forcément personnels.",
+    "",
+    "Aucun rapport."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "Complete: \"I forgot my password, so I can’t ___.\"",
+   "choix": [
+    "log in",
+    "log out",
+    "upload",
+    "scroll down"
+   ],
+   "bonne": 0,
+   "indice": "Pour accéder au compte.",
+   "explication": "Log in = se connecter.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "",
+    "Log out = se déconnecter, ce n’est pas le problème.",
+    "Upload = téléverser.",
+    "Scroll down = faire défiler vers le bas."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "Which is the best definition of \"AI\" ?",
+   "choix": [
+    "A free email service",
+    "Machines that can learn and solve problems",
+    "A way to cook faster",
+    "A type of mobile phone"
+   ],
+   "bonne": 1,
+   "indice": "Artificial intelligence.",
+   "explication": "AI = intelligence artificielle.",
+   "notion": "Digital world",
+   "section": 0,
+   "retours": [
+    "AI ne désigne pas un service de messagerie.",
+    "",
+    "Rien à voir avec la cuisine.",
+    "AI n’est pas un téléphone."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "To download a file means to send it from your computer to the internet.",
+   "vrai": false,
+   "explication": "C’est l’inverse : download = télécharger depuis internet ; upload = téléverser.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "A search engine helps you find information online.",
+   "vrai": true,
+   "explication": "Google, Bing et Qwant sont des moteurs de recherche.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "A password should be easy to guess.",
+   "vrai": false,
+   "explication": "Un bon mot de passe est long et difficile à deviner.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "A hacker can get into a computer system without permission.",
+   "vrai": true,
+   "explication": "Hacker = pirate.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"Followers\" are the people who follow your account.",
+   "vrai": true,
+   "explication": "Follower = abonné.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "To back up files means to delete them.",
+   "vrai": false,
+   "explication": "To back up = sauvegarder.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "A virus can damage a computer.",
+   "vrai": true,
+   "explication": "Un virus informatique perturbe ou détruit des données.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "Streaming means saving a film on your hard drive.",
+   "vrai": false,
+   "explication": "Streaming = diffusion en continu, sans stockage durable.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "An app is a program you use on your phone or tablet.",
+   "vrai": true,
+   "explication": "App = application.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "Privacy online means keeping some information secret.",
+   "vrai": true,
+   "explication": "Protéger ses données, c’est protéger sa vie privée.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "A browser is a machine that prints documents.",
+   "vrai": false,
+   "explication": "Une imprimante se dit a printer ; un browser sert à naviguer.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "Cyberbullying happens only in the school playground.",
+   "vrai": false,
+   "explication": "Le cyberharcèlement a lieu sur internet et les réseaux sociaux.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "A basket in an online shop contains the items you want to buy.",
+   "vrai": true,
+   "explication": "Basket (ou cart) = panier.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"To scroll\" means to write a message.",
+   "vrai": false,
+   "explication": "Scroll = faire défiler une page, un fil d’actualité.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "An update gives you a newer version of a program.",
+   "vrai": true,
+   "explication": "Update = mise à jour.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "A username is the secret code to open your account.",
+   "vrai": false,
+   "explication": "C’est le password ; le username est ton identifiant public.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "AI stands for \"artificial intelligence\".",
+   "vrai": true,
+   "explication": "AI = intelligence artificielle.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "A feed on social media shows posts in a list.",
+   "vrai": true,
+   "explication": "Feed = fil d’actualité.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Online actions",
+   "consigne": "Range chaque action dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "shop",
+     "libelle": "Achat en ligne"
+    },
+    {
+     "id": "soc",
+     "libelle": "Réseaux sociaux"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "to add an item to the basket",
+     "categorie": "shop",
+     "id": "e1"
+    },
+    {
+     "texte": "to pay by credit card",
+     "categorie": "shop",
+     "id": "e2"
+    },
+    {
+     "texte": "to track a delivery",
+     "categorie": "shop",
+     "id": "e3"
+    },
+    {
+     "texte": "to return a product",
+     "categorie": "shop",
+     "id": "e4"
+    },
+    {
+     "texte": "to read customer reviews",
+     "categorie": "shop",
+     "id": "e5"
+    },
+    {
+     "texte": "to share a post",
+     "categorie": "soc",
+     "id": "e6"
+    },
+    {
+     "texte": "to follow an account",
+     "categorie": "soc",
+     "id": "e7"
+    },
+    {
+     "texte": "to like a photo",
+     "categorie": "soc",
+     "id": "e8"
+    },
+    {
+     "texte": "to send a private message",
+     "categorie": "soc",
+     "id": "e9"
+    },
+    {
+     "texte": "to tag a friend",
+     "categorie": "soc",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Safe or risky?",
+   "consigne": "Range chaque comportement : prudent ou risqué.",
+   "categories": [
+    {
+     "id": "safe",
+     "libelle": "Prudent"
+    },
+    {
+     "id": "risk",
+     "libelle": "Risqué"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "use a strong password",
+     "categorie": "safe",
+     "id": "e1"
+    },
+    {
+     "texte": "update your software",
+     "categorie": "safe",
+     "id": "e2"
+    },
+    {
+     "texte": "log out on a public computer",
+     "categorie": "safe",
+     "id": "e3"
+    },
+    {
+     "texte": "check the website address",
+     "categorie": "safe",
+     "id": "e4"
+    },
+    {
+     "texte": "back up your files",
+     "categorie": "safe",
+     "id": "e5"
+    },
+    {
+     "texte": "share your password with a stranger",
+     "categorie": "risk",
+     "id": "e6"
+    },
+    {
+     "texte": "click on a link in a strange email",
+     "categorie": "risk",
+     "id": "e7"
+    },
+    {
+     "texte": "use the same password everywhere",
+     "categorie": "risk",
+     "id": "e8"
+    },
+    {
+     "texte": "accept every friend request",
+     "categorie": "risk",
+     "id": "e9"
+    },
+    {
+     "texte": "post your address in public",
+     "categorie": "risk",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}
