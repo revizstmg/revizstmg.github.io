@@ -368,3 +368,28 @@ Tout est dans le moteur : un Labo n'a rien à déclarer. Aucune nouvelle route (
 **Maîtrise dans l'espace.** Barre d'un chapitre = jauge ci-dessus ; barre d'une matière = jauge moyenne de ses chapitres. Un chapitre est « à revoir » s'il a des erreurs en attente ou s'il est maîtrisé depuis 21 jours ou plus (`aRevoir()`).
 
 Tests : `tests/labo-suivi.test.js` (banque, répétition espacée, reprise, stockage bloqué ou corrompu, tirage par niveaux, parcours, jauge, « à revoir »), `tests/parcours/labo-ux.spec.js` (parcours, reprise après changement d'onglet et rechargement, banque d'erreurs, retours précis, raccourcis, astuce, fin de partie, 360 px clair et sombre, axe, cibles de 44 px, espace /labo).
+
+## 11. Compréhension écrite (langues)
+
+Un Labo de lecture par langue (anglais, espagnol, allemand, italien, arabe), où l'élève **choisit son niveau (A2, B1 ou B2)**. Module `lecture` (`app/src/labo/modules/Lecture.jsx`, logique dans `app/src/labo/lecture.js`). Réservé Premium/Ultimate comme tout `/labo`.
+
+**Fichiers d'une langue `<l>`** (en, es, de, it, ar) :
+
+| Fichier | Rôle |
+|---|---|
+| `app/src/labo/data/lng-<l>-lecture.json` | le contenu (schéma ci-dessous) |
+| `app/src/labo/registre/langues-<l>.js` | `import { entreeLecture } from '../lecture.js'` puis `export default [entreeLecture('<l>')]` |
+
+Ajouter une langue = écrire ces deux fichiers (le JSON et la ligne de registre ensemble). `entreeLecture` fournit l'id `lng-<l>-lecture`, la matière `langues`, les thèmes de compréhension du site (`LANGUES` dans `lecture.js`), l'onglet unique `lecture` : adresse `/labo/lng-<l>-lecture/lecture`. Accès : espace `/labo` (carte « Langues », puis `/labo/m/langues` : une ligne par langue qui a son Labo) et lien « Labo : compréhension écrite » du hub des langues (`pages/Languages.jsx`, qui sert aussi les pages de thème `lng-*`).
+
+**Schéma** : `{ id, langue, dir ("rtl" pour l'arabe), niveaux: { A2: [TEXTE × 6], B1: [...], B2: [...] } }`. Un TEXTE : `id` unique, `titre` (langue étudiée), `axe` (français), `texte` (tableau de paragraphes originaux ; 120 à 200 mots en A2, 200 à 320 en B1, 320 à 450 en B2), `glossaire` (3 à 6 `{ mot, sens }`, facultatif en B2), `questions` (6 à 8). Types de questions :
+- `qcm` : `q`, `choix`, `bonne` (indice), `explication` (français, cite le passage), `retours` et `niveau` facultatifs ;
+- `vf` : `affirmation`, `vrai`, `justification` (phrase **copiée mot pour mot** du texte), `explication`. L'élève répond Vrai/Faux, puis (si c'est juste) choisit parmi quatre phrases du texte celle qui le prouve ; la phrase juste est surlignée. Il faut les deux justes pour que la question compte ;
+- `vocab` : `mot` (présent dans le texte), `q`, `choix`, `bonne`, `explication` ;
+- `inference` : comme `qcm` ;
+- `ordre` : `q`, `elements` (l'ordre du tableau EST l'ordre juste ; le moteur mélange, boutons monter/descendre).
+Champ facultatif `passage` (extrait exact du texte) : fixe ce que « Revoir dans le texte » surligne. Sinon : la justification (vf), la phrase du mot (vocab), les citations « … » de l'explication, ou le meilleur recoupement avec la bonne réponse. Les questions n'ont pas d'id : le moteur utilise `<id du texte>.<rang>` pour la banque « À revoir ».
+
+**Progression** (`progression.js`, par compte) : niveau choisi par Labo (modifiable à tout moment), résultat par texte (meilleur score, parties). Un texte est **réussi à 80 %**. **Règle de maîtrise** : un niveau est maîtrisé quand au moins **4 textes de ce niveau** sont réussis ; le Labo est « maîtrisé » dès qu'un niveau l'est. Fin de texte : score, texte suivant, « Monter de niveau ? » à partir de 80 % (suggestion, jamais imposée), « Revoir mes erreurs ». XP : 10 par question juste ; badge « Texte sans faute ». Reprise de la partie en cours après rechargement (`suivi.js`).
+
+**Valider** : `validerLecture(donnees, { id, minTextes })` dans `tests/labo-validation.js` (3 niveaux, 6 textes par niveau, longueurs, 6 à 8 questions, une seule bonne réponse, justification dans le texte, mot de vocabulaire dans le texte, ordre de 3 à 6 éléments, ids uniques, glossaire, pas de tiret long). `tests/labo-lecture.test.js` l'applique à tout fichier `lng-*-lecture.json` présent. Modèle et banc d'essai : `tests/fixtures/lecture-test.js` (Labos de test `fixture-lecture` et `fixture-lecture-ar`, déclarés dans la page par `tests/parcours/lecture-fixture.js`, jamais en production).

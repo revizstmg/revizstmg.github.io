@@ -168,7 +168,7 @@ function Partie({ depart, versListe, lire, choisir }) {
       <Astuce cle="lecture">Le texte reste à côté de tes réponses. Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>
       <div className="card p-3 space-y-2">
         <div className="flex items-center justify-between gap-3">
-          <button type="button" className="btn-ghost labo-petit" data-vers-liste onClick={versListe}>← Textes</button>
+          <button type="button" className="lien-retour" data-vers-liste onClick={versListe}>← Textes</button>
           <p className="text-sm font-semibold" data-lec-compteur>Question {p.i + 1} sur {total}</p>
         </div>
         <div className="labo-xp" role="progressbar" aria-label="Avancement du texte" aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
@@ -351,7 +351,7 @@ function Choix({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
   useRaccourcis(raccourcis)
   return (
     <>
-      {q.type === 'vocab' && q.mot && <p className="text-sm labo-doux">Mot : <strong lang={code} dir={dir}>{q.mot}</strong></p>}
+      {q.type === 'vocab' && q.mot && <p className="text-sm labo-doux" data-no-translate lang="fr">Mot : <strong lang={code} dir={dir}>{q.mot}</strong></p>}
       <Enonce refTitre={refTitre} lang={code} dir={dir}>{q.q}</Enonce>
       <ul className="space-y-2">
         {choix.map((c, pos) => {
@@ -397,7 +397,7 @@ function VraiFaux({ texte, q, planQ, rep, onRep, fini, code, dir, refTitre }) {
       </div>
       {phase2 && (
         <div className="space-y-2" data-vf-justification>
-          <p className="font-semibold">{choisiJ === null ? 'Bonne réponse. Quelle phrase du texte le prouve ?' : 'Phrase qui le prouve'}</p>
+          <p className="font-semibold" data-no-translate lang="fr">{choisiJ === null ? 'Bonne réponse. Quelle phrase du texte le prouve ?' : 'Phrase qui le prouve'}</p>
           <ul className="space-y-2">
             {planQ.cands.map((s, pos) => {
               const bonne = justes.includes(s)
@@ -443,7 +443,7 @@ function Ordre({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
   return (
     <>
       <Enonce refTitre={refTitre} lang={code} dir={dir}>{q.q}</Enonce>
-      <p className="text-sm labo-doux">Utilise les flèches pour mettre les éléments dans l’ordre.</p>
+      <p className="text-sm labo-doux" data-no-translate lang="fr">Utilise les flèches pour mettre les éléments dans l’ordre.</p>
       <ol className="space-y-2" data-lec-ordre>
         {ordre.map((el, pos) => {
           const classe = !verifie ? '' : el === pos ? 'labo-juste' : 'labo-faux'
@@ -466,7 +466,7 @@ function Ordre({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
       {!verifie && <button type="button" className="btn-primary w-full" data-verifier onClick={() => onRep({ ordre, verifie: true })}>Vérifier l’ordre</button>}
       {verifie && ordre.some((el, pos) => el !== pos) && (
         <div className="text-sm" data-ordre-correct>
-          <p className="font-semibold">Ordre correct</p>
+          <p className="font-semibold" data-no-translate lang="fr">Ordre correct</p>
           <ol className="list-decimal space-y-1 pl-5">{q.elements.map((e) => <li key={e} lang={code} dir={dir}>{e}</li>)}</ol>
         </div>
       )}
