@@ -1,0 +1,598 @@
+{
+  "id": "lng-de-ville-voyages",
+  "titre": "Vocabulaire de la ville et des voyages",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "der Bahnhof",
+      "verso": "La gare. Der Hauptbahnhof (Hbf) : la gare centrale."
+    },
+    {
+      "id": "f2",
+      "recto": "der Flughafen",
+      "verso": "L’aéroport. Ex. : Wir fahren zum Flughafen."
+    },
+    {
+      "id": "f3",
+      "recto": "die Fahrkarte / das Ticket",
+      "verso": "Le billet de transport. Ex. : eine Fahrkarte kaufen."
+    },
+    {
+      "id": "f4",
+      "recto": "der Zug / die Bahn",
+      "verso": "Le train. Die Deutsche Bahn : la compagnie ferroviaire allemande."
+    },
+    {
+      "id": "f5",
+      "recto": "die Haltestelle",
+      "verso": "L’arrêt (de bus, de tram). Ex. : An der Haltestelle steigen wir aus."
+    },
+    {
+      "id": "f6",
+      "recto": "umsteigen",
+      "verso": "Changer (de train, de bus). Séparable : Ich steige in Köln um."
+    },
+    {
+      "id": "f7",
+      "recto": "die Verspätung",
+      "verso": "Le retard. Ex. : Der Zug hat zehn Minuten Verspätung."
+    },
+    {
+      "id": "f8",
+      "recto": "das Gleis",
+      "verso": "Le quai, la voie. Ex. : Der Zug fährt auf Gleis 5 ab."
+    },
+    {
+      "id": "f9",
+      "recto": "das Hotel / die Unterkunft",
+      "verso": "L’hôtel / l’hébergement. Eine Unterkunft buchen : réserver un hébergement."
+    },
+    {
+      "id": "f10",
+      "recto": "die Sehenswürdigkeit",
+      "verso": "Le site touristique, la curiosité. Ex. : Berlin hat viele Sehenswürdigkeiten."
+    },
+    {
+      "id": "f11",
+      "recto": "die Innenstadt / das Zentrum",
+      "verso": "Le centre-ville."
+    },
+    {
+      "id": "f12",
+      "recto": "die Straße / der Platz",
+      "verso": "La rue / la place. Ex. : auf dem Marktplatz."
+    },
+    {
+      "id": "f13",
+      "recto": "geradeaus / links / rechts",
+      "verso": "Tout droit / à gauche / à droite. Pour indiquer le chemin."
+    },
+    {
+      "id": "f14",
+      "recto": "der Reisepass / der Ausweis",
+      "verso": "Le passeport / la pièce d’identité."
+    },
+    {
+      "id": "f15",
+      "recto": "die Reise buchen",
+      "verso": "Réserver un voyage. Le contraire : eine Reise stornieren (annuler)."
+    },
+    {
+      "id": "f16",
+      "recto": "abfahren / ankommen",
+      "verso": "Partir (train, bus) / arriver. Séparables : Der Zug fährt um 8 Uhr ab."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Wie sagt man « la gare » ?",
+      "choix": [
+        "der Flughafen",
+        "der Bahnhof",
+        "die Haltestelle",
+        "das Gleis"
+      ],
+      "bonne": 1,
+      "indice": "Mot composé avec Bahn.",
+      "explication": "Bahn (train) + Hof (cour).",
+      "retours": [
+        "C’est l’aéroport.",
+        "",
+        "C’est l’arrêt de bus ou de tram.",
+        "C’est le quai ou la voie."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q2",
+      "question": "Der Zug hat Verspätung. Das heißt :",
+      "choix": [
+        "Le train est en retard.",
+        "Le train est annulé.",
+        "Le train est complet.",
+        "Le train est en avance."
+      ],
+      "bonne": 0,
+      "indice": "Spät : tard.",
+      "explication": "Die Verspätung = le retard.",
+      "retours": [
+        "",
+        "Annulé se dit ausgefallen.",
+        "Complet se dit voll.",
+        "En avance se dit zu früh."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q3",
+      "question": "Ich ___ in Köln um.",
+      "choix": [
+        "steigst",
+        "steigt",
+        "gestiegen",
+        "steige"
+      ],
+      "bonne": 3,
+      "indice": "Particule en fin de phrase.",
+      "explication": "Umsteigen est séparable : ich steige ... um.",
+      "retours": [
+        "Steigst va avec du, pas avec ich.",
+        "Steigt va avec er/sie/ihr, pas avec ich.",
+        "Participe passé, pas la forme conjuguée.",
+        ""
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q4",
+      "question": "Quelle phrase est correcte ?",
+      "choix": [
+        "Der Zug abfährt um acht Uhr.",
+        "Der Zug ab fährt um acht Uhr.",
+        "Der Zug fährt um acht Uhr ab.",
+        "Der Zug ist um acht Uhr abfahren."
+      ],
+      "bonne": 2,
+      "indice": "Séparable.",
+      "explication": "Abfahren est séparable : fährt ... ab.",
+      "retours": [
+        "Le préfixe ab se sépare et va à la fin.",
+        "Le verbe conjugué doit être en 2e position, la particule va après.",
+        "",
+        "Cela n’est pas une forme correcte du Perfekt."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q5",
+      "question": "Was bedeutet « die Sehenswürdigkeit » ?",
+      "choix": [
+        "La visibilité",
+        "Le site touristique",
+        "La beauté",
+        "La vue"
+      ],
+      "bonne": 1,
+      "indice": "Qu’est-ce qui mérite d’être vu ?",
+      "explication": "Sehen + würdig : digne d’être vu.",
+      "retours": [
+        "Visibilité se dit die Sichtbarkeit.",
+        "",
+        "Beauté se dit die Schönheit.",
+        "Vue se dit die Aussicht."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q6",
+      "question": "Wie fragt man nach dem Weg ?",
+      "choix": [
+        "Entschuldigung, wie komme ich zum Bahnhof?",
+        "Entschuldigung, wo ist die Reise?",
+        "Entschuldigung, was kostet das Gleis?",
+        "Entschuldigung, wann bin ich Bahnhof?"
+      ],
+      "bonne": 0,
+      "indice": "Zum = zu dem.",
+      "explication": "Wie komme ich zu + datif ?",
+      "retours": [
+        "",
+        "La question n’a pas de sens pour demander un chemin.",
+        "On ne demande pas le prix d’un quai.",
+        "La phrase est incorrecte."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q7",
+      "question": "Geradeaus bedeutet :",
+      "choix": [
+        "à gauche",
+        "à droite",
+        "en arrière",
+        "tout droit"
+      ],
+      "bonne": 3,
+      "indice": "Gerade.",
+      "explication": "Gerade = droit.",
+      "retours": [
+        "Gauche : links.",
+        "Droite : rechts.",
+        "En arrière : zurück.",
+        ""
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q8",
+      "question": "Wir haben ein Zimmer im Hotel ___.",
+      "choix": [
+        "buchen",
+        "buchst",
+        "gebucht",
+        "buchte"
+      ],
+      "bonne": 2,
+      "indice": "Le participe commence par ge-.",
+      "explication": "Perfekt : haben + gebucht.",
+      "retours": [
+        "Après haben, il faut le participe passé.",
+        "Buchst va avec du, il faut le participe.",
+        "",
+        "Buchte est un Präteritum, pas un participe."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q9",
+      "question": "Mit dem Zug fährt man auf :",
+      "choix": [
+        "der Haltestelle",
+        "dem Gleis",
+        "dem Flughafen",
+        "der Straße"
+      ],
+      "bonne": 1,
+      "indice": "Neutre au datif : dem.",
+      "explication": "Das Gleis : voie ferrée.",
+      "retours": [
+        "On attend à l’arrêt, le train roule sur un Gleis.",
+        "",
+        "L’aéroport est pour les avions.",
+        "La rue est pour les voitures."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q10",
+      "question": "Quel document faut-il pour voyager à l’étranger ?",
+      "choix": [
+        "der Reisepass",
+        "die Rechnung",
+        "der Lebenslauf",
+        "der Fahrplan"
+      ],
+      "bonne": 0,
+      "indice": "Reise + Pass.",
+      "explication": "Der Reisepass : passeport.",
+      "retours": [
+        "",
+        "La facture ne sert pas à passer la frontière.",
+        "Le CV est un document de candidature.",
+        "L’horaire des trains ne vaut pas pièce d’identité."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q11",
+      "question": "Der Bus fährt von der ___ ab.",
+      "choix": [
+        "Bahnhof",
+        "Flughafen",
+        "Platz",
+        "Haltestelle"
+      ],
+      "bonne": 3,
+      "indice": "Choisis le nom féminin.",
+      "explication": "Die Haltestelle est féminine, d’où von der.",
+      "retours": [
+        "Der Bahnhof est masculin, de dem Bahnhof, pas de der.",
+        "Der Flughafen est masculin.",
+        "Der Platz est masculin.",
+        ""
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q12",
+      "question": "Ein Zug, der von Paris nach Berlin fährt, :",
+      "choix": [
+        "ist Flughafen",
+        "hat Hotel",
+        "ist unterwegs",
+        "wird Gleis"
+      ],
+      "bonne": 2,
+      "indice": "En route.",
+      "explication": "Unterwegs sein : être en route.",
+      "retours": [
+        "Un train n’est pas un aéroport.",
+        "Phrase incorrecte.",
+        "",
+        "Phrase incorrecte."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q13",
+      "question": "Quel est l’article de « Flughafen » ?",
+      "choix": [
+        "die",
+        "der",
+        "das",
+        "den"
+      ],
+      "bonne": 1,
+      "indice": "Composé : dernier mot.",
+      "explication": "Der Flughafen, comme der Hafen.",
+      "retours": [
+        "Ce n’est pas féminin.",
+        "",
+        "Ce n’est pas neutre.",
+        "Den est l’accusatif masculin."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    },
+    {
+      "id": "q14",
+      "question": "Wie sagt man « annuler un voyage » ?",
+      "choix": [
+        "eine Reise stornieren",
+        "eine Reise buchen",
+        "eine Reise planen",
+        "eine Reise gewinnen"
+      ],
+      "bonne": 0,
+      "indice": "Le contraire de buchen.",
+      "explication": "Stornieren = annuler (réservation).",
+      "retours": [
+        "",
+        "Cela veut dire réserver.",
+        "Cela veut dire organiser.",
+        "Cela veut dire gagner un voyage."
+      ],
+      "notion": "Vocabulaire de la ville et des voyages"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Der Bahnhof ist ein Ort für Flugzeuge.",
+      "vrai": false,
+      "explication": "La gare est pour les trains ; l’aéroport pour les avions."
+    },
+    {
+      "id": "v2",
+      "texte": "Umsteigen bedeutet, in ein anderes Verkehrsmittel zu wechseln.",
+      "vrai": true,
+      "explication": "Umsteigen = changer."
+    },
+    {
+      "id": "v3",
+      "texte": "« Das Gleis » ist ein Zimmer im Hotel.",
+      "vrai": false,
+      "explication": "Das Gleis = la voie, le quai."
+    },
+    {
+      "id": "v4",
+      "texte": "Bei Verspätung kommt der Zug später an.",
+      "vrai": true,
+      "explication": "Verspätung = retard."
+    },
+    {
+      "id": "v5",
+      "texte": "« Links » bedeutet « à droite ».",
+      "vrai": false,
+      "explication": "Links = à gauche."
+    },
+    {
+      "id": "v6",
+      "texte": "Man braucht ein Ticket, um mit dem Bus zu fahren.",
+      "vrai": true,
+      "explication": "Un titre de transport est nécessaire."
+    },
+    {
+      "id": "v7",
+      "texte": "Die Innenstadt ist das Zentrum der Stadt.",
+      "vrai": true,
+      "explication": "Innenstadt = centre-ville."
+    },
+    {
+      "id": "v8",
+      "texte": "« Ankommen » ist das Gegenteil von « abfahren ».",
+      "vrai": true,
+      "explication": "Arriver et partir."
+    },
+    {
+      "id": "v9",
+      "texte": "Der Reisepass wird in der Bäckerei gekauft.",
+      "vrai": false,
+      "explication": "Un passeport se demande à une administration."
+    },
+    {
+      "id": "v10",
+      "texte": "Eine Unterkunft ist ein Ort zum Übernachten.",
+      "vrai": true,
+      "explication": "Unterkunft = hébergement."
+    },
+    {
+      "id": "v11",
+      "texte": "Der Hauptbahnhof ist der wichtigste Bahnhof einer Stadt.",
+      "vrai": true,
+      "explication": "Hbf = gare centrale."
+    },
+    {
+      "id": "v12",
+      "texte": "Eine Reise stornieren bedeutet, sie neu zu buchen.",
+      "vrai": false,
+      "explication": "Stornieren = annuler."
+    },
+    {
+      "id": "v13",
+      "texte": "« Die Haltestelle » ist maskulin.",
+      "vrai": false,
+      "explication": "Die Haltestelle est féminin."
+    },
+    {
+      "id": "v14",
+      "texte": "In Berlin gibt es viele Sehenswürdigkeiten.",
+      "vrai": true,
+      "explication": "Il y a beaucoup de sites touristiques."
+    },
+    {
+      "id": "v15",
+      "texte": "Man steigt in den Bus ein und steigt am Ziel aus.",
+      "vrai": true,
+      "explication": "Einsteigen / aussteigen, séparables."
+    },
+    {
+      "id": "v16",
+      "texte": "Der Flughafen liegt immer mitten in der Altstadt.",
+      "vrai": false,
+      "explication": "Les aéroports sont en général en périphérie."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Lieu ou moyen de transport ?",
+      "consigne": "Range chaque mot : lieu, moyen de transport ou document.",
+      "categories": [
+        {
+          "id": "lieu",
+          "libelle": "Lieu"
+        },
+        {
+          "id": "moy",
+          "libelle": "Moyen de transport"
+        },
+        {
+          "id": "doc",
+          "libelle": "Document"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "der Bahnhof",
+          "categorie": "lieu"
+        },
+        {
+          "id": "e2",
+          "texte": "der Flughafen",
+          "categorie": "lieu"
+        },
+        {
+          "id": "e3",
+          "texte": "die Haltestelle",
+          "categorie": "lieu"
+        },
+        {
+          "id": "e4",
+          "texte": "der Zug",
+          "categorie": "moy"
+        },
+        {
+          "id": "e5",
+          "texte": "die Straßenbahn",
+          "categorie": "moy"
+        },
+        {
+          "id": "e6",
+          "texte": "das Flugzeug",
+          "categorie": "moy"
+        },
+        {
+          "id": "e7",
+          "texte": "der Reisepass",
+          "categorie": "doc"
+        },
+        {
+          "id": "e8",
+          "texte": "die Fahrkarte",
+          "categorie": "doc"
+        },
+        {
+          "id": "e9",
+          "texte": "der Fahrplan",
+          "categorie": "doc"
+        }
+      ],
+      "explication": "On distingue où on attend, ce qui nous transporte et les papiers à présenter."
+    },
+    {
+      "id": "c2",
+      "titre": "Verbes séparables du voyage",
+      "consigne": "Range chaque verbe : séparable ou inséparable.",
+      "categories": [
+        {
+          "id": "sep",
+          "libelle": "Séparable"
+        },
+        {
+          "id": "ins",
+          "libelle": "Inséparable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "abfahren",
+          "categorie": "sep"
+        },
+        {
+          "id": "e2",
+          "texte": "ankommen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e3",
+          "texte": "umsteigen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e4",
+          "texte": "einsteigen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e5",
+          "texte": "aussteigen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e6",
+          "texte": "besuchen",
+          "categorie": "ins"
+        },
+        {
+          "id": "e7",
+          "texte": "bestellen",
+          "categorie": "ins"
+        },
+        {
+          "id": "e8",
+          "texte": "verreisen",
+          "categorie": "ins"
+        },
+        {
+          "id": "e9",
+          "texte": "erreichen",
+          "categorie": "ins"
+        }
+      ],
+      "explication": "ab, an, um, ein, aus sont des particules séparables ; be-, ver-, er- sont inséparables."
+    }
+  ]
+}
