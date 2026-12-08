@@ -563,6 +563,13 @@
    "vrai": true,
    "explication": "C’est la règle des trois R.",
    "section": 0
+  },
+  {
+   "id": "v19",
+   "texte": "Recycling makes the pollution problem worse.",
+   "vrai": false,
+   "explication": "Recycler réduit les déchets et la pollution.",
+   "section": 0
   }
  ],
  "classer": [

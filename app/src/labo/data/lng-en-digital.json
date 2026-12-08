@@ -557,6 +557,13 @@
    "vrai": true,
    "explication": "Feed = fil d’actualité.",
    "section": 0
+  },
+  {
+   "id": "v19",
+   "texte": "Offline means connected to the internet.",
+   "vrai": false,
+   "explication": "Offline = hors ligne, non connecté.",
+   "section": 0
   }
  ],
  "classer": [

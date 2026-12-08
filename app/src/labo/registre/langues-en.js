@@ -22,4 +22,8 @@ export default [
   labo('lng-en-work', 'Labo : work and employment', '👔', 'Flashcards, QCM, vrai/faux et classements sur le travail, l’emploi et la recherche d’un poste.', 'Anglais : le travail et l’emploi', () => import('../data/lng-en-work.json')),
   labo('lng-en-digital', 'Labo : digital world', '💻', 'Flashcards, QCM, vrai/faux et classements sur le numérique, internet et les réseaux sociaux.', 'Anglais : le monde numérique', () => import('../data/lng-en-digital.json')),
   labo('lng-en-environment', 'Labo : environment', '🌍', 'Flashcards, QCM, vrai/faux et classements sur l’environnement, le climat et le développement durable.', 'Anglais : l’environnement et le développement durable', () => import('../data/lng-en-environment.json')),
+  labo('lng-en-health', 'Labo : health and well-being', '🩺', 'Flashcards, QCM, vrai/faux et classements sur la santé, le corps et le bien-être.', 'Anglais : la santé et le bien-être', () => import('../data/lng-en-health.json')),
+  labo('lng-en-travel', 'Labo : city and travel', '✈️', 'Flashcards, QCM, vrai/faux et classements sur la ville, les transports et les voyages.', 'Anglais : la ville et les voyages', () => import('../data/lng-en-travel.json')),
+  labo('lng-en-media', 'Labo : media and news', '📰', 'Flashcards, QCM, vrai/faux et classements sur les médias, l’information et la publicité.', 'Anglais : les médias et l’information', () => import('../data/lng-en-media.json')),
+  labo('lng-en-irregular', 'Labo : irregular verbs', '🔤', 'Flashcards, QCM, vrai/faux et classements sur les verbes irréguliers (base, prétérit, participe passé).', 'Anglais : les verbes irréguliers', () => import('../data/lng-en-irregular.json')),
 ]

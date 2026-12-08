@@ -314,7 +314,7 @@
     "employment"
    ],
    "bonne": 2,
-   "indice": "Un stage.",
+   "indice": "Pense à une expérience en entreprise pour un étudiant.",
    "explication": "Internship = stage.",
    "notion": "Work and employment",
    "section": 0,
@@ -577,6 +577,13 @@
    "texte": "A vacancy is a job that is available.",
    "vrai": true,
    "explication": "Vacancy = poste à pourvoir.",
+   "section": 0
+  },
+  {
+   "id": "v19",
+   "texte": "A deadline is the first day of a new job.",
+   "vrai": false,
+   "explication": "Une deadline est une date limite pour terminer un travail.",
    "section": 0
   }
  ],
