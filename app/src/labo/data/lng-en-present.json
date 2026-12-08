@@ -1,0 +1,709 @@
+{
+ "id": "lng-en-present",
+ "titre": "present simple and continuous",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Present simple : forme",
+   "verso": "base verbale (+ s à he/she/it) : She works.",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "Present simple : négation",
+   "verso": "do not / does not + base : He doesn’t work.",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "Present simple : question",
+   "verso": "Do / Does + sujet + base : Does she work ?",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "Present simple : emploi",
+   "verso": "habitudes, vérités générales, horaires : The train leaves at 8.",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "Present continuous : forme",
+   "verso": "am / is / are + verbe en -ing : I am working.",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "Present continuous : emploi",
+   "verso": "action en cours maintenant ou situation temporaire : She is studying.",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "Present continuous : futur proche",
+   "verso": "projet arrangé : We are meeting him tomorrow.",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "Adverbes de fréquence",
+   "verso": "always, usually, often, sometimes, rarely, never (avant le verbe, après be)",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "Time words du présent simple",
+   "verso": "every day, on Mondays, once a week",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "Time words du présent continu",
+   "verso": "now, at the moment, today, these days, currently",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Verbes d’état",
+   "verso": "know, like, love, want, need, believe : pas de -ing (I know, pas I’m knowing)",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "3e personne du singulier",
+   "verso": "-s ; -es après s, x, ch, sh, o ; y devient ies : study → studies",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Orthographe du -ing",
+   "verso": "e disparaît (make → making), consonne doublée (run → running)",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "Présent simple ou continu ?",
+   "verso": "He plays football every Sunday (habitude) / He is playing football now.",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "to be always + -ing",
+   "verso": "agacement : You’re always losing your keys !",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Question avec who",
+   "verso": "Who likes tea ? : pas de do pour le sujet",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "How often…?",
+   "verso": "How often do you go to the cinema ?",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Négation du présent continu",
+   "verso": "She isn’t working today.",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "Réponses courtes",
+   "verso": "Yes, I do. / No, she doesn’t. / Yes, he is.",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "to have (possession)",
+   "verso": "I have a car (pas : I’m having) ; mais I’m having lunch (action)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Choose the correct sentence.",
+   "choix": [
+    "She works in the a bank.",
+    "She is work in a bank.",
+    "She works in a bank.",
+    "She work in a bank."
+   ],
+   "bonne": 2,
+   "indice": "Habitude, métier : présent simple.",
+   "explication": "He/she/it + verbe + s.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Pas d’article supplémentaire.",
+    "Is work mélange les deux temps.",
+    "",
+    "À la 3e personne, il faut -s."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"Look! It ___ outside.\"",
+   "choix": [
+    "has been",
+    "is raining",
+    "was snowing",
+    "snows every day"
+   ],
+   "bonne": 1,
+   "indice": "Look indique le moment présent.",
+   "explication": "Action en cours : am/is/are + -ing.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Has been demande un participe : il manque le verbe.",
+    "",
+    "Was snowing est un passé.",
+    "Le présent simple ne convient pas à une action visible maintenant."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "How do you say \"Je ne fume pas\" ?",
+   "choix": [
+    "I don’t smoking.",
+    "I don’t smoke.",
+    "I’m not smoke.",
+    "I not smoke."
+   ],
+   "bonne": 1,
+   "indice": "Do + not + base.",
+   "explication": "I don’t + base.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Après don’t, base verbale sans -ing.",
+    "",
+    "Is/am + base ne se combine pas.",
+    "Il faut l’auxiliaire do."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "Which adverb fits? \"I ___ walk to school.\" (every day)",
+   "choix": [
+    "tomorrow",
+    "usually",
+    "yesterday",
+    "now"
+   ],
+   "bonne": 1,
+   "indice": "Une habitude, pas un moment précis.",
+   "explication": "Usually exprime la fréquence.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Tomorrow annonce un futur.",
+    "",
+    "Yesterday va avec le passé.",
+    "Now va avec le présent continu."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "___ she live in London?",
+   "choix": [
+    "Does",
+    "Is",
+    "Are",
+    "Has"
+   ],
+   "bonne": 0,
+   "indice": "She : 3e personne du singulier.",
+   "explication": "Does + sujet + base.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "",
+    "Is demande un verbe en -ing ou un adjectif.",
+    "Are ne va pas avec she.",
+    "Has demande un participe passé."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "He ___ his homework at the moment.",
+   "choix": [
+    "does",
+    "is doing",
+    "has done",
+    "did"
+   ],
+   "bonne": 1,
+   "indice": "Action en cours.",
+   "explication": "Is + -ing.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "At the moment demande un présent continu.",
+    "",
+    "Has done est un present perfect, pas une action en cours.",
+    "Did est le prétérit."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "Which verb is normally NOT used in the continuous?",
+   "choix": [
+    "play",
+    "know",
+    "run",
+    "write"
+   ],
+   "bonne": 1,
+   "indice": "Verbe d’état.",
+   "explication": "Know est un verbe d’état : I know.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Play s’emploie avec -ing.",
+    "",
+    "Run s’emploie avec -ing : I’m running.",
+    "Write s’emploie avec -ing."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "\"What time ___ the film start?\"",
+   "choix": [
+    "has",
+    "does",
+    "are",
+    "is"
+   ],
+   "bonne": 1,
+   "indice": "Horaire fixe.",
+   "explication": "Does + sujet + base.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Has demande un participe passé.",
+    "",
+    "Are ne va pas avec film, qui est singulier.",
+    "Is demanderait un verbe en -ing."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "She ___ late for school. She is always on time.",
+   "choix": [
+    "is not never",
+    "does never be",
+    "is never",
+    "never is"
+   ],
+   "bonne": 2,
+   "indice": "Après be, l’adverbe de fréquence.",
+   "explication": "Après be : is never.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "La double négation est incorrecte.",
+    "Be ne prend pas do dans cette phrase.",
+    "",
+    "L’adverbe se place après be, pas avant."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "What does \"I’m meeting Tom tomorrow\" express?",
+   "choix": [
+    "A general truth",
+    "An arrangement for the future",
+    "A past event",
+    "A habit"
+   ],
+   "bonne": 1,
+   "indice": "Tomorrow annonce le futur.",
+   "explication": "Present continuous = projet arrangé.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Une vérité générale serait au présent simple.",
+    "",
+    "Pour le passé : I met Tom.",
+    "Une habitude serait I meet Tom every day."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "I am know the answer.",
+    "I know the answer.",
+    "I knowing the answer.",
+    "I’m knowing the answer."
+   ],
+   "bonne": 1,
+   "indice": "Verbe d’état.",
+   "explication": "I know (pas de -ing).",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Am + base est incorrect.",
+    "",
+    "Il manque l’auxiliaire.",
+    "Know est un verbe d’état."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "\"Water ___ at 100 degrees Celsius.\"",
+   "choix": [
+    "melts",
+    "was boiling",
+    "boils",
+    "boiled"
+   ],
+   "bonne": 2,
+   "indice": "Vérité scientifique.",
+   "explication": "Vérité générale : présent simple.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Melts = fond ; ce n’est pas le bon verbe pour l’eau à 100 degrés.",
+    "Was boiling est un passé continu.",
+    "",
+    "Boiled est un passé."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "Choose the correct question.",
+   "choix": [
+    "How often you play tennis?",
+    "How often does you play tennis?",
+    "How often do you play tennis?",
+    "How often are you play tennis?"
+   ],
+   "bonne": 2,
+   "indice": "Auxiliaire + sujet + base.",
+   "explication": "How often + do + sujet + base.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Il manque l’auxiliaire do.",
+    "Does ne va pas avec you.",
+    "",
+    "Are + base verbale est impossible."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "Spelling: the -ing form of \"run\" is...",
+   "choix": [
+    "ruining",
+    "runeing",
+    "running",
+    "runing"
+   ],
+   "bonne": 2,
+   "indice": "Voyelle courte avant n.",
+   "explication": "Run : running (consonne doublée).",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "Ruining vient de ruin, un autre verbe.",
+    "Cette forme n’existe pas.",
+    "",
+    "Après une voyelle courte, on double la consonne finale."
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "He studyes French every evening.",
+    "He study French every evening.",
+    "He studies French every evening.",
+    "He studys French every evening."
+   ],
+   "bonne": 2,
+   "indice": "3e personne, verbe en -y.",
+   "explication": "Study, studies.",
+   "notion": "Present simple and continuous",
+   "section": 0,
+   "retours": [
+    "La forme est studies.",
+    "Il manque le -s de la 3e personne.",
+    "",
+    "Consonne + y devient ies."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"She work in a shop\" is correct.",
+   "vrai": false,
+   "explication": "À la 3e personne, il faut works.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"I am knowing the answer\" is correct.",
+   "vrai": false,
+   "explication": "Know est un verbe d’état : I know the answer.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "Present simple is used for habits.",
+   "vrai": true,
+   "explication": "I get up at seven every day.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"Does he plays football?\" is correct.",
+   "vrai": false,
+   "explication": "Après does, on utilise la base : Does he play football ?",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"Look! The baby is sleeping.\" is correct.",
+   "vrai": true,
+   "explication": "Action visible maintenant : présent continu.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"The sun rise in the east\" is correct.",
+   "vrai": false,
+   "explication": "Il faut un -s : The sun rises in the east.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"I’m having lunch\" can describe an action in progress.",
+   "vrai": true,
+   "explication": "Have comme action peut être au continu.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"They doesn’t like pizza\" is correct.",
+   "vrai": false,
+   "explication": "They va avec don’t.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"Always\" usually comes before the main verb.",
+   "vrai": true,
+   "explication": "I always eat breakfast.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"She is going to school every day\" is the best sentence for a habit.",
+   "vrai": false,
+   "explication": "Pour une habitude : She goes to school every day.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"What are you doing?\" asks about the present moment.",
+   "vrai": true,
+   "explication": "Action en cours.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"We are meeting them next Friday\" can express an arrangement.",
+   "vrai": true,
+   "explication": "Présent continu = projet organisé.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"He is usually late\" has the right word order.",
+   "vrai": true,
+   "explication": "Après be, l’adverbe vient en deuxième.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "In \"Do you like tea?\", \"do\" is an auxiliary.",
+   "vrai": true,
+   "explication": "Do forme la question.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"She studys hard\" is correct.",
+   "vrai": false,
+   "explication": "Study devient studies.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"I don’t understand\" is a correct sentence.",
+   "vrai": true,
+   "explication": "Don’t + base verbale.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"Why are you cry?\" is correct.",
+   "vrai": false,
+   "explication": "Il faut are you crying ?",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "\"Do\" is used with \"he\", \"she\" and \"it\".",
+   "vrai": false,
+   "explication": "Avec he/she/it : does.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Present simple or present continuous?",
+   "consigne": "Range chaque signal temporel avec le temps qu’il appelle.",
+   "categories": [
+    {
+     "id": "ps",
+     "libelle": "Présent simple"
+    },
+    {
+     "id": "pc",
+     "libelle": "Présent continu"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "every day",
+     "categorie": "ps",
+     "id": "e1"
+    },
+    {
+     "texte": "usually",
+     "categorie": "ps",
+     "id": "e2"
+    },
+    {
+     "texte": "on Sundays",
+     "categorie": "ps",
+     "id": "e3"
+    },
+    {
+     "texte": "never",
+     "categorie": "ps",
+     "id": "e4"
+    },
+    {
+     "texte": "once a week",
+     "categorie": "ps",
+     "id": "e5"
+    },
+    {
+     "texte": "now",
+     "categorie": "pc",
+     "id": "e6"
+    },
+    {
+     "texte": "at the moment",
+     "categorie": "pc",
+     "id": "e7"
+    },
+    {
+     "texte": "today",
+     "categorie": "pc",
+     "id": "e8"
+    },
+    {
+     "texte": "these days",
+     "categorie": "pc",
+     "id": "e9"
+    },
+    {
+     "texte": "look!",
+     "categorie": "pc",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "State verb or action verb?",
+   "consigne": "Les verbes d’état ne s’emploient presque jamais au présent continu. Range chaque verbe.",
+   "categories": [
+    {
+     "id": "state",
+     "libelle": "Verbe d’état"
+    },
+    {
+     "id": "act",
+     "libelle": "Verbe d’action"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "know",
+     "categorie": "state",
+     "id": "e1"
+    },
+    {
+     "texte": "love",
+     "categorie": "state",
+     "id": "e2"
+    },
+    {
+     "texte": "want",
+     "categorie": "state",
+     "id": "e3"
+    },
+    {
+     "texte": "need",
+     "categorie": "state",
+     "id": "e4"
+    },
+    {
+     "texte": "believe",
+     "categorie": "state",
+     "id": "e5"
+    },
+    {
+     "texte": "run",
+     "categorie": "act",
+     "id": "e6"
+    },
+    {
+     "texte": "write",
+     "categorie": "act",
+     "id": "e7"
+    },
+    {
+     "texte": "play",
+     "categorie": "act",
+     "id": "e8"
+    },
+    {
+     "texte": "eat",
+     "categorie": "act",
+     "id": "e9"
+    },
+    {
+     "texte": "swim",
+     "categorie": "act",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

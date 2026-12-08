@@ -26,4 +26,6 @@ export default [
   labo('lng-en-travel', 'Labo : city and travel', '✈️', 'Flashcards, QCM, vrai/faux et classements sur la ville, les transports et les voyages.', 'Anglais : la ville et les voyages', () => import('../data/lng-en-travel.json')),
   labo('lng-en-media', 'Labo : media and news', '📰', 'Flashcards, QCM, vrai/faux et classements sur les médias, l’information et la publicité.', 'Anglais : les médias et l’information', () => import('../data/lng-en-media.json')),
   labo('lng-en-irregular', 'Labo : irregular verbs', '🔤', 'Flashcards, QCM, vrai/faux et classements sur les verbes irréguliers (base, prétérit, participe passé).', 'Anglais : les verbes irréguliers', () => import('../data/lng-en-irregular.json')),
+  labo('lng-en-present', 'Labo : present simple and continuous', '⏱️', 'Flashcards, QCM, vrai/faux et classements sur le présent simple et le présent continu.', 'Anglais : le présent simple et le présent continu', () => import('../data/lng-en-present.json')),
+  labo('lng-en-perfect', 'Labo : present perfect and past simple', '⏪', 'Flashcards, QCM, vrai/faux et classements sur le present perfect, le prétérit et le past continuous.', 'Anglais : present perfect, prétérit et past continuous', () => import('../data/lng-en-perfect.json')),
 ]
