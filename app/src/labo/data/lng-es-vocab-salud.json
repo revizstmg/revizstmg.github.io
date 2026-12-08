@@ -1,0 +1,627 @@
+{
+ "id": "lng-es-vocab-salud",
+ "titre": "vocabulaire de la santé",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "la salud",
+   "verso": "la santé. Ej. : La salud es lo más importante."
+  },
+  {
+   "id": "f2",
+   "recto": "el médico, la médica",
+   "verso": "le médecin. Ej. : Tengo cita con el médico."
+  },
+  {
+   "id": "f3",
+   "recto": "el hospital",
+   "verso": "l’hôpital. Ej. : Lo llevaron al hospital."
+  },
+  {
+   "id": "f4",
+   "recto": "la farmacia",
+   "verso": "la pharmacie. Ej. : La farmacia está abierta las 24 horas."
+  },
+  {
+   "id": "f5",
+   "recto": "la receta",
+   "verso": "l’ordonnance (aussi : la recette de cuisine). Ej. : El médico me da una receta."
+  },
+  {
+   "id": "f6",
+   "recto": "el medicamento",
+   "verso": "le médicament. Ej. : Tomo un medicamento dos veces al día."
+  },
+  {
+   "id": "f7",
+   "recto": "la fiebre",
+   "verso": "la fièvre. Ej. : Tengo fiebre y tos."
+  },
+  {
+   "id": "f8",
+   "recto": "el dolor de cabeza",
+   "verso": "le mal de tête. Ej. : Tengo dolor de cabeza."
+  },
+  {
+   "id": "f9",
+   "recto": "la tos",
+   "verso": "la toux. Ej. : Tiene una tos muy fuerte."
+  },
+  {
+   "id": "f10",
+   "recto": "estar resfriado, el resfriado",
+   "verso": "être enrhumé, le rhume. Ej. : Estoy resfriado desde ayer."
+  },
+  {
+   "id": "f11",
+   "recto": "la gripe",
+   "verso": "la grippe. Ej. : Mucha gente tiene la gripe en invierno."
+  },
+  {
+   "id": "f12",
+   "recto": "la herida",
+   "verso": "la blessure. Ej. : Se limpió la herida."
+  },
+  {
+   "id": "f13",
+   "recto": "la ambulancia",
+   "verso": "l’ambulance. Ej. : Llamen a una ambulancia."
+  },
+  {
+   "id": "f14",
+   "recto": "la urgencia",
+   "verso": "l’urgence (las urgencias = les urgences). Ej. : Me llevaron a urgencias."
+  },
+  {
+   "id": "f15",
+   "recto": "la alimentación sana",
+   "verso": "l’alimentation saine. Ej. : Una alimentación sana previene enfermedades."
+  },
+  {
+   "id": "f16",
+   "recto": "hacer deporte",
+   "verso": "faire du sport. Ej. : Hago deporte tres veces por semana."
+  },
+  {
+   "id": "f17",
+   "recto": "el estrés",
+   "verso": "le stress. Ej. : El estrés afecta al sueño."
+  },
+  {
+   "id": "f18",
+   "recto": "la seguridad social",
+   "verso": "la sécurité sociale. Ej. : La seguridad social cubre los gastos médicos."
+  },
+  {
+   "id": "f19",
+   "recto": "el seguro médico",
+   "verso": "l’assurance maladie. Ej. : No tiene seguro médico."
+  },
+  {
+   "id": "f20",
+   "recto": "la vacuna",
+   "verso": "le vaccin. Ej. : Me puse la vacuna contra la gripe."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "¿Cómo se dice « ordonnance » (del médico)?",
+   "choix": [
+    "la recepción",
+    "la rebaja",
+    "la reseña",
+    "la receta"
+   ],
+   "bonne": 3,
+   "indice": "Le médecin l’écrit pour le pharmacien.",
+   "explication": "Una receta médica = une ordonnance.",
+   "notion": "Santé",
+   "retours": [
+    "Non : la recepción est la réception d’un hôtel.",
+    "Non : la rebaja est la réduction de prix.",
+    "Non : la reseña est le compte rendu.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "Si tienes la temperatura alta, tienes…",
+   "choix": [
+    "tos",
+    "herida",
+    "fiebre",
+    "gripe"
+   ],
+   "bonne": 2,
+   "indice": "La température du corps est élevée.",
+   "explication": "La fiebre est un symptôme.",
+   "notion": "Symptômes",
+   "retours": [
+    "Non : la tos est la toux.",
+    "Non : una herida est une blessure.",
+    "",
+    "Non : la gripe est la maladie, la température est un symptôme ; la bonne réponse est fiebre."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "« Me duele la cabeza » significa…",
+   "choix": [
+    "j’ai mal à la tête",
+    "j’ai de la fièvre",
+    "je suis enrhumé",
+    "je suis fatigué"
+   ],
+   "bonne": 0,
+   "indice": "Le verbe doler = faire mal.",
+   "explication": "Me duele + partie du corps.",
+   "notion": "Douleur",
+   "retours": [
+    "",
+    "Non : fièvre se dit « fiebre ».",
+    "Non : enrhumé se dit « resfriado ».",
+    "Non : fatigué se dit « cansado »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "Para comprar un medicamento vas a…",
+   "choix": [
+    "la farmacia",
+    "el hospital",
+    "la panadería",
+    "la peluquería"
+   ],
+   "bonne": 0,
+   "indice": "On y trouve le pharmacien.",
+   "explication": "La farmacia vend les medicamentos.",
+   "notion": "Lieux de santé",
+   "retours": [
+    "",
+    "Non : l’hôpital soigne mais ne vend pas les médicaments au public.",
+    "Non : la panadería est la boulangerie.",
+    "Non : la peluquería est le salon de coiffure."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "Un accidente grave: llamamos a…",
+   "choix": [
+    "una ambulancia",
+    "un taxi",
+    "un bombero seulement",
+    "un guía"
+   ],
+   "bonne": 0,
+   "indice": "Elle transporte les blessés.",
+   "explication": "La ambulancia = l’ambulance.",
+   "notion": "Urgences",
+   "retours": [
+    "",
+    "Non : un taxi n’est pas médicalisé.",
+    "Non : un bombero est un pompier ; pour des blessés, l’ambulancia est le bon véhicule.",
+    "Non : un guía est un guide."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "« El resfriado » es…",
+   "choix": [
+    "le rhume",
+    "la grippe",
+    "la fièvre",
+    "l’allergie"
+   ],
+   "bonne": 0,
+   "indice": "Faux ami : refroidi.",
+   "explication": "Estar resfriado = avoir un rhume.",
+   "notion": "Maladies",
+   "retours": [
+    "",
+    "Non : la grippe se dit « la gripe ».",
+    "Non : fièvre = fiebre.",
+    "Non : allergie = alergia."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "« Una herida » es…",
+   "choix": [
+    "une rumeur",
+    "un hérisson",
+    "une blessure",
+    "une hérédité"
+   ],
+   "bonne": 2,
+   "indice": "Elle saigne.",
+   "explication": "Una herida se desinfecta.",
+   "notion": "Maladies",
+   "retours": [
+    "Non : rumeur se dit « rumor ».",
+    "Non : hérisson se dit « erizo ».",
+    "",
+    "Non : hérédité se dit « herencia »."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "« Hacer deporte » es bueno para…",
+   "choix": [
+    "el estrés seulement",
+    "el paro",
+    "la basura",
+    "la santé"
+   ],
+   "bonne": 3,
+   "indice": "Pense à tout le corps.",
+   "explication": "El deporte mejora la salud.",
+   "notion": "Santé",
+   "retours": [
+    "Non : le sport aide aussi le cœur et le corps.",
+    "Non : le paro est le chômage.",
+    "Non : la basura est la poubelle.",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "¿Qué quiere decir « urgencias » en un hospital?",
+   "choix": [
+    "les rendez-vous",
+    "la chirurgie",
+    "les urgences",
+    "la cafétéria"
+   ],
+   "bonne": 2,
+   "indice": "On y va sans rendez-vous.",
+   "explication": "Ir a urgencias = aller aux urgences.",
+   "notion": "Hôpital",
+   "retours": [
+    "Non : rendez-vous se dit « citas ».",
+    "Non : chirurgie se dit « cirugía ».",
+    "",
+    "Non : cafétéria se dit « cafetería »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "« Una vacuna » sirve para…",
+   "choix": [
+    "guérir une fracture",
+    "nettoyer une plaie",
+    "perdre du poids",
+    "prévenir une maladie"
+   ],
+   "bonne": 3,
+   "indice": "Prévention.",
+   "explication": "Vacunarse = se faire vacciner.",
+   "notion": "Prévention",
+   "retours": [
+    "Non : une fracture se soigne autrement.",
+    "Non : cela se fait avec un désinfectant.",
+    "Non : perdre du poids se dit « adelgazar ».",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "« Estar enfermo » es lo contrario de…",
+   "choix": [
+    "estar triste",
+    "estar sano",
+    "estar cansado",
+    "estar ocupado"
+   ],
+   "bonne": 1,
+   "indice": "Santé / maladie.",
+   "explication": "Sano = en bonne santé.",
+   "notion": "Santé",
+   "retours": [
+    "Non : estar triste est un état d’âme.",
+    "",
+    "Non : estar cansado est être fatigué.",
+    "Non : estar ocupado est être occupé."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "¿Qué se hace con una receta?",
+   "choix": [
+    "on la mange tout de suite",
+    "on la présente à la pharmacie",
+    "on la jette",
+    "on la signe au travail"
+   ],
+   "bonne": 1,
+   "indice": "Le mot a un autre sens en cuisine.",
+   "explication": "La receta a deux sens : ordonnance et recette.",
+   "notion": "Double sens",
+   "retours": [
+    "Non : seule une recette de cuisine se mange, pas une ordonnance.",
+    "",
+    "Non : le pharmacien en a besoin.",
+    "Non : cela ne correspond pas à son usage."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "« El seguro médico » sirve para…",
+   "choix": [
+    "acheter des vêtements",
+    "payer les soins",
+    "voyager gratuitement",
+    "trouver un emploi"
+   ],
+   "bonne": 1,
+   "indice": "Il couvre les frais médicaux.",
+   "explication": "Seguro = assurance.",
+   "notion": "Assurance",
+   "retours": [
+    "Non : vêtements = ropa.",
+    "",
+    "Non : le seguro n’est pas un billet.",
+    "Non : cela se dit « buscar empleo »."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "¿Cómo se dice « mal de ventre »?",
+   "choix": [
+    "dolor de cabeza",
+    "dolor de barriga",
+    "dolor de pie",
+    "dolor de muelas"
+   ],
+   "bonne": 1,
+   "indice": "Barriga = ventre.",
+   "explication": "Dolor de barriga ou de estómago.",
+   "notion": "Douleur",
+   "retours": [
+    "Non : c’est le mal de tête.",
+    "",
+    "Non : c’est le mal au pied.",
+    "Non : c’est le mal de dents."
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« La fiebre » es un síntoma de enfermedad.",
+   "vrai": true,
+   "explication": "Oui : température élevée."
+  },
+  {
+   "id": "v2",
+   "texte": "« Una receta » es el nombre de un tipo de medicamento.",
+   "vrai": false,
+   "explication": "Non : c’est l’ordonnance (ou la recette de cuisine)."
+  },
+  {
+   "id": "v3",
+   "texte": "« Las urgencias » son la parte del hospital para casos graves.",
+   "vrai": true,
+   "explication": "Oui : les urgences."
+  },
+  {
+   "id": "v4",
+   "texte": "« El resfriado » es un problema del corazón.",
+   "vrai": false,
+   "explication": "Non : c’est le rhume."
+  },
+  {
+   "id": "v5",
+   "texte": "« Me duele el estómago » significa que me duele la barriga.",
+   "vrai": true,
+   "explication": "Oui : estómago et barriga se rapprochent."
+  },
+  {
+   "id": "v6",
+   "texte": "« Una vacuna » protege contra una enfermedad.",
+   "vrai": true,
+   "explication": "Oui : prévention."
+  },
+  {
+   "id": "v7",
+   "texte": "« La farmacia » es un lugar donde se cortan el pelo.",
+   "vrai": false,
+   "explication": "Non : c’est la pharmacie ; le coiffeur est « la peluquería »."
+  },
+  {
+   "id": "v8",
+   "texte": "« La ambulancia » transporta a personas enfermas o heridas.",
+   "vrai": true,
+   "explication": "Oui : l’ambulance."
+  },
+  {
+   "id": "v9",
+   "texte": "« Estar sano » significa estar enfermo.",
+   "vrai": false,
+   "explication": "Non : sano = en bonne santé."
+  },
+  {
+   "id": "v10",
+   "texte": "« El estrés » puede afectar al sueño.",
+   "vrai": true,
+   "explication": "Oui : le stress perturbe le sommeil."
+  },
+  {
+   "id": "v11",
+   "texte": "« Una alimentación sana » incluye fruta y verdura.",
+   "vrai": true,
+   "explication": "Oui : alimentation équilibrée."
+  },
+  {
+   "id": "v12",
+   "texte": "« La tos » es un dolor de oído.",
+   "vrai": false,
+   "explication": "Non : la tos est la toux."
+  },
+  {
+   "id": "v13",
+   "texte": "« La seguridad social » ayuda a pagar los gastos médicos.",
+   "vrai": true,
+   "explication": "Oui : elle couvre une partie des frais."
+  },
+  {
+   "id": "v14",
+   "texte": "« Hacer deporte » es perjudicial para la salud.",
+   "vrai": false,
+   "explication": "Non : le sport est bénéfique."
+  },
+  {
+   "id": "v15",
+   "texte": "« Una herida » es un tipo de gripe.",
+   "vrai": false,
+   "explication": "Non : c’est une blessure."
+  },
+  {
+   "id": "v16",
+   "texte": "« El hospital » es el lugar donde se atiende a los enfermos graves.",
+   "vrai": true,
+   "explication": "Oui : c’est l’hôpital."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Symptôme, maladie ou lieu ?",
+   "consigne": "Range chaque mot dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "sin",
+     "libelle": "Symptômes"
+    },
+    {
+     "id": "enf",
+     "libelle": "Maladies"
+    },
+    {
+     "id": "lug",
+     "libelle": "Lieux ou personnes de santé"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "la fiebre",
+     "categorie": "sin"
+    },
+    {
+     "id": "e2",
+     "texte": "la tos",
+     "categorie": "sin"
+    },
+    {
+     "id": "e3",
+     "texte": "el dolor de cabeza",
+     "categorie": "sin"
+    },
+    {
+     "id": "e4",
+     "texte": "la gripe",
+     "categorie": "enf"
+    },
+    {
+     "id": "e5",
+     "texte": "el resfriado",
+     "categorie": "enf"
+    },
+    {
+     "id": "e6",
+     "texte": "la alergia",
+     "categorie": "enf"
+    },
+    {
+     "id": "e7",
+     "texte": "la farmacia",
+     "categorie": "lug"
+    },
+    {
+     "id": "e8",
+     "texte": "el hospital",
+     "categorie": "lug"
+    },
+    {
+     "id": "e9",
+     "texte": "el médico",
+     "categorie": "lug"
+    }
+   ],
+   "explication": "Un symptôme se ressent, une maladie se soigne, un lieu ou une personne soigne."
+  },
+  {
+   "id": "c2",
+   "titre": "Santé : bon ou mauvais pour toi ?",
+   "consigne": "Range chaque habitude.",
+   "categories": [
+    {
+     "id": "bueno",
+     "libelle": "Bon pour la santé"
+    },
+    {
+     "id": "malo",
+     "libelle": "Mauvais pour la santé"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "dormir ocho horas",
+     "categorie": "bueno"
+    },
+    {
+     "id": "e2",
+     "texte": "comer fruta y verdura",
+     "categorie": "bueno"
+    },
+    {
+     "id": "e3",
+     "texte": "beber agua",
+     "categorie": "bueno"
+    },
+    {
+     "id": "e4",
+     "texte": "hacer deporte",
+     "categorie": "bueno"
+    },
+    {
+     "id": "e5",
+     "texte": "fumar",
+     "categorie": "malo"
+    },
+    {
+     "id": "e6",
+     "texte": "comer mucha comida rápida",
+     "categorie": "malo"
+    },
+    {
+     "id": "e7",
+     "texte": "dormir poco",
+     "categorie": "malo"
+    },
+    {
+     "id": "e8",
+     "texte": "sufrir mucho estrés",
+     "categorie": "malo"
+    }
+   ],
+   "explication": "Sommeil, fruits et sport protègent ; tabac, junk food et stress abîment la santé."
+  }
+ ]
+}

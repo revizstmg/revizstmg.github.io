@@ -1,0 +1,716 @@
+{
+ "id": "lng-en-travel",
+ "titre": "city and travel",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "a map",
+   "verso": "un plan, une carte",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "a crossroads",
+   "verso": "un carrefour",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "a roundabout",
+   "verso": "un rond-point",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "a bridge",
+   "verso": "un pont",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "a traffic jam",
+   "verso": "un embouteillage",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "a pavement (UK) / sidewalk (US)",
+   "verso": "un trottoir",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "a ticket",
+   "verso": "un billet (a single ticket = aller simple ; a return ticket = aller-retour)",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "a platform",
+   "verso": "un quai de gare",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "a flight",
+   "verso": "un vol ; to board = embarquer",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "luggage / baggage",
+   "verso": "les bagages (mot indénombrable)",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "a passport",
+   "verso": "un passeport",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "customs",
+   "verso": "la douane",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "a delay",
+   "verso": "un retard ; to be delayed = être retardé",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "a timetable (UK) / schedule (US)",
+   "verso": "un horaire",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "a hotel / a hostel",
+   "verso": "un hôtel / une auberge de jeunesse",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "to book a room",
+   "verso": "réserver une chambre",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "a tourist attraction",
+   "verso": "un site touristique",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "a guided tour",
+   "verso": "une visite guidée",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "a souvenir",
+   "verso": "un souvenir (objet rapporté d’un voyage)",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "the suburbs",
+   "verso": "la banlieue",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "the city centre",
+   "verso": "le centre-ville",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "public transport",
+   "verso": "les transports en commun",
+   "section": 0
+  },
+  {
+   "id": "f23",
+   "recto": "a commuter",
+   "verso": "un navetteur, quelqu’un qui fait la navette domicile-travail",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Choose the correct preposition: \"Turn left ___ the traffic lights.\"",
+   "choix": [
+    "at",
+    "on",
+    "by the",
+    "in"
+   ],
+   "bonne": 0,
+   "indice": "Un point précis sur la route.",
+   "explication": "At the traffic lights.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "",
+    "On évoque une surface, pas un point précis de la route.",
+    "By the traffic lights = près de ; on dit at pour un point.",
+    "In ne convient pas pour un lieu de croisement."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "You want to go there and back. You buy a...",
+   "choix": [
+    "season pass for tourists",
+    "single ticket",
+    "window seat",
+    "return ticket"
+   ],
+   "bonne": 3,
+   "indice": "Aller et retour.",
+   "explication": "Return ticket = aller-retour.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Un abonnement est valable plusieurs semaines.",
+    "Single = aller simple.",
+    "C’est une place, pas un billet.",
+    ""
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "Which word is uncountable?",
+   "choix": [
+    "ticket",
+    "suitcase",
+    "passport",
+    "luggage"
+   ],
+   "bonne": 3,
+   "indice": "Il n’a pas de pluriel.",
+   "explication": "Luggage reste au singulier : some luggage.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Ticket se compte : three tickets.",
+    "Un suitcase se compte : two suitcases.",
+    "Passport se compte aussi.",
+    ""
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "\"Is there a post office near here?\" is a way to...",
+   "choix": [
+    "book a hotel room",
+    "order a meal",
+    "buy a ticket",
+    "ask for directions"
+   ],
+   "bonne": 3,
+   "indice": "Où se trouve quelque chose ?",
+   "explication": "Ask for directions = demander son chemin.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Pour réserver, on dit I’d like to book…",
+    "Pour commander, on dit I’d like to order.",
+    "Pour acheter un billet, on dit I’d like a ticket.",
+    ""
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "Which one is a place to sleep cheaply for young travellers?",
+   "choix": [
+    "a restaurant",
+    "an airport",
+    "a youth hostel",
+    "a museum"
+   ],
+   "bonne": 2,
+   "indice": "Auberge de jeunesse.",
+   "explication": "Hostel = auberge de jeunesse.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "On y mange, on n’y dort pas.",
+    "Un aéroport est un lieu de départ.",
+    "",
+    "Un musée se visite."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "Your plane is two hours late. There is a...",
+   "choix": [
+    "departure",
+    "ticket",
+    "deadline",
+    "delay"
+   ],
+   "bonne": 3,
+   "indice": "Un retard.",
+   "explication": "Delay = retard.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Departure = départ.",
+    "Ticket = billet.",
+    "Deadline = date limite.",
+    ""
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "What is the English word for \"un embouteillage\" ?",
+   "choix": [
+    "bus stop",
+    "traffic light",
+    "traffic jam",
+    "road work"
+   ],
+   "bonne": 2,
+   "indice": "Beaucoup de voitures.",
+   "explication": "Traffic jam = embouteillage.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Bus stop = arrêt de bus.",
+    "Traffic light = feu tricolore.",
+    "",
+    "Road works = travaux."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Complete: \"Excuse me, how can I ___ to the station?\"",
+   "choix": [
+    "arrive",
+    "reach",
+    "get",
+    "enter"
+   ],
+   "bonne": 2,
+   "indice": "Verbe de déplacement suivi de to.",
+   "explication": "Get to = aller à, se rendre à.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Arrive se construit avec at ou in, pas avec to.",
+    "Reach prend un complément direct : to reach the station.",
+    "",
+    "Enter n’est pas suivi de to : to enter a place."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "At the airport you show your ___ to the officer.",
+   "choix": [
+    "postcard",
+    "passport",
+    "platform",
+    "pavement"
+   ],
+   "bonne": 1,
+   "indice": "Document de voyage.",
+   "explication": "Passport = passeport.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Postcard = carte postale.",
+    "",
+    "Platform = quai.",
+    "Pavement = trottoir."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which verb means \"réserver\" in a hotel?",
+   "choix": [
+    "book",
+    "order",
+    "keep",
+    "reserve only"
+   ],
+   "bonne": 0,
+   "indice": "Verbe courant.",
+   "explication": "To book a room = réserver une chambre.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "",
+    "Order = commander.",
+    "Keep = garder.",
+    "Reserve existe, mais book est le mot courant pour une chambre."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "A \"souvenir\" is...",
+   "choix": [
+    "a travel insurance",
+    "a kind of ticket",
+    "an object that reminds you of a trip",
+    "a guidebook"
+   ],
+   "bonne": 2,
+   "indice": "Un objet-souvenir.",
+   "explication": "Souvenir = objet rapporté de voyage.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Une assurance se dit insurance.",
+    "Rien à voir avec un billet.",
+    "",
+    "Un guidebook est un guide."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "In English, \"the suburbs\" are...",
+   "choix": [
+    "the airport",
+    "the old town",
+    "the underground",
+    "the residential areas around a city"
+   ],
+   "bonne": 3,
+   "indice": "En dehors du centre.",
+   "explication": "Suburbs = banlieue.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Aéroport = airport.",
+    "Se dit the old town.",
+    "Underground = métro (Londres).",
+    ""
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "Which sentence is correct?",
+   "choix": [
+    "I have been to London twice.",
+    "I was to London twice.",
+    "I have gone to London twice yesterday.",
+    "I am been to London twice."
+   ],
+   "bonne": 0,
+   "indice": "Une expérience, sans date.",
+   "explication": "Have been to = être déjà allé.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "",
+    "Construction incorrecte.",
+    "Pas de present perfect avec yesterday.",
+    "Be ne s’emploie pas comme auxiliaire ici."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "A person who travels daily to work in the city is a...",
+   "choix": [
+    "comfort",
+    "computer",
+    "commuter",
+    "community"
+   ],
+   "bonne": 2,
+   "indice": "Il fait la navette.",
+   "explication": "Commuter = navetteur.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "Comfort = confort.",
+    "Computer = ordinateur.",
+    "",
+    "Community = communauté."
+   ]
+  },
+  {
+   "id": "q15",
+   "question": "A \"timetable\" shows...",
+   "choix": [
+    "the times of buses or trains",
+    "the weather",
+    "the price of the room",
+    "the names of cities"
+   ],
+   "bonne": 0,
+   "indice": "Heures de départ.",
+   "explication": "Timetable = horaire.",
+   "notion": "City and travel",
+   "section": 0,
+   "retours": [
+    "",
+    "La météo se dit weather forecast.",
+    "Les prix sont dans un tarif ou a price list.",
+    "Ce serait une carte."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "A single ticket takes you there and back.",
+   "vrai": false,
+   "explication": "Single = aller simple ; return = aller-retour.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"Luggage\" is usually uncountable in English.",
+   "vrai": true,
+   "explication": "On dit some luggage ou a piece of luggage.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "A roundabout is a circular junction.",
+   "vrai": true,
+   "explication": "Rond-point.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "You show your passport at customs.",
+   "vrai": true,
+   "explication": "Il sert à contrôler ton identité.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "A youth hostel is more expensive than a luxury hotel.",
+   "vrai": false,
+   "explication": "Les auberges de jeunesse sont économiques.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "A traffic jam means few cars on the road.",
+   "vrai": false,
+   "explication": "Traffic jam = embouteillage.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"The suburbs\" means the city centre.",
+   "vrai": false,
+   "explication": "Suburbs = banlieue, périphérie.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "A timetable lists the departure and arrival times.",
+   "vrai": true,
+   "explication": "Horaires des trains, des bus.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"I have been to Paris\" means I am in Paris now.",
+   "vrai": false,
+   "explication": "Have been to : je suis déjà allé ; je ne suis plus là.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "A guided tour is led by a guide.",
+   "vrai": true,
+   "explication": "Visite guidée.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "A pavement in the UK is the part of the road for pedestrians.",
+   "vrai": true,
+   "explication": "Pavement (UK) = trottoir ; sidewalk (US).",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "A commuter lives and works in the same house.",
+   "vrai": false,
+   "explication": "Commuter = navetteur : il fait la navette.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "To board a plane means to get on it.",
+   "vrai": true,
+   "explication": "Embarquer.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"A delay\" means a plane leaves earlier than planned.",
+   "vrai": false,
+   "explication": "Delay = retard.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"Excuse me, where is the station?\" is a polite way to ask the way.",
+   "vrai": true,
+   "explication": "Excuse me = excusez-moi.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "A souvenir is a document needed to enter a country.",
+   "vrai": false,
+   "explication": "C’est le passeport ou le visa ; le souvenir est un objet.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "Tourist attractions are places that visitors enjoy.",
+   "vrai": true,
+   "explication": "Musées, monuments, parcs.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "\"Book a room\" means to read a book in your room.",
+   "vrai": false,
+   "explication": "Book = réserver ici.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Transport",
+   "consigne": "Range chaque mot selon le moyen de transport.",
+   "categories": [
+    {
+     "id": "road",
+     "libelle": "Route"
+    },
+    {
+     "id": "rail",
+     "libelle": "Train"
+    },
+    {
+     "id": "air",
+     "libelle": "Avion"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "traffic jam",
+     "categorie": "road",
+     "id": "e1"
+    },
+    {
+     "texte": "roundabout",
+     "categorie": "road",
+     "id": "e2"
+    },
+    {
+     "texte": "petrol station",
+     "categorie": "road",
+     "id": "e3"
+    },
+    {
+     "texte": "platform",
+     "categorie": "rail",
+     "id": "e4"
+    },
+    {
+     "texte": "timetable",
+     "categorie": "rail",
+     "id": "e5"
+    },
+    {
+     "texte": "carriage",
+     "categorie": "rail",
+     "id": "e6"
+    },
+    {
+     "texte": "check-in",
+     "categorie": "air",
+     "id": "e7"
+    },
+    {
+     "texte": "boarding pass",
+     "categorie": "air",
+     "id": "e8"
+    },
+    {
+     "texte": "runway",
+     "categorie": "air",
+     "id": "e9"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Directions",
+   "consigne": "Range chaque phrase selon ce qu’elle exprime.",
+   "categories": [
+    {
+     "id": "dem",
+     "libelle": "Demander son chemin"
+    },
+    {
+     "id": "ind",
+     "libelle": "Indiquer le chemin"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "Excuse me, where is the bank?",
+     "categorie": "dem",
+     "id": "e1"
+    },
+    {
+     "texte": "How do I get to the station?",
+     "categorie": "dem",
+     "id": "e2"
+    },
+    {
+     "texte": "Is there a pharmacy near here?",
+     "categorie": "dem",
+     "id": "e3"
+    },
+    {
+     "texte": "Could you tell me the way to the museum?",
+     "categorie": "dem",
+     "id": "e4"
+    },
+    {
+     "texte": "Turn left at the crossroads.",
+     "categorie": "ind",
+     "id": "e5"
+    },
+    {
+     "texte": "Go straight on for 200 metres.",
+     "categorie": "ind",
+     "id": "e6"
+    },
+    {
+     "texte": "It’s on your right.",
+     "categorie": "ind",
+     "id": "e7"
+    },
+    {
+     "texte": "Take the second street on the left.",
+     "categorie": "ind",
+     "id": "e8"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

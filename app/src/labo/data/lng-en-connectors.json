@@ -1,0 +1,727 @@
+{
+ "id": "lng-en-connectors",
+ "titre": "connectors and linking words",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "and / also / as well",
+   "verso": "addition : and, also, too, as well as",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "moreover / furthermore",
+   "verso": "de plus (soutenu, à l’écrit)",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "in addition (to)",
+   "verso": "en plus de",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "but",
+   "verso": "mais (opposition simple)",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "however",
+   "verso": "cependant, toutefois : placé en début de phrase, avec une virgule",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "although / though",
+   "verso": "bien que + sujet + verbe : Although it rained, we went out.",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "despite / in spite of",
+   "verso": "malgré + nom ou -ing : Despite the rain…",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "whereas / while",
+   "verso": "tandis que (contraste)",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "on the one hand… on the other hand",
+   "verso": "d’une part… d’autre part",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "because / since / as",
+   "verso": "parce que (cause) + proposition",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "because of / due to",
+   "verso": "à cause de + nom",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "so / therefore / as a result",
+   "verso": "donc, par conséquent (conséquence)",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "consequently",
+   "verso": "par conséquent (soutenu)",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "in order to / so as to",
+   "verso": "pour, afin de + base verbale",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "so that",
+   "verso": "pour que + proposition",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "first, then, finally",
+   "verso": "ordre : d’abord, puis, enfin",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "firstly, secondly, lastly",
+   "verso": "énumération à l’écrit",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "for example / for instance",
+   "verso": "par exemple",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "in my opinion / I think",
+   "verso": "à mon avis",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "to conclude / in conclusion",
+   "verso": "pour conclure",
+   "section": 0
+  },
+  {
+   "id": "f21",
+   "recto": "otherwise",
+   "verso": "sinon (= if not)",
+   "section": 0
+  },
+  {
+   "id": "f22",
+   "recto": "nevertheless",
+   "verso": "néanmoins",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Which connector introduces a contrast?",
+   "choix": [
+    "for example",
+    "however",
+    "moreover",
+    "therefore"
+   ],
+   "bonne": 1,
+   "indice": "Opposition.",
+   "explication": "However = cependant.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "For example illustre.",
+    "",
+    "Moreover ajoute une information.",
+    "Therefore exprime une conséquence."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"It was raining, ___ we went out.\"",
+   "choix": [
+    "or",
+    "but",
+    "so that",
+    "because"
+   ],
+   "bonne": 1,
+   "indice": "Opposition simple.",
+   "explication": "But = mais.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Or exprime le choix.",
+    "",
+    "So that exprime le but.",
+    "Because exprime la cause."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "\"___ it was cold, he wore a T-shirt.\"",
+   "choix": [
+    "Because",
+    "Moreover",
+    "So",
+    "Although"
+   ],
+   "bonne": 3,
+   "indice": "Pense à bien que.",
+   "explication": "Although = bien que.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Because exprime la cause.",
+    "Moreover ajoute une idée.",
+    "So exprime la conséquence.",
+    ""
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "\"___ the bad weather, we enjoyed the trip.\"",
+   "choix": [
+    "Despite",
+    "However",
+    "Although",
+    "Because"
+   ],
+   "bonne": 0,
+   "indice": "Suivi d’un nom.",
+   "explication": "Despite + nom.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "",
+    "However ne se place pas ainsi.",
+    "Although est suivi d’une proposition avec sujet et verbe.",
+    "Because est suivi d’une proposition."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "\"He was late ___ the traffic.\"",
+   "choix": [
+    "since",
+    "because of",
+    "so",
+    "although"
+   ],
+   "bonne": 1,
+   "indice": "Suivi d’un nom.",
+   "explication": "Because of = à cause de.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Since est suivi d’un sujet et d’un verbe.",
+    "",
+    "So marque la conséquence.",
+    "Although marque l’opposition."
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "\"She studied hard, ___ she passed the exam.\"",
+   "choix": [
+    "so",
+    "despite",
+    "although",
+    "because"
+   ],
+   "bonne": 0,
+   "indice": "Conséquence.",
+   "explication": "So = donc.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "",
+    "Despite est suivi d’un nom.",
+    "Although marque l’opposition.",
+    "Because inverserait la cause et la conséquence."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "\"I’m going to the bank ___ get some money.\"",
+   "choix": [
+    "because",
+    "in order to",
+    "therefore",
+    "in spite of"
+   ],
+   "bonne": 1,
+   "indice": "Un but, une intention.",
+   "explication": "In order to + base.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Because ne se met pas devant une base verbale.",
+    "",
+    "Therefore exprime la conséquence.",
+    "In spite of marque l’opposition."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "Which is the best way to add information in a formal essay?",
+   "choix": [
+    "Moreover",
+    "So",
+    "But",
+    "Because"
+   ],
+   "bonne": 0,
+   "indice": "Ajouter une idée.",
+   "explication": "Moreover = de plus.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "",
+    "So exprime la conséquence.",
+    "But exprime une opposition.",
+    "Because exprime la cause."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "\"Some people love cities, ___ others prefer the countryside.\"",
+   "choix": [
+    "whereas",
+    "therefore",
+    "because",
+    "so that"
+   ],
+   "bonne": 0,
+   "indice": "Contraste.",
+   "explication": "Whereas = tandis que.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "",
+    "Therefore exprime la conséquence.",
+    "Because exprime la cause.",
+    "So that exprime le but."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which phrase introduces your opinion?",
+   "choix": [
+    "On the other hand",
+    "For instance",
+    "As a result",
+    "In my opinion"
+   ],
+   "bonne": 3,
+   "indice": "Point de vue personnel.",
+   "explication": "In my opinion = à mon avis.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "On the other hand marque l’opposition.",
+    "For instance introduit un exemple.",
+    "As a result introduit une conséquence.",
+    ""
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "\"Take an umbrella, ___ you’ll get wet.\"",
+   "choix": [
+    "moreover",
+    "finally",
+    "otherwise",
+    "for example"
+   ],
+   "bonne": 2,
+   "indice": "Pense à sinon.",
+   "explication": "Otherwise = sinon.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Moreover ajoute une information.",
+    "Finally marque la dernière étape.",
+    "",
+    "For example illustre."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "Which word closes an essay?",
+   "choix": [
+    "Besides",
+    "For example",
+    "To conclude",
+    "Firstly"
+   ],
+   "bonne": 2,
+   "indice": "Fin du texte.",
+   "explication": "To conclude = pour conclure.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Besides ajoute un argument.",
+    "For example donne un exemple.",
+    "",
+    "Firstly ouvre l’énumération."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"Social media has advantages. ___, it has disadvantages.\"",
+   "choix": [
+    "In addition",
+    "However",
+    "Because",
+    "Moreover"
+   ],
+   "bonne": 1,
+   "indice": "Contraste entre deux idées.",
+   "explication": "However = cependant.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "In addition ajoute.",
+    "",
+    "Because est suivi d’une proposition.",
+    "Moreover n’oppose pas."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "\"I use my phone every day, ___ I’m always online.\"",
+   "choix": [
+    "although",
+    "so",
+    "despite",
+    "whereas"
+   ],
+   "bonne": 1,
+   "indice": "Cause ou conséquence ?",
+   "explication": "So = donc.",
+   "notion": "Connectors and linking words",
+   "section": 0,
+   "retours": [
+    "Although marque l’opposition.",
+    "",
+    "Despite est suivi d’un nom.",
+    "Whereas marque un contraste."
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"Although\" is followed by a subject and a verb.",
+   "vrai": true,
+   "explication": "Although he was tired, he worked.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "\"Despite\" is followed by a subject and a verb.",
+   "vrai": false,
+   "explication": "Despite + nom ou -ing.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "\"Moreover\" adds an idea.",
+   "vrai": true,
+   "explication": "Moreover = de plus.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"Because of\" is followed by a noun.",
+   "vrai": true,
+   "explication": "Because of the rain.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "\"However\" shows an opposition.",
+   "vrai": true,
+   "explication": "However = cependant.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"So\" expresses a cause.",
+   "vrai": false,
+   "explication": "So = donc : conséquence.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"For example\" introduces an illustration.",
+   "vrai": true,
+   "explication": "For example, in France…",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"In spite of\" has the same meaning as \"despite\".",
+   "vrai": true,
+   "explication": "Les deux expressions signifient malgré.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"Because\" can be followed directly by a noun.",
+   "vrai": false,
+   "explication": "Because + sujet + verbe ; because of + nom.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"Whereas\" can express a contrast.",
+   "vrai": true,
+   "explication": "Tandis que.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"Therefore\" means \"as a result\".",
+   "vrai": true,
+   "explication": "Donc, par conséquent.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"To conclude\" is used at the beginning of an essay.",
+   "vrai": false,
+   "explication": "On l’utilise pour conclure.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"Firstly, secondly, finally\" help to organise ideas.",
+   "vrai": true,
+   "explication": "Énumération.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"In order to\" is followed by a verb in the base form.",
+   "vrai": true,
+   "explication": "in order to win.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"Otherwise\" means \"furthermore\".",
+   "vrai": false,
+   "explication": "Otherwise = sinon.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"But\" is more formal than \"nevertheless\".",
+   "vrai": false,
+   "explication": "Nevertheless est plus soutenu.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"In my opinion\" introduces a personal view.",
+   "vrai": true,
+   "explication": "À mon avis.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "\"As a result\" introduces a cause.",
+   "vrai": false,
+   "explication": "As a result = par conséquent.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Which idea?",
+   "consigne": "Range chaque connecteur selon l’idée exprimée.",
+   "categories": [
+    {
+     "id": "add",
+     "libelle": "Addition"
+    },
+    {
+     "id": "opp",
+     "libelle": "Opposition"
+    },
+    {
+     "id": "cau",
+     "libelle": "Cause"
+    },
+    {
+     "id": "con",
+     "libelle": "Conséquence"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "moreover",
+     "categorie": "add",
+     "id": "e1"
+    },
+    {
+     "texte": "in addition",
+     "categorie": "add",
+     "id": "e2"
+    },
+    {
+     "texte": "as well as",
+     "categorie": "add",
+     "id": "e3"
+    },
+    {
+     "texte": "however",
+     "categorie": "opp",
+     "id": "e4"
+    },
+    {
+     "texte": "although",
+     "categorie": "opp",
+     "id": "e5"
+    },
+    {
+     "texte": "despite",
+     "categorie": "opp",
+     "id": "e6"
+    },
+    {
+     "texte": "whereas",
+     "categorie": "opp",
+     "id": "e7"
+    },
+    {
+     "texte": "because",
+     "categorie": "cau",
+     "id": "e8"
+    },
+    {
+     "texte": "since",
+     "categorie": "cau",
+     "id": "e9"
+    },
+    {
+     "texte": "due to",
+     "categorie": "cau",
+     "id": "e10"
+    },
+    {
+     "texte": "therefore",
+     "categorie": "con",
+     "id": "e11"
+    },
+    {
+     "texte": "as a result",
+     "categorie": "con",
+     "id": "e12"
+    },
+    {
+     "texte": "consequently",
+     "categorie": "con",
+     "id": "e13"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Where in the essay?",
+   "consigne": "Range chaque expression selon sa place dans une rédaction.",
+   "categories": [
+    {
+     "id": "intro",
+     "libelle": "Introduction"
+    },
+    {
+     "id": "dev",
+     "libelle": "Développement"
+    },
+    {
+     "id": "conc",
+     "libelle": "Conclusion"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "Nowadays, many people…",
+     "categorie": "intro",
+     "id": "e1"
+    },
+    {
+     "texte": "This essay will discuss…",
+     "categorie": "intro",
+     "id": "e2"
+    },
+    {
+     "texte": "It is often said that…",
+     "categorie": "intro",
+     "id": "e3"
+    },
+    {
+     "texte": "Firstly, …",
+     "categorie": "dev",
+     "id": "e4"
+    },
+    {
+     "texte": "Moreover, …",
+     "categorie": "dev",
+     "id": "e5"
+    },
+    {
+     "texte": "On the other hand, …",
+     "categorie": "dev",
+     "id": "e6"
+    },
+    {
+     "texte": "For instance, …",
+     "categorie": "dev",
+     "id": "e7"
+    },
+    {
+     "texte": "To conclude, …",
+     "categorie": "conc",
+     "id": "e8"
+    },
+    {
+     "texte": "In conclusion, …",
+     "categorie": "conc",
+     "id": "e9"
+    },
+    {
+     "texte": "All in all, …",
+     "categorie": "conc",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

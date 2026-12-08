@@ -1,0 +1,674 @@
+{
+ "id": "lng-it-ambiente",
+ "titre": "l’environnement et l’écologie en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "l’ambiente (m.)",
+   "verso": "l’environnement",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "il riscaldamento globale",
+   "verso": "le réchauffement climatique",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "l’inquinamento (m.)",
+   "verso": "la pollution",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "i rifiuti",
+   "verso": "les déchets",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "la raccolta differenziata",
+   "verso": "le tri sélectif",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "riciclare",
+   "verso": "recycler",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "le energie rinnovabili",
+   "verso": "les énergies renouvelables",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "il pannello solare",
+   "verso": "le panneau solaire",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "l’energia eolica",
+   "verso": "l’énergie éolienne",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "lo spreco",
+   "verso": "le gaspillage",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "risparmiare l’acqua",
+   "verso": "économiser l’eau",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "la siccità",
+   "verso": "la sécheresse",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "l’alluvione (f.)",
+   "verso": "l’inondation",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "l’incendio boschivo",
+   "verso": "l’incendie de forêt",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "la plastica monouso",
+   "verso": "le plastique jetable",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "i trasporti pubblici",
+   "verso": "les transports en commun",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "sostenibile",
+   "verso": "durable, écologique",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "le emissioni di CO2",
+   "verso": "les émissions de CO2",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Come si dice « le réchauffement climatique » ?",
+   "choix": [
+    "il raffreddamento globale",
+    "il cambiamento di stagione",
+    "il clima mediterraneo",
+    "il riscaldamento globale"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : c’est le refroidissement.",
+    "Non : c’est le changement de saison.",
+    "Non : c’est le climat méditerranéen.",
+    ""
+   ],
+   "indice": "Riscaldare = chauffer.",
+   "explication": "Il riscaldamento globale désigne la hausse des températures.",
+   "notion": "Climat",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "« La raccolta differenziata » signifie…",
+   "choix": [
+    "la collecte des impôts",
+    "la récolte des fruits",
+    "le tri sélectif",
+    "le ramassage des meubles"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : impôts se dit tasse.",
+    "Non : la récolte se dit raccolto.",
+    "",
+    "Non : mobili se dit meubles."
+   ],
+   "indice": "On sépare papier, verre et plastique.",
+   "explication": "Fare la raccolta differenziata, c’est trier ses déchets.",
+   "notion": "Déchets",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Quale verbo significa « recycler » ?",
+   "choix": [
+    "ricordare",
+    "riciclare",
+    "rinnovare",
+    "ritirare"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : ricordare signifie se souvenir.",
+    "",
+    "Non : rinnovare signifie renouveler.",
+    "Non : ritirare signifie retirer."
+   ],
+   "indice": "Parent de « ciclo ».",
+   "explication": "Riciclare, c’est réutiliser la matière.",
+   "notion": "Déchets",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "« L’energia eolica » vient…",
+   "choix": [
+    "du soleil",
+    "du vent",
+    "de l’eau",
+    "du charbon"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : le soleil donne l’energia solare.",
+    "",
+    "Non : l’eau donne l’energia idraulica.",
+    "Non : le charbon est une énergie fossile."
+   ],
+   "indice": "Eolo est le dieu grec du vent.",
+   "explication": "L’energia eolica est produite par des éoliennes.",
+   "notion": "Énergie",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "Quale è un’energia rinnovabile ?",
+   "choix": [
+    "l’energia solare",
+    "il petrolio greggio",
+    "il carbone",
+    "il gas naturale"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : le pétrole est une ressource fossile.",
+    "Non : le charbon s’épuise.",
+    "Non : le gaz naturel est fossile."
+   ],
+   "indice": "Elle ne s’épuise pas.",
+   "explication": "Le soleil, le vent et l’eau sont des sources renouvelables.",
+   "notion": "Énergie",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "« Non sprecare l’acqua ! » veut dire…",
+   "choix": [
+    "ne bois pas l’eau",
+    "ne cherche pas l’eau",
+    "ne vends pas l’eau",
+    "ne gaspille pas l’eau"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : bere signifie boire.",
+    "Non : cercare signifie chercher.",
+    "Non : vendere signifie vendre.",
+    ""
+   ],
+   "indice": "Lo spreco = le gaspillage.",
+   "explication": "Sprecare signifie gaspiller.",
+   "notion": "Gestes",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Cosa indica la parola « siccità » ?",
+   "choix": [
+    "une forte tempête",
+    "une crue des rivières",
+    "une longue période sans pluie",
+    "un séisme"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : tempête se dit tempesta.",
+    "Non : crue se dit piena.",
+    "",
+    "Non : séisme se dit terremoto."
+   ],
+   "indice": "Sec = secco.",
+   "explication": "La siccità est la sécheresse.",
+   "notion": "Climat",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "« Prendo i trasporti pubblici per inquinare meno » : comment va-t-on au travail ?",
+   "choix": [
+    "en voiture électrique",
+    "à vélo",
+    "en transports en commun",
+    "en taxi"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : cela se dirait auto elettrica.",
+    "Non : cela se dirait in bicicletta.",
+    "",
+    "Non : cela se dirait in taxi."
+   ],
+   "indice": "Pubblici = publics, collectifs.",
+   "explication": "I trasporti pubblici sont le bus, le métro, le train.",
+   "notion": "Gestes",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "Quale espressione è un gesto ecologico ?",
+   "choix": [
+    "comprare bottiglie di plastica ogni giorno",
+    "usare una borraccia riutilizzabile",
+    "lasciare le luci accese",
+    "gettare i rifiuti per terra"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : cela produit des déchets.",
+    "",
+    "Non : cela gaspille de l’énergie.",
+    "Non : cela pollue."
+   ],
+   "indice": "Réutiliser, c’est éviter de jeter.",
+   "explication": "Une gourde remplace des bouteilles jetables.",
+   "notion": "Gestes",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "« L’inquinamento dell’aria è un problema » : on parle de…",
+   "choix": [
+    "la pollution",
+    "l’inquiétude",
+    "l’inondation",
+    "l’insécurité"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : inquiétude se dit inquietudine.",
+    "Non : inondation se dit alluvione.",
+    "Non : insécurité se dit insicurezza."
+   ],
+   "indice": "Inquinare = polluer.",
+   "explication": "L’inquinamento est la pollution.",
+   "notion": "Pollution",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "Come si dice « les émissions de CO2 » ?",
+   "choix": [
+    "le immissioni di acqua",
+    "le emozioni di CO2",
+    "le omissioni di CO2",
+    "le emissioni di CO2"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : immissioni n’est pas émissions et l’eau n’est pas CO2.",
+    "Non : emozioni signifie émotions.",
+    "Non : omissioni signifie omissions.",
+    ""
+   ],
+   "indice": "Attention aux mots proches.",
+   "explication": "Le emissioni sont ce qui est rejeté dans l’atmosphère.",
+   "notion": "Pollution",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "« La plastica monouso sarà vietata » : quel type de plastique ?",
+   "choix": [
+    "recyclable à l’infini sans perte",
+    "très coûteuse",
+    "colorée",
+    "jetable après un seul usage"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : cela se dirait riciclabile.",
+    "Non : cela se dirait costosa.",
+    "Non : cela se dirait colorata.",
+    ""
+   ],
+   "indice": "Mono = un seul.",
+   "explication": "Monouso signifie à usage unique.",
+   "notion": "Déchets",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "Quale frase è corretta ?",
+   "choix": [
+    "Dobbiamo proteggiamo l’ambiente.",
+    "Dobbiamo protegge l’ambiente.",
+    "Dobbiamo proteggere l’ambiente.",
+    "Dobbiamo protetto l’ambiente."
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : après dobbiamo il faut l’infinitif.",
+    "Non : après dobbiamo il faut l’infinitif.",
+    "",
+    "Non : le participe ne convient pas ici."
+   ],
+   "indice": "Après un verbe modal : infinitif.",
+   "explication": "Dovere + infinitif : dobbiamo proteggere.",
+   "notion": "Grammaire",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "« Un’alluvione ha distrutto il paese » : que s’est-il passé ?",
+   "choix": [
+    "un incendie a détruit le village",
+    "une inondation a détruit le village",
+    "un séisme a détruit le village",
+    "une grève a bloqué le village"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : incendio signifie incendie.",
+    "",
+    "Non : terremoto signifie séisme.",
+    "Non : sciopero signifie grève."
+   ],
+   "indice": "L’eau déborde.",
+   "explication": "L’alluvione est une inondation, une crue dévastatrice.",
+   "notion": "Climat",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "L’energia solare è un’energia rinnovabile.",
+   "vrai": true,
+   "explication": "Vrai : le soleil ne s’épuise pas.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "Il petrolio è una fonte di energia rinnovabile.",
+   "vrai": false,
+   "explication": "Faux : le pétrole est une énergie fossile.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "La raccolta differenziata serve a separare i rifiuti.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "« Sprecare » significa risparmiare.",
+   "vrai": false,
+   "explication": "Faux : sprecare = gaspiller ; risparmiare = économiser.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "Un pannello solare produce energia dalla luce del sole.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "La siccità è una forte pioggia.",
+   "vrai": false,
+   "explication": "Faux : c’est une sécheresse, absence de pluie.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "Le emissioni di CO2 contribuiscono al riscaldamento globale.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "L’energia eolica sfrutta il vento.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "Una bottiglia di plastica monouso è un oggetto riutilizzabile.",
+   "vrai": false,
+   "explication": "Faux : monouso = à usage unique.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "Andare a piedi è un gesto sostenibile.",
+   "vrai": true,
+   "explication": "Vrai : cela ne pollue pas.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "Un’alluvione è un incendio di foresta.",
+   "vrai": false,
+   "explication": "Faux : une alluvione est une inondation ; l’incendie se dit incendio.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "Riciclare significa gettare tutto nello stesso bidone.",
+   "vrai": false,
+   "explication": "Faux : recycler suppose de trier.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "« Sostenibile » può tradurre « durable » in francese.",
+   "vrai": true,
+   "explication": "Vrai : développement sostenibile = durable.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "I trasporti pubblici inquinano di solito meno di molte auto private.",
+   "vrai": true,
+   "explication": "Vrai : une personne en bus pollue moins en moyenne.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "L’inquinamento riguarda solo l’aria.",
+   "vrai": false,
+   "explication": "Faux : il touche aussi l’eau et les sols.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "Risparmiare l’acqua è utile in periodo di siccità.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Énergie renouvelable ou fossile ?",
+   "consigne": "Range chaque source d’énergie dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "r",
+     "libelle": "Renouvelable"
+    },
+    {
+     "id": "f",
+     "libelle": "Fossile"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "l’energia solare",
+     "categorie": "r"
+    },
+    {
+     "id": "c1e2",
+     "texte": "l’energia eolica",
+     "categorie": "r"
+    },
+    {
+     "id": "c1e3",
+     "texte": "l’energia idroelettrica",
+     "categorie": "r"
+    },
+    {
+     "id": "c1e4",
+     "texte": "la geotermia",
+     "categorie": "r"
+    },
+    {
+     "id": "c1e5",
+     "texte": "il petrolio",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e6",
+     "texte": "il carbone",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e7",
+     "texte": "il gas naturale",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e8",
+     "texte": "la benzina",
+     "categorie": "f"
+    }
+   ],
+   "explication": "Soleil, vent, eau et chaleur de la Terre se renouvellent ; pétrole, charbon et gaz s’épuisent.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Bon geste ou mauvais geste ?",
+   "consigne": "Range chaque comportement dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "b",
+     "libelle": "Geste écologique"
+    },
+    {
+     "id": "m",
+     "libelle": "Geste polluant"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "spegnere le luci",
+     "categorie": "b"
+    },
+    {
+     "id": "c2e2",
+     "texte": "fare la raccolta differenziata",
+     "categorie": "b"
+    },
+    {
+     "id": "c2e3",
+     "texte": "usare la bicicletta",
+     "categorie": "b"
+    },
+    {
+     "id": "c2e4",
+     "texte": "riparare invece di buttare",
+     "categorie": "b"
+    },
+    {
+     "id": "c2e5",
+     "texte": "sprecare l’acqua",
+     "categorie": "m"
+    },
+    {
+     "id": "c2e6",
+     "texte": "buttare i rifiuti in strada",
+     "categorie": "m"
+    },
+    {
+     "id": "c2e7",
+     "texte": "lasciare il motore acceso",
+     "categorie": "m"
+    },
+    {
+     "id": "c2e8",
+     "texte": "comprare plastica monouso",
+     "categorie": "m"
+    }
+   ],
+   "explication": "Économiser, trier et se déplacer sans polluer sont des gestes écologiques ; gaspiller et jeter n’importe où polluent.",
+   "section": 0
+  }
+ ]
+}

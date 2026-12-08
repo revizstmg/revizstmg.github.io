@@ -1,0 +1,612 @@
+{
+ "id": "lng-es-futuro-condicional",
+ "titre": "futur et conditionnel",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Comment forme-t-on le futur simple ?",
+   "verso": "Infinitif + é, ás, á, emos, éis, án. Ej. : hablaré, comerás, vivirá."
+  },
+  {
+   "id": "f2",
+   "recto": "Futur de hablar (nosotros, ellos) ?",
+   "verso": "hablaremos, hablarán"
+  },
+  {
+   "id": "f3",
+   "recto": "Futur irrégulier de tener ?",
+   "verso": "tendré, tendrás, tendrá, tendremos, tendréis, tendrán"
+  },
+  {
+   "id": "f4",
+   "recto": "Futur irrégulier de hacer et decir ?",
+   "verso": "haré, diré (racines har-, dir-)"
+  },
+  {
+   "id": "f5",
+   "recto": "Futur irrégulier de poder, querer, saber ?",
+   "verso": "podré, querré, sabré"
+  },
+  {
+   "id": "f6",
+   "recto": "Futur irrégulier de venir, salir, poner ?",
+   "verso": "vendré, saldré, pondré"
+  },
+  {
+   "id": "f7",
+   "recto": "Futur irrégulier de haber ?",
+   "verso": "habré (hay → habrá : Mañana habrá una reunión)"
+  },
+  {
+   "id": "f8",
+   "recto": "Comment forme-t-on le conditionnel ?",
+   "verso": "Infinitif + ía, ías, ía, íamos, íais, ían. Ej. : hablaría, comerías, viviría."
+  },
+  {
+   "id": "f9",
+   "recto": "Conditionnel de poder (yo), querer (tú), hacer (él) ?",
+   "verso": "podría, querrías, haría (mêmes racines que le futur)"
+  },
+  {
+   "id": "f10",
+   "recto": "« Ir a + infinitif » exprime quoi ?",
+   "verso": "Le futur proche ou une intention. Ej. : Voy a estudiar esta noche."
+  },
+  {
+   "id": "f11",
+   "recto": "Futur de probabilité : « Serán las tres » veut dire ?",
+   "verso": "Il doit être trois heures (hypothèse dans le présent)."
+  },
+  {
+   "id": "f12",
+   "recto": "Conditionnel de politesse : « ¿Podría ayudarme? »",
+   "verso": "Pourriez-vous m’aider ? (demande polie)"
+  },
+  {
+   "id": "f13",
+   "recto": "« Me gustaría viajar » veut dire ?",
+   "verso": "J’aimerais voyager (souhait poli)."
+  },
+  {
+   "id": "f14",
+   "recto": "Phrase conditionnelle réelle (probable) ?",
+   "verso": "Si + présent, futur : Si llueve, me quedaré en casa."
+  },
+  {
+   "id": "f15",
+   "recto": "Phrase conditionnelle irréelle (B1/B2) ?",
+   "verso": "Si + imparfait du subjonctif, conditionnel : Si tuviera dinero, viajaría."
+  },
+  {
+   "id": "f16",
+   "recto": "Marqueurs du futur ?",
+   "verso": "mañana, la semana que viene, el año próximo, dentro de dos años, pronto."
+  },
+  {
+   "id": "f17",
+   "recto": "Conseil poli : « Deberías descansar » veut dire ?",
+   "verso": "Tu devrais te reposer (conseil)."
+  },
+  {
+   "id": "f18",
+   "recto": "Futur de ser (él) et de ir (yo) ?",
+   "verso": "será, iré"
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Mañana _____ a Madrid. » (futur de viajar, yo)",
+   "choix": [
+    "viajaría",
+    "viajaré",
+    "viajaba",
+    "viajo mañana"
+   ],
+   "bonne": 1,
+   "indice": "Futur = infinitif + é.",
+   "explication": "Viajaré = je voyagerai.",
+   "notion": "Futur simple",
+   "retours": [
+    "Non : le conditionnel ne marque pas le futur certain.",
+    "",
+    "Non : c’est l’imparfait.",
+    "Non : cette forme n’est pas la conjugaison demandée."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "¿Cuál es el futuro de « tener » (nosotros)?",
+   "choix": [
+    "teneremos",
+    "tendremos",
+    "tendríamos",
+    "tuvimos"
+   ],
+   "bonne": 1,
+   "indice": "Radical tendr-.",
+   "explication": "Tendremos : tendr- + emos.",
+   "notion": "Futur irrégulier",
+   "retours": [
+    "Non : tener a un radical irrégulier au futur.",
+    "",
+    "Non : c’est le conditionnel.",
+    "Non : c’est l’indéfini."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "¿Cuál es el condicional de « poder » (yo)?",
+   "choix": [
+    "podré",
+    "podría",
+    "pude",
+    "podía"
+   ],
+   "bonne": 1,
+   "indice": "Podr- + ía.",
+   "explication": "Podría = je pourrais.",
+   "notion": "Condicional",
+   "retours": [
+    "Non : c’est le futur.",
+    "",
+    "Non : c’est l’indéfini.",
+    "Non : c’est l’imparfait."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "Para pedir algo con cortesía dices…",
+   "choix": [
+    "¿Puedes abrir la ventana ya?",
+    "Abre la ventana.",
+    "¿Abrirás la ventana?",
+    "¿Podría abrir la ventana?"
+   ],
+   "bonne": 3,
+   "indice": "Conditionnel = politesse.",
+   "explication": "Podría = pourriez-vous.",
+   "notion": "Politesse",
+   "retours": [
+    "Non : forme directe, moins polie.",
+    "Non : impératif, trop direct.",
+    "Non : le futur n’exprime pas la politesse.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Si tengo tiempo, _____ al cine. »",
+   "choix": [
+    "iría",
+    "iba",
+    "iré",
+    "fui"
+   ],
+   "bonne": 2,
+   "indice": "Si + présent.",
+   "explication": "Si + présent → futur.",
+   "notion": "Si réel",
+   "retours": [
+    "Non : avec « si + présent », on emploie le futur.",
+    "Non : l’imparfait ne convient pas.",
+    "",
+    "Non : l’indéfini ne convient pas."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "Completa : « Si tuviera mucho dinero, _____ por el mundo. »",
+   "choix": [
+    "viajaré",
+    "viajo",
+    "viajé",
+    "viajaría"
+   ],
+   "bonne": 3,
+   "indice": "Hypothèse irréelle.",
+   "explication": "Si + subj. imparfait → conditionnel.",
+   "notion": "Si irréel",
+   "retours": [
+    "Non : avec « si + imparfait du subjonctif » on emploie le conditionnel.",
+    "Non : le présent ne convient pas.",
+    "Non : l’indéfini ne convient pas.",
+    ""
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "« Voy a comer » significa…",
+   "choix": [
+    "j’ai mangé",
+    "je mangeais",
+    "je vais manger",
+    "je mangerais"
+   ],
+   "bonne": 2,
+   "indice": "Ir a + infinitif.",
+   "explication": "Voy a comer = futur proche.",
+   "notion": "Ir a + inf.",
+   "retours": [
+    "Non : c’est « he comido ».",
+    "Non : c’est « comía ».",
+    "",
+    "Non : c’est « comería »."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "¿Cuál es el futuro de « decir » (él)?",
+   "choix": [
+    "dirá",
+    "decirá",
+    "dijo",
+    "diría"
+   ],
+   "bonne": 0,
+   "indice": "Radical dir-.",
+   "explication": "Dirá = il dira.",
+   "notion": "Futur irrégulier",
+   "retours": [
+    "",
+    "Non : decir a un radical irrégulier.",
+    "Non : c’est l’indéfini.",
+    "Non : c’est le conditionnel."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "Si ves un reloj y dices « Serán las diez », expresas…",
+   "choix": [
+    "une hypothèse",
+    "un souhait",
+    "un ordre",
+    "un regret"
+   ],
+   "bonne": 0,
+   "indice": "Futur de probabilité.",
+   "explication": "Serán las diez = il doit être dix heures.",
+   "notion": "Probabilité",
+   "retours": [
+    "",
+    "Non : un souhait se dirait avec le conditionnel.",
+    "Non : un ordre se dit à l’impératif.",
+    "Non : un regret se dirait avec le subjonctif."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "« Me gustaría » significa…",
+   "choix": [
+    "j’aimerais",
+    "j’aime",
+    "j’aimais",
+    "j’ai aimé"
+   ],
+   "bonne": 0,
+   "indice": "Le conditionnel de gustar.",
+   "explication": "Me gustaría + infinitif = souhait.",
+   "notion": "Condicional",
+   "retours": [
+    "",
+    "Non : j’aime se dit « me gusta ».",
+    "Non : c’est « me gustaba ».",
+    "Non : c’est « me gustó »."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "¿Cuál es el condicional de « hacer » (tú)?",
+   "choix": [
+    "harías",
+    "hacerías",
+    "harás",
+    "hiciste"
+   ],
+   "bonne": 0,
+   "indice": "Radical har-.",
+   "explication": "Harías = tu ferais.",
+   "notion": "Condicional irregular",
+   "retours": [
+    "",
+    "Non : hacer a un radical irrégulier.",
+    "Non : c’est le futur.",
+    "Non : c’est l’indéfini."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « El año próximo _____ en Valencia. » (vivir, nosotros)",
+   "choix": [
+    "viviríamos",
+    "vivíamos",
+    "viviremos",
+    "vivimos"
+   ],
+   "bonne": 2,
+   "indice": "Marqueur futur.",
+   "explication": "Viviremos = nous vivrons.",
+   "notion": "Futur simple",
+   "retours": [
+    "Non : c’est le conditionnel.",
+    "Non : c’est l’imparfait.",
+    "",
+    "Non : c’est le présent ou l’indéfini."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "Para dar un consejo amable, dices…",
+   "choix": [
+    "Debes descansar.",
+    "Debiste descansar.",
+    "Descansa.",
+    "Deberías descansar"
+   ],
+   "bonne": 3,
+   "indice": "Politesse avec conditionnel.",
+   "explication": "Deberías = tu devrais.",
+   "notion": "Conseil",
+   "retours": [
+    "Non : c’est une obligation plus directe.",
+    "Non : c’est un reproche au passé.",
+    "Non : c’est un ordre.",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "¿Cuál es el futuro de « salir » (yo)?",
+   "choix": [
+    "saliré",
+    "saldría",
+    "saldré",
+    "salí"
+   ],
+   "bonne": 2,
+   "indice": "Radical saldr-.",
+   "explication": "Saldré = je sortirai.",
+   "notion": "Futur irrégulier",
+   "retours": [
+    "Non : salir a un radical irrégulier.",
+    "Non : c’est le conditionnel.",
+    "",
+    "Non : c’est l’indéfini."
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "Le futur simple se forme sur l’infinitif.",
+   "vrai": true,
+   "explication": "Oui : hablar + é = hablaré."
+  },
+  {
+   "id": "v2",
+   "texte": "Le futur de tener est « teneré ».",
+   "vrai": false,
+   "explication": "Non : il est irrégulier : tendré."
+  },
+  {
+   "id": "v3",
+   "texte": "« Haré » est le futur de hacer.",
+   "vrai": true,
+   "explication": "Oui : radical har-."
+  },
+  {
+   "id": "v4",
+   "texte": "« Podría » est un conditionnel.",
+   "vrai": true,
+   "explication": "Oui : poder → podría."
+  },
+  {
+   "id": "v5",
+   "texte": "« Si llueve, me quedaría » est la bonne construction d’une hypothèse probable.",
+   "vrai": false,
+   "explication": "Non : si + présent, futur : me quedaré."
+  },
+  {
+   "id": "v6",
+   "texte": "« Si tuviera dinero, viajaría » exprime une hypothèse irréelle.",
+   "vrai": true,
+   "explication": "Oui : si + subjonctif imparfait, conditionnel."
+  },
+  {
+   "id": "v7",
+   "texte": "« Ir a + infinitif » exprime le futur proche.",
+   "vrai": true,
+   "explication": "Oui : Voy a salir."
+  },
+  {
+   "id": "v8",
+   "texte": "Le conditionnel sert à exprimer la politesse.",
+   "vrai": true,
+   "explication": "Oui : ¿Podría ayudarme?"
+  },
+  {
+   "id": "v9",
+   "texte": "Le futur de decir est « decirá ».",
+   "vrai": false,
+   "explication": "Non : dirá."
+  },
+  {
+   "id": "v10",
+   "texte": "« Serán las tres » exprime une hypothèse sur l’heure.",
+   "vrai": true,
+   "explication": "Oui : il doit être trois heures."
+  },
+  {
+   "id": "v11",
+   "texte": "« Mañana fui al médico » est correct.",
+   "vrai": false,
+   "explication": "Non : mañana appelle le futur : mañana iré al médico."
+  },
+  {
+   "id": "v12",
+   "texte": "Le conditionnel et le futur ont les mêmes radicaux irréguliers.",
+   "vrai": true,
+   "explication": "Oui : tendré, tendría ; haré, haría."
+  },
+  {
+   "id": "v13",
+   "texte": "« Me gustaría » veut dire « j’ai aimé ».",
+   "vrai": false,
+   "explication": "Non : j’aimerais."
+  },
+  {
+   "id": "v14",
+   "texte": "« Saldré » est le futur de salir.",
+   "vrai": true,
+   "explication": "Oui : radical saldr-."
+  },
+  {
+   "id": "v15",
+   "texte": "« Deberías » est un indicatif présent.",
+   "vrai": false,
+   "explication": "Non : c’est un conditionnel."
+  },
+  {
+   "id": "v16",
+   "texte": "« La semana que viene » est un marqueur du passé.",
+   "vrai": false,
+   "explication": "Non : c’est la semaine prochaine, donc le futur."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Futur ou conditionnel ?",
+   "consigne": "Range chaque forme.",
+   "categories": [
+    {
+     "id": "fut",
+     "libelle": "Futur"
+    },
+    {
+     "id": "con",
+     "libelle": "Conditionnel"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "hablaré",
+     "categorie": "fut"
+    },
+    {
+     "id": "e2",
+     "texte": "tendrá",
+     "categorie": "fut"
+    },
+    {
+     "id": "e3",
+     "texte": "haremos",
+     "categorie": "fut"
+    },
+    {
+     "id": "e4",
+     "texte": "saldrán",
+     "categorie": "fut"
+    },
+    {
+     "id": "e5",
+     "texte": "hablaría",
+     "categorie": "con"
+    },
+    {
+     "id": "e6",
+     "texte": "tendría",
+     "categorie": "con"
+    },
+    {
+     "id": "e7",
+     "texte": "haríamos",
+     "categorie": "con"
+    },
+    {
+     "id": "e8",
+     "texte": "saldrían",
+     "categorie": "con"
+    }
+   ],
+   "explication": "Futur : é, ás, á, emos, éis, án. Conditionnel : ía, ías, ía, íamos, íais, ían."
+  },
+  {
+   "id": "c2",
+   "titre": "Usage du conditionnel et du futur",
+   "consigne": "Range chaque phrase selon son rôle.",
+   "categories": [
+    {
+     "id": "pol",
+     "libelle": "Politesse ou souhait"
+    },
+    {
+     "id": "pla",
+     "libelle": "Projet ou prédiction"
+    },
+    {
+     "id": "hip",
+     "libelle": "Hypothèse"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "¿Podría ayudarme?",
+     "categorie": "pol"
+    },
+    {
+     "id": "e2",
+     "texte": "Me gustaría un café.",
+     "categorie": "pol"
+    },
+    {
+     "id": "e3",
+     "texte": "Querría hablar con usted.",
+     "categorie": "pol"
+    },
+    {
+     "id": "e4",
+     "texte": "Mañana iré al banco.",
+     "categorie": "pla"
+    },
+    {
+     "id": "e5",
+     "texte": "El año próximo viviré en París.",
+     "categorie": "pla"
+    },
+    {
+     "id": "e6",
+     "texte": "Pronto tendremos vacaciones.",
+     "categorie": "pla"
+    },
+    {
+     "id": "e7",
+     "texte": "Si tuviera tiempo, estudiaría más.",
+     "categorie": "hip"
+    },
+    {
+     "id": "e8",
+     "texte": "Serán las cinco.",
+     "categorie": "hip"
+    }
+   ],
+   "explication": "Le conditionnel adoucit ; le futur annonce ; l’hypothèse suppose."
+  }
+ ]
+}

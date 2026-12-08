@@ -15,7 +15,7 @@ describe('Labo lecture arabe', () => {
     expect(d.langue).toBe('ar')
     expect(d.dir).toBe('rtl')
     expect(Object.keys(d.niveaux)).toEqual(['A2', 'B1', 'B2'])
-    expect(entrees.map((e) => e.id)).toEqual(['lng-ar-lecture'])
+    expect(entrees[0].id).toBe('lng-ar-lecture') // les Labos d’exercices viennent ensuite
   })
   it('6 textes par niveau, un par axe, ids uniques', () => {
     for (const ts of Object.values(d.niveaux)) {

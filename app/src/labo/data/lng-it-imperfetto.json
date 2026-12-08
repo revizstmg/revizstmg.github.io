@@ -1,0 +1,674 @@
+{
+ "id": "lng-it-imperfetto",
+ "titre": "l’imparfait et son opposition au passé composé en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Terminaisons de l’imperfetto",
+   "verso": "-vo, -vi, -va, -vamo, -vate, -vano (parlavo, parlavi, parlava…)",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "parlare à l’imperfetto",
+   "verso": "parlavo, parlavi, parlava, parlavamo, parlavate, parlavano",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "vendere à l’imperfetto",
+   "verso": "vendevo, vendevi, vendeva, vendevamo, vendevate, vendevano",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "dormire à l’imperfetto",
+   "verso": "dormivo, dormivi, dormiva, dormivamo, dormivate, dormivano",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "essere à l’imperfetto",
+   "verso": "ero, eri, era, eravamo, eravate, erano",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "fare à l’imperfetto",
+   "verso": "facevo, facevi, faceva, facevamo, facevate, facevano",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "dire à l’imperfetto",
+   "verso": "dicevo, dicevi, diceva, dicevamo, dicevate, dicevano",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "bere à l’imperfetto",
+   "verso": "bevevo, bevevi, beveva, bevevamo, bevevate, bevevano",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "Emploi : habitude passée",
+   "verso": "Da bambino giocavo a calcio ogni giorno.",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "Emploi : description (âge, météo, état)",
+   "verso": "Era una bella giornata ; avevo dieci anni.",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Emploi : action en cours dans le passé",
+   "verso": "Mentre leggevo, è arrivato Luca.",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "Passato prossimo : fait ponctuel",
+   "verso": "Ieri ho visto un film.",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Mots qui appellent l’imperfetto",
+   "verso": "di solito, spesso, ogni giorno, sempre, mentre, da piccolo",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "Mots qui appellent le passato prossimo",
+   "verso": "ieri, una volta, all’improvviso, un giorno, poi",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "Mentre + imperfetto, + passato prossimo",
+   "verso": "Mentre mangiavo, ha suonato il telefono.",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Verbes de volonté ou d’état",
+   "verso": "volevo, pensavo, sapevo : l’imperfetto décrit l’état d’esprit",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "c’era / c’erano",
+   "verso": "il y avait (imperfetto de c’è / ci sono)",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Da piccolo / Da bambina",
+   "verso": "quand j’étais petit(e)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Da bambino io ___ sempre in giardino. » (giocare)",
+   "choix": [
+    "giocai",
+    "ho giocato",
+    "giocherò",
+    "giocavo"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : c’est le passé simple.",
+    "Non : fait ponctuel, pas habitude.",
+    "Non : c’est le futur.",
+    ""
+   ],
+   "indice": "Habitude passée.",
+   "explication": "L’imperfetto exprime l’habitude : giocavo.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "Completa : « Ieri ___ un bel film. » (io, vedere)",
+   "choix": [
+    "vedevo",
+    "vedrò",
+    "ho visto",
+    "vedessi"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : ieri indique un fait ponctuel.",
+    "Non : c’est le futur.",
+    "",
+    "Non : c’est le subjonctif imparfait."
+   ],
+   "indice": "Fait précis dans le passé.",
+   "explication": "Ieri + passato prossimo.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « Mentre ___, è suonato il telefono. » (io, cenare)",
+   "choix": [
+    "ho cenato",
+    "cenavo",
+    "cenerò",
+    "cenassi"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : mentre introduit une action en cours.",
+    "",
+    "Non : c’est le futur.",
+    "Non : subjonctif imparfait."
+   ],
+   "indice": "Action en cours quand une autre survient.",
+   "explication": "Mentre + imperfetto.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "Qual è l’imperfetto di « essere » alla prima persona ?",
+   "choix": [
+    "era",
+    "ero",
+    "sono stato",
+    "fui"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : era est la 3e personne.",
+    "",
+    "Non : c’est le passato prossimo.",
+    "Non : c’est le passé simple."
+   ],
+   "indice": "Première personne du singulier (io).",
+   "explication": "Essere : ero, eri, era…",
+   "notion": "Formes",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Noi ___ molto da piccoli. » (leggere)",
+   "choix": [
+    "leggevamo",
+    "leggiamo",
+    "leggevano",
+    "leggeremo"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : c’est le présent.",
+    "Non : c’est la forme de loro.",
+    "Non : c’est le futur."
+   ],
+   "indice": "Noi + imperfetto.",
+   "explication": "Leggere : leggevamo.",
+   "notion": "Formes",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "Completa : « Quando ___ piccola, abitavo a Torino. » (io, essere)",
+   "choix": [
+    "sono stata",
+    "sarò",
+    "fossi",
+    "ero"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : état durable dans le passé : imperfetto.",
+    "Non : c’est le futur.",
+    "Non : c’est le subjonctif imparfait.",
+    ""
+   ],
+   "indice": "État durable.",
+   "explication": "Quando ero piccola : description.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Completa : « Loro ___ sempre insieme. » (uscire)",
+   "choix": [
+    "sono usciti",
+    "usciranno",
+    "uscivano",
+    "uscirono"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : sempre exprime l’habitude.",
+    "Non : c’est le futur.",
+    "",
+    "Non : c’est le passé simple."
+   ],
+   "indice": "Pense au mot sempre dans la phrase.",
+   "explication": "Sempre appelle l’imperfetto.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "Qual è la forma giusta : « Tu ___ la verità. » (dire, habitude)",
+   "choix": [
+    "dici",
+    "dirai",
+    "dicevi",
+    "hai detto"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : c’est le présent.",
+    "Non : c’est le futur.",
+    "",
+    "Non : fait ponctuel."
+   ],
+   "indice": "Tu, avec une habitude dans le passé.",
+   "explication": "Dire : dicevi.",
+   "notion": "Formes",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "« C’erano molte persone » signifie…",
+   "choix": [
+    "il y aura beaucoup de monde",
+    "il y avait beaucoup de monde",
+    "il y a eu beaucoup de monde",
+    "ils étaient là hier"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : c’era est un passé.",
+    "",
+    "Non : ce serait ci sono state.",
+    "Non : le sens est « il y avait »."
+   ],
+   "indice": "Pluriel de c’era.",
+   "explication": "C’erano = il y avait (pluriel).",
+   "notion": "Sens",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "Completa : « Mentre ___ la tele, ha suonato il campanello. » (noi, guardare)",
+   "choix": [
+    "guardavamo",
+    "guardiamo",
+    "guardavate",
+    "abbiamo guardato"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : c’est le présent.",
+    "Non : c’est la forme de voi.",
+    "Non : mentre appelle l’imperfetto."
+   ],
+   "indice": "Pense à la forme de noi.",
+   "explication": "Mentre guardavamo : action en cours.",
+   "notion": "Formes",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "Quale frase contiene un fait ponctuel ?",
+   "choix": [
+    "Ogni sera guardavo la tele.",
+    "Faceva freddo.",
+    "Da piccola ero timida.",
+    "All’improvviso la luce si è spenta."
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : habitude.",
+    "Non : description.",
+    "Non : état dans le passé.",
+    ""
+   ],
+   "indice": "Pense à all’improvviso.",
+   "explication": "Un événement soudain appelle le passato prossimo.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « Quando ___ giovane, correva ogni mattina. » (lui, essere)",
+   "choix": [
+    "è stato",
+    "sarà",
+    "fu",
+    "era"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : état durable : imperfetto.",
+    "Non : futur.",
+    "Non : passé simple.",
+    ""
+   ],
+   "indice": "Troisième personne du singulier (lui).",
+   "explication": "Era : imperfetto de essere.",
+   "notion": "Formes",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "« Quando ero piccolo, andavo al mare » exprime…",
+   "choix": [
+    "un fait unique",
+    "un projet futur",
+    "une habitude passée",
+    "une condition irréelle"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : andavo répété.",
+    "Non : le temps est passé.",
+    "",
+    "Non : il n’y a pas de si ici."
+   ],
+   "indice": "Pense à ce qui se répétait.",
+   "explication": "L’imperfetto dit ce qui se répétait.",
+   "notion": "Emploi",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "Qual è l’imperfetto di « bere » (voi) ?",
+   "choix": [
+    "bevete",
+    "bevevate",
+    "avete bevuto",
+    "beveranno"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : c’est le présent.",
+    "",
+    "Non : c’est le passato prossimo.",
+    "Non : c’est le futur."
+   ],
+   "indice": "Voi + radical bev- + evate.",
+   "explication": "Bere : bevevate.",
+   "notion": "Formes",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Ero » est l’imperfetto de essere à io.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "« Parlavo » est le passato prossimo.",
+   "vrai": false,
+   "explication": "Faux : c’est l’imperfetto ; passato prossimo = ho parlato.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "L’imperfetto décrit une habitude du passé.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "« Ieri » appelle toujours l’imperfetto.",
+   "vrai": false,
+   "explication": "Faux : ieri + fait ponctuel = passato prossimo.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "« Mentre » peut introduire une action en cours.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "« Facevo » est l’imperfetto de fare.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "« C’erano » veut dire « il y aura ».",
+   "vrai": false,
+   "explication": "Faux : c’erano = il y avait.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "« Bevevo » vient de bere.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "Pour décrire la météo passée, on emploie souvent l’imperfetto.",
+   "vrai": true,
+   "explication": "Vrai : faceva freddo. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "« Da piccolo » appelle plutôt le futur.",
+   "vrai": false,
+   "explication": "Faux : il appelle l’imperfetto.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "« Dicevo » est l’imperfetto de dare.",
+   "vrai": false,
+   "explication": "Faux : c’est dire ; dare donne davo.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "« Siamo andati » est un imperfetto.",
+   "vrai": false,
+   "explication": "Faux : c’est un passato prossimo.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "L’imperfetto peut exprimer l’âge dans le passé : avevo dieci anni.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "« Una volta » peut introduire un fait ponctuel.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "« Leggevo » est la 3e personne du singulier.",
+   "vrai": false,
+   "explication": "Faux : c’est la 1re personne (io) ; la 3e est leggeva.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "Dire « Ogni giorno giocavo » exprime une répétition.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Imperfetto ou passato prossimo ?",
+   "consigne": "Range chaque phrase selon le temps qui convient.",
+   "categories": [
+    {
+     "id": "i",
+     "libelle": "Imperfetto"
+    },
+    {
+     "id": "p",
+     "libelle": "Passato prossimo"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "Da piccolo giocavo spesso fuori.",
+     "categorie": "i"
+    },
+    {
+     "id": "c1e2",
+     "texte": "Faceva molto caldo.",
+     "categorie": "i"
+    },
+    {
+     "id": "c1e3",
+     "texte": "Mentre dormivo, pioveva.",
+     "categorie": "i"
+    },
+    {
+     "id": "c1e4",
+     "texte": "Ogni estate andavamo al mare.",
+     "categorie": "i"
+    },
+    {
+     "id": "c1e5",
+     "texte": "Ieri sono andato in biblioteca.",
+     "categorie": "p"
+    },
+    {
+     "id": "c1e6",
+     "texte": "All’improvviso ho sentito un rumore.",
+     "categorie": "p"
+    },
+    {
+     "id": "c1e7",
+     "texte": "Un giorno ho incontrato Anna.",
+     "categorie": "p"
+    },
+    {
+     "id": "c1e8",
+     "texte": "Ho comprato un libro ieri.",
+     "categorie": "p"
+    }
+   ],
+   "explication": "Habitude, description et action en cours : imperfetto ; fait précis ou soudain : passato prossimo.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Quel mot appelle quel temps ?",
+   "consigne": "Range chaque indicateur de temps.",
+   "categories": [
+    {
+     "id": "i",
+     "libelle": "Plutôt imperfetto"
+    },
+    {
+     "id": "p",
+     "libelle": "Plutôt passato prossimo"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "di solito",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e2",
+     "texte": "spesso",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e3",
+     "texte": "sempre",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e4",
+     "texte": "ogni giorno",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e5",
+     "texte": "ieri",
+     "categorie": "p"
+    },
+    {
+     "id": "c2e6",
+     "texte": "all’improvviso",
+     "categorie": "p"
+    },
+    {
+     "id": "c2e7",
+     "texte": "un giorno",
+     "categorie": "p"
+    },
+    {
+     "id": "c2e8",
+     "texte": "poi",
+     "categorie": "p"
+    }
+   ],
+   "explication": "Di solito, spesso, sempre, ogni giorno marquent la répétition ; ieri, all’improvviso, un giorno, poi marquent un événement.",
+   "section": 0
+  }
+ ]
+}

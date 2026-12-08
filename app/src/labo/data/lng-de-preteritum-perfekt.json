@@ -1,0 +1,599 @@
+{
+  "id": "lng-de-preteritum-perfekt",
+  "titre": "Perfekt et Präteritum",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Formation du Perfekt",
+      "verso": "haben ou sein conjugué en 2e position + participe II en fin de phrase. Ex. : Ich habe gestern Pizza gegessen."
+    },
+    {
+      "id": "f2",
+      "recto": "Auxiliaire sein au Perfekt",
+      "verso": "Verbes de mouvement ou de changement d’état : gehen, fahren, kommen, bleiben, sein, werden, aufstehen."
+    },
+    {
+      "id": "f3",
+      "recto": "Auxiliaire haben au Perfekt",
+      "verso": "La plupart des verbes, y compris les verbes réfléchis : machen, kaufen, arbeiten, sich freuen."
+    },
+    {
+      "id": "f4",
+      "recto": "Participe II des verbes faibles",
+      "verso": "ge- + radical + -t : machen, gemacht ; spielen, gespielt ; arbeiten, gearbeitet."
+    },
+    {
+      "id": "f5",
+      "recto": "Participe II des verbes forts",
+      "verso": "ge- + radical (parfois modifié) + -en : sehen, gesehen ; schreiben, geschrieben ; trinken, getrunken."
+    },
+    {
+      "id": "f6",
+      "recto": "Participe II des verbes mixtes",
+      "verso": "Radical modifié et terminaison -t : bringen, gebracht ; denken, gedacht ; kennen, gekannt ; wissen, gewusst."
+    },
+    {
+      "id": "f7",
+      "recto": "Présent du verbe sein : le Präteritum",
+      "verso": "ich war, du warst, er war, wir waren, ihr wart, sie waren."
+    },
+    {
+      "id": "f8",
+      "recto": "Le Präteritum de haben",
+      "verso": "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten."
+    },
+    {
+      "id": "f9",
+      "recto": "Quand utiliser le Präteritum ?",
+      "verso": "À l’écrit (récits, presse) et à l’oral pour sein, haben et les modaux. Pour le reste à l’oral, on préfère le Perfekt."
+    },
+    {
+      "id": "f10",
+      "recto": "Le Präteritum des verbes faibles",
+      "verso": "radical + -te : ich machte, du machtest, er machte, wir machten. Ex. : Er arbeitete bis spät."
+    },
+    {
+      "id": "f11",
+      "recto": "Le Präteritum des verbes forts",
+      "verso": "Radical modifié, sans -te : ich ging, du gingst, er ging, wir gingen. Ex. : Sie kam um acht Uhr."
+    },
+    {
+      "id": "f12",
+      "recto": "Le Präteritum des modaux",
+      "verso": "können, konnte ; müssen, musste ; wollen, wollte ; dürfen, durfte ; sollen, sollte. Pas de tréma."
+    },
+    {
+      "id": "f13",
+      "recto": "Le Plusquamperfekt",
+      "verso": "hatte ou war + participe II : action antérieure à une autre au passé. Ex. : Er war schon gegangen, als ich kam."
+    },
+    {
+      "id": "f14",
+      "recto": "Place du participe II dans une subordonnée",
+      "verso": "Il se place avant l’auxiliaire en fin : ..., weil er gestern nicht gekommen ist."
+    },
+    {
+      "id": "f15",
+      "recto": "Les verbes en -ieren au Perfekt",
+      "verso": "Sans ge- : Ich habe telefoniert, er hat studiert."
+    },
+    {
+      "id": "f16",
+      "recto": "Mots signalant le passé",
+      "verso": "gestern, letzte Woche, vor einem Jahr, damals, früher, neulich."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quel auxiliaire utilise-t-on avec « fahren » au Perfekt ?",
+      "choix": [
+        "haben",
+        "sein",
+        "werden",
+        "wollen"
+      ],
+      "bonne": 1,
+      "indice": "Il y a un déplacement.",
+      "explication": "Ich bin nach Lyon gefahren.",
+      "retours": [
+        "Fahren est un verbe de mouvement : sein.",
+        "",
+        "Werden forme le futur ou le passif.",
+        "Wollen est un modal."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q2",
+      "question": "Er ___ gestern spät nach Hause gekommen.",
+      "choix": [
+        "ist",
+        "hat",
+        "wird",
+        "war"
+      ],
+      "bonne": 0,
+      "indice": "Mouvement.",
+      "explication": "Kommen est un verbe de mouvement : er ist gekommen.",
+      "retours": [
+        "",
+        "Kommen prend sein au Perfekt.",
+        "Wird n’est pas l’auxiliaire du Perfekt.",
+        "War mènerait au Plusquamperfekt."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q3",
+      "question": "Quelle phrase est correcte ?",
+      "choix": [
+        "Wir sind einen Kaffee getrunken.",
+        "Wir haben einen Kaffee trinken.",
+        "Wir haben getrunken einen Kaffee.",
+        "Wir haben einen Kaffee getrunken."
+      ],
+      "bonne": 3,
+      "indice": "Participe en fin.",
+      "explication": "Perfekt de trinken : haben + getrunken.",
+      "retours": [
+        "Trinken prend haben, pas sein.",
+        "Il faut le participe II : getrunken.",
+        "Le participe se place en fin de phrase.",
+        ""
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q4",
+      "question": "Das Partizip II von « machen » ist :",
+      "choix": [
+        "gemachen",
+        "gemachet",
+        "gemacht",
+        "machtet"
+      ],
+      "bonne": 2,
+      "indice": "Verbe régulier.",
+      "explication": "Verbe faible : ge- + radical + -t.",
+      "retours": [
+        "Machen est faible : terminaison -t.",
+        "Cette forme n’existe pas.",
+        "",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q5",
+      "question": "Das Partizip II von « schreiben » ist :",
+      "choix": [
+        "geschreibt",
+        "geschrieben",
+        "geschriebt",
+        "schreibte"
+      ],
+      "bonne": 1,
+      "indice": "Terminaison -en.",
+      "explication": "Verbe fort : geschrieben.",
+      "retours": [
+        "Schreiben est fort : -en.",
+        "",
+        "Cette forme n’existe pas.",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q6",
+      "question": "Das Präteritum von « sein » (ich) :",
+      "choix": [
+        "war",
+        "wäre",
+        "bin",
+        "gewesen"
+      ],
+      "bonne": 0,
+      "indice": "Forme courte.",
+      "explication": "Präteritum de sein : ich war, du warst, er war.",
+      "retours": [
+        "",
+        "Wäre est un subjonctif.",
+        "Bin est le présent.",
+        "C’est le participe II."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q7",
+      "question": "Ich ___ gestern keine Zeit.",
+      "choix": [
+        "hast",
+        "habe",
+        "hätte",
+        "hatte"
+      ],
+      "bonne": 3,
+      "indice": "Première personne du singulier.",
+      "explication": "Präteritum de haben : ich hatte.",
+      "retours": [
+        "Hast va avec du.",
+        "Habe est le présent, hier demande le Präteritum ou le Perfekt.",
+        "Hätte est un subjonctif.",
+        ""
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q8",
+      "question": "Er ___ nicht kommen, weil er krank war.",
+      "choix": [
+        "könnte",
+        "kann",
+        "konnte",
+        "gekonnt"
+      ],
+      "bonne": 2,
+      "indice": "Pas de tréma.",
+      "explication": "Präteritum de können : konnte, sans tréma.",
+      "retours": [
+        "Könnte est un subjonctif.",
+        "Kann est le présent.",
+        "",
+        "C’est le participe, pas la forme conjuguée."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q9",
+      "question": "Wie sagt man « il est resté à la maison » ?",
+      "choix": [
+        "Er hat zu Hause geblieben.",
+        "Er ist zu Hause geblieben.",
+        "Er ist zu Hause bleiben.",
+        "Er hat zu Hause bleibt."
+      ],
+      "bonne": 1,
+      "indice": "L’auxiliaire des verbes d’état.",
+      "explication": "Bleiben : bin geblieben (état).",
+      "retours": [
+        "Bleiben prend sein au Perfekt.",
+        "",
+        "Il faut le participe : geblieben.",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q10",
+      "question": "Quelle phrase est correcte au Perfekt avec studieren ?",
+      "choix": [
+        "Er hat studiert.",
+        "Er hat gestudiert.",
+        "Er hat studieren.",
+        "Er ist studiert."
+      ],
+      "bonne": 0,
+      "indice": "Verbes en -ieren.",
+      "explication": "Studieren, studiert.",
+      "retours": [
+        "",
+        "Les verbes en -ieren n’ont pas de ge-.",
+        "Après haben il faut le participe.",
+        "Studieren prend haben."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q11",
+      "question": "Welches Wort zeigt das Passé ?",
+      "choix": [
+        "morgen",
+        "heute",
+        "bald",
+        "gestern"
+      ],
+      "bonne": 3,
+      "indice": "Un jour déjà passé.",
+      "explication": "Gestern = hier.",
+      "retours": [
+        "Morgen indique le futur.",
+        "Heute indique le présent.",
+        "Bald indique le futur.",
+        ""
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q12",
+      "question": "Les verbes forts au Präteritum :",
+      "choix": [
+        "prennent -te",
+        "gardent le même radical",
+        "changent de radical",
+        "n’existent pas"
+      ],
+      "bonne": 2,
+      "indice": "Radical modifié.",
+      "explication": "Gehen, ging ; sehen, sah.",
+      "retours": [
+        "C’est la règle des verbes faibles.",
+        "Ce sont les verbes faibles qui gardent le radical.",
+        "",
+        "Ils sont très fréquents."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q13",
+      "question": "Le Plusquamperfekt de « gehen » (ich) :",
+      "choix": [
+        "ich bin gegangen",
+        "ich war gegangen",
+        "ich ging",
+        "ich hatte gegangen"
+      ],
+      "bonne": 1,
+      "indice": "Auxiliaire au Präteritum.",
+      "explication": "Plusquamperfekt : war ou hatte + participe II.",
+      "retours": [
+        "C’est le Perfekt.",
+        "",
+        "C’est le Präteritum.",
+        "Gehen prend sein : war gegangen."
+      ],
+      "notion": "Perfekt et Präteritum"
+    },
+    {
+      "id": "q14",
+      "question": "Quelle phrase est correcte avec arbeiten ?",
+      "choix": [
+        "Sie hat gestern lange gearbeitet.",
+        "Sie ist gestern lange gearbeitet.",
+        "Sie hat gestern lange arbeiten.",
+        "Sie hat gearbeitet gestern lange."
+      ],
+      "bonne": 0,
+      "indice": "Participe final.",
+      "explication": "Arbeiten : hat gearbeitet.",
+      "retours": [
+        "",
+        "Arbeiten prend haben.",
+        "Il faut le participe gearbeitet.",
+        "Le participe est en fin de phrase."
+      ],
+      "notion": "Perfekt et Präteritum"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Au Perfekt, le participe II se place en fin de phrase.",
+      "vrai": true,
+      "explication": "Ich habe das Buch gelesen."
+    },
+    {
+      "id": "v2",
+      "texte": "« Bleiben » forme son Perfekt avec haben.",
+      "vrai": false,
+      "explication": "Ich bin geblieben."
+    },
+    {
+      "id": "v3",
+      "texte": "Le Präteritum de « sein » à ich est « war ».",
+      "vrai": true,
+      "explication": "Präteritum de sein : ich war."
+    },
+    {
+      "id": "v4",
+      "texte": "« Gemacht » est le participe II de « machen ».",
+      "vrai": true,
+      "explication": "Machen, gemacht."
+    },
+    {
+      "id": "v5",
+      "texte": "Les verbes en -ieren prennent « ge- » au participe.",
+      "vrai": false,
+      "explication": "Studiert, telefoniert."
+    },
+    {
+      "id": "v6",
+      "texte": "À l’oral, on utilise souvent le Perfekt plutôt que le Präteritum.",
+      "vrai": true,
+      "explication": "Sauf pour sein, haben et les modaux."
+    },
+    {
+      "id": "v7",
+      "texte": "Le Präteritum de « können » est « könnte ».",
+      "vrai": false,
+      "explication": "Konnte ; könnte est un subjonctif."
+    },
+    {
+      "id": "v8",
+      "texte": "« Gegangen » est le participe II de « gehen ».",
+      "vrai": true,
+      "explication": "Gehen, ging, gegangen."
+    },
+    {
+      "id": "v9",
+      "texte": "« Haben » est l’auxiliaire des verbes de mouvement.",
+      "vrai": false,
+      "explication": "C’est sein."
+    },
+    {
+      "id": "v10",
+      "texte": "Le Plusquamperfekt exprime une action antérieure à une autre au passé.",
+      "vrai": true,
+      "explication": "Er war schon gegangen, als ich kam."
+    },
+    {
+      "id": "v11",
+      "texte": "« Ich habe gewesen » est correct.",
+      "vrai": false,
+      "explication": "On dit : Ich bin gewesen."
+    },
+    {
+      "id": "v12",
+      "texte": "Le Präteritum des verbes faibles prend -te.",
+      "vrai": true,
+      "explication": "Machen, machte."
+    },
+    {
+      "id": "v13",
+      "texte": "« Er ist gestern angekommen » est au Perfekt.",
+      "vrai": true,
+      "explication": "Ankommen prend sein."
+    },
+    {
+      "id": "v14",
+      "texte": "« Gebringt » est le participe II de « bringen ».",
+      "vrai": false,
+      "explication": "Bringen, gebracht (verbe mixte)."
+    },
+    {
+      "id": "v15",
+      "texte": "« Wir waren » est le Präteritum de « sein ».",
+      "vrai": true,
+      "explication": "Wir waren."
+    },
+    {
+      "id": "v16",
+      "texte": "« Gestern » indique le futur.",
+      "vrai": false,
+      "explication": "Gestern, c’est hier."
+    },
+    {
+      "id": "v17",
+      "texte": "Le Präteritum de « haben » à ich est « habte ».",
+      "vrai": false,
+      "explication": "Ich hatte : haben est irrégulier."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Haben ou sein au Perfekt ?",
+      "consigne": "Range chaque verbe selon l’auxiliaire du Perfekt.",
+      "categories": [
+        {
+          "id": "haben",
+          "libelle": "haben"
+        },
+        {
+          "id": "sein",
+          "libelle": "sein"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "machen",
+          "categorie": "haben"
+        },
+        {
+          "id": "e2",
+          "texte": "kaufen",
+          "categorie": "haben"
+        },
+        {
+          "id": "e3",
+          "texte": "arbeiten",
+          "categorie": "haben"
+        },
+        {
+          "id": "e4",
+          "texte": "lesen",
+          "categorie": "haben"
+        },
+        {
+          "id": "e5",
+          "texte": "fahren",
+          "categorie": "sein"
+        },
+        {
+          "id": "e6",
+          "texte": "kommen",
+          "categorie": "sein"
+        },
+        {
+          "id": "e7",
+          "texte": "bleiben",
+          "categorie": "sein"
+        },
+        {
+          "id": "e8",
+          "texte": "aufstehen",
+          "categorie": "sein"
+        }
+      ],
+      "explication": "Sein : mouvement ou changement d’état. Haben : tous les autres."
+    },
+    {
+      "id": "c2",
+      "titre": "Verbes faibles, forts ou mixtes",
+      "consigne": "Range chaque verbe selon son type.",
+      "categories": [
+        {
+          "id": "fai",
+          "libelle": "Faible : ge...t"
+        },
+        {
+          "id": "for",
+          "libelle": "Fort : ge...en"
+        },
+        {
+          "id": "mix",
+          "libelle": "Mixte : radical changé + t"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "machen (gemacht)",
+          "categorie": "fai"
+        },
+        {
+          "id": "e2",
+          "texte": "spielen (gespielt)",
+          "categorie": "fai"
+        },
+        {
+          "id": "e3",
+          "texte": "arbeiten (gearbeitet)",
+          "categorie": "fai"
+        },
+        {
+          "id": "e4",
+          "texte": "gehen (gegangen)",
+          "categorie": "for"
+        },
+        {
+          "id": "e5",
+          "texte": "sehen (gesehen)",
+          "categorie": "for"
+        },
+        {
+          "id": "e6",
+          "texte": "schreiben (geschrieben)",
+          "categorie": "for"
+        },
+        {
+          "id": "e7",
+          "texte": "bringen (gebracht)",
+          "categorie": "mix"
+        },
+        {
+          "id": "e8",
+          "texte": "denken (gedacht)",
+          "categorie": "mix"
+        },
+        {
+          "id": "e9",
+          "texte": "kennen (gekannt)",
+          "categorie": "mix"
+        }
+      ],
+      "explication": "Les mixtes mêlent un radical fort et la terminaison faible -t."
+    }
+  ]
+}

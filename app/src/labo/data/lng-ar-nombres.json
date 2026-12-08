@@ -1,0 +1,589 @@
+{
+  "id": "lng-ar-nombres",
+  "titre": "Les nombres et les chiffres",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment dit-on 0 en arabe ?",
+      "verso": "صِفْر (ṣifr)"
+    },
+    {
+      "id": "f2",
+      "recto": "Comment dit-on 1 en arabe ?",
+      "verso": "وَاحِد (wāḥid)"
+    },
+    {
+      "id": "f3",
+      "recto": "Comment dit-on 2 en arabe ?",
+      "verso": "اِثْنَان (ithnān)"
+    },
+    {
+      "id": "f4",
+      "recto": "Comment dit-on 3 en arabe ?",
+      "verso": "ثَلَاثَة (thalātha)"
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on 4 en arabe ?",
+      "verso": "أَرْبَعَة (arbaʿa)"
+    },
+    {
+      "id": "f6",
+      "recto": "Comment dit-on 5 en arabe ?",
+      "verso": "خَمْسَة (khamsa)"
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on 6 en arabe ?",
+      "verso": "سِتَّة (sitta)"
+    },
+    {
+      "id": "f8",
+      "recto": "Comment dit-on 7 en arabe ?",
+      "verso": "سَبْعَة (sabʿa)"
+    },
+    {
+      "id": "f9",
+      "recto": "Comment dit-on 8 en arabe ?",
+      "verso": "ثَمَانِيَة (thamāniya)"
+    },
+    {
+      "id": "f10",
+      "recto": "Comment dit-on 9 en arabe ?",
+      "verso": "تِسْعَة (tisʿa)"
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on 10 en arabe ?",
+      "verso": "عَشَرَة (ʿashara)"
+    },
+    {
+      "id": "f12",
+      "recto": "Comment dit-on 20 en arabe ?",
+      "verso": "عِشْرُونَ (ʿishrūn)"
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on 100 en arabe ?",
+      "verso": "مِئَة (miʾa)"
+    },
+    {
+      "id": "f14",
+      "recto": "Comment dit-on 1000 en arabe ?",
+      "verso": "أَلْف (alf)"
+    },
+    {
+      "id": "f15",
+      "recto": "Comment s’écrit 5 en chiffres arabes orientaux ?",
+      "verso": "٥ : les chiffres ٠١٢٣٤٥٦٧٨٩ sont utilisés au Moyen-Orient."
+    },
+    {
+      "id": "f16",
+      "recto": "Comment lit-on les chiffres ١٢٣ ?",
+      "verso": "De gauche à droite, comme 123 : cent vingt-trois. Seul le texte s’écrit de droite à gauche."
+    },
+    {
+      "id": "f17",
+      "recto": "Comment dit-on « douze » ?",
+      "verso": "اِثْنَا عَشَرَ (ithnā ʿashara)."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Que signifie ثَلَاثَة ?",
+      "choix": [
+        "quatre",
+        "trois (3)",
+        "cinq",
+        "deux"
+      ],
+      "bonne": 1,
+      "indice": "Pense à la racine : ثَلَاثَة commence par ث comme « three ».",
+      "explication": "ثَلَاثَة = 3.",
+      "retours": [
+        "Non : quatre se dit أَرْبَعَة.",
+        "",
+        "Non : cinq se dit خَمْسَة.",
+        "Non : deux se dit اِثْنَان."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q2",
+      "question": "Combien vaut سَبْعَة ?",
+      "choix": [
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "bonne": 2,
+      "indice": "Il suit سِتَّة.",
+      "explication": "سَبْعَة = 7.",
+      "retours": [
+        "Non : 6 se dit سِتَّة.",
+        "Non : 8 se dit ثَمَانِيَة.",
+        "",
+        "Non : 9 se dit تِسْعَة."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q3",
+      "question": "Comment dit-on 5 ?",
+      "choix": [
+        "سِتَّة",
+        "خَمْسَة",
+        "أَرْبَعَة",
+        "تِسْعَة"
+      ],
+      "bonne": 1,
+      "indice": "Cinq doigts : خَمْسَة.",
+      "explication": "خَمْسَة = 5.",
+      "retours": [
+        "Non : سِتَّة est 6.",
+        "",
+        "Non : أَرْبَعَة est 4.",
+        "Non : تِسْعَة est 9."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q4",
+      "question": "Que vaut le chiffre arabe oriental ٨ ?",
+      "choix": [
+        "6",
+        "8",
+        "7",
+        "9"
+      ],
+      "bonne": 1,
+      "indice": "٧ est 7, ٩ est 9.",
+      "explication": "٨ est le chiffre oriental pour 8.",
+      "retours": [
+        "Non : ٦ est 6.",
+        "",
+        "Non : ٧ est 7.",
+        "Non : ٩ est 9."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q5",
+      "question": "Comment dit-on 20 ?",
+      "choix": [
+        "ثَلَاثُونَ",
+        "عَشَرَة",
+        "مِئَة",
+        "عِشْرُونَ"
+      ],
+      "bonne": 3,
+      "indice": "Le pluriel en ـُونَ : vingt, trente.",
+      "explication": "عِشْرُونَ = 20.",
+      "retours": [
+        "Non : ثَلَاثُونَ est 30.",
+        "Non : عَشَرَة est 10.",
+        "Non : مِئَة est 100.",
+        ""
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q6",
+      "question": "Que signifie مِئَة ?",
+      "choix": [
+        "dix",
+        "mille",
+        "cent (100)",
+        "cinquante"
+      ],
+      "bonne": 2,
+      "indice": "Elle contient les mêmes lettres que « mille » mais n’en vaut pas autant.",
+      "explication": "مِئَة = 100.",
+      "retours": [
+        "Non : dix se dit عَشَرَة.",
+        "Non : mille se dit أَلْف.",
+        "",
+        "Non : cinquante se dit خَمْسُونَ."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie عِنْدِي ثَلَاثَةُ أَصْدِقَاء ?",
+      "choix": [
+        "J’ai deux amis",
+        "J’ai cinq amis",
+        "J’ai quatre amis",
+        "J’ai trois amis"
+      ],
+      "bonne": 3,
+      "indice": "Compte le nombre.",
+      "explication": "ثَلَاثَة = trois, أَصْدِقَاء = amis.",
+      "retours": [
+        "Non : deux se dit اِثْنَان.",
+        "Non : cinq se dit خَمْسَة.",
+        "Non : quatre se dit أَرْبَعَة.",
+        ""
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « deux livres » ?",
+      "choix": [
+        "ثَلَاثَةُ كُتُبٍ",
+        "أَرْبَعَةُ كُتُبٍ",
+        "كِتَابٌ وَاحِدٌ",
+        "كِتَابَانِ"
+      ],
+      "bonne": 3,
+      "indice": "Pour deux, on emploie le duel.",
+      "explication": "Duel : كِتَابَانِ.",
+      "retours": [
+        "Non : « trois livres ».",
+        "Non : « quatre livres ».",
+        "Non : « un seul livre ».",
+        ""
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q9",
+      "question": "Quel nombre est le plus grand ?",
+      "choix": [
+        "ثَمَانِيَة",
+        "سِتَّة",
+        "أَرْبَعَة",
+        "ثَلَاثَة"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le 8.",
+      "explication": "ثَمَانِيَة = 8, le plus grand des quatre.",
+      "retours": [
+        "",
+        "Non : 6 est plus petit que 8.",
+        "Non : 4 est plus petit que 8.",
+        "Non : 3 est plus petit que 8."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q10",
+      "question": "Quel nombre vient après أَرْبَعَة ?",
+      "choix": [
+        "خَمْسَة",
+        "ثَلَاثَة",
+        "سِتَّة",
+        "ثَمَانِيَة"
+      ],
+      "bonne": 0,
+      "indice": "Compte : 3, 4, puis le suivant.",
+      "explication": "Après 4 vient 5 : خَمْسَة.",
+      "retours": [
+        "",
+        "Non : 3 vient avant 4.",
+        "Non : 6 vient après 5.",
+        "Non : 8 est bien plus loin."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q11",
+      "question": "Comment dit-on 10 ?",
+      "choix": [
+        "عَشَرَة",
+        "عِشْرُونَ",
+        "تِسْعَة",
+        "مِئَة"
+      ],
+      "bonne": 0,
+      "indice": "Le chiffre 10 est le nombre de doigts des deux mains.",
+      "explication": "عَشَرَة = 10.",
+      "retours": [
+        "",
+        "Non : عِشْرُونَ veut dire 20.",
+        "Non : تِسْعَة veut dire 9.",
+        "Non : مِئَة veut dire 100."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q12",
+      "question": "Comment lit-on ١٢٥ ?",
+      "choix": [
+        "cent vingt-cinq",
+        "cinq cent vingt et un",
+        "cent cinquante-deux",
+        "mille deux cent cinq"
+      ],
+      "bonne": 0,
+      "indice": "Les chiffres se lisent comme chez nous.",
+      "explication": "١٢٥ = 125.",
+      "retours": [
+        "",
+        "Non : les chiffres se lisent de gauche à droite, pas de droite à gauche.",
+        "Non : les chiffres sont dans l’ordre ١ puis ٢ puis ٥.",
+        "Non : il n’y a que trois chiffres."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q13",
+      "question": "Comment dit-on 12 ?",
+      "choix": [
+        "اِثْنَانِ وَعِشْرُونَ",
+        "ثَلَاثَةَ عَشَرَ",
+        "اِثْنَا عَشَرَ",
+        "أَحَدَ عَشَرَ"
+      ],
+      "bonne": 2,
+      "indice": "Deux et dix.",
+      "explication": "اِثْنَا عَشَرَ = 12.",
+      "retours": [
+        "Non : c’est 22.",
+        "Non : c’est 13.",
+        "",
+        "Non : c’est 11."
+      ],
+      "notion": "Nombres"
+    },
+    {
+      "id": "q14",
+      "question": "Que vaut le chiffre arabe oriental ٣٠ ?",
+      "choix": [
+        "trois",
+        "trente (30)",
+        "treize",
+        "vingt"
+      ],
+      "bonne": 1,
+      "indice": "Lis les deux chiffres : ٣ puis ٠.",
+      "explication": "٣٠ est le nombre trente.",
+      "retours": [
+        "Non : il y a deux chiffres, ٣ puis ٠.",
+        "",
+        "Non : le premier chiffre est ٣, le second ٠.",
+        "Non : vingt s’écrit ٢٠."
+      ],
+      "notion": "Nombres"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "وَاحِد signifie 1.",
+      "vrai": true,
+      "explication": "Oui : وَاحِد = un."
+    },
+    {
+      "id": "v2",
+      "texte": "سِتَّة signifie 5.",
+      "vrai": false,
+      "explication": "Faux : سِتَّة = 6 ; خَمْسَة = 5."
+    },
+    {
+      "id": "v3",
+      "texte": "عَشَرَة signifie 10.",
+      "vrai": true,
+      "explication": "Oui : عَشَرَة = dix."
+    },
+    {
+      "id": "v4",
+      "texte": "عِشْرُونَ signifie 200.",
+      "vrai": false,
+      "explication": "Faux : عِشْرُونَ = 20."
+    },
+    {
+      "id": "v5",
+      "texte": "٥ est le chiffre arabe oriental pour 5.",
+      "vrai": true,
+      "explication": "Oui : ٥ = 5."
+    },
+    {
+      "id": "v6",
+      "texte": "٣ est le chiffre arabe oriental pour 8.",
+      "vrai": false,
+      "explication": "Faux : ٣ = 3 ; ٨ = 8."
+    },
+    {
+      "id": "v7",
+      "texte": "مِئَة signifie 100.",
+      "vrai": true,
+      "explication": "Oui : مِئَة = cent."
+    },
+    {
+      "id": "v8",
+      "texte": "أَلْف signifie 100.",
+      "vrai": false,
+      "explication": "Faux : أَلْف = 1000."
+    },
+    {
+      "id": "v9",
+      "texte": "ثَمَانِيَة signifie 8.",
+      "vrai": true,
+      "explication": "Oui : ثَمَانِيَة = huit."
+    },
+    {
+      "id": "v10",
+      "texte": "تِسْعَة signifie 7.",
+      "vrai": false,
+      "explication": "Faux : تِسْعَة = 9 ; سَبْعَة = 7."
+    },
+    {
+      "id": "v11",
+      "texte": "اِثْنَان est le nombre 2.",
+      "vrai": true,
+      "explication": "Oui : اِثْنَان = deux."
+    },
+    {
+      "id": "v12",
+      "texte": "Les chiffres orientaux s’écrivent de droite à gauche : ١٢ se lit vingt et un.",
+      "vrai": false,
+      "explication": "Faux : les chiffres vont de gauche à droite, ١٢ = 12."
+    },
+    {
+      "id": "v13",
+      "texte": "Les chiffres ٠١٢٣٤٥٦٧٨٩ sont utilisés dans de nombreux pays arabes.",
+      "vrai": true,
+      "explication": "Oui : surtout au Moyen-Orient ; au Maghreb on utilise souvent 0123456789."
+    },
+    {
+      "id": "v14",
+      "texte": "Il n’y a pas de mot pour dire zéro en arabe.",
+      "vrai": false,
+      "explication": "Faux : zéro se dit صِفْر."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Pair ou impair",
+      "consigne": "Range chaque nombre arabe selon sa parité.",
+      "categories": [
+        {
+          "id": "pair",
+          "libelle": "Nombre pair"
+        },
+        {
+          "id": "impair",
+          "libelle": "Nombre impair"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "اِثْنَان",
+          "categorie": "pair"
+        },
+        {
+          "id": "e2",
+          "texte": "أَرْبَعَة",
+          "categorie": "pair"
+        },
+        {
+          "id": "e3",
+          "texte": "سِتَّة",
+          "categorie": "pair"
+        },
+        {
+          "id": "e4",
+          "texte": "ثَمَانِيَة",
+          "categorie": "pair"
+        },
+        {
+          "id": "e5",
+          "texte": "وَاحِد",
+          "categorie": "impair"
+        },
+        {
+          "id": "e6",
+          "texte": "ثَلَاثَة",
+          "categorie": "impair"
+        },
+        {
+          "id": "e7",
+          "texte": "خَمْسَة",
+          "categorie": "impair"
+        },
+        {
+          "id": "e8",
+          "texte": "سَبْعَة",
+          "categorie": "impair"
+        },
+        {
+          "id": "e9",
+          "texte": "تِسْعَة",
+          "categorie": "impair"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Quel chiffre ?",
+      "consigne": "Range chaque chiffre oriental selon sa valeur.",
+      "categories": [
+        {
+          "id": "a",
+          "libelle": "De 1 à 3"
+        },
+        {
+          "id": "b",
+          "libelle": "De 4 à 6"
+        },
+        {
+          "id": "c",
+          "libelle": "De 7 à 9"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "١",
+          "categorie": "a"
+        },
+        {
+          "id": "e2",
+          "texte": "٢",
+          "categorie": "a"
+        },
+        {
+          "id": "e3",
+          "texte": "٣",
+          "categorie": "a"
+        },
+        {
+          "id": "e4",
+          "texte": "٤",
+          "categorie": "b"
+        },
+        {
+          "id": "e5",
+          "texte": "٥",
+          "categorie": "b"
+        },
+        {
+          "id": "e6",
+          "texte": "٦",
+          "categorie": "b"
+        },
+        {
+          "id": "e7",
+          "texte": "٧",
+          "categorie": "c"
+        },
+        {
+          "id": "e8",
+          "texte": "٨",
+          "categorie": "c"
+        },
+        {
+          "id": "e9",
+          "texte": "٩",
+          "categorie": "c"
+        }
+      ]
+    }
+  ]
+}

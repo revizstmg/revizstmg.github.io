@@ -1,0 +1,613 @@
+{
+  "id": "lng-de-verbes-forts-separables",
+  "titre": "Verbes forts et verbes à particule séparable",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "fahren : présent, Präteritum, participe",
+      "verso": "du fährst, er fährt ; fuhr ; ist gefahren. Changement a devient ä au présent."
+    },
+    {
+      "id": "f2",
+      "recto": "schlafen : présent, Präteritum, participe",
+      "verso": "du schläfst, er schläft ; schlief ; hat geschlafen."
+    },
+    {
+      "id": "f3",
+      "recto": "geben : présent, Präteritum, participe",
+      "verso": "du gibst, er gibt ; gab ; hat gegeben. Changement e devient i."
+    },
+    {
+      "id": "f4",
+      "recto": "nehmen : présent, Präteritum, participe",
+      "verso": "du nimmst, er nimmt ; nahm ; hat genommen."
+    },
+    {
+      "id": "f5",
+      "recto": "sprechen : présent, Präteritum, participe",
+      "verso": "du sprichst, er spricht ; sprach ; hat gesprochen."
+    },
+    {
+      "id": "f6",
+      "recto": "sehen : présent, Präteritum, participe",
+      "verso": "du siehst, er sieht ; sah ; hat gesehen. Changement e devient ie."
+    },
+    {
+      "id": "f7",
+      "recto": "lesen : présent, Präteritum, participe",
+      "verso": "du liest, er liest ; las ; hat gelesen."
+    },
+    {
+      "id": "f8",
+      "recto": "essen : présent, Präteritum, participe",
+      "verso": "du isst, er isst ; aß ; hat gegessen."
+    },
+    {
+      "id": "f9",
+      "recto": "gehen : Präteritum et participe",
+      "verso": "ging ; ist gegangen. Auxiliaire sein (mouvement)."
+    },
+    {
+      "id": "f10",
+      "recto": "kommen : Präteritum et participe",
+      "verso": "kam ; ist gekommen. Auxiliaire sein."
+    },
+    {
+      "id": "f11",
+      "recto": "schreiben : Präteritum et participe",
+      "verso": "schrieb ; hat geschrieben."
+    },
+    {
+      "id": "f12",
+      "recto": "bleiben : Präteritum et participe",
+      "verso": "blieb ; ist geblieben. Auxiliaire sein (rester)."
+    },
+    {
+      "id": "f13",
+      "recto": "Verbes séparables : principe",
+      "verso": "Au présent, la particule va en fin de phrase : Ich rufe dich morgen an."
+    },
+    {
+      "id": "f14",
+      "recto": "Verbes séparables : Perfekt",
+      "verso": "Le -ge- s’insère entre la particule et le radical : angerufen, aufgestanden, eingekauft."
+    },
+    {
+      "id": "f15",
+      "recto": "Verbes inséparables : préfixes",
+      "verso": "be-, ge-, er-, ver-, zer-, ent-, emp- : besuchen, verstehen, erklären. Pas de ge- au participe : besucht, verstanden."
+    },
+    {
+      "id": "f16",
+      "recto": "Verbes en -ieren",
+      "verso": "Participe sans ge- : studiert, telefoniert, organisiert."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Wie lautet die du-Form von « fahren » ?",
+      "choix": [
+        "du fahrst",
+        "du fährst",
+        "du fahrest",
+        "du farst"
+      ],
+      "bonne": 1,
+      "indice": "Voyelle ä.",
+      "explication": "Fahren : du fährst, er fährt.",
+      "retours": [
+        "Il y a un tréma : a devient ä.",
+        "",
+        "Cette forme n’existe pas au présent courant.",
+        "Orthographe incorrecte."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q2",
+      "question": "Er ___ immer um 7 Uhr auf.",
+      "choix": [
+        "steht",
+        "stehe",
+        "stehst",
+        "stand"
+      ],
+      "bonne": 0,
+      "indice": "Le sujet est la 3e personne.",
+      "explication": "Aufstehen au présent : er steht um 7 Uhr auf.",
+      "retours": [
+        "",
+        "Stehe va avec ich, pas avec er.",
+        "Stehst va avec du.",
+        "Stand est un Präteritum, la phrase est au présent."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q3",
+      "question": "Das Partizip II von « anrufen » ist :",
+      "choix": [
+        "geanrufen",
+        "anrufgen",
+        "aufgerufen",
+        "angerufen"
+      ],
+      "bonne": 3,
+      "indice": "Ge au milieu.",
+      "explication": "Anrufen : an + ge + rufen.",
+      "retours": [
+        "Le ge- s’insère entre la particule et le radical.",
+        "Cette forme n’existe pas.",
+        "Ce participe vient d’aufrufen.",
+        ""
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q4",
+      "question": "Welches Verb ist untrennbar ?",
+      "choix": [
+        "aufstehen",
+        "einkaufen",
+        "verstehen",
+        "mitkommen"
+      ],
+      "bonne": 2,
+      "indice": "Préfixes inséparables : be-, ver-, er-.",
+      "explication": "Ver- est un préfixe inséparable.",
+      "retours": [
+        "Auf- est une particule séparable.",
+        "Ein- est séparable.",
+        "",
+        "Mit- est séparable."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q5",
+      "question": "Quelle phrase est correcte au Perfekt avec besuchen ?",
+      "choix": [
+        "Ich habe dich gebesucht.",
+        "Ich habe dich besucht.",
+        "Ich habe dich besuchen.",
+        "Ich habe dich besuchte."
+      ],
+      "bonne": 1,
+      "indice": "Pas de ge-.",
+      "explication": "Besuchen est inséparable : besucht, sans ge-.",
+      "retours": [
+        "Un préfixe inséparable bloque le ge-.",
+        "",
+        "Après haben, il faut un participe, pas l’infinitif.",
+        "Besuchte est un Präteritum, pas un participe."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q6",
+      "question": "Quelle est la forme correcte ?",
+      "choix": [
+        "Sie liest ein Buch.",
+        "Sie lesst ein Buch.",
+        "Sie lest ein Buch.",
+        "Sie lese ein Buch."
+      ],
+      "bonne": 0,
+      "indice": "e devient ie.",
+      "explication": "Lesen : er/sie liest.",
+      "retours": [
+        "",
+        "Lesen devient liest à la 3e personne.",
+        "Il manque le -ie- du radical.",
+        "Lese va avec ich."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q7",
+      "question": "Le Präteritum de « gehen » est :",
+      "choix": [
+        "gung",
+        "geht",
+        "gegangen",
+        "ging"
+      ],
+      "bonne": 3,
+      "indice": "Verbe fort.",
+      "explication": "Gehen, ging, gegangen.",
+      "retours": [
+        "Cette forme n’existe pas.",
+        "C’est le présent.",
+        "C’est le participe II.",
+        ""
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q8",
+      "question": "Er hat gestern lange ___ (schlafen).",
+      "choix": [
+        "schläft",
+        "schlief",
+        "geschlafen",
+        "schlafte"
+      ],
+      "bonne": 2,
+      "indice": "Participe II.",
+      "explication": "Perfekt : hat geschlafen.",
+      "retours": [
+        "C’est le présent.",
+        "C’est le Präteritum, après hat il faut le participe.",
+        "",
+        "Schlafen est fort, pas régulier."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q9",
+      "question": "Welcher Satz ist richtig ?",
+      "choix": [
+        "Wir einladen Sie zum Meeting.",
+        "Wir laden Sie zum Meeting ein.",
+        "Wir laden ein Sie zum Meeting.",
+        "Wir geladen Sie zum Meeting ein."
+      ],
+      "bonne": 1,
+      "indice": "Particule à la fin.",
+      "explication": "Einladen : séparable, la particule en fin de proposition.",
+      "retours": [
+        "La particule ein se sépare en fin de phrase.",
+        "",
+        "La particule se place après le complément, à la fin.",
+        "Ce n’est pas du présent."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q10",
+      "question": "Er isst Brot. Au Präteritum :",
+      "choix": [
+        "Er aß Brot.",
+        "Er esste Brot.",
+        "Er hat Brot gegessen.",
+        "Er isste Brot."
+      ],
+      "bonne": 0,
+      "indice": "Forme sans -te.",
+      "explication": "Essen, aß, gegessen.",
+      "retours": [
+        "",
+        "Essen est un verbe fort.",
+        "C’est du Perfekt, pas du Präteritum.",
+        "Cette forme n’existe pas."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q11",
+      "question": "Quel auxiliaire va avec « fahren » au Perfekt ?",
+      "choix": [
+        "haben",
+        "werden",
+        "können",
+        "sein"
+      ],
+      "bonne": 3,
+      "indice": "Verbe de déplacement.",
+      "explication": "Ich bin nach Paris gefahren.",
+      "retours": [
+        "Les verbes de mouvement prennent sein.",
+        "Werden sert au futur et au passif.",
+        "Können est un modal.",
+        ""
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q12",
+      "question": "Wie lautet die er-Form von « nehmen » ?",
+      "choix": [
+        "er nehmt",
+        "er nehme",
+        "er nimmt",
+        "er nahmt"
+      ],
+      "bonne": 2,
+      "indice": "Changement e devient i.",
+      "explication": "Nehmen : du nimmst, er nimmt.",
+      "retours": [
+        "Nehmen est irrégulier au présent.",
+        "Cette forme est un subjonctif.",
+        "",
+        "Nahm est le Präteritum, sans -t."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q13",
+      "question": "Quelle phrase est correcte au Perfekt avec telefonieren ?",
+      "choix": [
+        "Er hat gestern getelefoniert.",
+        "Er hat gestern telefoniert.",
+        "Er hat gestern telefonieren.",
+        "Er hat gestern telefoniet."
+      ],
+      "bonne": 1,
+      "indice": "Verbes en -ieren.",
+      "explication": "Telefonieren, telefoniert.",
+      "retours": [
+        "Les verbes en -ieren n’ont pas de ge-.",
+        "",
+        "Après haben il faut le participe.",
+        "Orthographe incorrecte."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    },
+    {
+      "id": "q14",
+      "question": "Wir ___ ihn am Bahnhof ab.",
+      "choix": [
+        "holen",
+        "holst",
+        "hält",
+        "holte"
+      ],
+      "bonne": 0,
+      "indice": "Verbe séparable.",
+      "explication": "Abholen au présent : wir holen ihn ab.",
+      "retours": [
+        "",
+        "Holst va avec du, pas avec wir.",
+        "Hält vient de halten, pas d’abholen.",
+        "Holte est un Präteritum, la phrase est au présent."
+      ],
+      "notion": "Verbes forts et verbes à particule séparable"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "« Fahren » fait « du fährst » au présent.",
+      "vrai": true,
+      "explication": "Changement a devient ä."
+    },
+    {
+      "id": "v2",
+      "texte": "Les verbes inséparables prennent ge- au participe II.",
+      "vrai": false,
+      "explication": "Besucht, verstanden : sans ge-."
+    },
+    {
+      "id": "v3",
+      "texte": "Au présent, la particule d’un verbe séparable va en fin de phrase.",
+      "vrai": true,
+      "explication": "Ich rufe dich an."
+    },
+    {
+      "id": "v4",
+      "texte": "« Lesen » fait « er lest » au présent.",
+      "vrai": false,
+      "explication": "Er liest : e devient ie."
+    },
+    {
+      "id": "v5",
+      "texte": "« Essen » fait « du isst » au présent.",
+      "vrai": true,
+      "explication": "Essen, du isst."
+    },
+    {
+      "id": "v6",
+      "texte": "Le participe II de « ankommen » est « gekommen an ».",
+      "vrai": false,
+      "explication": "Il se dit angekommen."
+    },
+    {
+      "id": "v7",
+      "texte": "« Besuchen » est un verbe séparable.",
+      "vrai": false,
+      "explication": "Be- est inséparable."
+    },
+    {
+      "id": "v8",
+      "texte": "Le Präteritum de « kommen » est « kam ».",
+      "vrai": true,
+      "explication": "Kommen, kam, gekommen."
+    },
+    {
+      "id": "v9",
+      "texte": "« Gehen » forme son Perfekt avec haben.",
+      "vrai": false,
+      "explication": "Ich bin gegangen : verbe de mouvement."
+    },
+    {
+      "id": "v10",
+      "texte": "Les verbes en -ieren n’ont pas de ge- au participe.",
+      "vrai": true,
+      "explication": "Telefoniert, studiert."
+    },
+    {
+      "id": "v11",
+      "texte": "« Er schläft » vient de schlafen.",
+      "vrai": true,
+      "explication": "A devient ä."
+    },
+    {
+      "id": "v12",
+      "texte": "« Einkaufen » a pour participe « eingekauft ».",
+      "vrai": true,
+      "explication": "Ein + ge + kauft."
+    },
+    {
+      "id": "v13",
+      "texte": "« Nehmen » fait « du nehmst » au présent.",
+      "vrai": false,
+      "explication": "Du nimmst."
+    },
+    {
+      "id": "v14",
+      "texte": "Les verbes forts changent de radical au Präteritum.",
+      "vrai": true,
+      "explication": "Gehen, ging ; sehen, sah."
+    },
+    {
+      "id": "v15",
+      "texte": "« Ich besuche dich » est une phrase correcte.",
+      "vrai": true,
+      "explication": "Besuchen reste en un seul bloc."
+    },
+    {
+      "id": "v16",
+      "texte": "On dit « Ich anrufe dich ».",
+      "vrai": false,
+      "explication": "On dit : Ich rufe dich an."
+    },
+    {
+      "id": "v17",
+      "texte": "« Sprechen » fait « du sprechst » au présent.",
+      "vrai": false,
+      "explication": "Du sprichst : e devient i."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Séparable ou inséparable ?",
+      "consigne": "Range chaque verbe selon son préfixe.",
+      "categories": [
+        {
+          "id": "sep",
+          "libelle": "Séparable"
+        },
+        {
+          "id": "ins",
+          "libelle": "Inséparable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "anrufen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e2",
+          "texte": "aufstehen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e3",
+          "texte": "einkaufen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e4",
+          "texte": "mitkommen",
+          "categorie": "sep"
+        },
+        {
+          "id": "e5",
+          "texte": "abfahren",
+          "categorie": "sep"
+        },
+        {
+          "id": "e6",
+          "texte": "besuchen",
+          "categorie": "ins"
+        },
+        {
+          "id": "e7",
+          "texte": "verstehen",
+          "categorie": "ins"
+        },
+        {
+          "id": "e8",
+          "texte": "erklären",
+          "categorie": "ins"
+        },
+        {
+          "id": "e9",
+          "texte": "entscheiden",
+          "categorie": "ins"
+        }
+      ],
+      "explication": "an-, auf-, ein-, mit-, ab- sont séparables ; be-, ver-, er-, ent- sont inséparables."
+    },
+    {
+      "id": "c2",
+      "titre": "Changement de voyelle au présent",
+      "consigne": "Range chaque verbe selon sa voyelle à la 3e personne du singulier.",
+      "categories": [
+        {
+          "id": "ae",
+          "libelle": "a devient ä"
+        },
+        {
+          "id": "ei",
+          "libelle": "e devient i"
+        },
+        {
+          "id": "eie",
+          "libelle": "e devient ie"
+        },
+        {
+          "id": "rien",
+          "libelle": "Pas de changement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "fahren",
+          "categorie": "ae"
+        },
+        {
+          "id": "e2",
+          "texte": "schlafen",
+          "categorie": "ae"
+        },
+        {
+          "id": "e3",
+          "texte": "geben",
+          "categorie": "ei"
+        },
+        {
+          "id": "e4",
+          "texte": "nehmen",
+          "categorie": "ei"
+        },
+        {
+          "id": "e5",
+          "texte": "sprechen",
+          "categorie": "ei"
+        },
+        {
+          "id": "e6",
+          "texte": "sehen",
+          "categorie": "eie"
+        },
+        {
+          "id": "e7",
+          "texte": "lesen",
+          "categorie": "eie"
+        },
+        {
+          "id": "e8",
+          "texte": "machen",
+          "categorie": "rien"
+        },
+        {
+          "id": "e9",
+          "texte": "spielen",
+          "categorie": "rien"
+        },
+        {
+          "id": "e10",
+          "texte": "arbeiten",
+          "categorie": "rien"
+        }
+      ],
+      "explication": "Seuls certains verbes forts changent de voyelle au présent."
+    }
+  ]
+}

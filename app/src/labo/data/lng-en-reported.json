@@ -1,0 +1,696 @@
+{
+ "id": "lng-en-reported",
+ "titre": "reported speech",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Discours rapporté : principe",
+   "verso": "on recule d’un temps quand le verbe d’introduction est au passé : He said that he was tired.",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "say / tell",
+   "verso": "say sans complément de personne ; tell + personne : He told me that…",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "present simple →",
+   "verso": "past simple : « I work » → He said he worked.",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "present continuous →",
+   "verso": "past continuous : « I am working » → He said he was working.",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "past simple →",
+   "verso": "past perfect (ou reste au prétérit) : « I left » → He said he had left.",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "present perfect →",
+   "verso": "past perfect : « I have finished » → She said she had finished.",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "will →",
+   "verso": "would : « I will come » → He said he would come.",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "can →",
+   "verso": "could : « I can swim » → She said she could swim.",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "must →",
+   "verso": "had to : « I must go » → He said he had to go.",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "Pronoms",
+   "verso": "I → he / she, my → his / her, we → they",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Repères de temps",
+   "verso": "now → then ; today → that day ; tomorrow → the next day ; yesterday → the day before ; ago → before",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "Lieu",
+   "verso": "here → there ; this → that",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Questions oui/non",
+   "verso": "if / whether, sans inversion : He asked if I was ready.",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "Questions ouvertes",
+   "verso": "mot interrogatif + ordre affirmatif : She asked where I lived.",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "Ordres",
+   "verso": "told + personne + to + base : She told me to sit down.",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Interdictions",
+   "verso": "told + personne + not to + base : He told us not to talk.",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "Verbes d’introduction",
+   "verso": "ask, tell, explain, suggest, warn, promise, admit, deny",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "suggest",
+   "verso": "suggest + -ing : She suggested going to the cinema.",
+   "section": 0
+  },
+  {
+   "id": "f19",
+   "recto": "promise",
+   "verso": "promised + to + base : He promised to call.",
+   "section": 0
+  },
+  {
+   "id": "f20",
+   "recto": "Pas de recul",
+   "verso": "si la phrase est toujours vraie : She said the earth goes round the sun.",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "\"I am tired,\" he said. → He said that he ___ tired.",
+   "choix": [
+    "is",
+    "was",
+    "has been",
+    "will be"
+   ],
+   "bonne": 1,
+   "indice": "Recule d’un temps.",
+   "explication": "Am devient was.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Le présent recule au prétérit.",
+    "",
+    "Has been correspond à un present perfect.",
+    "Will be ne correspond pas."
+   ]
+  },
+  {
+   "id": "q2",
+   "question": "\"I will help you,\" she said. → She said that she ___ help me.",
+   "choix": [
+    "would",
+    "can",
+    "shall",
+    "will"
+   ],
+   "bonne": 0,
+   "indice": "Recule will.",
+   "explication": "Will devient would.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "",
+    "Can n’est pas équivalent à will.",
+    "Shall n’est pas le recul de will.",
+    "Will recule en would."
+   ]
+  },
+  {
+   "id": "q3",
+   "question": "\"I can swim,\" he said. → He said that he ___ swim.",
+   "choix": [
+    "could",
+    "would",
+    "must",
+    "can"
+   ],
+   "bonne": 0,
+   "indice": "Recule can.",
+   "explication": "Can devient could.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "",
+    "Would est le recul de will.",
+    "Must n’est pas le recul de can.",
+    "Can recule en could."
+   ]
+  },
+  {
+   "id": "q4",
+   "question": "\"We live in Paris,\" they said. → They said that ___ in Paris.",
+   "choix": [
+    "they are living",
+    "they have lived",
+    "they lived",
+    "we lived"
+   ],
+   "bonne": 2,
+   "indice": "Pronom et temps.",
+   "explication": "We devient they et live devient lived.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Le temps recule d’un cran : prétérit, pas présent continu.",
+    "Present perfect inadapté.",
+    "",
+    "Le pronom we devient they."
+   ]
+  },
+  {
+   "id": "q5",
+   "question": "\"Where do you live?\" she asked me. → She asked me where ___.",
+   "choix": [
+    "do I live",
+    "I do live",
+    "did I live",
+    "I lived"
+   ],
+   "bonne": 3,
+   "indice": "Ordre affirmatif.",
+   "explication": "Question indirecte : sujet + verbe.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Pas d’inversion et le temps reste à reculer.",
+    "Forme emphatique, inadaptée.",
+    "Pas d’inversion en question indirecte.",
+    ""
+   ]
+  },
+  {
+   "id": "q6",
+   "question": "\"Are you ready?\" he asked. → He asked ___ I was ready.",
+   "choix": [
+    "who",
+    "what",
+    "if",
+    "that"
+   ],
+   "bonne": 2,
+   "indice": "Question oui/non.",
+   "explication": "If ou whether.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Who demande un sujet.",
+    "What demande une information précise.",
+    "",
+    "Que introduit une affirmation, pas une question."
+   ]
+  },
+  {
+   "id": "q7",
+   "question": "\"Open the window,\" said the teacher. → The teacher told us ___.",
+   "choix": [
+    "to open the window",
+    "the window opened",
+    "he opens the window",
+    "opening the window"
+   ],
+   "bonne": 0,
+   "indice": "Told + personne + to.",
+   "explication": "Told us to open.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "",
+    "Cette structure n’exprime pas un ordre.",
+    "Un ordre se rapporte avec to + base.",
+    "L’ordre s’exprime avec to + base."
+   ]
+  },
+  {
+   "id": "q8",
+   "question": "\"Don’t talk!\" → She told them ___.",
+   "choix": [
+    "that not talk",
+    "not to talk",
+    "to not talking",
+    "don’t talk"
+   ],
+   "bonne": 1,
+   "indice": "Not to + base.",
+   "explication": "Not to talk = de ne pas parler.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Forme incorrecte.",
+    "",
+    "Forme incorrecte.",
+    "Pas d’impératif en style indirect."
+   ]
+  },
+  {
+   "id": "q9",
+   "question": "\"I saw her yesterday,\" he said. → He said he had seen her ___.",
+   "choix": [
+    "yesterday",
+    "tomorrow",
+    "the day before",
+    "two days later"
+   ],
+   "bonne": 2,
+   "indice": "Repère de temps.",
+   "explication": "Yesterday devient the day before.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Yesterday devient the day before.",
+    "Tomorrow devient the next day.",
+    "",
+    "Les repères sont déplacés."
+   ]
+  },
+  {
+   "id": "q10",
+   "question": "Which is correct?",
+   "choix": [
+    "She said me that she was busy.",
+    "She asked me that she was busy.",
+    "She told me that she was busy.",
+    "She told that she was busy."
+   ],
+   "bonne": 2,
+   "indice": "Tell + personne.",
+   "explication": "Told me that.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Say ne prend pas de complément de personne direct.",
+    "Ask n’introduit pas une affirmation.",
+    "",
+    "Tell demande une personne."
+   ]
+  },
+  {
+   "id": "q11",
+   "question": "\"I must go,\" she said. → She said she ___ go.",
+   "choix": [
+    "has to",
+    "had to",
+    "would to",
+    "have to"
+   ],
+   "bonne": 1,
+   "indice": "Remplace must.",
+   "explication": "Must devient had to.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Il faut reculer le temps : had to.",
+    "",
+    "Would to n’existe pas dans cette construction.",
+    "Il faut reculer le temps : had to."
+   ]
+  },
+  {
+   "id": "q12",
+   "question": "\"I have finished,\" he said. → He said that he ___ finished.",
+   "choix": [
+    "had",
+    "was",
+    "would",
+    "has"
+   ],
+   "bonne": 0,
+   "indice": "Present perfect recule.",
+   "explication": "Have devient had.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "",
+    "Was ne convient pas ici.",
+    "Would n’est pas un auxiliaire de ce type ici.",
+    "Have finished recule en past perfect."
+   ]
+  },
+  {
+   "id": "q13",
+   "question": "\"Let’s go to the beach,\" she said. → She ___ going to the beach.",
+   "choix": [
+    "asked",
+    "wanted",
+    "suggested",
+    "told"
+   ],
+   "bonne": 2,
+   "indice": "Proposition.",
+   "explication": "Suggest + -ing.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Ask change le sens.",
+    "Want est suivi de to.",
+    "",
+    "Tell demande to + base."
+   ]
+  },
+  {
+   "id": "q14",
+   "question": "\"I’ll call you tomorrow,\" he said. → He said that he ___ me the next day.",
+   "choix": [
+    "called tomorrow",
+    "has called",
+    "will call",
+    "would call"
+   ],
+   "bonne": 3,
+   "indice": "Futur recule.",
+   "explication": "Will devient would.",
+   "notion": "Reported speech",
+   "section": 0,
+   "retours": [
+    "Tomorrow devient the next day.",
+    "Has called n’est pas le recul.",
+    "Will recule en would.",
+    ""
+   ]
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "\"Said\" can be followed directly by \"me\" : \"He said me that…\".",
+   "vrai": false,
+   "explication": "Il faut told me, ou said to me.",
+   "section": 0
+  },
+  {
+   "id": "v2",
+   "texte": "In reported speech, \"will\" becomes \"would\".",
+   "vrai": true,
+   "explication": "I will help → he would help.",
+   "section": 0
+  },
+  {
+   "id": "v3",
+   "texte": "\"Tomorrow\" becomes \"the next day\" in reported speech.",
+   "vrai": true,
+   "explication": "Repère de temps.",
+   "section": 0
+  },
+  {
+   "id": "v4",
+   "texte": "\"I live here\" becomes \"He said he lives here\" if the fact is still true.",
+   "vrai": true,
+   "explication": "Le recul n’est pas obligatoire pour une vérité actuelle.",
+   "section": 0
+  },
+  {
+   "id": "v5",
+   "texte": "In indirect questions, we use the question word order.",
+   "vrai": false,
+   "explication": "On garde l’ordre affirmatif : She asked where I lived.",
+   "section": 0
+  },
+  {
+   "id": "v6",
+   "texte": "\"If\" is used to report yes/no questions.",
+   "vrai": true,
+   "explication": "He asked if I was ready.",
+   "section": 0
+  },
+  {
+   "id": "v7",
+   "texte": "\"Must\" becomes \"had to\" in reported speech.",
+   "vrai": true,
+   "explication": "I must go → he had to go.",
+   "section": 0
+  },
+  {
+   "id": "v8",
+   "texte": "\"Here\" becomes \"there\" in reported speech.",
+   "vrai": true,
+   "explication": "Repère de lieu.",
+   "section": 0
+  },
+  {
+   "id": "v9",
+   "texte": "\"She told me to sit down\" reports an order.",
+   "vrai": true,
+   "explication": "Told + personne + to.",
+   "section": 0
+  },
+  {
+   "id": "v10",
+   "texte": "\"He asked me where did I live\" is correct.",
+   "vrai": false,
+   "explication": "Il faut : where I lived.",
+   "section": 0
+  },
+  {
+   "id": "v11",
+   "texte": "\"Now\" becomes \"then\" in reported speech.",
+   "vrai": true,
+   "explication": "Repère de temps.",
+   "section": 0
+  },
+  {
+   "id": "v12",
+   "texte": "\"Can\" becomes \"could\" in reported speech.",
+   "vrai": true,
+   "explication": "Recule can.",
+   "section": 0
+  },
+  {
+   "id": "v13",
+   "texte": "\"He told that he was tired\" is correct.",
+   "vrai": false,
+   "explication": "Tell demande une personne : He told me.",
+   "section": 0
+  },
+  {
+   "id": "v14",
+   "texte": "\"I am working\" becomes \"he was working\".",
+   "vrai": true,
+   "explication": "Present continuous devient past continuous.",
+   "section": 0
+  },
+  {
+   "id": "v15",
+   "texte": "\"Yesterday\" never changes in reported speech.",
+   "vrai": false,
+   "explication": "Elle devient the day before.",
+   "section": 0
+  },
+  {
+   "id": "v16",
+   "texte": "\"I will come\" becomes \"he will come\" in reported speech.",
+   "vrai": false,
+   "explication": "Will devient would.",
+   "section": 0
+  },
+  {
+   "id": "v17",
+   "texte": "\"She asked me not to be late\" is a correct sentence.",
+   "vrai": true,
+   "explication": "Not to + base.",
+   "section": 0
+  },
+  {
+   "id": "v18",
+   "texte": "Pronouns often change in reported speech.",
+   "vrai": true,
+   "explication": "I devient he ou she.",
+   "section": 0
+  }
+ ],
+ "classer": [
+  {
+   "titre": "Reported speech : what changes?",
+   "consigne": "Range chaque mot selon sa transformation au discours rapporté.",
+   "categories": [
+    {
+     "id": "tps",
+     "libelle": "Repère de temps"
+    },
+    {
+     "id": "lieu",
+     "libelle": "Repère de lieu"
+    },
+    {
+     "id": "pron",
+     "libelle": "Pronom"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "now",
+     "categorie": "tps",
+     "id": "e1"
+    },
+    {
+     "texte": "today",
+     "categorie": "tps",
+     "id": "e2"
+    },
+    {
+     "texte": "tomorrow",
+     "categorie": "tps",
+     "id": "e3"
+    },
+    {
+     "texte": "yesterday",
+     "categorie": "tps",
+     "id": "e4"
+    },
+    {
+     "texte": "ago",
+     "categorie": "tps",
+     "id": "e5"
+    },
+    {
+     "texte": "here",
+     "categorie": "lieu",
+     "id": "e6"
+    },
+    {
+     "texte": "this",
+     "categorie": "lieu",
+     "id": "e7"
+    },
+    {
+     "texte": "I",
+     "categorie": "pron",
+     "id": "e8"
+    },
+    {
+     "texte": "my",
+     "categorie": "pron",
+     "id": "e9"
+    },
+    {
+     "texte": "we",
+     "categorie": "pron",
+     "id": "e10"
+    }
+   ],
+   "id": "c1",
+   "section": 0
+  },
+  {
+   "titre": "Verbs of reporting",
+   "consigne": "Range chaque verbe d’introduction selon sa construction.",
+   "categories": [
+    {
+     "id": "ing",
+     "libelle": "Verbe + -ing"
+    },
+    {
+     "id": "to",
+     "libelle": "Verbe + to + base"
+    },
+    {
+     "id": "that",
+     "libelle": "Verbe + that"
+    }
+   ],
+   "elements": [
+    {
+     "texte": "suggest",
+     "categorie": "ing",
+     "id": "e1"
+    },
+    {
+     "texte": "admit",
+     "categorie": "ing",
+     "id": "e2"
+    },
+    {
+     "texte": "deny",
+     "categorie": "ing",
+     "id": "e3"
+    },
+    {
+     "texte": "promise",
+     "categorie": "to",
+     "id": "e4"
+    },
+    {
+     "texte": "offer",
+     "categorie": "to",
+     "id": "e5"
+    },
+    {
+     "texte": "refuse",
+     "categorie": "to",
+     "id": "e6"
+    },
+    {
+     "texte": "agree",
+     "categorie": "to",
+     "id": "e7"
+    },
+    {
+     "texte": "explain",
+     "categorie": "that",
+     "id": "e8"
+    },
+    {
+     "texte": "say",
+     "categorie": "that",
+     "id": "e9"
+    },
+    {
+     "texte": "announce",
+     "categorie": "that",
+     "id": "e10"
+    }
+   ],
+   "id": "c2",
+   "section": 0
+  }
+ ]
+}

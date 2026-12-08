@@ -1,0 +1,584 @@
+{
+  "id": "lng-de-courrier-entretien",
+  "titre": "Formules de courrier et d’entretien",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Sehr geehrte Damen und Herren,",
+      "verso": "Formule d’appel pour un destinataire inconnu : Mesdames, Messieurs."
+    },
+    {
+      "id": "f2",
+      "recto": "Sehr geehrter Herr Müller,",
+      "verso": "Appel formel à un homme. Femme : Sehr geehrte Frau Müller."
+    },
+    {
+      "id": "f3",
+      "recto": "Liebe Anna, / Lieber Tom,",
+      "verso": "Appel informel à un(e) ami(e) ou un proche."
+    },
+    {
+      "id": "f4",
+      "recto": "Mit freundlichen Grüßen",
+      "verso": "Formule finale formelle, équivalent de Cordialement."
+    },
+    {
+      "id": "f5",
+      "recto": "Viele Grüße / Liebe Grüße",
+      "verso": "Formule finale informelle : Amicalement."
+    },
+    {
+      "id": "f6",
+      "recto": "Ich schreibe Ihnen, weil ...",
+      "verso": "Pour présenter l’objet d’un courrier : Je vous écris parce que..."
+    },
+    {
+      "id": "f7",
+      "recto": "Ich bewerbe mich um die Stelle als ...",
+      "verso": "Je postule au poste de... Bewerbung um + accusatif."
+    },
+    {
+      "id": "f8",
+      "recto": "Anbei sende ich Ihnen meinen Lebenslauf.",
+      "verso": "Veuillez trouver ci-joint mon CV. Die Anlage : la pièce jointe."
+    },
+    {
+      "id": "f9",
+      "recto": "Ich würde mich über eine Antwort freuen.",
+      "verso": "Je serais heureux d’avoir une réponse. Formule polie avec würde."
+    },
+    {
+      "id": "f10",
+      "recto": "Könnten Sie mir bitte ... schicken ?",
+      "verso": "Pourriez-vous m’envoyer... ? Demande polie au subjonctif."
+    },
+    {
+      "id": "f11",
+      "recto": "Ich möchte mich vorstellen.",
+      "verso": "Je voudrais me présenter. Mein Name ist... / Ich heiße..."
+    },
+    {
+      "id": "f12",
+      "recto": "Was sind Ihre Stärken ?",
+      "verso": "Quels sont vos points forts ? Question classique en entretien. Schwächen : points faibles."
+    },
+    {
+      "id": "f13",
+      "recto": "Warum möchten Sie bei uns arbeiten ?",
+      "verso": "Pourquoi voulez-vous travailler chez nous ?"
+    },
+    {
+      "id": "f14",
+      "recto": "Ich habe Erfahrung in ...",
+      "verso": "J’ai de l’expérience en... Ich habe zwei Jahre Berufserfahrung."
+    },
+    {
+      "id": "f15",
+      "recto": "Vielen Dank für Ihre Mühe.",
+      "verso": "Merci pour votre peine : formule de remerciement polie."
+    },
+    {
+      "id": "f16",
+      "recto": "Entschuldigen Sie die Verspätung.",
+      "verso": "Excusez ce retard. Sich entschuldigen : s’excuser."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle formule ouvre un courrier à un destinataire inconnu ?",
+      "choix": [
+        "Liebe Freunde,",
+        "Sehr geehrte Damen und Herren,",
+        "Hallo zusammen,",
+        "Hi Leute,"
+      ],
+      "bonne": 1,
+      "indice": "Registre formel.",
+      "explication": "Formule formelle d’appel collectif.",
+      "retours": [
+        "Liebe Freunde est informel.",
+        "",
+        "Hallo zusammen est familier.",
+        "Hi Leute est très familier."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q2",
+      "question": "Quelle formule finale est formelle ?",
+      "choix": [
+        "Mit freundlichen Grüßen",
+        "Bis später, ich melde mich",
+        "Tschüss und bis bald",
+        "Ciao, bis zum nächsten Mal"
+      ],
+      "bonne": 0,
+      "indice": "Fin de lettre professionnelle.",
+      "explication": "Équivalent de Cordialement.",
+      "retours": [
+        "",
+        "Formule orale entre amis.",
+        "Tschüss est familier.",
+        "Ciao est familier."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q3",
+      "question": "Ich bewerbe mich ___ die Stelle.",
+      "choix": [
+        "für",
+        "auf",
+        "bei",
+        "um"
+      ],
+      "bonne": 3,
+      "indice": "Préposition fixe.",
+      "explication": "Sich bewerben um + accusatif.",
+      "retours": [
+        "Le verbe est sich bewerben um.",
+        "La forme standard est um.",
+        "Bei signifie chez.",
+        ""
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q4",
+      "question": "Wie sagt man poliment « Pourriez-vous m’aider ? »",
+      "choix": [
+        "Hilf mir sofort, bitte !",
+        "Kannst du mir bitte helfen ?",
+        "Könnten Sie mir bitte helfen ?",
+        "Du musst mir jetzt helfen !"
+      ],
+      "bonne": 2,
+      "indice": "Vouvoiement et politesse.",
+      "explication": "Subjonctif et Sie : très poli.",
+      "retours": [
+        "Impératif familier.",
+        "Du est le tutoiement.",
+        "",
+        "C’est un ordre, pas une demande polie."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q5",
+      "question": "Ihre ___ sind Teamarbeit und Genauigkeit.",
+      "choix": [
+        "Schwächen",
+        "Stärken",
+        "Noten",
+        "Preise"
+      ],
+      "bonne": 1,
+      "indice": "Pense à vos qualités.",
+      "explication": "Stärken : points forts.",
+      "retours": [
+        "Schwächen signifie faiblesses.",
+        "",
+        "Noten signifie notes.",
+        "Preise signifie prix."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q6",
+      "question": "Quelle phrase est correcte pour envoyer le CV ?",
+      "choix": [
+        "Anbei sende ich Ihnen meinen Lebenslauf.",
+        "Anbei sende ich Ihnen mein Lebenslauf.",
+        "Anbei sende ich Ihnen meine Lebenslauf.",
+        "Anbei sende ich Ihnen meinem Lebenslauf."
+      ],
+      "bonne": 0,
+      "indice": "Objet direct masculin.",
+      "explication": "Accusatif masculin : meinen Lebenslauf.",
+      "retours": [
+        "",
+        "Lebenslauf est masculin à l’accusatif : meinen.",
+        "Meine est une forme féminine.",
+        "Meinem est un datif."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q7",
+      "question": "Der Brief beginnt à une amie. On écrit :",
+      "choix": [
+        "Sehr geehrte Anna,",
+        "Sehr geehrter Anna,",
+        "Guten Tag Anna Herrin,",
+        "Liebe Anna,"
+      ],
+      "bonne": 3,
+      "indice": "Registre amical.",
+      "explication": "Liebe + prénom féminin.",
+      "retours": [
+        "Sehr geehrte est formel.",
+        "Cette forme est incorrecte.",
+        "Cette formule n’existe pas.",
+        ""
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q8",
+      "question": "Quelle phrase est correcte ?",
+      "choix": [
+        "Ich würde mich eine Antwort freuen.",
+        "Ich würde mich über eine Antwort freut.",
+        "Ich würde mich über eine Antwort freuen.",
+        "Ich freuen mich über eine Antwort."
+      ],
+      "bonne": 2,
+      "indice": "Infinitif final.",
+      "explication": "Würde + infinitif, sich freuen über.",
+      "retours": [
+        "Sich freuen über + accusatif.",
+        "Après würde, l’infinitif est en fin.",
+        "",
+        "Freuen va avec wir/sie."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q9",
+      "question": "Pour s’excuser d’un retard :",
+      "choix": [
+        "Entschuldigen Sie das Gehalt.",
+        "Entschuldigen Sie die Verspätung.",
+        "Entschuldigen Sie die Bewerbung.",
+        "Entschuldigen Sie den Urlaub."
+      ],
+      "bonne": 1,
+      "indice": "Pense à l’heure d’arrivée.",
+      "explication": "Die Verspätung = retard.",
+      "retours": [
+        "Gehalt est le salaire.",
+        "",
+        "Bewerbung est la candidature.",
+        "Urlaub signifie congés."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q10",
+      "question": "Quelle est la traduction de « die Anlage » dans un mail ?",
+      "choix": [
+        "la pièce jointe",
+        "l’installation",
+        "la facture",
+        "la signature"
+      ],
+      "bonne": 0,
+      "indice": "Dans une lettre.",
+      "explication": "Siehe Anlage : voir pièce jointe.",
+      "retours": [
+        "",
+        "C’est un autre sens, hors courrier.",
+        "Facture : die Rechnung.",
+        "Signature : die Unterschrift."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q11",
+      "question": "Quelle phrase est correcte pour écrire à l’entreprise ?",
+      "choix": [
+        "Er schreibt ein Brief an die Firma.",
+        "Er schreibt eine Brief an die Firma.",
+        "Er schreibt einem Brief an die Firma.",
+        "Er schreibt einen Brief an die Firma."
+      ],
+      "bonne": 3,
+      "indice": "Objet direct masculin.",
+      "explication": "Accusatif masculin : einen Brief.",
+      "retours": [
+        "Brief est masculin : einen à l’accusatif.",
+        "Eine est un féminin.",
+        "Einem est un datif.",
+        ""
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q12",
+      "question": "Wie beginnt man poliment ?",
+      "choix": [
+        "Ich will mich jetzt vorstellen.",
+        "Ich muss mich leider vorstellen.",
+        "Ich möchte mich vorstellen.",
+        "Ich soll mich kurz vorstellen."
+      ],
+      "bonne": 2,
+      "indice": "Politesse.",
+      "explication": "Möchte : forme polie.",
+      "retours": [
+        "Will est plus direct.",
+        "Muss exprime une obligation.",
+        "",
+        "Soll exprime un ordre reçu."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q13",
+      "question": "Mit Erfahrung in Verkauf : on dit :",
+      "choix": [
+        "Ich habe Erfahrung zum Verkauf.",
+        "Ich habe Erfahrung im Verkauf.",
+        "Ich habe Erfahrung für Verkauf.",
+        "Ich bin Erfahrung im Verkauf."
+      ],
+      "bonne": 1,
+      "indice": "Expérience dans un domaine.",
+      "explication": "Erfahrung in + datif : im Verkauf.",
+      "retours": [
+        "Erfahrung in + datif.",
+        "",
+        "Préposition incorrecte.",
+        "On dit : Ich habe Erfahrung."
+      ],
+      "notion": "Courrier et entretien"
+    },
+    {
+      "id": "q14",
+      "question": "Der Chef sagt : « Nehmen Sie bitte Platz. » Cela signifie :",
+      "choix": [
+        "Asseyez-vous, s’il vous plaît.",
+        "Prenez ma place.",
+        "Prenez votre temps.",
+        "Payez ici."
+      ],
+      "bonne": 0,
+      "indice": "Politesse à l’entretien.",
+      "explication": "Platz nehmen = s’asseoir.",
+      "retours": [
+        "",
+        "La tournure est une invitation à s’asseoir.",
+        "Temps se dit Zeit.",
+        "Payer se dit bezahlen."
+      ],
+      "notion": "Courrier et entretien"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "« Sehr geehrte Damen und Herren » est une formule formelle.",
+      "vrai": true,
+      "explication": "Mesdames, Messieurs."
+    },
+    {
+      "id": "v2",
+      "texte": "On termine une lettre formelle par « Tschüss ».",
+      "vrai": false,
+      "explication": "Tschüss est familier."
+    },
+    {
+      "id": "v3",
+      "texte": "Dans un courrier formel, on utilise « Sie ».",
+      "vrai": true,
+      "explication": "Vouvoiement."
+    },
+    {
+      "id": "v4",
+      "texte": "« Sich bewerben um » est suivi de l’accusatif.",
+      "vrai": true,
+      "explication": "Um + accusatif."
+    },
+    {
+      "id": "v5",
+      "texte": "« Liebe Anna » est adapté à un employeur.",
+      "vrai": false,
+      "explication": "Trop familier."
+    },
+    {
+      "id": "v6",
+      "texte": "« Die Stärken » signifie « les points faibles ».",
+      "vrai": false,
+      "explication": "Stärken : points forts."
+    },
+    {
+      "id": "v7",
+      "texte": "« Anbei » signifie « ci-joint ».",
+      "vrai": true,
+      "explication": "Anbei sende ich..."
+    },
+    {
+      "id": "v8",
+      "texte": "« Würde » + infinitif rend la phrase plus polie.",
+      "vrai": true,
+      "explication": "Ich würde mich freuen."
+    },
+    {
+      "id": "v9",
+      "texte": "On écrit « Sie » avec une minuscule en vouvoiement.",
+      "vrai": false,
+      "explication": "Sie et Ihnen prennent une majuscule."
+    },
+    {
+      "id": "v10",
+      "texte": "« Das Vorstellungsgespräch » est un entretien d’embauche.",
+      "vrai": true,
+      "explication": "Gespräch = entretien."
+    },
+    {
+      "id": "v11",
+      "texte": "« Mit freundlichen Grüßen » est une formule finale formelle.",
+      "vrai": true,
+      "explication": "Cordialement."
+    },
+    {
+      "id": "v12",
+      "texte": "« Ich will mich vorstellen » est plus poli que « Ich möchte ».",
+      "vrai": false,
+      "explication": "Möchte est plus poli."
+    },
+    {
+      "id": "v13",
+      "texte": "Pour s’excuser, on dit « Entschuldigen Sie ».",
+      "vrai": true,
+      "explication": "Vouvoiement."
+    },
+    {
+      "id": "v14",
+      "texte": "« Die Verspätung » est un congé.",
+      "vrai": false,
+      "explication": "Verspätung = retard."
+    },
+    {
+      "id": "v15",
+      "texte": "« Viele Grüße » peut conclure un courriel amical.",
+      "vrai": true,
+      "explication": "Registre moins formel."
+    },
+    {
+      "id": "v16",
+      "texte": "« Hallo » est la salutation habituelle d’une lettre de motivation.",
+      "vrai": false,
+      "explication": "On commence par Sehr geehrte..."
+    },
+    {
+      "id": "v17",
+      "texte": "On peut tutoyer le recruteur en entretien d’embauche.",
+      "vrai": false,
+      "explication": "On vouvoie : Sie."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Formel ou informel ?",
+      "consigne": "Range chaque formule selon son registre.",
+      "categories": [
+        {
+          "id": "for",
+          "libelle": "Formel"
+        },
+        {
+          "id": "inf",
+          "libelle": "Informel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Sehr geehrter Herr Müller",
+          "categorie": "for"
+        },
+        {
+          "id": "e2",
+          "texte": "Mit freundlichen Grüßen",
+          "categorie": "for"
+        },
+        {
+          "id": "e3",
+          "texte": "Könnten Sie mir bitte helfen ?",
+          "categorie": "for"
+        },
+        {
+          "id": "e4",
+          "texte": "Ich bewerbe mich um die Stelle",
+          "categorie": "for"
+        },
+        {
+          "id": "e5",
+          "texte": "Liebe Anna",
+          "categorie": "inf"
+        },
+        {
+          "id": "e6",
+          "texte": "Viele Grüße",
+          "categorie": "inf"
+        },
+        {
+          "id": "e7",
+          "texte": "Hallo zusammen",
+          "categorie": "inf"
+        },
+        {
+          "id": "e8",
+          "texte": "Bis bald",
+          "categorie": "inf"
+        }
+      ],
+      "explication": "Formel : Sie, formules complètes ; informel : prénoms, du, salutations courtes."
+    },
+    {
+      "id": "c2",
+      "titre": "Début, milieu ou fin du courrier ?",
+      "consigne": "Range chaque formule selon sa place.",
+      "categories": [
+        {
+          "id": "deb",
+          "libelle": "Appel"
+        },
+        {
+          "id": "mil",
+          "libelle": "Corps du message"
+        },
+        {
+          "id": "fin",
+          "libelle": "Formule finale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Sehr geehrte Damen und Herren",
+          "categorie": "deb"
+        },
+        {
+          "id": "e2",
+          "texte": "Liebe Anna",
+          "categorie": "deb"
+        },
+        {
+          "id": "e3",
+          "texte": "Ich schreibe Ihnen, weil ...",
+          "categorie": "mil"
+        },
+        {
+          "id": "e4",
+          "texte": "Anbei sende ich Ihnen meinen Lebenslauf",
+          "categorie": "mil"
+        },
+        {
+          "id": "e5",
+          "texte": "Mit freundlichen Grüßen",
+          "categorie": "fin"
+        },
+        {
+          "id": "e6",
+          "texte": "Viele Grüße",
+          "categorie": "fin"
+        }
+      ],
+      "explication": "Appel, corps du message, puis formule finale."
+    }
+  ]
+}

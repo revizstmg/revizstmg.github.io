@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { melanger } from '../saisie.js'
+import { Txt } from './bidi.jsx'
 import { Astuce, BarreAction, Suite, Touche, useRaccourcis } from './commun.jsx'
 
 // Reprise valable : toutes les cartes existent encore et la position est dans le paquet.
@@ -67,7 +68,7 @@ function Paquet({ cartes, depart, deja, rejouer }) {
       <button type="button" className="labo-carte" data-flash-carte onClick={retourner} aria-label={p.verso ? 'Réponse affichée. Touche pour revenir à la question.' : 'Question affichée. Touche pour retourner la carte.'}>
         <span key={`${carte.id}-${p.verso}`} className="labo-carte-face">
           <span className="labo-kicker">{p.verso ? 'Réponse' : 'Question'}</span>
-          <span className="labo-carte-texte">{p.verso ? carte.verso : carte.recto}</span>
+          <span className="labo-carte-texte"><Txt>{p.verso ? carte.verso : carte.recto}</Txt></span>
         </span>
       </button>
       <BarreAction>

@@ -1,0 +1,611 @@
+{
+ "id": "lng-es-vocab-empresa",
+ "titre": "vocabulaire de l’entreprise et du commerce",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "la empresa",
+   "verso": "l’entreprise, la société. Ej. : Es una empresa familiar."
+  },
+  {
+   "id": "f2",
+   "recto": "el proveedor",
+   "verso": "le fournisseur. Ej. : Cambiamos de proveedor para bajar los costes."
+  },
+  {
+   "id": "f3",
+   "recto": "la sede social",
+   "verso": "le siège social. Ej. : La sede social está en Madrid."
+  },
+  {
+   "id": "f4",
+   "recto": "la sucursal",
+   "verso": "la succursale, l’agence. Ej. : El banco abre una sucursal en Lyon."
+  },
+  {
+   "id": "f5",
+   "recto": "la plantilla",
+   "verso": "l’effectif, le personnel d’une entreprise. Ej. : La plantilla cuenta con 80 personas."
+  },
+  {
+   "id": "f6",
+   "recto": "el beneficio",
+   "verso": "le bénéfice (aussi : l’avantage). Ej. : La empresa obtuvo un beneficio de dos millones."
+  },
+  {
+   "id": "f7",
+   "recto": "la pérdida",
+   "verso": "la perte. Ej. : El año pasado hubo pérdidas."
+  },
+  {
+   "id": "f8",
+   "recto": "los ingresos",
+   "verso": "les revenus, les recettes. Ej. : Los ingresos suben un 5 %."
+  },
+  {
+   "id": "f9",
+   "recto": "los gastos",
+   "verso": "les dépenses, les frais. Ej. : Hay que reducir los gastos."
+  },
+  {
+   "id": "f10",
+   "recto": "la cuota de mercado",
+   "verso": "la part de marché. Ej. : Queremos ganar cuota de mercado."
+  },
+  {
+   "id": "f11",
+   "recto": "la cifra de negocios",
+   "verso": "le chiffre d’affaires. Ej. : La cifra de negocios supera los 10 millones."
+  },
+  {
+   "id": "f12",
+   "recto": "el pedido",
+   "verso": "la commande. Ej. : Hemos recibido su pedido."
+  },
+  {
+   "id": "f13",
+   "recto": "el albarán",
+   "verso": "le bon de livraison. Ej. : Firme el albarán al recibir la mercancía."
+  },
+  {
+   "id": "f14",
+   "recto": "la rebaja",
+   "verso": "la réduction, le rabais (les rebajas = les soldes). Ej. : Hacemos una rebaja del 10 %."
+  },
+  {
+   "id": "f15",
+   "recto": "la quiebra",
+   "verso": "la faillite. Ej. : La empresa está en quiebra."
+  },
+  {
+   "id": "f16",
+   "recto": "el emprendedor, la emprendedora",
+   "verso": "l’entrepreneur(se), celui qui crée une entreprise. Ej. : Una joven emprendedora lanza su startup."
+  },
+  {
+   "id": "f17",
+   "recto": "la competencia",
+   "verso": "la concurrence (aussi : la compétence). Ej. : La competencia es muy dura."
+  },
+  {
+   "id": "f18",
+   "recto": "la marca",
+   "verso": "la marque. Ej. : Es una marca muy conocida."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "¿Cómo se dice « le chiffre d’affaires » en español?",
+   "choix": [
+    "el número de negocios",
+    "la cifra de negocios",
+    "la cuenta de empresa",
+    "la cifra de plantilla"
+   ],
+   "bonne": 1,
+   "indice": "Pense à « cifra » + « negocios ».",
+   "explication": "On dit la cifra de negocios (ou la facturación).",
+   "notion": "Chiffre d’affaires",
+   "retours": [
+    "Non : « número » ne se dit pas pour le chiffre d’affaires.",
+    "",
+    "Non : « cuenta » désigne un compte, pas le chiffre d’affaires.",
+    "Non : « plantilla » désigne le personnel."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "Una empresa gana más de lo que gasta. Tiene…",
+   "choix": [
+    "pérdidas",
+    "beneficios",
+    "deudas",
+    "quiebras"
+   ],
+   "bonne": 1,
+   "indice": "Gagner plus qu’on dépense, c’est positif.",
+   "explication": "Quand les ingresos dépassent les gastos, la société a des beneficios.",
+   "notion": "Bénéfice et perte",
+   "retours": [
+    "Non : les pérdidas sont ce qu’on perd quand on dépense plus qu’on ne gagne.",
+    "",
+    "Non : les deudas sont ce qu’on doit à d’autres.",
+    "Non : una quiebra est une faillite, pas un gain."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "« La plantilla » désigne…",
+   "choix": [
+    "la liste des prix",
+    "les employés de l’entreprise",
+    "le plan de l’usine",
+    "le contrat de travail"
+   ],
+   "bonne": 1,
+   "indice": "Pense à l’effectif.",
+   "explication": "La plantilla est l’ensemble du personnel d’une entreprise.",
+   "notion": "Personnel",
+   "retours": [
+    "Non : la liste des prix se dit « la lista de precios ».",
+    "",
+    "Non : un plan se dit « el plano ».",
+    "Non : le contrat se dit « el contrato »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "¿Qué documento firma el cliente al recibir la mercancía?",
+   "choix": [
+    "la nómina",
+    "el albarán",
+    "el currículum",
+    "la plantilla"
+   ],
+   "bonne": 1,
+   "indice": "C’est le bon de livraison.",
+   "explication": "El albarán prouve que la marchandise a été livrée.",
+   "notion": "Documents commerciaux",
+   "retours": [
+    "Non : la nómina est la fiche de paie.",
+    "",
+    "Non : le currículum est le CV.",
+    "Non : la plantilla est le personnel, pas un document de livraison."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Nuestro _____ nos entrega las piezas cada lunes. »",
+   "choix": [
+    "emprendedor",
+    "competidor",
+    "accionista",
+    "proveedor"
+   ],
+   "bonne": 3,
+   "indice": "Qui fournit des pièces ?",
+   "explication": "Le proveedor est le fournisseur.",
+   "notion": "Fournisseur",
+   "retours": [
+    "Non : un emprendedor crée une entreprise, il ne livre pas des pièces.",
+    "Non : un competidor est un concurrent.",
+    "Non : un accionista détient des actions.",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "Una « sucursal » es…",
+   "choix": [
+    "un supermarché",
+    "une succession",
+    "une agence ou un établissement secondaire",
+    "un client fidèle"
+   ],
+   "bonne": 2,
+   "indice": "Attention au faux ami : le mot ressemble à « succession ».",
+   "explication": "Una sucursal dépend de la sede social (siège).",
+   "notion": "Structure de l’entreprise",
+   "retours": [
+    "Non : un supermarché se dit « supermercado ».",
+    "Non : c’est un faux ami, « sucesión » veut dire succession.",
+    "",
+    "Non : un client fidèle se dit « cliente fiel »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "¿Qué significa « estar en quiebra »?",
+   "choix": [
+    "être en vacances",
+    "être en réunion",
+    "être en promotion",
+    "être en faillite"
+   ],
+   "bonne": 3,
+   "indice": "Une entreprise qui ne peut plus payer ses dettes.",
+   "explication": "La quiebra est la faillite.",
+   "notion": "Faillite",
+   "retours": [
+    "Non : être en vacances se dit « estar de vacaciones ».",
+    "Non : réunion se dit « reunión ».",
+    "Non : promotion se dit « oferta ».",
+    ""
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "Las « rebajas » son…",
+   "choix": [
+    "les impôts",
+    "les retards",
+    "les soldes",
+    "les salaires"
+   ],
+   "bonne": 2,
+   "indice": "Période de prix réduits.",
+   "explication": "Rebajar veut dire baisser un prix.",
+   "notion": "Prix et soldes",
+   "retours": [
+    "Non : les impôts se disent « impuestos ».",
+    "Non : retard se dit « retraso ».",
+    "",
+    "Non : les salaires se disent « sueldos » ou « salarios »."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "« La cuota de mercado » mide…",
+   "choix": [
+    "la part de marché d’une entreprise",
+    "le prix d’un produit",
+    "le salaire minimum",
+    "le nombre de magasins"
+   ],
+   "bonne": 0,
+   "indice": "Pourcentage des ventes d’un secteur.",
+   "explication": "La cuota de mercado indique le poids de l’entreprise dans son secteur.",
+   "notion": "Marché",
+   "retours": [
+    "",
+    "Non : le prix se dit « el precio ».",
+    "Non : le salaire minimum est « el salario mínimo ».",
+    "Non : cela se dit « el número de tiendas »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "¿Qué verbo usamos para « embaucher »?",
+   "choix": [
+    "contratar",
+    "despedir",
+    "cobrar",
+    "vender"
+   ],
+   "bonne": 0,
+   "indice": "C’est l’inverse de despedir.",
+   "explication": "Contratar = embaucher, on signe un contrato.",
+   "notion": "Verbes de l’entreprise",
+   "retours": [
+    "",
+    "Non : despedir veut dire licencier.",
+    "Non : cobrar veut dire toucher de l’argent.",
+    "Non : vender veut dire vendre."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "Un « emprendedor » es una persona que…",
+   "choix": [
+    "crea un negocio",
+    "compra solo marcas",
+    "trabaja en una fábrica",
+    "cobra el paro"
+   ],
+   "bonne": 0,
+   "indice": "Le verbe est emprender : se lancer.",
+   "explication": "Emprender, c’est se lancer dans un projet.",
+   "notion": "Création d’entreprise",
+   "retours": [
+    "",
+    "Non : cela décrit un consommateur.",
+    "Non : c’est un obrero ou un empleado.",
+    "Non : cela décrit un chômeur."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "« La competencia » en un contexto comercial significa…",
+   "choix": [
+    "les concurrents",
+    "la compétence",
+    "le concours",
+    "la compétition sportive"
+   ],
+   "bonne": 0,
+   "indice": "Le sens commercial est le plus fréquent en cours d’économie.",
+   "explication": "« La competencia » désigne les entreprises rivales.",
+   "notion": "Concurrence",
+   "retours": [
+    "",
+    "Non : ici le sens est celui du marché ; « competencias » (au pluriel) renvoie aux compétences.",
+    "Non : concours se dit « concurso ».",
+    "Non : sport se dit « competición »."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "¿Cuál es la traducción de « une filiale » ?",
+   "choix": [
+    "una fila",
+    "un filete",
+    "una filial",
+    "una filtración"
+   ],
+   "bonne": 2,
+   "indice": "Le mot ressemble au français.",
+   "explication": "Une filial est une société contrôlée par une autre.",
+   "notion": "Structure de l’entreprise",
+   "retours": [
+    "Non : una fila est une file ou un rang.",
+    "Non : un filete est un filet de viande ou de poisson.",
+    "",
+    "Non : cela désigne une fuite ou un filtrage."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "Ante una crisis, la empresa decide « reducir los gastos ». Eso significa…",
+   "choix": [
+    "gagner plus",
+    "embaucher plus",
+    "vendre plus cher",
+    "dépenser moins"
+   ],
+   "bonne": 3,
+   "indice": "Los gastos = les dépenses.",
+   "explication": "Reducir = diminuer ; los gastos = les dépenses.",
+   "notion": "Gastos",
+   "retours": [
+    "Non : gagner plus se dit « aumentar los ingresos ».",
+    "Non : embaucher se dit « contratar ».",
+    "Non : cela se dit « subir los precios ».",
+    ""
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« El proveedor » es la persona que compra los productos al final de la cadena.",
+   "vrai": false,
+   "explication": "Non : le proveedor fournit les produits à l’entreprise (c’est le fournisseur)."
+  },
+  {
+   "id": "v2",
+   "texte": "« La sede social » es el lugar principal de una empresa.",
+   "vrai": true,
+   "explication": "Oui : c’est le siège social."
+  },
+  {
+   "id": "v3",
+   "texte": "« Los ingresos » son el dinero que entra en la empresa.",
+   "vrai": true,
+   "explication": "Oui : ingresos = recettes, revenus."
+  },
+  {
+   "id": "v4",
+   "texte": "« La quiebra » significa que la empresa ha hecho un gran beneficio.",
+   "vrai": false,
+   "explication": "Non : quiebra = faillite, donc le contraire d’un gros bénéfice."
+  },
+  {
+   "id": "v5",
+   "texte": "« La plantilla » es el conjunto de empleados de una empresa.",
+   "vrai": true,
+   "explication": "Oui : c’est l’effectif."
+  },
+  {
+   "id": "v6",
+   "texte": "« Una filial » es una sociedad que depende de otra empresa.",
+   "vrai": true,
+   "explication": "Oui : c’est une société contrôlée par une autre."
+  },
+  {
+   "id": "v7",
+   "texte": "« El albarán » es el documento que se paga a fin de mes.",
+   "vrai": false,
+   "explication": "Non : l’albarán est le bon de livraison ; ce qu’on règle est la factura."
+  },
+  {
+   "id": "v8",
+   "texte": "« Las rebajas » se hacen cuando los precios suben mucho.",
+   "vrai": false,
+   "explication": "Non : les rebajas sont des baisses de prix (les soldes)."
+  },
+  {
+   "id": "v9",
+   "texte": "« La cuota de mercado » es el porcentaje de ventas que tiene una empresa en su sector.",
+   "vrai": true,
+   "explication": "Oui : c’est la part de marché."
+  },
+  {
+   "id": "v10",
+   "texte": "« Contratar » significa despedir a un trabajador.",
+   "vrai": false,
+   "explication": "Non : contratar = embaucher ; despedir = licencier."
+  },
+  {
+   "id": "v11",
+   "texte": "« La cifra de negocios » es el total de las ventas de una empresa.",
+   "vrai": true,
+   "explication": "Oui : c’est le chiffre d’affaires."
+  },
+  {
+   "id": "v12",
+   "texte": "« Una sucursal » es el lugar donde se firma una sucesión.",
+   "vrai": false,
+   "explication": "Non : faux ami ; una sucursal est une agence ou succursale."
+  },
+  {
+   "id": "v13",
+   "texte": "« Los gastos » son el dinero que entra en la empresa.",
+   "vrai": false,
+   "explication": "Non : los gastos sont les dépenses, l’argent qui sort."
+  },
+  {
+   "id": "v14",
+   "texte": "« La competencia » son las empresas que venden lo mismo que tú.",
+   "vrai": true,
+   "explication": "Oui : au sens commercial, ce sont les concurrents."
+  },
+  {
+   "id": "v15",
+   "texte": "« El pedido » es la compra que hace una empresa a su proveedor o un cliente a una empresa.",
+   "vrai": true,
+   "explication": "Oui : pedido = commande."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Entrées ou sorties d’argent ?",
+   "consigne": "Range chaque mot : l’argent entre ou sort de l’entreprise ?",
+   "categories": [
+    {
+     "id": "entra",
+     "libelle": "Entrées"
+    },
+    {
+     "id": "sale",
+     "libelle": "Sorties"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "los ingresos",
+     "categorie": "entra"
+    },
+    {
+     "id": "e2",
+     "texte": "las ventas",
+     "categorie": "entra"
+    },
+    {
+     "id": "e3",
+     "texte": "los beneficios",
+     "categorie": "entra"
+    },
+    {
+     "id": "e4",
+     "texte": "los intereses cobrados",
+     "categorie": "entra"
+    },
+    {
+     "id": "e5",
+     "texte": "los gastos",
+     "categorie": "sale"
+    },
+    {
+     "id": "e6",
+     "texte": "los sueldos",
+     "categorie": "sale"
+    },
+    {
+     "id": "e7",
+     "texte": "los alquileres",
+     "categorie": "sale"
+    },
+    {
+     "id": "e8",
+     "texte": "las deudas pagadas",
+     "categorie": "sale"
+    }
+   ],
+   "explication": "Ingresos et ventas augmentent la trésorerie ; gastos, sueldos, alquileres la diminuent."
+  },
+  {
+   "id": "c2",
+   "titre": "Qui est qui ?",
+   "consigne": "Associe chaque mot à la bonne personne ou structure.",
+   "categories": [
+    {
+     "id": "pers",
+     "libelle": "Personnes"
+    },
+    {
+     "id": "lugar",
+     "libelle": "Lieux ou structures"
+    },
+    {
+     "id": "doc",
+     "libelle": "Documents"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "el proveedor",
+     "categorie": "pers"
+    },
+    {
+     "id": "e2",
+     "texte": "el emprendedor",
+     "categorie": "pers"
+    },
+    {
+     "id": "e3",
+     "texte": "el cliente",
+     "categorie": "pers"
+    },
+    {
+     "id": "e4",
+     "texte": "la sede social",
+     "categorie": "lugar"
+    },
+    {
+     "id": "e5",
+     "texte": "la sucursal",
+     "categorie": "lugar"
+    },
+    {
+     "id": "e6",
+     "texte": "la filial",
+     "categorie": "lugar"
+    },
+    {
+     "id": "e7",
+     "texte": "el albarán",
+     "categorie": "doc"
+    },
+    {
+     "id": "e8",
+     "texte": "la factura",
+     "categorie": "doc"
+    },
+    {
+     "id": "e9",
+     "texte": "el pedido",
+     "categorie": "doc"
+    }
+   ],
+   "explication": "Les personnes agissent, les lieux accueillent l’activité, les documents prouvent les opérations."
+  }
+ ]
+}

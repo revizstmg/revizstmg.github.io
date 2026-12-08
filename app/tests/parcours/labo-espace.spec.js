@@ -214,3 +214,25 @@ test('Premium : l’élève cherche un chapitre dans le Labo et l’ouvre (clavi
   await expect(page).toHaveURL(/#\/labo\//)
   expect(erreurs).toEqual([])
 })
+
+test('Langues : plusieurs Labos d’exercices par langue, ouverture d’un Labo anglais et d’un Labo arabe (RTL, axe, 360 px)', async ({ page }) => {
+  const erreurs = await preparer(page)
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto('./#/labo/m/langues'); await attendreAccueil(page)
+  const lignes = page.locator('[data-labo-ligne]')
+  await expect(lignes.first()).toBeVisible()
+  expect(await lignes.count()).toBeGreaterThan(40)
+  expect(await page.locator('[data-labo-ligne="lng-en-lecture"]').count()).toBe(1)
+  expect(await page.locator('[data-labo-ligne^="lng-en-"]').count()).toBeGreaterThan(10)
+  expect(await page.locator('[data-labo-ligne^="lng-ar-"]').count()).toBeGreaterThan(10)
+  for (const id of ['lng-en-business', 'lng-ar-travail']) {
+    await page.goto(`./#/labo/${id}/qcm`); await attendreAccueil(page)
+    await expect(page.locator('[data-no-translate]').first()).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
+    const axe = await new AxeBuilder({ page }).analyze()
+    expect(axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([])
+    if (id.includes('-ar-')) await page.getByRole('button', { name: /^Toutes/ }).click()
+    if (id.includes('-ar-')) expect(await page.locator('[dir="rtl"][lang="ar"]').count()).toBeGreaterThan(0)
+  }
+  expect(erreurs).toEqual([])
+})

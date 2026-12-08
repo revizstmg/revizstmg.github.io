@@ -23,15 +23,17 @@ export function validerLabo(entree, donnees, { theme, generateurs = {} } = {}) {
 
   // Entrée du registre
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e || '')) pb.push(`${e} : identifiant invalide (minuscules, chiffres, tirets)`)
-  for (const k of ['titre', 'emoji', 'resume', 'matiere', 'theme', 'chapitre']) if (!texte(entree[k])) pb.push(`${e} : « ${k} » manquant`)
+  // Une langue sans thème de compréhension (l’allemand) n’a ni thème, ni sections, ni cours à valider.
+  const sansTheme = entree.matiere === 'langues' && !entree.theme
+  for (const k of ['titre', 'emoji', 'resume', 'matiere', ...(sansTheme ? [] : ['theme']), 'chapitre']) if (!texte(entree[k])) pb.push(`${e} : « ${k} » manquant`)
   if (typeof entree.donnees !== 'function' && !donnees) pb.push(`${e} : « donnees » manquant`)
-  if (!theme) pb.push(`${e} : thème ${entree.theme} introuvable`)
+  if (sansTheme) { /* rien à rattacher */ } else if (!theme) pb.push(`${e} : thème ${entree.theme} introuvable`)
   else if (theme.subjectId !== entree.matiere) pb.push(`${e} : le thème ${entree.theme} est dans la matière ${theme.subjectId}, pas ${entree.matiere}`)
-  if (!Array.isArray(entree.sections) || !entree.sections.length || !entree.sections.every(sec)) pb.push(`${e} : « sections » doit lister des numéros de sections existantes du thème`)
-  if (new Set(entree.sections).size !== entree.sections?.length) pb.push(`${e} : section répétée`)
+  if (!sansTheme && (!Array.isArray(entree.sections) || !entree.sections.length || !entree.sections.every(sec))) pb.push(`${e} : « sections » doit lister des numéros de sections existantes du thème`)
+  if (!sansTheme && new Set(entree.sections).size !== entree.sections?.length) pb.push(`${e} : section répétée`)
   const prog = CHAPITRES_PROGRAMME[entree.theme]
-  if (prog && !entree.sections.every((s) => prog.some((g) => g.titre === entree.chapitre && g.sections.includes(s)))) pb.push(`${e} : « chapitre » doit être le titre du chapitre du programme qui contient toutes les sections`)
-  if (!Array.isArray(entree.cours) || !entree.cours.length || !entree.cours.every((c) => texte(c.libelle) && sec(c.idx))) pb.push(`${e} : « cours » doit lister { libelle, idx } avec idx = section existante`)
+  if (!sansTheme && prog && !entree.sections.every((s) => prog.some((g) => g.titre === entree.chapitre && g.sections.includes(s)))) pb.push(`${e} : « chapitre » doit être le titre du chapitre du programme qui contient toutes les sections`)
+  if (!sansTheme && (!Array.isArray(entree.cours) || !entree.cours.length || !entree.cours.every((c) => texte(c.libelle) && sec(c.idx)))) pb.push(`${e} : « cours » doit lister { libelle, idx } avec idx = section existante`)
   const mods = entree.modules || []
   if (!mods.length || mods.some((m) => !MODULES.includes(m)) || new Set(mods).size !== mods.length) pb.push(`${e} : « modules » invalide (${mods.join(', ')}) ; valeurs permises : ${MODULES.join(', ')}`)
   if ((mods.includes('escalier') || mods.includes('calcul')) && !generateurs[entree.generateur]) pb.push(`${e} : les modules escalier et calcul demandent un générateur existant`)

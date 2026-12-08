@@ -1,0 +1,612 @@
+{
+  "id": "lng-de-pronoms",
+  "titre": "Les pronoms",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Pronoms personnels : nominatif",
+      "verso": "ich, du, er, sie, es, wir, ihr, sie, Sie (vouvoiement)."
+    },
+    {
+      "id": "f2",
+      "recto": "Pronoms personnels : accusatif",
+      "verso": "mich, dich, ihn, sie, es, uns, euch, sie, Sie. Ex. : Ich sehe ihn."
+    },
+    {
+      "id": "f3",
+      "recto": "Pronoms personnels : datif",
+      "verso": "mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen. Ex. : Ich helfe ihm."
+    },
+    {
+      "id": "f4",
+      "recto": "Le vouvoiement : Sie",
+      "verso": "Sie et Ihnen s’écrivent toujours avec une majuscule : Können Sie mir helfen ?"
+    },
+    {
+      "id": "f5",
+      "recto": "Pronoms possessifs",
+      "verso": "mein, dein, sein (er et es), ihr (sie), unser, euer, ihr (pluriel), Ihr (politesse). Ils se déclinent comme ein."
+    },
+    {
+      "id": "f6",
+      "recto": "sein ou ihr ?",
+      "verso": "Il dépend du possesseur : Peter und sein Bruder ; Anna und ihr Bruder."
+    },
+    {
+      "id": "f7",
+      "recto": "Le possessif décliné",
+      "verso": "Accusatif masculin : meinen Bruder, deinen Chef. Datif : mit meinem Chef. Féminin : meine Schwester."
+    },
+    {
+      "id": "f8",
+      "recto": "Verbes réfléchis : pronoms",
+      "verso": "mich, dich, sich, uns, euch, sich. Ex. : Ich freue mich. Er wäscht sich."
+    },
+    {
+      "id": "f9",
+      "recto": "Verbes réfléchis courants",
+      "verso": "sich freuen, sich interessieren, sich treffen, sich erinnern an, sich vorstellen, sich bewerben um."
+    },
+    {
+      "id": "f10",
+      "recto": "Pronom relatif : formes",
+      "verso": "Masculin der, den, dem, dessen ; féminin die, die, der, deren ; neutre das, das, dem, dessen ; pluriel die, die, denen, deren."
+    },
+    {
+      "id": "f11",
+      "recto": "Genre et nombre du relatif",
+      "verso": "Le genre et le nombre viennent de l’antécédent ; le cas vient de la fonction dans la relative : Der Mann, den ich sehe."
+    },
+    {
+      "id": "f12",
+      "recto": "Le verbe de la relative est en fin",
+      "verso": "Das ist der Kollege, der in Berlin arbeitet."
+    },
+    {
+      "id": "f13",
+      "recto": "Ordre des pronoms compléments",
+      "verso": "Si l’objet direct est un pronom, il précède le datif : Ich gebe es dem Chef. Les deux pronoms : Ich gebe es ihm."
+    },
+    {
+      "id": "f14",
+      "recto": "Pronoms interrogatifs",
+      "verso": "Wer ? (nom.), wen ? (acc.), wem ? (dat.), wessen ? (gén.), was ?"
+    },
+    {
+      "id": "f15",
+      "recto": "Le pronom indéfini man",
+      "verso": "Man = on, quelqu’un. Man spricht hier Deutsch."
+    },
+    {
+      "id": "f16",
+      "recto": "Le pronom es",
+      "verso": "Sujet impersonnel : Es regnet. Es gibt (il y a) + accusatif : Es gibt einen Bahnhof."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Ich sehe ___ jeden Tag. (er)",
+      "choix": [
+        "er",
+        "ihn",
+        "ihm",
+        "sein"
+      ],
+      "bonne": 1,
+      "indice": "Objet direct.",
+      "explication": "Sehen + accusatif : ihn.",
+      "retours": [
+        "Er est le nominatif, ici il faut l’accusatif.",
+        "",
+        "Ihm est le datif.",
+        "Sein est un possessif ou un verbe."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q2",
+      "question": "Ich helfe ___. (sie, féminin)",
+      "choix": [
+        "ihr",
+        "sie",
+        "ihnen",
+        "ihm"
+      ],
+      "bonne": 0,
+      "indice": "Datif féminin.",
+      "explication": "Helfen + datif féminin : ihr.",
+      "retours": [
+        "",
+        "Sie est un accusatif, helfen veut le datif.",
+        "Ihnen est le datif pluriel.",
+        "Ihm est le datif masculin ou neutre."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q3",
+      "question": "Das ist ___ Auto. (de Peter)",
+      "choix": [
+        "ihr",
+        "mein",
+        "dein",
+        "sein"
+      ],
+      "bonne": 3,
+      "indice": "Possesseur masculin.",
+      "explication": "Peter : sein Auto.",
+      "retours": [
+        "Ihr est le possessif de sie ou du pluriel.",
+        "Mein est le possessif de ich.",
+        "Dein est le possessif de du.",
+        ""
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q4",
+      "question": "Anna und ___ Mutter wohnen in Wien.",
+      "choix": [
+        "seine",
+        "meine",
+        "ihre",
+        "unsere"
+      ],
+      "bonne": 2,
+      "indice": "Possesseur féminin.",
+      "explication": "Le possesseur féminin donne ihr.",
+      "retours": [
+        "Anna est une femme : ihre.",
+        "Meine est le possessif de ich.",
+        "",
+        "Unsere est le possessif de wir."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q5",
+      "question": "Ich freue ___ auf den Urlaub.",
+      "choix": [
+        "mir",
+        "mich",
+        "sich",
+        "dich"
+      ],
+      "bonne": 1,
+      "indice": "Réfléchi avec ich.",
+      "explication": "Sich freuen : ich freue mich.",
+      "retours": [
+        "Mir est un datif, ici il faut l’accusatif.",
+        "",
+        "Sich va avec er/sie/es.",
+        "Dich va avec du."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q6",
+      "question": "Er wäscht ___ die Hände.",
+      "choix": [
+        "sich",
+        "ihn",
+        "ihm",
+        "ihr"
+      ],
+      "bonne": 0,
+      "indice": "Réfléchi de la 3e personne.",
+      "explication": "Sich waschen : réfléchi de la 3e personne.",
+      "retours": [
+        "",
+        "Ihn ne renvoie pas au sujet lui-même.",
+        "Ihm ne renvoie pas au sujet.",
+        "Ihr n’est pas réfléchi."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q7",
+      "question": "Der Mann, ___ dort steht, ist mein Chef.",
+      "choix": [
+        "den",
+        "dem",
+        "dessen",
+        "der"
+      ],
+      "bonne": 3,
+      "indice": "Le pronom est le sujet du verbe steht.",
+      "explication": "Sujet de la relative, antécédent masculin : der.",
+      "retours": [
+        "Den serait l’objet direct, ici c’est le sujet.",
+        "Dem serait un datif.",
+        "Dessen est un génitif.",
+        ""
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q8",
+      "question": "Das ist die Kollegin, ___ ich helfe.",
+      "choix": [
+        "die",
+        "den",
+        "der",
+        "dessen"
+      ],
+      "bonne": 2,
+      "indice": "Datif féminin.",
+      "explication": "Helfen + datif féminin : der.",
+      "retours": [
+        "Helfen exige le datif, die est un accusatif.",
+        "Den ne s’accorde pas avec un féminin.",
+        "",
+        "Dessen est un génitif masculin."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q9",
+      "question": "Quelle phrase est correcte ?",
+      "choix": [
+        "Ich gebe dem Chef es.",
+        "Ich gebe es dem Chef.",
+        "Ich gebe ihm es.",
+        "Ich es gebe dem Chef."
+      ],
+      "bonne": 1,
+      "indice": "Pronom d’abord.",
+      "explication": "Pronom accusatif avant le datif nom.",
+      "retours": [
+        "Le pronom accusatif précède le datif.",
+        "",
+        "Le pronom accusatif précède le datif.",
+        "Le verbe doit être en 2e position."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q10",
+      "question": "Wem gehört das Buch ?",
+      "choix": [
+        "Es gehört mir.",
+        "Es gehört mich.",
+        "Es gehört ich.",
+        "Es gehört meinen."
+      ],
+      "bonne": 0,
+      "indice": "Gehören demande le datif.",
+      "explication": "Gehören + datif : mir.",
+      "retours": [
+        "",
+        "Gehören veut le datif : mir.",
+        "Ich est un nominatif.",
+        "Meinen n’est pas une forme correcte ici."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q11",
+      "question": "Quelle question est correcte ?",
+      "choix": [
+        "Gibt es hier ein Bahnhof ?",
+        "Gibt es hier einem Bahnhof ?",
+        "Gibt es hier eine Bahnhof ?",
+        "Gibt es hier einen Bahnhof ?"
+      ],
+      "bonne": 3,
+      "indice": "Il y a un objet masculin.",
+      "explication": "Es gibt + accusatif : einen Bahnhof.",
+      "retours": [
+        "Es gibt est suivi de l’accusatif : einen Bahnhof.",
+        "Einem est un datif, il faut l’accusatif.",
+        "Bahnhof est masculin : einen.",
+        ""
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q12",
+      "question": "Les pronoms relatifs : « Das Mädchen, ___ ich helfe » :",
+      "choix": [
+        "das",
+        "der",
+        "dem",
+        "denen"
+      ],
+      "bonne": 2,
+      "indice": "Le cas du verbe helfen, neutre.",
+      "explication": "Das Mädchen est neutre ; helfen veut le datif : dem.",
+      "retours": [
+        "Das est un nominatif ou accusatif.",
+        "Der est un féminin.",
+        "",
+        "Denen est un datif pluriel."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q13",
+      "question": "Wie sagt man « On parle allemand ici » ?",
+      "choix": [
+        "Es spricht hier Deutsch.",
+        "Man spricht hier Deutsch.",
+        "Er spricht hier Deutsch.",
+        "Ihr sprechen hier Deutsch."
+      ],
+      "bonne": 1,
+      "indice": "Pronom indéfini.",
+      "explication": "Man signifie on : pronom indéfini.",
+      "retours": [
+        "Es n’a pas le sens de on.",
+        "",
+        "Er désigne une personne précise.",
+        "Ihr ne se conjugue pas ainsi."
+      ],
+      "notion": "Les pronoms"
+    },
+    {
+      "id": "q14",
+      "question": "Wir treffen ___ morgen am Bahnhof.",
+      "choix": [
+        "uns",
+        "wir",
+        "euch",
+        "sich"
+      ],
+      "bonne": 0,
+      "indice": "Réfléchi avec wir.",
+      "explication": "Sich treffen : wir treffen uns.",
+      "retours": [
+        "",
+        "Wir est le nominatif.",
+        "Euch va avec ihr.",
+        "Sich va avec er/sie/es/sie."
+      ],
+      "notion": "Les pronoms"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "« Ihn » est l’accusatif de « er ».",
+      "vrai": true,
+      "explication": "Ich sehe ihn."
+    },
+    {
+      "id": "v2",
+      "texte": "« Ihm » est l’accusatif de « er ».",
+      "vrai": false,
+      "explication": "Ihm est le datif."
+    },
+    {
+      "id": "v3",
+      "texte": "« Sie » (vouvoiement) s’écrit avec une majuscule.",
+      "vrai": true,
+      "explication": "Können Sie mir helfen ?"
+    },
+    {
+      "id": "v4",
+      "texte": "« Sein » est le possessif d’un possesseur féminin.",
+      "vrai": false,
+      "explication": "Possesseur féminin : ihr."
+    },
+    {
+      "id": "v5",
+      "texte": "Le possessif se décline comme « ein ».",
+      "vrai": true,
+      "explication": "Mein, meine, mein."
+    },
+    {
+      "id": "v6",
+      "texte": "Dans une relative, le verbe est en 2e position.",
+      "vrai": false,
+      "explication": "Il est en fin."
+    },
+    {
+      "id": "v7",
+      "texte": "Le cas du pronom relatif dépend de sa fonction dans la relative.",
+      "vrai": true,
+      "explication": "Der Mann, den ich sehe : accusatif."
+    },
+    {
+      "id": "v8",
+      "texte": "On dit « Ich freue mir ».",
+      "vrai": false,
+      "explication": "On dit : Ich freue mich."
+    },
+    {
+      "id": "v9",
+      "texte": "« Wem » est l’interrogatif du datif.",
+      "vrai": true,
+      "explication": "Wem gehört das ?"
+    },
+    {
+      "id": "v10",
+      "texte": "Le pronom accusatif précède le complément au datif.",
+      "vrai": true,
+      "explication": "Ich gebe es dem Chef."
+    },
+    {
+      "id": "v11",
+      "texte": "« Man » signifie « homme ».",
+      "vrai": false,
+      "explication": "Man signifie on."
+    },
+    {
+      "id": "v12",
+      "texte": "« Es gibt » est suivi de l’accusatif.",
+      "vrai": true,
+      "explication": "Es gibt einen Bahnhof."
+    },
+    {
+      "id": "v13",
+      "texte": "« Uns » est à la fois accusatif et datif de wir.",
+      "vrai": true,
+      "explication": "Il a une seule forme."
+    },
+    {
+      "id": "v14",
+      "texte": "« Dich » est le datif de « du ».",
+      "vrai": false,
+      "explication": "Dich est l’accusatif ; datif : dir."
+    },
+    {
+      "id": "v15",
+      "texte": "« Ihnen » est le datif de « sie » (pluriel) ou « Sie ».",
+      "vrai": true,
+      "explication": "Ich helfe ihnen / Ihnen."
+    },
+    {
+      "id": "v16",
+      "texte": "Les pronoms réfléchis à la 3e personne sont « ihn ».",
+      "vrai": false,
+      "explication": "Ils sont sich."
+    },
+    {
+      "id": "v17",
+      "texte": "« Mich » est le datif de « ich ».",
+      "vrai": false,
+      "explication": "Mich est l’accusatif ; datif : mir."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Nominatif, accusatif ou datif ?",
+      "consigne": "Range chaque pronom personnel selon son cas.",
+      "categories": [
+        {
+          "id": "nom",
+          "libelle": "Nominatif"
+        },
+        {
+          "id": "akk",
+          "libelle": "Accusatif"
+        },
+        {
+          "id": "dat",
+          "libelle": "Datif"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "ich",
+          "categorie": "nom"
+        },
+        {
+          "id": "e2",
+          "texte": "er",
+          "categorie": "nom"
+        },
+        {
+          "id": "e3",
+          "texte": "wir",
+          "categorie": "nom"
+        },
+        {
+          "id": "e4",
+          "texte": "mich",
+          "categorie": "akk"
+        },
+        {
+          "id": "e5",
+          "texte": "ihn",
+          "categorie": "akk"
+        },
+        {
+          "id": "e6",
+          "texte": "dich",
+          "categorie": "akk"
+        },
+        {
+          "id": "e7",
+          "texte": "mir",
+          "categorie": "dat"
+        },
+        {
+          "id": "e8",
+          "texte": "ihm",
+          "categorie": "dat"
+        },
+        {
+          "id": "e9",
+          "texte": "dir",
+          "categorie": "dat"
+        },
+        {
+          "id": "e10",
+          "texte": "ihnen",
+          "categorie": "dat"
+        }
+      ],
+      "explication": "Ich/mich/mir ; er/ihn/ihm ; du/dich/dir."
+    },
+    {
+      "id": "c2",
+      "titre": "Possessif : quel possesseur ?",
+      "consigne": "Range chaque possessif selon la personne qu’il représente.",
+      "categories": [
+        {
+          "id": "moi",
+          "libelle": "ich / mein"
+        },
+        {
+          "id": "toi",
+          "libelle": "du / dein"
+        },
+        {
+          "id": "lui",
+          "libelle": "er ou es / sein"
+        },
+        {
+          "id": "elle",
+          "libelle": "sie / ihr"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "mein Buch",
+          "categorie": "moi"
+        },
+        {
+          "id": "e2",
+          "texte": "meine Tasche",
+          "categorie": "moi"
+        },
+        {
+          "id": "e3",
+          "texte": "dein Auto",
+          "categorie": "toi"
+        },
+        {
+          "id": "e4",
+          "texte": "deine Wohnung",
+          "categorie": "toi"
+        },
+        {
+          "id": "e5",
+          "texte": "sein Bruder",
+          "categorie": "lui"
+        },
+        {
+          "id": "e6",
+          "texte": "seine Schwester",
+          "categorie": "lui"
+        },
+        {
+          "id": "e7",
+          "texte": "ihr Bruder (Anna)",
+          "categorie": "elle"
+        },
+        {
+          "id": "e8",
+          "texte": "ihre Mutter (Anna)",
+          "categorie": "elle"
+        }
+      ],
+      "explication": "Le possesseur donne le radical, le nom possédé donne la terminaison."
+    }
+  ]
+}

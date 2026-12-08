@@ -1,0 +1,691 @@
+{
+ "id": "lng-it-presente",
+ "titre": "le présent, les verbes irréguliers et réfléchis en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "essere",
+   "verso": "sono, sei, è, siamo, siete, sono",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "avere",
+   "verso": "ho, hai, ha, abbiamo, avete, hanno",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "andare",
+   "verso": "vado, vai, va, andiamo, andate, vanno",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "fare",
+   "verso": "faccio, fai, fa, facciamo, fate, fanno",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "venire",
+   "verso": "vengo, vieni, viene, veniamo, venite, vengono",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "potere",
+   "verso": "posso, puoi, può, possiamo, potete, possono",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "volere",
+   "verso": "voglio, vuoi, vuole, vogliamo, volete, vogliono",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "dovere",
+   "verso": "devo, devi, deve, dobbiamo, dovete, devono",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "dire",
+   "verso": "dico, dici, dice, diciamo, dite, dicono",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "uscire",
+   "verso": "esco, esci, esce, usciamo, uscite, escono",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "sapere",
+   "verso": "so, sai, sa, sappiamo, sapete, sanno",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "Verbes en -are (parlare)",
+   "verso": "parlo, parli, parla, parliamo, parlate, parlano",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Verbes en -ire avec -isc- (capire)",
+   "verso": "capisco, capisci, capisce, capiamo, capite, capiscono",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "alzarsi (verbe réfléchi)",
+   "verso": "mi alzo, ti alzi, si alza, ci alziamo, vi alzate, si alzano",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "chiamarsi",
+   "verso": "mi chiamo, ti chiami, si chiama, ci chiamiamo, vi chiamate, si chiamano",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Les verbes en -care / -gare",
+   "verso": "cercare → cerchi, cerchiamo ; pagare → paghi, paghiamo (on garde le son dur)",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "stare + gerundio",
+   "verso": "sto mangiando = je suis en train de manger",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Le pronom sujet",
+   "verso": "souvent omis : parlo italiano (la terminaison suffit)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Noi ___ al cinema stasera. » (andare)",
+   "choix": [
+    "andate",
+    "vanno",
+    "andano",
+    "andiamo"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : andate est la forme de voi.",
+    "Non : vanno est la forme de loro.",
+    "Non : cette forme n’existe pas.",
+    ""
+   ],
+   "indice": "Repère le sujet : noi.",
+   "explication": "Andare : noi andiamo.",
+   "notion": "Présent",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "Completa : « Io ___ italiano. » (parlare)",
+   "choix": [
+    "parli",
+    "parla",
+    "parlo",
+    "parlano"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : parli est la forme de tu.",
+    "Non : parla est la forme de lui/lei.",
+    "",
+    "Non : parlano est la forme de loro."
+   ],
+   "indice": "Repère le sujet : io.",
+   "explication": "Parlare : io parlo.",
+   "notion": "Présent",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « Che cosa ___ tu stasera ? » (fare)",
+   "choix": [
+    "fate",
+    "fai",
+    "faccio",
+    "fa"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : fate est la forme de voi.",
+    "",
+    "Non : faccio est la forme de io.",
+    "Non : fa est la forme de lui/lei."
+   ],
+   "indice": "Repère le sujet : tu.",
+   "explication": "Fare : tu fai.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "Completa : « Loro ___ molto stanchi. » (essere)",
+   "choix": [
+    "siete",
+    "sono",
+    "è",
+    "siamo"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : siete est la forme de voi.",
+    "",
+    "Non : è est la forme de lui/lei.",
+    "Non : siamo est la forme de noi."
+   ],
+   "indice": "Repère le sujet : loro.",
+   "explication": "Essere : loro sono.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Voi ___ fame ? » (avere)",
+   "choix": [
+    "avete",
+    "abbiamo",
+    "hanno",
+    "hai"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : abbiamo est la forme de noi.",
+    "Non : hanno est la forme de loro.",
+    "Non : hai est la forme de tu."
+   ],
+   "indice": "Repère le sujet : voi.",
+   "explication": "Avere : voi avete.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "Completa : « Lui non ___ venire. » (potere)",
+   "choix": [
+    "posso",
+    "puoi",
+    "possono",
+    "può"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : posso est la forme de io.",
+    "Non : puoi est la forme de tu.",
+    "Non : possono est la forme de loro.",
+    ""
+   ],
+   "indice": "Repère le sujet : lui.",
+   "explication": "Potere : lui può.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Completa : « Io ___ una birra. » (volere)",
+   "choix": [
+    "vuoi",
+    "vuole",
+    "voglio",
+    "volete"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : vuoi est la forme de tu.",
+    "Non : vuole est la forme de lui/lei.",
+    "",
+    "Non : volete est la forme de voi."
+   ],
+   "indice": "Repère le sujet : io.",
+   "explication": "Volere : io voglio.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "Completa : « Marco ___ a casa alle sei. » (uscire)",
+   "choix": [
+    "usciamo",
+    "uscite",
+    "esce",
+    "uscisce"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : usciamo est la forme de noi.",
+    "Non : uscite est la forme de voi.",
+    "",
+    "Non : cette forme n’existe pas."
+   ],
+   "indice": "Le radical change en esc- à certaines personnes.",
+   "explication": "Uscire : lui esce, ma noi usciamo.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "Completa : « Tu ___ la lezione ? » (capire)",
+   "choix": [
+    "capi",
+    "capisci",
+    "capite",
+    "capiamo"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : il manque le groupe -isc-.",
+    "",
+    "Non : capite est la forme de voi.",
+    "Non : capiamo est la forme de noi."
+   ],
+   "indice": "Verbe en -ire qui prend -isc- aux personnes du singulier.",
+   "explication": "Capire : tu capisci.",
+   "notion": "Présent",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "Quale frase è corretta ?",
+   "choix": [
+    "Mi alzo alle sette.",
+    "Io alzo alle sette.",
+    "Mi alzi alle sette.",
+    "Si alzo alle sette."
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : alzarsi est réfléchi, il faut mi.",
+    "Non : alzi est la forme de tu.",
+    "Non : si ne va pas avec alzo."
+   ],
+   "indice": "Pense à : je me lève.",
+   "explication": "Verbe réfléchi : mi + 1re personne.",
+   "notion": "Réfléchis",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "Come si dice « Elle s’appelle Giulia » ?",
+   "choix": [
+    "Ci chiamiamo Giulia.",
+    "Mi chiama Giulia.",
+    "Ti chiami Giulia.",
+    "Si chiama Giulia."
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : c’est la forme de noi.",
+    "Non : mi signifie moi.",
+    "Non : c’est tu.",
+    ""
+   ],
+   "indice": "Le sujet est lei, pense au pronom réfléchi.",
+   "explication": "Chiamarsi : lei si chiama.",
+   "notion": "Réfléchis",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « Noi ___ alle otto. » (svegliarsi)",
+   "choix": [
+    "ti svegli",
+    "si svegliano",
+    "mi sveglio",
+    "ci svegliamo"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : c’est tu.",
+    "Non : c’est loro.",
+    "Non : c’est io.",
+    ""
+   ],
+   "indice": "Sujet noi : ci.",
+   "explication": "Svegliarsi : noi ci svegliamo.",
+   "notion": "Réfléchis",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "Completa : « Tu ___ cercare un lavoro ? » (volere)",
+   "choix": [
+    "voglio",
+    "vuole",
+    "vuoi",
+    "vogliamo"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : voglio est la forme de io.",
+    "Non : vuole est la forme de lui/lei.",
+    "",
+    "Non : vogliamo est la forme de noi."
+   ],
+   "indice": "Repère le sujet : tu.",
+   "explication": "Volere : tu vuoi.",
+   "notion": "Irréguliers",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "« Sto studiando » signifie…",
+   "choix": [
+    "j’ai étudié",
+    "je suis en train d’étudier",
+    "j’étudierai",
+    "j’étudiais"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : ce serait ho studiato.",
+    "",
+    "Non : ce serait studierò.",
+    "Non : ce serait studiavo."
+   ],
+   "indice": "Stare + gerundio.",
+   "explication": "Stare + gérondif = action en cours.",
+   "notion": "Présent",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Noi siamo » est le présent de essere.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "La forme de « tu » du verbe avere est « ha ».",
+   "vrai": false,
+   "explication": "Faux : tu hai ; ha est lui/lei.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "« Io vado » est une forme du verbe andare.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "« Loro fanno » vient de fare.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "On dit « io potere » dans une phrase.",
+   "vrai": false,
+   "explication": "Faux : on conjugue : io posso.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "« Mi chiamo Luca » veut dire « je m’appelle Luca ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "Avec les verbes réfléchis, le pronom reste toujours « mi ».",
+   "vrai": false,
+   "explication": "Faux : il change : mi, ti, si, ci, vi, si.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "« Capisco » contient le suffixe -isc-.",
+   "vrai": true,
+   "explication": "Vrai : capire est un verbe en -isc-.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "« Noi usciamo » est la forme de uscire à noi.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "« Voi dite » est la forme de dire à voi.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "« Tu viene » est la forme correcte de venire à tu.",
+   "vrai": false,
+   "explication": "Faux : tu vieni ; viene est lui/lei.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "Le pronom sujet est toujours obligatoire en italien.",
+   "vrai": false,
+   "explication": "Faux : on peut l’omettre : parlo italiano.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "« Lui sa » est la forme de sapere.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "« Voglio » est la forme de dovere.",
+   "vrai": false,
+   "explication": "Faux : voglio vient de volere ; dovere donne devo.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "« Sto mangiando » indique une action en cours.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "« Tu parlo » est correct.",
+   "vrai": false,
+   "explication": "Faux : tu parli. Cet énoncé est inexact.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Quel sujet pour cette forme ?",
+   "consigne": "Range chaque forme verbale selon son sujet.",
+   "categories": [
+    {
+     "id": "io",
+     "libelle": "io"
+    },
+    {
+     "id": "tu",
+     "libelle": "tu"
+    },
+    {
+     "id": "noi",
+     "libelle": "noi"
+    },
+    {
+     "id": "loro",
+     "libelle": "loro"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "ho",
+     "categorie": "io"
+    },
+    {
+     "id": "c1e2",
+     "texte": "vado",
+     "categorie": "io"
+    },
+    {
+     "id": "c1e3",
+     "texte": "hai",
+     "categorie": "tu"
+    },
+    {
+     "id": "c1e4",
+     "texte": "sei",
+     "categorie": "tu"
+    },
+    {
+     "id": "c1e5",
+     "texte": "abbiamo",
+     "categorie": "noi"
+    },
+    {
+     "id": "c1e6",
+     "texte": "andiamo",
+     "categorie": "noi"
+    },
+    {
+     "id": "c1e7",
+     "texte": "hanno",
+     "categorie": "loro"
+    },
+    {
+     "id": "c1e8",
+     "texte": "vanno",
+     "categorie": "loro"
+    }
+   ],
+   "explication": "Ho et vado sont à io, hai et sei à tu, abbiamo et andiamo à noi, hanno et vanno à loro.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Régulier, irrégulier ou réfléchi ?",
+   "consigne": "Range chaque verbe dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "r",
+     "libelle": "Régulier"
+    },
+    {
+     "id": "i",
+     "libelle": "Irrégulier"
+    },
+    {
+     "id": "p",
+     "libelle": "Réfléchi"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "parlare",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e2",
+     "texte": "mangiare",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e3",
+     "texte": "finire",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e4",
+     "texte": "andare",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e5",
+     "texte": "fare",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e6",
+     "texte": "potere",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e7",
+     "texte": "alzarsi",
+     "categorie": "p"
+    },
+    {
+     "id": "c2e8",
+     "texte": "vestirsi",
+     "categorie": "p"
+    },
+    {
+     "id": "c2e9",
+     "texte": "lavarsi",
+     "categorie": "p"
+    }
+   ],
+   "explication": "Parler, manger, finir suivent un modèle ; aller, faire, pouvoir sont irréguliers ; se lever, s’habiller, se laver sont réfléchis.",
+   "section": 0
+  }
+ ]
+}

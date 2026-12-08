@@ -1,0 +1,622 @@
+{
+  "id": "lng-de-entreprise",
+  "titre": "Vocabulaire de l’entreprise et du commerce",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "das Unternehmen",
+      "verso": "L’entreprise. Synonyme : die Firma. Pluriel : die Unternehmen."
+    },
+    {
+      "id": "f2",
+      "recto": "der Kunde / die Kundin",
+      "verso": "Le client / la cliente. Pluriel : die Kunden."
+    },
+    {
+      "id": "f3",
+      "recto": "der Lieferant",
+      "verso": "Le fournisseur (celui qui livre). Pluriel : die Lieferanten."
+    },
+    {
+      "id": "f4",
+      "recto": "der Umsatz",
+      "verso": "Le chiffre d’affaires. Ex. : Der Umsatz ist gestiegen."
+    },
+    {
+      "id": "f5",
+      "recto": "der Gewinn / der Verlust",
+      "verso": "Le bénéfice / la perte."
+    },
+    {
+      "id": "f6",
+      "recto": "die Rechnung",
+      "verso": "La facture. Ex. : Bitte bezahlen Sie die Rechnung bis Freitag."
+    },
+    {
+      "id": "f7",
+      "recto": "das Angebot",
+      "verso": "L’offre, le devis (ou l’offre commerciale). Ex. : ein günstiges Angebot."
+    },
+    {
+      "id": "f8",
+      "recto": "die Nachfrage",
+      "verso": "La demande (sur un marché). Contraire : das Angebot."
+    },
+    {
+      "id": "f9",
+      "recto": "der Wettbewerb / die Konkurrenz",
+      "verso": "La concurrence. Ex. : Die Konkurrenz ist groß."
+    },
+    {
+      "id": "f10",
+      "recto": "die Geschäftsführung",
+      "verso": "La direction (de l’entreprise). Der Geschäftsführer : le gérant, le directeur."
+    },
+    {
+      "id": "f11",
+      "recto": "der Mitarbeiter / die Mitarbeiterin",
+      "verso": "Le salarié, l’employé(e). Pluriel : die Mitarbeiter."
+    },
+    {
+      "id": "f12",
+      "recto": "die Filiale",
+      "verso": "La succursale, l’agence, la filiale d’un magasin."
+    },
+    {
+      "id": "f13",
+      "recto": "der Vertrag",
+      "verso": "Le contrat. Pluriel : die Verträge."
+    },
+    {
+      "id": "f14",
+      "recto": "die Lieferung",
+      "verso": "La livraison. Le verbe : liefern."
+    },
+    {
+      "id": "f15",
+      "recto": "das Sortiment",
+      "verso": "La gamme de produits, l’assortiment."
+    },
+    {
+      "id": "f16",
+      "recto": "der Einzelhandel / der Großhandel",
+      "verso": "Le commerce de détail / le commerce de gros."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Wie sagt man « le chiffre d’affaires » auf Deutsch?",
+      "choix": [
+        "der Gewinn",
+        "der Umsatz",
+        "der Verlust",
+        "die Rechnung"
+      ],
+      "bonne": 1,
+      "indice": "Le mot ressemble à « Umsatz » = tout ce qu’on a vendu.",
+      "explication": "Der Umsatz désigne les ventes totales de l’entreprise.",
+      "retours": [
+        "Der Gewinn est le bénéfice, ce qui reste après les charges.",
+        "",
+        "Der Verlust est la perte, le contraire du bénéfice.",
+        "Die Rechnung est la facture, pas le chiffre d’affaires."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q2",
+      "question": "Was ist ein « Lieferant »?",
+      "choix": [
+        "Ein Unternehmen, das Waren liefert",
+        "Eine Person, die Waren kauft",
+        "Ein Mitarbeiter in der Buchhaltung",
+        "Ein Vertrag zwischen zwei Firmen"
+      ],
+      "bonne": 0,
+      "indice": "Pense au verbe liefern.",
+      "explication": "Der Lieferant liefert (livre) : c’est le fournisseur.",
+      "retours": [
+        "",
+        "C’est le client (der Kunde), pas le fournisseur.",
+        "Le comptable est der Buchhalter.",
+        "Le contrat se dit der Vertrag."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q3",
+      "question": "Complète : Der ___ ist gestiegen, wir haben mehr verkauft.",
+      "choix": [
+        "Verlust",
+        "Vertrag",
+        "Lieferant",
+        "Umsatz"
+      ],
+      "bonne": 3,
+      "indice": "On parle des ventes.",
+      "explication": "Mehr verkaufen = plus de chiffre d’affaires, donc der Umsatz.",
+      "retours": [
+        "Un Verlust (perte) ne va pas avec « mehr verkauft ».",
+        "Un contrat ne « monte » pas à cause des ventes.",
+        "Un fournisseur n’« augmente » pas ici.",
+        ""
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q4",
+      "question": "« die Nachfrage » signifie :",
+      "choix": [
+        "l’offre",
+        "la facture",
+        "la demande",
+        "la livraison"
+      ],
+      "bonne": 2,
+      "indice": "Elle s’oppose à l’offre.",
+      "explication": "Angebot und Nachfrage : l’offre et la demande.",
+      "retours": [
+        "L’offre se dit das Angebot.",
+        "La facture se dit die Rechnung.",
+        "",
+        "La livraison se dit die Lieferung."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q5",
+      "question": "Welcher Satz ist richtig?",
+      "choix": [
+        "Die Firma haben zwei Filialen in Lyon.",
+        "Die Firma hat zwei Filialen in Lyon.",
+        "Die Firma hat zwei Filiale in Lyon.",
+        "Der Firma hat zwei Filialen in Lyon."
+      ],
+      "bonne": 1,
+      "indice": "Vérifie l’accord du verbe et le pluriel.",
+      "explication": "Die Firma (singulier) + hat ; die Filiale fait die Filialen au pluriel.",
+      "retours": [
+        "Le sujet « die Firma » est singulier : il faut hat.",
+        "",
+        "Le pluriel de die Filiale est die Filialen.",
+        "Firma est féminin : die Firma au nominatif."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q6",
+      "question": "Quel mot désigne le bénéfice ?",
+      "choix": [
+        "der Gewinn",
+        "der Umsatz",
+        "die Ware",
+        "der Preis"
+      ],
+      "bonne": 0,
+      "indice": "Contraire de der Verlust.",
+      "explication": "Gewinn = bénéfice ; Verlust = perte.",
+      "retours": [
+        "",
+        "Der Umsatz est le chiffre d’affaires, pas ce qui reste.",
+        "Die Ware est la marchandise.",
+        "Der Preis est le prix."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q7",
+      "question": "Was bedeutet « Einzelhandel »?",
+      "choix": [
+        "Le commerce de gros",
+        "Le commerce en ligne",
+        "Le commerce international",
+        "Le commerce de détail"
+      ],
+      "bonne": 3,
+      "indice": "Einzel = individuel.",
+      "explication": "Einzel = un par un, donc vente à l’unité au consommateur.",
+      "retours": [
+        "Le gros se dit Großhandel.",
+        "En ligne : der Onlinehandel.",
+        "International : der Außenhandel.",
+        ""
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q8",
+      "question": "Die Kundin ___ die Rechnung nicht bezahlt.",
+      "choix": [
+        "ist",
+        "wird",
+        "hat",
+        "war"
+      ],
+      "bonne": 2,
+      "indice": "Quel auxiliaire va avec un verbe transitif ?",
+      "explication": "Perfekt de bezahlen : haben + bezahlt.",
+      "retours": [
+        "Bezahlen se conjugue avec haben au Perfekt.",
+        "Wird donnerait le passif, la phrase serait différente.",
+        "",
+        "War est le Präteritum de sein, pas l’auxiliaire de bezahlen."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q9",
+      "question": "Wie heißt « le devis » ou « l’offre » ?",
+      "choix": [
+        "die Nachfrage",
+        "das Angebot",
+        "der Vertrag",
+        "die Lieferung"
+      ],
+      "bonne": 1,
+      "indice": "Neutre, avec l’article das.",
+      "explication": "Das Angebot : ce que le vendeur propose.",
+      "retours": [
+        "C’est la demande.",
+        "",
+        "C’est le contrat, signé après l’offre.",
+        "C’est la livraison."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q10",
+      "question": "« die Geschäftsführung » désigne :",
+      "choix": [
+        "la direction de l’entreprise",
+        "le service des ventes",
+        "le service client",
+        "la comptabilité"
+      ],
+      "bonne": 0,
+      "indice": "Pense au verbe führen, diriger.",
+      "explication": "Geschäft (affaire) + Führung (conduite) : ceux qui dirigent.",
+      "retours": [
+        "",
+        "Les ventes : der Vertrieb.",
+        "Le service client : der Kundenservice.",
+        "La comptabilité : die Buchhaltung."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q11",
+      "question": "Der Verlust ist das Gegenteil von :",
+      "choix": [
+        "der Lieferung",
+        "dem Vertrag",
+        "der Konkurrenz",
+        "dem Gewinn"
+      ],
+      "bonne": 3,
+      "indice": "Bénéfice ou perte ?",
+      "explication": "Gewinn (bénéfice) s’oppose à Verlust (perte). Après « von », datif : dem Gewinn.",
+      "retours": [
+        "Lieferung n’a aucun lien avec Verlust.",
+        "Vertrag n’est pas un contraire.",
+        "Konkurrenz est la concurrence, pas un contraire de perte.",
+        ""
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q12",
+      "question": "Quel est le pluriel de « der Vertrag » ?",
+      "choix": [
+        "die Vertrags",
+        "die Vertragen",
+        "die Verträge",
+        "die Vertragern"
+      ],
+      "bonne": 2,
+      "indice": "Le a se transforme.",
+      "explication": "Der Vertrag, die Verträge (umlaut + e).",
+      "retours": [
+        "Pas de -s ici : le pluriel prend un tréma.",
+        "Pas de -en : le pluriel est un umlaut + e.",
+        "",
+        "Cette terminaison n’existe pas pour ce nom."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q13",
+      "question": "Ein Unternehmen mit großem Sortiment hat :",
+      "choix": [
+        "wenige Mitarbeiter",
+        "viele verschiedene Produkte",
+        "hohe Schulden",
+        "keine Kunden"
+      ],
+      "bonne": 1,
+      "indice": "Sortiment = assortiment.",
+      "explication": "Das Sortiment, c’est la gamme de produits proposés.",
+      "retours": [
+        "Le sortiment concerne les produits, pas le personnel.",
+        "",
+        "Cela parle de dettes, pas de gamme.",
+        "Rien ne l’indique."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    },
+    {
+      "id": "q14",
+      "question": "Der Lieferant ___ die Ware am Montag.",
+      "choix": [
+        "liefert",
+        "lieferst",
+        "liefre",
+        "liefern"
+      ],
+      "bonne": 0,
+      "indice": "Terminaison -t.",
+      "explication": "Troisième personne du singulier : er/sie liefert.",
+      "retours": [
+        "",
+        "Lieferst va avec du, pas avec un sujet nom au singulier.",
+        "La forme liefre n’existe pas pour la 3e personne.",
+        "Liefern va avec wir/sie/Sie, pas avec le singulier."
+      ],
+      "notion": "Vocabulaire de l’entreprise"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Der Umsatz ist das Gleiche wie der Gewinn.",
+      "vrai": false,
+      "explication": "Le chiffre d’affaires (Umsatz) est le total des ventes ; le bénéfice (Gewinn) est ce qui reste après les charges."
+    },
+    {
+      "id": "v2",
+      "texte": "Eine Filiale gehört zu einem größeren Unternehmen.",
+      "vrai": true,
+      "explication": "Une filiale ou succursale dépend de l’entreprise principale."
+    },
+    {
+      "id": "v3",
+      "texte": "« Die Rechnung » bedeutet auf Französisch « le contrat ».",
+      "vrai": false,
+      "explication": "Die Rechnung = la facture ; le contrat = der Vertrag."
+    },
+    {
+      "id": "v4",
+      "texte": "Der Kunde kauft, der Lieferant liefert.",
+      "vrai": true,
+      "explication": "Le client achète ; le fournisseur livre."
+    },
+    {
+      "id": "v5",
+      "texte": "Die Konkurrenz ist die Zusammenarbeit zwischen zwei Firmen.",
+      "vrai": false,
+      "explication": "Die Konkurrenz est la concurrence, pas la coopération."
+    },
+    {
+      "id": "v6",
+      "texte": "Im Großhandel verkauft man vor allem an andere Unternehmen.",
+      "vrai": true,
+      "explication": "Le commerce de gros vend surtout à des professionnels, le détail aux particuliers."
+    },
+    {
+      "id": "v7",
+      "texte": "Wenn die Nachfrage steigt, ist das Angebot automatisch kleiner.",
+      "vrai": false,
+      "explication": "Les deux notions sont distinctes : une hausse de la demande ne réduit pas l’offre par définition."
+    },
+    {
+      "id": "v8",
+      "texte": "Der Verlust ist das Gegenteil von Gewinn.",
+      "vrai": true,
+      "explication": "Perte et bénéfice sont des contraires."
+    },
+    {
+      "id": "v9",
+      "texte": "Die Geschäftsführung leitet das Unternehmen.",
+      "vrai": true,
+      "explication": "Geschäftsführung = direction, gérance."
+    },
+    {
+      "id": "v10",
+      "texte": "Das Wort « Mitarbeiter » bezeichnet einen Kunden.",
+      "vrai": false,
+      "explication": "Der Mitarbeiter est un salarié, pas un client."
+    },
+    {
+      "id": "v11",
+      "texte": "Der Plural von « die Firma » ist « die Firmen ».",
+      "vrai": true,
+      "explication": "Firma fait Firmen au pluriel."
+    },
+    {
+      "id": "v12",
+      "texte": "Ein Vertrag ist immer mündlich.",
+      "vrai": false,
+      "explication": "Un contrat peut être écrit ; il n’est pas toujours oral."
+    },
+    {
+      "id": "v13",
+      "texte": "Das Sortiment sind alle Produkte, die ein Geschäft anbietet.",
+      "vrai": true,
+      "explication": "C’est la gamme de produits."
+    },
+    {
+      "id": "v14",
+      "texte": "« Liefern » heißt auf Deutsch « bezahlen ».",
+      "vrai": false,
+      "explication": "Liefern = livrer ; bezahlen = payer."
+    },
+    {
+      "id": "v15",
+      "texte": "Eine Firma kann Gewinn oder Verlust machen.",
+      "vrai": true,
+      "explication": "On dit Gewinn machen / Verlust machen."
+    },
+    {
+      "id": "v16",
+      "texte": "Der Artikel von « Umsatz » ist « die ».",
+      "vrai": false,
+      "explication": "Umsatz est masculin : der Umsatz."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Genre des mots du commerce",
+      "consigne": "Range chaque nom avec son article (der, die ou das).",
+      "categories": [
+        {
+          "id": "der",
+          "libelle": "der (masculin)"
+        },
+        {
+          "id": "die",
+          "libelle": "die (féminin)"
+        },
+        {
+          "id": "das",
+          "libelle": "das (neutre)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Umsatz",
+          "categorie": "der"
+        },
+        {
+          "id": "e2",
+          "texte": "Gewinn",
+          "categorie": "der"
+        },
+        {
+          "id": "e3",
+          "texte": "Vertrag",
+          "categorie": "der"
+        },
+        {
+          "id": "e4",
+          "texte": "Kunde",
+          "categorie": "der"
+        },
+        {
+          "id": "e5",
+          "texte": "Rechnung",
+          "categorie": "die"
+        },
+        {
+          "id": "e6",
+          "texte": "Filiale",
+          "categorie": "die"
+        },
+        {
+          "id": "e7",
+          "texte": "Lieferung",
+          "categorie": "die"
+        },
+        {
+          "id": "e8",
+          "texte": "Nachfrage",
+          "categorie": "die"
+        },
+        {
+          "id": "e9",
+          "texte": "Angebot",
+          "categorie": "das"
+        },
+        {
+          "id": "e10",
+          "texte": "Unternehmen",
+          "categorie": "das"
+        },
+        {
+          "id": "e11",
+          "texte": "Sortiment",
+          "categorie": "das"
+        },
+        {
+          "id": "e12",
+          "texte": "Geschäft",
+          "categorie": "das"
+        }
+      ],
+      "explication": "Les noms en -ung, -e (souvent) sont féminins ; les noms en -ment, -nehmen sont neutres."
+    },
+    {
+      "id": "c2",
+      "titre": "Acteurs ou documents ?",
+      "consigne": "Range chaque mot : personne, document ou argent.",
+      "categories": [
+        {
+          "id": "pers",
+          "libelle": "Personne"
+        },
+        {
+          "id": "doc",
+          "libelle": "Document"
+        },
+        {
+          "id": "arg",
+          "libelle": "Argent / résultats"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "der Lieferant",
+          "categorie": "pers"
+        },
+        {
+          "id": "e2",
+          "texte": "die Kundin",
+          "categorie": "pers"
+        },
+        {
+          "id": "e3",
+          "texte": "der Geschäftsführer",
+          "categorie": "pers"
+        },
+        {
+          "id": "e4",
+          "texte": "die Mitarbeiterin",
+          "categorie": "pers"
+        },
+        {
+          "id": "e5",
+          "texte": "die Rechnung",
+          "categorie": "doc"
+        },
+        {
+          "id": "e6",
+          "texte": "der Vertrag",
+          "categorie": "doc"
+        },
+        {
+          "id": "e7",
+          "texte": "das Angebot",
+          "categorie": "doc"
+        },
+        {
+          "id": "e8",
+          "texte": "der Umsatz",
+          "categorie": "arg"
+        },
+        {
+          "id": "e9",
+          "texte": "der Gewinn",
+          "categorie": "arg"
+        },
+        {
+          "id": "e10",
+          "texte": "der Verlust",
+          "categorie": "arg"
+        }
+      ],
+      "explication": "Distingue qui agit, ce qu’on signe ou envoie, et ce qu’on mesure en euros."
+    }
+  ]
+}

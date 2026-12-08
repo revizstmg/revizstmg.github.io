@@ -1,0 +1,595 @@
+{
+  "id": "lng-de-ordre-mots",
+  "titre": "L’ordre des mots dans la phrase",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Règle d’or : verbe en 2e position",
+      "verso": "Dans une phrase principale déclarative, le verbe conjugué occupe toujours la 2e place. Ex. : Ich gehe heute ins Kino."
+    },
+    {
+      "id": "f2",
+      "recto": "L’inversion après un complément",
+      "verso": "Si on commence par un autre élément, le sujet passe après le verbe : Heute gehe ich ins Kino."
+    },
+    {
+      "id": "f3",
+      "recto": "La question fermée (oui/non)",
+      "verso": "Le verbe conjugué est en 1re position : Gehst du heute ins Kino ?"
+    },
+    {
+      "id": "f4",
+      "recto": "La question ouverte",
+      "verso": "Mot interrogatif en 1re place, verbe en 2e : Wann gehst du ins Kino ? Wo wohnst du ?"
+    },
+    {
+      "id": "f5",
+      "recto": "Conjonctions de coordination",
+      "verso": "und, aber, oder, denn, sondern : pas d’inversion, le verbe garde sa place. Ex. : Ich bleibe, denn ich bin müde."
+    },
+    {
+      "id": "f6",
+      "recto": "Conjonctions de subordination",
+      "verso": "weil, dass, wenn, obwohl, ob, als, damit : le verbe conjugué part en fin de proposition."
+    },
+    {
+      "id": "f7",
+      "recto": "weil + verbe en fin",
+      "verso": "Ich bleibe zu Hause, weil ich krank bin."
+    },
+    {
+      "id": "f8",
+      "recto": "dass + verbe en fin",
+      "verso": "Er sagt, dass er morgen kommt."
+    },
+    {
+      "id": "f9",
+      "recto": "wenn : condition ou répétition",
+      "verso": "Wenn es regnet, bleibe ich zu Hause. (si ou chaque fois que)."
+    },
+    {
+      "id": "f10",
+      "recto": "Subordonnée placée en tête",
+      "verso": "La proposition entière compte comme 1re position : Weil ich krank bin, bleibe ich zu Hause."
+    },
+    {
+      "id": "f11",
+      "recto": "deshalb, darum, deswegen",
+      "verso": "Adverbes de conséquence : le verbe reste en 2e position. Ex. : Ich bin krank, deshalb bleibe ich zu Hause."
+    },
+    {
+      "id": "f12",
+      "recto": "Verbe séparable dans une subordonnée",
+      "verso": "La particule se recolle au verbe en fin de proposition : ..., weil der Zug um acht Uhr abfährt."
+    },
+    {
+      "id": "f13",
+      "recto": "Ordre des compléments : TeKaMoLo",
+      "verso": "Temporel, causal, modal, local : Er fährt morgen wegen der Arbeit mit dem Zug nach Berlin."
+    },
+    {
+      "id": "f14",
+      "recto": "Place de nicht",
+      "verso": "En général à la fin ou juste avant l’élément nié : Ich kaufe das Buch nicht. Ich fahre nicht nach Berlin."
+    },
+    {
+      "id": "f15",
+      "recto": "La proposition infinitive avec zu",
+      "verso": "Ich habe keine Lust, ins Kino zu gehen. Avec verbe séparable : aufzustehen (zu au milieu)."
+    },
+    {
+      "id": "f16",
+      "recto": "La proposition relative",
+      "verso": "Le verbe est en fin : Das ist der Mann, der hier arbeitet."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Welcher Satz ist richtig ?",
+      "choix": [
+        "Heute ich gehe ins Kino.",
+        "Heute gehe ich ins Kino.",
+        "Heute gehe ins Kino ich.",
+        "Ich heute gehe ins Kino."
+      ],
+      "bonne": 1,
+      "indice": "Verbe en 2e position.",
+      "explication": "Heute en 1re position, verbe en 2e, puis le sujet.",
+      "retours": [
+        "Le verbe conjugué doit être en 2e position.",
+        "",
+        "Le sujet suit directement le verbe.",
+        "Le verbe doit être en 2e position."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q2",
+      "question": "Ich bleibe zu Hause, weil ich ___.",
+      "choix": [
+        "krank bin",
+        "bin krank",
+        "krank ich bin",
+        "bin ich krank"
+      ],
+      "bonne": 0,
+      "indice": "Verbe à la fin.",
+      "explication": "Weil : verbe en fin de proposition.",
+      "retours": [
+        "",
+        "Après weil, le verbe conjugué va en fin.",
+        "Le sujet vient avant l’adjectif.",
+        "Ce n’est pas l’ordre d’une subordonnée."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q3",
+      "question": "Wie fragt man ? « Tu viens demain ? »",
+      "choix": [
+        "Du kommst morgen ?",
+        "Morgen du kommst ?",
+        "Kommst morgen du ?",
+        "Kommst du morgen ?"
+      ],
+      "bonne": 3,
+      "indice": "Question oui/non.",
+      "explication": "Question fermée : verbe en 1re position.",
+      "retours": [
+        "La question fermée commence par le verbe.",
+        "Le verbe n’est pas en première place.",
+        "L’ordre sujet puis complément est incorrect ici.",
+        ""
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q4",
+      "question": "Quelle conjonction ne change pas l’ordre des mots ?",
+      "choix": [
+        "weil",
+        "dass",
+        "denn",
+        "obwohl"
+      ],
+      "bonne": 2,
+      "indice": "Pense à und, aber, oder, denn.",
+      "explication": "Denn est une coordination : ordre normal.",
+      "retours": [
+        "Weil envoie le verbe en fin de proposition.",
+        "Dass envoie le verbe en fin.",
+        "",
+        "Obwohl envoie le verbe en fin."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q5",
+      "question": "Quelle subordonnée avec dass est correcte ?",
+      "choix": [
+        "Er sagt, dass er kommt morgen.",
+        "Er sagt, dass er morgen kommt.",
+        "Er sagt, dass kommt er morgen.",
+        "Er sagt, er dass morgen kommt."
+      ],
+      "bonne": 1,
+      "indice": "Subordonnée.",
+      "explication": "Dass : verbe en fin de subordonnée.",
+      "retours": [
+        "Le verbe conjugué doit être le dernier mot de la subordonnée.",
+        "",
+        "Après dass, le sujet précède et le verbe est en fin.",
+        "Dass introduit la subordonnée et se place avant le sujet."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q6",
+      "question": "Quelle phrase avec une subordonnée en tête est correcte ?",
+      "choix": [
+        "Weil er krank ist, bleibt er zu Hause.",
+        "Weil er krank ist, er bleibt zu Hause.",
+        "Weil er krank ist, zu Hause bleibt er.",
+        "Weil er ist krank, bleibt er zu Hause."
+      ],
+      "bonne": 0,
+      "indice": "Verbe de la principale juste après.",
+      "explication": "Subordonnée en tête = 1re place ; verbe de la principale en 2e.",
+      "retours": [
+        "",
+        "Après la subordonnée en tête, le verbe de la principale vient en premier.",
+        "Le verbe doit suivre directement la subordonnée.",
+        "Dans la subordonnée, le verbe est en fin."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q7",
+      "question": "Quelle phrase est correcte ?",
+      "choix": [
+        "Ich bin müde, deshalb ich gehe früh schlafen.",
+        "Ich bin müde, deshalb früh gehe ich schlafen.",
+        "Ich bin müde, deshalb schlafen gehe ich früh.",
+        "Ich bin müde, deshalb gehe ich früh schlafen."
+      ],
+      "bonne": 3,
+      "indice": "Verbe en 2e après deshalb.",
+      "explication": "Deshalb occupe la 1re place, verbe en 2e.",
+      "retours": [
+        "Après deshalb, le verbe est en 2e position.",
+        "L’ordre est faux : verbe en 2e place.",
+        "L’ordre est faux.",
+        ""
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q8",
+      "question": "Ich weiß nicht, ___ er kommt.",
+      "choix": [
+        "weil",
+        "wenn",
+        "ob",
+        "damit"
+      ],
+      "bonne": 2,
+      "indice": "Je ne sais pas s’il vient.",
+      "explication": "Ob introduit une question indirecte.",
+      "retours": [
+        "Weil introduit une cause.",
+        "Wenn introduit une condition.",
+        "",
+        "Damit introduit un but."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q9",
+      "question": "Ich bleibe, ___ ich keine Zeit habe.",
+      "choix": [
+        "denn",
+        "weil",
+        "aber",
+        "deshalb"
+      ],
+      "bonne": 1,
+      "indice": "Cause et verbe en fin.",
+      "explication": "Weil exprime la cause et renvoie le verbe en fin.",
+      "retours": [
+        "Denn ne rejette pas le verbe en fin.",
+        "",
+        "Aber exprime une opposition, pas la cause.",
+        "Deshalb est un adverbe et ne rejette pas le verbe."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q10",
+      "question": "Quelle est la phrase correcte ?",
+      "choix": [
+        "Er steht auf, weil er früh arbeiten muss.",
+        "Er steht auf, weil er muss früh arbeiten.",
+        "Er steht auf, weil muss er früh arbeiten.",
+        "Er auf steht, weil er früh arbeiten muss."
+      ],
+      "bonne": 0,
+      "indice": "Modal à la fin.",
+      "explication": "Dans la subordonnée, le modal est le dernier.",
+      "retours": [
+        "",
+        "Le modal doit être en fin de proposition.",
+        "Le verbe ne suit pas weil.",
+        "La particule se place en fin dans la principale."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q11",
+      "question": "Welche Reihenfolge entspricht TeKaMoLo ?",
+      "choix": [
+        "Wir fahren nach Wien mit dem Zug morgen.",
+        "Wir fahren mit dem Zug morgen nach Wien.",
+        "Wir fahren nach Wien morgen mit dem Zug.",
+        "Wir fahren morgen mit dem Zug nach Wien."
+      ],
+      "bonne": 3,
+      "indice": "Temps, cause, manière, lieu.",
+      "explication": "Te = morgen, Mo = mit dem Zug, Lo = nach Wien.",
+      "retours": [
+        "L’ordre n’est pas temps, cause, manière, lieu.",
+        "Le temps passe avant le moyen.",
+        "Le lieu vient en dernier.",
+        ""
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q12",
+      "question": "Quelle phrase avec zu est correcte ?",
+      "choix": [
+        "Er hat keine Lust, heute arbeiten zu.",
+        "Er hat keine Lust, heute zu arbeitet.",
+        "Er hat keine Lust, heute zu arbeiten.",
+        "Er hat keine Lust, heute arbeitet."
+      ],
+      "bonne": 2,
+      "indice": "Zu + infinitif.",
+      "explication": "Infinitive avec zu : zu arbeiten.",
+      "retours": [
+        "Zu précède l’infinitif.",
+        "Après zu, on met l’infinitif.",
+        "",
+        "Il manque zu et l’infinitif."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q13",
+      "question": "Wenn ich Zeit ___, komme ich.",
+      "choix": [
+        "hat",
+        "habe",
+        "hast",
+        "habt"
+      ],
+      "bonne": 1,
+      "indice": "Subordonnée, sujet ich.",
+      "explication": "Wenn : verbe en fin, avec ich : habe.",
+      "retours": [
+        "Hat va avec er/sie.",
+        "",
+        "Hast va avec du.",
+        "Habt va avec ihr."
+      ],
+      "notion": "L’ordre des mots"
+    },
+    {
+      "id": "q14",
+      "question": "Wo steht ___ in « Ich kaufe das Buch nicht. » ?",
+      "choix": [
+        "nicht à la fin",
+        "nicht avant le sujet",
+        "nicht avant le verbe",
+        "nicht au début"
+      ],
+      "bonne": 0,
+      "indice": "Négation du verbe.",
+      "explication": "Nicht nie tout le verbe : fin de phrase.",
+      "retours": [
+        "",
+        "Cela n’est pas une place normale.",
+        "Ce n’est pas la règle pour nier le verbe.",
+        "Ce serait le Nicht initial."
+      ],
+      "notion": "L’ordre des mots"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Dans une phrase principale, le verbe conjugué est en 2e position.",
+      "vrai": true,
+      "explication": "Ich gehe heute ins Kino."
+    },
+    {
+      "id": "v2",
+      "texte": "Après « weil », le verbe conjugué est en 2e position.",
+      "vrai": false,
+      "explication": "Après weil, le verbe va en fin."
+    },
+    {
+      "id": "v3",
+      "texte": "« Denn » est une conjonction de coordination.",
+      "vrai": true,
+      "explication": "Pas d’inversion après denn."
+    },
+    {
+      "id": "v4",
+      "texte": "Dans une question fermée, le verbe est en 1re position.",
+      "vrai": true,
+      "explication": "Kommst du ?"
+    },
+    {
+      "id": "v5",
+      "texte": "« Dass » envoie le verbe en fin de proposition.",
+      "vrai": true,
+      "explication": "Ich weiß, dass er kommt."
+    },
+    {
+      "id": "v6",
+      "texte": "Après « und », on inverse sujet et verbe.",
+      "vrai": false,
+      "explication": "Und ne provoque pas d’inversion."
+    },
+    {
+      "id": "v7",
+      "texte": "Après « deshalb », le verbe est en 2e position.",
+      "vrai": true,
+      "explication": "Deshalb bleibe ich."
+    },
+    {
+      "id": "v8",
+      "texte": "Dans une subordonnée, la particule d’un verbe séparable se sépare.",
+      "vrai": false,
+      "explication": "Elle se recolle : weil er abfährt."
+    },
+    {
+      "id": "v9",
+      "texte": "« TeKaMoLo » donne l’ordre temps, cause, manière, lieu.",
+      "vrai": true,
+      "explication": "Ordre usuel des compléments."
+    },
+    {
+      "id": "v10",
+      "texte": "« Weil er krank ist, bleibt er zu Hause » est correct.",
+      "vrai": true,
+      "explication": "Subordonnée en tête, verbe en 2e dans la principale."
+    },
+    {
+      "id": "v11",
+      "texte": "Dans une proposition relative, le verbe est en 2e place.",
+      "vrai": false,
+      "explication": "Il est en fin."
+    },
+    {
+      "id": "v12",
+      "texte": "On dit « Ich habe Lust zu gehen ».",
+      "vrai": true,
+      "explication": "Zu + infinitif."
+    },
+    {
+      "id": "v13",
+      "texte": "« Obwohl » est suivi du verbe en 2e position.",
+      "vrai": false,
+      "explication": "Verbe en fin."
+    },
+    {
+      "id": "v14",
+      "texte": "Avec un mot interrogatif, le verbe est en 2e position.",
+      "vrai": true,
+      "explication": "Wann kommst du ?"
+    },
+    {
+      "id": "v15",
+      "texte": "« Ich weiß nicht, ob er kommt » est correct.",
+      "vrai": true,
+      "explication": "Question indirecte avec ob."
+    },
+    {
+      "id": "v16",
+      "texte": "On peut placer le verbe conjugué en 3e position dans une principale.",
+      "vrai": false,
+      "explication": "C’est toujours la 2e place."
+    },
+    {
+      "id": "v17",
+      "texte": "Après « aber », on inverse le sujet et le verbe.",
+      "vrai": false,
+      "explication": "Aber est une coordination : pas d’inversion."
+    },
+    {
+      "id": "v18",
+      "texte": "« Ich weiß, dass er kommt morgen » est correct.",
+      "vrai": false,
+      "explication": "Il faut : dass er morgen kommt."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Coordination ou subordination ?",
+      "consigne": "Range chaque conjonction : verbe à sa place habituelle ou verbe en fin de proposition.",
+      "categories": [
+        {
+          "id": "coo",
+          "libelle": "Coordination (ordre normal)"
+        },
+        {
+          "id": "sub",
+          "libelle": "Subordination (verbe en fin)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "und",
+          "categorie": "coo"
+        },
+        {
+          "id": "e2",
+          "texte": "aber",
+          "categorie": "coo"
+        },
+        {
+          "id": "e3",
+          "texte": "oder",
+          "categorie": "coo"
+        },
+        {
+          "id": "e4",
+          "texte": "denn",
+          "categorie": "coo"
+        },
+        {
+          "id": "e5",
+          "texte": "weil",
+          "categorie": "sub"
+        },
+        {
+          "id": "e6",
+          "texte": "dass",
+          "categorie": "sub"
+        },
+        {
+          "id": "e7",
+          "texte": "wenn",
+          "categorie": "sub"
+        },
+        {
+          "id": "e8",
+          "texte": "obwohl",
+          "categorie": "sub"
+        },
+        {
+          "id": "e9",
+          "texte": "ob",
+          "categorie": "sub"
+        }
+      ],
+      "explication": "Und, aber, oder, denn, sondern coordonnent sans bouger le verbe ; les autres le rejettent en fin."
+    },
+    {
+      "id": "c2",
+      "titre": "Place du verbe conjugué",
+      "consigne": "Range chaque phrase ou proposition selon la position du verbe conjugué.",
+      "categories": [
+        {
+          "id": "p1",
+          "libelle": "1re position"
+        },
+        {
+          "id": "p2",
+          "libelle": "2e position"
+        },
+        {
+          "id": "pfin",
+          "libelle": "Fin de proposition"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Kommst du morgen ?",
+          "categorie": "p1"
+        },
+        {
+          "id": "e2",
+          "texte": "Hast du Zeit ?",
+          "categorie": "p1"
+        },
+        {
+          "id": "e3",
+          "texte": "Heute bleibe ich hier.",
+          "categorie": "p2"
+        },
+        {
+          "id": "e4",
+          "texte": "Wann kommst du ?",
+          "categorie": "p2"
+        },
+        {
+          "id": "e5",
+          "texte": "dass er morgen kommt",
+          "categorie": "pfin"
+        },
+        {
+          "id": "e6",
+          "texte": "weil ich krank bin",
+          "categorie": "pfin"
+        }
+      ],
+      "explication": "On regarde le verbe de la proposition en cause : 1re place (oui/non), 2e (déclarative), fin (subordonnée)."
+    }
+  ]
+}

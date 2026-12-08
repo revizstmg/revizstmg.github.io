@@ -1,0 +1,626 @@
+{
+ "id": "lng-es-pasados",
+ "titre": "les temps du passé (indefinido, imperfecto, perfecto)",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Pretérito indefinido de hablar (yo, tú, él) ?",
+   "verso": "hablé, hablaste, habló"
+  },
+  {
+   "id": "f2",
+   "recto": "Pretérito indefinido de comer (nosotros, ellos) ?",
+   "verso": "comimos, comieron"
+  },
+  {
+   "id": "f3",
+   "recto": "Pretérito indefinido de ser / ir (yo, él) ?",
+   "verso": "fui, fue (les deux verbes ont les mêmes formes)"
+  },
+  {
+   "id": "f4",
+   "recto": "Pretérito indefinido de hacer (yo, él) ?",
+   "verso": "hice, hizo"
+  },
+  {
+   "id": "f5",
+   "recto": "Pretérito indefinido de tener (yo, él) ?",
+   "verso": "tuve, tuvo"
+  },
+  {
+   "id": "f6",
+   "recto": "Pretérito indefinido de decir (yo, ellos) ?",
+   "verso": "dije, dijeron"
+  },
+  {
+   "id": "f7",
+   "recto": "Pretérito imperfecto de hablar (yo, nosotros) ?",
+   "verso": "hablaba, hablábamos"
+  },
+  {
+   "id": "f8",
+   "recto": "Pretérito imperfecto de comer (yo, ellos) ?",
+   "verso": "comía, comían"
+  },
+  {
+   "id": "f9",
+   "recto": "Les trois verbes irréguliers de l’imparfait ?",
+   "verso": "ser : era ; ir : iba ; ver : veía"
+  },
+  {
+   "id": "f10",
+   "recto": "Pretérito perfecto : comment se forme-t-il ?",
+   "verso": "haber au présent + participe passé : he hablado, has comido, ha vivido, hemos visto."
+  },
+  {
+   "id": "f11",
+   "recto": "Participes irréguliers : hacer, decir, ver, escribir ?",
+   "verso": "hecho, dicho, visto, escrito"
+  },
+  {
+   "id": "f12",
+   "recto": "Participes irréguliers : poner, volver, abrir, romper ?",
+   "verso": "puesto, vuelto, abierto, roto"
+  },
+  {
+   "id": "f13",
+   "recto": "Marqueurs du pretérito indefinido ?",
+   "verso": "ayer, anoche, el año pasado, hace dos días, en 2020 : une action finie à un moment précis."
+  },
+  {
+   "id": "f14",
+   "recto": "Marqueurs du pretérito imperfecto ?",
+   "verso": "antes, de niño, siempre, todos los días, mientras : habitude, description, action en cours dans le passé."
+  },
+  {
+   "id": "f15",
+   "recto": "Marqueurs du pretérito perfecto ?",
+   "verso": "hoy, esta semana, este año, ya, todavía no, nunca, alguna vez : passé relié au présent."
+  },
+  {
+   "id": "f16",
+   "recto": "Quand utiliser le perfecto en Espagne ?",
+   "verso": "Pour une action passée dans une période non terminée : Hoy he trabajado mucho."
+  },
+  {
+   "id": "f17",
+   "recto": "Imparfait ou indéfini : « Quand j’étais petit, je jouais au football » ?",
+   "verso": "Imparfait : Cuando era pequeño, jugaba al fútbol (habitude passée)."
+  },
+  {
+   "id": "f18",
+   "recto": "Imparfait ou indéfini : « Hier, j’ai fini le travail » ?",
+   "verso": "Indéfini : Ayer terminé el trabajo (action finie)."
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Ayer _____ al cine con mis amigos. »",
+   "choix": [
+    "iba",
+    "fui",
+    "he ido",
+    "voy"
+   ],
+   "bonne": 1,
+   "indice": "Ayer = moment précis fini.",
+   "explication": "Ayer + indéfini : fui.",
+   "notion": "Indefinido",
+   "retours": [
+    "Non : ayer indique une action précise finie, donc l’indéfini.",
+    "",
+    "Non : le perfecto ne se combine pas avec « ayer » en espagnol standard.",
+    "Non : le présent ne convient pas pour un passé précis."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q2",
+   "question": "Completa : « Cuando era pequeño, _____ en el campo. »",
+   "choix": [
+    "viví",
+    "vivía",
+    "he vivido",
+    "vivo"
+   ],
+   "bonne": 1,
+   "indice": "Description d’une période ancienne.",
+   "explication": "Imparfait : vivía.",
+   "notion": "Imperfecto",
+   "retours": [
+    "Non : on décrit une période habituelle, donc l’imparfait.",
+    "",
+    "Non : « cuando era pequeño » situe dans un passé fini.",
+    "Non : le présent ne convient pas."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « Hoy _____ muchos correos. » (norme d’Espagne)",
+   "choix": [
+    "escribí",
+    "escribía",
+    "escribo",
+    "he escrito"
+   ],
+   "bonne": 3,
+   "indice": "Hoy = période encore en cours.",
+   "explication": "He escrito : participe irrégulier de escribir.",
+   "notion": "Perfecto",
+   "retours": [
+    "Non : « hoy » est une période non terminée, donc le perfecto.",
+    "Non : l’imparfait décrit une habitude.",
+    "Non : le présent ne convient pas ici.",
+    ""
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q4",
+   "question": "¿Cuál es el pretérito indefinido de « tener » (yo)?",
+   "choix": [
+    "tenía",
+    "he tenido",
+    "tuve",
+    "tené"
+   ],
+   "bonne": 2,
+   "indice": "Radical irrégulier tuv-.",
+   "explication": "Tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron.",
+   "notion": "Indefinido irrégulier",
+   "retours": [
+    "Non : c’est l’imparfait.",
+    "Non : c’est le perfecto.",
+    "",
+    "Non : forme inexistante."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q5",
+   "question": "Completa : « Mientras yo _____ , mi hermana veía la tele. »",
+   "choix": [
+    "estudié",
+    "he estudiado",
+    "estudio",
+    "estudiaba"
+   ],
+   "bonne": 3,
+   "indice": "L’autre verbe est à l’imparfait.",
+   "explication": "Deux actions simultanées : imparfait.",
+   "notion": "Imperfecto",
+   "retours": [
+    "Non : mientras introduit une action en cours, donc l’imparfait.",
+    "Non : le perfecto ne s’accorde pas avec « veía ».",
+    "Non : le présent ne s’accorde pas avec « veía ».",
+    ""
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q6",
+   "question": "Completa : « El año pasado _____ a Barcelona. »",
+   "choix": [
+    "viajaba",
+    "he viajado",
+    "viajé",
+    "viajaré"
+   ],
+   "bonne": 2,
+   "indice": "Année terminée.",
+   "explication": "Viajé = indéfini de viajar.",
+   "notion": "Indefinido",
+   "retours": [
+    "Non : le passage est une action finie et précise.",
+    "Non : « el año pasado » est une période terminée.",
+    "",
+    "Non : c’est le futur."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q7",
+   "question": "¿Cuál es el participio de « hacer »?",
+   "choix": [
+    "hecho",
+    "hacido",
+    "hacedo",
+    "hizo"
+   ],
+   "bonne": 0,
+   "indice": "Participe irrégulier.",
+   "explication": "He hecho = j’ai fait.",
+   "notion": "Participios irregulares",
+   "retours": [
+    "",
+    "Non : forme régulière inexistante.",
+    "Non : forme inexistante.",
+    "Non : c’est l’indéfini, pas le participe."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q8",
+   "question": "« Antes yo _____ mucho café, pero ahora no. »",
+   "choix": [
+    "tomaba",
+    "tomé",
+    "he tomado",
+    "tomaré"
+   ],
+   "bonne": 0,
+   "indice": "Habitude du passé.",
+   "explication": "Antes + imparfait.",
+   "notion": "Imperfecto",
+   "retours": [
+    "",
+    "Non : habitude passée = imparfait.",
+    "Non : le perfecto ne convient pas à « antes ».",
+    "Non : c’est le futur."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q9",
+   "question": "Completa : « Ya _____ el informe. » (norme d’Espagne)",
+   "choix": [
+    "he terminado",
+    "terminé",
+    "terminaba",
+    "terminaré"
+   ],
+   "bonne": 0,
+   "indice": "Passé lié au présent.",
+   "explication": "Ya + perfecto.",
+   "notion": "Perfecto",
+   "retours": [
+    "",
+    "Non : « ya » dans un passé proche demande le perfecto.",
+    "Non : l’imparfait décrit une habitude passée.",
+    "Non : c’est le futur."
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q10",
+   "question": "¿Cuál es el imperfecto de « ir » (yo)?",
+   "choix": [
+    "iba",
+    "fui",
+    "voy",
+    "iré"
+   ],
+   "bonne": 0,
+   "indice": "Un des trois verbes irréguliers.",
+   "explication": "Iba, ibas, iba, íbamos, ibais, iban.",
+   "notion": "Imperfecto irregular",
+   "retours": [
+    "",
+    "Non : c’est l’indéfini.",
+    "Non : c’est le présent.",
+    "Non : c’est le futur."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q11",
+   "question": "Completa : « Ayer mi madre _____ una paella deliciosa. »",
+   "choix": [
+    "preparaba",
+    "ha preparado",
+    "preparó",
+    "prepara"
+   ],
+   "bonne": 2,
+   "indice": "Action unique et terminée.",
+   "explication": "Indefinido : preparó (él/ella).",
+   "notion": "Indefinido",
+   "retours": [
+    "Non : ayer demande une action finie.",
+    "Non : « ayer » n’accepte pas le perfecto.",
+    "",
+    "Non : le présent ne convient pas."
+   ],
+   "niveau": 2
+  },
+  {
+   "id": "q12",
+   "question": "Completa : « Todavía no _____ el correo de mi jefe. » (norme d’Espagne)",
+   "choix": [
+    "leí",
+    "leía",
+    "leeré",
+    "he leído"
+   ],
+   "bonne": 3,
+   "indice": "Todavía no = jusqu’à maintenant.",
+   "explication": "Todavía no + perfecto.",
+   "notion": "Perfecto",
+   "retours": [
+    "Non : todavía no indique un passé relié au présent, donc le perfecto en Espagne.",
+    "Non : l’imparfait décrit une habitude passée.",
+    "Non : c’est le futur.",
+    ""
+   ],
+   "niveau": 3
+  },
+  {
+   "id": "q13",
+   "question": "Completa : « Era una noche oscura y _____ mucho frío. »",
+   "choix": [
+    "hizo",
+    "ha hecho",
+    "hacía",
+    "hace"
+   ],
+   "bonne": 2,
+   "indice": "Description de l’ambiance.",
+   "explication": "Imparfait pour décrire le décor.",
+   "notion": "Imperfecto",
+   "retours": [
+    "Non : l’indéfini raconte un fait, pas une description.",
+    "Non : le perfecto ne convient pas à un décor passé.",
+    "",
+    "Non : le présent ne convient pas."
+   ],
+   "niveau": 1
+  },
+  {
+   "id": "q14",
+   "question": "¿Cuál es el indefinido de « decir » (ellos)?",
+   "choix": [
+    "decieron",
+    "dijieron",
+    "decían",
+    "dijeron"
+   ],
+   "bonne": 3,
+   "indice": "Radical dij- + -eron.",
+   "explication": "Dijeron : pas de « i » après la j.",
+   "notion": "Indefinido irregular",
+   "retours": [
+    "Non : forme inexistante.",
+    "Non : après j, on perd le « i ».",
+    "Non : c’est l’imparfait.",
+    ""
+   ],
+   "niveau": 2
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Ayer fui al supermercado » est correct.",
+   "vrai": true,
+   "explication": "Oui : ayer + indéfini."
+  },
+  {
+   "id": "v2",
+   "texte": "« Ayer he ido al supermercado » est correct en espagnol standard d’Espagne.",
+   "vrai": false,
+   "explication": "Non : avec « ayer » on emploie l’indéfini."
+  },
+  {
+   "id": "v3",
+   "texte": "L’imparfait sert à décrire des habitudes passées.",
+   "vrai": true,
+   "explication": "Oui : Antes jugaba al fútbol."
+  },
+  {
+   "id": "v4",
+   "texte": "Le perfecto se forme avec « ser » + participe.",
+   "vrai": false,
+   "explication": "Non : il se forme avec « haber » (he, has, ha…)."
+  },
+  {
+   "id": "v5",
+   "texte": "« Hecho » est le participe de « hacer ».",
+   "vrai": true,
+   "explication": "Oui : he hecho."
+  },
+  {
+   "id": "v6",
+   "texte": "« Dijieron » est la bonne forme de decir à la 3e pers. du pluriel.",
+   "vrai": false,
+   "explication": "Non : on écrit « dijeron »."
+  },
+  {
+   "id": "v7",
+   "texte": "« Iba » est une forme irrégulière de l’imparfait.",
+   "vrai": true,
+   "explication": "Oui : ir, ser et ver sont irréguliers."
+  },
+  {
+   "id": "v8",
+   "texte": "« Hoy he trabajado mucho » est correct.",
+   "vrai": true,
+   "explication": "Oui : hoy est une période non terminée."
+  },
+  {
+   "id": "v9",
+   "texte": "Pour une action précise et finie, on emploie l’imparfait.",
+   "vrai": false,
+   "explication": "Non : on emploie l’indéfini."
+  },
+  {
+   "id": "v10",
+   "texte": "« Fui » peut être le passé simple de ser ou de ir.",
+   "vrai": true,
+   "explication": "Oui : mêmes formes."
+  },
+  {
+   "id": "v11",
+   "texte": "Pour une habitude passée, on emploie en général le perfecto.",
+   "vrai": false,
+   "explication": "Non : on emploie l’imparfait."
+  },
+  {
+   "id": "v12",
+   "texte": "« Tuve » vient de tener.",
+   "vrai": true,
+   "explication": "Oui : tuve, tuviste, tuvo."
+  },
+  {
+   "id": "v13",
+   "texte": "« Nunca he viajado en avión » est correct.",
+   "vrai": true,
+   "explication": "Oui : expérience jusqu’à maintenant."
+  },
+  {
+   "id": "v14",
+   "texte": "« Veía » est le participe passé de ver.",
+   "vrai": false,
+   "explication": "Non : « veía » est l’imparfait ; le participe est « visto »."
+  },
+  {
+   "id": "v15",
+   "texte": "« Mientras comía, veía la tele » utilise deux imparfaits.",
+   "vrai": true,
+   "explication": "Oui : deux actions simultanées."
+  },
+  {
+   "id": "v16",
+   "texte": "« Escribido » est le participe de escribir.",
+   "vrai": false,
+   "explication": "Non : le participe est « escrito »."
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Quel temps du passé ?",
+   "consigne": "Quel temps correspond à chaque marqueur ?",
+   "categories": [
+    {
+     "id": "ind",
+     "libelle": "Indefinido"
+    },
+    {
+     "id": "imp",
+     "libelle": "Imperfecto"
+    },
+    {
+     "id": "per",
+     "libelle": "Perfecto"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "ayer",
+     "categorie": "ind"
+    },
+    {
+     "id": "e2",
+     "texte": "el año pasado",
+     "categorie": "ind"
+    },
+    {
+     "id": "e3",
+     "texte": "anoche",
+     "categorie": "ind"
+    },
+    {
+     "id": "e4",
+     "texte": "siempre",
+     "categorie": "imp"
+    },
+    {
+     "id": "e5",
+     "texte": "de niño",
+     "categorie": "imp"
+    },
+    {
+     "id": "e6",
+     "texte": "todos los días",
+     "categorie": "imp"
+    },
+    {
+     "id": "e7",
+     "texte": "hoy",
+     "categorie": "per"
+    },
+    {
+     "id": "e8",
+     "texte": "esta semana",
+     "categorie": "per"
+    },
+    {
+     "id": "e9",
+     "texte": "todavía no",
+     "categorie": "per"
+    }
+   ],
+   "explication": "Indefinido : moment fini. Imperfecto : habitude. Perfecto : période non terminée."
+  },
+  {
+   "id": "c2",
+   "titre": "Forme du verbe",
+   "consigne": "Range chaque forme dans le bon temps.",
+   "categories": [
+    {
+     "id": "ind",
+     "libelle": "Indefinido"
+    },
+    {
+     "id": "imp",
+     "libelle": "Imperfecto"
+    },
+    {
+     "id": "per",
+     "libelle": "Perfecto"
+    }
+   ],
+   "elements": [
+    {
+     "id": "e1",
+     "texte": "hablé",
+     "categorie": "ind"
+    },
+    {
+     "id": "e2",
+     "texte": "comieron",
+     "categorie": "ind"
+    },
+    {
+     "id": "e3",
+     "texte": "fue",
+     "categorie": "ind"
+    },
+    {
+     "id": "e4",
+     "texte": "hablaba",
+     "categorie": "imp"
+    },
+    {
+     "id": "e5",
+     "texte": "comíamos",
+     "categorie": "imp"
+    },
+    {
+     "id": "e6",
+     "texte": "era",
+     "categorie": "imp"
+    },
+    {
+     "id": "e7",
+     "texte": "he hablado",
+     "categorie": "per"
+    },
+    {
+     "id": "e8",
+     "texte": "han comido",
+     "categorie": "per"
+    },
+    {
+     "id": "e9",
+     "texte": "ha sido",
+     "categorie": "per"
+    }
+   ],
+   "explication": "Les terminaisons et l’auxiliaire permettent de reconnaître le temps."
+  }
+ ]
+}
