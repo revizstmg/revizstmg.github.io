@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest'
 import { ALL_CHAPTERS, chargerTout, themeChapters, SUBJECTS } from '../src/data/index.js'
 import { laboAuto, contenuAuto, NB_MIN, oublierAuto, matiereAvecLaboAuto } from '../src/labo/auto.js'
-import { adresseLabo, adresseCours, ongletsDisponibles, ongletParDefaut, laboDuChapitre, getLabo } from '../src/labo/index.js'
+import { adresseLabo, adresseCours, ongletsDisponibles, ongletParDefaut, premierOnglet, laboDuChapitre, getLabo } from '../src/labo/index.js'
 import { valeursInvalides } from './labo-validation.js'
 
 // Taux minimal de chapitres ayant un Labo léger (mesuré : voir le rapport de la tâche) ; ne doit jamais baisser.
@@ -94,7 +94,8 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
       }
       // les onglets affichés sont exactement les modules garnis
       expect(ongletsDisponibles(labo, d, null).map((o) => o.module), nom).toEqual(labo.modules)
-      expect(ongletParDefaut(labo), nom).toBe(ongletsDisponibles(labo, d, null)[0].id)
+      expect(premierOnglet(labo), nom).toBe(ongletsDisponibles(labo, d, null)[0].id)
+      expect(ongletParDefaut(labo), nom).toBe('parcours')
     }
   })
   it('un chapitre qui a un Labo riche garde sa carte riche (le léger ne la remplace pas)', () => {

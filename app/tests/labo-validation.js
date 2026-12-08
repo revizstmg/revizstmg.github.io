@@ -48,6 +48,12 @@ export function validerLabo(entree, donnees, { theme, generateurs = {} } = {}) {
     if (!Array.isArray(x.choix) || x.choix.length < min || x.choix.length > 5 || !x.choix.every((c) => texte(c))) return pb.push(`${e} ${nom} ${x.id} : ${min} à 5 choix non vides`)
     if (new Set(x.choix.map(cle)).size !== x.choix.length) pb.push(`${e} ${nom} ${x.id} : choix en double (deux bonnes réponses possibles)`)
     if (!entier(x.bonne, 0, x.choix.length)) pb.push(`${e} ${nom} ${x.id} : « bonne » doit être l’indice (0, 1, 2…) de la seule bonne réponse`)
+    // Champs facultatifs : `retours` (une explication par choix, même ordre ; vide = explication générale) et `niveau` (1 à 3).
+    if (x.retours !== undefined) {
+      if (!Array.isArray(x.retours) || x.retours.length !== x.choix.length || !x.retours.every((r) => r === null || typeof r === 'string')) pb.push(`${e} ${nom} ${x.id} : « retours » doit avoir une entrée (texte, ou vide) par choix`)
+      else if (x.retours.some((r, k) => k === x.bonne ? false : r && r.trim().length < 10)) pb.push(`${e} ${nom} ${x.id} : un « retours » trop court (10 caractères au moins, ou vide)`)
+    }
+    if (x.niveau !== undefined && !entier(x.niveau, 1, 4)) pb.push(`${e} ${nom} ${x.id} : « niveau » doit valoir 1, 2 ou 3`)
   }
 
   for (const m of mods) {
@@ -68,6 +74,7 @@ export function validerLabo(entree, donnees, { theme, generateurs = {} } = {}) {
       }
     }
     if (m === 'vraiFaux') {
+      for (const x of liste) if (x.niveau !== undefined && !entier(x.niveau, 1, 4)) pb.push(`${e} vrai/faux ${x.id} : « niveau » doit valoir 1, 2 ou 3`)
       unique(liste, 'texte', m)
       for (const x of liste) { if (typeof x.vrai !== 'boolean') pb.push(`${e} vrai/faux ${x.id} : « vrai » doit être true ou false`); if (!texte(x.texte, 8)) pb.push(`${e} vrai/faux ${x.id} : énoncé vide`); if (!texte(x.explication, 10)) pb.push(`${e} vrai/faux ${x.id} : explication vide ou trop courte`) }
       if (!liste.some((x) => x.vrai) || !liste.some((x) => !x.vrai)) pb.push(`${e} vrai/faux : il faut des énoncés vrais ET des énoncés faux`)

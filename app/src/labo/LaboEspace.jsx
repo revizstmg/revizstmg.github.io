@@ -10,7 +10,8 @@ import { chargerMatiere, getSubject, matiereChargee } from '../data/index.js'
 import Contenu from '../content/Contenu.jsx'
 import Introuvable from '../pages/Introuvable.jsx'
 import { bilanMatiere, lignesDuPlan, matiereDuLabo, plan } from './espace.js'
-import { LIBELLES_ETAT, badgesEspace, etatLabo, lireProgression, serie } from './progression.js'
+import { LIBELLES_ETAT, aRevoir, badgesEspace, etatLabo, jauge, lireProgression, serie } from './progression.js'
+import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
 import { adresseLabo } from './index.js'
 
@@ -19,7 +20,7 @@ const pluriel = (n, un, plus) => `${n} ${n > 1 ? plus : un}`
 function useProgression() {
   const { state } = useStore()
   const compte = state.account?.id || 'invite'
-  return useMemo(() => ({ compte, prog: lireProgression(compte), xp: lireLabo(compte).xp }), [compte])
+  return useMemo(() => ({ compte, prog: lireProgression(compte), suivi: lireSuivi(compte), xp: lireLabo(compte).xp }), [compte])
 }
 
 function Barre({ valeur, nom }) {
@@ -36,7 +37,7 @@ function useMatieres() {
 export default function LaboEspace() {
   const { state } = useStore()
   const matieres = useMatieres()
-  const { prog, xp } = useProgression()
+  const { prog, suivi, xp } = useProgression()
   const [lignes, setLignes] = useState({}) // id de matière → lignes (quand la matière est chargée)
 
   // Charge les matières l'une après l'autre : les cartes sont là tout de suite, les nombres arrivent ensuite.
@@ -60,6 +61,9 @@ export default function LaboEspace() {
   const maitrises = Object.values(bilans).reduce((n, b) => n + b.maitrises, 0)
   const badges = badgesEspace({ maitrises, serieJours: jours })
   const dernier = prog.dernier
+  const index = Object.fromEntries(Object.values(lignes).flat().map((l) => [l.labo.id, l]))
+  const erreurs = labosAvecErreurs(suivi).map(({ laboId, n }) => ({ n, ligne: index[laboId] })).filter((x) => x.ligne).sort((a, b) => b.n - a.n)
+  const totalErreurs = erreurs.reduce((n, x) => n + x.n, 0)
 
   return (
     <div className="labo space-y-4" data-labo-espace data-no-translate lang="fr">
@@ -98,6 +102,22 @@ export default function LaboEspace() {
         </Link>
       )}
 
+      {erreurs.length > 0 && (
+        <section aria-labelledby="labo-erreurs" data-labo-erreurs>
+          <h2 id="labo-erreurs" className="font-display text-xl font-medium">Mes erreurs à revoir ({totalErreurs})</h2>
+          <ul className="mt-3 space-y-2">
+            {erreurs.map(({ n, ligne }) => (
+              <li key={ligne.labo.id}>
+                <Link to={adresseLabo(ligne.labo, 'erreurs')} data-labo-erreurs-ligne={ligne.labo.id} className="card flex min-h-[56px] items-center gap-3 p-3">
+                  <span className="min-w-0 flex-1 font-semibold leading-snug">{ligne.titre}</span>
+                  <span className="shrink-0 text-sm font-semibold"><span aria-hidden>🔁 </span>{n}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <section aria-labelledby="labo-matieres">
         <h2 id="labo-matieres" className="font-display text-xl font-medium">Choisis ta matière</h2>
         <ul className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2" data-labo-matieres>
@@ -111,7 +131,7 @@ export default function LaboEspace() {
                     <span className="font-display text-sm font-semibold leading-tight">{m.short || m.name}</span>
                   </span>
                   <span className="text-xs labo-doux" data-labo-compte>{b ? `${pluriel(b.total, 'chapitre', 'chapitres')} · ${pluriel(b.maitrises, 'maîtrisé', 'maîtrisés')}` : 'Chargement…'}</span>
-                  {b && b.total > 0 && <Barre valeur={Math.round((b.maitrises / b.total) * 100)} nom={`Chapitres maîtrisés en ${m.short || m.name}`} />}
+                  {b && b.total > 0 && <Barre valeur={b.pct} nom={`Maîtrise en ${m.short || m.name}`} />}
                 </Link>
               </li>
             )
@@ -132,7 +152,7 @@ export function LaboMatiere() {
 }
 
 function Chapitres({ matiere }) {
-  const { prog } = useProgression()
+  const { prog, suivi } = useProgression()
   const themes = useMemo(() => plan(matiere.id), [matiere.id])
   const bilan = bilanMatiere(lignesDuPlan(themes), prog)
   const nom = matiere.short || matiere.name
@@ -156,7 +176,7 @@ function Chapitres({ matiere }) {
             <div key={k} className="space-y-2">
               {g.titre && <h3 className="text-sm font-semibold labo-doux">{g.titre}</h3>}
               <ul className="space-y-2">
-                {g.lignes.map((l) => <Ligne key={l.cle} ligne={l} prog={prog} />)}
+                {g.lignes.map((l) => <Ligne key={l.cle} ligne={l} prog={prog} suivi={suivi} />)}
               </ul>
             </div>
           ))}
@@ -166,18 +186,21 @@ function Chapitres({ matiere }) {
   )
 }
 
-function Ligne({ ligne, prog }) {
+function Ligne({ ligne, prog, suivi }) {
   const { labo } = ligne
   const e = etatLabo(prog, labo.id, labo.modules)
+  const { pct } = jauge(prog, labo.id, labo.modules)
+  const revoir = aRevoir(prog, labo.id, labo.modules, nbErreurs(suivi, labo.id))
   return (
     <li>
       <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-no-translate lang="fr" className="card block min-h-[64px] space-y-1.5 p-3">
         <span className="block font-semibold leading-snug">{ligne.titre}</span>
         <span className="flex flex-wrap items-center gap-x-3 text-xs">
           {ligne.riche && <span className="font-semibold" data-labo-riche><span aria-hidden>⭐ </span>riche</span>}
-          <span className={e.etat === 'maitrise' ? 'labo-ok' : 'labo-doux'}>{LIBELLES_ETAT[e.etat]}</span>
+          <span className={e.etat === 'maitrise' ? 'labo-ok' : 'labo-doux'}>{LIBELLES_ETAT[e.etat]}{e.etat === 'en-cours' ? ` · ${pct} %` : ''}</span>
+          {revoir && <span className="font-semibold" data-labo-a-revoir={revoir.raison}><span aria-hidden>🔁 </span>À revoir{revoir.raison === 'erreurs' ? ` : ${pluriel(revoir.n, 'erreur', 'erreurs')}` : ` : fait il y a ${Math.round(revoir.jours / 7)} sem.`}</span>}
         </span>
-        <Barre valeur={e.pct} nom={`${ligne.titre} : ${LIBELLES_ETAT[e.etat]}`} />
+        <Barre valeur={pct} nom={`${ligne.titre} : ${LIBELLES_ETAT[e.etat]}`} />
       </Link>
     </li>
   )

@@ -9,6 +9,7 @@ const THEME = './#/subject/gestion-finance/theme/gf-t2'
 const LABO = './#/labo/gf-sig-caf'
 const ONGLETS = ['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul']
 const nombre = (t) => Number(String(t).replace(/[^\d,−-]/g, '').replace('−', '-').replace(',', '.'))
+const badges = async (page) => { await page.locator('[data-onglet="parcours"]').click(); return page.locator('[data-labo-badges]') }
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
 
 test('Premium : le Labo s’ouvre depuis l’onglet Outils du thème, et la fiche de cours mène à la section 8', async ({ page }) => {
@@ -18,9 +19,9 @@ test('Premium : le Labo s’ouvre depuis l’onglet Outils du thème, et la fich
   await expect(carte).toBeVisible()
   await expect(carte).toContainText('Labo : SIG, CAF et ratios')
   await carte.click()
-  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
+  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/parcours$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Labo : SIG, CAF et ratios')
-  await expect(page.getByRole('tab', { name: /Escalier/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tab', { name: /Parcours/ })).toHaveAttribute('aria-selected', 'true')
   await page.locator('[data-labo-cours="principal"]').click()
   await expect(page).toHaveURL(/#\/subject\/gestion-finance\/theme\/gf-t2\/chapter\/8$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('soldes intermédiaires de gestion')
@@ -36,7 +37,7 @@ test('Premium : la carte du Labo SIG/CAF est dans l’onglet Exercices des neuf 
     if (idx === 14) { await expect(page.locator('[data-labo-carte="gf-sig-caf"]')).toHaveCount(0); await expect(page.locator('[data-labo-carte="gf-financement-solvabilite"]')).toBeVisible(); continue }
     const carte = page.locator('[data-labo-carte="gf-sig-caf"]')
     await expect(carte, `chapitre ${idx}`).toBeVisible()
-    if (idx === 10) { await carte.click(); await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/); await expect(page.locator('[data-labo]')).toBeVisible() }
+    if (idx === 10) { await carte.click(); await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/parcours$/); await expect(page.locator('[data-labo]')).toBeVisible() }
   }
   expect(erreurs).toEqual([])
 })
@@ -59,7 +60,7 @@ test('compte gratuit : verrou Premium sur la page et sur la carte', async ({ pag
 test('adresses : onglet inconnu ou Labo inconnu', async ({ page }) => {
   await preparer(page)
   await page.goto(`${LABO}/n-importe-quoi`); await attendreAccueil(page)
-  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
+  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/parcours$/)
   await page.goto('./#/labo/inconnu')
   await expect(page.locator('[data-labo]')).toHaveCount(0)
   // /labo est l'accueil de l'espace Labo (plus une redirection vers le Labo de Gestion-Finance).
@@ -90,7 +91,7 @@ for (const theme of ['light', 'dark']) {
 
 test('escalier : sept barres, formule et montant au toucher, nouvelle entreprise', async ({ page }) => {
   const erreurs = await preparer(page)
-  await page.goto(LABO); await attendreAccueil(page)
+  await page.goto(`${LABO}/escalier`); await attendreAccueil(page)
   await expect(page.locator('[data-barre]')).toHaveCount(8) // 7 SIG + la CAF, hors SIG
   await expect(page.getByText('La CAF n’est pas un solde intermédiaire de gestion')).toBeVisible()
   await page.locator('[data-barre="va"]').click()
@@ -161,6 +162,7 @@ test('QCM : dix questions, indice, sans-faute et badge', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
   await page.goto(`${LABO}/qcm`); await attendreAccueil(page)
+  await page.locator('[data-nb="10"]').click()
   await expect(page.locator('[data-qcm-compteur]')).toContainText('Question 1 sur 10')
   // 1re question : indice, puis une mauvaise réponse pour voir la correction
   await page.locator('[data-indice]').click()
@@ -176,8 +178,8 @@ test('QCM : dix questions, indice, sans-faute et badge', async ({ page }) => {
   }
   await expect(page.locator('[data-qcm-fin]')).toContainText('10 sur 10')
   expect(await xpAffiche(page)).toBe(5 + 9 * 10)
-  await expect(page.locator('[data-labo-badges] summary')).toContainText('1 sur 5')
   await page.locator('[data-rejouer]').click()
+  await page.locator('[data-nb="10"]').click()
   await expect(page.locator('[data-qcm-compteur]')).toContainText('Question 1 sur 10')
   // une erreur : « notions à revoir »
   await page.locator('[data-choix="mauvaise"]').first().click()
@@ -186,6 +188,7 @@ test('QCM : dix questions, indice, sans-faute et badge', async ({ page }) => {
   for (let i = 2; i <= 10; i++) { await page.locator('[data-choix="bonne"]').click(); await page.locator('[data-suite]').click() }
   await expect(page.locator('[data-qcm-fin]')).toContainText('9 sur 10')
   await expect(page.locator('[data-qcm-fin]')).toContainText('Notions à revoir')
+  await expect((await badges(page)).locator('summary')).toContainText('1 sur 5')
   expect(erreurs).toEqual([])
 })
 
@@ -216,7 +219,7 @@ test('Vrai/Faux : 60 s, +3 XP par bonne réponse, −3 s par erreur, À retenir,
   await expect(fin).toContainText('Badge « 15+ en Vrai/Faux » obtenu')
   await expect(page.locator('[data-vf-record]')).toContainText('Meilleur score : 15')
   expect(await xpAffiche(page)).toBe(45)
-  await expect(page.locator('[data-labo-badges] summary')).toContainText('1 sur 5')
+  await expect((await badges(page)).locator('summary')).toContainText('1 sur 5')
   expect(erreurs).toEqual([])
 })
 
@@ -224,6 +227,7 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   test.setTimeout(180000)
   const erreurs = await preparer(page)
   await page.goto(`${LABO}/calcul`); await attendreAccueil(page)
+  await expect(page.locator('[data-compte] tbody tr').first()).toBeVisible() // contenu chargé avant de lire les chiffres
   // Le compte de résultat est lu à l'écran : les réponses attendues sont recalculées ici, indépendamment du moteur.
   const lire = async () => {
     const lignes = await page.locator('[data-compte] tbody tr').evaluateAll((trs) => trs.map((tr) => [tr.querySelector('th').textContent.trim(), tr.querySelector('td').textContent]))
@@ -292,7 +296,6 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   await expect(page.locator('[data-calcul-avancement]')).toContainText('15 calculs terminés sur 15')
   // 14 lignes justes à 5 XP (une avec indice ? non : l'indice a été ouvert sur la ligne 1, vue par la solution) + bonus d'entreprise
   expect(await xpAffiche(page)).toBe(14 * 5 + 25)
-  await expect(page.locator('[data-labo-badges] summary')).toContainText('0 sur 5') // la solution a servi : pas de badge
 
   // analyse : les trois phrases justes
   const analyse = page.locator('[data-analyse]')
@@ -308,6 +311,8 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   await expect(analyse).toContainText('3 sur 3 phrases justes')
   await expect(analyse.locator('[data-analyse-modele]')).toContainText('Conclusion')
   expect(await xpAffiche(page)).toBe(14 * 5 + 25 + 10)
+  await expect((await badges(page)).locator('summary')).toContainText('0 sur 5') // la solution a servi : pas de badge
+  await page.getByRole('tab', { name: /Calcul guidé/ }).click()
 
   // le compte de résultat est repliable
   await page.locator('[data-compte] summary').click()
@@ -344,8 +349,8 @@ test('calcul guidé : entreprise bouclée sans indice = badge', async ({ page })
     await page.locator(`#calc-${id}`).press('Enter')
     await expect(page.locator(`[data-ligne="${id}"] [data-message]`), id).toContainText('✓ Juste')
   }
-  expect(await xpAffiche(page)).toBe(15 * 5 + 25)
-  await expect(page.locator('[data-labo-badges] summary')).toContainText('1 sur 5')
+  await expect.poll(() => xpAffiche(page)).toBe(15 * 5 + 25)
+  await expect((await badges(page)).locator('summary')).toContainText('1 sur 5')
   await page.locator('[data-labo-badges] summary').click()
   await expect(page.locator('[data-labo-badges]')).toContainText('Entreprise bouclée sans indice (obtenu)')
   expect(erreurs).toEqual([])
@@ -355,8 +360,8 @@ test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', 
   test.setTimeout(120000)
   const erreurs = await preparer(page)
   await page.goto(LABO); await attendreAccueil(page)
-  await page.locator('[data-onglet="escalier"]').focus()
-  for (const [touche, attendu] of [['ArrowRight', 'flashcards'], ['ArrowRight', 'plus-moins'], ['ArrowRight', 'qcm'], ['ArrowRight', 'vrai-faux'], ['ArrowRight', 'classer'], ['ArrowRight', 'cas'], ['ArrowRight', 'calcul'], ['ArrowRight', 'escalier'], ['ArrowLeft', 'calcul'], ['Home', 'escalier'], ['End', 'calcul'], ['Home', 'escalier'], ['ArrowRight', 'flashcards']]) {
+  await page.locator('[data-onglet="parcours"]').focus()
+  for (const [touche, attendu] of [['ArrowRight', 'escalier'], ['ArrowRight', 'flashcards'], ['ArrowRight', 'plus-moins'], ['ArrowRight', 'qcm'], ['ArrowRight', 'vrai-faux'], ['ArrowRight', 'classer'], ['ArrowRight', 'cas'], ['ArrowRight', 'calcul'], ['ArrowRight', 'parcours'], ['ArrowLeft', 'calcul'], ['Home', 'parcours'], ['End', 'calcul'], ['Home', 'parcours'], ['ArrowRight', 'escalier'], ['ArrowRight', 'flashcards']]) {
     await page.keyboard.press(touche)
     await expect(page).toHaveURL(new RegExp(`#/labo/gf-sig-caf${'/' + attendu}$`))
     await expect(page.locator(`[data-onglet="${attendu}"]`)).toBeFocused()
@@ -367,11 +372,15 @@ test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', 
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-flash-carte]')).toContainText('Réponse')
   await page.keyboard.press('Tab')
+  await expect(page.locator('[data-flash-sais-pas]')).toBeFocused()
+  await page.keyboard.press('Tab')
   await expect(page.locator('[data-flash-sais]')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-flash-compteur]')).toContainText(`Carte 2 sur ${donnees.flashcards.length}`)
   // QCM : tout au clavier
   await page.locator('[data-onglet="qcm"]').focus()
+  await page.keyboard.press('Enter')
+  await page.locator('[data-nb="10"]').focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-qcm-compteur]')).toContainText('Question 1 sur 10')
   for (let i = 1; i <= 10; i++) {
@@ -421,7 +430,7 @@ test('XP : gardé par compte après rechargement et ajouté à l’XP du site', 
   expect(await xpAffiche(page)).toBe(2)
   await expect.poll(async () => (await etat(page)).xp).toBeGreaterThanOrEqual(2)
   const cle = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('stmg_labo')))
-  expect([...cle].sort()).toEqual(['stmg_labo_prog_v1', 'stmg_labo_v1']) // XP du Labo et progression du Labo, par compte
+  expect([...cle].sort()).toEqual(['stmg_labo_prog_v1', 'stmg_labo_suivi_v1', 'stmg_labo_v1']) // XP du Labo, progression du Labo et suivi (reprise, erreurs), par compte
   await page.reload(); await attendreAccueil(page)
   expect(await xpAffiche(page)).toBe(2)
   expect(erreurs).toEqual([])

@@ -6,11 +6,12 @@ import { createPortal } from 'react-dom'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import Introuvable from '../pages/Introuvable.jsx'
 import { useStore } from '../store.jsx'
-import { getLabo, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDefaut, adresseCours, adresseLabo } from './index.js'
+import { getLabo, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDefaut, adresseCours, adresseLabo, ONGLETS, ONGLET_PARCOURS, ONGLET_ERREURS } from './index.js'
 import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
-import { enregistrerResultat, etatLabo, lireProgression, ecrireProgression, noterJour, noterOuverture } from './progression.js'
+import { enregistrerResultat, etatLabo, etapesParcours, lireProgression, ecrireProgression, noterJour, noterOuverture } from './progression.js'
+import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
 import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour } from './xp.js'
 
@@ -22,7 +23,9 @@ const VraiFaux = lazy(() => import('./modules/VraiFaux.jsx'))
 const Classer = lazy(() => import('./modules/Classer.jsx'))
 const Cas = lazy(() => import('./modules/Cas.jsx'))
 const CalculGuide = lazy(() => import('./modules/CalculGuide.jsx'))
-const MODULES = { escalier: Escalier, flashcards: Flashcards, 'plus-moins': PlusOuMoins, qcm: Qcm, 'vrai-faux': VraiFaux, classer: Classer, cas: Cas, calcul: CalculGuide }
+const Parcours = lazy(() => import('./modules/Parcours.jsx'))
+const Erreurs = lazy(() => import('./modules/Erreurs.jsx'))
+const MODULES = { parcours: Parcours, erreurs: Erreurs, escalier: Escalier, flashcards: Flashcards, 'plus-moins': PlusOuMoins, qcm: Qcm, 'vrai-faux': VraiFaux, classer: Classer, cas: Cas, calcul: CalculGuide }
 
 const DUREE_TOAST_MS = 2600
 
@@ -52,7 +55,8 @@ export default function Labo() {
 
 export function LaboMoteur({ labo, onglet }) {
   // Onglet inconnu, ou que ce Labo ne déclare pas : on ouvre son premier onglet.
-  if (!ongletValide(onglet) || !ongletsDeclares(labo).some((o) => o.id === onglet)) return <Navigate to={adresseLabo(labo, ongletParDefaut(labo))} replace />
+  const propre = onglet === ONGLET_PARCOURS.id || onglet === ONGLET_ERREURS.id
+  if (!ongletValide(onglet) || (!propre && !ongletsDeclares(labo).some((o) => o.id === onglet))) return <Navigate to={adresseLabo(labo, ongletParDefaut(labo))} replace />
   return <LaboOuvert labo={labo} onglet={onglet} />
 }
 
@@ -67,6 +71,19 @@ function LaboOuvert({ labo, onglet }) {
   const [etat, setEtat] = useState(() => lireLabo(compte))
   const etatRef = useRef(etat)
   useEffect(() => { const e = lireLabo(compte); etatRef.current = e; setEtat(e) }, [compte])
+
+  // Suivi du compte : reprises des parties, banque « À revoir », astuces vues (suivi.js).
+  const [suivi, setSuivi] = useState(() => lireSuivi(compte))
+  const suiviRef = useRef(suivi)
+  useEffect(() => { const e = lireSuivi(compte); suiviRef.current = e; setSuivi(e) }, [compte])
+  const majSuivi = useCallback((fonction, rendre = true) => {
+    const suivant = fonction(suiviRef.current)
+    if (suivant === suiviRef.current) return
+    suiviRef.current = ecrireSuivi(compte, suivant)
+    if (rendre) setSuivi(suiviRef.current)
+  }, [compte])
+  const [progression, setProgression] = useState(() => lireProgression(compte))
+  useEffect(() => { setProgression(lireProgression(compte)) }, [compte])
 
   const [donnees, setDonnees] = useState(null)
   const [erreurChargement, setErreurChargement] = useState(false)
@@ -128,29 +145,56 @@ function LaboOuvert({ labo, onglet }) {
   const resultat = useCallback((module, score) => {
     const avant = lireProgression(compte)
     const apres = ecrireProgression(compte, enregistrerResultat(avant, labo.id, module, score))
+    setProgression(apres)
     if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast('Chapitre maîtrisé !', 'niveau')
   }, [compte, labo, toast])
 
   // Dernier Labo ouvert (bouton « Reprendre » de l'espace Labo).
   useEffect(() => { try { ecrireProgression(compte, noterOuverture(lireProgression(compte), labo, adresseLabo(labo))) } catch { /* reprise secondaire */ } }, [compte, labo])
 
+  const reprise = useMemo(() => ({
+    lire: (module) => repriseDe(suiviRef.current, labo.id, module),
+    ecrire: (module, valeur) => majSuivi((s) => garderReprise(s, labo.id, module, valeur), false),
+    effacer: (module) => majSuivi((s) => retirerReprise(s, labo.id, module)),
+  }), [labo.id, majSuivi])
+  const astuces = useMemo(() => ({ vue: (cle) => astuceVue(suivi, cle), voir: (cle) => majSuivi((s) => voirAstuce(s, cle)) }), [suivi, majSuivi])
+  const noter = useCallback((type, id, juste) => majSuivi((s) => noterReponse(s, labo.id, type, id, juste)), [labo.id, majSuivi])
+  // Items à revoir encore présents dans le contenu (un item retiré du Labo ne compte plus).
+  const itemsErreurs = useMemo(() => {
+    const brut = erreursDuLabo(suivi, labo.id)
+    if (!donnees) return brut
+    const liste = { qcm: donnees.qcm, vf: donnees.vraiFaux, flash: donnees.flashcards, classer: donnees.classer }
+    return brut.filter((e) => Array.isArray(liste[e.m]) && liste[e.m].some((x) => x.id === e.id))
+  }, [suivi, labo.id, donnees])
+  const nbErreurs = itemsErreurs.length
+
+  const onglets = useMemo(() => ongletsDisponibles(labo, donnees, entreprise), [labo, donnees, entreprise])
+  const etapes = useMemo(() => etapesParcours(progression, labo.id, onglets.map((o) => o.module), (m) => !!repriseDe(suivi, labo.id, m)), [progression, labo.id, onglets, suivi])
+  const aller = useCallback((cible) => {
+    const o = ONGLETS.find((x) => x.module === cible || x.id === cible)
+    venantDOnglet = true
+    navigate(adresseLabo(labo, o ? o.id : cible))
+  }, [labo, navigate])
+
   const contexte = useMemo(() => ({
     labo, generateur, donnees, entreprise, nouvelleEntreprise, memoire, etat, gagner, badge, meilleur, resultat, toast,
-  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast])
+    compte, progression, etapes, aller, reprise, astuces, noter, erreurs: itemsErreurs, nbErreurs,
+  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast, compte, progression, etapes, aller, reprise, astuces, noter, itemsErreurs, nbErreurs])
 
   const titre = titreDe(etat.xp, titres)
-  const onglets = ongletsDisponibles(labo, donnees, entreprise)
   const badges = badgesDuLabo(onglets.map((o) => o.module))
   const nbBadges = badges.filter((b) => etat.badges[b.id]).length
   const Module = MODULES[onglet]
+  const complet = onglet === ONGLET_PARCOURS.id
+  const barre = [ONGLET_PARCOURS, ...onglets, ...(nbErreurs > 0 || onglet === ONGLET_ERREURS.id ? [{ ...ONGLET_ERREURS, titre: `À revoir (${nbErreurs})` }] : [])]
 
   // Onglets : flèches gauche/droite, Début, Fin (clavier seul).
   const surTouche = (e, i) => {
-    const n = onglets.length
+    const n = barre.length
     const cible = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key]
     if (cible === undefined) return
     e.preventDefault()
-    changerOnglet(onglets[cible].id)
+    changerOnglet(barre[cible].id)
   }
   const changerOnglet = (idOnglet) => { venantDOnglet = true; navigate(adresseLabo(labo, idOnglet)) }
   useEffect(() => {
@@ -165,7 +209,7 @@ function LaboOuvert({ labo, onglet }) {
   }, [onglet])
 
   // Contenu chargé : si l'onglet demandé n'a rien à montrer (module déclaré mais vide), on ouvre le premier qui a du contenu.
-  if (donnees && onglets.length && !onglets.some((o) => o.id === onglet)) return <Navigate to={adresseLabo(labo, onglets[0].id)} replace />
+  if (donnees && onglets.length && onglet !== ONGLET_PARCOURS.id && onglet !== ONGLET_ERREURS.id && !onglets.some((o) => o.id === onglet)) return <Navigate to={adresseLabo(labo, ONGLET_PARCOURS.id)} replace />
 
   return (
     <div className="labo space-y-4" data-labo data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
@@ -177,34 +221,12 @@ function LaboOuvert({ labo, onglet }) {
             <li aria-current="page">{labo.chapitre}</li>
           </ol>
         </nav>
-        <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{labo.emoji} </span>{labo.titre}</h1>
-        <div className="mt-3" data-labo-niveau>
-          <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
-          <div className="labo-xp" role="progressbar" aria-label="Progression vers le prochain titre" aria-valuemin={0} aria-valuemax={100} aria-valuenow={titre.pct}><span style={{ width: `${titre.pct}%` }} /></div>
-          <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
-        </div>
-        {badges.length > 0 && <details className="mt-3" data-labo-badges>
-          <summary className="labo-resume">Mes badges ({nbBadges} sur {badges.length})</summary>
-          <ul className="mt-2 space-y-1.5">
-            {badges.map((b) => (
-              <li key={b.id} className="text-sm">
-                <strong>{b.nom}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span>
-                <span className="block text-xs labo-doux">{b.quoi}</span>
-              </li>
-            ))}
-          </ul>
-        </details>}
-        <nav className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Liens vers le cours">
-          {labo.cours.map((c, i) => (
-            <Link key={c.idx} to={adresseCours(labo, c.idx)} data-labo-cours={i === 0 ? 'principal' : undefined} className={i === 0 ? 'btn-ghost labo-lien-cours' : 'lien-retour'}>
-              {i === 0 && <span aria-hidden>📖 </span>}{c.libelle}
-            </Link>
-          ))}
-        </nav>
+        <h1 className={`font-display font-medium leading-tight ${complet ? 'text-2xl' : 'text-xl'}`}><span aria-hidden>{labo.emoji} </span>{labo.titre}</h1>
+        <p className="mt-1 text-sm" data-labo-niveau>{titre.nom} <span className="labo-doux">· {titre.xp} XP</span></p>
       </header>
 
-      <div role="tablist" aria-label="Exercices du Labo" className="labo-onglets" style={{ '--labo-n': Math.min(Math.max(onglets.length, 1), 6) }}>
-        {onglets.map((o, i) => (
+      <div role="tablist" aria-label="Exercices du Labo" className="labo-onglets" style={{ '--labo-n': Math.min(Math.max(barre.length, 1), 6), '--labo-colonnes': barre.length > 6 ? 4 : 3 }}>
+        {barre.map((o, i) => (
           <button
             key={o.id}
             type="button"
@@ -236,6 +258,34 @@ function LaboOuvert({ labo, onglet }) {
           </LaboCtx.Provider>
         )}
       </div>
+
+      {complet && donnees && (
+        <section className="card p-4 space-y-3" aria-label="Niveau, badges et cours" data-labo-niveau-detail data-no-translate lang="fr">
+          <div>
+            <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
+            <div className="labo-xp" role="progressbar" aria-label="Progression vers le prochain titre" aria-valuemin={0} aria-valuemax={100} aria-valuenow={titre.pct}><span style={{ width: `${titre.pct}%` }} /></div>
+            <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
+          </div>
+          {badges.length > 0 && <details data-labo-badges>
+            <summary className="labo-resume">Mes badges ({nbBadges} sur {badges.length})</summary>
+            <ul className="mt-2 space-y-1.5">
+              {badges.map((b) => (
+                <li key={b.id} className="text-sm">
+                  <strong>{b.nom}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span>
+                  <span className="block text-xs labo-doux">{b.quoi}</span>
+                </li>
+              ))}
+            </ul>
+          </details>}
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1" aria-label="Liens vers le cours">
+            {labo.cours.map((c, i) => (
+              <Link key={c.idx} to={adresseCours(labo, c.idx)} data-labo-cours={i === 0 ? 'principal' : undefined} className={i === 0 ? 'btn-ghost labo-lien-cours' : 'lien-retour'}>
+                {i === 0 && <span aria-hidden>📖 </span>}{c.libelle}
+              </Link>
+            ))}
+          </nav>
+        </section>
+      )}
 
       {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
       {createPortal(

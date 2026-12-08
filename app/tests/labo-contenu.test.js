@@ -3,7 +3,7 @@ import { ALL_CHAPTERS, SUBJECTS, chargerTout } from '../src/data/index.js'
 import { ENTREES, PAR_MATIERE } from '../src/labo/registre/index.js'
 import { PAR_MATIERE as GENERATEURS_PAR_MATIERE } from '../src/labo/generateurs/index.js'
 import { GENERATEURS, getGenerateur } from '../src/labo/generateurs/index.js'
-import { LABOS, getLabo, MODULES, ONGLETS, ongletsDeclares, ongletsDisponibles, ongletParDefaut, aContenu } from '../src/labo/index.js'
+import { LABOS, getLabo, MODULES, ONGLETS, ongletsDeclares, ongletsDisponibles, ongletParDefaut, premierOnglet, aContenu } from '../src/labo/index.js'
 import { normaliserCalcul, verifierCalcul, corrigerLigne, toleranceParDefaut } from '../src/labo/calcul.js'
 import { creerRng } from '../src/labo/saisie.js'
 import { ENTREE_TEST, DONNEES_TEST, genererTva } from './fixtures/labo-test.js'
@@ -114,11 +114,12 @@ describe('Labo de test (fixture) : sert de modèle et de banc d’essai du valid
 })
 
 describe('moteur : onglets pilotés par les données', () => {
-  it('les huit modules ont un onglet, et l’onglet par défaut est le premier module déclaré', () => {
+  it('les huit modules ont un onglet ; l’onglet par défaut est le parcours, le premier exercice le premier module déclaré', () => {
     expect(MODULES).toEqual(['escalier', 'flashcards', 'plusMoins', 'qcm', 'vraiFaux', 'classer', 'cas', 'calcul'])
     expect(new Set(ONGLETS.map((o) => o.id)).size).toBe(8)
-    expect(ongletParDefaut(getLabo('gf-sig-caf'))).toBe('escalier')
-    expect(ongletParDefaut({ modules: ['qcm', 'cas'] })).toBe('qcm')
+    expect(premierOnglet(getLabo('gf-sig-caf'))).toBe('escalier')
+    expect(premierOnglet({ modules: ['qcm', 'cas'] })).toBe('qcm')
+    expect(ongletParDefaut(getLabo('gf-sig-caf'))).toBe('parcours')
     expect(ongletsDeclares({ modules: ['cas', 'flashcards'] }).map((o) => o.id)).toEqual(['cas', 'flashcards'])
   })
   it('un module déclaré mais vide n’a pas d’onglet ; l’escalier n’existe que si le générateur en fournit un', () => {

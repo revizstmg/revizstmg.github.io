@@ -1,59 +1,93 @@
 // QCM : une question à la fois, ordre et choix mélangés, indice facultatif (10 XP sans indice, 5 avec).
-import { useEffect, useRef, useState } from 'react'
+// 10, 20 ou toutes les questions (niveaux équilibrés s'ils existent). La partie en cours survit au changement d'onglet
+// et au rechargement (reprise) ; chaque erreur entre dans la banque « À revoir ».
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
-import { melanger } from '../saisie.js'
+import { ordreDesChoix, ordreValide, tirer } from '../tirage.js'
+import { Astuce, ChoixNombre, Question, Suite } from './commun.jsx'
 
-const NB_QUESTIONS = 10
 const XP_SANS_INDICE = 10
 const XP_AVEC_INDICE = 5
+const PETIT = 10 // jusqu'à ce nombre de questions, on commence sans choisir
 
-const tirer = (liste) => melanger(liste).slice(0, NB_QUESTIONS).map((q) => ({ ...q, choix: melanger(q.choix.map((texte, k) => ({ texte, bonne: k === q.bonne }))) }))
+const nouvelle = (liste, n) => ({ questions: tirer(liste, n).map((q) => ({ id: q.id, ordre: ordreDesChoix(q.choix.length) })), i: 0, reponse: null, indice: false, score: 0, ratees: [] })
+
+// Une reprise enregistrée n'est reprise que si toutes ses questions existent encore telles quelles.
+function reprendre(liste, r) {
+  if (!r || !Array.isArray(r.questions) || !r.questions.length) return null
+  if (!r.questions.every((x) => { const q = liste.find((y) => y.id === x?.id); return q && ordreValide(x.ordre, q.choix.length) })) return null
+  const i = Number(r.i)
+  if (!Number.isInteger(i) || i < 0 || i >= r.questions.length) return null
+  return { questions: r.questions, i, reponse: Number.isInteger(r.reponse) ? r.reponse : null, indice: !!r.indice, score: Math.max(0, Number(r.score) || 0), ratees: Array.isArray(r.ratees) ? r.ratees.filter((id) => liste.some((q) => q.id === id)) : [] }
+}
 
 export default function Qcm() {
-  const { donnees, gagner, badge, labo, resultat } = useLabo()
-  const [partie, setPartie] = useState(0)
-  return <Partie key={partie} liste={donnees.qcm} gagner={gagner} badge={badge} resultat={resultat} labo={labo} rejouer={() => setPartie((p) => p + 1)} />
+  const { donnees, reprise } = useLabo()
+  const liste = donnees.qcm
+  const [partie, setPartie] = useState(() => {
+    const r = reprendre(liste, reprise.lire('qcm'))
+    if (r) return { phase: 'debut', reprise: r }
+    return liste.length <= PETIT ? { phase: 'jeu', p: nouvelle(liste, liste.length) } : { phase: 'debut' }
+  })
+  const commencer = (n) => setPartie({ phase: 'jeu', p: nouvelle(liste, n) })
+  const rejouer = () => { reprise.effacer('qcm'); if (liste.length <= PETIT) commencer(liste.length); else setPartie({ phase: 'debut' }) }
+
+  if (partie.phase === 'jeu') return <Partie liste={liste} depart={partie.p} rejouer={rejouer} />
+  const r = partie.reprise
+  return (
+    <section className="card p-4 space-y-4" aria-labelledby="qcm-titre" data-no-translate lang="fr" data-qcm-debut>
+      <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
+      <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>
+      {r && (
+        <div className="space-y-2">
+          <button type="button" className="btn-primary w-full" data-reprendre onClick={() => setPartie({ phase: 'jeu', p: r })}>Reprendre à la question {r.i + 1}/{r.questions.length}</button>
+          <button type="button" className="btn-ghost w-full" data-recommencer onClick={() => setPartie({ phase: 'debut' })}>Recommencer</button>
+        </div>
+      )}
+      {!r && <ChoixNombre total={liste.length} onChoix={commencer} />}
+    </section>
+  )
 }
 
 const notionDe = (q) => q.notion || String(q.question).split('\n')[0]
 
-function Partie({ liste, gagner, badge, resultat, labo, rejouer }) {
-  const [questions] = useState(() => tirer(liste))
-  const [i, setI] = useState(0)
-  const [reponse, setReponse] = useState(null) // index du choix touché
-  const [indice, setIndice] = useState(false)
-  const [score, setScore] = useState(0)
-  const [ratees, setRatees] = useState([])
-  const refTitre = useRef(null)
-  const refSuite = useRef(null)
-  const q = questions[i]
-  const fini = i >= questions.length
+function Partie({ liste, depart, rejouer }) {
+  const { gagner, badge, resultat, labo, reprise, noter } = useLabo()
+  const [p, setP] = useState(depart)
+  const [avance, setAvance] = useState(false)
+  const total = p.questions.length
+  const fini = p.i >= total
+  const courante = p.questions[p.i]
+  const q = courante && liste.find((x) => x.id === courante.id)
+  const choix = q ? courante.ordre.map((k) => ({ texte: q.choix[k], bonne: k === q.bonne, k })) : []
 
-  useEffect(() => { if (i > 0) refTitre.current?.focus() }, [i]) // le focus suit la question (pas à l'ouverture de l'onglet)
-  useEffect(() => { if (reponse !== null) refSuite.current?.focus() }, [reponse])
+  useEffect(() => { if (!fini && (p.i > 0 || p.reponse !== null)) reprise.ecrire('qcm', p) }, [p]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (!fini || questions.length === 0) return
-    resultat('qcm', (score / questions.length) * 100)
-    if (ratees.length === 0) badge('sans-faute-qcm')
+    if (!fini || total === 0) return
+    reprise.effacer('qcm')
+    resultat('qcm', (p.score / total) * 100)
+    if (p.ratees.length === 0) badge('sans-faute-qcm')
   }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const repondre = (k) => {
-    if (reponse !== null) return
-    setReponse(k)
-    if (q.choix[k].bonne) { setScore(score + 1); gagner(indice ? XP_AVEC_INDICE : XP_SANS_INDICE, indice ? 'avec indice' : 'sans indice') }
-    else setRatees([...ratees, q])
+    if (p.reponse !== null) return
+    const juste = k === q.bonne
+    noter('qcm', q.id, juste)
+    if (juste) gagner(p.indice ? XP_AVEC_INDICE : XP_SANS_INDICE, p.indice ? 'avec indice' : 'sans indice')
+    setP({ ...p, reponse: k, score: p.score + (juste ? 1 : 0), ratees: juste ? p.ratees : [...p.ratees, q.id] })
   }
-  const suite = () => { setI(i + 1); setReponse(null); setIndice(false) }
+  const suite = () => { setAvance(true); setP({ ...p, i: p.i + 1, reponse: null, indice: false }) }
 
   if (fini) {
-    const pct = Math.round((score / questions.length) * 100)
+    const pct = Math.round((p.score / total) * 100)
     const message = pct === 100 ? 'Sans faute : bravo !' : pct >= 70 ? 'Très bien, il reste quelques points à consolider.' : pct >= 40 ? 'Pas mal, relis les notions ci-dessous puis rejoue.' : 'Pas de panique : relis la fiche de cours puis rejoue.'
+    const ratees = p.ratees.map((id) => liste.find((x) => x.id === id)).filter(Boolean)
     return (
       <section className="card p-4 space-y-3" data-no-translate lang="fr" data-qcm-fin>
-        <h2 className="font-display text-xl font-medium" ref={refTitre} tabIndex={-1}>Résultat du QCM</h2>
-        <p className="text-lg font-semibold" role="status">{score} sur {questions.length}</p>
+        <h2 className="font-display text-xl font-medium" tabIndex={-1}>Résultat du QCM</h2>
+        <p className="text-lg font-semibold" role="status">{p.score} sur {total}</p>
         <p className="text-sm">{message}</p>
         {ratees.length > 0 && (
           <div>
@@ -65,49 +99,35 @@ function Partie({ liste, gagner, badge, resultat, labo, rejouer }) {
             </ul>
           </div>
         )}
-        <button type="button" className="btn-primary w-full" data-rejouer onClick={rejouer}>Rejouer</button>
+        <Suite module="qcm" rejouer={rejouer} />
       </section>
     )
   }
 
   return (
-    <section className="space-y-3" aria-labelledby="qcm-titre" data-no-translate lang="fr">
-      <div className="card p-4">
-        <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
-        <div className="labo-xp mt-2" role="progressbar" aria-label="Avancement du QCM" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={i}><span style={{ width: `${(i / questions.length) * 100}%` }} /></div>
-        <p className="mt-1 text-sm labo-doux" data-qcm-compteur>Question {i + 1} sur {questions.length}</p>
-      </div>
-      <div className="card p-4 space-y-3">
-        <p className="font-semibold leading-snug whitespace-pre-line" ref={refTitre} tabIndex={-1} data-qcm-question>{q.question}</p>
-        <ul className="space-y-2">
-          {q.choix.map((c, k) => {
-            const choisi = reponse === k
-            const classe = reponse === null ? '' : c.bonne ? 'labo-juste' : choisi ? 'labo-faux' : ''
-            return (
-              <li key={k}>
-                <button type="button" className={`labo-reponse ${classe}`} data-choix={c.bonne ? 'bonne' : 'mauvaise'} disabled={reponse !== null} onClick={() => repondre(k)}>
-                  <span>{c.texte}</span>
-                  {reponse !== null && (c.bonne || choisi) && <span className="labo-pm-etat">{c.bonne ? '✓ Bonne réponse' : '✗ Ta réponse'}</span>}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-        {reponse === null && q.indice && (
-          <div>
-            <button type="button" className="btn-ghost" data-indice aria-expanded={indice} onClick={() => setIndice(true)} disabled={indice}>💡 Indice (10 XP sans, 5 XP avec)</button>
-            {indice && <p className="mt-2 text-sm" role="status" data-indice-texte>{q.indice}</p>}
-          </div>
-        )}
-        <div role="status" aria-live="polite">
-          {reponse !== null && (
-            <div className="space-y-3" data-explication>
-              <p className="text-sm"><strong>{q.choix[reponse].bonne ? 'Bien joué. ' : 'Pas tout à fait. '}</strong>{q.explication}</p>
-              <button type="button" className="btn-primary w-full" ref={refSuite} data-suite onClick={suite}>{i + 1 < questions.length ? 'Question suivante' : 'Voir mon résultat'}</button>
-            </div>
-          )}
+    <>
+    {p.i === 0 && p.reponse === null && <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
+    <Question
+      key={`${p.i}-${q.id}`}
+      q={q}
+      choix={choix}
+      reponse={p.reponse}
+      indice={p.indice}
+      onRepondre={repondre}
+      onIndice={() => setP({ ...p, indice: true })}
+      onSuite={suite}
+      libelleSuite={p.i + 1 < total ? 'Question suivante' : 'Voir mon résultat'}
+      avance={avance}
+      attrQuestion={{ 'data-qcm-question': '' }}
+      xpIndice="10 XP sans, 5 avec"
+      enTete={(
+        <div className="card p-4" data-no-translate lang="fr">
+          <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
+          <div className="labo-xp mt-2" role="progressbar" aria-label="Avancement du QCM" aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
+          <p className="mt-1 text-sm labo-doux" data-qcm-compteur>Question {p.i + 1} sur {total}</p>
         </div>
-      </div>
-    </section>
+      )}
+    />
+    </>
   )
 }

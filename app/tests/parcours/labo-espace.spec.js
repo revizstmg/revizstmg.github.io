@@ -77,6 +77,7 @@ test('progression : un QCM fait passe le chapitre « en cours », la série et �
   const titre = (await ligne.locator('span').first().innerText()).trim()
   await ligne.click()
   await page.locator('[data-onglet="qcm"]').click()
+  await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click()
   for (let i = 0; i < 12; i++) {
     if (await page.locator('[data-qcm-fin]').count()) break
     await page.locator('[data-choix="bonne"]').first().click()
@@ -117,7 +118,7 @@ test('chapitres maîtrisés, série et badges d’après la progression enregist
 test('routes : /labo/m/… n’est pas un Labo, les anciennes adresses marchent encore', async ({ page }) => {
   await preparer(page)
   await page.goto('./#/labo/gf-sig-caf'); await attendreAccueil(page)
-  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/escalier$/)
+  await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/parcours$/)
   await expect(page.locator('[data-labo]')).toBeVisible()
   await page.goto('./#/labo/auto/droit-t5/0')
   await expect(page).toHaveURL(/#\/labo\/auto\/droit-t5\/0\/[a-z-]+$/)

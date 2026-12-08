@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { melanger } from '../saisie.js'
+import { Suite } from './commun.jsx'
 
 const CYCLE = [null, '+', '-', 'x']
 const SYMBOLE = { '+': '+', '-': '−', x: '✗' }
@@ -28,13 +29,13 @@ export default function PlusOuMoins() {
           ))}
         </div>
       </div>
-      <Formule key={`${formules[courante].id}-${partie}`} formule={formules[courante]} reussies={reussies} onReussie={() => forcer((n) => n + 1)}
+      <Formule key={`${formules[courante].id}-${partie}`} formule={formules[courante]} total={formules.length} reussies={reussies} onReussie={() => forcer((n) => n + 1)}
         suivante={() => { setCourante((courante + 1) % formules.length); setPartie((p) => p + 1) }} recommencer={() => setPartie((p) => p + 1)} />
     </section>
   )
 }
 
-function Formule({ formule, reussies, onReussie, suivante, recommencer }) {
+function Formule({ formule, total, reussies, onReussie, suivante, recommencer }) {
   const { gagner, resultat } = useLabo()
   const [elements] = useState(() => melanger(formule.elements))
   const [choix, setChoix] = useState({})
@@ -99,6 +100,7 @@ function Formule({ formule, reussies, onReussie, suivante, recommencer }) {
             <button type="button" className="btn-ghost" onClick={recommencer}>Recommencer</button>
             <button type="button" className="btn-primary" onClick={suivante}>Formule suivante</button>
           </div>
+          {reussies.size >= total && <Suite module="plusMoins" focus={false} />}
         </div>
       )}
     </div>

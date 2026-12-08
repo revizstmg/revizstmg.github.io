@@ -6,7 +6,7 @@ import { ALL_CHAPTERS, getSubject, matiereChargee } from '../data/index.js'
 import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme/index.js'
 import { laboAuto, matiereAvecLaboAuto } from './auto.js'
 import { laboDuChapitre } from './index.js'
-import { etatLabo } from './progression.js'
+import { etatLabo, jauge } from './progression.js'
 
 export const matiereDuLabo = (subject) => !!subject && !subject.comingSoon && !subject.resourceOnly && matiereAvecLaboAuto(subject.id)
 
@@ -41,14 +41,15 @@ export function plan(subjectId) {
 
 export const lignesDuPlan = (themes) => themes.flatMap((t) => t.groupes.flatMap((g) => g.lignes))
 
-// { total, maitrises, commences } d'une matière pour une progression donnée.
+// { total, maitrises, commences, pct } d'une matière pour une progression donnée (pct : maîtrise moyenne des chapitres, 0 à 100).
 export function bilanMatiere(lignes, prog) {
-  let maitrises = 0, commences = 0
+  let maitrises = 0, commences = 0, somme = 0
   for (const l of lignes) {
     const e = etatLabo(prog, l.labo.id, l.labo.modules).etat
     if (e === 'maitrise') maitrises += 1
     if (e !== 'pas-commence') commences += 1
+    somme += jauge(prog, l.labo.id, l.labo.modules).pct
   }
-  return { total: lignes.length, maitrises, commences }
+  return { total: lignes.length, maitrises, commences, pct: lignes.length ? Math.round(somme / lignes.length) : 0 }
 }
 
