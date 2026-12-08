@@ -1,0 +1,599 @@
+{
+  "id": "lng-de-comparatifs-adjectifs",
+  "titre": "Comparatifs, superlatifs et adjectifs",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Le comparatif régulier",
+      "verso": "Adjectif + -er : schnell, schneller ; billig, billiger. On compare avec als : Der Zug ist schneller als das Auto."
+    },
+    {
+      "id": "f2",
+      "recto": "Le superlatif régulier",
+      "verso": "am + adjectif + -sten : am schnellsten. Après -d, -t, -s, -z, -sch : am ältesten, am heißesten."
+    },
+    {
+      "id": "f3",
+      "recto": "Comparatif avec tréma",
+      "verso": "groß, größer ; alt, älter ; jung, jünger ; lang, länger ; kurz, kürzer ; warm, wärmer."
+    },
+    {
+      "id": "f4",
+      "recto": "Comparatifs irréguliers : gut, viel, gern",
+      "verso": "gut, besser, am besten ; viel, mehr, am meisten ; gern, lieber, am liebsten."
+    },
+    {
+      "id": "f5",
+      "recto": "Comparatifs irréguliers : hoch, nah",
+      "verso": "hoch, höher, am höchsten ; nah, näher, am nächsten."
+    },
+    {
+      "id": "f6",
+      "recto": "L’égalité : so ... wie",
+      "verso": "Er ist so groß wie sein Vater. Négation : nicht so ... wie (moins que)."
+    },
+    {
+      "id": "f7",
+      "recto": "L’inégalité : als",
+      "verso": "Er ist größer als sein Vater. Après un comparatif, on emploie als, pas wie."
+    },
+    {
+      "id": "f8",
+      "recto": "je ... desto / umso",
+      "verso": "Je mehr du lernst, desto besser wirst du. La première partie envoie le verbe en fin."
+    },
+    {
+      "id": "f9",
+      "recto": "Adjectif épithète : après l’article défini (déclinaison faible)",
+      "verso": "Nom. masc. -e : der große Mann ; fém. -e ; neutre -e. Tous les autres cas : -en."
+    },
+    {
+      "id": "f10",
+      "recto": "Adjectif après ein (déclinaison mixte)",
+      "verso": "Nominatif : ein großer Mann, eine große Frau, ein großes Kind. Accusatif masc. : einen großen Mann."
+    },
+    {
+      "id": "f11",
+      "recto": "Adjectif sans article (déclinaison forte)",
+      "verso": "Les terminaisons reprennent celles de l’article : guter Wein, frische Milch, kaltes Wasser."
+    },
+    {
+      "id": "f12",
+      "recto": "Pas de terminaison à l’attribut",
+      "verso": "Der Mann ist groß. Die Frau ist nett. Seulement devant un nom (épithète)."
+    },
+    {
+      "id": "f13",
+      "recto": "Comparatif épithète",
+      "verso": "Il se décline : ein größeres Haus, der schnellere Zug."
+    },
+    {
+      "id": "f14",
+      "recto": "Superlatif épithète",
+      "verso": "Se décline avec l’article défini : der größte Tisch, die beste Idee."
+    },
+    {
+      "id": "f15",
+      "recto": "Comparatif de gern",
+      "verso": "Ich trinke gern Tee, lieber Kaffee, am liebsten Wasser."
+    },
+    {
+      "id": "f16",
+      "recto": "Comparatif de viel et wenig",
+      "verso": "viel, mehr, am meisten ; wenig, weniger, am wenigsten. Pas de terminaison devant un nom sans article : mehr Zeit."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Der Komparativ von « groß » ist :",
+      "choix": [
+        "großer",
+        "größer",
+        "mehr groß",
+        "am größten"
+      ],
+      "bonne": 1,
+      "indice": "Voyelle ö.",
+      "explication": "Groß, größer, am größten.",
+      "retours": [
+        "Il manque le tréma sur o.",
+        "",
+        "Cette tournure n’existe pas en allemand.",
+        "C’est le superlatif."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q2",
+      "question": "Er ist ___ als sein Bruder. (alt)",
+      "choix": [
+        "älter",
+        "alter",
+        "am ältesten",
+        "so alt"
+      ],
+      "bonne": 0,
+      "indice": "Pense à la voyelle a.",
+      "explication": "Alt, älter, am ältesten.",
+      "retours": [
+        "",
+        "Il manque le tréma.",
+        "C’est un superlatif.",
+        "So alt s’emploie avec wie."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q3",
+      "question": "Der Superlativ von « gut » ist :",
+      "choix": [
+        "am gutesten",
+        "am bessersten",
+        "am gutsten",
+        "am besten"
+      ],
+      "bonne": 3,
+      "indice": "Irrégulier.",
+      "explication": "Gut, besser, am besten.",
+      "retours": [
+        "Gut est irrégulier.",
+        "Besser est déjà le comparatif.",
+        "Gut est irrégulier.",
+        ""
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q4",
+      "question": "Ich trinke ___ Tee als Kaffee.",
+      "choix": [
+        "gerner",
+        "mehr gern",
+        "lieber",
+        "liebsten"
+      ],
+      "bonne": 2,
+      "indice": "Préférence.",
+      "explication": "Gern, lieber, am liebsten.",
+      "retours": [
+        "Gern est irrégulier.",
+        "Cette tournure n’existe pas.",
+        "",
+        "Liebsten fait partie du superlatif."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q5",
+      "question": "Er ist so groß ___ sein Vater.",
+      "choix": [
+        "als",
+        "wie",
+        "denn",
+        "dass"
+      ],
+      "bonne": 1,
+      "indice": "Il s’agit d’une égalité.",
+      "explication": "Égalité : so ... wie.",
+      "retours": [
+        "Als s’emploie après un comparatif.",
+        "",
+        "Denn est une conjonction de cause.",
+        "Dass introduit une subordonnée."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q6",
+      "question": "Er ist größer ___ sein Vater.",
+      "choix": [
+        "als",
+        "wie",
+        "denn",
+        "von"
+      ],
+      "bonne": 0,
+      "indice": "Inégalité.",
+      "explication": "Comparatif : als.",
+      "retours": [
+        "",
+        "Wie s’emploie pour l’égalité.",
+        "Denn est une conjonction de cause.",
+        "Von ne s’emploie pas en comparaison."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q7",
+      "question": "Das ist ___ Haus der Stadt. (hoch)",
+      "choix": [
+        "das höher",
+        "am höchsten",
+        "das hochste",
+        "das höchste"
+      ],
+      "bonne": 3,
+      "indice": "Superlatif avant le nom.",
+      "explication": "Hoch, höher, am höchsten ; épithète : das höchste Haus.",
+      "retours": [
+        "Il faut le superlatif décliné.",
+        "Am höchsten s’emploie avec un verbe, pas devant un nom.",
+        "Il manque le tréma.",
+        ""
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q8",
+      "question": "Quelle phrase est correcte ? (alt)",
+      "choix": [
+        "Der alter Mann ist mein Chef.",
+        "Der alten Mann ist mein Chef.",
+        "Der alte Mann ist mein Chef.",
+        "Der altes Mann ist mein Chef."
+      ],
+      "bonne": 2,
+      "indice": "Déclinaison faible.",
+      "explication": "Der alte Mann : après l’article défini, -e au nominatif.",
+      "retours": [
+        "Après l’article défini, le nominatif masculin prend -e.",
+        "-en est pour l’accusatif ou le datif.",
+        "",
+        "-es est la terminaison du neutre."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q9",
+      "question": "Quelle phrase est correcte ? (neu)",
+      "choix": [
+        "Ich kaufe einen neue Computer.",
+        "Ich kaufe einen neuen Computer.",
+        "Ich kaufe einen neuer Computer.",
+        "Ich kaufe einen neues Computer."
+      ],
+      "bonne": 1,
+      "indice": "Accusatif masculin.",
+      "explication": "Einen neuen Computer : accusatif masculin.",
+      "retours": [
+        "Au masculin accusatif après einen, la terminaison est -en.",
+        "",
+        "-er est le nominatif masculin sans article.",
+        "-es est la terminaison du neutre."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q10",
+      "question": "Quelle phrase est correcte ? (nett)",
+      "choix": [
+        "Eine nette Frau wohnt hier.",
+        "Eine netter Frau wohnt hier.",
+        "Eine nettes Frau wohnt hier.",
+        "Eine netten Frau wohnt hier."
+      ],
+      "bonne": 0,
+      "indice": "Nominatif féminin.",
+      "explication": "Eine nette Frau.",
+      "retours": [
+        "",
+        "-er est le masculin.",
+        "-es est le neutre.",
+        "-en n’est pas la terminaison du nominatif féminin."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q11",
+      "question": "Der Superlativ von « teuer » est :",
+      "choix": [
+        "am teurten",
+        "am teurer",
+        "am teuerer",
+        "am teuersten"
+      ],
+      "bonne": 3,
+      "indice": "Superlatif régulier.",
+      "explication": "Teuer, teurer, am teuersten.",
+      "retours": [
+        "Le e du radical se conserve ici.",
+        "Teurer est le comparatif.",
+        "Cette forme n’existe pas.",
+        ""
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q12",
+      "question": "Je mehr ich lerne, ___ besser verstehe ich.",
+      "choix": [
+        "denn",
+        "als",
+        "desto",
+        "aber"
+      ],
+      "bonne": 2,
+      "indice": "Plus ... plus.",
+      "explication": "Je ... desto : plus ... plus.",
+      "retours": [
+        "Denn est une conjonction de cause.",
+        "Als introduit une comparaison.",
+        "",
+        "Aber exprime une opposition."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q13",
+      "question": "Er hat ___ Zeit als ich. (viel)",
+      "choix": [
+        "am meisten",
+        "mehr",
+        "wenig",
+        "lieber"
+      ],
+      "bonne": 1,
+      "indice": "Comparatif irrégulier.",
+      "explication": "Viel, mehr, am meisten.",
+      "retours": [
+        "Am meisten est le superlatif.",
+        "",
+        "Wenig signifie peu.",
+        "Lieber est le comparatif de gern."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    },
+    {
+      "id": "q14",
+      "question": "Quelle phrase est correcte ? (attribut)",
+      "choix": [
+        "Der Mann ist groß.",
+        "Der Mann ist große.",
+        "Der Mann ist großer.",
+        "Der Mann ist großen."
+      ],
+      "bonne": 0,
+      "indice": "Après le verbe sein.",
+      "explication": "L’adjectif attribut est invariable.",
+      "retours": [
+        "",
+        "Pas de terminaison à l’attribut.",
+        "Pas de terminaison à l’attribut.",
+        "Pas de terminaison à l’attribut."
+      ],
+      "notion": "Comparatifs, superlatifs et adjectifs"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le comparatif de « gut » est « gutter ».",
+      "vrai": false,
+      "explication": "Gut, besser."
+    },
+    {
+      "id": "v2",
+      "texte": "On emploie « als » après un comparatif.",
+      "vrai": true,
+      "explication": "Größer als."
+    },
+    {
+      "id": "v3",
+      "texte": "Le superlatif de « viel » est « am meisten ».",
+      "vrai": true,
+      "explication": "Viel, mehr, am meisten."
+    },
+    {
+      "id": "v4",
+      "texte": "L’adjectif attribut prend une terminaison.",
+      "vrai": false,
+      "explication": "Der Mann ist groß."
+    },
+    {
+      "id": "v5",
+      "texte": "Pour l’égalité, on emploie « so ... wie ».",
+      "vrai": true,
+      "explication": "So groß wie."
+    },
+    {
+      "id": "v6",
+      "texte": "Le comparatif de « jung » est « jünger ».",
+      "vrai": true,
+      "explication": "Tréma sur u."
+    },
+    {
+      "id": "v7",
+      "texte": "« Am liebsten » est le superlatif de « gern ».",
+      "vrai": true,
+      "explication": "Gern, lieber, am liebsten."
+    },
+    {
+      "id": "v8",
+      "texte": "Après l’article défini, l’adjectif au nominatif masculin se termine par -er.",
+      "vrai": false,
+      "explication": "Déclinaison faible : -e."
+    },
+    {
+      "id": "v9",
+      "texte": "On dit « ein große Haus ».",
+      "vrai": false,
+      "explication": "On dit : ein großes Haus."
+    },
+    {
+      "id": "v10",
+      "texte": "Le superlatif de « nah » est « am nächsten ».",
+      "vrai": true,
+      "explication": "Nah, näher, am nächsten."
+    },
+    {
+      "id": "v11",
+      "texte": "« Je ... desto » exprime une opposition.",
+      "vrai": false,
+      "explication": "Il exprime une proportion."
+    },
+    {
+      "id": "v12",
+      "texte": "Le comparatif de « hoch » est « höher ».",
+      "vrai": true,
+      "explication": "Hoch, höher, am höchsten."
+    },
+    {
+      "id": "v13",
+      "texte": "« Wenig » a pour comparatif « weniger ».",
+      "vrai": true,
+      "explication": "Wenig, weniger, am wenigsten."
+    },
+    {
+      "id": "v14",
+      "texte": "Le comparatif de « klein » prend un tréma.",
+      "vrai": false,
+      "explication": "Klein, kleiner : pas de tréma."
+    },
+    {
+      "id": "v15",
+      "texte": "Sans article, l’adjectif reprend la terminaison de l’article : « guter Wein ».",
+      "vrai": true,
+      "explication": "Déclinaison forte."
+    },
+    {
+      "id": "v16",
+      "texte": "« Am schnellsten » est un comparatif.",
+      "vrai": false,
+      "explication": "C’est un superlatif."
+    },
+    {
+      "id": "v17",
+      "texte": "Le comparatif de « viel » est « vieler ».",
+      "vrai": false,
+      "explication": "Viel, mehr, am meisten."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Tréma au comparatif ou non ?",
+      "consigne": "Range chaque adjectif : tréma au comparatif ou forme sans tréma.",
+      "categories": [
+        {
+          "id": "tre",
+          "libelle": "Avec tréma"
+        },
+        {
+          "id": "pas",
+          "libelle": "Sans tréma"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "groß (größer)",
+          "categorie": "tre"
+        },
+        {
+          "id": "e2",
+          "texte": "alt (älter)",
+          "categorie": "tre"
+        },
+        {
+          "id": "e3",
+          "texte": "jung (jünger)",
+          "categorie": "tre"
+        },
+        {
+          "id": "e4",
+          "texte": "lang (länger)",
+          "categorie": "tre"
+        },
+        {
+          "id": "e5",
+          "texte": "warm (wärmer)",
+          "categorie": "tre"
+        },
+        {
+          "id": "e6",
+          "texte": "klein (kleiner)",
+          "categorie": "pas"
+        },
+        {
+          "id": "e7",
+          "texte": "schnell (schneller)",
+          "categorie": "pas"
+        },
+        {
+          "id": "e8",
+          "texte": "neu (neuer)",
+          "categorie": "pas"
+        },
+        {
+          "id": "e9",
+          "texte": "billig (billiger)",
+          "categorie": "pas"
+        }
+      ],
+      "explication": "Beaucoup d’adjectifs courts d’une syllabe avec a, o, u prennent le tréma, mais pas tous."
+    },
+    {
+      "id": "c2",
+      "titre": "Positif, comparatif ou superlatif ?",
+      "consigne": "Range chaque forme selon son degré.",
+      "categories": [
+        {
+          "id": "pos",
+          "libelle": "Positif"
+        },
+        {
+          "id": "comp",
+          "libelle": "Comparatif"
+        },
+        {
+          "id": "sup",
+          "libelle": "Superlatif"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "schön",
+          "categorie": "pos"
+        },
+        {
+          "id": "e2",
+          "texte": "gut",
+          "categorie": "pos"
+        },
+        {
+          "id": "e3",
+          "texte": "schöner",
+          "categorie": "comp"
+        },
+        {
+          "id": "e4",
+          "texte": "besser",
+          "categorie": "comp"
+        },
+        {
+          "id": "e5",
+          "texte": "mehr",
+          "categorie": "comp"
+        },
+        {
+          "id": "e6",
+          "texte": "am schönsten",
+          "categorie": "sup"
+        },
+        {
+          "id": "e7",
+          "texte": "am besten",
+          "categorie": "sup"
+        },
+        {
+          "id": "e8",
+          "texte": "am meisten",
+          "categorie": "sup"
+        }
+      ],
+      "explication": "Positif : forme de base ; comparatif : -er ou forme irrégulière ; superlatif : am ... -sten."
+    }
+  ]
+}
