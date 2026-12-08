@@ -1,3 +1,41 @@
-// Labo de compréhension écrite (de) : l'entrée vient du moteur (lecture.js), le contenu de data/lng-de-lecture.json.
+// Labos d'exercices d'allemand : vocabulaire, grammaire, conjugaison, connecteurs. La compréhension écrite vient du moteur (lecture.js).
 import { entreeLecture } from '../lecture.js'
-export default [entreeLecture('de')]
+export default [
+  entreeLecture('de'),
+  {
+    id: "lng-de-entreprise",
+    titre: "Labo : l’entreprise et le commerce",
+    emoji: "🏢",
+    resume: "Vocabulaire allemand de l’entreprise, de la vente et de la gestion : cartes, QCM, vrai/faux et classements.",
+    matiere: 'langues',
+    langue: 'de',
+    sections: [0],
+    chapitre: "Vocabulaire de l’entreprise et du commerce",
+    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer'],
+    donnees: () => import('../data/lng-de-entreprise.json'),
+  },
+  {
+    id: "lng-de-numerique",
+    titre: "Labo : le numérique et Internet",
+    emoji: "💻",
+    resume: "Vocabulaire allemand de l’informatique, d’Internet et des réseaux sociaux : cartes, QCM, vrai/faux et classements.",
+    matiere: 'langues',
+    langue: 'de',
+    sections: [0],
+    chapitre: "Vocabulaire du numérique",
+    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer'],
+    donnees: () => import('../data/lng-de-numerique.json'),
+  },
+  {
+    id: "lng-de-travail",
+    titre: "Labo : le travail et la candidature",
+    emoji: "💼",
+    resume: "Vocabulaire allemand du travail, des métiers, du CV et de l’entretien : cartes, QCM, vrai/faux et classements.",
+    matiere: 'langues',
+    langue: 'de',
+    sections: [0],
+    chapitre: "Vocabulaire du travail et de la candidature",
+    modules: ['flashcards', 'qcm', 'vraiFaux', 'classer'],
+    donnees: () => import('../data/lng-de-travail.json'),
+  },
+]

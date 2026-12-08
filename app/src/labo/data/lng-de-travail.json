@@ -1,0 +1,612 @@
+{
+  "id": "lng-de-travail",
+  "titre": "Vocabulaire du travail et de la candidature",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "die Arbeit",
+      "verso": "Le travail. Ex. : Ich gehe zur Arbeit. Le verbe : arbeiten."
+    },
+    {
+      "id": "f2",
+      "recto": "der Beruf",
+      "verso": "Le métier, la profession. Ex. : Was sind Sie von Beruf?"
+    },
+    {
+      "id": "f3",
+      "recto": "die Stelle / der Job",
+      "verso": "Le poste, l’emploi. Ex. : Er sucht eine neue Stelle."
+    },
+    {
+      "id": "f4",
+      "recto": "die Bewerbung",
+      "verso": "La candidature. Le verbe : sich bewerben um + Akkusativ (postuler à)."
+    },
+    {
+      "id": "f5",
+      "recto": "der Lebenslauf",
+      "verso": "Le CV (littéralement « le cours de la vie »)."
+    },
+    {
+      "id": "f6",
+      "recto": "das Vorstellungsgespräch",
+      "verso": "L’entretien d’embauche."
+    },
+    {
+      "id": "f7",
+      "recto": "das Gehalt / der Lohn",
+      "verso": "Le salaire (Gehalt : mensuel, employé ; Lohn : ouvrier, à l’heure)."
+    },
+    {
+      "id": "f8",
+      "recto": "der Arbeitgeber / der Arbeitnehmer",
+      "verso": "L’employeur / le salarié."
+    },
+    {
+      "id": "f9",
+      "recto": "arbeitslos sein",
+      "verso": "Être au chômage. Der Arbeitslose : le chômeur."
+    },
+    {
+      "id": "f10",
+      "recto": "die Kündigung",
+      "verso": "Le licenciement ou la démission (écrit de rupture du contrat). Le verbe : kündigen."
+    },
+    {
+      "id": "f11",
+      "recto": "die Erfahrung",
+      "verso": "L’expérience. Ex. : Er hat zwei Jahre Berufserfahrung."
+    },
+    {
+      "id": "f12",
+      "recto": "das Praktikum",
+      "verso": "Le stage. Pluriel : die Praktika. Le stagiaire : der Praktikant."
+    },
+    {
+      "id": "f13",
+      "recto": "die Ausbildung",
+      "verso": "La formation professionnelle, l’apprentissage. Ex. : eine Ausbildung machen."
+    },
+    {
+      "id": "f14",
+      "recto": "die Besprechung / die Sitzung",
+      "verso": "La réunion. Ex. : Wir haben um zehn Uhr eine Besprechung."
+    },
+    {
+      "id": "f15",
+      "recto": "der Urlaub",
+      "verso": "Les congés. Ex. : Ich habe drei Wochen Urlaub."
+    },
+    {
+      "id": "f16",
+      "recto": "befördert werden",
+      "verso": "Être promu. Die Beförderung : la promotion."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Wie sagt man « le CV » auf Deutsch?",
+      "choix": [
+        "das Zeugnis",
+        "der Lebenslauf",
+        "der Brief",
+        "der Beruf"
+      ],
+      "bonne": 1,
+      "indice": "Mot composé : Leben + Lauf.",
+      "explication": "Der Lebenslauf résume la formation et les expériences.",
+      "retours": [
+        "Das Zeugnis est le bulletin ou le certificat de travail.",
+        "",
+        "Der Brief est la lettre.",
+        "Der Beruf est le métier."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q2",
+      "question": "Ich möchte mich ___ diese Stelle bewerben.",
+      "choix": [
+        "um",
+        "für",
+        "auf",
+        "zu"
+      ],
+      "bonne": 0,
+      "indice": "Le verbe a une préposition fixe.",
+      "explication": "Sich bewerben um + Akkusativ.",
+      "retours": [
+        "",
+        "Le verbe est sich bewerben um, pas für.",
+        "On dit bewerben um (ou auf en usage régional), la norme est um.",
+        "Zu ne s’emploie pas avec bewerben."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q3",
+      "question": "Ein Praktikum ist :",
+      "choix": [
+        "ein unbefristeter Arbeitsvertrag",
+        "ein Gehalt",
+        "eine Entlassung",
+        "ein zeitlich begrenzter Einsatz im Betrieb, oft während der Ausbildung"
+      ],
+      "bonne": 3,
+      "indice": "Pense au stage en entreprise.",
+      "explication": "Das Praktikum est un stage de durée limitée.",
+      "retours": [
+        "Un contrat sans limite est unbefristet, ce n’est pas un stage.",
+        "Le salaire est das Gehalt.",
+        "La Entlassung est le licenciement.",
+        ""
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q4",
+      "question": "Wer arbeitet für einen Arbeitgeber ?",
+      "choix": [
+        "Der Kunde",
+        "Der Lieferant",
+        "Der Arbeitnehmer",
+        "Der Chef"
+      ],
+      "bonne": 2,
+      "indice": "Nehmen = prendre un travail.",
+      "explication": "Arbeitnehmer = salarié, Arbeitgeber = employeur.",
+      "retours": [
+        "Le client achète, il ne travaille pas pour l’employeur.",
+        "Le fournisseur est externe à l’entreprise.",
+        "",
+        "Le chef est lui-même un employeur ou un cadre."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q5",
+      "question": "Wie sagt man « le licenciement » ?",
+      "choix": [
+        "die Bewerbung",
+        "die Kündigung",
+        "die Besprechung",
+        "die Beförderung"
+      ],
+      "bonne": 1,
+      "indice": "Le verbe est kündigen.",
+      "explication": "Die Kündigung : rupture du contrat, par l’employeur ou le salarié.",
+      "retours": [
+        "Die Bewerbung est la candidature.",
+        "",
+        "Die Besprechung est la réunion.",
+        "Die Beförderung est la promotion."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q6",
+      "question": "Welcher Satz ist richtig?",
+      "choix": [
+        "Er hat letztes Jahr eine Ausbildung gemacht.",
+        "Er ist letztes Jahr eine Ausbildung gemacht.",
+        "Er hat letztes Jahr eine Ausbildung machen.",
+        "Er hat eine Ausbildung gemacht letztes Jahr."
+      ],
+      "bonne": 0,
+      "indice": "Le participe passé est à la fin.",
+      "explication": "Perfekt : hat + complément + gemacht.",
+      "retours": [
+        "",
+        "Machen se conjugue avec haben, pas sein.",
+        "Il faut le participe passé gemacht.",
+        "Le participe passé se place en fin de phrase."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q7",
+      "question": "Beim Vorstellungsgespräch sagt man zur Begrüßung :",
+      "choix": [
+        "Tschüss, bis später!",
+        "Hallo, was geht?",
+        "Gute Nacht, Herr Müller.",
+        "Guten Tag, ich freue mich, Sie kennenzulernen."
+      ],
+      "bonne": 3,
+      "indice": "Registre formel.",
+      "explication": "Une formule polie, avec Sie.",
+      "retours": [
+        "Tschüss est trop familier pour un entretien.",
+        "Registre bien trop familier.",
+        "Gute Nacht se dit pour se quitter le soir.",
+        ""
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q8",
+      "question": "Ein Mensch ohne Arbeit ist :",
+      "choix": [
+        "arbeitsam",
+        "berufstätig",
+        "arbeitslos",
+        "arbeitgebend"
+      ],
+      "bonne": 2,
+      "indice": "-los = sans.",
+      "explication": "Le suffixe -los veut dire sans.",
+      "retours": [
+        "Arbeitsam veut dire travailleur, qui aime travailler.",
+        "Berufstätig veut dire qui exerce un métier.",
+        "",
+        "Ce mot n’est pas courant et ne désigne pas le chômage."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q9",
+      "question": "Was bedeutet « Gehalt » ?",
+      "choix": [
+        "Le congé",
+        "Le salaire mensuel",
+        "Le contrat",
+        "L’horaire"
+      ],
+      "bonne": 1,
+      "indice": "On le reçoit en fin de mois.",
+      "explication": "Das Gehalt est payé chaque mois aux employés.",
+      "retours": [
+        "Les congés : der Urlaub.",
+        "",
+        "Le contrat : der Vertrag.",
+        "L’horaire : die Arbeitszeit."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q10",
+      "question": "Er sucht eine neue ___.",
+      "choix": [
+        "Stelle",
+        "Stellt",
+        "Stellung",
+        "Stieg"
+      ],
+      "bonne": 0,
+      "indice": "Accord : eine neue + nom féminin.",
+      "explication": "Eine Stelle suchen = chercher un poste.",
+      "retours": [
+        "",
+        "Stellt est une forme verbale, il faut un nom après neue.",
+        "Stellung existe, mais l’expression courante est eine Stelle suchen.",
+        "Ce mot n’existe pas ici."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q11",
+      "question": "Quel mot désigne la réunion ?",
+      "choix": [
+        "die Bewerbung",
+        "die Beförderung",
+        "die Bezahlung",
+        "die Besprechung"
+      ],
+      "bonne": 3,
+      "indice": "On y parle ensemble.",
+      "explication": "Die Besprechung vient de sprechen (parler).",
+      "retours": [
+        "Candidature.",
+        "Promotion.",
+        "Rémunération.",
+        ""
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q12",
+      "question": "Ich habe nächste Woche Urlaub. Das heißt :",
+      "choix": [
+        "Je serai en réunion la semaine prochaine.",
+        "Je suis au chômage depuis la semaine dernière.",
+        "Je serai en congé la semaine prochaine.",
+        "Je pars en stage la semaine prochaine."
+      ],
+      "bonne": 2,
+      "indice": "Pense aux vacances.",
+      "explication": "Der Urlaub : les congés.",
+      "retours": [
+        "Réunion = Besprechung, pas Urlaub.",
+        "Chômage = Arbeitslosigkeit.",
+        "",
+        "Stage = Praktikum."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q13",
+      "question": "Quel est le verbe de « die Bewerbung » ?",
+      "choix": [
+        "bewerten",
+        "sich bewerben",
+        "bewirten",
+        "bearbeiten"
+      ],
+      "bonne": 1,
+      "indice": "Le verbe est réfléchi.",
+      "explication": "Sich bewerben (um) = postuler.",
+      "retours": [
+        "Bewerten veut dire évaluer, noter.",
+        "",
+        "Bewirten veut dire servir des invités.",
+        "Bearbeiten veut dire traiter, travailler un dossier."
+      ],
+      "notion": "Vocabulaire du travail"
+    },
+    {
+      "id": "q14",
+      "question": "Wie sagt man « être promu » ?",
+      "choix": [
+        "befördert werden",
+        "gekündigt werden",
+        "versetzt werden",
+        "eingestellt werden"
+      ],
+      "bonne": 0,
+      "indice": "Le contraire d’un renvoi.",
+      "explication": "Befördert werden = être promu (passif avec werden).",
+      "retours": [
+        "",
+        "Cela veut dire être licencié.",
+        "Versetzt werden : être muté.",
+        "Eingestellt werden : être embauché."
+      ],
+      "notion": "Vocabulaire du travail"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Der Lebenslauf ist ein Dokument, das die Ausbildung und Erfahrung zeigt.",
+      "vrai": true,
+      "explication": "Le CV présente les études et les expériences."
+    },
+    {
+      "id": "v2",
+      "texte": "Wer arbeitslos ist, hat einen festen Job.",
+      "vrai": false,
+      "explication": "Arbeitslos = sans emploi."
+    },
+    {
+      "id": "v3",
+      "texte": "Das Praktikum ist meistens ein unbefristeter Vertrag.",
+      "vrai": false,
+      "explication": "Un stage est limité dans le temps."
+    },
+    {
+      "id": "v4",
+      "texte": "Man schreibt eine Bewerbung, um eine Stelle zu bekommen.",
+      "vrai": true,
+      "explication": "La Bewerbung sert à postuler."
+    },
+    {
+      "id": "v5",
+      "texte": "Der Arbeitgeber zahlt das Gehalt.",
+      "vrai": true,
+      "explication": "L’employeur verse le salaire."
+    },
+    {
+      "id": "v6",
+      "texte": "« Kündigen » kann « démissionner » oder « licencier » bedeuten.",
+      "vrai": true,
+      "explication": "Kündigen = résilier un contrat de travail, selon qui le fait."
+    },
+    {
+      "id": "v7",
+      "texte": "« Die Besprechung » ist ein Urlaubstag.",
+      "vrai": false,
+      "explication": "Besprechung = réunion."
+    },
+    {
+      "id": "v8",
+      "texte": "Der Arbeitnehmer ist der Chef der Firma.",
+      "vrai": false,
+      "explication": "Le salarié n’est pas le chef."
+    },
+    {
+      "id": "v9",
+      "texte": "Im Deutschen sagt man « Berufserfahrung » für l’expérience professionnelle.",
+      "vrai": true,
+      "explication": "Berufserfahrung = expérience professionnelle."
+    },
+    {
+      "id": "v10",
+      "texte": "« Sich bewerben » braucht den Dativ.",
+      "vrai": false,
+      "explication": "Sich bewerben um + Akkusativ."
+    },
+    {
+      "id": "v11",
+      "texte": "Bei Urlaub arbeitet man nicht.",
+      "vrai": true,
+      "explication": "Urlaub = congés."
+    },
+    {
+      "id": "v12",
+      "texte": "Das Gehalt wird meistens pro Stunde gezahlt.",
+      "vrai": false,
+      "explication": "Le Gehalt est mensuel ; l’Lohn peut être à l’heure."
+    },
+    {
+      "id": "v13",
+      "texte": "Ein Vorstellungsgespräch ist ein Gespräch zwischen Bewerber und Firma.",
+      "vrai": true,
+      "explication": "C’est l’entretien d’embauche."
+    },
+    {
+      "id": "v14",
+      "texte": "« Die Stelle » heißt auf Französisch « le chômage ».",
+      "vrai": false,
+      "explication": "Die Stelle = le poste."
+    },
+    {
+      "id": "v15",
+      "texte": "Der Praktikant macht ein Praktikum.",
+      "vrai": true,
+      "explication": "Praktikant et Praktikum sont de la même famille."
+    },
+    {
+      "id": "v16",
+      "texte": "Man darf beim Vorstellungsgespräch den Chef duzen.",
+      "vrai": false,
+      "explication": "On vouvoie en entretien : Sie."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Personnes ou documents du travail",
+      "consigne": "Range chaque mot : personne, document ou événement.",
+      "categories": [
+        {
+          "id": "pers",
+          "libelle": "Personne"
+        },
+        {
+          "id": "doc",
+          "libelle": "Document"
+        },
+        {
+          "id": "evt",
+          "libelle": "Événement ou situation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "der Arbeitgeber",
+          "categorie": "pers"
+        },
+        {
+          "id": "e2",
+          "texte": "die Praktikantin",
+          "categorie": "pers"
+        },
+        {
+          "id": "e3",
+          "texte": "der Arbeitslose",
+          "categorie": "pers"
+        },
+        {
+          "id": "e4",
+          "texte": "der Lebenslauf",
+          "categorie": "doc"
+        },
+        {
+          "id": "e5",
+          "texte": "der Arbeitsvertrag",
+          "categorie": "doc"
+        },
+        {
+          "id": "e6",
+          "texte": "das Zeugnis",
+          "categorie": "doc"
+        },
+        {
+          "id": "e7",
+          "texte": "die Besprechung",
+          "categorie": "evt"
+        },
+        {
+          "id": "e8",
+          "texte": "das Vorstellungsgespräch",
+          "categorie": "evt"
+        },
+        {
+          "id": "e9",
+          "texte": "die Kündigung",
+          "categorie": "evt"
+        },
+        {
+          "id": "e10",
+          "texte": "die Beförderung",
+          "categorie": "evt"
+        }
+      ],
+      "explication": "On distingue qui agit, les papiers et les moments importants."
+    },
+    {
+      "id": "c2",
+      "titre": "Genre des noms du travail",
+      "consigne": "Range chaque nom avec le bon article.",
+      "categories": [
+        {
+          "id": "der",
+          "libelle": "der"
+        },
+        {
+          "id": "die",
+          "libelle": "die"
+        },
+        {
+          "id": "das",
+          "libelle": "das"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Beruf",
+          "categorie": "der"
+        },
+        {
+          "id": "e2",
+          "texte": "Urlaub",
+          "categorie": "der"
+        },
+        {
+          "id": "e3",
+          "texte": "Lohn",
+          "categorie": "der"
+        },
+        {
+          "id": "e4",
+          "texte": "Gehalt",
+          "categorie": "das"
+        },
+        {
+          "id": "e5",
+          "texte": "Praktikum",
+          "categorie": "das"
+        },
+        {
+          "id": "e6",
+          "texte": "Vorstellungsgespräch",
+          "categorie": "das"
+        },
+        {
+          "id": "e7",
+          "texte": "Arbeit",
+          "categorie": "die"
+        },
+        {
+          "id": "e8",
+          "texte": "Stelle",
+          "categorie": "die"
+        },
+        {
+          "id": "e9",
+          "texte": "Bewerbung",
+          "categorie": "die"
+        },
+        {
+          "id": "e10",
+          "texte": "Ausbildung",
+          "categorie": "die"
+        }
+      ],
+      "explication": "Les noms en -ung et -e sont souvent féminins ; les noms en -um sont neutres."
+    }
+  ]
+}
