@@ -6,6 +6,7 @@ import { useLabo } from '../contexte.js'
 import { ONGLETS, adresseCours } from '../index.js'
 import { nomDuModule, prochaineEtape } from '../progression.js'
 import { taillesProposees } from '../tirage.js'
+import { Txt } from './bidi.jsx'
 
 // Raccourcis clavier : { '1': fn, Enter: fn, Espace: fn, ArrowLeft: fn, v: fn … }. Le gestionnaire renvoie false pour laisser
 // la touche faire son travail habituel. Entrée et Espace sur un bouton ou un lien : le clic natif s'en charge, pas de doublon.
@@ -61,7 +62,7 @@ export function Retour({ juste, q, choisi, labo, titre }) {
   const lien = q.section != null && labo
   return (
     <div className="space-y-2" data-explication data-no-translate lang="fr">
-      <p className="text-sm"><strong>{titre || (juste ? 'Bien joué. ' : 'Pas tout à fait. ')}</strong>{texteRetour(q, juste, choisi)}</p>
+      <p className="text-sm"><strong>{titre || (juste ? 'Bien joué. ' : 'Pas tout à fait. ')}</strong><Txt>{texteRetour(q, juste, choisi)}</Txt></p>
       {lien && <Link className="lien-retour labo-lien" data-revoir-cours to={adresseCours(labo, q.section)}>Revoir dans le cours</Link>}
     </div>
   )
@@ -88,7 +89,7 @@ export function Question({ q, choix, reponse, indice, onRepondre, onIndice, onSu
     <section className="space-y-3" data-no-translate lang="fr">
       {enTete}
       <div className="card p-4 space-y-3">
-        <p className="font-semibold leading-snug whitespace-pre-line" ref={refTitre} tabIndex={-1} {...attrQuestion}>{q.question}</p>
+        <p className="font-semibold leading-snug whitespace-pre-line" ref={refTitre} tabIndex={-1} {...attrQuestion}><Txt>{q.question}</Txt></p>
         <ul className="space-y-2">
           {choix.map((c, pos) => {
             const choisi = reponse === c.k
@@ -96,7 +97,7 @@ export function Question({ q, choix, reponse, indice, onRepondre, onIndice, onSu
             return (
               <li key={c.k}>
                 <button type="button" className={`labo-reponse ${classe}`} data-choix={c.bonne ? 'bonne' : 'mauvaise'} disabled={repondu} onClick={() => onRepondre(c.k)}>
-                  <span className="labo-reponse-ligne"><Touche>{pos + 1}</Touche><span>{c.texte}</span></span>
+                  <span className="labo-reponse-ligne"><Touche>{pos + 1}</Touche><span><Txt>{c.texte}</Txt></span></span>
                   {repondu && (c.bonne || choisi) && <span className="labo-pm-etat">{c.bonne ? '✓ Bonne réponse' : '✗ Ta réponse'}</span>}
                 </button>
               </li>
@@ -106,7 +107,7 @@ export function Question({ q, choix, reponse, indice, onRepondre, onIndice, onSu
         {!repondu && q.indice && onIndice && (
           <div>
             <button type="button" className="btn-ghost" data-indice aria-expanded={indice} onClick={onIndice} disabled={indice}>💡 Indice{xpIndice ? ` (${xpIndice})` : ''}</button>
-            {indice && <p className="mt-2 text-sm" role="status" data-indice-texte>{q.indice}</p>}
+            {indice && <p className="mt-2 text-sm" role="status" data-indice-texte><Txt>{q.indice}</Txt></p>}
           </div>
         )}
         <div role="status" aria-live="polite">

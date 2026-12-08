@@ -7,6 +7,7 @@ import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
 import { melanger } from '../saisie.js'
 import { Astuce, BarreAction, Suite, Touche, useRaccourcis } from './commun.jsx'
+import { Txt } from './bidi.jsx'
 
 const XP_ELEMENT = 2
 const XP_PARFAIT = 5
@@ -76,7 +77,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
           {!revue && !verifie && places > 0 && <button type="button" className="btn-ghost labo-petit" data-recommencer-debut onClick={() => recommencer()}>Effacer</button>}
         </div>
         {!revue && <p className="mt-1 text-sm labo-doux" data-classer-compteur>Exercice {numero + 1} sur {total}</p>}
-        <p className="mt-2 text-sm" data-classer-consigne>{exercice.consigne}</p>
+        <p className="mt-2 text-sm" data-classer-consigne><Txt>{exercice.consigne}</Txt></p>
         <p className="mt-2 text-sm labo-doux">Touche la catégorie de chaque élément. {places} sur {elements.length} rangés.</p>
       </div>
       <Astuce cle="classer">Un élément, une catégorie. Entrée pour vérifier.</Astuce>
@@ -88,16 +89,16 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
           const mauvais = verifie && choisi !== e.categorie
           return (
             <li key={e.id} className={`labo-classer-element ${bon ? 'labo-juste' : mauvais ? 'labo-faux' : ''}`} data-element={e.id}>
-              <p id={`cl-${e.id}`} className="font-semibold leading-snug">{e.texte}</p>
+              <p id={`cl-${e.id}`} className="font-semibold leading-snug"><Txt>{e.texte}</Txt></p>
               <div className="labo-classer-choix" role="group" aria-labelledby={`cl-${e.id}`}>
                 {exercice.categories.map((c) => (
-                  <button key={c.id} type="button" className={`labo-choix ${choisi === c.id ? 'labo-choix-actif' : ''}`} aria-pressed={choisi === c.id} data-categorie={c.id} disabled={verifie} onClick={() => setRangs({ ...rangs, [e.id]: c.id })}>{c.libelle}</button>
+                  <button key={c.id} type="button" className={`labo-choix ${choisi === c.id ? 'labo-choix-actif' : ''}`} aria-pressed={choisi === c.id} data-categorie={c.id} disabled={verifie} onClick={() => setRangs({ ...rangs, [e.id]: c.id })}><Txt>{c.libelle}</Txt></button>
                 ))}
               </div>
               {verifie && (
                 <p className="mt-2 text-sm" data-resultat-element>
                   <strong>{bon ? '✓ Bien rangé.' : `✗ ${choisi ? 'Pas là.' : 'Non rangé.'} C’était : ${libelleDe(e.categorie)}.`}</strong>
-                  {e.explication ? ` ${e.explication}` : ''}
+                  {e.explication ? <> <Txt>{e.explication}</Txt></> : ''}
                 </p>
               )}
             </li>
@@ -112,7 +113,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
       ) : (
         <div className="card p-4 space-y-3" data-classer-fin>
           <p className="text-lg font-semibold" role="status" ref={refBilan} tabIndex={-1}>{justes} sur {elements.length} bien rangés{justes === elements.length ? ' : sans faute !' : ''}</p>
-          {exercice.explication && <p className="text-sm">{exercice.explication}</p>}
+          {exercice.explication && <p className="text-sm"><Txt>{exercice.explication}</Txt></p>}
           {exercice.section != null && <Link className="lien-retour" data-revoir-cours to={adresseCours(labo, exercice.section)}>Revoir dans le cours</Link>}
           {revue ? (
             <button type="button" className="btn-primary w-full" data-suite onClick={suivant}>Suivant <Touche>Entrée</Touche></button>
