@@ -1,0 +1,642 @@
+{
+  "id": "lng-ar-entreprise",
+  "titre": "Vocabulaire de l’entreprise et du commerce",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment dit-on « stock » en arabe ?",
+      "verso": "مَخْزُون (makhzūn)"
+    },
+    {
+      "id": "f2",
+      "recto": "Que signifie مُوَظَّف ?",
+      "verso": "« employé » (muwaẓẓaf)"
+    },
+    {
+      "id": "f3",
+      "recto": "Comment dit-on « contrat » en arabe ?",
+      "verso": "عَقْد (ʿaqd)"
+    },
+    {
+      "id": "f4",
+      "recto": "Que signifie فَاتُورَة ?",
+      "verso": "« facture » (fātūra)"
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on « budget » en arabe ?",
+      "verso": "مِيزَانِيَّة (mīzāniyya)"
+    },
+    {
+      "id": "f6",
+      "recto": "Que signifie مُورِّد ?",
+      "verso": "« fournisseur » (mūrrid)"
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « exportation » en arabe ?",
+      "verso": "تَصْدِير (taṣdīr)"
+    },
+    {
+      "id": "f8",
+      "recto": "Que signifie مُنَافَسَة ?",
+      "verso": "« concurrence » (munāfasa)"
+    },
+    {
+      "id": "f9",
+      "recto": "Comment dit-on « importation » en arabe ?",
+      "verso": "اِسْتِيرَاد (istīrād)"
+    },
+    {
+      "id": "f10",
+      "recto": "Que signifie شَرِكَة ?",
+      "verso": "« société » (charika)"
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on « directeur » en arabe ?",
+      "verso": "مُدِير (mudīr)"
+    },
+    {
+      "id": "f12",
+      "recto": "Que signifie مَصْنَع ?",
+      "verso": "« usine » (maṣnaʿ)"
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « magasin » en arabe ?",
+      "verso": "مَتْجَر (matjar)"
+    },
+    {
+      "id": "f14",
+      "recto": "Que signifie مَكْتَب ?",
+      "verso": "« bureau » (maktab)"
+    },
+    {
+      "id": "f15",
+      "recto": "Que signifie la racine ك-ت-ب dans مَكْتَب (maktab) ?",
+      "verso": "Écrire : مَكْتَب est « le lieu où l’on écrit », donc le bureau."
+    },
+    {
+      "id": "f16",
+      "recto": "Comment dit-on « Le client est roi » ?",
+      "verso": "الزَّبُونُ دَائِمًا عَلَى حَقّ (az-zabūn dāʾiman ʿalā ḥaqq) : littéralement « le client a toujours raison »."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Complète la phrase : الزَّبُونُ يَدْفَعُ ........ لِلْبَائِعِ (le client paie ........ au vendeur).",
+      "choix": [
+        "الثَّمَنَ",
+        "المَصْنَعَ",
+        "الاِسْتِيرَادَ",
+        "المُنَافَسَةَ"
+      ],
+      "bonne": 0,
+      "indice": "Que donne un client à un vendeur en échange d’un article ?",
+      "explication": "Le client paie le prix (الثَّمَن) au vendeur.",
+      "retours": [
+        "",
+        "Non : on ne paie pas « l’usine » au vendeur, on paie un prix.",
+        "Non : « l’importation » est une activité, pas ce que l’on paie au vendeur.",
+        "Non : « la concurrence » ne se paie pas."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q2",
+      "question": "Quelle phrase signifie « L’entreprise exporte ses produits » ?",
+      "choix": [
+        "الشَّرِكَةُ تَسْتَوْرِدُ مُنْتَجَاتِهَا",
+        "الشَّرِكَةُ تُصَدِّرُ مُنْتَجَاتِهَا",
+        "الشَّرِكَةُ تَخْسَرُ مُنْتَجَاتِهَا",
+        "الشَّرِكَةُ تَشْتَرِي مُنْتَجَاتِهَا"
+      ],
+      "bonne": 1,
+      "indice": "Le verbe vient de la même famille que تَصْدِير.",
+      "explication": "تُصَدِّرُ (elle exporte) vient du même mot que تَصْدِير (exportation).",
+      "retours": [
+        "Non : تَسْتَوْرِدُ veut dire « elle importe ».",
+        "",
+        "Non : تَخْسَرُ veut dire « elle perd ».",
+        "Non : تَشْتَرِي veut dire « elle achète »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q3",
+      "question": "Dans la phrase المُدِيرُ يُوَقِّعُ العَقْدَ, qu’est-ce qui est signé ?",
+      "choix": [
+        "la facture",
+        "le budget",
+        "le contrat",
+        "le reçu"
+      ],
+      "bonne": 2,
+      "indice": "Cherche le mot qui est complément du verbe « signer ».",
+      "explication": "عَقْد signifie « contrat » : le directeur signe le contrat.",
+      "retours": [
+        "Non : la facture se dit فَاتُورَة, ici le mot est عَقْد.",
+        "Non : le budget se dit مِيزَانِيَّة.",
+        "",
+        "Non : le reçu se dit إِيصَال."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q4",
+      "question": "Quel mot désigne une personne qui livre les marchandises à l’entreprise ?",
+      "choix": [
+        "زَبُون",
+        "مُورِّد",
+        "مُدِير",
+        "مُوَظَّف"
+      ],
+      "bonne": 1,
+      "indice": "Cette personne fournit, elle ne consomme pas.",
+      "explication": "مُورِّد signifie « fournisseur », celui qui approvisionne l’entreprise.",
+      "retours": [
+        "Non : زَبُون est le client, il achète.",
+        "",
+        "Non : مُدِير est le directeur de l’entreprise.",
+        "Non : مُوَظَّف est un employé de l’entreprise."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q5",
+      "question": "Que signifie le mot تَغْلِيف (taghlīf) ?",
+      "choix": [
+        "banque",
+        "bénéfice",
+        "emballage",
+        "stock"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (taghlīf).",
+      "explication": "تَغْلِيف (taghlīf) signifie « emballage ».",
+      "retours": [
+        "Non : « banque » se dit بَنْك (bank).",
+        "Non : « bénéfice » se dit رِبْح (ribḥ).",
+        "",
+        "Non : « stock » se dit مَخْزُون (makhzūn)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q6",
+      "question": "Comment dit-on « exportation » en arabe ?",
+      "choix": [
+        "تَصْدِير",
+        "ثَمَن",
+        "مَكْتَب",
+        "عَلَامَة تِجَارِيَّة"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« exportation » se dit تَصْدِير (taṣdīr).",
+      "retours": [
+        "",
+        "Non : ثَمَن (thaman) signifie « prix ».",
+        "Non : مَكْتَب (maktab) signifie « bureau ».",
+        "Non : عَلَامَة تِجَارِيَّة (ʿalāma tijāriyya) signifie « marque »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie le mot مُنَافَسَة (munāfasa) ?",
+      "choix": [
+        "contrat",
+        "prêt",
+        "bénéfice",
+        "concurrence"
+      ],
+      "bonne": 3,
+      "indice": "Pense au domaine du mot et à sa translittération (munāfasa).",
+      "explication": "مُنَافَسَة (munāfasa) signifie « concurrence ».",
+      "retours": [
+        "Non : « contrat » se dit عَقْد (ʿaqd).",
+        "Non : « prêt » se dit قَرْض (qarḍ).",
+        "Non : « bénéfice » se dit رِبْح (ribḥ).",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « importation » en arabe ?",
+      "choix": [
+        "مُدِير",
+        "اِسْتِيرَاد",
+        "ضَرِيبَة",
+        "بَنْك"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« importation » se dit اِسْتِيرَاد (istīrād).",
+      "retours": [
+        "Non : مُدِير (mudīr) signifie « directeur ».",
+        "",
+        "Non : ضَرِيبَة (ḍarība) signifie « impôt ».",
+        "Non : بَنْك (bank) signifie « banque »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q9",
+      "question": "Que signifie le mot ضَرِيبَة (ḍarība) ?",
+      "choix": [
+        "contrat",
+        "impôt",
+        "magasin",
+        "usine"
+      ],
+      "bonne": 1,
+      "indice": "Pense au domaine du mot et à sa translittération (ḍarība).",
+      "explication": "ضَرِيبَة (ḍarība) signifie « impôt ».",
+      "retours": [
+        "Non : « contrat » se dit عَقْد (ʿaqd).",
+        "",
+        "Non : « magasin » se dit مَتْجَر (matjar).",
+        "Non : « usine » se dit مَصْنَع (maṣnaʿ)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q10",
+      "question": "Comment dit-on « vendeur » en arabe ?",
+      "choix": [
+        "قَرْض",
+        "مَصْنَع",
+        "بَنْك",
+        "بَائِع"
+      ],
+      "bonne": 3,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« vendeur » se dit بَائِع (bāʾiʿ).",
+      "retours": [
+        "Non : قَرْض (qarḍ) signifie « prêt ».",
+        "Non : مَصْنَع (maṣnaʿ) signifie « usine ».",
+        "Non : بَنْك (bank) signifie « banque ».",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q11",
+      "question": "Que signifie le mot عَقْد (ʿaqd) ?",
+      "choix": [
+        "usine",
+        "emballage",
+        "contrat",
+        "banque"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (ʿaqd).",
+      "explication": "عَقْد (ʿaqd) signifie « contrat ».",
+      "retours": [
+        "Non : « usine » se dit مَصْنَع (maṣnaʿ).",
+        "Non : « emballage » se dit تَغْلِيف (taghlīf).",
+        "",
+        "Non : « banque » se dit بَنْك (bank)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q12",
+      "question": "Comment dit-on « perte » en arabe ?",
+      "choix": [
+        "مُوَظَّف",
+        "مُدِير",
+        "مَتْجَر",
+        "خَسَارَة"
+      ],
+      "bonne": 3,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« perte » se dit خَسَارَة (khasāra).",
+      "retours": [
+        "Non : مُوَظَّف (muwaẓẓaf) signifie « employé ».",
+        "Non : مُدِير (mudīr) signifie « directeur ».",
+        "Non : مَتْجَر (matjar) signifie « magasin ».",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q13",
+      "question": "Que signifie le mot مَتْجَر (matjar) ?",
+      "choix": [
+        "magasin",
+        "perte",
+        "importation",
+        "bureau"
+      ],
+      "bonne": 0,
+      "indice": "Pense au domaine du mot et à sa translittération (matjar).",
+      "explication": "مَتْجَر (matjar) signifie « magasin ».",
+      "retours": [
+        "",
+        "Non : « perte » se dit خَسَارَة (khasāra).",
+        "Non : « importation » se dit اِسْتِيرَاد (istīrād).",
+        "Non : « bureau » se dit مَكْتَب (maktab)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q14",
+      "question": "Comment dit-on « fournisseur » en arabe ?",
+      "choix": [
+        "مُورِّد",
+        "تَغْلِيف",
+        "قَرْض",
+        "تَصْدِير"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« fournisseur » se dit مُورِّد (mūrrid).",
+      "retours": [
+        "",
+        "Non : تَغْلِيف (taghlīf) signifie « emballage ».",
+        "Non : قَرْض (qarḍ) signifie « prêt ».",
+        "Non : تَصْدِير (taṣdīr) signifie « exportation »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "قَرْض (qarḍ) signifie « prêt ».",
+      "vrai": true,
+      "explication": "Oui : قَرْض (qarḍ) veut bien dire « prêt »."
+    },
+    {
+      "id": "v2",
+      "texte": "سُوق (sūq) signifie « usine ».",
+      "vrai": false,
+      "explication": "Faux : سُوق (sūq) signifie « marché ». « usine » se dit مَصْنَع (maṣnaʿ)."
+    },
+    {
+      "id": "v3",
+      "texte": "ضَرِيبَة (ḍarība) signifie « impôt ».",
+      "vrai": true,
+      "explication": "Oui : ضَرِيبَة (ḍarība) veut bien dire « impôt »."
+    },
+    {
+      "id": "v4",
+      "texte": "مُورِّد (mūrrid) signifie « vendeur ».",
+      "vrai": false,
+      "explication": "Faux : مُورِّد (mūrrid) signifie « fournisseur ». « vendeur » se dit بَائِع (bāʾiʿ)."
+    },
+    {
+      "id": "v5",
+      "texte": "تَغْلِيف (taghlīf) signifie « emballage ».",
+      "vrai": true,
+      "explication": "Oui : تَغْلِيف (taghlīf) veut bien dire « emballage »."
+    },
+    {
+      "id": "v6",
+      "texte": "مَصْنَع (maṣnaʿ) signifie « banque ».",
+      "vrai": false,
+      "explication": "Faux : مَصْنَع (maṣnaʿ) signifie « usine ». « banque » se dit بَنْك (bank)."
+    },
+    {
+      "id": "v7",
+      "texte": "إِيصَال (īṣāl) signifie « reçu ».",
+      "vrai": true,
+      "explication": "Oui : إِيصَال (īṣāl) veut bien dire « reçu »."
+    },
+    {
+      "id": "v8",
+      "texte": "مِيزَانِيَّة (mīzāniyya) signifie « contrat ».",
+      "vrai": false,
+      "explication": "Faux : مِيزَانِيَّة (mīzāniyya) signifie « budget ». « contrat » se dit عَقْد (ʿaqd)."
+    },
+    {
+      "id": "v9",
+      "texte": "عَقْد (ʿaqd) signifie « contrat ».",
+      "vrai": true,
+      "explication": "Oui : عَقْد (ʿaqd) veut bien dire « contrat »."
+    },
+    {
+      "id": "v10",
+      "texte": "مَخْزُون (makhzūn) signifie « marque ».",
+      "vrai": false,
+      "explication": "Faux : مَخْزُون (makhzūn) signifie « stock ». « marque » se dit عَلَامَة تِجَارِيَّة (ʿalāma tijāriyya)."
+    },
+    {
+      "id": "v11",
+      "texte": "Dans la phrase البَائِعُ يَبِيعُ السِّلْعَةَ, le vendeur vend la marchandise.",
+      "vrai": true,
+      "explication": "Oui : بَائِع (vendeur) يَبِيعُ (vend) السِّلْعَة (la marchandise)."
+    },
+    {
+      "id": "v12",
+      "texte": "Le mot رِبْح désigne une perte d’argent.",
+      "vrai": false,
+      "explication": "Faux : رِبْح est le bénéfice ; la perte se dit خَسَارَة."
+    },
+    {
+      "id": "v13",
+      "texte": "Le mot مَصْنَع désigne l’endroit où l’on fabrique des produits.",
+      "vrai": true,
+      "explication": "Oui : مَصْنَع est l’usine, là où l’on produit."
+    },
+    {
+      "id": "v14",
+      "texte": "Le mot سُوق désigne un document comptable.",
+      "vrai": false,
+      "explication": "Faux : سُوق est le marché, un lieu d’échange, pas un document."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Lieux, personnes ou documents",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "lieux",
+          "libelle": "Lieu ou structure"
+        },
+        {
+          "id": "pers",
+          "libelle": "Personne"
+        },
+        {
+          "id": "docs",
+          "libelle": "Document"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "مِيزَانِيَّة (mīzāniyya)",
+          "categorie": "docs",
+          "explication": "مِيزَانِيَّة : « budget »."
+        },
+        {
+          "id": "e2",
+          "texte": "مَتْجَر (matjar)",
+          "categorie": "lieux",
+          "explication": "مَتْجَر : « magasin »."
+        },
+        {
+          "id": "e3",
+          "texte": "إِيصَال (īṣāl)",
+          "categorie": "docs",
+          "explication": "إِيصَال : « reçu »."
+        },
+        {
+          "id": "e4",
+          "texte": "مُوَظَّف (muwaẓẓaf)",
+          "categorie": "pers",
+          "explication": "مُوَظَّف : « employé »."
+        },
+        {
+          "id": "e5",
+          "texte": "مَصْنَع (maṣnaʿ)",
+          "categorie": "lieux",
+          "explication": "مَصْنَع : « usine »."
+        },
+        {
+          "id": "e6",
+          "texte": "سُوق (sūq)",
+          "categorie": "lieux",
+          "explication": "سُوق : « marché »."
+        },
+        {
+          "id": "e7",
+          "texte": "مُدِير (mudīr)",
+          "categorie": "pers",
+          "explication": "مُدِير : « directeur »."
+        },
+        {
+          "id": "e8",
+          "texte": "شَرِكَة (charika)",
+          "categorie": "lieux",
+          "explication": "شَرِكَة : « société »."
+        },
+        {
+          "id": "e9",
+          "texte": "فَاتُورَة (fātūra)",
+          "categorie": "docs",
+          "explication": "فَاتُورَة : « facture »."
+        },
+        {
+          "id": "e10",
+          "texte": "بَائِع (bāʾiʿ)",
+          "categorie": "pers",
+          "explication": "بَائِع : « vendeur »."
+        },
+        {
+          "id": "e11",
+          "texte": "زَبُون (zabūn)",
+          "categorie": "pers",
+          "explication": "زَبُون : « client »."
+        },
+        {
+          "id": "e12",
+          "texte": "عَقْد (ʿaqd)",
+          "categorie": "docs",
+          "explication": "عَقْد : « contrat »."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Argent, échanges ou produits",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "argent",
+          "libelle": "Argent"
+        },
+        {
+          "id": "echange",
+          "libelle": "Échanges et marché"
+        },
+        {
+          "id": "produit",
+          "libelle": "Produit"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "مَخْزُون (makhzūn)",
+          "categorie": "produit",
+          "explication": "مَخْزُون : « stock »."
+        },
+        {
+          "id": "e2",
+          "texte": "خَسَارَة (khasāra)",
+          "categorie": "argent",
+          "explication": "خَسَارَة : « perte »."
+        },
+        {
+          "id": "e3",
+          "texte": "تَغْلِيف (taghlīf)",
+          "categorie": "produit",
+          "explication": "تَغْلِيف : « emballage »."
+        },
+        {
+          "id": "e4",
+          "texte": "مُنَافَسَة (munāfasa)",
+          "categorie": "echange",
+          "explication": "مُنَافَسَة : « concurrence »."
+        },
+        {
+          "id": "e5",
+          "texte": "رِبْح (ribḥ)",
+          "categorie": "argent",
+          "explication": "رِبْح : « bénéfice »."
+        },
+        {
+          "id": "e6",
+          "texte": "ضَرِيبَة (ḍarība)",
+          "categorie": "argent",
+          "explication": "ضَرِيبَة : « impôt »."
+        },
+        {
+          "id": "e7",
+          "texte": "إِعْلَان (iʿlān)",
+          "categorie": "echange",
+          "explication": "إِعْلَان : « publicité »."
+        },
+        {
+          "id": "e8",
+          "texte": "ثَمَن (thaman)",
+          "categorie": "argent",
+          "explication": "ثَمَن : « prix »."
+        },
+        {
+          "id": "e9",
+          "texte": "سِلْعَة (silʿa)",
+          "categorie": "produit",
+          "explication": "سِلْعَة : « marchandise »."
+        },
+        {
+          "id": "e10",
+          "texte": "تَصْدِير (taṣdīr)",
+          "categorie": "echange",
+          "explication": "تَصْدِير : « exportation »."
+        },
+        {
+          "id": "e11",
+          "texte": "اِسْتِيرَاد (istīrād)",
+          "categorie": "echange",
+          "explication": "اِسْتِيرَاد : « importation »."
+        },
+        {
+          "id": "e12",
+          "texte": "عَلَامَة تِجَارِيَّة (ʿalāma tijāriyya)",
+          "categorie": "produit",
+          "explication": "عَلَامَة تِجَارِيَّة : « marque »."
+        }
+      ]
+    }
+  ]
+}

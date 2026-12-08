@@ -1,0 +1,642 @@
+{
+  "id": "lng-ar-travail",
+  "titre": "Vocabulaire du travail et de l’emploi",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment dit-on « horaires » en arabe ?",
+      "verso": "سَاعَات الْعَمَل (sāʿāt al-ʿamal)"
+    },
+    {
+      "id": "f2",
+      "recto": "Que signifie اِسْتِقَالَة ?",
+      "verso": "« démission » (istiqāla)"
+    },
+    {
+      "id": "f3",
+      "recto": "Comment dit-on « assurance » en arabe ?",
+      "verso": "تَأْمِين (taʾmīn)"
+    },
+    {
+      "id": "f4",
+      "recto": "Que signifie عُطْلَة ?",
+      "verso": "« congé » (ʿuṭla)"
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on « équipe » en arabe ?",
+      "verso": "فَرِيق (farīq)"
+    },
+    {
+      "id": "f6",
+      "recto": "Que signifie رَاتِب ?",
+      "verso": "« salaire » (rātib)"
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « bureau » en arabe ?",
+      "verso": "مَكْتَب (maktab)"
+    },
+    {
+      "id": "f8",
+      "recto": "Que signifie سِيرَة ذَاتِيَّة ?",
+      "verso": "« CV » (sīra dhātiyya)"
+    },
+    {
+      "id": "f9",
+      "recto": "Comment dit-on « département » en arabe ?",
+      "verso": "قِسْم (qism)"
+    },
+    {
+      "id": "f10",
+      "recto": "Que signifie مُحَاسِب ?",
+      "verso": "« comptable » (muḥāsib)"
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on « stage » en arabe ?",
+      "verso": "تَدْرِيب (tadrīb)"
+    },
+    {
+      "id": "f12",
+      "recto": "Que signifie مُقَابَلَة ?",
+      "verso": "« entretien » (muqābala)"
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « ingénieur » en arabe ?",
+      "verso": "مُهَنْدِس (muhandis)"
+    },
+    {
+      "id": "f14",
+      "recto": "Que signifie مُعَلِّم ?",
+      "verso": "« enseignant » (muʿallim)"
+    },
+    {
+      "id": "f15",
+      "recto": "Comment dit-on « Bonne réussite ! » avant un entretien ?",
+      "verso": "بِالتَّوْفِيق (bi-t-tawfīq) : « avec la réussite »."
+    },
+    {
+      "id": "f16",
+      "recto": "Comment dit-on « Merci pour ton effort » à un collègue ?",
+      "verso": "شُكْرًا عَلَى مَجْهُودِكَ (shukran ʿalā majhūdika)."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Qui soigne les malades à l’hôpital ? Choisis le bon mot arabe.",
+      "choix": [
+        "طَبِيب",
+        "سَائِق",
+        "مُحَاسِب",
+        "مُعَلِّم"
+      ],
+      "bonne": 0,
+      "indice": "Pense au métier qui prescrit un traitement.",
+      "explication": "طَبِيب signifie « médecin » : c’est lui qui soigne les malades.",
+      "retours": [
+        "",
+        "Non : سَائِق est le chauffeur, il conduit.",
+        "Non : مُحَاسِب est le comptable, il tient les comptes.",
+        "Non : مُعَلِّم est l’enseignant, il instruit."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q2",
+      "question": "Quelle phrase veut dire « Je cherche un emploi » ?",
+      "choix": [
+        "أَسْتَقِيلُ مِنْ وَظِيفَة",
+        "أَبْحَثُ عَنْ وَظِيفَة",
+        "أَدْفَعُ رَاتِبًا",
+        "أَذْهَبُ إِلَى عُطْلَة"
+      ],
+      "bonne": 1,
+      "indice": "Le verbe بَحَثَ عَنْ veut dire « chercher ».",
+      "explication": "أَبْحَثُ عَنْ = je cherche ; وَظِيفَة = un emploi.",
+      "retours": [
+        "Non : أَسْتَقِيلُ veut dire « je démissionne ».",
+        "",
+        "Non : أَدْفَعُ رَاتِبًا veut dire « je paie un salaire ».",
+        "Non : cette phrase veut dire « je pars en congé »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q3",
+      "question": "Que fait un employé qui présente son اِسْتِقَالَة ?",
+      "choix": [
+        "Il demande une prime",
+        "Il passe un entretien",
+        "Il quitte son poste",
+        "Il part en congé"
+      ],
+      "bonne": 2,
+      "indice": "Le mot est proche du verbe « démissionner ».",
+      "explication": "اِسْتِقَالَة signifie « démission » : l’employé quitte son poste.",
+      "retours": [
+        "Non : une prime se dit مُكَافَأَة.",
+        "Non : un entretien se dit مُقَابَلَة.",
+        "",
+        "Non : un congé se dit عُطْلَة."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q4",
+      "question": "Quel mot arabe désigne ce qu’un salarié reçoit chaque mois pour son travail ?",
+      "choix": [
+        "بِطَالَة",
+        "رَاتِب",
+        "إِضْرَاب",
+        "نَقَابَة"
+      ],
+      "bonne": 1,
+      "indice": "On le touche à la fin du mois.",
+      "explication": "رَاتِب signifie « salaire ».",
+      "retours": [
+        "Non : بِطَالَة veut dire « chômage », c’est l’absence d’emploi.",
+        "",
+        "Non : إِضْرَاب veut dire « grève ».",
+        "Non : نَقَابَة veut dire « syndicat »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q5",
+      "question": "Que signifie le mot مَطْعَم (maṭʿam) ?",
+      "choix": [
+        "chauffeur",
+        "syndicat",
+        "restaurant",
+        "école"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (maṭʿam).",
+      "explication": "مَطْعَم (maṭʿam) signifie « restaurant ».",
+      "retours": [
+        "Non : « chauffeur » se dit سَائِق (sāʾiq).",
+        "Non : « syndicat » se dit نَقَابَة (naqāba).",
+        "",
+        "Non : « école » se dit مَدْرَسَة (madrasa)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q6",
+      "question": "Comment dit-on « réunion » en arabe ?",
+      "choix": [
+        "اِجْتِمَاع",
+        "بِطَالَة",
+        "مُمَرِّض",
+        "مُسْتَشْفَى"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« réunion » se dit اِجْتِمَاع (ijtimāʿ).",
+      "retours": [
+        "",
+        "Non : بِطَالَة (biṭāla) signifie « chômage ».",
+        "Non : مُمَرِّض (mumarriḍ) signifie « infirmier ».",
+        "Non : مُسْتَشْفَى (mustashfā) signifie « hôpital »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie le mot مُسْتَشْفَى (mustashfā) ?",
+      "choix": [
+        "congé",
+        "horaires",
+        "syndicat",
+        "hôpital"
+      ],
+      "bonne": 3,
+      "indice": "Pense au domaine du mot et à sa translittération (mustashfā).",
+      "explication": "مُسْتَشْفَى (mustashfā) signifie « hôpital ».",
+      "retours": [
+        "Non : « congé » se dit عُطْلَة (ʿuṭla).",
+        "Non : « horaires » se dit سَاعَات الْعَمَل (sāʿāt al-ʿamal).",
+        "Non : « syndicat » se dit نَقَابَة (naqāba).",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « atelier » en arabe ?",
+      "choix": [
+        "مُقَابَلَة",
+        "وَرْشَة",
+        "عَقْد عَمَل",
+        "سَائِق"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« atelier » se dit وَرْشَة (warsha).",
+      "retours": [
+        "Non : مُقَابَلَة (muqābala) signifie « entretien ».",
+        "",
+        "Non : عَقْد عَمَل (ʿaqd ʿamal) signifie « contrat de travail ».",
+        "Non : سَائِق (sāʾiq) signifie « chauffeur »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q9",
+      "question": "Que signifie le mot عَقْد عَمَل (ʿaqd ʿamal) ?",
+      "choix": [
+        "congé",
+        "contrat de travail",
+        "enseignant",
+        "ingénieur"
+      ],
+      "bonne": 1,
+      "indice": "Pense au domaine du mot et à sa translittération (ʿaqd ʿamal).",
+      "explication": "عَقْد عَمَل (ʿaqd ʿamal) signifie « contrat de travail ».",
+      "retours": [
+        "Non : « congé » se dit عُطْلَة (ʿuṭla).",
+        "",
+        "Non : « enseignant » se dit مُعَلِّم (muʿallim).",
+        "Non : « ingénieur » se dit مُهَنْدِس (muhandis)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q10",
+      "question": "Comment dit-on « CV » en arabe ?",
+      "choix": [
+        "سَاعَات الْعَمَل",
+        "مُهَنْدِس",
+        "سَائِق",
+        "سِيرَة ذَاتِيَّة"
+      ],
+      "bonne": 3,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« CV » se dit سِيرَة ذَاتِيَّة (sīra dhātiyya).",
+      "retours": [
+        "Non : سَاعَات الْعَمَل (sāʿāt al-ʿamal) signifie « horaires ».",
+        "Non : مُهَنْدِس (muhandis) signifie « ingénieur ».",
+        "Non : سَائِق (sāʾiq) signifie « chauffeur ».",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q11",
+      "question": "Que signifie le mot عُطْلَة (ʿuṭla) ?",
+      "choix": [
+        "ingénieur",
+        "atelier",
+        "congé",
+        "chauffeur"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (ʿuṭla).",
+      "explication": "عُطْلَة (ʿuṭla) signifie « congé ».",
+      "retours": [
+        "Non : « ingénieur » se dit مُهَنْدِس (muhandis).",
+        "Non : « atelier » se dit وَرْشَة (warsha).",
+        "",
+        "Non : « chauffeur » se dit سَائِق (sāʾiq)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q12",
+      "question": "Comment dit-on « grève » en arabe ?",
+      "choix": [
+        "اِسْتِقَالَة",
+        "مُقَابَلَة",
+        "مَطْعَم",
+        "إِضْرَاب"
+      ],
+      "bonne": 3,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« grève » se dit إِضْرَاب (iḍrāb).",
+      "retours": [
+        "Non : اِسْتِقَالَة (istiqāla) signifie « démission ».",
+        "Non : مُقَابَلَة (muqābala) signifie « entretien ».",
+        "Non : مَطْعَم (maṭʿam) signifie « restaurant ».",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q13",
+      "question": "Que signifie le mot مُعَلِّم (muʿallim) ?",
+      "choix": [
+        "enseignant",
+        "médecin",
+        "grève",
+        "mission"
+      ],
+      "bonne": 0,
+      "indice": "Pense au domaine du mot et à sa translittération (muʿallim).",
+      "explication": "مُعَلِّم (muʿallim) signifie « enseignant ».",
+      "retours": [
+        "",
+        "Non : « médecin » se dit طَبِيب (ṭabīb).",
+        "Non : « grève » se dit إِضْرَاب (iḍrāb).",
+        "Non : « mission » se dit مُهِمَّة (muhimma)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q14",
+      "question": "Comment dit-on « stage » en arabe ?",
+      "choix": [
+        "تَدْرِيب",
+        "طَبِيب",
+        "مَكْتَب",
+        "وَرْشَة"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« stage » se dit تَدْرِيب (tadrīb).",
+      "retours": [
+        "",
+        "Non : طَبِيب (ṭabīb) signifie « médecin ».",
+        "Non : مَكْتَب (maktab) signifie « bureau ».",
+        "Non : وَرْشَة (warsha) signifie « atelier »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "سَاعَات الْعَمَل (sāʿāt al-ʿamal) signifie « horaires ».",
+      "vrai": true,
+      "explication": "Oui : سَاعَات الْعَمَل (sāʿāt al-ʿamal) veut bien dire « horaires »."
+    },
+    {
+      "id": "v2",
+      "texte": "طَبِيب (ṭabīb) signifie « ingénieur ».",
+      "vrai": false,
+      "explication": "Faux : طَبِيب (ṭabīb) signifie « médecin ». « ingénieur » se dit مُهَنْدِس (muhandis)."
+    },
+    {
+      "id": "v3",
+      "texte": "عَقْد عَمَل (ʿaqd ʿamal) signifie « contrat de travail ».",
+      "vrai": true,
+      "explication": "Oui : عَقْد عَمَل (ʿaqd ʿamal) veut bien dire « contrat de travail »."
+    },
+    {
+      "id": "v4",
+      "texte": "تَدْرِيب (tadrīb) signifie « CV ».",
+      "vrai": false,
+      "explication": "Faux : تَدْرِيب (tadrīb) signifie « stage ». « CV » se dit سِيرَة ذَاتِيَّة (sīra dhātiyya)."
+    },
+    {
+      "id": "v5",
+      "texte": "مَطْعَم (maṭʿam) signifie « restaurant ».",
+      "vrai": true,
+      "explication": "Oui : مَطْعَم (maṭʿam) veut bien dire « restaurant »."
+    },
+    {
+      "id": "v6",
+      "texte": "مُهَنْدِس (muhandis) signifie « chauffeur ».",
+      "vrai": false,
+      "explication": "Faux : مُهَنْدِس (muhandis) signifie « ingénieur ». « chauffeur » se dit سَائِق (sāʾiq)."
+    },
+    {
+      "id": "v7",
+      "texte": "مُكَافَأَة (mukāfaʾa) signifie « prime ».",
+      "vrai": true,
+      "explication": "Oui : مُكَافَأَة (mukāfaʾa) veut bien dire « prime »."
+    },
+    {
+      "id": "v8",
+      "texte": "تَأْمِين (taʾmīn) signifie « congé ».",
+      "vrai": false,
+      "explication": "Faux : تَأْمِين (taʾmīn) signifie « assurance ». « congé » se dit عُطْلَة (ʿuṭla)."
+    },
+    {
+      "id": "v9",
+      "texte": "عُطْلَة (ʿuṭla) signifie « congé ».",
+      "vrai": true,
+      "explication": "Oui : عُطْلَة (ʿuṭla) veut bien dire « congé »."
+    },
+    {
+      "id": "v10",
+      "texte": "مَكْتَب (maktab) signifie « restaurant ».",
+      "vrai": false,
+      "explication": "Faux : مَكْتَب (maktab) signifie « bureau ». « restaurant » se dit مَطْعَم (maṭʿam)."
+    },
+    {
+      "id": "v11",
+      "texte": "La phrase النَّقَابَةُ تُدَافِعُ عَنِ العُمَّالِ veut dire « Le syndicat défend les ouvriers ».",
+      "vrai": true,
+      "explication": "Oui : نَقَابَة (syndicat) تُدَافِعُ عَنِ (défend) العُمَّال (les ouvriers)."
+    },
+    {
+      "id": "v12",
+      "texte": "Le mot إِضْرَاب désigne un congé payé.",
+      "vrai": false,
+      "explication": "Faux : إِضْرَاب est la grève ; le congé se dit عُطْلَة."
+    },
+    {
+      "id": "v13",
+      "texte": "سِيرَة ذَاتِيَّة est le mot arabe pour « CV ».",
+      "vrai": true,
+      "explication": "Oui : سِيرَة ذَاتِيَّة signifie littéralement « biographie personnelle », donc le CV."
+    },
+    {
+      "id": "v14",
+      "texte": "Le mot رَاتِب désigne une réunion d’équipe.",
+      "vrai": false,
+      "explication": "Faux : رَاتِب est le salaire ; la réunion se dit اِجْتِمَاع."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Métiers, emploi ou paie",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "metier",
+          "libelle": "Métier"
+        },
+        {
+          "id": "emploi",
+          "libelle": "Chercher un emploi"
+        },
+        {
+          "id": "paie",
+          "libelle": "Argent et avantages"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "تَأْمِين (taʾmīn)",
+          "categorie": "paie",
+          "explication": "تَأْمِين : « assurance »."
+        },
+        {
+          "id": "e2",
+          "texte": "مُعَلِّم (muʿallim)",
+          "categorie": "metier",
+          "explication": "مُعَلِّم : « enseignant »."
+        },
+        {
+          "id": "e3",
+          "texte": "مُكَافَأَة (mukāfaʾa)",
+          "categorie": "paie",
+          "explication": "مُكَافَأَة : « prime »."
+        },
+        {
+          "id": "e4",
+          "texte": "اِسْتِقَالَة (istiqāla)",
+          "categorie": "emploi",
+          "explication": "اِسْتِقَالَة : « démission »."
+        },
+        {
+          "id": "e5",
+          "texte": "مُهَنْدِس (muhandis)",
+          "categorie": "metier",
+          "explication": "مُهَنْدِس : « ingénieur »."
+        },
+        {
+          "id": "e6",
+          "texte": "طَبِيب (ṭabīb)",
+          "categorie": "metier",
+          "explication": "طَبِيب : « médecin »."
+        },
+        {
+          "id": "e7",
+          "texte": "مُقَابَلَة (muqābala)",
+          "categorie": "emploi",
+          "explication": "مُقَابَلَة : « entretien »."
+        },
+        {
+          "id": "e8",
+          "texte": "مُحَاسِب (muḥāsib)",
+          "categorie": "metier",
+          "explication": "مُحَاسِب : « comptable »."
+        },
+        {
+          "id": "e9",
+          "texte": "رَاتِب (rātib)",
+          "categorie": "paie",
+          "explication": "رَاتِب : « salaire »."
+        },
+        {
+          "id": "e10",
+          "texte": "سِيرَة ذَاتِيَّة (sīra dhātiyya)",
+          "categorie": "emploi",
+          "explication": "سِيرَة ذَاتِيَّة : « CV »."
+        },
+        {
+          "id": "e11",
+          "texte": "وَظِيفَة (waẓīfa)",
+          "categorie": "emploi",
+          "explication": "وَظِيفَة : « emploi »."
+        },
+        {
+          "id": "e12",
+          "texte": "عُطْلَة (ʿuṭla)",
+          "categorie": "paie",
+          "explication": "عُطْلَة : « congé »."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Droit, équipe ou lieux de travail",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "droit",
+          "libelle": "Droit du travail"
+        },
+        {
+          "id": "equipe",
+          "libelle": "Vie d’équipe"
+        },
+        {
+          "id": "lieux",
+          "libelle": "Lieu de travail"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "وَرْشَة (warsha)",
+          "categorie": "lieux",
+          "explication": "وَرْشَة : « atelier »."
+        },
+        {
+          "id": "e2",
+          "texte": "إِضْرَاب (iḍrāb)",
+          "categorie": "droit",
+          "explication": "إِضْرَاب : « grève »."
+        },
+        {
+          "id": "e3",
+          "texte": "مَكْتَب (maktab)",
+          "categorie": "lieux",
+          "explication": "مَكْتَب : « bureau »."
+        },
+        {
+          "id": "e4",
+          "texte": "اِجْتِمَاع (ijtimāʿ)",
+          "categorie": "equipe",
+          "explication": "اِجْتِمَاع : « réunion »."
+        },
+        {
+          "id": "e5",
+          "texte": "نَقَابَة (naqāba)",
+          "categorie": "droit",
+          "explication": "نَقَابَة : « syndicat »."
+        },
+        {
+          "id": "e6",
+          "texte": "عَقْد عَمَل (ʿaqd ʿamal)",
+          "categorie": "droit",
+          "explication": "عَقْد عَمَل : « contrat de travail »."
+        },
+        {
+          "id": "e7",
+          "texte": "فَرِيق (farīq)",
+          "categorie": "equipe",
+          "explication": "فَرِيق : « équipe »."
+        },
+        {
+          "id": "e8",
+          "texte": "بِطَالَة (biṭāla)",
+          "categorie": "droit",
+          "explication": "بِطَالَة : « chômage »."
+        },
+        {
+          "id": "e9",
+          "texte": "مُسْتَشْفَى (mustashfā)",
+          "categorie": "lieux",
+          "explication": "مُسْتَشْفَى : « hôpital »."
+        },
+        {
+          "id": "e10",
+          "texte": "قِسْم (qism)",
+          "categorie": "equipe",
+          "explication": "قِسْم : « département »."
+        },
+        {
+          "id": "e11",
+          "texte": "مُهِمَّة (muhimma)",
+          "categorie": "equipe",
+          "explication": "مُهِمَّة : « mission »."
+        },
+        {
+          "id": "e12",
+          "texte": "مَدْرَسَة (madrasa)",
+          "categorie": "lieux",
+          "explication": "مَدْرَسَة : « école »."
+        }
+      ]
+    }
+  ]
+}

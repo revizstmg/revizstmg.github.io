@@ -1,0 +1,642 @@
+{
+  "id": "lng-ar-quotidien-famille",
+  "titre": "Vocabulaire du quotidien et de la famille",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment dit-on « fruit » en arabe ?",
+      "verso": "فَاكِهَة (fākiha)"
+    },
+    {
+      "id": "f2",
+      "recto": "Que signifie بِنْت ?",
+      "verso": "« fille » (bint)"
+    },
+    {
+      "id": "f3",
+      "recto": "Comment dit-on « semaine » en arabe ?",
+      "verso": "أُسْبُوع (usbūʿ)"
+    },
+    {
+      "id": "f4",
+      "recto": "Que signifie حَلِيب ?",
+      "verso": "« lait » (ḥalīb)"
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on « jour » en arabe ?",
+      "verso": "يَوْم (yawm)"
+    },
+    {
+      "id": "f6",
+      "recto": "Que signifie شَاي ?",
+      "verso": "« thé » (shāy)"
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « fils » en arabe ?",
+      "verso": "اِبْن (ibn)"
+    },
+    {
+      "id": "f8",
+      "recto": "Que signifie مَطْبَخ ?",
+      "verso": "« cuisine » (maṭbakh)"
+    },
+    {
+      "id": "f9",
+      "recto": "Comment dit-on « mois » en arabe ?",
+      "verso": "شَهْر (shahr)"
+    },
+    {
+      "id": "f10",
+      "recto": "Que signifie صَبَاح ?",
+      "verso": "« matin » (ṣabāḥ)"
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on « livre » en arabe ?",
+      "verso": "كِتَاب (kitāb)"
+    },
+    {
+      "id": "f12",
+      "recto": "Que signifie خُبْز ?",
+      "verso": "« pain » (khubz)"
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « sport » en arabe ?",
+      "verso": "رِيَاضَة (riyāḍa)"
+    },
+    {
+      "id": "f14",
+      "recto": "Que signifie بَيْت ?",
+      "verso": "« maison » (bayt)"
+    },
+    {
+      "id": "f15",
+      "recto": "Comment dit-on « Comment vas-tu ? » à un garçon ?",
+      "verso": "كَيْفَ حَالُكَ؟ (kayfa ḥāluka ?). À une fille : كَيْفَ حَالُكِ؟"
+    },
+    {
+      "id": "f16",
+      "recto": "Que répond-on à السَّلَامُ عَلَيْكُمْ ?",
+      "verso": "وَعَلَيْكُمُ السَّلَام (wa ʿalaykumu s-salām) : « et sur vous la paix »."
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle phrase veut dire « Ma sœur lit un livre » ?",
+      "choix": [
+        "أَخِي يَقْرَأُ كِتَابًا",
+        "أُخْتِي تَقْرَأُ كِتَابًا",
+        "أُخْتِي تَكْتُبُ كِتَابًا",
+        "أُمِّي تَشْتَرِي كِتَابًا"
+      ],
+      "bonne": 1,
+      "indice": "« Lire » se dit قَرَأَ ; « sœur » se dit أُخْت.",
+      "explication": "أُخْتِي = ma sœur ; تَقْرَأُ = elle lit ; كِتَابًا = un livre.",
+      "retours": [
+        "Non : أَخِي est « mon frère », pas « ma sœur ».",
+        "",
+        "Non : تَكْتُبُ veut dire « elle écrit », pas « elle lit ».",
+        "Non : cette phrase veut dire « ma mère achète un livre »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q2",
+      "question": "Complète : أَشْرَبُ ........ فِي الصَّبَاح (je bois ........ le matin).",
+      "choix": [
+        "حِذَاء",
+        "بَاب",
+        "قَهْوَة",
+        "مِعْطَف"
+      ],
+      "bonne": 2,
+      "indice": "Le verbe أَشْرَبُ veut dire « je bois ».",
+      "explication": "أَشْرَبُ قَهْوَة = je bois du café.",
+      "retours": [
+        "Non : حِذَاء est la chaussure, on ne la boit pas.",
+        "Non : بَاب est la porte.",
+        "",
+        "Non : مِعْطَف est le manteau."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q3",
+      "question": "Que signifie صَبَاحُ الخَيْر ?",
+      "choix": [
+        "Bonsoir",
+        "Bonjour (le matin)",
+        "Bonne nuit",
+        "Au revoir"
+      ],
+      "bonne": 1,
+      "indice": "صَبَاح veut dire « matin ».",
+      "explication": "صَبَاحُ الخَيْر se dit le matin pour saluer.",
+      "retours": [
+        "Non : « bonsoir » se dit مَسَاءُ الخَيْر.",
+        "",
+        "Non : « bonne nuit » se dit تُصْبِحُ عَلَى خَيْر.",
+        "Non : « au revoir » se dit مَعَ السَّلَامَة."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q4",
+      "question": "Quel mot désigne la pièce où l’on prépare le repas ?",
+      "choix": [
+        "طَاوِلَة",
+        "مَطْبَخ",
+        "كُرْسِيّ",
+        "نَافِذَة"
+      ],
+      "bonne": 1,
+      "indice": "Le mot commence par م comme مَكْتَب, un lieu.",
+      "explication": "مَطْبَخ signifie « cuisine ».",
+      "retours": [
+        "Non : طَاوِلَة est la table, un meuble.",
+        "",
+        "Non : كُرْسِيّ est la chaise, un meuble.",
+        "Non : نَافِذَة est la fenêtre."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q5",
+      "question": "Que signifie le mot أَب (ab) ?",
+      "choix": [
+        "chaussure",
+        "livre",
+        "viande",
+        "père"
+      ],
+      "bonne": 3,
+      "indice": "Pense au domaine du mot et à sa translittération (ab).",
+      "explication": "أَب (ab) signifie « père ».",
+      "retours": [
+        "Non : « chaussure » se dit حِذَاء (ḥidhāʾ).",
+        "Non : « livre » se dit كِتَاب (kitāb).",
+        "Non : « viande » se dit لَحْم (laḥm).",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q6",
+      "question": "Comment dit-on « musique » en arabe ?",
+      "choix": [
+        "أُخْت",
+        "قَلَم",
+        "مُوسِيقَى",
+        "أَب"
+      ],
+      "bonne": 2,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« musique » se dit مُوسِيقَى (mūsīqā).",
+      "retours": [
+        "Non : أُخْت (ukht) signifie « sœur ».",
+        "Non : قَلَم (qalam) signifie « stylo ».",
+        "",
+        "Non : أَب (ab) signifie « père »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie le mot بَاب (bāb) ?",
+      "choix": [
+        "grand-mère",
+        "matin",
+        "père",
+        "porte"
+      ],
+      "bonne": 3,
+      "indice": "Pense au domaine du mot et à sa translittération (bāb).",
+      "explication": "بَاب (bāb) signifie « porte ».",
+      "retours": [
+        "Non : « grand-mère » se dit جَدَّة (jadda).",
+        "Non : « matin » se dit صَبَاح (ṣabāḥ).",
+        "Non : « père » se dit أَب (ab).",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « livre » en arabe ?",
+      "choix": [
+        "قُبَّعَة",
+        "شَاي",
+        "خُبْز",
+        "كِتَاب"
+      ],
+      "bonne": 3,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« livre » se dit كِتَاب (kitāb).",
+      "retours": [
+        "Non : قُبَّعَة (qubbaʿa) signifie « chapeau ».",
+        "Non : شَاي (shāy) signifie « thé ».",
+        "Non : خُبْز (khubz) signifie « pain ».",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q9",
+      "question": "Que signifie le mot مَسَاء (masāʾ) ?",
+      "choix": [
+        "soir",
+        "café",
+        "grand-père",
+        "porte"
+      ],
+      "bonne": 0,
+      "indice": "Pense au domaine du mot et à sa translittération (masāʾ).",
+      "explication": "مَسَاء (masāʾ) signifie « soir ».",
+      "retours": [
+        "",
+        "Non : « café » se dit قَهْوَة (qahwa).",
+        "Non : « grand-père » se dit جَدّ (jadd).",
+        "Non : « porte » se dit بَاب (bāb)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q10",
+      "question": "Comment dit-on « sport » en arabe ?",
+      "choix": [
+        "رِيَاضَة",
+        "مُوسِيقَى",
+        "كُرْسِيّ",
+        "خُبْز"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« sport » se dit رِيَاضَة (riyāḍa).",
+      "retours": [
+        "",
+        "Non : مُوسِيقَى (mūsīqā) signifie « musique ».",
+        "Non : كُرْسِيّ (kursī) signifie « chaise ».",
+        "Non : خُبْز (khubz) signifie « pain »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q11",
+      "question": "Que signifie le mot حِذَاء (ḥidhāʾ) ?",
+      "choix": [
+        "chaussure",
+        "chambre",
+        "stylo",
+        "chemise"
+      ],
+      "bonne": 0,
+      "indice": "Pense au domaine du mot et à sa translittération (ḥidhāʾ).",
+      "explication": "حِذَاء (ḥidhāʾ) signifie « chaussure ».",
+      "retours": [
+        "",
+        "Non : « chambre » se dit غُرْفَة (ghurfa).",
+        "Non : « stylo » se dit قَلَم (qalam).",
+        "Non : « chemise » se dit قَمِيص (qamīṣ)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q12",
+      "question": "Comment dit-on « chaise » en arabe ?",
+      "choix": [
+        "كُرْسِيّ",
+        "جَدَّة",
+        "شَاي",
+        "سِرْوَال"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« chaise » se dit كُرْسِيّ (kursī).",
+      "retours": [
+        "",
+        "Non : جَدَّة (jadda) signifie « grand-mère ».",
+        "Non : شَاي (shāy) signifie « thé ».",
+        "Non : سِرْوَال (sirwāl) signifie « pantalon »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q13",
+      "question": "Que signifie le mot طَاوِلَة (ṭāwila) ?",
+      "choix": [
+        "robe",
+        "fils",
+        "table",
+        "café"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (ṭāwila).",
+      "explication": "طَاوِلَة (ṭāwila) signifie « table ».",
+      "retours": [
+        "Non : « robe » se dit فُسْتَان (fustān).",
+        "Non : « fils » se dit اِبْن (ibn).",
+        "",
+        "Non : « café » se dit قَهْوَة (qahwa)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q14",
+      "question": "Comment dit-on « café » en arabe ?",
+      "choix": [
+        "رِيَاضَة",
+        "قَهْوَة",
+        "فَاكِهَة",
+        "بِنْت"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« café » se dit قَهْوَة (qahwa).",
+      "retours": [
+        "Non : رِيَاضَة (riyāḍa) signifie « sport ».",
+        "",
+        "Non : فَاكِهَة (fākiha) signifie « fruit ».",
+        "Non : بِنْت (bint) signifie « fille »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "قَهْوَة (qahwa) signifie « café ».",
+      "vrai": true,
+      "explication": "Oui : قَهْوَة (qahwa) veut bien dire « café »."
+    },
+    {
+      "id": "v2",
+      "texte": "أُمّ (umm) signifie « frère ».",
+      "vrai": false,
+      "explication": "Faux : أُمّ (umm) signifie « mère ». « frère » se dit أَخ (akh)."
+    },
+    {
+      "id": "v3",
+      "texte": "مَطْبَخ (maṭbakh) signifie « cuisine ».",
+      "vrai": true,
+      "explication": "Oui : مَطْبَخ (maṭbakh) veut bien dire « cuisine »."
+    },
+    {
+      "id": "v4",
+      "texte": "بَاب (bāb) signifie « chambre ».",
+      "vrai": false,
+      "explication": "Faux : بَاب (bāb) signifie « porte ». « chambre » se dit غُرْفَة (ghurfa)."
+    },
+    {
+      "id": "v5",
+      "texte": "خُبْز (khubz) signifie « pain ».",
+      "vrai": true,
+      "explication": "Oui : خُبْز (khubz) veut bien dire « pain »."
+    },
+    {
+      "id": "v6",
+      "texte": "سَنَة (sana) signifie « soir ».",
+      "vrai": false,
+      "explication": "Faux : سَنَة (sana) signifie « année ». « soir » se dit مَسَاء (masāʾ)."
+    },
+    {
+      "id": "v7",
+      "texte": "سِرْوَال (sirwāl) signifie « pantalon ».",
+      "vrai": true,
+      "explication": "Oui : سِرْوَال (sirwāl) veut bien dire « pantalon »."
+    },
+    {
+      "id": "v8",
+      "texte": "أُخْت (ukht) signifie « frère ».",
+      "vrai": false,
+      "explication": "Faux : أُخْت (ukht) signifie « sœur ». « frère » se dit أَخ (akh)."
+    },
+    {
+      "id": "v9",
+      "texte": "جَدَّة (jadda) signifie « grand-mère ».",
+      "vrai": true,
+      "explication": "Oui : جَدَّة (jadda) veut bien dire « grand-mère »."
+    },
+    {
+      "id": "v10",
+      "texte": "حِذَاء (ḥidhāʾ) signifie « robe ».",
+      "vrai": false,
+      "explication": "Faux : حِذَاء (ḥidhāʾ) signifie « chaussure ». « robe » se dit فُسْتَان (fustān)."
+    },
+    {
+      "id": "v11",
+      "texte": "أَخ et أُخْت désignent le frère et la sœur.",
+      "vrai": true,
+      "explication": "Oui : أَخ = frère, أُخْت = sœur."
+    },
+    {
+      "id": "v12",
+      "texte": "Le mot خُبْز désigne le lait.",
+      "vrai": false,
+      "explication": "Faux : خُبْز est le pain ; le lait se dit حَلِيب."
+    },
+    {
+      "id": "v13",
+      "texte": "La phrase أَسْكُنُ فِي بَيْتٍ كَبِير veut dire « J’habite dans une grande maison ».",
+      "vrai": true,
+      "explication": "Oui : أَسْكُنُ = j’habite ; بَيْت = maison ; كَبِير = grand."
+    },
+    {
+      "id": "v14",
+      "texte": "Le mot شَهْر désigne la semaine.",
+      "vrai": false,
+      "explication": "Faux : شَهْر est le mois ; la semaine se dit أُسْبُوع."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Famille, maison ou nourriture",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "fam",
+          "libelle": "Famille"
+        },
+        {
+          "id": "maison",
+          "libelle": "Maison"
+        },
+        {
+          "id": "nourr",
+          "libelle": "Nourriture et boissons"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "لَحْم (laḥm)",
+          "categorie": "nourr",
+          "explication": "لَحْم : « viande »."
+        },
+        {
+          "id": "e2",
+          "texte": "أَخ (akh)",
+          "categorie": "fam",
+          "explication": "أَخ : « frère »."
+        },
+        {
+          "id": "e3",
+          "texte": "فَاكِهَة (fākiha)",
+          "categorie": "nourr",
+          "explication": "فَاكِهَة : « fruit »."
+        },
+        {
+          "id": "e4",
+          "texte": "نَافِذَة (nāfidha)",
+          "categorie": "maison",
+          "explication": "نَافِذَة : « fenêtre »."
+        },
+        {
+          "id": "e5",
+          "texte": "أُمّ (umm)",
+          "categorie": "fam",
+          "explication": "أُمّ : « mère »."
+        },
+        {
+          "id": "e6",
+          "texte": "أُخْت (ukht)",
+          "categorie": "fam",
+          "explication": "أُخْت : « sœur »."
+        },
+        {
+          "id": "e7",
+          "texte": "مَطْبَخ (maṭbakh)",
+          "categorie": "maison",
+          "explication": "مَطْبَخ : « cuisine »."
+        },
+        {
+          "id": "e8",
+          "texte": "أَب (ab)",
+          "categorie": "fam",
+          "explication": "أَب : « père »."
+        },
+        {
+          "id": "e9",
+          "texte": "خُبْز (khubz)",
+          "categorie": "nourr",
+          "explication": "خُبْز : « pain »."
+        },
+        {
+          "id": "e10",
+          "texte": "غُرْفَة (ghurfa)",
+          "categorie": "maison",
+          "explication": "غُرْفَة : « chambre »."
+        },
+        {
+          "id": "e11",
+          "texte": "بَيْت (bayt)",
+          "categorie": "maison",
+          "explication": "بَيْت : « maison »."
+        },
+        {
+          "id": "e12",
+          "texte": "حَلِيب (ḥalīb)",
+          "categorie": "nourr",
+          "explication": "حَلِيب : « lait »."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Temps, vêtements ou loisirs",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "temps",
+          "libelle": "Le temps"
+        },
+        {
+          "id": "vet",
+          "libelle": "Vêtement"
+        },
+        {
+          "id": "loisir",
+          "libelle": "Loisirs et école"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "رِيَاضَة (riyāḍa)",
+          "categorie": "loisir",
+          "explication": "رِيَاضَة : « sport »."
+        },
+        {
+          "id": "e2",
+          "texte": "شَهْر (shahr)",
+          "categorie": "temps",
+          "explication": "شَهْر : « mois »."
+        },
+        {
+          "id": "e3",
+          "texte": "مُوسِيقَى (mūsīqā)",
+          "categorie": "loisir",
+          "explication": "مُوسِيقَى : « musique »."
+        },
+        {
+          "id": "e4",
+          "texte": "قُبَّعَة (qubbaʿa)",
+          "categorie": "vet",
+          "explication": "قُبَّعَة : « chapeau »."
+        },
+        {
+          "id": "e5",
+          "texte": "أُسْبُوع (usbūʿ)",
+          "categorie": "temps",
+          "explication": "أُسْبُوع : « semaine »."
+        },
+        {
+          "id": "e6",
+          "texte": "سَنَة (sana)",
+          "categorie": "temps",
+          "explication": "سَنَة : « année »."
+        },
+        {
+          "id": "e7",
+          "texte": "مِعْطَف (miʿṭaf)",
+          "categorie": "vet",
+          "explication": "مِعْطَف : « manteau »."
+        },
+        {
+          "id": "e8",
+          "texte": "يَوْم (yawm)",
+          "categorie": "temps",
+          "explication": "يَوْم : « jour »."
+        },
+        {
+          "id": "e9",
+          "texte": "كِتَاب (kitāb)",
+          "categorie": "loisir",
+          "explication": "كِتَاب : « livre »."
+        },
+        {
+          "id": "e10",
+          "texte": "حِذَاء (ḥidhāʾ)",
+          "categorie": "vet",
+          "explication": "حِذَاء : « chaussure »."
+        },
+        {
+          "id": "e11",
+          "texte": "قَمِيص (qamīṣ)",
+          "categorie": "vet",
+          "explication": "قَمِيص : « chemise »."
+        },
+        {
+          "id": "e12",
+          "texte": "قَلَم (qalam)",
+          "categorie": "loisir",
+          "explication": "قَلَم : « stylo »."
+        }
+      ]
+    }
+  ]
+}

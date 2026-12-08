@@ -1,0 +1,642 @@
+{
+  "id": "lng-ar-numerique",
+  "titre": "Vocabulaire du numérique et des médias",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Comment dit-on « protection » en arabe ?",
+      "verso": "حِمَايَة (ḥimāya)"
+    },
+    {
+      "id": "f2",
+      "recto": "Que signifie إِذَاعَة ?",
+      "verso": "« radio » (idhāʿa)"
+    },
+    {
+      "id": "f3",
+      "recto": "Comment dit-on « image » en arabe ?",
+      "verso": "صُورَة (ṣūra)"
+    },
+    {
+      "id": "f4",
+      "recto": "Que signifie مِلَفّ ?",
+      "verso": "« fichier » (milaff)"
+    },
+    {
+      "id": "f5",
+      "recto": "Comment dit-on « imprimante » en arabe ?",
+      "verso": "طَابِعَة (ṭābiʿa)"
+    },
+    {
+      "id": "f6",
+      "recto": "Que signifie تَطْبِيق ?",
+      "verso": "« application » (taṭbīq)"
+    },
+    {
+      "id": "f7",
+      "recto": "Comment dit-on « recherche » en arabe ?",
+      "verso": "بَحْث (baḥth)"
+    },
+    {
+      "id": "f8",
+      "recto": "Que signifie مَوْقِع ?",
+      "verso": "« site web » (mawqiʿ)"
+    },
+    {
+      "id": "f9",
+      "recto": "Comment dit-on « téléchargement » en arabe ?",
+      "verso": "تَحْمِيل (taḥmīl)"
+    },
+    {
+      "id": "f10",
+      "recto": "Que signifie حَاسُوب ?",
+      "verso": "« ordinateur » (ḥāsūb)"
+    },
+    {
+      "id": "f11",
+      "recto": "Comment dit-on « lien » en arabe ?",
+      "verso": "رَابِط (rābiṭ)"
+    },
+    {
+      "id": "f12",
+      "recto": "Que signifie بَرْنَامَج ?",
+      "verso": "« logiciel » (barnāmaj)"
+    },
+    {
+      "id": "f13",
+      "recto": "Comment dit-on « courriel » en arabe ?",
+      "verso": "بَرِيد إِلِكْتْرُونِيّ (barīd iliktrūnī)"
+    },
+    {
+      "id": "f14",
+      "recto": "Que signifie هَاتِف ?",
+      "verso": "« téléphone » (hātif)"
+    },
+    {
+      "id": "f15",
+      "recto": "Comment dit-on « se connecter » à un site ?",
+      "verso": "تَسْجِيل الدُّخُول (tasjīl ad-dukhūl) : « enregistrer l’entrée »."
+    },
+    {
+      "id": "f16",
+      "recto": "Comment dit-on « Peux-tu m’envoyer le fichier ? »",
+      "verso": "هَلْ يُمْكِنُكَ أَنْ تُرْسِلَ لِي المِلَفّ؟ (hal yumkinuka an tursila lī l-milaff ?)"
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Que fait-on avec la phrase أُحَمِّلُ تَطْبِيقًا عَلَى الهَاتِف ?",
+      "choix": [
+        "Je répare l’écran du téléphone",
+        "Je télécharge une application sur le téléphone",
+        "Je vends un téléphone au marché",
+        "J’imprime un fichier"
+      ],
+      "bonne": 1,
+      "indice": "Le verbe est de la même famille que تَحْمِيل.",
+      "explication": "أُحَمِّلُ = je télécharge ; تَطْبِيق = une application ; الهَاتِف = le téléphone.",
+      "retours": [
+        "Non : réparer l’écran n’est pas dans la phrase ; تَطْبِيق est une application.",
+        "",
+        "Non : le verbe n’est pas « vendre », c’est أُحَمِّلُ (je télécharge).",
+        "Non : « imprimer » se dirait أَطْبَعُ, et il n’y a pas de fichier ici."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q2",
+      "question": "Quel mot faut-il pour protéger l’accès à un compte ?",
+      "choix": [
+        "شَاشَة",
+        "طَابِعَة",
+        "إِذَاعَة",
+        "كَلِمَة السِّرّ"
+      ],
+      "bonne": 3,
+      "indice": "Ce mot est « secret » : il ne faut pas le partager.",
+      "explication": "كَلِمَة السِّرّ signifie « mot de passe », littéralement « mot du secret ».",
+      "retours": [
+        "Non : شَاشَة est l’écran, il ne protège pas un compte.",
+        "Non : طَابِعَة est l’imprimante.",
+        "Non : إِذَاعَة est la radio.",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q3",
+      "question": "Dans نَقْرَأُ الخَبَرَ فِي الصَّحِيفَة, où lit-on l’information ?",
+      "choix": [
+        "À la radio",
+        "À la télévision",
+        "Dans le journal",
+        "Dans un manuel"
+      ],
+      "bonne": 2,
+      "indice": "Le mot الصَّحِيفَة désigne un support papier ou en ligne.",
+      "explication": "الصَّحِيفَة signifie « le journal ».",
+      "retours": [
+        "Non : la radio se dit إِذَاعَة et on l’écoute, on ne la lit pas.",
+        "Non : la télévision se dit تِلْفَزْيُون.",
+        "",
+        "Non : un manuel n’est pas mentionné ; الصَّحِيفَة est le journal."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q4",
+      "question": "Quelle phrase veut dire « J’envoie un message par courriel » ?",
+      "choix": [
+        "أُرْسِلُ رِسَالَةً بِالبَرِيدِ الإِلِكْتْرُونِيّ",
+        "أَقْرَأُ رِسَالَةً فِي الصَّحِيفَة",
+        "أَطْبَعُ رِسَالَةً بِالطَّابِعَة",
+        "أَحْذِفُ المِلَفَّ مِنَ الحَاسُوب"
+      ],
+      "bonne": 0,
+      "indice": "Le verbe أَرْسَلَ veut dire « envoyer ».",
+      "explication": "أُرْسِلُ = j’envoie ; رِسَالَة = un message ; البَرِيد الإِلِكْتْرُونِيّ = le courriel.",
+      "retours": [
+        "",
+        "Non : cette phrase veut dire « je lis un message dans le journal ».",
+        "Non : cette phrase veut dire « j’imprime un message avec l’imprimante ».",
+        "Non : cette phrase veut dire « je supprime le fichier de l’ordinateur »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q5",
+      "question": "Que signifie le mot صَحِيفَة (ṣaḥīfa) ?",
+      "choix": [
+        "fichier",
+        "protection",
+        "journal",
+        "nouvelle"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (ṣaḥīfa).",
+      "explication": "صَحِيفَة (ṣaḥīfa) signifie « journal ».",
+      "retours": [
+        "Non : « fichier » se dit مِلَفّ (milaff).",
+        "Non : « protection » se dit حِمَايَة (ḥimāya).",
+        "",
+        "Non : « nouvelle » se dit خَبَر (khabar)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q6",
+      "question": "Comment dit-on « compte » en arabe ?",
+      "choix": [
+        "إِنْتَرْنِت",
+        "خَبَر",
+        "مَوْقِع",
+        "حِسَاب"
+      ],
+      "bonne": 3,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« compte » se dit حِسَاب (ḥisāb).",
+      "retours": [
+        "Non : إِنْتَرْنِت (intirnit) signifie « internet ».",
+        "Non : خَبَر (khabar) signifie « nouvelle ».",
+        "Non : مَوْقِع (mawqiʿ) signifie « site web ».",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q7",
+      "question": "Que signifie le mot تِلْفَزْيُون (tilfizyūn) ?",
+      "choix": [
+        "télévision",
+        "site web",
+        "ordinateur",
+        "internet"
+      ],
+      "bonne": 0,
+      "indice": "Pense au domaine du mot et à sa translittération (tilfizyūn).",
+      "explication": "تِلْفَزْيُون (tilfizyūn) signifie « télévision ».",
+      "retours": [
+        "",
+        "Non : « site web » se dit مَوْقِع (mawqiʿ).",
+        "Non : « ordinateur » se dit حَاسُوب (ḥāsūb).",
+        "Non : « internet » se dit إِنْتَرْنِت (intirnit)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q8",
+      "question": "Comment dit-on « chiffrement » en arabe ?",
+      "choix": [
+        "تَشْفِير",
+        "رَابِط",
+        "إِنْتَرْنِت",
+        "طَابِعَة"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« chiffrement » se dit تَشْفِير (tashfīr).",
+      "retours": [
+        "",
+        "Non : رَابِط (rābiṭ) signifie « lien ».",
+        "Non : إِنْتَرْنِت (intirnit) signifie « internet ».",
+        "Non : طَابِعَة (ṭābiʿa) signifie « imprimante »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q9",
+      "question": "Que signifie le mot حِمَايَة (ḥimāya) ?",
+      "choix": [
+        "journal",
+        "logiciel",
+        "protection",
+        "article"
+      ],
+      "bonne": 2,
+      "indice": "Pense au domaine du mot et à sa translittération (ḥimāya).",
+      "explication": "حِمَايَة (ḥimāya) signifie « protection ».",
+      "retours": [
+        "Non : « journal » se dit صَحِيفَة (ṣaḥīfa).",
+        "Non : « logiciel » se dit بَرْنَامَج (barnāmaj).",
+        "",
+        "Non : « article » se dit مَقَالَة (maqāla)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q10",
+      "question": "Comment dit-on « image » en arabe ?",
+      "choix": [
+        "خَبَر",
+        "صُورَة",
+        "إِنْتَرْنِت",
+        "حِمَايَة"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« image » se dit صُورَة (ṣūra).",
+      "retours": [
+        "Non : خَبَر (khabar) signifie « nouvelle ».",
+        "",
+        "Non : إِنْتَرْنِت (intirnit) signifie « internet ».",
+        "Non : حِمَايَة (ḥimāya) signifie « protection »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q11",
+      "question": "Que signifie le mot حَاسُوب (ḥāsūb) ?",
+      "choix": [
+        "sauvegarde",
+        "abonnement",
+        "base de données",
+        "ordinateur"
+      ],
+      "bonne": 3,
+      "indice": "Pense au domaine du mot et à sa translittération (ḥāsūb).",
+      "explication": "حَاسُوب (ḥāsūb) signifie « ordinateur ».",
+      "retours": [
+        "Non : « sauvegarde » se dit نُسْخَة احْتِيَاطِيَّة (nuskha iḥtiyāṭiyya).",
+        "Non : « abonnement » se dit اِشْتِرَاك (ishtirāk).",
+        "Non : « base de données » se dit قَاعِدَة بَيَانَات (qāʿidat bayānāt).",
+        ""
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q12",
+      "question": "Comment dit-on « imprimante » en arabe ?",
+      "choix": [
+        "رِسَالَة",
+        "طَابِعَة",
+        "خَبَر",
+        "خُصُوصِيَّة"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« imprimante » se dit طَابِعَة (ṭābiʿa).",
+      "retours": [
+        "Non : رِسَالَة (risāla) signifie « message ».",
+        "",
+        "Non : خَبَر (khabar) signifie « nouvelle ».",
+        "Non : خُصُوصِيَّة (khuṣūṣiyya) signifie « vie privée »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q13",
+      "question": "Que signifie le mot رَابِط (rābiṭ) ?",
+      "choix": [
+        "lien",
+        "vie privée",
+        "compte",
+        "application"
+      ],
+      "bonne": 0,
+      "indice": "Pense au domaine du mot et à sa translittération (rābiṭ).",
+      "explication": "رَابِط (rābiṭ) signifie « lien ».",
+      "retours": [
+        "",
+        "Non : « vie privée » se dit خُصُوصِيَّة (khuṣūṣiyya).",
+        "Non : « compte » se dit حِسَاب (ḥisāb).",
+        "Non : « application » se dit تَطْبِيق (taṭbīq)."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    },
+    {
+      "id": "q14",
+      "question": "Comment dit-on « site web » en arabe ?",
+      "choix": [
+        "اِشْتِرَاك",
+        "مَوْقِع",
+        "إِذَاعَة",
+        "تَطْبِيق"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le mot du bon domaine, puis compare les formes.",
+      "explication": "« site web » se dit مَوْقِع (mawqiʿ).",
+      "retours": [
+        "Non : اِشْتِرَاك (ishtirāk) signifie « abonnement ».",
+        "",
+        "Non : إِذَاعَة (idhāʿa) signifie « radio ».",
+        "Non : تَطْبِيق (taṭbīq) signifie « application »."
+      ],
+      "notion": "Vocabulaire et grammaire"
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "إِذَاعَة (idhāʿa) signifie « radio ».",
+      "vrai": true,
+      "explication": "Oui : إِذَاعَة (idhāʿa) veut bien dire « radio »."
+    },
+    {
+      "id": "v2",
+      "texte": "هَاتِف (hātif) signifie « écran ».",
+      "vrai": false,
+      "explication": "Faux : هَاتِف (hātif) signifie « téléphone ». « écran » se dit شَاشَة (shāsha)."
+    },
+    {
+      "id": "v3",
+      "texte": "مِلَفّ (milaff) signifie « fichier ».",
+      "vrai": true,
+      "explication": "Oui : مِلَفّ (milaff) veut bien dire « fichier »."
+    },
+    {
+      "id": "v4",
+      "texte": "بَرِيد إِلِكْتْرُونِيّ (barīd iliktrūnī) signifie « réseau ».",
+      "vrai": false,
+      "explication": "Faux : بَرِيد إِلِكْتْرُونِيّ (barīd iliktrūnī) signifie « courriel ». « réseau » se dit شَبَكَة (shabaka)."
+    },
+    {
+      "id": "v5",
+      "texte": "لَوْحَة مَفَاتِيح (lawḥat mafātīḥ) signifie « clavier ».",
+      "vrai": true,
+      "explication": "Oui : لَوْحَة مَفَاتِيح (lawḥat mafātīḥ) veut bien dire « clavier »."
+    },
+    {
+      "id": "v6",
+      "texte": "بَحْث (baḥth) signifie « compte ».",
+      "vrai": false,
+      "explication": "Faux : بَحْث (baḥth) signifie « recherche ». « compte » se dit حِسَاب (ḥisāb)."
+    },
+    {
+      "id": "v7",
+      "texte": "بَرْنَامَج (barnāmaj) signifie « logiciel ».",
+      "vrai": true,
+      "explication": "Oui : بَرْنَامَج (barnāmaj) veut bien dire « logiciel »."
+    },
+    {
+      "id": "v8",
+      "texte": "تَطْبِيق (taṭbīq) signifie « base de données ».",
+      "vrai": false,
+      "explication": "Faux : تَطْبِيق (taṭbīq) signifie « application ». « base de données » se dit قَاعِدَة بَيَانَات (qāʿidat bayānāt)."
+    },
+    {
+      "id": "v9",
+      "texte": "تِلْفَزْيُون (tilfizyūn) signifie « télévision ».",
+      "vrai": true,
+      "explication": "Oui : تِلْفَزْيُون (tilfizyūn) veut bien dire « télévision »."
+    },
+    {
+      "id": "v10",
+      "texte": "قَاعِدَة بَيَانَات (qāʿidat bayānāt) signifie « sauvegarde ».",
+      "vrai": false,
+      "explication": "Faux : قَاعِدَة بَيَانَات (qāʿidat bayānāt) signifie « base de données ». « sauvegarde » se dit نُسْخَة احْتِيَاطِيَّة (nuskha iḥtiyāṭiyya)."
+    },
+    {
+      "id": "v11",
+      "texte": "تِلْفَزْيُون et إِذَاعَة sont deux médias.",
+      "vrai": true,
+      "explication": "Oui : la télévision et la radio sont deux médias."
+    },
+    {
+      "id": "v12",
+      "texte": "Le mot مَوْقِع désigne un clavier.",
+      "vrai": false,
+      "explication": "Faux : مَوْقِع est un site web ; le clavier se dit لَوْحَة مَفَاتِيح."
+    },
+    {
+      "id": "v13",
+      "texte": "La phrase أَبْحَثُ عَنْ مَعْلُومَاتٍ فِي الإِنْتَرْنِت veut dire « Je cherche des informations sur internet ».",
+      "vrai": true,
+      "explication": "Oui : أَبْحَثُ عَنْ = je cherche ; مَعْلُومَات = informations."
+    },
+    {
+      "id": "v14",
+      "texte": "Le mot فَيْرُوس désigne un logiciel de protection.",
+      "vrai": false,
+      "explication": "Faux : فَيْرُوس est un virus ; la protection se dit حِمَايَة."
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Matériel, réseau ou logiciel",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "app",
+          "libelle": "Matériel"
+        },
+        {
+          "id": "reseau",
+          "libelle": "Internet et réseau"
+        },
+        {
+          "id": "log",
+          "libelle": "Logiciel et données"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "مِلَفّ (milaff)",
+          "categorie": "log",
+          "explication": "مِلَفّ : « fichier »."
+        },
+        {
+          "id": "e2",
+          "texte": "شَاشَة (shāsha)",
+          "categorie": "app",
+          "explication": "شَاشَة : « écran »."
+        },
+        {
+          "id": "e3",
+          "texte": "قَاعِدَة بَيَانَات (qāʿidat bayānāt)",
+          "categorie": "log",
+          "explication": "قَاعِدَة بَيَانَات : « base de données »."
+        },
+        {
+          "id": "e4",
+          "texte": "بَرِيد إِلِكْتْرُونِيّ (barīd iliktrūnī)",
+          "categorie": "reseau",
+          "explication": "بَرِيد إِلِكْتْرُونِيّ : « courriel »."
+        },
+        {
+          "id": "e5",
+          "texte": "هَاتِف (hātif)",
+          "categorie": "app",
+          "explication": "هَاتِف : « téléphone »."
+        },
+        {
+          "id": "e6",
+          "texte": "لَوْحَة مَفَاتِيح (lawḥat mafātīḥ)",
+          "categorie": "app",
+          "explication": "لَوْحَة مَفَاتِيح : « clavier »."
+        },
+        {
+          "id": "e7",
+          "texte": "مَوْقِع (mawqiʿ)",
+          "categorie": "reseau",
+          "explication": "مَوْقِع : « site web »."
+        },
+        {
+          "id": "e8",
+          "texte": "حَاسُوب (ḥāsūb)",
+          "categorie": "app",
+          "explication": "حَاسُوب : « ordinateur »."
+        },
+        {
+          "id": "e9",
+          "texte": "بَرْنَامَج (barnāmaj)",
+          "categorie": "log",
+          "explication": "بَرْنَامَج : « logiciel »."
+        },
+        {
+          "id": "e10",
+          "texte": "شَبَكَة (shabaka)",
+          "categorie": "reseau",
+          "explication": "شَبَكَة : « réseau »."
+        },
+        {
+          "id": "e11",
+          "texte": "إِنْتَرْنِت (intirnit)",
+          "categorie": "reseau",
+          "explication": "إِنْتَرْنِت : « internet »."
+        },
+        {
+          "id": "e12",
+          "texte": "تَطْبِيق (taṭbīq)",
+          "categorie": "log",
+          "explication": "تَطْبِيق : « application »."
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "titre": "Médias, compte ou sécurité",
+      "consigne": "Range chaque mot arabe dans la bonne catégorie.",
+      "categories": [
+        {
+          "id": "media",
+          "libelle": "Médias"
+        },
+        {
+          "id": "compte",
+          "libelle": "Compte et services en ligne"
+        },
+        {
+          "id": "secu",
+          "libelle": "Sécurité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "حِمَايَة (ḥimāya)",
+          "categorie": "secu",
+          "explication": "حِمَايَة : « protection »."
+        },
+        {
+          "id": "e2",
+          "texte": "تِلْفَزْيُون (tilfizyūn)",
+          "categorie": "media",
+          "explication": "تِلْفَزْيُون : « télévision »."
+        },
+        {
+          "id": "e3",
+          "texte": "خُصُوصِيَّة (khuṣūṣiyya)",
+          "categorie": "secu",
+          "explication": "خُصُوصِيَّة : « vie privée »."
+        },
+        {
+          "id": "e4",
+          "texte": "حِسَاب (ḥisāb)",
+          "categorie": "compte",
+          "explication": "حِسَاب : « compte »."
+        },
+        {
+          "id": "e5",
+          "texte": "خَبَر (khabar)",
+          "categorie": "media",
+          "explication": "خَبَر : « nouvelle »."
+        },
+        {
+          "id": "e6",
+          "texte": "إِذَاعَة (idhāʿa)",
+          "categorie": "media",
+          "explication": "إِذَاعَة : « radio »."
+        },
+        {
+          "id": "e7",
+          "texte": "رِسَالَة (risāla)",
+          "categorie": "compte",
+          "explication": "رِسَالَة : « message »."
+        },
+        {
+          "id": "e8",
+          "texte": "صَحِيفَة (ṣaḥīfa)",
+          "categorie": "media",
+          "explication": "صَحِيفَة : « journal »."
+        },
+        {
+          "id": "e9",
+          "texte": "فَيْرُوس (fayrūs)",
+          "categorie": "secu",
+          "explication": "فَيْرُوس : « virus »."
+        },
+        {
+          "id": "e10",
+          "texte": "بَحْث (baḥth)",
+          "categorie": "compte",
+          "explication": "بَحْث : « recherche »."
+        },
+        {
+          "id": "e11",
+          "texte": "تَحْمِيل (taḥmīl)",
+          "categorie": "compte",
+          "explication": "تَحْمِيل : « téléchargement »."
+        },
+        {
+          "id": "e12",
+          "texte": "قَرْصَنَة (qarṣana)",
+          "categorie": "secu",
+          "explication": "قَرْصَنَة : « piratage »."
+        }
+      ]
+    }
+  ]
+}
