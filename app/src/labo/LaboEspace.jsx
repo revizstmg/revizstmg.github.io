@@ -9,7 +9,7 @@ import { subjectsForProf, subjectsForTrack } from '../data/tracks.js'
 import { chargerMatiere, getSubject, matiereChargee } from '../data/index.js'
 import Contenu from '../content/Contenu.jsx'
 import Introuvable from '../pages/Introuvable.jsx'
-import { bilanMatiere, lignesDuPlan, matiereDuLabo, matiereLangues, plan } from './espace.js'
+import { bilanMatiere, chercher, lignesDuPlan, matiereDuLabo, matiereLangues, plan } from './espace.js'
 import { LIBELLES_ETAT, aRevoir, badgesEspace, etatLabo, jauge, lireProgression, niveauLecture, serie } from './progression.js'
 import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
@@ -39,11 +39,13 @@ export default function LaboEspace() {
   const matieres = useMatieres()
   const { prog, suivi, xp } = useProgression()
   const [lignes, setLignes] = useState({}) // id de matière → lignes (quand la matière est chargée)
+  const [plans, setPlans] = useState({}) // id de matière → plan complet (pour la recherche)
+  const [requete, setRequete] = useState('')
 
   // Charge les matières l'une après l'autre : les cartes sont là tout de suite, les nombres arrivent ensuite.
   useEffect(() => {
     let vivant = true
-    const calculer = (id) => { if (vivant && (matiereLangues(id) || matiereChargee(id))) setLignes((l) => (l[id] ? l : { ...l, [id]: lignesDuPlan(plan(id)) })) }
+    const calculer = (id) => { if (vivant && (matiereLangues(id) || matiereChargee(id))) { const p = plan(id); setLignes((l) => (l[id] ? l : { ...l, [id]: lignesDuPlan(p) })); setPlans((l) => (l[id] ? l : { ...l, [id]: p })) } }
     ;(async () => {
       for (const m of matieres) {
         if (matiereLangues(m.id)) { calculer(m.id); continue } // pas de contenu de matière à charger
@@ -64,6 +66,8 @@ export default function LaboEspace() {
   const dernier = prog.dernier
   const index = Object.fromEntries(Object.values(lignes).flat().map((l) => [l.labo.id, l]))
   const erreurs = labosAvecErreurs(suivi).map(({ laboId, n }) => ({ n, ligne: index[laboId] })).filter((x) => x.ligne).sort((a, b) => b.n - a.n)
+  const resultats = chercher(matieres.filter((m) => plans[m.id]).map((m) => ({ matiere: m, themes: plans[m.id] })), requete)
+  const enRecherche = requete.trim().length > 0
   const totalErreurs = erreurs.reduce((n, x) => n + x.n, 0)
 
   return (
@@ -118,6 +122,27 @@ export default function LaboEspace() {
           </ul>
         </section>
       )}
+
+      <section aria-labelledby="labo-recherche" data-labo-recherche>
+        <h2 id="labo-recherche" className="font-display text-xl font-medium">Cherche un chapitre</h2>
+        <input type="search" value={requete} onChange={(e) => setRequete(e.target.value)} placeholder="Ex. : CAF, fonction, marché…" aria-label="Chercher un chapitre dans le Labo" data-labo-recherche-champ autoComplete="off" className="mt-3 min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:border-slate-600 dark:bg-slate-900" />
+        {enRecherche && (
+          <div className="mt-3" aria-live="polite" data-labo-recherche-resultats>
+            {resultats.length === 0 ? (
+              <p className="card p-4" data-labo-recherche-vide>Aucun chapitre trouvé. Essaie un autre mot, ou choisis ta matière ci-dessous.</p>
+            ) : (
+              <ul className="space-y-2">
+                {resultats.map((r) => (
+                  <li key={r.ligne.cle} data-labo-recherche-ligne>
+                    <p className="mb-1 text-xs labo-doux">{r.matiere.short || r.matiere.name} · {r.theme}</p>
+                    <ul><Ligne ligne={r.ligne} prog={prog} suivi={suivi} /></ul>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </section>
 
       <section aria-labelledby="labo-matieres">
         <h2 id="labo-matieres" className="font-display text-xl font-medium">Choisis ta matière</h2>
