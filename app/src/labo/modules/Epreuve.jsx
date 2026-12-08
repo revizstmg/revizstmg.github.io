@@ -244,7 +244,7 @@ function Passage({ ep }) {
           const pts = ex.questions.reduce((s, q) => s + pointsDe(q), 0)
           return (
             <section key={ex.id} className="ep-exercice" aria-labelledby={`ex-${ex.id}`} data-exercice={ex.id}>
-              <h3 id={`ex-${ex.id}`} className="ep-exercice-titre"><span>Exercice {i + 1} · {ex.titre}</span><span className="ep-points">{formatPoints(pts)}</span></h3>
+              <h2 id={`ex-${ex.id}`} className="ep-exercice-titre"><span>Exercice {i + 1} · {ex.titre}</span><span className="ep-points">{formatPoints(pts)}</span></h2>
               <div className="ep-enonce" data-ep-enonce><Riche texte={ex.enonce} /><Donnees donnees={ex.donnees} /></div>
               <div className="space-y-3">
                 {ex.questions.map((q, k) => {
@@ -304,7 +304,7 @@ export function Correction({ ep, mode, reponses, duree, vid, retour, fraiche = f
       </section>
       {exercices.map((ex, i) => (
         <section key={ex.id} className="ep-exercice" aria-labelledby={`cx-${ex.id}`}>
-          <h3 id={`cx-${ex.id}`} className="ep-exercice-titre"><span>Exercice {i + 1} · {ex.titre}</span><span className="ep-points">{String(n.parExercice[i].obtenus).replace('.', ',')} / {String(n.parExercice[i].max).replace('.', ',')}</span></h3>
+          <h2 id={`cx-${ex.id}`} className="ep-exercice-titre"><span>Exercice {i + 1} · {ex.titre}</span><span className="ep-points">{String(n.parExercice[i].obtenus).replace('.', ',')} / {String(n.parExercice[i].max).replace('.', ',')}</span></h2>
           <div className="space-y-3">
             {ex.questions.map((q, k) => {
               const cle = cleQuestion(ex, q)

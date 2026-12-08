@@ -58,7 +58,7 @@ export function validerLabo(entree, donnees, { theme, generateurs = {} } = {}) {
 
   for (const m of mods) {
     const liste = donnees[m]
-    if (['escalier', 'calcul'].includes(m)) continue
+    if (['escalier', 'calcul', 'epreuve'].includes(m)) continue
     if (!Array.isArray(liste)) { pb.push(`${e} : module ${m} déclaré sans données « ${m} »`); continue }
     if (liste.length < (MINIMUMS[m] || 1)) pb.push(`${e} ${m} : ${liste.length} élément(s), minimum ${MINIMUMS[m]}`)
     ids(liste, m)

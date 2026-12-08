@@ -32,7 +32,7 @@ export function Donnees({ donnees }) {
   return (
     <div className="space-y-2" data-no-translate lang="fr">
       {t && (
-        <div className="ep-tableau-defil">
+        <div className="ep-tableau-defil" tabIndex={0} role="group" aria-label="Tableau de données (défile horizontalement si besoin)">
           <table className="ep-tableau ep-tableau-donnees">
             {t.titre && <caption>{t.titre}</caption>}
             <thead><tr>{(t.colonnes || []).map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>

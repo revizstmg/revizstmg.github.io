@@ -65,11 +65,11 @@ function SaisieSignes({ q, valeur, onChange, disabled, res }) {
   }
   const cols = `minmax(4.5rem,6rem) repeat(${n}, minmax(2.75rem, 1fr))`
   return (
-    <div className="ep-signes-defil" data-no-translate lang="fr">
+    <div className="ep-signes-defil" tabIndex={0} role="group" aria-label="Tableau de signes (défile horizontalement si besoin)" data-no-translate lang="fr">
       <div className="ep-signes" role="table" aria-label="Tableau de signes" style={{ '--ep-cols': cols }}>
         <div role="row" className="ep-signes-ligne">
           <div role="columnheader" className="ep-signes-nom">x</div>
-          {Array.from({ length: n }, (_, c) => <div role="columnheader" key={c} className="ep-signes-x">{c % 2 === 0 ? q.valeurs[c / 2] : ''}</div>)}
+          {Array.from({ length: n }, (_, c) => <div role="columnheader" key={c} className="ep-signes-x">{c % 2 === 0 ? q.valeurs[c / 2] : <span className="sr-only">intervalle</span>}</div>)}
         </div>
         {(q.lignes || []).map((l, r) => (
           <div role="row" key={r} className="ep-signes-ligne">
@@ -141,7 +141,7 @@ function SaisieTableau({ q, valeur, onChange, disabled, res }) {
     onChange(lignes)
   }
   return (
-    <div className="ep-tableau-defil" data-no-translate lang="fr">
+    <div className="ep-tableau-defil" tabIndex={0} role="group" aria-label="Tableau à compléter (défile horizontalement si besoin)" data-no-translate lang="fr">
       <table className="ep-tableau">
         <thead>
           <tr>{(q.colonnes || []).map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>

@@ -393,3 +393,111 @@ Champ facultatif `passage` (extrait exact du texte) : fixe ce que « Revoir dans
 **Progression** (`progression.js`, par compte) : niveau choisi par Labo (modifiable à tout moment), résultat par texte (meilleur score, parties). Un texte est **réussi à 80 %**. **Règle de maîtrise** : un niveau est maîtrisé quand au moins **4 textes de ce niveau** sont réussis ; le Labo est « maîtrisé » dès qu'un niveau l'est. Fin de texte : score, texte suivant, « Monter de niveau ? » à partir de 80 % (suggestion, jamais imposée), « Revoir mes erreurs ». XP : 10 par question juste ; badge « Texte sans faute ». Reprise de la partie en cours après rechargement (`suivi.js`).
 
 **Valider** : `validerLecture(donnees, { id, minTextes })` dans `tests/labo-validation.js` (3 niveaux, 6 textes par niveau, longueurs, 6 à 8 questions, une seule bonne réponse, justification dans le texte, mot de vocabulaire dans le texte, ordre de 3 à 6 éléments, ids uniques, glossaire, pas de tiret long). `tests/labo-lecture.test.js` l'applique à tout fichier `lng-*-lecture.json` présent. Modèle et banc d'essai : `tests/fixtures/lecture-test.js` (Labos de test `fixture-lecture` et `fixture-lecture-ar`, déclarés dans la page par `tests/parcours/lecture-fixture.js`, jamais en production).
+
+## 13. Épreuves (module `epreuve`)
+
+Une **épreuve interactive en conditions réelles** pour un chapitre, notée sur 20, pour toutes les matières (hors langues, qui gardent leur Labo « lecture »). Le moteur est livré **sans contenu** : les agents de contenu écrivent ensuite les épreuves de leur matière selon ce schéma. Réservé Premium/Ultimate comme tout `/labo`.
+
+### 13.1 Fichiers et déclaration
+
+| Fichier | Rôle |
+|---|---|
+| `app/src/labo/data/<id>-epreuve.json` | les épreuves du Labo `<id>` : `{ "id": "<id>", "versions": [ … ] }` |
+| `app/src/labo/generateurs/<m>.js` | (facultatif) générateurs d'épreuves : fonction `(rng) => épreuve`, pour des chiffres différents à chaque tirage |
+
+Dans l'entrée du registre : ajouter `'epreuve'` à `modules` et `epreuves: () => import('../data/<id>-epreuve.json')`. Un Labo peut n'avoir que l'épreuve (`modules: ['epreuve']`) ; son `donnees` peut alors renvoyer `{ id }`. Adresses : `/labo/<id>/epreuve` (choix du mode et de la version, copies conservées) et `/labo/<id>/epreuve/<version>` (la copie ; `?mode=guide` pour le mode guidé). Le module apparaît dans le parcours guidé comme **dernière étape « Épreuve »**. Le Labo léger automatique propose une carte « Épreuve du chapitre » (`CarteEpreuve`, page du chapitre) seulement si une entrée du registre déclare une épreuve pour ce chapitre (`epreuveDuChapitre`).
+
+### 13.2 Versions
+
+`versions` : une ou plusieurs, chacune est soit **une épreuve complète** (`{ id: 'A', titre: 'Version A', duree, exercices }`), soit **un générateur** : `{ "id": "B", "titre": "Version B", "generateur": "nomDuGenerateur", "duree": 30 }`. Le générateur de `generateurs/<m>.js` (`export default { nomDuGenerateur: (rng) => ({ exercices: [...] }) }`) utilise **uniquement `rng`** (jamais `Math.random`) ; chaque tirage reçoit une graine (identifiant de version `B~123456`) : la même graine redonne exactement la même épreuve (reprise, correction d'une copie, banque d'erreurs). « Refaire une autre version » propose la prochaine version pas encore rendue, ou un nouveau tirage. Identifiants de version : sans `~`.
+
+### 13.3 L'épreuve
+
+```json
+{
+  "id": "A", "titre": "Version A", "duree": 30,
+  "exercices": [
+    { "id": "e1", "titre": "Signe d'une fonction affine", "section": 0,
+      "enonce": "Soit **f(x) = 20x − 180** sur [0 ; 50]. ==x== est le nombre d'articles.",
+      "donnees": { "tableau": { "titre": "…", "colonnes": ["x", "0", "10"], "lignes": [["f(x)", "−180", "20"]] }, "courbe": { "fonction": "20x-180", "xmin": 0, "xmax": 50 } },
+      "questions": [ … ] }
+  ]
+}
+```
+- `duree` : durée conseillée en minutes (5 à 180 ; 30 par défaut). Le chrono ne coupe jamais l'épreuve.
+- **Barème sur 20** : la somme des `points` des questions présentes en conditions réelles (donc **hors QCM et vrai/faux**) fait **exactement 20**. `points` : multiple de 0,25 (1 par défaut). Les points d'un exercice s'affichent à droite du titre. En mode guidé (QCM et vrai/faux en plus), la note est ramenée sur 20.
+- `enonce` (exercice et question) : texte riche : `**gras**`, `==surligné==`, saut de ligne = nouveau paragraphe. Pas de HTML. L'énoncé d'exercice est dans un cadre bleu. `donnees` (facultatif) : un `tableau` (`colonnes`, `lignes` de textes) et/ou une `courbe` (§ 13.5), affichés sous l'énoncé.
+- Question : `id` (unique dans l'exercice), `type`, `enonce` (consigne, obligatoire pour nombre, texte, intervalle, ordre), `points`, `partie` (« B » : affiche « Question 4 (partie B) »), `explication` (**obligatoire**, ≥ 10 caractères : affichée à la correction), `section` (n° de section du cours : lien « Revoir dans le cours » ; à défaut celle de l'exercice), `indice` (mode guidé ; à défaut « Relis la partie du cours… » si une section existe), `qcm: { choix, bonne }` (variante pour le mode guidé : bouton « Plus facile : propositions »).
+- Aucun tiret long (— ou –) dans le texte ; phrases courtes, tutoiement.
+
+### 13.4 Types de questions (un exemple chacun)
+
+```json
+{ "id": "q1", "type": "nombre", "enonce": "Résous f(x) = 0.", "label": "x =", "reponse": 9, "tolerance": 0, "unite": "€",
+  "partiel": [{ "valeur": -9, "part": 0.5, "message": "Erreur de signe." }], "explication": "…" }
+```
+**nombre** : saisie tolérante (« 1 200,5 », « 1.200,5 », fraction « 3/4 », calcul « 2*(3+1) », unité tolérée) ; `reponse` nombre ou texte (« 3/4 ») ; `tolerance` (écart accepté, 0 par défaut) ; `partiel` facultatif (une valeur fausse typique rapporte une `part` des points). Mini-clavier [−] [,].
+
+```json
+{ "id": "q2", "type": "texte", "enonce": "Bénéfice ou perte ?", "label": "Réponse :", "groupes": [["perte", "déficit"], ["bénéfice", "gain"]], "explication": "…" }
+```
+**texte** : `groupes` = liste de groupes de synonymes ; chaque groupe doit apparaître (accents, casse, ponctuation ignorés) ; points au prorata des groupes trouvés. Un seul groupe : `"acceptees": ["perte", "déficit"]`.
+
+```json
+{ "id": "q3", "type": "intervalle", "enonce": "Résous h(x) < 0.", "label": "S =", "reponse": "]−∞ ; 1[ ∪ ]4 ; +∞[", "explication": "…" }
+```
+**intervalle** : comparaison mathématique des ensembles (ordre des morceaux, `+inf`, `-inf`, `U`, `∪`, espaces, `;` ou `,`, `{2;5}`, `∅` acceptés ; `[1;2]∪[2;3]` = `[1;3]`). Points partiels selon les bornes (bonnes bornes avec le bon crochet, moins les bornes en trop, plafond 75 %). Clavier d'aide : `[` `]` `;` `−∞` `+∞` `∪` `−`.
+
+```json
+{ "id": "q4", "type": "tableauSignes", "enonce": "Complète le tableau de signes.", "valeurs": ["0", "30", "50", "100"],
+  "lignes": [ { "nom": "x − 30", "signes": ["", "-", "0", "+", "", "+", ""] }, { "nom": "P(x)", "signes": ["", "+", "0", "-", "0", "+", ""] } ],
+  "points": 3, "explication": "…" }
+```
+**tableauSignes** : `valeurs` = en-tête de x ; chaque ligne a **2n − 1 cases** (valeur, intervalle, valeur, …) : `"+"`, `"-"`, `"0"`, `"|"` (valeur interdite) ou `""` (case laissée vide, non cliquable). `fixes: [indices]` préremplit des cases. L'élève touche une case pour choisir + − 0 ‖. Points = part de cases justes ; correction case par case.
+
+```json
+{ "id": "q5", "type": "lectureGraphique", "courbe": { "fonction": "-0.5*x^2+20*x-44", "xmin": 0, "xmax": 40, "ymin": -60, "ymax": 180, "pasX": 5, "pasY": 40, "nom": "Bénéfice B(x)" },
+  "enonce": "Place le point d'abscisse 0, puis lis B(0).", "point": { "x": 0, "y": -44, "tolerance": { "x": 1, "y": 8 } },
+  "champs": [ { "label": "B(0) =", "reponse": -44, "tolerance": 3, "unite": "€" }, { "label": "Bénéfice ou perte :", "groupes": [["perte"]] } ],
+  "points": 3, "explication": "…" }
+```
+**lectureGraphique** : l'élève touche la courbe (le point se pose sur la courbe, avec pointillés vers les axes) ou utilise les flèches du clavier (Maj = un pas de graduation) et les boutons ◀ ▶ ; puis il remplit les `champs` (nombre si `reponse`, texte si `groupes`/`acceptees`). `point` (facultatif) : le point attendu, avec tolérances ; les points se répartissent à parts égales entre le point et les champs. **point** (`"type": "point"`) : seulement placer le point (`point` obligatoire).
+
+```json
+{ "id": "q6", "type": "tableau", "colonnes": ["x", "0", "10", "20"], "lignes": [ { "entete": "B(x)", "cellules": [ { "reponse": -44, "tolerance": 0 }, { "reponse": 106 }, "156" ] } ], "points": 2, "explication": "…" }
+```
+**tableau** : grille ; une cellule `{ reponse, tolerance? }` est une saisie (nombre, ou texte si `reponse` n'est pas un nombre) ; une chaîne est une donnée fixe. Correction par case.
+
+```json
+{ "id": "q7", "type": "ecriture", "libelle": "Enregistre la facture.", "comptes": [{ "num": "607", "nom": "Achats de marchandises" }, { "num": "44566", "nom": "TVA déductible" }, { "num": "401", "nom": "Fournisseurs" }],
+  "lignes": [ { "compte": "607", "debit": 1200 }, { "compte": "44566", "debit": 240 }, { "compte": "401", "credit": 1440 } ], "points": 3, "explication": "…" }
+```
+**ecriture** (gestion-finance) : l'élève ajoute des lignes (compte choisi dans la liste, débit, crédit). Une ligne attendue est juste si compte, sens et montant (±0,5, `tolerance`) sont bons ; compte juste mais montant ou sens faux = demi-ligne ; chaque ligne en trop retire une demi-ligne. L'ordre des lignes est libre.
+
+```json
+{ "id": "q8", "type": "ordre", "enonce": "Range ces étapes.", "elements": ["Lire l'énoncé", "Calculer", "Conclure"], "points": 1.5, "explication": "…" }
+```
+**ordre** : l'ordre du tableau EST l'ordre juste (3 à 7 éléments) ; l'élève les monte/descend (▲ ▼). Place juste = part des points (75 % maximum si l'ordre n'est pas parfait).
+
+```json
+{ "id": "q9", "type": "qcm", "enonce": "…", "choix": ["A", "B", "C"], "bonne": 1, "explication": "…" }
+{ "id": "q10", "type": "vf", "enonce": "f est croissante.", "vrai": true, "explication": "…" }
+```
+**qcm** et **vf** : **uniquement en mode Guidé** (absents en « Conditions réelles », points non comptés dans le barème sur 20).
+
+### 13.5 Courbes
+
+`courbe` : `{ "fonction": "…" }` **ou** `{ "points": [[x, y], …] }` (segments reliés), plus `xmin`, `xmax` (obligatoires), `ymin`, `ymax`, `pasX`, `pasY` (calculés si absents), `nom`. La fonction s'écrit en texte sûr (jamais d'`eval`) : nombres (virgule ou point), `+ − * / ^`, parenthèses, multiplication implicite (`3(x+2)`, `2x`), variable `x`, `sqrt`, `abs`, `ln`, `exp`. Le moteur trace le SVG (axes gradués, grille).
+
+### 13.6 Modes, copie, correction
+
+- **Conditions réelles** : aucun indice ; en-tête fixe (« Durée : 00:11 », « 0/13 répondues », Pause, « Rendre ma copie ») ; la pause cache la copie ; chrono annoncé aux lecteurs d'écran toutes les 5 minutes seulement ; la durée conseillée ne coupe rien. **Guidé** : Indice, Vérifier (correction tout de suite) par question, pas de chrono.
+- **Sauvegarde automatique** de la copie (réponses, chrono, pause) dans le suivi du compte (`reprises`, `suivi.js`) : reprise après rechargement, « Reprendre ma copie » ; stockage bloqué toléré (copie en mémoire). Les copies rendues sont conservées (12 par Labo, `stmg_labo_copies_v1`) et on peut revoir leur correction.
+- **Rendre ma copie** : confirmation s'il reste des questions vides. Correction : note /20 (au demi-point), message adapté, récapitulatif par exercice, chaque question en juste / partiel / faux / sans réponse (couleur ET texte), réponse de l'élève, réponse attendue, explication, « Revoir dans le cours », option « Seulement mes erreurs ». Boutons « Refaire une autre version » et « Revoir mes erreurs (N) ».
+- **Banque « À revoir »** : chaque question non réussie entre dans la banque (type `epreuve`, identifiant `<version>|<exercice>.<question>`), rejouée en mode guidé (même règle : juste 2 fois de suite = sortie).
+- **XP** : 2 par point obtenu, +10 à partir de 14/20 (moitié en mode guidé) ; badge « Épreuve réussie » (≥ 14/20 en conditions réelles).
+- **Règle de maîtrise** (`progression.js`, `SEUIL_EPREUVE` = 70 %) : si le Labo déclare `epreuve`, un critère s'ajoute : **meilleure épreuve en conditions réelles ≥ 14/20** (le mode guidé ne compte pas). Il se cumule avec les autres critères du Labo (§ 10.1) ; un Labo qui n'a que l'épreuve est maîtrisé à 14/20. Parcours : étape « Épreuve » en dernier, jauge et « Il te manque : une épreuve à 14/20 ».
+
+### 13.7 Valider
+
+`validerFichierEpreuves(donnees, { id, sections })` (`src/labo/epreuve/epreuve.js`) : ids uniques, types connus, champs obligatoires par type, courbes lisibles, barème de 20, explications, sections existantes, pas de tiret long ; pour un générateur, 30 tirages valides et différents. `tests/labo-epreuve-contenu.test.js` l'applique à tout Labo du registre qui déclare une épreuve. Modèle complet : `tests/fixtures/epreuve-test.js` (Labo de test `fixture-epreuve`, déclaré dans la page par `tests/parcours/epreuve-fixture.js`, jamais en production). Tests : `tests/labo-epreuve.test.js` (expressions, ensembles, tolérances, barème, points partiels, copies, stockage bloqué, progression), `tests/parcours/labo-epreuve.spec.js`.

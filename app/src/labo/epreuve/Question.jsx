@@ -33,9 +33,9 @@ export default function CarteQuestion({ q, numero, mode, valeur, onChange, labo,
   const enQcm = valeur && typeof valeur === 'object' && !Array.isArray(valeur) && 'qcm' in valeur
   const aide = q.indice || (ex?.section !== undefined || q.section !== undefined ? 'Relis la partie du cours liée à cette question.' : '')
   return (
-    <section className={`ep-question ${res && fige ? `ep-q-${res.statut}` : ''}`} aria-labelledby={`${idQ}-t`} data-question={idQ} data-type={q.type} data-no-translate lang="fr">
+    <div role="group" className={`ep-question ${res && fige ? `ep-q-${res.statut}` : ''}`} aria-labelledby={`${idQ}-t`} data-question={idQ} data-type={q.type} data-no-translate lang="fr">
       <header className="ep-question-tete">
-        <h4 id={`${idQ}-t`} className="ep-question-titre">Question {numero}{q.partie ? ` (partie ${q.partie})` : ''}</h4>
+        <h3 id={`${idQ}-t`} className="ep-question-titre">Question {numero}{q.partie ? ` (partie ${q.partie})` : ''}</h3>
         <span className="ep-points">{formatPoints(pointsDe(q))}</span>
       </header>
       {q.enonce && <Riche texte={q.enonce} />}
@@ -50,6 +50,6 @@ export default function CarteQuestion({ q, numero, mode, valeur, onChange, labo,
       )}
       {mode === 'guide' && indice && !fige && aide && <p className="ep-indice" role="note" data-ep-indice-texte>{aide}</p>}
       {res && fige && <Detail q={q} res={res} labo={labo} section={q.section ?? ex?.section} />}
-    </section>
+    </div>
   )
 }

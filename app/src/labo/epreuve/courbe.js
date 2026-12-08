@@ -57,7 +57,7 @@ export function fenetre(c) {
 export function graduations(min, max, pas) {
   const r = []
   const d = Math.ceil(min / pas - 1e-9)
-  for (let k = d; k * pas <= max + 1e-9 && r.length < 60; k++) r.push(Math.round(k * pas * 1e9) / 1e9)
+  for (let k = d; k * pas <= max + 1e-9 && r.length < 60; k++) r.push(Math.round(k * pas * 1e9) / 1e9 + 0)
   return r
 }
 

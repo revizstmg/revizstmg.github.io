@@ -167,7 +167,7 @@ export function validerEpreuve(ep, { sections = null, total = NOTE_SUR, prefixe 
       if (!TYPES_GUIDE.includes(q.type)) somme += pointsDe(q)
       if (TYPES_GUIDE.includes(q.type) && !texte(q.explication, 10)) pb.push(`${k} : explication manquante`)
       if (sections !== null && q.section !== undefined && !(Number.isInteger(q.section) && q.section >= 0 && q.section < sections)) pb.push(`${k} : section inexistante`)
-      if (!TYPES_GUIDE.includes(q.type) && !texte(q.enonce, 3) && !['tableauSignes', 'lectureGraphique', 'point'].includes(q.type)) pb.push(`${k} : consigne manquante`)
+      if (['nombre', 'texte', 'intervalle', 'ordre'].includes(q.type) && !texte(q.enonce, 3)) pb.push(`${k} : consigne manquante`)
       if (q.type === 'nombre' && !(typeof q.reponse === 'number' || (typeof q.reponse === 'string' && q.reponse.trim()))) pb.push(`${k} : réponse numérique manquante`)
       if (q.type === 'texte' && !(Array.isArray(q.groupes) ? q.groupes.length : Array.isArray(q.acceptees) && q.acceptees.length)) pb.push(`${k} : mots acceptés manquants (groupes ou acceptees)`)
       if (q.type === 'intervalle' && !lireEnsemble(q.reponse)) pb.push(`${k} : réponse d’intervalle illisible`)
