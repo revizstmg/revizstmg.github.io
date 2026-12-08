@@ -1,0 +1,678 @@
+{
+ "id": "lng-it-quotidiano",
+ "titre": "la vie quotidienne, la famille et les loisirs en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "la famiglia",
+   "verso": "la famille",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "il nonno / la nonna",
+   "verso": "le grand-père / la grand-mère",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "lo zio / la zia",
+   "verso": "l’oncle / la tante",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "il cugino / la cugina",
+   "verso": "le cousin / la cousine",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "il fratello / la sorella",
+   "verso": "le frère / la sœur",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "la casa / l’appartamento",
+   "verso": "la maison / l’appartement",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "la cucina",
+   "verso": "la cuisine",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "la camera da letto",
+   "verso": "la chambre à coucher",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "svegliarsi",
+   "verso": "se réveiller",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "alzarsi",
+   "verso": "se lever",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "andare a scuola",
+   "verso": "aller à l’école",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "i compiti",
+   "verso": "les devoirs",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "il tempo libero",
+   "verso": "le temps libre",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "giocare a calcio",
+   "verso": "jouer au football",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "la maglietta / i pantaloni",
+   "verso": "le tee-shirt / le pantalon",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "le scarpe",
+   "verso": "les chaussures",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "fare shopping",
+   "verso": "faire les magasins",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "il fine settimana",
+   "verso": "le week-end",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Come si dice « le grand-père » ?",
+   "choix": [
+    "il nipote",
+    "il padre",
+    "il suocero",
+    "il nonno"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : il nipote est le petit-fils ou le neveu.",
+    "Non : il padre est le père.",
+    "Non : il suocero est le beau-père.",
+    ""
+   ],
+   "indice": "Nonno / nonna.",
+   "explication": "Il nonno est le grand-père.",
+   "notion": "Famille",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "« Mia zia abita a Roma » : qui habite à Rome ?",
+   "choix": [
+    "ma cousine",
+    "ma grand-mère",
+    "ma tante",
+    "ma voisine"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : cousine se dit cugina.",
+    "Non : grand-mère se dit nonna.",
+    "",
+    "Non : voisine se dit vicina."
+   ],
+   "indice": "Zia = la sœur de ma mère ou de mon père.",
+   "explication": "La zia est la tante.",
+   "notion": "Famille",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Quale stanza serve per dormire ?",
+   "choix": [
+    "la cucina",
+    "la camera da letto",
+    "il bagno",
+    "il soggiorno"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : on y cuisine.",
+    "",
+    "Non : on s’y lave.",
+    "Non : c’est le salon."
+   ],
+   "indice": "Letto = lit.",
+   "explication": "La camera da letto est la chambre à coucher.",
+   "notion": "Maison",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "Come si dice « Je me réveille à sept heures » ?",
+   "choix": [
+    "Mi svegli alle sette.",
+    "Mi sveglio alle sette.",
+    "Si sveglia alle sette.",
+    "Ci svegliamo alle sette."
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : svegli est la 2e personne (tu).",
+    "",
+    "Non : c’est la 3e personne (il/elle).",
+    "Non : c’est nous."
+   ],
+   "indice": "Pronom mi pour « je ».",
+   "explication": "Svegliarsi est pronominal : mi sveglio.",
+   "notion": "Routine",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "« Dopo la scuola faccio i compiti » : que fait-on ?",
+   "choix": [
+    "les devoirs",
+    "les courses",
+    "du sport",
+    "la cuisine"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : courses se dit spesa.",
+    "Non : sport se dit sport.",
+    "Non : cuisine se dit cucina."
+   ],
+   "indice": "On les fait à la maison pour le lendemain.",
+   "explication": "I compiti sont les devoirs.",
+   "notion": "Routine",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "Quale frase è corretta ?",
+   "choix": [
+    "Giochiamo il calcio il sabato.",
+    "Giochiamo di calcio il sabato.",
+    "Giochiamo in calcio il sabato.",
+    "Giochiamo a calcio il sabato."
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : giocare à un sport se construit avec a.",
+    "Non : on n’emploie pas di ici.",
+    "Non : on n’emploie pas in ici.",
+    ""
+   ],
+   "indice": "Giocare a + sport.",
+   "explication": "On dit giocare a calcio, a tennis, a pallavolo.",
+   "notion": "Loisirs",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "« Nel tempo libero leggo » : quand lit-on ?",
+   "choix": [
+    "pendant les cours",
+    "pendant les vacances seulement",
+    "pendant son temps libre",
+    "pendant le week-end seulement"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : cela se dirait durante le lezioni.",
+    "Non : cela se dirait solo in vacanza.",
+    "",
+    "Non : le texte dit tempo libero en général."
+   ],
+   "indice": "Libero = libre.",
+   "explication": "Il tempo libero est le temps de loisirs.",
+   "notion": "Loisirs",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "Quale parola indica ciò che si indossa ai piedi ?",
+   "choix": [
+    "le calze lunghe da sci",
+    "i guanti",
+    "le scarpe",
+    "le cinture"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : ce sont des chaussettes de ski.",
+    "Non : ce sont les gants.",
+    "",
+    "Non : ce sont les ceintures."
+   ],
+   "indice": "On les met pour sortir.",
+   "explication": "Le scarpe sont les chaussures.",
+   "notion": "Vêtements",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "« Il mio cugino ha quindici anni » : de qui parle-t-on ?",
+   "choix": [
+    "d’un neveu",
+    "d’un cousin",
+    "d’un oncle",
+    "d’un frère"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : neveu se dit nipote.",
+    "",
+    "Non : oncle se dit zio.",
+    "Non : frère se dit fratello."
+   ],
+   "indice": "Attention : cugino n’est pas cousin au sens de « cousin éloigné » seulement.",
+   "explication": "Il cugino est le cousin.",
+   "notion": "Famille",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "Come si dice « se lever » ?",
+   "choix": [
+    "alzarsi",
+    "alzare",
+    "alleggerirsi",
+    "allenarsi"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : alzare signifie lever quelque chose.",
+    "Non : cela signifie s’alléger.",
+    "Non : cela signifie s’entraîner."
+   ],
+   "indice": "Verbe pronominal.",
+   "explication": "Alzarsi = se lever ; mi alzo = je me lève.",
+   "notion": "Routine",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "« Sono a casa » signifie…",
+   "choix": [
+    "je suis chez le médecin",
+    "je suis dans la rue",
+    "je suis en classe",
+    "je suis à la maison"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : cela se dirait dal medico.",
+    "Non : cela se dirait per strada.",
+    "Non : cela se dirait in classe.",
+    ""
+   ],
+   "indice": "Casa = maison, chez soi.",
+   "explication": "Sono a casa = je suis chez moi.",
+   "notion": "Maison",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "Quale è un’attività del fine settimana ?",
+   "choix": [
+    "compilare un modulo",
+    "fare un colloquio",
+    "pagare le tasse",
+    "andare al cinema con gli amici"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : cela relève de l’administration.",
+    "Non : cela relève du travail.",
+    "Non : cela relève des impôts.",
+    ""
+   ],
+   "indice": "Loisir entre amis.",
+   "explication": "Le fine settimana, on se détend : cinéma, sport, sorties.",
+   "notion": "Loisirs",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "« Mi piacciono i film d’azione » signifie…",
+   "choix": [
+    "je joue dans des films d’action",
+    "je regarde un film d’action",
+    "j’aime les films d’action",
+    "je produis des films"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : cela se dirait recito.",
+    "Non : ce serait guardo.",
+    "",
+    "Non : ce serait produco."
+   ],
+   "indice": "Piacere : le pluriel piacciono.",
+   "explication": "Mi piacciono avec un sujet au pluriel.",
+   "notion": "Grammaire",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "Quale parola indica « l’appartement » ?",
+   "choix": [
+    "l’apparato",
+    "l’appartamento",
+    "l’apparenza",
+    "l’appuntamento"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : apparato signifie appareil.",
+    "",
+    "Non : apparenza signifie apparence.",
+    "Non : appuntamento signifie rendez-vous."
+   ],
+   "indice": "Il ressemble beaucoup au français.",
+   "explication": "L’appartamento est un logement dans un immeuble.",
+   "notion": "Maison",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "La zia è la sorella della madre o del padre.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "Il nonno è il padre dei genitori.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "« Svegliarsi » significa andare a dormire.",
+   "vrai": false,
+   "explication": "Faux : svegliarsi = se réveiller.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "La cucina è la stanza dove si dorme.",
+   "vrai": false,
+   "explication": "Faux : c’est la pièce où l’on cuisine.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "« Mi alzo » significa « je me lève ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "Si dice « giocare il calcio » per « jouer au foot ».",
+   "vrai": false,
+   "explication": "Faux : on dit giocare a calcio.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "Le scarpe si indossano ai piedi.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "Il fine settimana comprende il sabato e la domenica.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "I compiti sono i vestiti per la scuola.",
+   "vrai": false,
+   "explication": "Faux : ce sont les devoirs.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "Una cugina è la figlia di una zia.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "« Fare shopping » vuol dire fare acquisti.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "Il soggiorno è una stanza della casa.",
+   "vrai": true,
+   "explication": "Vrai : c’est le salon. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "Il fratello di mio padre è mio nonno.",
+   "vrai": false,
+   "explication": "Faux : c’est mon oncle (zio).",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "« Mi piace la musica » si può dire per un gusto personale.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "I pantaloni sono un tipo di scarpe.",
+   "vrai": false,
+   "explication": "Faux : c’est un vêtement porté sur les jambes.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "Il tempo libero è il tempo passato al lavoro.",
+   "vrai": false,
+   "explication": "Faux : c’est le temps sans obligations.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Membre de la famille ou pièce de la maison ?",
+   "consigne": "Range chaque mot dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "f",
+     "libelle": "Famiglia"
+    },
+    {
+     "id": "m",
+     "libelle": "Casa"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "il nonno",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e2",
+     "texte": "la zia",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e3",
+     "texte": "il cugino",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e4",
+     "texte": "la sorella",
+     "categorie": "f"
+    },
+    {
+     "id": "c1e5",
+     "texte": "la cucina",
+     "categorie": "m"
+    },
+    {
+     "id": "c1e6",
+     "texte": "il bagno",
+     "categorie": "m"
+    },
+    {
+     "id": "c1e7",
+     "texte": "il soggiorno",
+     "categorie": "m"
+    },
+    {
+     "id": "c1e8",
+     "texte": "la camera da letto",
+     "categorie": "m"
+    }
+   ],
+   "explication": "Grand-père, tante, cousin et sœur sont de la famille ; cuisine, salle de bains, salon et chambre sont des pièces.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Vêtement, chaussure ou sport ?",
+   "consigne": "Range chaque mot dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "v",
+     "libelle": "Vêtement"
+    },
+    {
+     "id": "c",
+     "libelle": "Chaussure"
+    },
+    {
+     "id": "s",
+     "libelle": "Sport"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "la maglietta",
+     "categorie": "v"
+    },
+    {
+     "id": "c2e2",
+     "texte": "i pantaloni",
+     "categorie": "v"
+    },
+    {
+     "id": "c2e3",
+     "texte": "la giacca",
+     "categorie": "v"
+    },
+    {
+     "id": "c2e4",
+     "texte": "gli stivali",
+     "categorie": "c"
+    },
+    {
+     "id": "c2e5",
+     "texte": "i sandali",
+     "categorie": "c"
+    },
+    {
+     "id": "c2e6",
+     "texte": "le scarpe da ginnastica",
+     "categorie": "c"
+    },
+    {
+     "id": "c2e7",
+     "texte": "il nuoto",
+     "categorie": "s"
+    },
+    {
+     "id": "c2e8",
+     "texte": "la pallavolo",
+     "categorie": "s"
+    }
+   ],
+   "explication": "Les premiers se portent sur le corps, les suivants aux pieds, les derniers sont des activités sportives.",
+   "section": 0
+  }
+ ]
+}

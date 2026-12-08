@@ -1,0 +1,679 @@
+{
+ "id": "lng-it-passato",
+ "titre": "le passato prossimo (avoir ou être, accord) en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "Formation du passato prossimo",
+   "verso": "auxiliaire (essere ou avere au présent) + participe passé",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "Participe des verbes en -are",
+   "verso": "-ato : parlare → parlato",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "Participe des verbes en -ere",
+   "verso": "-uto : vendere → venduto",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "Participe des verbes en -ire",
+   "verso": "-ito : finire → finito",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "fare / dire / vedere",
+   "verso": "fatto / detto / visto",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "prendere / mettere / scrivere",
+   "verso": "preso / messo / scritto",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "aprire / chiudere / leggere",
+   "verso": "aperto / chiuso / letto",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "essere / venire / nascere",
+   "verso": "stato / venuto / nato",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "Verbes de mouvement avec essere",
+   "verso": "andare, venire, partire, arrivare, uscire, entrare, tornare",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "Autres verbes avec essere",
+   "verso": "nascere, morire, rimanere, restare, diventare, stare, essere",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Verbes réfléchis",
+   "verso": "toujours essere : mi sono alzato/a",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "Accord avec essere",
+   "verso": "le participe s’accorde avec le sujet : Maria è andata, loro sono usciti",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Avec avere",
+   "verso": "pas d’accord avec le sujet : Maria ha mangiato",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "Accord avec le COD placé avant",
+   "verso": "Le ho comprate (les pommes) : accord avec le pronom lo, la, li, le",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "ieri, l’anno scorso, poco fa",
+   "verso": "marqueurs du passato prossimo : hier, l’an dernier, il y a peu",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Ho mangiato / Sono andato",
+   "verso": "j’ai mangé / je suis allé",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "Hai fatto i compiti ?",
+   "verso": "As-tu fait tes devoirs ?",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Non ho ancora finito",
+   "verso": "Je n’ai pas encore fini",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Completa : « Ieri ___ al cinema. » (io, andare)",
+   "choix": [
+    "ho andato",
+    "sono andati",
+    "andato sono",
+    "sono andato"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : andare se conjugue avec essere.",
+    "Non : io est singulier.",
+    "Non : l’ordre est incorrect.",
+    ""
+   ],
+   "indice": "Verbe de mouvement : essere.",
+   "explication": "Sono andato : essere + participe accordé.",
+   "notion": "Auxiliaire",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "Completa : « Maria ___ a Roma. » (venire)",
+   "choix": [
+    "è venuto",
+    "ha venuta",
+    "è venuta",
+    "ha venuto"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : le sujet est féminin, il faut venuta.",
+    "Non : venire se conjugue avec essere.",
+    "",
+    "Non : venire se conjugue avec essere."
+   ],
+   "indice": "Accord avec le sujet féminin.",
+   "explication": "Maria è venuta : participe accordé.",
+   "notion": "Accord",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Completa : « Noi ___ la pizza. » (mangiare)",
+   "choix": [
+    "siamo mangiato",
+    "abbiamo mangiato",
+    "siamo mangiati",
+    "abbiamo mangiati"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : mangiare se conjugue avec avere.",
+    "",
+    "Non : mangiare se conjugue avec avere.",
+    "Non : pas d’accord avec le sujet ici."
+   ],
+   "indice": "Verbe transitif : avere.",
+   "explication": "Abbiamo mangiato : avere + participe invariable.",
+   "notion": "Auxiliaire",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "Completa : « Loro ___ presto. » (uscire)",
+   "choix": [
+    "abbiamo uscito",
+    "sono usciti",
+    "sono uscito",
+    "hanno usciti"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : uscire se conjugue avec essere.",
+    "",
+    "Non : loro est pluriel.",
+    "Non : uscire se conjugue avec essere, pas avec avere."
+   ],
+   "indice": "Mouvement + pluriel masculin.",
+   "explication": "Sono usciti : accord pluriel.",
+   "notion": "Accord",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "Qual è il participio di « fare » ?",
+   "choix": [
+    "fatto",
+    "fato",
+    "fare-ito",
+    "faciuto"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : forme inexistante.",
+    "Non : forme inexistante.",
+    "Non : forme inexistante."
+   ],
+   "indice": "Participe irrégulier à connaître par cœur.",
+   "explication": "Fare → fatto.",
+   "notion": "Participes",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "Qual è il participio di « scrivere » ?",
+   "choix": [
+    "scrivuto",
+    "scrivato",
+    "scrivito",
+    "scritto"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : le participe est irrégulier.",
+    "Non : le participe est irrégulier.",
+    "Non : le participe est irrégulier.",
+    ""
+   ],
+   "indice": "Irrégulier, comme « dire → detto ».",
+   "explication": "Scrivere → scritto.",
+   "notion": "Participes",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Completa : « Hai ___ il film ? » (vedere)",
+   "choix": [
+    "vedito",
+    "vidato",
+    "visto",
+    "vestito"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : forme inexistante.",
+    "Non : forme inexistante.",
+    "",
+    "Non : vestito signifie habillé, c’est le participe de vestire."
+   ],
+   "indice": "Participe irrégulier très courant.",
+   "explication": "Vedere → visto.",
+   "notion": "Participes",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "Completa : « Lei si ___ alle sette. » (svegliarsi)",
+   "choix": [
+    "ha svegliato",
+    "ha svegliata",
+    "è svegliata",
+    "è svegliato"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : les verbes réfléchis se conjuguent avec essere.",
+    "Non : les verbes réfléchis se conjuguent avec essere.",
+    "",
+    "Non : le sujet est féminin."
+   ],
+   "indice": "Verbe réfléchi.",
+   "explication": "Lei si è svegliata : essere + accord féminin.",
+   "notion": "Réfléchis",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "Completa : « Ho incontrato Anna e l’ho ___ al mercato. » (salutare)",
+   "choix": [
+    "salutato",
+    "salutata",
+    "salutati",
+    "salutate"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : l’ renvoie à Anna, féminin : accord obligatoire.",
+    "",
+    "Non : Anna est féminin singulier.",
+    "Non : Anna est singulier."
+   ],
+   "indice": "L’ = la (Anna).",
+   "explication": "Accord du participe avec le pronom COD placé avant.",
+   "notion": "Accord",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "Completa : « Ieri sera Marco ___ a casa. » (restare)",
+   "choix": [
+    "è restato",
+    "ha restato",
+    "è restata",
+    "sono restato"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : restare se conjugue avec essere.",
+    "Non : Marco est masculin.",
+    "Non : sono va avec io, pas avec Marco."
+   ],
+   "indice": "Pense : rester = être.",
+   "explication": "Restare se conjugue avec essere : Marco è restato.",
+   "notion": "Auxiliaire",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "« Non ho ancora finito » signifie…",
+   "choix": [
+    "je n’ai plus fini",
+    "je ne finirai pas",
+    "je n’avais pas fini",
+    "je n’ai pas encore fini"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : plus se dit più.",
+    "Non : futur.",
+    "Non : imparfait.",
+    ""
+   ],
+   "indice": "Ancora = encore.",
+   "explication": "Non… ancora = pas encore.",
+   "notion": "Sens",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "Qual è il passato prossimo di « Io prendo » ?",
+   "choix": [
+    "Sono preso",
+    "Ho prendato",
+    "Ho prenduto",
+    "Ho preso"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : prendere se conjugue avec avere.",
+    "Non : participe irrégulier.",
+    "Non : participe irrégulier.",
+    ""
+   ],
+   "indice": "Participe irrégulier.",
+   "explication": "Prendere → preso.",
+   "notion": "Participes",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "Completa : « Sara e Luca ___ a Napoli. » (nascere)",
+   "choix": [
+    "hanno nato",
+    "sono nata",
+    "sono nati",
+    "sono nato"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : nascere se conjugue avec essere.",
+    "Non : le sujet est mixte, donc masculin pluriel.",
+    "",
+    "Non : deux sujets, il faut le pluriel."
+   ],
+   "indice": "Sujet mixte → masculin pluriel.",
+   "explication": "Nati : pluriel masculin quand le sujet est mixte.",
+   "notion": "Accord",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "Quale frase è corretta ?",
+   "choix": [
+    "Sono comprato due libri.",
+    "Ho comprato due libri.",
+    "Ho comprati due libri.",
+    "Ho comprata due libri."
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : comprare se conjugue avec avere.",
+    "",
+    "Non : pas d’accord ici : le COD suit le verbe.",
+    "Non : pas d’accord avec libri ici."
+   ],
+   "indice": "Verbe transitif, COD placé après.",
+   "explication": "Avec avere, le participe reste invariable si le COD suit.",
+   "notion": "Accord",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Andare » se conjugue avec essere au passato prossimo.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "« Ho andato » est correct.",
+   "vrai": false,
+   "explication": "Faux : sono andato. Cet énoncé est inexact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "Le participe de « finire » est « finito ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "« Dire » a pour participe « dicuto ».",
+   "vrai": false,
+   "explication": "Faux : detto. Cet énoncé est inexact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "Les verbes réfléchis prennent essere.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "Avec essere, le participe s’accorde avec le sujet.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "« Maria è arrivato » est correct.",
+   "vrai": false,
+   "explication": "Faux : Maria è arrivata. Cet énoncé est inexact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "« Loro hanno mangiato » est correct.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "« Abbiamo dormito » est le passato prossimo de dormire.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "« Sono stato » ne peut venir que du verbe stare.",
+   "vrai": false,
+   "explication": "Faux : stato est aussi le participe de essere.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "« Ho nato » est correct pour « je suis né ».",
+   "vrai": false,
+   "explication": "Faux : sono nato / sono nata.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "Avec avere, le participe s’accorde toujours avec le sujet.",
+   "vrai": false,
+   "explication": "Faux : il reste invariable (sauf avec un COD placé avant).",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "« Le ho comprate » signifie « je les ai comprises » (les pommes).",
+   "vrai": true,
+   "explication": "Vrai : le COD féminin pluriel exige comprate.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "« Mettere » a pour participe « messo ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "« Ieri » est un marqueur de passato prossimo.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "« Sono uscita » peut être dit par un homme.",
+   "vrai": false,
+   "explication": "Faux : uscita est féminin ; un homme dit sono uscito.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Essere ou avere ?",
+   "consigne": "Range chaque verbe selon l’auxiliaire du passato prossimo.",
+   "categories": [
+    {
+     "id": "e",
+     "libelle": "essere"
+    },
+    {
+     "id": "a",
+     "libelle": "avere"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "andare",
+     "categorie": "e"
+    },
+    {
+     "id": "c1e2",
+     "texte": "venire",
+     "categorie": "e"
+    },
+    {
+     "id": "c1e3",
+     "texte": "arrivare",
+     "categorie": "e"
+    },
+    {
+     "id": "c1e4",
+     "texte": "nascere",
+     "categorie": "e"
+    },
+    {
+     "id": "c1e5",
+     "texte": "alzarsi",
+     "categorie": "e"
+    },
+    {
+     "id": "c1e6",
+     "texte": "mangiare",
+     "categorie": "a"
+    },
+    {
+     "id": "c1e7",
+     "texte": "leggere",
+     "categorie": "a"
+    },
+    {
+     "id": "c1e8",
+     "texte": "scrivere",
+     "categorie": "a"
+    },
+    {
+     "id": "c1e9",
+     "texte": "capire",
+     "categorie": "a"
+    }
+   ],
+   "explication": "Mouvement, naissance et réfléchis prennent essere ; manger, lire, écrire, comprendre prennent avere.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Participe régulier ou irrégulier ?",
+   "consigne": "Range chaque participe passé dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "r",
+     "libelle": "Régulier"
+    },
+    {
+     "id": "i",
+     "libelle": "Irrégulier"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "parlato",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e2",
+     "texte": "venduto",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e3",
+     "texte": "finito",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e4",
+     "texte": "dormito",
+     "categorie": "r"
+    },
+    {
+     "id": "c2e5",
+     "texte": "fatto",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e6",
+     "texte": "detto",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e7",
+     "texte": "scritto",
+     "categorie": "i"
+    },
+    {
+     "id": "c2e8",
+     "texte": "preso",
+     "categorie": "i"
+    }
+   ],
+   "explication": "-ato, -uto, -ito sont réguliers ; fatto, detto, scritto, preso sont irréguliers.",
+   "section": 0
+  }
+ ]
+}

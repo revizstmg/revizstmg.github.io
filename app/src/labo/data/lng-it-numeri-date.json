@@ -1,0 +1,678 @@
+{
+ "id": "lng-it-numeri-date",
+ "titre": "nombres, dates, heures et prix en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "11 à 16",
+   "verso": "undici, dodici, tredici, quattordici, quindici, sedici",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "20, 30, 40, 50",
+   "verso": "venti, trenta, quaranta, cinquanta",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "21, 28, 31, 38",
+   "verso": "ventuno, ventotto, trentuno, trentotto (on élide la voyelle devant uno et otto)",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "100 et 1000",
+   "verso": "cento, mille (pluriel : duemila, tremila)",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "1 000 000",
+   "verso": "un milione (deux millions : due milioni)",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "2026",
+   "verso": "duemilaventisei",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "Les ordinaux",
+   "verso": "primo, secondo, terzo, quarto, quinto… (il primo piano = le premier étage)",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "Les mois",
+   "verso": "gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "Les jours",
+   "verso": "lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica (sans majuscule)",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "La date",
+   "verso": "Oggi è il 14 luglio. / Il primo maggio. (cardinal sauf pour le 1er)",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "Quel jour sommes-nous ?",
+   "verso": "Che giorno è oggi ? / Quanti ne abbiamo oggi ?",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "L’heure",
+   "verso": "Che ore sono ? Sono le tre. / È l’una. / È mezzogiorno. / È mezzanotte.",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "Les demi et les quarts",
+   "verso": "le tre e mezza, le tre e un quarto, le quattro meno un quarto",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "Les prix",
+   "verso": "Quanto costa ? Costa dieci euro. / Costano venti euro.",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "Les pourcentages",
+   "verso": "il venti per cento (20 %)",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "Les fractions",
+   "verso": "metà, un terzo, un quarto, due terzi",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "Quanti anni hai ?",
+   "verso": "Ho sedici anni. (avere + âge)",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Les décimaux",
+   "verso": "3,5 = tre virgola cinque (virgule, pas point)",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Come si scrive 21 in italiano ?",
+   "choix": [
+    "venti uno",
+    "ventiuno",
+    "vent’uno",
+    "ventuno"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : les deux mots se soudent.",
+    "Non : on élide le i de venti.",
+    "Non : on soude les deux mots sans apostrophe.",
+    ""
+   ],
+   "indice": "Élision de la voyelle.",
+   "explication": "Ventuno : venti + uno, avec élision.",
+   "notion": "Nombres",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "Come si scrive 28 ?",
+   "choix": [
+    "ventiotto",
+    "venti otto",
+    "ventotto",
+    "vent’otto"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : on élide le i.",
+    "Non : les deux mots se soudent.",
+    "",
+    "Non : pas d’apostrophe."
+   ],
+   "indice": "Élision aussi devant otto.",
+   "explication": "Ventotto : on supprime le i de venti.",
+   "notion": "Nombres",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Qual è il numero 1000 ?",
+   "choix": [
+    "cento",
+    "mille",
+    "mila",
+    "milione"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : cento = 100.",
+    "",
+    "Non : mila est le pluriel : duemila.",
+    "Non : un milione = un million."
+   ],
+   "indice": "Pluriel en -mila.",
+   "explication": "Mille = 1000 ; duemila = 2000.",
+   "notion": "Nombres",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "Come si dice 2000 ?",
+   "choix": [
+    "due mille",
+    "duemila",
+    "duemille",
+    "due mila"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : le pluriel de mille est mila, soudé.",
+    "",
+    "Non : le pluriel de mille est mila.",
+    "Non : on écrit en un seul mot."
+   ],
+   "indice": "Pluriel de mille.",
+   "explication": "Duemila, tremila, quattromila…",
+   "notion": "Nombres",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "Che ore sono se leggi 3h30 ?",
+   "choix": [
+    "Sono le tre e mezza.",
+    "Sono le tre meno mezza.",
+    "È la tre e mezza.",
+    "Sono le mezza e tre."
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : meno retire, ici on ajoute.",
+    "Non : on dit sono le avec les heures au pluriel.",
+    "Non : l’ordre est incorrect."
+   ],
+   "indice": "Mezza = demie.",
+   "explication": "E mezza ajoute la demi-heure.",
+   "notion": "Heure",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "Che ore sono se leggi 1h ?",
+   "choix": [
+    "Sono le una.",
+    "È le una.",
+    "Sono l’una.",
+    "È l’una."
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : une heure s’écrit è l’una.",
+    "Non : l’article est l’.",
+    "Non : une heure se dit è l’una.",
+    ""
+   ],
+   "indice": "Une seule heure : le singulier s’impose.",
+   "explication": "È l’una (seule heure au singulier, avec mezzogiorno et mezzanotte).",
+   "notion": "Heure",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Come si dice « le 1er mai » ?",
+   "choix": [
+    "il uno maggio",
+    "il un maggio",
+    "il primo maggio",
+    "l’uno maggio"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : on utilise le nombre ordinal primo.",
+    "Non : on utilise le nombre ordinal primo.",
+    "",
+    "Non : on utilise le nombre ordinal primo."
+   ],
+   "indice": "Un ordinal pour le premier jour.",
+   "explication": "Pour le 1er du mois : primo ; pour les autres : le cardinal.",
+   "notion": "Dates",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "Come si dice « le 14 juillet » ?",
+   "choix": [
+    "il quattordicesimo luglio",
+    "quattordici di luglio",
+    "il quattordici luglio",
+    "il quattro luglio"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : sauf le premier, on utilise le cardinal.",
+    "Non : l’article il est nécessaire.",
+    "",
+    "Non : 4 ≠ 14."
+   ],
+   "indice": "On emploie un nombre cardinal, pas un ordinal.",
+   "explication": "Il quattordici luglio : cardinal sauf le 1er.",
+   "notion": "Dates",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "Quale mese viene dopo giugno ?",
+   "choix": [
+    "maggio",
+    "luglio",
+    "agosto",
+    "settembre"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : maggio vient avant.",
+    "",
+    "Non : agosto vient après luglio.",
+    "Non : settembre vient plus tard."
+   ],
+   "indice": "Giugno est le mois de juin, pense à la suite des mois.",
+   "explication": "Giugno, luglio, agosto.",
+   "notion": "Dates",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "Come si chiede il prezzo ?",
+   "choix": [
+    "Quanto costa ?",
+    "Quanti costa ?",
+    "Quando costa ?",
+    "Come costa ?"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : quanto est invariable ici.",
+    "Non : quando = quand.",
+    "Non : come = comment."
+   ],
+   "indice": "On demande le prix d’un objet.",
+   "explication": "Quanto costa ? (singulier) / Quanto costano ? (pluriel).",
+   "notion": "Prix",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "Che cosa significa « il venti per cento » ?",
+   "choix": [
+    "deux pour cent",
+    "cent pour cent",
+    "vingt euros par jour",
+    "vingt pour cent"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : venti = 20, pas 2.",
+    "Non : cento = 100 ; ici c’est venti.",
+    "Non : rien ne parle d’euros ni de jours.",
+    ""
+   ],
+   "indice": "Per cento = pour cent.",
+   "explication": "Venti per cento = vingt pour cent (20 %).",
+   "notion": "Prix",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "« Ho sedici anni » : que dit-on ?",
+   "choix": [
+    "j’ai six ans",
+    "je suis né en seize",
+    "je fais seize kilos",
+    "j’ai seize ans"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : six se dit sei.",
+    "Non : cela ne correspond pas.",
+    "Non : cela se dirait peso sedici chili.",
+    ""
+   ],
+   "indice": "Avere + âge.",
+   "explication": "En italien, l’âge se dit avec avere.",
+   "notion": "Nombres",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "Come si dice 3,5 ?",
+   "choix": [
+    "tre punto cinque",
+    "tre e cinque",
+    "tre virgola cinque",
+    "tre cinque"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : en italien on emploie la virgule.",
+    "Non : e signifie et.",
+    "",
+    "Non : il manque virgola."
+   ],
+   "indice": "Pas de point.",
+   "explication": "On dit virgola pour la virgule décimale.",
+   "notion": "Nombres",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "Che giorno è dopo « venerdì » ?",
+   "choix": [
+    "giovedì",
+    "sabato",
+    "domenica",
+    "lunedì"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : giovedì est avant venerdì.",
+    "",
+    "Non : domenica vient après sabato.",
+    "Non : lunedì vient en début de semaine."
+   ],
+   "indice": "Le week-end commence à la fin de la semaine de travail.",
+   "explication": "Sabato vient après venerdì.",
+   "notion": "Dates",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "« Undici » est le nombre 11.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "« Quaranta » est le nombre 14.",
+   "vrai": false,
+   "explication": "Faux : quaranta = 40 ; 14 = quattordici.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "« Ventuno » s’écrit avec un seul mot.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "« Mille » devient « mila » au pluriel.",
+   "vrai": true,
+   "explication": "Vrai : duemila. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "En italien, les jours de la semaine prennent une majuscule.",
+   "vrai": false,
+   "explication": "Faux : lunedì, martedì… en minuscule.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "« Sono le tre » est la formule pour 3h.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "On dit « Sono l’una » pour 1h.",
+   "vrai": false,
+   "explication": "Faux : È l’una. Cet énoncé est inexact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "« Il primo gennaio » est le 1er janvier.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "En italien, on utilise le point pour les décimales.",
+   "vrai": false,
+   "explication": "Faux : on utilise la virgule (3,5).",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "« Mezzogiorno » signifie « midi ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "« Dieci euro » indique un prix de 10 euros.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "« Ventotto » s’écrit « ventiotto ».",
+   "vrai": false,
+   "explication": "Faux : ventotto, avec élision.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "« Metà » signifie « le tiers ».",
+   "vrai": false,
+   "explication": "Faux : metà = la moitié ; le tiers se dit un terzo.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "L’âge se dit « essere » + nombre : « sono sedici anni ».",
+   "vrai": false,
+   "explication": "Faux : on dit ho sedici anni (avere).",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "« Per cento » signifie « pour cent ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "« Dicembre » est le dernier mois de l’année.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Jour de la semaine ou mois ?",
+   "consigne": "Range chaque mot dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "j",
+     "libelle": "Jour"
+    },
+    {
+     "id": "m",
+     "libelle": "Mois"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "lunedì",
+     "categorie": "j"
+    },
+    {
+     "id": "c1e2",
+     "texte": "giovedì",
+     "categorie": "j"
+    },
+    {
+     "id": "c1e3",
+     "texte": "sabato",
+     "categorie": "j"
+    },
+    {
+     "id": "c1e4",
+     "texte": "domenica",
+     "categorie": "j"
+    },
+    {
+     "id": "c1e5",
+     "texte": "gennaio",
+     "categorie": "m"
+    },
+    {
+     "id": "c1e6",
+     "texte": "aprile",
+     "categorie": "m"
+    },
+    {
+     "id": "c1e7",
+     "texte": "settembre",
+     "categorie": "m"
+    },
+    {
+     "id": "c1e8",
+     "texte": "novembre",
+     "categorie": "m"
+    }
+   ],
+   "explication": "Lundi, jeudi, samedi, dimanche sont des jours ; janvier, avril, septembre, novembre sont des mois.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Dizaines, centaines ou milliers ?",
+   "consigne": "Range chaque nombre selon son ordre de grandeur.",
+   "categories": [
+    {
+     "id": "d",
+     "libelle": "Dizaines (10 à 90)"
+    },
+    {
+     "id": "c",
+     "libelle": "Centaines"
+    },
+    {
+     "id": "m",
+     "libelle": "Milliers"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "venti",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e2",
+     "texte": "quaranta",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e3",
+     "texte": "novanta",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e4",
+     "texte": "cento",
+     "categorie": "c"
+    },
+    {
+     "id": "c2e5",
+     "texte": "trecento",
+     "categorie": "c"
+    },
+    {
+     "id": "c2e6",
+     "texte": "settecento",
+     "categorie": "c"
+    },
+    {
+     "id": "c2e7",
+     "texte": "mille",
+     "categorie": "m"
+    },
+    {
+     "id": "c2e8",
+     "texte": "cinquemila",
+     "categorie": "m"
+    }
+   ],
+   "explication": "Venti, quaranta, novanta sont des dizaines ; cento, trecento, settecento des centaines ; mille, cinquemila des milliers.",
+   "section": 0
+  }
+ ]
+}

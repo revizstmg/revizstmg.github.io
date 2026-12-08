@@ -1,0 +1,678 @@
+{
+ "id": "lng-it-viaggi",
+ "titre": "la ville, les transports et les voyages en italien",
+ "flashcards": [
+  {
+   "id": "f1",
+   "recto": "la stazione (ferroviaria)",
+   "verso": "la gare",
+   "section": 0
+  },
+  {
+   "id": "f2",
+   "recto": "il biglietto",
+   "verso": "le billet / le ticket",
+   "section": 0
+  },
+  {
+   "id": "f3",
+   "recto": "andata e ritorno",
+   "verso": "aller-retour",
+   "section": 0
+  },
+  {
+   "id": "f4",
+   "recto": "il binario",
+   "verso": "le quai, la voie",
+   "section": 0
+  },
+  {
+   "id": "f5",
+   "recto": "il ritardo",
+   "verso": "le retard",
+   "section": 0
+  },
+  {
+   "id": "f6",
+   "recto": "la fermata dell’autobus",
+   "verso": "l’arrêt de bus",
+   "section": 0
+  },
+  {
+   "id": "f7",
+   "recto": "la prenotazione",
+   "verso": "la réservation",
+   "section": 0
+  },
+  {
+   "id": "f8",
+   "recto": "l’albergo / l’hotel",
+   "verso": "l’hôtel",
+   "section": 0
+  },
+  {
+   "id": "f9",
+   "recto": "la camera singola / doppia",
+   "verso": "la chambre simple / double",
+   "section": 0
+  },
+  {
+   "id": "f10",
+   "recto": "il passaporto",
+   "verso": "le passeport",
+   "section": 0
+  },
+  {
+   "id": "f11",
+   "recto": "la valigia",
+   "verso": "la valise",
+   "section": 0
+  },
+  {
+   "id": "f12",
+   "recto": "l’incrocio (m.)",
+   "verso": "le carrefour",
+   "section": 0
+  },
+  {
+   "id": "f13",
+   "recto": "il semaforo",
+   "verso": "le feu de circulation",
+   "section": 0
+  },
+  {
+   "id": "f14",
+   "recto": "a destra / a sinistra",
+   "verso": "à droite / à gauche",
+   "section": 0
+  },
+  {
+   "id": "f15",
+   "recto": "sempre dritto",
+   "verso": "tout droit",
+   "section": 0
+  },
+  {
+   "id": "f16",
+   "recto": "il centro storico",
+   "verso": "le centre historique",
+   "section": 0
+  },
+  {
+   "id": "f17",
+   "recto": "il lungomare",
+   "verso": "la promenade du bord de mer",
+   "section": 0
+  },
+  {
+   "id": "f18",
+   "recto": "Dov’è la banca ?",
+   "verso": "Où est la banque ?",
+   "section": 0
+  }
+ ],
+ "qcm": [
+  {
+   "id": "q1",
+   "question": "Come si dice « Où est la gare ? » ?",
+   "choix": [
+    "Dove sta la stagione ?",
+    "Dov’è la stanza ?",
+    "Dov’è la stazza ?",
+    "Dov’è la stazione ?"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : stagione est la saison.",
+    "Non : stanza est la chambre ou la pièce.",
+    "Non : ce mot n’a pas ce sens ici.",
+    ""
+   ],
+   "indice": "La gare ferroviaire.",
+   "explication": "La stazione est la gare ; la stagione est la saison.",
+   "notion": "Orientation",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q2",
+   "question": "« Un biglietto di andata e ritorno » est un billet…",
+   "choix": [
+    "aller simple",
+    "à tarif réduit",
+    "aller-retour",
+    "de première classe"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : cela se dit solo andata.",
+    "Non : cela se dit ridotto.",
+    "",
+    "Non : cela se dit di prima classe."
+   ],
+   "indice": "Andata = aller ; ritorno = retour.",
+   "explication": "Andata e ritorno couvre les deux trajets.",
+   "notion": "Transports",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q3",
+   "question": "Se il treno ha un ritardo di venti minuti…",
+   "choix": [
+    "il part vingt minutes plus tôt que prévu",
+    "il arrive avec vingt minutes de retard",
+    "il dure vingt minutes",
+    "il coûte vingt euros de plus"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : cela se dirait in anticipo.",
+    "",
+    "Non : cela se dirait dura.",
+    "Non : cela se dirait costa."
+   ],
+   "indice": "Ritardo : en retard.",
+   "explication": "Il ritardo est le retard.",
+   "notion": "Transports",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q4",
+   "question": "« Gira a destra al semaforo » signifie…",
+   "choix": [
+    "tourne à gauche au feu",
+    "tourne à droite au feu",
+    "va tout droit au feu",
+    "arrête-toi au carrefour"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : gauche se dit sinistra.",
+    "",
+    "Non : tout droit se dit dritto.",
+    "Non : fermati all’incrocio."
+   ],
+   "indice": "Destra n’est pas dritto.",
+   "explication": "Destra = droite ; sinistra = gauche.",
+   "notion": "Orientation",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q5",
+   "question": "Quale frase è utile per prenotare una camera ?",
+   "choix": [
+    "Vorrei prenotare una camera doppia.",
+    "Vorrei prenotare un panino.",
+    "Vorrei cambiare un biglietto.",
+    "Vorrei pagare la multa."
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : un panino est un sandwich.",
+    "Non : on ne réserve pas une chambre ainsi.",
+    "Non : multa signifie amende."
+   ],
+   "indice": "Vorrei = je voudrais.",
+   "explication": "Prenotare une camera, c’est la réserver.",
+   "notion": "Hôtel",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q6",
+   "question": "« Il binario 3 » indique…",
+   "choix": [
+    "la ligne de bus 3",
+    "la chambre 3",
+    "la sortie 3",
+    "le quai numéro 3"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : cela se dirait linea 3.",
+    "Non : cela se dirait camera 3.",
+    "Non : cela se dirait uscita 3.",
+    ""
+   ],
+   "indice": "On y monte dans le train.",
+   "explication": "Il binario est le quai ou la voie du train.",
+   "notion": "Transports",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q7",
+   "question": "Come si chiede la strada in modo gentile ?",
+   "choix": [
+    "Dammi il museo !",
+    "Il museo è dove ?",
+    "Scusi, per andare al museo ?",
+    "Io voglio il museo."
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : formule impolie.",
+    "Non : peu naturel et peu poli.",
+    "",
+    "Non : ce n’est pas une demande d’itinéraire."
+   ],
+   "indice": "Scusi = excusez-moi.",
+   "explication": "« Scusi, per andare a… ? » est la formule courante.",
+   "notion": "Orientation",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q8",
+   "question": "Cosa porti in aeroporto per viaggiare all’estero ?",
+   "choix": [
+    "il preventivo",
+    "la password",
+    "il passaporto",
+    "il saldo"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : un devis ne sert pas à voyager.",
+    "Non : un mot de passe n’est pas un document.",
+    "",
+    "Non : le solde n’est pas un document de voyage."
+   ],
+   "indice": "Un document d’identité pour passer la frontière.",
+   "explication": "Il passaporto est le passeport.",
+   "notion": "Voyage",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q9",
+   "question": "« Sempre dritto, poi la seconda a sinistra » : il faut…",
+   "choix": [
+    "tourner à droite, puis aller tout droit jusqu’à la gare",
+    "aller tout droit, puis prendre la deuxième à gauche",
+    "revenir en arrière, puis tourner à gauche",
+    "s’arrêter, puis traverser"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : l’ordre et les directions sont inversés.",
+    "",
+    "Non : rien n’indique de faire demi-tour.",
+    "Non : ce n’est pas dans la phrase."
+   ],
+   "indice": "Dritto = tout droit.",
+   "explication": "Sempre dritto + seconda a sinistra donnent l’itinéraire.",
+   "notion": "Orientation",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q10",
+   "question": "Quale parola indica la « valise » ?",
+   "choix": [
+    "la valigia",
+    "la vigilia",
+    "la valanga",
+    "la vetrina"
+   ],
+   "bonne": 0,
+   "retours": [
+    "",
+    "Non : la vigilia est la veille d’une fête.",
+    "Non : la valanga est l’avalanche.",
+    "Non : la vetrina est la vitrine."
+   ],
+   "indice": "Elle se remplit avant de partir.",
+   "explication": "La valigia est la valise ; fare le valigie = faire ses bagages.",
+   "notion": "Voyage",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q11",
+   "question": "« Il centro storico è chiuso al traffico » : le centre-ville…",
+   "choix": [
+    "est ouvert toute la nuit aux visiteurs",
+    "est en travaux",
+    "est interdit aux piétons",
+    "est fermé à la circulation"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : cela se dirait aperto.",
+    "Non : cela se dirait in lavori.",
+    "Non : le texte dit traffico, pas pedoni.",
+    ""
+   ],
+   "indice": "Chiuso = fermé.",
+   "explication": "Il traffico est la circulation.",
+   "notion": "Ville",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "q12",
+   "question": "Che cosa significa « il lungomare » ?",
+   "choix": [
+    "le long voyage en mer",
+    "la mer calme",
+    "le port de pêche",
+    "la promenade le long de la mer"
+   ],
+   "bonne": 3,
+   "retours": [
+    "Non : le long voyage se dit lungo viaggio.",
+    "Non : mare calmo.",
+    "Non : porto peschereccio.",
+    ""
+   ],
+   "indice": "Lungo = le long de.",
+   "explication": "Le lungomare est le front de mer.",
+   "notion": "Ville",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "q13",
+   "question": "Se perdi il treno, devi…",
+   "choix": [
+    "chiedere un panino",
+    "scaricare un’app di musica",
+    "chiedere informazioni in biglietteria",
+    "pagare il saldo dell’hotel"
+   ],
+   "bonne": 2,
+   "retours": [
+    "Non : cela ne résout pas le problème.",
+    "Non : cela n’a pas de rapport.",
+    "",
+    "Non : ce n’est pas la bonne démarche."
+   ],
+   "indice": "Un guichet vend les billets.",
+   "explication": "La biglietteria est le guichet des billets.",
+   "notion": "Transports",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "q14",
+   "question": "Come si dice « une chambre simple » ?",
+   "choix": [
+    "una camera semplice",
+    "una camera singola",
+    "una stanza sola",
+    "una camera semplicistica"
+   ],
+   "bonne": 1,
+   "retours": [
+    "Non : semplice signifie simple au sens de facile.",
+    "",
+    "Non : sola signifie seule.",
+    "Non : ce mot n’existe pas avec ce sens."
+   ],
+   "indice": "Singolo = pour une personne.",
+   "explication": "Camera singola ou doppia selon le nombre de personnes.",
+   "notion": "Hôtel",
+   "section": 0,
+   "niveau": 3
+  }
+ ],
+ "vraiFaux": [
+  {
+   "id": "v1",
+   "texte": "La stazione è il luogo dove arrivano i treni.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v2",
+   "texte": "« Destra » significa « à gauche ».",
+   "vrai": false,
+   "explication": "Faux : destra = droite ; sinistra = gauche.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v3",
+   "texte": "Un biglietto di sola andata permette anche il ritorno.",
+   "vrai": false,
+   "explication": "Faux : solo andata = aller simple.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v4",
+   "texte": "Un ritardo è il contrario di un anticipo.",
+   "vrai": true,
+   "explication": "Vrai : en retard / en avance.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v5",
+   "texte": "« Sempre dritto » significa « tout droit ».",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v6",
+   "texte": "La valigia serve a mettere i vestiti per il viaggio.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v7",
+   "texte": "La fermata dell’autobus è il luogo dove il bus si ferma.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v8",
+   "texte": "Il semaforo è un tipo di ristorante.",
+   "vrai": false,
+   "explication": "Faux : c’est le feu de circulation.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v9",
+   "texte": "Una camera doppia è pensata per due persone.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v10",
+   "texte": "Il binario è la parte dell’albergo dove si dorme.",
+   "vrai": false,
+   "explication": "Faux : le binario est le quai du train.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v11",
+   "texte": "Per viaggiare all’estero può servire il passaporto.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v12",
+   "texte": "L’incrocio è un tipo di biglietto del treno.",
+   "vrai": false,
+   "explication": "Faux : l’incrocio est le carrefour.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v13",
+   "texte": "« Scusi » è una formula adatta per fermare un passante con gentilezza.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  },
+  {
+   "id": "v14",
+   "texte": "« Il lungomare » è un tipo di barca.",
+   "vrai": false,
+   "explication": "Faux : c’est la promenade en bord de mer.",
+   "section": 0,
+   "niveau": 3
+  },
+  {
+   "id": "v15",
+   "texte": "Un centro storico moderno è un quartiere di grattacieli.",
+   "vrai": false,
+   "explication": "Faux : le centre historique est la vieille ville.",
+   "section": 0,
+   "niveau": 1
+  },
+  {
+   "id": "v16",
+   "texte": "Prenotare significa riservare in anticipo.",
+   "vrai": true,
+   "explication": "Vrai. Cet énoncé est exact.",
+   "section": 0,
+   "niveau": 2
+  }
+ ],
+ "classer": [
+  {
+   "id": "c1",
+   "titre": "Train, avion ou hôtel ?",
+   "consigne": "Range chaque mot selon le contexte.",
+   "categories": [
+    {
+     "id": "t",
+     "libelle": "Train"
+    },
+    {
+     "id": "a",
+     "libelle": "Avion"
+    },
+    {
+     "id": "h",
+     "libelle": "Hôtel"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c1e1",
+     "texte": "il binario",
+     "categorie": "t"
+    },
+    {
+     "id": "c1e2",
+     "texte": "la carrozza",
+     "categorie": "t"
+    },
+    {
+     "id": "c1e3",
+     "texte": "il controllore",
+     "categorie": "t"
+    },
+    {
+     "id": "c1e4",
+     "texte": "l’imbarco",
+     "categorie": "a"
+    },
+    {
+     "id": "c1e5",
+     "texte": "il volo",
+     "categorie": "a"
+    },
+    {
+     "id": "c1e6",
+     "texte": "l’aeroporto",
+     "categorie": "a"
+    },
+    {
+     "id": "c1e7",
+     "texte": "la camera",
+     "categorie": "h"
+    },
+    {
+     "id": "c1e8",
+     "texte": "la reception",
+     "categorie": "h"
+    }
+   ],
+   "explication": "Quai et wagon appartiennent au train, embarquement et vol à l’avion, chambre et réception à l’hôtel.",
+   "section": 0
+  },
+  {
+   "id": "c2",
+   "titre": "Direction ou lieu ?",
+   "consigne": "Range chaque expression dans la bonne catégorie.",
+   "categories": [
+    {
+     "id": "d",
+     "libelle": "Une direction"
+    },
+    {
+     "id": "l",
+     "libelle": "Un lieu de la ville"
+    }
+   ],
+   "elements": [
+    {
+     "id": "c2e1",
+     "texte": "a destra",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e2",
+     "texte": "a sinistra",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e3",
+     "texte": "sempre dritto",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e4",
+     "texte": "di fronte a",
+     "categorie": "d"
+    },
+    {
+     "id": "c2e5",
+     "texte": "la piazza",
+     "categorie": "l"
+    },
+    {
+     "id": "c2e6",
+     "texte": "il ponte",
+     "categorie": "l"
+    },
+    {
+     "id": "c2e7",
+     "texte": "il municipio",
+     "categorie": "l"
+    },
+    {
+     "id": "c2e8",
+     "texte": "la chiesa",
+     "categorie": "l"
+    }
+   ],
+   "explication": "Les premières expressions servent à s’orienter ; place, pont, mairie et église sont des lieux.",
+   "section": 0
+  }
+ ]
+}
