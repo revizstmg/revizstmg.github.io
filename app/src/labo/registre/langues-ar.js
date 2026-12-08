@@ -35,4 +35,8 @@ export default [
   exo('pluriels', 'pluriels sains et brisés, duel', '📚', 'Pluriel masculin et féminin sain, pluriel brisé, duel et accord.', 'Grammaire · pluriels et duel', () => import('../data/lng-ar-pluriels.json')),
   exo('genre-accord', 'genre et accord du nom et de l’adjectif', '⚖️', 'Masculin, féminin, couleurs, démonstratifs et accord de l’adjectif.', 'Grammaire · genre et accord', () => import('../data/lng-ar-genre-accord.json')),
   exo('verbes', 'accompli et inaccompli : conjuguer les verbes', '⏳', 'Accompli, inaccompli, futur, racines et impératif.', 'Grammaire · le verbe', () => import('../data/lng-ar-verbes.json')),
+  exo('pronoms-prepositions', 'pronoms, suffixes et prépositions', '🔗', 'Pronoms personnels, suffixes possessifs et prépositions courantes.', 'Grammaire · pronoms et prépositions', () => import('../data/lng-ar-pronoms-prepositions.json')),
+  exo('idafa-negation', 'l’annexion (idafa) et la négation', '🚫', 'Idafa, négations لَيْسَ, لَا, لَمْ, لَنْ et interdiction.', 'Grammaire · idafa et négation', () => import('../data/lng-ar-idafa-negation.json')),
+  exo('nombres', 'les nombres et les chiffres', '🔢', 'Nombres de 0 à 1000 et chiffres arabes orientaux.', 'Vocabulaire · les nombres', () => import('../data/lng-ar-nombres.json')),
+  exo('connecteurs-courrier', 'connecteurs et formules de courrier', '✉️', 'Et, mais, parce que, pourtant et formules de lettre officielle.', 'Expression · connecteurs et courrier', () => import('../data/lng-ar-connecteurs-courrier.json')),
 ]
