@@ -6,145 +6,169 @@
       "id": "f1",
       "recto": "Qu'est-ce que la TVA et qui la supporte ?",
       "verso": "Un impôt indirect sur la consommation, supporté par le consommateur final. L'entreprise n'est qu'un intermédiaire : elle collecte la TVA et la reverse à l'État.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f2",
       "recto": "Qu'est-ce que la TVA collectée ?",
       "verso": "La TVA facturée aux clients sur les ventes (compte 44571). C'est une dette envers l'État.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f3",
       "recto": "Qu'est-ce que la TVA déductible ?",
       "verso": "La TVA payée aux fournisseurs sur les achats (compte 44566). C'est une créance sur l'État.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f4",
       "recto": "Comment calcule-t-on la TVA à décaisser ?",
       "verso": "TVA à décaisser = TVA collectée − TVA déductible. C'est la somme reversée à l'État, en général chaque mois.",
-      "section": 0
+      "section": 0,
+      "niveau": 2
     },
     {
       "id": "f5",
       "recto": "Quels sont les quatre taux de TVA en France ?",
       "verso": "Taux normal 20 % (la plupart des biens et services), intermédiaire 10 % (restauration, transport, rénovation), réduit 5,5 % (certains produits alimentaires, livres), particulier 2,1 % (médicaments remboursables, presse).",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f6",
       "recto": "Comment passe-t-on du prix HT au prix TTC ?",
       "verso": "TTC = HT × (1 + taux). À 20 %, TTC = HT × 1,20.",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "f7",
       "recto": "Comment retrouve-t-on le HT à partir du TTC ?",
       "verso": "HT = TTC ÷ (1 + taux). On divise par le coefficient : on ne « retire pas 20 % » du TTC.",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "f8",
       "recto": "Que se passe-t-il quand la TVA déductible dépasse la TVA collectée ?",
       "verso": "L'entreprise a un crédit de TVA (compte 44567) : l'État lui doit de l'argent. Il est reporté sur la déclaration suivante ou remboursé.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f9",
       "recto": "Quel formulaire récapitule la TVA collectée et déductible ?",
       "verso": "La déclaration de TVA (formulaire CA3), établie chaque mois ou chaque trimestre.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f10",
       "recto": "La TVA est-elle une charge pour l'entreprise ?",
       "verso": "Non. La TVA collectée est une dette envers l'État, la TVA déductible une créance sur l'État : l'entreprise ne reverse que la différence.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "f11",
       "recto": "Comment calcule-t-on la TVA à partir du prix HT ?",
       "verso": "TVA = HT × taux. À 20 %, TVA = HT × 0,20.",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "f12",
       "recto": "Quels sont les coefficients pour passer du HT au TTC aux quatre taux ?",
       "verso": "1,20 (taux normal), 1,10 (intermédiaire), 1,055 (réduit 5,5 %) et 1,021 (particulier 2,1 %).",
-      "section": 21
+      "section": 21,
+      "niveau": 1
     },
     {
       "id": "f13",
       "recto": "Quel est le compte de la TVA à décaisser ?",
       "verso": "Le compte 44551. Il enregistre ce que l’entreprise doit reverser à l’État.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f14",
       "recto": "Quel est le compte du crédit de TVA ?",
       "verso": "Le compte 44567. Il enregistre ce que l’État doit à l’entreprise quand la TVA déductible dépasse la collectée.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f15",
       "recto": "Sur quel compte enregistre-t-on la TVA payée sur une immobilisation ?",
       "verso": "Le compte 44562 (TVA déductible sur immobilisations). Elle se cumule avec celle des achats (44566) sur la déclaration.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "f16",
       "recto": "Comment enregistre-t-on un achat de marchandises de 2 000 € HT à crédit (TVA 20 %) ?",
       "verso": "Débit Achats 2 000 et TVA déductible 400 ; crédit Fournisseurs 2 400. Débit = crédit = 2 400.",
-      "section": 3
+      "section": 3,
+      "niveau": 2
     },
     {
       "id": "f17",
       "recto": "Que contient le taux intermédiaire de 10 % ?",
       "verso": "Notamment la restauration, le transport de voyageurs et les travaux de rénovation des logements.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f18",
       "recto": "Que contient le taux réduit de 5,5 % ?",
       "verso": "Notamment certains produits alimentaires et les livres.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f19",
       "recto": "À quoi s’applique le taux particulier de 2,1 % ?",
       "verso": "Notamment aux médicaments remboursables et à la presse répondant aux conditions légales.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f20",
       "recto": "Sur quoi chaque entreprise de la chaîne paie-t-elle la TVA ?",
       "verso": "Sur la valeur qu’elle a ajoutée. Le poids total de la taxe repose sur le consommateur final.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "f21",
       "recto": "Quelle astuce permet d’obtenir la TVA seule à partir d’un TTC à 20 % ?",
       "verso": "Diviser le TTC par 6 (soit × 20 ÷ 120).",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "f22",
       "recto": "Comment vérifier un calcul de TVA ?",
       "verso": "HT + TVA doit toujours redonner le TTC.",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "f23",
       "recto": "Que signifient HT et TTC ?",
       "verso": "HT : hors taxes, le prix que garde le vendeur. TTC : toutes taxes comprises, le prix payé par le client (HT + TVA).",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "f24",
       "recto": "Quand une entreprise peut-elle se retrouver en crédit de TVA ?",
       "verso": "Quand sa TVA déductible dépasse sa TVA collectée, par exemple le mois où elle achète une grosse machine.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     }
   ],
   "qcm": [
@@ -161,7 +185,14 @@
       "indice": "TTC = HT × 1,20.",
       "explication": "TVA = 200 × 0,20 = 40 €, donc TTC = 200 + 40 = 240 €.",
       "notion": "Calcul du TTC",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "220 € ajoute 10 % : le taux est ici de 20 %.",
+        "",
+        "40 € est la TVA seule, pas le prix TTC.",
+        "250 € ajoute 25 % : le taux est de 20 %."
+      ],
+      "niveau": 2
     },
     {
       "id": "q2",
@@ -176,7 +207,14 @@
       "indice": "Pour revenir au HT, on divise par 1,20.",
       "explication": "HT = 240 ÷ 1,20 = 200 €. Retirer 20 % de 240 donnerait 192 € : c'est le piège.",
       "notion": "Calcul du HT",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "192 € : tu as retiré 20 % du TTC. C'est l'erreur classique : il faut diviser par 1,20.",
+        "216 € retire 10 % du TTC : le taux est de 20 % et on divise.",
+        "",
+        "288 € : tu as multiplié par 1,20 au lieu de diviser."
+      ],
+      "niveau": 3
     },
     {
       "id": "q3",
@@ -191,7 +229,14 @@
       "indice": "Trouve d'abord le HT : 33 ÷ 1,10.",
       "explication": "HT = 33 ÷ 1,10 = 30 €, donc TVA = 33 − 30 = 3 €. Prendre 10 % de 33 (3,30 €) est faux.",
       "notion": "TVA à partir du TTC",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "3,30 € applique 10 % au TTC : il faut d'abord retrouver le HT.",
+        "",
+        "2,75 € divise par un mauvais coefficient (le bon est 1,10).",
+        "30 € est le prix HT, pas la TVA."
+      ],
+      "niveau": 3
     },
     {
       "id": "q4",
@@ -206,7 +251,14 @@
       "indice": "Calcule la TVA collectée, puis la TVA déductible.",
       "explication": "Collectée : 10 000 × 0,20 = 2 000 €. Déductible : 6 000 × 0,20 = 1 200 €. À décaisser : 2 000 − 1 200 = 800 €.",
       "notion": "TVA à décaisser",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "2 000 € est la TVA collectée seule : il faut retirer la TVA déductible.",
+        "1 200 € est la TVA déductible seule.",
+        "",
+        "4 000 € retire les achats HT des ventes HT sans passer par la TVA."
+      ],
+      "niveau": 2
     },
     {
       "id": "q5",
@@ -221,7 +273,14 @@
       "indice": "La TVA sur immobilisation se cumule avec celle des achats.",
       "explication": "Déductible totale : 5 000 + 1 500 = 6 500 €. À décaisser : 8 000 − 6 500 = 1 500 €.",
       "notion": "Déclaration de TVA",
-      "section": 17
+      "section": 17,
+      "retours": [
+        "3 000 € oublie la TVA déductible sur la machine.",
+        "",
+        "6 500 € est la TVA déductible totale, pas la TVA à décaisser.",
+        "9 500 € ajoute la TVA de la machine à la TVA collectée au lieu de la retirer."
+      ],
+      "niveau": 2
     },
     {
       "id": "q6",
@@ -236,7 +295,8 @@
       "indice": "Compare la TVA déductible à la TVA collectée.",
       "explication": "La TVA déductible dépasse la collectée de 1 200 € : c'est un crédit de TVA, que l'État doit à l'entreprise.",
       "notion": "Crédit de TVA",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "q7",
@@ -251,7 +311,8 @@
       "indice": "C'est le taux intermédiaire.",
       "explication": "La restauration relève du taux intermédiaire de 10 %. Le taux normal est de 20 %.",
       "notion": "Taux de TVA",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "q8",
@@ -266,7 +327,8 @@
       "indice": "Qui supporte réellement la TVA ?",
       "explication": "La TVA collectée est une dette envers l'État : l'entreprise est un collecteur et c'est le consommateur final qui la supporte.",
       "notion": "Rôle de collecteur",
-      "section": 0
+      "section": 0,
+      "niveau": 3
     },
     {
       "id": "q9",
@@ -281,7 +343,14 @@
       "indice": "44571 est la TVA collectée.",
       "explication": "44566 : TVA déductible sur biens et services. 44571 : collectée. 44551 : TVA à décaisser. 44567 : crédit de TVA.",
       "notion": "Comptes de TVA",
-      "section": 5
+      "section": 5,
+      "retours": [
+        "44571 est la TVA collectée.",
+        "44551 est la TVA à décaisser.",
+        "",
+        "44567 est le crédit de TVA."
+      ],
+      "niveau": 1
     },
     {
       "id": "q10",
@@ -296,7 +365,14 @@
       "indice": "La TVA déductible est une créance sur l'État, donc au débit.",
       "explication": "TVA = 2 000 × 0,20 = 400 €, TTC = 2 400 €. Débit 2 000 + 400 = crédit 2 400 : l'écriture est équilibrée.",
       "notion": "Écriture d'achat",
-      "section": 3
+      "section": 3,
+      "retours": [
+        "",
+        "La TVA n'est pas une charge : on débite 607 du HT et 44566 de la TVA.",
+        "Sens inversé : cette écriture annulerait l'achat.",
+        "Cette écriture ignore la TVA : la dette envers le fournisseur porte sur le TTC (2 400 €)."
+      ],
+      "niveau": 2
     },
     {
       "id": "q11",
@@ -311,7 +387,14 @@
       "indice": "Divise par 1,055, ne retire pas 5,5 %.",
       "explication": "21,10 ÷ 1,055 = 20 €. Retirer 5,5 % du TTC donnerait 19,94 €, ce qui est faux.",
       "notion": "Du TTC au HT",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "19,94 € retire 5,5 % du TTC : il faut diviser par 1,055.",
+        "",
+        "22,26 € multiplie par 1,055 au lieu de diviser.",
+        "1,10 € est la TVA, pas le prix HT."
+      ],
+      "niveau": 3
     },
     {
       "id": "q12",
@@ -326,7 +409,8 @@
       "indice": "TTC = HT × 1,10.",
       "explication": "TVA = 500 × 0,10 = 50 €, donc TTC = 500 + 50 = 550 €.",
       "notion": "Calcul du TTC",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "q13",
@@ -341,7 +425,14 @@
       "indice": "Retrouve d’abord le HT.",
       "explication": "HT = 1 055 ÷ 1,055 = 1 000 €, donc TVA = 55 €. Multiplier le TTC par 5,5 % donnerait 58 €, ce qui est faux.",
       "notion": "Du TTC à la TVA",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "58 € applique 5,5 % au TTC : il faut d'abord retrouver le HT.",
+        "",
+        "5,50 € vient d'une erreur de virgule.",
+        "1 000 € est le prix HT, pas la TVA."
+      ],
+      "niveau": 3
     },
     {
       "id": "q14",
@@ -356,7 +447,8 @@
       "indice": "Chacun ne paie l’impôt que sur sa propre marge.",
       "explication": "Chaque entreprise ne reverse la taxe que sur la valeur qu’elle ajoute. Le poids final repose sur l’acheteur final.",
       "notion": "Mécanisme de la TVA",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "q15",
@@ -371,7 +463,8 @@
       "indice": "C’est ce que l’entreprise doit à l’État.",
       "explication": "Le compte 44551 enregistre la TVA à décaisser. Le 44567 est le crédit de TVA.",
       "notion": "Comptes de TVA",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "q16",
@@ -386,7 +479,14 @@
       "indice": "Une machine est une immobilisation.",
       "explication": "La TVA déductible sur immobilisations est au compte 44562 ; celle sur biens et services au 44566.",
       "notion": "Comptes de TVA",
-      "section": 17
+      "section": 17,
+      "retours": [
+        "",
+        "44566 est la TVA sur biens et services, pas sur immobilisations.",
+        "44571 est la TVA collectée.",
+        "44551 est la TVA à décaisser."
+      ],
+      "niveau": 1
     },
     {
       "id": "q17",
@@ -401,7 +501,8 @@
       "indice": "Dans ce cas, c’est l’État qui doit de l’argent.",
       "explication": "Le crédit de TVA est une créance sur l’État, au compte 44567.",
       "notion": "Comptes de TVA",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "q18",
@@ -416,7 +517,14 @@
       "indice": "Additionne toute la TVA déductible avant de comparer.",
       "explication": "Déductible totale = 7 500 + 6 000 = 13 500 €, supérieure à 12 000 € : crédit de TVA de 1 500 €.",
       "notion": "TVA à décaisser ou crédit",
-      "section": 17
+      "section": 17,
+      "retours": [
+        "Bonne valeur, mauvais sens : la déductible dépasse la collectée, c'est donc un crédit.",
+        "",
+        "4 500 € oublie la TVA déductible sur la machine, et c'est un crédit, pas une TVA à reverser.",
+        "4 500 € oublie la machine : additionne toute la TVA déductible avant de comparer."
+      ],
+      "niveau": 3
     },
     {
       "id": "q19",
@@ -431,7 +539,14 @@
       "indice": "N’oublie aucune TVA déductible.",
       "explication": "9 600 − (4 100 + 1 900) = 3 600 €. Oublier la machine donnerait 5 500 €.",
       "notion": "TVA à décaisser",
-      "section": 17
+      "section": 17,
+      "retours": [
+        "5 500 € oublie la TVA déductible sur la machine.",
+        "7 700 € ne retire que la TVA de la machine.",
+        "15 600 € additionne la TVA collectée et la TVA déductible.",
+        ""
+      ],
+      "niveau": 2
     },
     {
       "id": "q20",
@@ -446,7 +561,8 @@
       "indice": "La TVA seule, pas le TTC.",
       "explication": "TVA collectée = 3 000 × 0,20 = 600 €. Le TTC serait 3 600 €.",
       "notion": "TVA collectée",
-      "section": 0
+      "section": 0,
+      "niveau": 2
     },
     {
       "id": "q21",
@@ -461,7 +577,8 @@
       "indice": "La dette envers le fournisseur porte sur le prix payé.",
       "explication": "La dette porte sur le TTC : 1 500 + 300 = 1 800 €.",
       "notion": "Écriture d’achat",
-      "section": 3
+      "section": 3,
+      "niveau": 2
     },
     {
       "id": "q22",
@@ -476,7 +593,14 @@
       "indice": "Retrouve le HT en divisant par 1,10.",
       "explication": "HT = 55 ÷ 1,10 = 50 €, donc TVA = 5 €. Calculer 10 % de 55 € donnerait 5,50 €, ce qui est faux.",
       "notion": "Du TTC à la TVA",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "5,50 € applique 10 % au TTC : il faut d'abord retrouver le HT.",
+        "",
+        "10 € est le taux, pas le montant de TVA.",
+        "50 € est le prix HT."
+      ],
+      "niveau": 3
     },
     {
       "id": "q23",
@@ -488,10 +612,17 @@
         "TTC ÷ 1,2"
       ],
       "bonne": 1,
-      "indice": "TVA = TTC × 20 ÷ 120.",
+      "indice": "Compare le taux (20) au TTC (120 pour 100 de HT).",
       "explication": "TVA = TTC × 20 ÷ 120, soit TTC ÷ 6. TTC ÷ 1,2 donne le prix HT, pas la TVA.",
       "notion": "Astuce de calcul",
-      "section": 21
+      "section": 21,
+      "retours": [
+        "÷ 5 donnerait 20 % du TTC, mais le taux s'applique au HT, pas au TTC.",
+        "",
+        "TTC × 0,20 applique le taux au TTC.",
+        "TTC ÷ 1,2 donne le prix HT, pas la TVA."
+      ],
+      "niveau": 3
     },
     {
       "id": "q24",
@@ -503,10 +634,11 @@
         "0,945"
       ],
       "bonne": 1,
-      "indice": "On ajoute 0,055 à 1.",
+      "indice": "Le coefficient s’écrit 1 + taux, le taux étant écrit en décimal.",
       "explication": "Coefficient = 1 + 0,055 = 1,055. Le HT se retrouve en divisant le TTC par 1,055.",
       "notion": "Coefficient",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "q25",
@@ -521,7 +653,8 @@
       "indice": "La TVA est un impôt sur la consommation.",
       "explication": "Le bar la collecte puis la reverse. C’est le consommateur final qui la supporte.",
       "notion": "Mécanisme de la TVA",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "q26",
@@ -536,7 +669,8 @@
       "indice": "Il ne bénéficie plus du taux réduit.",
       "explication": "Les abonnements de gaz et d’électricité sont au taux normal de 20 % depuis le 1er août 2025.",
       "notion": "Les taux",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "q27",
@@ -551,22 +685,8 @@
       "indice": "C’est le taux le plus faible.",
       "explication": "Les médicaments remboursables relèvent du taux particulier de 2,1 %.",
       "notion": "Les taux",
-      "section": 5
-    },
-    {
-      "id": "q28",
-      "question": "Le prix HT d’un article est de 150 €, TVA à 20 %. Quel est son prix TTC ?",
-      "choix": [
-        "170 €",
-        "180 €",
-        "30 €",
-        "187,50 €"
-      ],
-      "bonne": 1,
-      "indice": "TTC = HT × 1,20.",
-      "explication": "TTC = 150 × 1,20 = 180 €. Le résultat 187,50 € viendrait d’une division par 0,80, ce qui est faux.",
-      "notion": "Calcul du TTC",
-      "section": 21
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "q29",
@@ -581,7 +701,8 @@
       "indice": "Il n’est qu’un intermédiaire.",
       "explication": "La TVA collectée est une dette envers l’État : on reverse la différence avec la TVA déductible.",
       "notion": "TVA à décaisser",
-      "section": 0
+      "section": 0,
+      "niveau": 3
     },
     {
       "id": "q30",
@@ -596,7 +717,8 @@
       "indice": "L’entreprise va la récupérer.",
       "explication": "La TVA déductible est une créance sur l’État, pas une charge.",
       "notion": "Écriture d’achat",
-      "section": 3
+      "section": 3,
+      "niveau": 2
     },
     {
       "id": "q31",
@@ -611,7 +733,8 @@
       "indice": "Calcule les trois montants de TVA.",
       "explication": "Collectée 5 000 − déductible (2 000 + 1 000) = 2 000 €. Oublier la machine donnerait 3 000 €.",
       "notion": "TVA à décaisser",
-      "section": 17
+      "section": 17,
+      "niveau": 2
     },
     {
       "id": "q32",
@@ -626,7 +749,8 @@
       "indice": "Compare 1 600 € de TVA collectée à la TVA déductible.",
       "explication": "Collectée 1 600 − déductible 2 200 = −600 € : crédit de TVA de 600 €.",
       "notion": "TVA à décaisser ou crédit",
-      "section": 17
+      "section": 17,
+      "niveau": 3
     }
   ],
   "vraiFaux": [
@@ -635,217 +759,248 @@
       "texte": "La TVA est une charge pour l'entreprise qui la collecte.",
       "vrai": false,
       "explication": "L'entreprise collecte la TVA pour l'État : ce n'est pas une charge, c'est le consommateur final qui la supporte.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v2",
       "texte": "La TVA est supportée par le consommateur final.",
       "vrai": true,
       "explication": "C'est un impôt indirect sur la consommation.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v3",
       "texte": "Pour passer du TTC au HT à 20 %, on retire 20 % du prix TTC.",
       "vrai": false,
       "explication": "On divise le TTC par 1,20. Retirer 20 % de 120 € donnerait 96 € au lieu de 100 €.",
-      "section": 21
+      "section": 21,
+      "niveau": 3
     },
     {
       "id": "v4",
       "texte": "Le taux normal de 20 % s'applique à la plupart des biens et services.",
       "vrai": true,
       "explication": "Les autres taux (10 %, 5,5 %, 2,1 %) concernent des produits ou services précis.",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "v5",
       "texte": "La TVA déductible est une créance sur l'État.",
       "vrai": true,
       "explication": "L'entreprise a payé cette TVA à ses fournisseurs : elle la récupère sur l'État.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v6",
       "texte": "TVA à décaisser = TVA déductible − TVA collectée.",
       "vrai": false,
       "explication": "C'est l'inverse : TVA collectée − TVA déductible.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v7",
       "texte": "La TVA payée sur l'achat d'une immobilisation est déductible.",
       "vrai": true,
       "explication": "Elle se cumule avec la TVA déductible sur les achats (compte 44562 pour les immobilisations).",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v8",
       "texte": "Un crédit de TVA peut être reporté sur la déclaration suivante ou remboursé.",
       "vrai": true,
       "explication": "Le crédit de TVA est une créance sur l'État.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v9",
       "texte": "Les livres relèvent du taux réduit de 5,5 %.",
       "vrai": true,
       "explication": "Le taux réduit concerne notamment certains produits alimentaires et les livres.",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "v10",
       "texte": "À 10 %, on obtient le TTC en multipliant le HT par 1,10.",
       "vrai": true,
       "explication": "Le coefficient est 1 + taux : 1,10 à 10 %, 1,20 à 20 %, 1,055 à 5,5 %.",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "v11",
       "texte": "L'entreprise garde la TVA qu'elle facture à ses clients.",
       "vrai": false,
       "explication": "Elle reverse à l'État la différence entre la TVA collectée et la TVA déductible.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v12",
       "texte": "La TVA payée sur les achats est une charge qui diminue le résultat de l’entreprise.",
       "vrai": false,
       "explication": "C’est une créance sur l’État : l’entreprise la récupère en la déduisant.",
-      "section": 5
+      "section": 5,
+      "niveau": 3
     },
     {
       "id": "v13",
       "texte": "L’entreprise collecte la TVA pour le compte de l’État.",
       "vrai": true,
       "explication": "Elle n’est qu’un intermédiaire : elle facture la taxe puis la reverse.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v14",
       "texte": "Un crédit de TVA signifie que l’entreprise doit de l’argent à l’État.",
       "vrai": false,
       "explication": "C’est l’inverse : quand la déductible dépasse la collectée, l’État doit de l’argent à l’entreprise.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v15",
       "texte": "La TVA à décaisser est reversée à l’État, en général chaque mois.",
       "vrai": true,
       "explication": "Elle figure sur la déclaration de TVA, mensuelle ou trimestrielle.",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v16",
       "texte": "Un repas servi sur place est soumis au taux de 10 %.",
       "vrai": true,
       "explication": "La restauration relève du taux intermédiaire de 10 %.",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "v17",
       "texte": "Les médicaments remboursables relèvent du taux de 2,1 %.",
       "vrai": true,
       "explication": "Le taux particulier de 2,1 % concerne notamment les médicaments remboursables et la presse.",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "v18",
       "texte": "Au taux de 5,5 %, le coefficient pour passer du HT au TTC est 1,55.",
       "vrai": false,
       "explication": "Le coefficient est 1 + 0,055 = 1,055.",
-      "section": 21
+      "section": 21,
+      "niveau": 3
     },
     {
       "id": "v19",
       "texte": "Un article à 120 € TTC, TVA à 20 %, a un prix HT de 96 €.",
       "vrai": false,
       "explication": "120 ÷ 1,20 = 100 € : retirer 20 % du TTC donne 96 €, ce qui est faux.",
-      "section": 21
+      "section": 21,
+      "niveau": 3
     },
     {
       "id": "v20",
       "texte": "Lors d’un achat de marchandises à crédit, la TVA déductible est portée au débit.",
       "vrai": true,
       "explication": "Elle est débitée avec les achats, et le compte Fournisseurs est crédité du TTC.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v21",
       "texte": "Lors d’un achat à crédit, le compte Fournisseurs est crédité du montant hors taxes.",
       "vrai": false,
       "explication": "La dette envers le fournisseur porte sur le TTC.",
-      "section": 3
+      "section": 3,
+      "niveau": 1
     },
     {
       "id": "v22",
       "texte": "Le compte 44566 enregistre la TVA déductible sur biens et services.",
       "vrai": true,
       "explication": "Celle sur immobilisations est au 44562.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v23",
       "texte": "La TVA payée sur une machine se déduit de la même façon que celle des achats.",
       "vrai": true,
       "explication": "Elle est déductible (compte 44562) et se cumule avec celle des achats.",
-      "section": 17
+      "section": 17,
+      "niveau": 1
     },
     {
       "id": "v24",
       "texte": "Avec 5 000 € de TVA collectée et 5 500 € de TVA déductible, l’entreprise doit 500 € à l’État.",
       "vrai": false,
       "explication": "La déductible dépasse la collectée : c’est un crédit de TVA, l’État doit 500 €.",
-      "section": 17
+      "section": 17,
+      "niveau": 3
     },
     {
       "id": "v25",
       "texte": "À chaque étape de la chaîne de production, l’entreprise paie la TVA sur la valeur qu’elle a ajoutée.",
       "vrai": true,
       "explication": "C’est le sens de « taxe sur la valeur ajoutée ».",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "v26",
       "texte": "Le prix TTC se calcule en ajoutant la TVA au prix HT.",
       "vrai": true,
       "explication": "TTC = HT + TVA, soit HT × (1 + taux).",
-      "section": 0
+      "section": 0,
+      "niveau": 1
     },
     {
       "id": "v27",
       "texte": "Un livre vendu 10,55 € TTC à 5,5 % a un prix HT de 10 €.",
       "vrai": true,
       "explication": "10,55 ÷ 1,055 = 10 €.",
-      "section": 21
+      "section": 21,
+      "niveau": 2
     },
     {
       "id": "v28",
       "texte": "Le taux normal de 20 % ne s’applique qu’aux produits de luxe.",
       "vrai": false,
       "explication": "Il s’applique à la plupart des biens et services : vêtements, appareils, services courants.",
-      "section": 5
+      "section": 5,
+      "niveau": 2
     },
     {
       "id": "v29",
       "texte": "Un mois d’investissement important peut faire basculer l’entreprise en crédit de TVA.",
       "vrai": true,
       "explication": "La TVA payée sur les immobilisations augmente la TVA déductible.",
-      "section": 17
+      "section": 17,
+      "niveau": 3
     },
     {
       "id": "v30",
       "texte": "Le consommateur final récupère la TVA qu’il a payée.",
       "vrai": false,
       "explication": "Il la supporte : c’est un impôt sur la consommation.",
-      "section": 0
+      "section": 0,
+      "niveau": 3
     },
     {
       "id": "v31",
       "texte": "À 10 %, retirer 10 % d’un prix TTC de 3,30 € donne le prix HT.",
       "vrai": false,
       "explication": "Il faut diviser par 1,10 : 3,30 ÷ 1,10 = 3 €. Retirer 10 % donnerait 2,97 €.",
-      "section": 21
+      "section": 21,
+      "niveau": 3
     }
   ],
   "classer": [
@@ -872,11 +1027,6 @@
         {
           "id": "e2",
           "texte": "TVA payée à un fournisseur sur des marchandises",
-          "categorie": "deductible"
-        },
-        {
-          "id": "e3",
-          "texte": "TVA incluse dans le prix d'une machine achetée",
           "categorie": "deductible"
         },
         {
@@ -907,12 +1057,6 @@
           "categorie": "deductible"
         },
         {
-          "id": "e9",
-          "texte": "TVA d’un mois : 3 000 € de ventes hors taxes à 20 %",
-          "categorie": "collectee",
-          "explication": "Elle est facturée sur des ventes."
-        },
-        {
           "id": "e10",
           "texte": "TVA payée sur l’achat d’un camion",
           "categorie": "deductible",
@@ -920,7 +1064,8 @@
         }
       ],
       "explication": "Ventes : TVA collectée, dette. Achats et immobilisations : TVA déductible, créance.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "c2",
@@ -994,10 +1139,16 @@
           "id": "e10",
           "texte": "Un journal répondant aux conditions légales de la presse",
           "categorie": "t21"
+        },
+        {
+          "id": "e11",
+          "texte": "Une boisson sans alcool servie sur place",
+          "categorie": "t10"
         }
       ],
       "explication": "Le taux normal est la règle ; les taux réduits visent des produits ou services précis.",
-      "section": 5
+      "section": 5,
+      "niveau": 1
     },
     {
       "id": "c3",
@@ -1088,84 +1239,8 @@
         }
       ],
       "explication": "Compare toujours la TVA collectée à toute la TVA déductible, immobilisations comprises.",
-      "section": 17
-    },
-    {
-      "id": "c4",
-      "titre": "Les quatre taux de TVA",
-      "consigne": "Associe chaque produit ou service à son taux, du taux normal au taux particulier.",
-      "categories": [
-        {
-          "id": "t20",
-          "libelle": "20 %"
-        },
-        {
-          "id": "t10",
-          "libelle": "10 %"
-        },
-        {
-          "id": "t55",
-          "libelle": "5,5 %"
-        },
-        {
-          "id": "t21",
-          "libelle": "2,1 %"
-        }
-      ],
-      "elements": [
-        {
-          "id": "e1",
-          "texte": "Un jean",
-          "categorie": "t20"
-        },
-        {
-          "id": "e2",
-          "texte": "Un téléviseur",
-          "categorie": "t20"
-        },
-        {
-          "id": "e3",
-          "texte": "Un service de coiffure",
-          "categorie": "t20"
-        },
-        {
-          "id": "e4",
-          "texte": "Une boisson sans alcool servie sur place",
-          "categorie": "t10"
-        },
-        {
-          "id": "e5",
-          "texte": "Un trajet en train (voyageurs)",
-          "categorie": "t10"
-        },
-        {
-          "id": "e6",
-          "texte": "Des travaux de rénovation d’un logement",
-          "categorie": "t10"
-        },
-        {
-          "id": "e7",
-          "texte": "Un roman",
-          "categorie": "t55"
-        },
-        {
-          "id": "e8",
-          "texte": "Certains produits alimentaires",
-          "categorie": "t55"
-        },
-        {
-          "id": "e9",
-          "texte": "Un médicament remboursable",
-          "categorie": "t21"
-        },
-        {
-          "id": "e10",
-          "texte": "Un quotidien répondant aux conditions de la presse",
-          "categorie": "t21"
-        }
-      ],
-      "explication": "Taux normal pour la plupart des biens et services, intermédiaire pour la restauration, le transport et la rénovation.",
-      "section": 5
+      "section": 17,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1216,7 +1291,8 @@
           "explication": "1 200 − 1 400 = −200 : la TVA déductible dépasse la collectée, d'où un crédit de TVA de 200 €.",
           "section": 17
         }
-      ]
+      ],
+      "niveau": 3
     },
     {
       "id": "k2",
@@ -1265,7 +1341,8 @@
           "explication": "La TVA est un impôt sur la consommation : le magasin la collecte seulement pour l'État.",
           "section": 5
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k3",
@@ -1314,7 +1391,8 @@
           "explication": "La TVA déductible est une créance sur l’État : elle viendra en déduction de la TVA collectée.",
           "section": 5
         }
-      ]
+      ],
+      "niveau": 2
     },
     {
       "id": "k4",
@@ -1377,7 +1455,8 @@
           "explication": "840 − 420 = 420 € de TVA à décaisser.",
           "section": 17
         }
-      ]
+      ],
+      "niveau": 3
     }
   ],
   "plusMoins": [
