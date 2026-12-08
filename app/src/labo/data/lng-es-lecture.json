@@ -1526,6 +1526,922 @@
      }
     ]
    }
+  ],
+  "B2": [
+   {
+    "id": "es-b2-1",
+    "titre": "¿De quién es la plaza?",
+    "axe": "Espace privé et espace public",
+    "texte": [
+     "Cualquier persona que pasee por el centro de una gran ciudad española habrá notado un fenómeno curioso: las plazas, antes espacios de encuentro gratuito, se llenan de terrazas, mesas y sombrillas. Para los hosteleros es una bendición; para muchos vecinos, una forma silenciosa de privatización del espacio público. Quien vive en estos barrios sabe que no es solo una cuestión de metros cuadrados, sino de convivencia.",
+     "Los defensores de las terrazas argumentan, con cierta razón, que la hostelería genera empleo y que una plaza animada es más segura que una plaza vacía. Además, sostienen que, tras la pandemia, ocupar la calle fue una solución razonable para que los negocios sobrevivieran. Nadie discute que fuera necesaria en aquel momento; lo que se discute es que haya pasado de ser una medida excepcional a una costumbre permanente.",
+     "Los críticos, por su parte, señalan que sentarse en una plaza sin consumir se ha vuelto casi imposible. Cuando los bancos escasean y las mesas ocupan el centro, quien no puede pagar un café queda, de hecho, excluido. Algunos adolescentes cuentan que los camareros les piden con frecuencia que se marchen, aunque no molesten a nadie, y que han acabado reuniéndose en lugares menos agradables y menos visibles.",
+     "Algunas ciudades han ensayado fórmulas útiles: fijar un máximo de mesas por plaza, obligar a dejar libre un paso de varios metros e instalar bancos y fuentes públicas sin ninguna obligación de consumir. Tras las primeras quejas, muchos hosteleros han comprobado que una plaza agradable atrae a más clientes, no a menos. Estas experiencias demuestran que el equilibrio es posible, siempre que exista voluntad política y una vigilancia constante de los vecinos.",
+     "Entre ambas posturas cabe una solución intermedia: limitar el número de mesas, reservar zonas sin consumición obligatoria y garantizar que haya bancos suficientes. No se trata de elegir entre el comercio y los ciudadanos, sino de reconocer que un espacio público es, ante todo, un lugar donde cualquiera pueda estar sin tener que justificarse. Si una plaza deja de pertenecer a todos, deja de ser una plaza."
+    ],
+    "glossaire": [
+     {
+      "mot": "hostelero",
+      "sens": "restaurateur, cafetier"
+     },
+     {
+      "mot": "bendición",
+      "sens": "bénédiction, aubaine"
+     },
+     {
+      "mot": "escasear",
+      "sens": "manquer, se faire rare"
+     },
+     {
+      "mot": "consumición",
+      "sens": "consommation (boisson, repas)"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es el problema que plantea el autor?",
+      "choix": [
+       "Las plazas están demasiado vacías",
+       "Las terrazas ocupan cada vez más las plazas y limitan su uso libre",
+       "Los camareros ganan poco dinero",
+       "Los vecinos no quieren ir al centro"
+      ],
+      "bonne": 1,
+      "explication": "Le texte décrit des places qui « se llenan de terrazas » et une « privatización del espacio público ».",
+      "retours": [
+       "Non : c'est le contraire, elles se remplissent de tables.",
+       "",
+       "Non : les salaires ne sont jamais évoqués.",
+       "Non : le problème est que les habitants se sentent exclus, pas qu'ils refusent d'y aller."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué argumento a favor de las terrazas se menciona?",
+      "choix": [
+       "Que son más baratas que los bares",
+       "Que generan empleo y hacen la plaza más segura",
+       "Que reducen el ruido",
+       "Que permiten plantar árboles"
+      ],
+      "bonne": 1,
+      "explication": "Les défenseurs disent que « la hostelería genera empleo y que una plaza animada es más segura ».",
+      "retours": [
+       "Non : les prix ne sont pas comparés.",
+       "",
+       "Non : le bruit n'est pas cité.",
+       "Non : la végétation n'est pas mentionnée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Cuál es la solución que propone el autor?",
+      "choix": [
+       "Prohibir todas las terrazas",
+       "Dejar las terrazas como están",
+       "Limitar las mesas, reservar zonas sin consumición y garantizar bancos",
+       "Cerrar las plazas por la noche"
+      ],
+      "bonne": 2,
+      "explication": "Il propose « limitar el número de mesas, reservar zonas sin consumición obligatoria y garantizar que haya bancos suficientes ».",
+      "retours": [
+       "Non : il ne veut pas choisir entre commerce et citoyens.",
+       "Non : il critique l'état actuel.",
+       "",
+       "Non : cette idée n'apparaît pas."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El autor piensa que las terrazas fueron inútiles durante la pandemia.",
+      "vrai": false,
+      "justification": "Nadie discute que fuera necesaria en aquel momento; lo que se discute es que haya pasado de ser una medida excepcional a una costumbre permanente.",
+      "explication": "L'auteur admet leur utilité à l'époque ; il conteste leur caractère permanent.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Según los críticos, quien no consume tiene dificultades para quedarse en una plaza.",
+      "vrai": true,
+      "justification": "Los críticos, por su parte, señalan que sentarse en una plaza sin consumir se ha vuelto casi imposible.",
+      "explication": "C'est l'argument central des critiques : sans consommation, on se sent exclu.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "escasean",
+      "q": "En «cuando los bancos escasean», ¿qué significa «escasean»?",
+      "choix": [
+       "Se multiplient",
+       "Sont très chers",
+       "Deviennent rares",
+       "Sont abîmés"
+      ],
+      "bonne": 2,
+      "explication": "« Escasear » veut dire manquer, devenir rare : il y a trop peu de bancs.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué sugiere la última frase del texto?",
+      "choix": [
+       "Que las plazas deben tener una fuente",
+       "Que un espacio público pierde su sentido si deja de ser accesible a todos",
+       "Que las plazas son propiedad de los hosteleros",
+       "Que hay que construir más plazas"
+      ],
+      "bonne": 1,
+      "explication": "« Si una plaza deja de pertenecer a todos, deja de ser una plaza » : l'accessibilité définit l'espace public.",
+      "retours": [
+       "Non : aucune fontaine n'est mentionnée.",
+       "",
+       "Non : c'est précisément ce que l'auteur dénonce.",
+       "Non : il parle de l'usage, pas du nombre de places."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del argumento.",
+      "elements": [
+       "Se describe el fenómeno de las terrazas",
+       "Se exponen los argumentos de los defensores",
+       "Se exponen las críticas",
+       "Se propone una solución intermedia"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-2",
+    "titre": "El pueblo bajo el embalse",
+    "axe": "Territoire et mémoire",
+    "texte": [
+     "Cuando el nivel del agua baja lo suficiente, el campanario de Valdearroyo asoma de nuevo sobre la superficie del embalse. Durante unas semanas, los visitantes llegan en coche desde ciudades lejanas para fotografiar las ruinas: muros de piedra, restos de calles, el esqueleto de la iglesia. Para ellos es un espectáculo curioso. Para los antiguos habitantes del pueblo, es una herida que se reabre. Algunos incluso bajan del coche y caminan entre los muros, como si visitaran un cementerio.",
+     "En 1962, las autoridades decidieron inundar el valle para construir una presa que proporcionara electricidad y agua a la región. Los vecinos fueron expropiados y trasladados a casas nuevas, a veinte kilómetros, con una indemnización que muchos consideraron insuficiente. Aquella decisión, presentada entonces como un sacrificio necesario por el progreso, rompió familias, cosechas y costumbres que se habían transmitido durante siglos.",
+     "Elena, nieta de uno de los desplazados, recuerda que su abuelo jamás quiso volver a visitar el lugar. «Decía que ver las ruinas era como asistir a su propio funeral», cuenta. Sin embargo, ella ha cambiado de opinión. Junto con otros jóvenes, ha creado una asociación que recoge testimonios orales y fotografías de los antiguos vecinos, con el fin de que la historia del pueblo no quede sumergida otra vez, esta vez en el olvido.",
+     "Los testimonios recogidos hasta ahora revelan detalles que ningún libro de historia menciona. Una antigua panadera recuerda el olor del pan en la plaza el día de la fiesta; un pastor, el nombre de cada campo que ahora yace bajo el agua. Estos recuerdos, aparentemente modestos, dibujan un mapa afectivo del valle que ni los planos oficiales ni las fotografías aéreas podrían reproducir.",
+     "No todos comparten ese entusiasmo. Algunos ancianos temen que la memoria se convierta en un producto turístico y que la tragedia personal de cientos de familias acabe reducida a una postal. Elena lo entiende, pero responde que, si nadie cuenta la historia, otros la contarán por ellos, y probablemente peor. El debate, en el fondo, es el mismo que se plantea en tantos lugares: cómo recordar sin explotar el dolor ajeno."
+    ],
+    "glossaire": [
+     {
+      "mot": "embalse",
+      "sens": "retenue d'eau, lac de barrage"
+     },
+     {
+      "mot": "presa",
+      "sens": "barrage"
+     },
+     {
+      "mot": "expropiar",
+      "sens": "exproprier"
+     },
+     {
+      "mot": "indemnización",
+      "sens": "indemnité"
+     },
+     {
+      "mot": "sumergida",
+      "sens": "submergée"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Por qué decidieron las autoridades inundar el valle en 1962?",
+      "choix": [
+       "Para crear una atracción turística",
+       "Para construir una presa que proporcionara electricidad y agua",
+       "Para proteger la iglesia",
+       "Para evitar una epidemia"
+      ],
+      "bonne": 1,
+      "explication": "Le texte dit : « inundar el valle para construir una presa que proporcionara electricidad y agua a la región ».",
+      "retours": [
+       "Non : le tourisme n'est qu'une conséquence tardive.",
+       "",
+       "Non : l'église a au contraire été submergée.",
+       "Non : aucune épidémie n'est évoquée."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué sentimiento provoca el campanario en los antiguos habitantes?",
+      "choix": [
+       "Orgullo",
+       "Indiferencia",
+       "Dolor, como una herida que se reabre",
+       "Alivio"
+      ],
+      "bonne": 2,
+      "explication": "« Para los antiguos habitantes del pueblo, es una herida que se reabre. »",
+      "retours": [
+       "Non : le texte parle de blessure, pas de fierté.",
+       "Non : ils sont affectés.",
+       "",
+       "Non : rien n'indique du soulagement."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué hace la asociación creada por Elena?",
+      "choix": [
+       "Organiza visitas turísticas de pago",
+       "Pide la demolición de la presa",
+       "Recoge testimonios orales y fotografías de los antiguos vecinos",
+       "Construye casas nuevas"
+      ],
+      "bonne": 2,
+      "explication": "Elle « recoge testimonios orales y fotografías de los antiguos vecinos ».",
+      "retours": [
+       "Non : certains anciens craignent justement la touristification.",
+       "Non : cette demande n'est jamais faite.",
+       "",
+       "Non : les nouvelles maisons étaient liées à l'expropriation, pas à l'association."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los vecinos expropiados recibieron una indemnización que todos consideraron suficiente.",
+      "vrai": false,
+      "justification": "Los vecinos fueron expropiados y trasladados a casas nuevas, a veinte kilómetros, con una indemnización que muchos consideraron insuficiente.",
+      "explication": "Le texte précise que beaucoup ont jugé l'indemnité insuffisante.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El abuelo de Elena nunca quiso volver a ver el pueblo.",
+      "vrai": true,
+      "justification": "Elena, nieta de uno de los desplazados, recuerda que su abuelo jamás quiso volver a visitar el lugar.",
+      "explication": "« Jamás quiso volver » : il a toujours refusé de revenir.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "sumergida",
+      "q": "En «no quede sumergida otra vez, esta vez en el olvido», ¿qué sentido figurado tiene «sumergida»?",
+      "choix": [
+       "Cachée sous l'eau, puis oubliée",
+       "Vendue",
+       "Photographiée",
+       "Reconstruite"
+      ],
+      "bonne": 0,
+      "explication": "Le village a été submergé par l'eau ; Elena joue sur le mot pour dire que son histoire pourrait être « submergée » par l'oubli.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué teme una parte de los ancianos?",
+      "choix": [
+       "Que el embalse se seque",
+       "Que la memoria del pueblo se convierta en un negocio turístico",
+       "Que los jóvenes abandonen la región",
+       "Que nadie visite las ruinas"
+      ],
+      "bonne": 1,
+      "explication": "Ils craignent que « la memoria se convierta en un producto turístico » et que la tragédie soit réduite à une carte postale.",
+      "retours": [
+       "Non : la sécheresse est ce qui fait réapparaître les ruines.",
+       "",
+       "Non : cette inquiétude n'est pas mentionnée.",
+       "Non : au contraire, ils redoutent un excès de visiteurs."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los hechos.",
+      "elements": [
+       "Las autoridades deciden inundar el valle",
+       "Los vecinos son trasladados a casas nuevas",
+       "Elena crea una asociación de memoria",
+       "Los ancianos debaten sobre el riesgo turístico"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-3",
+    "titre": "Cuando la ficción parece verdad",
+    "axe": "Fictions et réalités",
+    "texte": [
+     "Hace unos años, una pequeña cadena de televisión emitió un falso documental sobre un supuesto pueblo de montaña habitado por una comunidad que, según el relato, jamás había salido del valle. Había entrevistas, mapas, archivos antiguos y hasta un «historiador» que explicaba las costumbres del lugar con total seriedad. Al terminar, cientos de espectadores llamaron para preguntar cómo se llegaba al pueblo. La cadena nunca había tenido tanta audiencia.",
+     "Lo curioso es que, al principio del programa, un rótulo discreto advertía de que se trataba de una ficción. Casi nadie lo leyó, y quienes lo vieron lo olvidaron enseguida, absorbidos por la verosimilitud del relato. Los realizadores, lejos de disculparse, defendieron su obra: sostenían que habían querido demostrar con qué facilidad aceptamos como cierto lo que se parece a un reportaje.",
+     "Resulta revelador que muchos de los que se sintieron engañados no se enfadaran con la cadena, sino consigo mismos. Algunos confesaron que habían compartido el programa con sus amigos como si fuera un descubrimiento extraordinario. Otros admitieron que, en el fondo, preferían la versión misteriosa de la historia a una explicación racional. Esa tendencia a creer lo que nos entretiene es, quizá, más difícil de combatir que cualquier tecnología.",
+     "Este episodio, que hoy podría parecer anecdótico, anticipa un problema mucho más serio. Con las herramientas actuales de edición, cualquiera puede fabricar imágenes o voces tan convincentes que resulta difícil distinguirlas de las auténticas. Si el público no desarrolla un espíritu crítico, la frontera entre la ficción y la realidad corre el riesgo de borrarse.",
+     "Sin embargo, conviene matizar. La ficción no es, en sí misma, un engaño: el cine, la literatura y el teatro nos permiten explorar situaciones imposibles y comprender mejor la realidad. El peligro aparece cuando se oculta el pacto entre el autor y el lector, es decir, cuando alguien presenta como verdad lo que sabe que es inventado. Por eso, más que prohibir las ficciones realistas, sería deseable que aprendiéramos a preguntarnos quién habla, con qué intención y con qué pruebas."
+    ],
+    "glossaire": [
+     {
+      "mot": "falso documental",
+      "sens": "faux documentaire"
+     },
+     {
+      "mot": "rótulo",
+      "sens": "écriteau, bandeau"
+     },
+     {
+      "mot": "verosimilitud",
+      "sens": "vraisemblance"
+     },
+     {
+      "mot": "matizar",
+      "sens": "nuancer"
+     },
+     {
+      "mot": "pacto",
+      "sens": "pacte, accord"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cómo reaccionaron muchos espectadores al terminar el programa?",
+      "choix": [
+       "Llamaron para quejarse de la calidad",
+       "Preguntaron cómo llegar al pueblo",
+       "Pidieron una segunda temporada",
+       "Escribieron al historiador"
+      ],
+      "bonne": 1,
+      "explication": "« Cientos de espectadores llamaron para preguntar cómo se llegaba al pueblo » : ils croyaient le village réel.",
+      "retours": [
+       "Non : ils n'ont pas critiqué la qualité, ils ont cru à l'histoire.",
+       "",
+       "Non : cette demande n'est pas mentionnée.",
+       "Non : l'historien faisait partie de la fiction."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Por qué casi nadie leyó la advertencia?",
+      "choix": [
+       "Porque estaba escrita en otro idioma",
+       "Porque era discreta y los espectadores quedaron absorbidos por el relato",
+       "Porque aparecía al final del programa",
+       "Porque los realizadores la eliminaron"
+      ],
+      "bonne": 1,
+      "explication": "Le panneau était « discreto » et les spectateurs étaient « absorbidos por la verosimilitud del relato ».",
+      "retours": [
+       "Non : la langue n'est pas en cause.",
+       "",
+       "Non : elle apparaissait « al principio del programa ».",
+       "Non : elle existait, mais presque personne ne l'a lue."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "Según el autor, ¿cuál es el verdadero peligro de la ficción?",
+      "choix": [
+       "Que sea demasiado larga",
+       "Que se oculte el pacto entre el autor y el lector",
+       "Que sea siempre realista",
+       "Que no sea creativa"
+      ],
+      "bonne": 1,
+      "explication": "« El peligro aparece cuando se oculta el pacto entre el autor y el lector. »",
+      "retours": [
+       "Non : la longueur n'est pas évoquée.",
+       "",
+       "Non : il ne rejette pas les fictions réalistes en soi.",
+       "Non : la créativité n'est pas en cause."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los realizadores pidieron perdón por el programa.",
+      "vrai": false,
+      "justification": "Los realizadores, lejos de disculparse, defendieron su obra: sostenían que habían querido demostrar con qué facilidad aceptamos como cierto lo que se parece a un reportaje.",
+      "explication": "Les réalisateurs ont défendu leur œuvre au lieu de s'excuser.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El autor piensa que la ficción es un engaño en sí misma.",
+      "vrai": false,
+      "justification": "La ficción no es, en sí misma, un engaño: el cine, la literatura y el teatro nos permiten explorar situaciones imposibles y comprender mejor la realidad.",
+      "explication": "Pour l'auteur, la fiction est utile à la compréhension du réel.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "verosimilitud",
+      "q": "En «absorbidos por la verosimilitud del relato», ¿qué significa «verosimilitud»?",
+      "choix": [
+       "Longueur",
+       "Vraisemblance",
+       "Humour",
+       "Violence"
+      ],
+      "bonne": 1,
+      "explication": "« Verosimilitud » (de « verosímil ») désigne ce qui paraît vrai, la vraisemblance.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué quiere decir el autor cuando afirma que el episodio «anticipa un problema mucho más serio»?",
+      "choix": [
+       "Que la televisión desaparecerá",
+       "Que las nuevas tecnologías facilitarán fabricar imágenes falsas difíciles de detectar",
+       "Que los documentales son aburridos",
+       "Que los espectadores serán más críticos"
+      ],
+      "bonne": 1,
+      "explication": "Il ajoute que « cualquiera puede fabricar imágenes o voces tan convincentes que resulta difícil distinguirlas de las auténticas ».",
+      "retours": [
+       "Non : la télévision n'est pas le sujet du problème.",
+       "",
+       "Non : il ne juge pas les documentaires.",
+       "Non : il craint que le public ne devienne plus crédule sans esprit critique."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena los elementos del texto.",
+      "elements": [
+       "Se emite el falso documental",
+       "Los realizadores defienden su obra",
+       "Se plantea el riesgo de las imágenes falsas actuales",
+       "Se propone aprender a preguntar quién habla y con qué pruebas"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-4",
+    "titre": "¿Informados o abrumados?",
+    "axe": "Enjeux et formes de la communication",
+    "texte": [
+     "Nunca antes habíamos tenido acceso a tanta información. Basta con deslizar el dedo por la pantalla para recibir, en pocos minutos, noticias de decenas de países, opiniones de cientos de desconocidos y vídeos de acontecimientos que ocurren en el momento. Sin embargo, esta abundancia, lejos de hacernos más sabios, parece generar el efecto contrario: muchos jóvenes confiesan sentirse cansados, ansiosos y, paradójicamente, peor informados.",
+     "Las razones son múltiples. En primer lugar, la velocidad: las noticias se publican antes de ser verificadas, y las rectificaciones, cuando llegan, apenas se leen. En segundo lugar, los algoritmos de las redes tienden a mostrarnos lo que ya pensamos, de modo que rara vez nos encontramos con puntos de vista distintos. Por último, los titulares sensacionalistas se han convertido en una estrategia comercial: cuanto más alarmante es un mensaje, más clics obtiene.",
+     "Hay, además, un coste psicológico poco visible. Estar permanentemente pendiente de las novedades genera la sensación de que siempre hay algo importante que se nos escapa. Esa ansiedad lleva a revisar el móvil decenas de veces al día, aunque casi nunca aparezca nada realmente relevante. Es, en cierto modo, el precio de una disponibilidad que nadie nos ha pedido, pero que hemos acabado exigiéndonos a nosotros mismos. Algunas escuelas ya enseñan a contrastar las fuentes antes de compartir un mensaje.",
+     "Ante este panorama, algunos defienden la «dieta informativa»: elegir unas pocas fuentes fiables, consultarlas a horas fijas y desconfiar de lo que provoca una reacción emocional inmediata. Otros, en cambio, consideran que la responsabilidad no puede recaer solo en el ciudadano. Reclaman que las plataformas sean más transparentes sobre el funcionamiento de sus algoritmos y que los medios reduzcan la presión por publicar primero en lugar de publicar mejor.",
+     "Quizá la cuestión de fondo sea qué entendemos por «estar informado». Conocer cada novedad no es lo mismo que comprender un acontecimiento. Comprender exige tiempo, contexto y, a menudo, un cierto silencio. Si la comunicación contemporánea nos ofrece lo primero en abundancia, nos corresponde a nosotros, y a quienes diseñan los medios, defender lo segundo."
+    ],
+    "glossaire": [
+     {
+      "mot": "abrumado",
+      "sens": "accablé, submergé"
+     },
+     {
+      "mot": "titular",
+      "sens": "titre (d'article)"
+     },
+     {
+      "mot": "sensacionalista",
+      "sens": "sensationnaliste"
+     },
+     {
+      "mot": "recaer",
+      "sens": "retomber (sur quelqu'un), incomber"
+     },
+     {
+      "mot": "fiable",
+      "sens": "fiable"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es la paradoja que describe el primer párrafo?",
+      "choix": [
+       "Hay más información, pero muchos jóvenes se sienten peor informados",
+       "Hay menos noticias que antes",
+       "Los jóvenes ya no usan pantallas",
+       "Las noticias son siempre falsas"
+      ],
+      "bonne": 0,
+      "explication": "« Esta abundancia, lejos de hacernos más sabios, parece generar el efecto contrario. »",
+      "retours": [
+       "",
+       "Non : le texte dit que l'accès à l'information est sans précédent.",
+       "Non : au contraire, tout passe par l'écran.",
+       "Non : il parle de vérification insuffisante, pas de fausseté systématique."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué efecto tienen los algoritmos según el texto?",
+      "choix": [
+       "Muestran puntos de vista variados",
+       "Nos muestran sobre todo lo que ya pensamos",
+       "Eliminan los titulares sensacionalistas",
+       "Verifican las noticias"
+      ],
+      "bonne": 1,
+      "explication": "Ils « tienden a mostrarnos lo que ya pensamos, de modo que rara vez nos encontramos con puntos de vista distintos ».",
+      "retours": [
+       "Non : c'est l'inverse.",
+       "",
+       "Non : les titres alarmistes sont une stratégie commerciale distincte.",
+       "Non : la vérification n'est pas leur rôle."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué reclaman quienes piensan que la responsabilidad no debe recaer solo en el ciudadano?",
+      "choix": [
+       "Que se prohíban las redes sociales",
+       "Más transparencia de las plataformas y menos presión por publicar primero",
+       "Que los ciudadanos dejen de leer noticias",
+       "Que los jóvenes paguen por informarse"
+      ],
+      "bonne": 1,
+      "explication": "Ils demandent des plateformes plus transparentes et que les médias réduisent « la presión por publicar primero en lugar de publicar mejor ».",
+      "retours": [
+       "Non : aucune interdiction n'est demandée.",
+       "",
+       "Non : ce n'est pas ce qu'ils disent.",
+       "Non : le paiement n'est pas évoqué."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Las rectificaciones suelen leerse tanto como las noticias iniciales.",
+      "vrai": false,
+      "justification": "En primer lugar, la velocidad: las noticias se publican antes de ser verificadas, y las rectificaciones, cuando llegan, apenas se leen.",
+      "explication": "Le texte dit que les rectifications « apenas se leen ».",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "La «dieta informativa» consiste en elegir pocas fuentes fiables.",
+      "vrai": true,
+      "justification": "Ante este panorama, algunos defienden la «dieta informativa»: elegir unas pocas fuentes fiables, consultarlas a horas fijas y desconfiar de lo que provoca una reacción emocional inmediata.",
+      "explication": "C'est la définition donnée : peu de sources, à heures fixes, avec méfiance.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "recaer",
+      "q": "En «la responsabilidad no puede recaer solo en el ciudadano», ¿qué significa «recaer»?",
+      "choix": [
+       "Disparaître",
+       "Retomber sur, incomber à",
+       "Augmenter",
+       "Être partagé"
+      ],
+      "bonne": 1,
+      "explication": "« Recaer en » signifie retomber sur quelqu'un : la responsabilité lui incombe.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué distinción establece el autor en el último párrafo?",
+      "choix": [
+       "Entre televisión y radio",
+       "Entre conocer las novedades y comprender los acontecimientos",
+       "Entre jóvenes y adultos",
+       "Entre noticias locales e internacionales"
+      ],
+      "bonne": 1,
+      "explication": "« Conocer cada novedad no es lo mismo que comprender un acontecimiento. »",
+      "retours": [
+       "Non : ces médias ne sont pas cités.",
+       "",
+       "Non : la génération n'est pas l'opposition centrale.",
+       "Non : le texte ne les oppose pas."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las ideas del texto.",
+      "elements": [
+       "Se constata la paradoja de la abundancia",
+       "Se enumeran las razones del problema",
+       "Se presentan dos tipos de soluciones",
+       "Se reflexiona sobre qué significa estar informado"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-5",
+    "titre": "Votar desde el sofá",
+    "axe": "Citoyenneté et mondes virtuels",
+    "texte": [
+     "La posibilidad de votar desde el móvil seduce a muchos jóvenes. En un país donde la abstención es especialmente alta entre los menores de treinta años, no es extraño que algunos partidos propongan el voto electrónico como remedio. Se supone que, si participar costara apenas unos segundos, más gente lo haría. Los defensores de la idea hablan de modernizar la democracia y de adaptarla a los hábitos de una generación que lo hace casi todo desde una pantalla.",
+     "El argumento tiene, sin embargo, varios puntos débiles. Para empezar, no está demostrado que la dificultad práctica sea la causa principal de la abstención. Muchos jóvenes no votan porque desconfían de la política o porque no se sienten representados, y esos obstáculos no desaparecen por el simple hecho de ofrecer una aplicación. Facilitar el voto no es lo mismo que motivarlo.",
+     "Conviene recordar, además, que el acto de votar tiene un valor simbólico. Acudir a un colegio electoral, hacer cola junto a los vecinos y depositar la papeleta en la urna es una experiencia compartida que recuerda que la democracia es una tarea colectiva. Algunos sostienen que ese ritual es anticuado; otros, que contribuye a que las elecciones se perciban como algo serio y no como un trámite más.",
+     "Además, existen riesgos técnicos y democráticos. El voto debe ser secreto, libre y verificable, tres condiciones difíciles de garantizar a distancia. Si alguien vota desde casa, ¿cómo asegurar que nadie lo presiona? Y si un ataque informático alterara los resultados, ¿cómo recuperar la confianza de los ciudadanos? Los especialistas en seguridad advierten de que, en materia electoral, un solo fallo puede tener consecuencias gravísimas.",
+     "Esto no significa que internet no tenga nada que aportar a la vida cívica. Las consultas ciudadanas sobre presupuestos municipales, las plataformas para proponer leyes o los debates en línea con los representantes pueden fortalecer la participación sin comprometer la integridad de una elección. La clave consiste en distinguir las herramientas de deliberación de las de decisión: las primeras pueden ser digitales; las segundas exigen un cuidado extremo. En democracia, la rapidez no debería ser nunca un valor superior a la fiabilidad."
+    ],
+    "glossaire": [
+     {
+      "mot": "abstención",
+      "sens": "abstention"
+     },
+     {
+      "mot": "desconfiar",
+      "sens": "se méfier"
+     },
+     {
+      "mot": "a distancia",
+      "sens": "à distance"
+     },
+     {
+      "mot": "presupuestos",
+      "sens": "budgets"
+     },
+     {
+      "mot": "fiabilidad",
+      "sens": "fiabilité"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cuál es el argumento de quienes defienden el voto electrónico?",
+      "choix": [
+       "Que costaría menos dinero",
+       "Que si votar fuera más rápido, participaría más gente",
+       "Que los resultados serían más justos",
+       "Que los partidos tendrían más afiliados"
+      ],
+      "bonne": 1,
+      "explication": "« Se supone que, si participar costara apenas unos segundos, más gente lo haría. »",
+      "retours": [
+       "Non : le coût de l'organisation n'est pas évoqué.",
+       "",
+       "Non : l'équité des résultats n'est pas l'argument cité.",
+       "Non : les adhérents ne sont pas mentionnés."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "Según el autor, ¿por qué no votan muchos jóvenes?",
+      "choix": [
+       "Porque no saben usar la tecnología",
+       "Porque desconfían de la política o no se sienten representados",
+       "Porque votar es muy caro",
+       "Porque no conocen la fecha de las elecciones"
+      ],
+      "bonne": 1,
+      "explication": "« Muchos jóvenes no votan porque desconfían de la política o porque no se sienten representados. »",
+      "retours": [
+       "Non : le texte ne parle pas d'incompétence numérique.",
+       "",
+       "Non : voter n'a pas de coût.",
+       "Non : l'information sur la date n'est pas mentionnée."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué diferencia propone el autor al final?",
+      "choix": [
+       "Entre partidos grandes y pequeños",
+       "Entre herramientas de deliberación y herramientas de decisión",
+       "Entre jóvenes y mayores",
+       "Entre votos válidos y nulos"
+      ],
+      "bonne": 1,
+      "explication": "« Distinguir las herramientas de deliberación de las de decisión. »",
+      "retours": [
+       "Non : cette distinction n'apparaît pas.",
+       "",
+       "Non : l'âge n'est pas la distinction proposée.",
+       "Non : les bulletins nuls ne sont pas évoqués."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Según el texto, facilitar el voto garantiza motivarlo.",
+      "vrai": false,
+      "justification": "Facilitar el voto no es lo mismo que motivarlo.",
+      "explication": "L'auteur sépare la facilité pratique de la motivation.",
+      "niveau": 1
+     },
+     {
+      "type": "vf",
+      "affirmation": "Los especialistas advierten de que un solo fallo electoral puede ser muy grave.",
+      "vrai": true,
+      "justification": "Los especialistas en seguridad advierten de que, en materia electoral, un solo fallo puede tener consecuencias gravísimas.",
+      "explication": "C'est un argument sur les risques techniques du vote à distance.",
+      "niveau": 2
+     },
+     {
+      "type": "vocab",
+      "mot": "desconfían",
+      "q": "En «desconfían de la política», ¿qué significa «desconfían»?",
+      "choix": [
+       "Ils s'intéressent",
+       "Ils se méfient",
+       "Ils participent",
+       "Ils se souviennent"
+      ],
+      "bonne": 1,
+      "explication": "« Desconfiar de » veut dire se méfier de.",
+      "niveau": 2
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué piensa el autor de internet en la vida cívica?",
+      "choix": [
+       "Que debe prohibirse",
+       "Que puede ayudar a participar, pero no sustituir sin cuidado a la votación",
+       "Que es la solución definitiva",
+       "Que no sirve para nada"
+      ],
+      "bonne": 1,
+      "explication": "Il admet que les consultations et débats en ligne « pueden fortalecer la participación », mais exige « un cuidado extremo » pour les décisions.",
+      "retours": [
+       "Non : il en reconnaît l'utilité.",
+       "",
+       "Non : il invite à la prudence.",
+       "Non : il lui reconnaît un rôle réel."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del texto.",
+      "elements": [
+       "Se presenta la propuesta del voto electrónico",
+       "Se cuestiona que sea la solución a la abstención",
+       "Se señalan los riesgos técnicos y democráticos",
+       "Se proponen usos digitales alternativos"
+      ],
+      "niveau": 2
+     }
+    ]
+   },
+   {
+    "id": "es-b2-6",
+    "titre": "¿Más españoles o más europeos?",
+    "axe": "De la République à l'Europe",
+    "texte": [
+     "Hace poco, en una conversación con compañeros de clase, alguien preguntó: «¿Te sientes más español o más europeo?». La respuesta, para mi sorpresa, no fue unánime. Algunos dijeron que, ante todo, pertenecían a su ciudad; otros, que la nacionalidad era un simple papel; y una compañera confesó que jamás se lo había planteado.",
+     "Esta diversidad de respuestas refleja una realidad compleja. Mi generación ha crecido con el euro en el bolsillo, con la libre circulación por casi todo el continente y con programas de intercambio que permiten estudiar en otro país. Para nosotros, esas ventajas parecen normales, hasta el punto de que a veces olvidamos que son recientes. Nuestros abuelos, que conocieron fronteras con aduanas y largas esperas, las perciben como un logro extraordinario.",
+     "Además, las lenguas ocupan un lugar especial en esta identidad. Quien ha vivido en otro país descubre que su manera de hablar, de comer o de saludar, que consideraba universal, es una costumbre más entre muchas. Esa sorpresa, lejos de debilitar el sentimiento de pertenencia, suele hacerlo más consciente: uno aprende lo que es suyo precisamente al compararlo con lo que es de otros.",
+     "No obstante, la Unión Europea también suscita críticas. Muchos ciudadanos consideran que sus instituciones son lejanas, burocráticas y poco transparentes; otros se sienten perjudicados por decisiones económicas que ellos no han votado. En algunos países, estas frustraciones han alimentado movimientos que exigen recuperar la soberanía nacional. Sería un error ignorarlos: el desencanto es un síntoma que conviene escuchar, no un capricho que se pueda descartar.",
+     "Personalmente, creo que no hay contradicción entre sentirse de un lugar concreto y formar parte de un proyecto común. Se puede ser de un pueblo, de una región, de un país y de Europa a la vez, igual que se puede hablar varias lenguas sin renunciar a la propia. Lo que resulta imprescindible es que la construcción europea no sea una promesa abstracta, sino una experiencia que los jóvenes puedan vivir y en la que los ciudadanos puedan influir. De lo contrario, corremos el riesgo de que las ventajas se consideren un derecho adquirido hasta el día en que desaparezcan."
+    ],
+    "glossaire": [
+     {
+      "mot": "unánime",
+      "sens": "unanime"
+     },
+     {
+      "mot": "aduana",
+      "sens": "douane"
+     },
+     {
+      "mot": "suscitar",
+      "sens": "susciter"
+     },
+     {
+      "mot": "soberanía",
+      "sens": "souveraineté"
+     },
+     {
+      "mot": "desencanto",
+      "sens": "désenchantement, désillusion"
+     }
+    ],
+    "questions": [
+     {
+      "type": "qcm",
+      "q": "¿Cómo respondieron los compañeros a la pregunta inicial?",
+      "choix": [
+       "Todos se sentían europeos",
+       "Todos se sentían españoles",
+       "Las respuestas fueron variadas",
+       "Nadie quiso responder"
+      ],
+      "bonne": 2,
+      "explication": "« La respuesta, para mi sorpresa, no fue unánime » : certains parlent de leur ville, d'autres d'un simple papier.",
+      "retours": [
+       "Non : la réponse n'a pas été unanime.",
+       "Non : même remarque.",
+       "",
+       "Non : plusieurs ont répondu, une seule n'y avait jamais pensé."
+      ],
+      "niveau": 1
+     },
+     {
+      "type": "qcm",
+      "q": "¿Cómo perciben los abuelos las ventajas europeas?",
+      "choix": [
+       "Como algo normal",
+       "Como un logro extraordinario",
+       "Como una amenaza",
+       "Como algo sin importancia"
+      ],
+      "bonne": 1,
+      "explication": "« Nuestros abuelos [...] las perciben como un logro extraordinario » car ils ont connu les douanes et les longues attentes.",
+      "retours": [
+       "Non : c'est la perception des jeunes.",
+       "",
+       "Non : le texte ne les décrit pas comme menacés.",
+       "Non : pour eux c'est une réussite."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "qcm",
+      "q": "¿Qué critican muchos ciudadanos de la Unión Europea?",
+      "choix": [
+       "Que sea demasiado pequeña",
+       "Que sus instituciones sean lejanas, burocráticas y poco transparentes",
+       "Que no tenga moneda común",
+       "Que no organice intercambios"
+      ],
+      "bonne": 1,
+      "explication": "« Muchos ciudadanos consideran que sus instituciones son lejanas, burocráticas y poco transparentes. »",
+      "retours": [
+       "Non : la taille n'est pas critiquée.",
+       "",
+       "Non : l'euro est cité comme un acquis.",
+       "Non : les échanges sont cités comme un avantage."
+      ],
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "El autor piensa que las críticas a la Unión Europea deben ignorarse.",
+      "vrai": false,
+      "justification": "Sería un error ignorarlos: el desencanto es un síntoma que conviene escuchar, no un capricho que se pueda descartar.",
+      "explication": "Pour l'auteur, ces critiques sont un signal à écouter, pas un caprice.",
+      "niveau": 2
+     },
+     {
+      "type": "vf",
+      "affirmation": "Para el autor, se puede pertenecer a un pueblo y a Europa a la vez.",
+      "vrai": true,
+      "justification": "Se puede ser de un pueblo, de una región, de un país y de Europa a la vez, igual que se puede hablar varias lenguas sin renunciar a la propia.",
+      "explication": "Pour lui, les appartenances locales et européenne ne s'excluent pas.",
+      "niveau": 1
+     },
+     {
+      "type": "vocab",
+      "mot": "desencanto",
+      "q": "En «el desencanto es un síntoma que conviene escuchar», ¿qué significa «desencanto»?",
+      "choix": [
+       "Enthousiasme",
+       "Désillusion",
+       "Surprise",
+       "Colère soudaine"
+      ],
+      "bonne": 1,
+      "explication": "« Desencanto » est l'état de celui qui a perdu ses illusions : le désenchantement.",
+      "niveau": 3
+     },
+     {
+      "type": "inference",
+      "q": "¿Qué riesgo señala el autor en la última frase?",
+      "choix": [
+       "Que los jóvenes no aprendan idiomas",
+       "Que se olvide el valor de las ventajas europeas hasta que se pierdan",
+       "Que Europa cambie de moneda",
+       "Que los abuelos se enfaden"
+      ],
+      "bonne": 1,
+      "explication": "Il craint que les avantages soient vus comme « un derecho adquirido hasta el día en que desaparezcan ».",
+      "retours": [
+       "Non : les langues sont citées positivement.",
+       "",
+       "Non : l'euro est présenté comme acquis.",
+       "Non : ce n'est pas le sujet."
+      ],
+      "niveau": 3
+     },
+     {
+      "type": "ordre",
+      "q": "Ordena las partes del texto.",
+      "elements": [
+       "Se plantea una pregunta en clase",
+       "Se describen las ventajas de la generación actual",
+       "Se exponen las críticas a la Unión Europea",
+       "Se da la opinión personal del autor"
+      ],
+      "niveau": 1
+     }
+    ]
+   }
   ]
  }
 }
