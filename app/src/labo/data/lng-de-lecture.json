@@ -1671,6 +1671,898 @@
           }
         ]
       }
+    ],
+    "B2": [
+      {
+        "id": "de-b2-1",
+        "titre": "Homeoffice: Freiheit oder Falle?",
+        "axe": "Espace privé et espace public",
+        "texte": [
+          "Seit der Pandemie arbeiten viele Beschäftigte zumindest einen Teil der Woche zu Hause. Was zunächst als Notlösung galt, ist in zahlreichen Unternehmen zur Selbstverständlichkeit geworden. Für manche bedeutet das ein Stück Freiheit: kein Pendeln, mehr Zeit für die Familie, ein Arbeitsplatz nach eigenem Geschmack. Doch die Grenze zwischen Beruf und Privatleben, die früher durch die Haustür markiert wurde, verschwimmt zunehmend.",
+          "Eine Büroangestellte aus Leipzig beschreibt das so: „Wenn mein Laptop auf dem Küchentisch steht, bin ich eigentlich nie ganz fertig. Abends werfe ich noch schnell einen Blick auf die Mails, und schon ist die Stunde Freizeit weg.“ Arbeitspsychologen sprechen in solchen Fällen von „Entgrenzung“. Wer ständig erreichbar ist, könne sich kaum erholen, selbst wenn er formal nur acht Stunden arbeite.",
+          "Hinzu kommen praktische Fragen, die selten laut gestellt werden: Wer bezahlt den Schreibtisch, den Stuhl, die Heizung und die Internetverbindung? In manchen Ländern müssen Firmen ihren Beschäftigten einen Zuschuss zahlen, in anderen gibt es dazu keine klare Regel. Gewerkschaften fordern deshalb seit Jahren ein Recht auf Nichterreichbarkeit, das dem Einzelnen erlauben soll, nach Feierabend abzuschalten.",
+          "Arbeitgeber sehen die Lage naturgemäß anders. Viele betonen, dass Beschäftigte zu Hause konzentrierter arbeiteten und dass sich Büroflächen einsparen ließen. Allerdings räumen einige Personalchefs ein, dass die spontane Zusammenarbeit leide. Ein Gespräch am Kaffeeautomaten lasse sich durch keine Videokonferenz ersetzen, und gerade neue Kolleginnen und Kollegen fühlten sich oft isoliert.",
+          "Auch die Wohnsituation spielt eine Rolle. Wer in einer geräumigen Wohnung mit eigenem Arbeitszimmer lebt, hat gut reden; wer sich dagegen ein Zimmer mit Geschwistern oder Mitbewohnern teilt, kann kaum ungestört telefonieren. Das Homeoffice verstärkt damit bestehende Ungleichheiten, statt sie auszugleichen.",
+          "Immer mehr Betriebe versuchen deshalb, klare Regeln zu vereinbaren: feste Zeiten, in denen niemand Nachrichten beantworten muss, und Präsenztage, an denen das Team zusammenkommt. Entscheidend sei, so ein Soziologe, dass der private Raum nicht stillschweigend zum öffentlichen Arbeitsraum werde. Die Frage laute nicht, ob man von zu Hause arbeiten solle, sondern unter welchen Bedingungen es allen nützt."
+        ],
+        "glossaire": [
+          {
+            "mot": "das Pendeln",
+            "sens": "les trajets domicile-travail"
+          },
+          {
+            "mot": "die Entgrenzung",
+            "sens": "la disparition des limites"
+          },
+          {
+            "mot": "einräumen",
+            "sens": "admettre"
+          },
+          {
+            "mot": "ausgleichen",
+            "sens": "compenser, atténuer"
+          },
+          {
+            "mot": "stillschweigend",
+            "sens": "tacitement"
+          }
+        ],
+        "questions": [
+          {
+            "type": "qcm",
+            "q": "Was ist die Hauptaussage des Textes?",
+            "choix": [
+              "Homeoffice bringt Vorteile, verwischt aber die Grenze zwischen Arbeit und Privatleben.",
+              "Homeoffice ist für alle Beschäftigten die beste Lösung.",
+              "Büros werden bald verschwinden.",
+              "Videokonferenzen sind besser als Gespräche vor Ort."
+            ],
+            "bonne": 0,
+            "explication": "Le texte oppose la liberté gagnée à la frontière qui « verschwimmt » entre travail et vie privée.",
+            "retours": [
+              "",
+              "Le texte nuance fortement : inégalités, isolement, entgrenzung.",
+              "Il n'est pas question de la disparition des bureaux.",
+              "Au contraire : un échange à la machine à café ne se remplace pas."
+            ],
+            "niveau": 1
+          },
+          {
+            "type": "vf",
+            "affirmation": "Die Haustür markierte früher die Grenze zwischen Beruf und Privatleben.",
+            "vrai": true,
+            "justification": "die früher durch die Haustür markiert wurde",
+            "explication": "Le premier paragraphe évoque cette frontière devenue floue.",
+            "niveau": 1
+          },
+          {
+            "type": "qcm",
+            "q": "Was bedeutet „Entgrenzung“ für die Beschäftigten?",
+            "choix": [
+              "Sie arbeiten ständig und erholen sich kaum.",
+              "Sie dürfen ins Ausland reisen.",
+              "Sie bekommen mehr Urlaub.",
+              "Sie wechseln den Arbeitgeber."
+            ],
+            "bonne": 0,
+            "explication": "Selon les psychologues, qui est toujours joignable ne peut guère récupérer : le travail déborde.",
+            "retours": [
+              "",
+              "Le mot ne concerne pas les frontières géographiques.",
+              "Le texte ne mentionne pas de congés.",
+              "Aucun changement d'employeur n'est évoqué."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "vocab",
+            "mot": "einsparen",
+            "q": "Was bedeutet „einsparen“ im Text?",
+            "choix": [
+              "économiser",
+              "agrandir",
+              "louer",
+              "construire"
+            ],
+            "bonne": 0,
+            "explication": "Les employeurs disent que « Büroflächen einsparen » : on peut économiser des surfaces de bureau.",
+            "niveau": 2
+          },
+          {
+            "type": "qcm",
+            "q": "Welchen Nachteil nennen manche Personalchefs?",
+            "choix": [
+              "Die spontane Zusammenarbeit leidet.",
+              "Die Gehälter steigen.",
+              "Die Mitarbeiter sind zu konzentriert.",
+              "Die Büros werden zu groß."
+            ],
+            "bonne": 0,
+            "explication": "« die spontane Zusammenarbeit leide » : on y perd les échanges spontanés.",
+            "retours": [
+              "",
+              "Les salaires ne sont pas évoqués.",
+              "La concentration est présentée comme un avantage.",
+              "Au contraire, on économise des surfaces."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "vf",
+            "affirmation": "Alle Beschäftigten haben zu Hause die gleichen Arbeitsbedingungen.",
+            "vrai": false,
+            "justification": "Das Homeoffice verstärkt damit bestehende Ungleichheiten, statt sie auszugleichen.",
+            "explication": "Le texte souligne que le logement crée des inégalités.",
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Wie ist der Satz „Wer in einer geräumigen Wohnung lebt, hat gut reden“ gemeint?",
+            "choix": [
+              "Wer viel Platz hat, kann die Probleme der anderen kaum nachvollziehen.",
+              "Wer viel Platz hat, redet zu viel.",
+              "Wer allein wohnt, muss mehr sprechen.",
+              "Große Wohnungen sind laut."
+            ],
+            "bonne": 0,
+            "explication": "L'expression signifie qu'il est facile de parler quand on ne subit pas les difficultés des autres.",
+            "niveau": 3
+          },
+          {
+            "type": "inference",
+            "q": "Welche Lösung schlägt der Text am Ende vor?",
+            "choix": [
+              "Klare Regeln wie feste Ruhezeiten und gemeinsame Präsenztage",
+              "Ein Verbot des Homeoffice",
+              "Mehr Videokonferenzen",
+              "Längere Arbeitstage"
+            ],
+            "bonne": 0,
+            "explication": "« feste Zeiten, in denen niemand Nachrichten beantworten muss, und Präsenztage ».",
+            "niveau": 2
+          }
+        ]
+      },
+      {
+        "id": "de-b2-2",
+        "titre": "Wem gehört das Erinnern?",
+        "axe": "Territoire et mémoire",
+        "texte": [
+          "In vielen deutschen Städten findet man auf den Gehwegen kleine, in den Boden eingelassene Messingtafeln. Sie erinnern an Menschen, die an dieser Stelle gewohnt haben, bevor sie während der nationalsozialistischen Diktatur verfolgt wurden. Wer achtlos darüber geht, übersieht sie leicht. Wer aber stehen bleibt, muss den Kopf neigen, um die Namen zu lesen. Genau darin liegt der Gedanke dieses Projekts: Erinnerung soll nicht auf Denkmälern in sicherer Entfernung stattfinden, sondern mitten im Alltag.",
+          "Dass diese Form des Gedenkens nicht unumstritten ist, überrascht vielleicht. Einige Angehörige der Opfer empfinden es als schmerzhaft, dass Passanten buchstäblich auf den Namen treten. Andere Stimmen halten dagegen, gerade das Niederbeugen sei eine Geste des Respekts. Auch manche Hausbesitzer wehrten sich anfangs, weil sie fürchteten, die Tafel vor ihrer Tür könnte den Wert des Gebäudes mindern.",
+          "Hinzu kommt die Frage, wer überhaupt entscheiden darf, an wen erinnert wird. Die Initiative stammt von einem Künstler, der jede Tafel selbst herstellt; doch jede einzelne wird erst gesetzt, wenn Angehörige, Nachbarn oder ein Verein darum bitten. So entsteht eine Landkarte, die nie vollständig ist: In manchen Straßen liegen viele Tafeln nebeneinander, in anderen keine, weil niemand mehr da war, der hätte fragen können.",
+          "Interessant ist, wer sich heute um die Pflege der Tafeln kümmert. In einer mittelgroßen Stadt im Ruhrgebiet putzen Schulklassen regelmäßig die Messingplatten und recherchieren die Lebensgeschichten der Menschen dahinter. Eine Lehrerin berichtet, ihre Schüler seien erst skeptisch gewesen. „Sie dachten, das sei bloß ein Pflichtprogramm“, sagt sie. „Als sie jedoch ein Kinderfoto fanden, wurde aus einem Namen ein Mensch.“",
+          "Kritiker bemängeln trotzdem, dass die Erinnerungskultur mitunter zum Ritual erstarre. Man lege am Gedenktag einen Kranz nieder, halte eine Rede und kehre anschließend zur Tagesordnung zurück. Die Frage, wie man verhindern könne, dass das Gedenken zur bloßen Routine verkomme, beschäftigt Historiker seit Jahrzehnten.",
+          "Eine einfache Antwort gibt es nicht. Vielleicht hilft es, Erinnerung als Aufgabe jeder Generation zu begreifen und nicht als Besitz einer einzelnen. Was die Jüngeren dazu beitragen, wird anders aussehen als das, was ihre Großeltern taten. Entscheidend ist nicht die Form, sondern dass die Auseinandersetzung mit der Vergangenheit lebendig bleibt."
+        ],
+        "glossaire": [
+          {
+            "mot": "das Gedenken",
+            "sens": "la commémoration"
+          },
+          {
+            "mot": "verfolgen",
+            "sens": "persécuter"
+          },
+          {
+            "mot": "unumstritten",
+            "sens": "incontesté"
+          },
+          {
+            "mot": "der Angehörige",
+            "sens": "le proche, le parent"
+          },
+          {
+            "mot": "erstarren",
+            "sens": "se figer"
+          }
+        ],
+        "questions": [
+          {
+            "type": "qcm",
+            "q": "Worin besteht der Grundgedanke der Messingtafeln?",
+            "choix": [
+              "Erinnerung soll im Alltag der Stadt stattfinden.",
+              "Sie sollen Touristen anlocken.",
+              "Sie ersetzen Museen.",
+              "Sie zeigen, wo Geschäfte sind."
+            ],
+            "bonne": 0,
+            "explication": "« Erinnerung soll nicht auf Denkmälern in sicherer Entfernung stattfinden, sondern mitten im Alltag. »",
+            "retours": [
+              "",
+              "Ce n'est pas leur objectif.",
+              "Le texte ne parle pas de remplacer les musées.",
+              "Elles rappellent des personnes, pas des magasins."
+            ],
+            "niveau": 1
+          },
+          {
+            "type": "vf",
+            "affirmation": "Wer die Namen lesen will, muss sich zu den Tafeln hinunterbeugen.",
+            "vrai": true,
+            "justification": "Wer aber stehen bleibt, muss den Kopf neigen, um die Namen zu lesen.",
+            "explication": "Le geste de se pencher fait partie de l'idée du projet.",
+            "niveau": 1
+          },
+          {
+            "type": "qcm",
+            "q": "Warum empfinden manche Angehörige die Tafeln als problematisch?",
+            "choix": [
+              "Passanten treten buchstäblich auf die Namen.",
+              "Die Tafeln sind zu teuer.",
+              "Sie sind schwer zu finden.",
+              "Sie sind zu groß."
+            ],
+            "bonne": 0,
+            "explication": "« Passanten buchstäblich auf den Namen treten ».",
+            "retours": [
+              "",
+              "Le coût n'est pas évoqué.",
+              "Au contraire, on les remarque parfois à peine, mais ce n'est pas leur critique.",
+              "Elles sont petites."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "qcm",
+            "q": "Was beobachtet die Lehrerin bei ihren Schülern?",
+            "choix": [
+              "Aus einem Namen wird für sie ein Mensch.",
+              "Sie verlieren schnell das Interesse.",
+              "Sie lehnen das Projekt ab.",
+              "Sie möchten lieber Reden halten."
+            ],
+            "bonne": 0,
+            "explication": "« Als sie jedoch ein Kinderfoto fanden, wurde aus einem Namen ein Mensch. »",
+            "retours": [
+              "",
+              "Au contraire, ils étaient d'abord sceptiques puis touchés.",
+              "Ils n'ont pas refusé le projet.",
+              "Les discours sont critiqués dans le texte."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "vocab",
+            "mot": "bemängeln",
+            "q": "Was bedeutet „bemängeln“ im Text?",
+            "choix": [
+              "critiquer",
+              "louer",
+              "ignorer",
+              "décider"
+            ],
+            "bonne": 0,
+            "explication": "« Kritiker bemängeln » : les critiques reprochent quelque chose.",
+            "niveau": 3
+          },
+          {
+            "type": "qcm",
+            "q": "Worauf zielt die Kritik am „Ritual“?",
+            "choix": [
+              "Gedenken wird zur bloßen Routine.",
+              "Es gibt zu wenige Gedenktage.",
+              "Die Reden sind zu lang.",
+              "Es fehlen Kränze."
+            ],
+            "bonne": 0,
+            "explication": "« das Gedenken zur bloßen Routine verkomme »",
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Was schlägt der Text zuletzt vor?",
+            "choix": [
+              "Jede Generation soll die Erinnerung auf ihre Weise lebendig halten.",
+              "Die Tafeln sollen entfernt werden.",
+              "Nur Historiker dürfen erinnern.",
+              "Man soll die Vergangenheit vergessen."
+            ],
+            "bonne": 0,
+            "explication": "« Erinnerung als Aufgabe jeder Generation » ; « Die Auseinandersetzung ... lebendig bleibt ».",
+            "niveau": 3
+          },
+          {
+            "type": "ordre",
+            "q": "Bringe die Gedanken des Textes in die richtige Reihenfolge.",
+            "elements": [
+              "Man beschreibt die Messingtafeln im Gehweg.",
+              "Man nennt Kritik von Angehörigen und Hausbesitzern.",
+              "Man berichtet von Schulklassen, die Tafeln pflegen.",
+              "Man fragt, wie Gedenken lebendig bleibt."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "de-b2-3",
+        "titre": "Wie echt ist echt?",
+        "axe": "Fictions et réalités",
+        "texte": [
+          "Noch vor wenigen Jahren erkannte man gefälschte Bilder an ihren Fehlern: ein sechster Finger, ein unscharfer Hintergrund, ein Schatten, der in die falsche Richtung fiel. Heute genügt es, einem Programm eine kurze Beschreibung zu geben, und binnen Sekunden entsteht ein Foto, das sich von einer Aufnahme kaum unterscheiden lässt. Die Technik ist erstaunlich; sie wirft aber eine unbequeme Frage auf: Woran sollen wir künftig glauben?",
+          "Besonders heikel wird es, wenn solche Bilder Nachrichten begleiten. Ein angeblich aufgenommener Politiker, der etwas Skandalöses sagt, kann binnen Stunden Millionen Menschen erreichen, bevor jemand die Fälschung entlarvt. Selbst wenn die Redaktionen später richtigstellen, bleibt oft ein Rest von Misstrauen zurück. Medienforscher nennen das den „Lügner-Dividenden-Effekt“: Wer mit echten Beweisen konfrontiert wird, kann sie einfach als Fälschung bezeichnen.",
+          "Auch die Nachrichtenmedien stehen vor einem Dilemma. Berichten sie über eine Fälschung, verbreiten sie das Bild unfreiwillig weiter; schweigen sie, überlassen sie das Feld denen, die es ausnutzen. Einige Redaktionen haben deshalb eigene Prüfteams eingerichtet, die Bilder zurückverfolgen und ihre Herkunft veröffentlichen. Das kostet Zeit und Geld, doch ohne diese Arbeit ginge das Vertrauen in die Berichterstattung schneller verloren, als man es zurückgewinnen könnte.",
+          "Fiktion ist damit nicht grundsätzlich verdächtig. Romane, Filme und Computerspiele erfinden seit jeher Welten, ohne dass jemand getäuscht würde, denn alle Beteiligten wissen, dass es sich um Erfindungen handelt. Problematisch wird es erst, wenn die Grenze verwischt wird, wenn also etwas als Wirklichkeit auftritt, was keine ist.",
+          "Was lässt sich dagegen tun? Technische Lösungen wie digitale Wasserzeichen helfen nur begrenzt, da sie sich entfernen lassen. Wichtiger scheint eine Haltung, die man in der Schule einüben könnte: Quellen prüfen, mehrere Berichte vergleichen und auch bei überzeugenden Bildern zunächst abwarten. Manche Lehrer lassen ihre Klassen deshalb gezielt Fälschungen herstellen, um die Mechanismen zu verstehen.",
+          "Das klingt nach Mehraufwand, und das ist es auch. Dennoch gilt: Eine Gesellschaft, die nicht mehr unterscheiden kann, was geschehen ist und was nur gezeigt wird, verliert die gemeinsame Grundlage für Debatten. Der Wert eines Bildes liegt dann nicht mehr in dem, was es zeigt, sondern darin, wem man zutraut, es veröffentlicht zu haben."
+        ],
+        "glossaire": [
+          {
+            "mot": "gefälscht",
+            "sens": "falsifié"
+          },
+          {
+            "mot": "heikel",
+            "sens": "délicat"
+          },
+          {
+            "mot": "entlarven",
+            "sens": "démasquer"
+          },
+          {
+            "mot": "das Wasserzeichen",
+            "sens": "le filigrane"
+          },
+          {
+            "mot": "verwischen",
+            "sens": "brouiller"
+          }
+        ],
+        "questions": [
+          {
+            "type": "qcm",
+            "q": "Wie erkannte man früher gefälschte Bilder?",
+            "choix": [
+              "An sichtbaren Fehlern",
+              "An einem Stempel",
+              "An der Dateigröße",
+              "An dem Namen des Absenders"
+            ],
+            "bonne": 0,
+            "explication": "« an ihren Fehlern: ein sechster Finger, ein unscharfer Hintergrund ... »",
+            "niveau": 1
+          },
+          {
+            "type": "vf",
+            "affirmation": "Heute braucht man viel Zeit, um ein täuschend echtes Bild zu erzeugen.",
+            "vrai": false,
+            "justification": "binnen Sekunden entsteht ein Foto",
+            "explication": "Le texte dit que quelques secondes suffisent.",
+            "niveau": 1
+          },
+          {
+            "type": "qcm",
+            "q": "Was ist der „Lügner-Dividenden-Effekt“?",
+            "choix": [
+              "Man kann echte Beweise als Fälschung abtun.",
+              "Lügner bekommen Geld.",
+              "Fälschungen sind immer sofort sichtbar.",
+              "Politiker sagen mehr die Wahrheit."
+            ],
+            "bonne": 0,
+            "explication": "« Wer mit echten Beweisen konfrontiert wird, kann sie einfach als Fälschung bezeichnen. »",
+            "retours": [
+              "",
+              "Dividende est employé au sens figuré : un avantage pour le menteur.",
+              "Le texte dit le contraire.",
+              "Rien n'est dit sur cela."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "vf",
+            "affirmation": "Der Text hält jede Form von Fiktion für gefährlich.",
+            "vrai": false,
+            "justification": "Fiktion ist damit nicht grundsätzlich verdächtig.",
+            "explication": "Le troisième paragraphe défend la fiction tant que chacun sait que c'est inventé.",
+            "niveau": 2
+          },
+          {
+            "type": "vocab",
+            "mot": "verwischt",
+            "q": "Was bedeutet „verwischt“ im Text?",
+            "choix": [
+              "est brouillée",
+              "est tracée",
+              "est protégée",
+              "est mesurée"
+            ],
+            "bonne": 0,
+            "explication": "« wenn die Grenze verwischt wird » : quand la frontière entre fiction et réalité devient floue.",
+            "niveau": 3
+          },
+          {
+            "type": "qcm",
+            "q": "Welche Haltung empfiehlt der Text?",
+            "choix": [
+              "Quellen prüfen und Berichte vergleichen",
+              "Alle Bilder löschen",
+              "Nur noch Fernsehen schauen",
+              "Keine Nachrichten mehr lesen"
+            ],
+            "bonne": 0,
+            "explication": "« Quellen prüfen, mehrere Berichte vergleichen und auch bei überzeugenden Bildern zunächst abwarten. »",
+            "retours": [
+              "",
+              "Le texte ne demande pas de tout supprimer.",
+              "Le texte ne parle pas de télévision.",
+              "Il recommande de vérifier, pas de s'abstenir."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Was meint der letzte Satz?",
+            "choix": [
+              "Wichtig wird, wem man als Quelle vertraut.",
+              "Bilder sind wertlos.",
+              "Man soll nur Fotos von Freunden glauben.",
+              "Kunst ist verboten."
+            ],
+            "bonne": 0,
+            "explication": "Quand l'image seule ne prouve plus rien, le critère devient la confiance dans ceux qui la publient.",
+            "niveau": 3
+          },
+          {
+            "type": "inference",
+            "q": "Warum lassen manche Lehrer Schüler Fälschungen herstellen?",
+            "choix": [
+              "Damit sie die Mechanismen verstehen",
+              "Damit sie Geld verdienen",
+              "Damit sie täuschen lernen",
+              "Damit sie Bilder verbieten"
+            ],
+            "bonne": 0,
+            "explication": "« um die Mechanismen zu verstehen ».",
+            "niveau": 2
+          }
+        ]
+      },
+      {
+        "id": "de-b2-4",
+        "titre": "Das Ende der Wartezeit",
+        "axe": "Enjeux et formes de la communication",
+        "texte": [
+          "Wer in den neunziger Jahren eine Nachricht verschicken wollte, musste warten. Auf den Brief folgte Tage später die Antwort; wer telefonierte, hoffte, dass jemand abhob. Heute dagegen erwarten wir, dass eine Frage innerhalb von Minuten beantwortet wird. Messenger-Dienste zeigen sogar an, ob die Nachricht gelesen wurde. Wer nicht reagiert, steht schnell im Verdacht, schlechte Laune zu haben oder sich bewusst zu entziehen. Aus einer Höflichkeit, die früher Geduld bedeutete, ist so beinahe eine Pflicht zur Schnelligkeit geworden.",
+          "Diese ständige Erreichbarkeit hat zwei Gesichter. Einerseits ermöglicht sie, Missverständnisse rasch zu klären und Gruppen mühelos zu koordinieren. Eine Schulklasse, die früher einen Aushang benötigte, organisiert den Ausflug heute in einer Viertelstunde. Andererseits entsteht ein stiller Druck: Man müsse jederzeit verfügbar sein, sonst gelte man als unhöflich.",
+          "Hinzu kommt der Vergleich mit anderen. In sozialen Netzwerken sehen Jugendliche, wie schnell Freunde antworten, wie viele Reaktionen ein Beitrag erhält und wer wann zuletzt online war. Das kann Nähe schaffen, es kann aber auch zu Eifersucht und Unsicherheit führen. Wer nicht zurückschreibt, muss damit rechnen, dass andere sich ihren eigenen Reim darauf machen.",
+          "Kommunikationswissenschaftler weisen zudem darauf hin, dass geschriebene Kurznachrichten leicht missverstanden werden. Es fehlen Tonfall, Mimik und Gesten, die im Gespräch Sicherheit geben. Ein knappes „Okay.“ kann Zustimmung bedeuten, aber auch Verärgerung. Deshalb greifen viele zu Emojis, die als Ersatz für die fehlende Körpersprache dienen. Ob dies das Problem löst oder bloß überdeckt, bleibt umstritten.",
+          "Einige Unternehmen haben auf diese Entwicklung reagiert, indem sie E-Mails am Wochenende zeitverzögert zustellen. Auch Schulen diskutieren, ob Lehrer außerhalb des Unterrichts Nachrichten von Schülern beantworten sollten. Eine Lehrerin sagt dazu: „Wenn ich sofort antworte, lernen die Jugendlichen, dass Dinge immer dringend sind. Das möchte ich nicht vermitteln.“",
+          "Vielleicht liegt die Lösung weniger in neuen Regeln als in einer veränderten Selbstverständlichkeit. Wer sich erlaubt, später zu antworten, gibt dem anderen zugleich die Erlaubnis dazu. Kommunikation gelingt nicht dann am besten, wenn sie am schnellsten ist, sondern wenn beide Seiten Zeit haben, wirklich zuzuhören."
+        ],
+        "glossaire": [
+          {
+            "mot": "die Erreichbarkeit",
+            "sens": "la joignabilité"
+          },
+          {
+            "mot": "sich entziehen",
+            "sens": "se dérober"
+          },
+          {
+            "mot": "der Aushang",
+            "sens": "l'affichage, l'avis"
+          },
+          {
+            "mot": "zeitverzögert",
+            "sens": "en différé"
+          },
+          {
+            "mot": "überdecken",
+            "sens": "masquer"
+          }
+        ],
+        "questions": [
+          {
+            "type": "qcm",
+            "q": "Was hat sich gegenüber den neunziger Jahren verändert?",
+            "choix": [
+              "Man erwartet schnelle Antworten.",
+              "Briefe kommen schneller an.",
+              "Man schreibt weniger.",
+              "Telefone sind verboten."
+            ],
+            "bonne": 0,
+            "explication": "« Heute erwarten wir, dass eine Frage innerhalb von Minuten beantwortet wird. »",
+            "retours": [
+              "",
+              "Ce sont les messageries qui sont rapides, pas le courrier.",
+              "Le texte suggère le contraire.",
+              "Rien de tel n'est dit."
+            ],
+            "niveau": 1
+          },
+          {
+            "type": "vf",
+            "affirmation": "Wer nicht sofort antwortet, kann als unhöflich gelten.",
+            "vrai": true,
+            "justification": "sonst gelte man als unhöflich",
+            "explication": "Le deuxième paragraphe décrit ce « stiller Druck ».",
+            "niveau": 2
+          },
+          {
+            "type": "qcm",
+            "q": "Welchen Vorteil nennt der Text?",
+            "choix": [
+              "Gruppen lassen sich leicht organisieren.",
+              "Man spart Papier.",
+              "Man braucht kein Handy.",
+              "Es gibt keine Missverständnisse."
+            ],
+            "bonne": 0,
+            "explication": "« Eine Schulklasse ... organisiert den Ausflug heute in einer Viertelstunde. »",
+            "niveau": 1
+          },
+          {
+            "type": "qcm",
+            "q": "Warum werden Kurznachrichten leicht missverstanden?",
+            "choix": [
+              "Es fehlen Tonfall, Mimik und Gesten.",
+              "Sie sind zu lang.",
+              "Sie werden nie gelesen.",
+              "Sie sind immer auf Englisch."
+            ],
+            "bonne": 0,
+            "explication": "« Es fehlen Tonfall, Mimik und Gesten ».",
+            "retours": [
+              "",
+              "Le texte parle de messages brefs.",
+              "Au contraire, on voit même s'ils sont lus.",
+              "Aucune langue n'est imposée."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "vocab",
+            "mot": "knappes",
+            "q": "Was bedeutet „knappes“ im Text?",
+            "choix": [
+              "très bref",
+              "très cher",
+              "très poli",
+              "très ancien"
+            ],
+            "bonne": 0,
+            "explication": "« Ein knappes „Okay.“ » : une réponse brève qui peut être comprise de deux façons.",
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Was will die Lehrerin mit ihrer Haltung erreichen?",
+            "choix": [
+              "Dass Jugendliche nicht lernen, alles sei sofort dringend",
+              "Dass Schüler nie fragen",
+              "Dass der Unterricht kürzer wird",
+              "Dass sie weniger arbeitet"
+            ],
+            "bonne": 0,
+            "explication": "« Wenn ich sofort antworte, lernen die Jugendlichen, dass Dinge immer dringend sind. »",
+            "retours": [
+              "",
+              "",
+              "",
+              "Son souci est pédagogique, pas personnel."
+            ],
+            "niveau": 3
+          },
+          {
+            "type": "vf",
+            "affirmation": "Der Text meint, dass Emojis das Problem der fehlenden Körpersprache sicher lösen.",
+            "vrai": false,
+            "justification": "Ob dies das Problem löst oder bloß überdeckt, bleibt umstritten.",
+            "explication": "L'auteur parle d'un débat sans conclusion.",
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Welche Schlussfolgerung zieht der Text?",
+            "choix": [
+              "Gute Kommunikation braucht auch Zeit zum Zuhören.",
+              "Schnelligkeit ist das Wichtigste.",
+              "Messenger sollten abgeschafft werden.",
+              "Nachrichten sind unwichtig."
+            ],
+            "bonne": 0,
+            "explication": "« wenn beide Seiten Zeit haben, wirklich zuzuhören ».",
+            "niveau": 2
+          }
+        ]
+      },
+      {
+        "id": "de-b2-5",
+        "titre": "Mitreden im Netz",
+        "axe": "Citoyenneté et mondes virtuels",
+        "texte": [
+          "Ob Wahlen, Klimaschutz oder Schulreform: Politische Debatten finden heute nicht mehr nur im Parlament oder in der Zeitung statt, sondern auch in Kommentarspalten und Videos. Für junge Menschen, die noch nicht wählen dürfen, ist das Netz oft der erste Ort, an dem sie ihre Meinung äußern können. Mehrere Bürgerinitiativen berichten, dass sich Jugendliche über Online-Petitionen erstmals aktiv in die Politik einmischen.",
+          "Doch die Möglichkeit, mitzureden, garantiert noch keine gute Diskussion. Studien zeigen, dass Algorithmen vor allem Beiträge hervorheben, die starke Reaktionen auslösen. Wer empört ist, klickt, kommentiert und teilt, und so überlagert der lauteste Ton häufig die sachlichen Stimmen. Eine Medienpädagogin vergleicht das mit einem Marktplatz, auf dem derjenige das meiste Gehör findet, der am lautesten schreit.",
+          "Dabei spielt auch die Größe der Öffentlichkeit eine Rolle. Ein Satz, der in der Pause unter Freunden fällt, ist am nächsten Tag vergessen; ein Kommentar im Netz bleibt sichtbar und lässt sich kopieren, durchsuchen und Jahre später wieder hervorholen. Viele Jugendliche unterschätzen das, und auch Erwachsene tun sich schwer damit, vor dem Schreiben an alle zu denken, die den Satz später lesen könnten.",
+          "Hinzu kommt, dass Anonymität enthemmen kann. Manche Nutzer beleidigen andere, wie sie es im persönlichen Gespräch niemals täten. Plattformen sind daher verpflichtet, offensichtlich rechtswidrige Inhalte zu entfernen. Ob sie das ausreichend tun, wird vielfach bezweifelt, und die Abgrenzung zwischen zulässiger Meinung und strafbarer Hetze ist selbst für Juristen nicht immer einfach.",
+          "Wie also verhält sich ein verantwortungsvoller Bürger im Netz? Einige Regeln scheinen unstrittig: Man sollte Behauptungen prüfen, bevor man sie weiterleitet, auch Menschen mit anderer Meinung respektieren und im Zweifel eine Nacht darüber schlafen, ehe man eine hitzige Antwort schreibt. Das Netz ist kein rechtsfreier Raum, und digitale Beiträge können reale Folgen haben.",
+          "Bemerkenswert ist, dass viele Jugendliche selbst Lösungen entwickeln. In einer Schule in Kiel moderieren Schülerinnen und Schüler das Diskussionsforum der Klasse. Sie löschen Beleidigungen, markieren falsche Behauptungen und laden zu respektvollen Debatten ein. Der Erfolg zeigt: Demokratische Kultur muss nicht von oben verordnet werden, sie lässt sich im Alltag einüben, auch im virtuellen."
+        ],
+        "glossaire": [
+          {
+            "mot": "die Bürgerinitiative",
+            "sens": "l'initiative citoyenne"
+          },
+          {
+            "mot": "hervorheben",
+            "sens": "mettre en avant"
+          },
+          {
+            "mot": "enthemmen",
+            "sens": "désinhiber"
+          },
+          {
+            "mot": "die Hetze",
+            "sens": "l'incitation à la haine"
+          },
+          {
+            "mot": "unstrittig",
+            "sens": "incontesté"
+          }
+        ],
+        "questions": [
+          {
+            "type": "qcm",
+            "q": "Warum ist das Netz für junge Menschen politisch wichtig?",
+            "choix": [
+              "Sie können dort ihre Meinung äußern, obwohl sie noch nicht wählen dürfen.",
+              "Sie dürfen dort wählen.",
+              "Es ersetzt die Schule.",
+              "Es ist immer kostenlos."
+            ],
+            "bonne": 0,
+            "explication": "« für junge Menschen, die noch nicht wählen dürfen, ist das Netz oft der erste Ort ... »",
+            "retours": [
+              "",
+              "Le texte ne parle pas de vote en ligne.",
+              "Rien de tel n'est dit.",
+              "Ce n'est pas l'argument de l'auteur."
+            ],
+            "niveau": 1
+          },
+          {
+            "type": "vf",
+            "affirmation": "Algorithmen heben vor allem sachliche Beiträge hervor.",
+            "vrai": false,
+            "justification": "Studien zeigen, dass Algorithmen vor allem Beiträge hervorheben, die starke Reaktionen auslösen.",
+            "explication": "Ce sont les contributions provoquant de fortes réactions qui sont mises en avant.",
+            "niveau": 2
+          },
+          {
+            "type": "qcm",
+            "q": "Was meint der Vergleich mit dem Marktplatz?",
+            "choix": [
+              "Wer am lautesten ist, wird am meisten gehört.",
+              "Es gibt dort nur Händler.",
+              "Man kann dort nur Dinge kaufen.",
+              "Der Markt ist leise."
+            ],
+            "bonne": 0,
+            "explication": "« derjenige das meiste Gehör findet, der am lautesten schreit ».",
+            "niveau": 2
+          },
+          {
+            "type": "vocab",
+            "mot": "enthemmen",
+            "q": "Was bedeutet „enthemmen“ im Text?",
+            "choix": [
+              "désinhiber",
+              "bloquer",
+              "protéger",
+              "informer"
+            ],
+            "bonne": 0,
+            "explication": "« Anonymität enthemmen kann » : on ose écrire ce qu'on ne dirait pas en face.",
+            "niveau": 3
+          },
+          {
+            "type": "vf",
+            "affirmation": "Plattformen müssen offensichtlich rechtswidrige Inhalte entfernen.",
+            "vrai": true,
+            "justification": "Plattformen sind daher verpflichtet, offensichtlich rechtswidrige Inhalte zu entfernen.",
+            "explication": "Le troisième paragraphe rappelle cette obligation.",
+            "niveau": 2
+          },
+          {
+            "type": "qcm",
+            "q": "Welchen Rat gibt der Text für hitzige Diskussionen?",
+            "choix": [
+              "Eine Nacht darüber schlafen",
+              "Sofort widersprechen",
+              "Das Konto löschen",
+              "Nur schreiben, wenn man wütend ist"
+            ],
+            "bonne": 0,
+            "explication": "« im Zweifel eine Nacht darüber schlafen, ehe man eine hitzige Antwort schreibt »",
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Was zeigt das Beispiel aus Kiel?",
+            "choix": [
+              "Demokratische Kultur kann man im Alltag einüben.",
+              "Foren sind überflüssig.",
+              "Lehrer sollen alles entscheiden.",
+              "Jugendliche mögen keine Debatten."
+            ],
+            "bonne": 0,
+            "explication": "« Demokratische Kultur ... lässt sich im Alltag einüben, auch im virtuellen. »",
+            "retours": [
+              "",
+              "Les élèves y modèrent justement leur forum.",
+              "Ce sont les élèves qui modèrent.",
+              "Ils organisent au contraire des débats respectueux."
+            ],
+            "niveau": 3
+          },
+          {
+            "type": "qcm",
+            "q": "Wie steht der Text zu den Online-Petitionen?",
+            "choix": [
+              "Er sieht sie als Einstieg in die Politik",
+              "Er verbietet sie",
+              "Er hält sie für sinnlos",
+              "Er sagt nichts dazu"
+            ],
+            "bonne": 0,
+            "explication": "« über Online-Petitionen erstmals aktiv in die Politik einmischen »",
+            "retours": [
+              "",
+              "",
+              "",
+              "Ils sont mentionnés dans le premier paragraphe."
+            ],
+            "niveau": 1
+          }
+        ]
+      },
+      {
+        "id": "de-b2-6",
+        "titre": "Eine Währung, viele Meinungen",
+        "axe": "De la République à l'Europe",
+        "texte": [
+          "Als der Euro im Jahr 2002 als Bargeld eingeführt wurde, standen die Menschen in vielen Ländern zum ersten Mal mit neuen Münzen und Scheinen an der Kasse. Manche trauerten der alten Währung nach, andere sahen darin ein Zeichen, dass Europa zusammenwächst. Zwei Jahrzehnte später ist der Euro für viele Alltag geworden, doch die Debatte über seinen Nutzen ist nicht verstummt.",
+          "Befürworter führen mehrere Vorteile an. Wer in einem anderen Euro-Land Urlaub macht, muss kein Geld wechseln. Unternehmen sparen Kosten, weil keine Wechselkursschwankungen mehr zu fürchten sind. Zudem lassen sich Preise in verschiedenen Ländern leichter vergleichen, was den Wettbewerb stärkt. Gerade für Betriebe, die ihre Waren in mehreren Ländern verkaufen, ist die gemeinsame Währung bequem.",
+          "Auch die Reisenden profitieren, wenngleich unterschiedlich. Für Grenzpendler, die in einem Land arbeiten und im anderen wohnen, fällt der Rechenaufwand weg, und Studierende, die ein Auslandssemester planen, können ihre Ausgaben besser kalkulieren. Dass dieser Komfort Geld wert ist, bestreiten die wenigsten, selbst wenn sie dem Euro insgesamt skeptisch gegenüberstehen.",
+          "Kritiker erinnern dagegen an die Schuldenkrise. Länder mit unterschiedlich starken Volkswirtschaften teilen sich eine Währung, können sie aber nicht nach eigenen Bedürfnissen anpassen. Als einzelne Staaten in Schwierigkeiten gerieten, mussten andere mit Krediten helfen, was zu heftigen Auseinandersetzungen führte. Manche Bürger fühlten sich damals überstimmt und fragten, wer eigentlich über ihre Zukunft entscheide.",
+          "Befragungen in der Europäischen Union zeigen heute ein überraschend klares Bild: In den meisten Euro-Ländern befürwortet eine deutliche Mehrheit die gemeinsame Währung, auch dort, wo die Krise besonders schmerzte. Das dürfte daran liegen, dass der Gedanke an eine Rückkehr zur alten Währung viele Menschen mit Unsicherheit verbindet. Niemand weiß, wie hoch die Kosten eines Ausstiegs wären.",
+          "Die Frage, wie stark Europa zusammenwachsen soll, ist damit nicht beantwortet. Für die einen genügt ein gemeinsamer Markt; die anderen wünschen sich auch eine gemeinsame Finanz- und Sozialpolitik. Bemerkenswert ist, dass diese Debatte öffentlich geführt wird. Dass Bürger streiten dürfen, ohne Konsequenzen zu fürchten, ist selbst ein Teil dessen, was die Europäische Union ausmacht."
+        ],
+        "glossaire": [
+          {
+            "mot": "der Befürworter",
+            "sens": "le partisan"
+          },
+          {
+            "mot": "der Wechselkurs",
+            "sens": "le taux de change"
+          },
+          {
+            "mot": "die Schuldenkrise",
+            "sens": "la crise de la dette"
+          },
+          {
+            "mot": "überstimmt",
+            "sens": "mis en minorité"
+          },
+          {
+            "mot": "der Ausstieg",
+            "sens": "la sortie"
+          }
+        ],
+        "questions": [
+          {
+            "type": "qcm",
+            "q": "Wann wurde der Euro als Bargeld eingeführt?",
+            "choix": [
+              "Im Jahr 2002",
+              "Im Jahr 1990",
+              "Im Jahr 2012",
+              "Im Jahr 2022"
+            ],
+            "bonne": 0,
+            "explication": "« als der Euro im Jahr 2002 als Bargeld eingeführt wurde »",
+            "niveau": 1
+          },
+          {
+            "type": "vf",
+            "affirmation": "Wer im Euro-Raum reist, muss kein Geld wechseln.",
+            "vrai": true,
+            "justification": "Wer in einem anderen Euro-Land Urlaub macht, muss kein Geld wechseln.",
+            "explication": "Argument des deuxième paragraphe.",
+            "niveau": 1
+          },
+          {
+            "type": "qcm",
+            "q": "Welches Argument führen Befürworter für Unternehmen an?",
+            "choix": [
+              "Es gibt keine Wechselkursschwankungen mehr.",
+              "Die Steuern sind niedriger.",
+              "Die Preise steigen.",
+              "Man braucht keine Verträge."
+            ],
+            "bonne": 0,
+            "explication": "« weil keine Wechselkursschwankungen mehr zu fürchten sind »",
+            "retours": [
+              "",
+              "Rien n'est dit sur les impôts.",
+              "Ce n'est pas un avantage.",
+              "Rien n'est dit sur les contrats."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "qcm",
+            "q": "Was kritisieren die Gegner des Euro?",
+            "choix": [
+              "Verschiedene Volkswirtschaften teilen sich eine Währung, die sich nicht anpassen lässt.",
+              "Der Euro ist zu bunt.",
+              "Die Münzen sind zu schwer.",
+              "Es gibt zu viele Banken."
+            ],
+            "bonne": 0,
+            "explication": "« Länder mit unterschiedlich starken Volkswirtschaften teilen sich eine Währung, können sie aber nicht nach eigenen Bedürfnissen anpassen. »",
+            "niveau": 2
+          },
+          {
+            "type": "vocab",
+            "mot": "verstummt",
+            "q": "Was bedeutet „verstummt“ im Text?",
+            "choix": [
+              "s'est tu",
+              "s'est amplifié",
+              "a commencé",
+              "a été approuvé"
+            ],
+            "bonne": 0,
+            "explication": "« die Debatte ... ist nicht verstummt » : le débat n'a pas cessé.",
+            "niveau": 3
+          },
+          {
+            "type": "qcm",
+            "q": "Warum befürworten heute viele die Gemeinschaftswährung?",
+            "choix": [
+              "Ein Ausstieg verbindet sie mit Unsicherheit.",
+              "Sie wurde gratis verteilt.",
+              "Die Krise war nur ein Gerücht.",
+              "Alle Länder haben die gleichen Preise."
+            ],
+            "bonne": 0,
+            "explication": "« der Gedanke an eine Rückkehr ... mit Unsicherheit »",
+            "retours": [
+              "",
+              "Le texte n'en parle pas.",
+              "La crise est présentée comme réelle et douloureuse.",
+              "Le texte parle de comparaison des prix, pas de prix identiques."
+            ],
+            "niveau": 2
+          },
+          {
+            "type": "vf",
+            "affirmation": "Der Text behauptet, die Debatte über Europa sei beendet.",
+            "vrai": false,
+            "justification": "Die Frage, wie stark Europa zusammenwachsen soll, ist damit nicht beantwortet.",
+            "explication": "La phrase d'ouverture du dernier paragraphe dit l'inverse.",
+            "niveau": 2
+          },
+          {
+            "type": "inference",
+            "q": "Was meint der Schlusssatz?",
+            "choix": [
+              "Dass man frei streiten darf, gehört zum Wesen der EU.",
+              "Man darf nicht streiten.",
+              "Die EU schafft Debatten ab.",
+              "Streit ist unnötig."
+            ],
+            "bonne": 0,
+            "explication": "« Dass Bürger streiten dürfen ... ist selbst ein Teil dessen, was die Europäische Union ausmacht. »",
+            "niveau": 3
+          }
+        ]
+      }
     ]
   }
 }
