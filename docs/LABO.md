@@ -501,3 +501,11 @@ Dans l'entrée du registre : ajouter `'epreuve'` à `modules` et `epreuves: () =
 ### 13.7 Valider
 
 `validerFichierEpreuves(donnees, { id, sections })` (`src/labo/epreuve/epreuve.js`) : ids uniques, types connus, champs obligatoires par type, courbes lisibles, barème de 20, explications, sections existantes, pas de tiret long ; pour un générateur, 30 tirages valides et différents. `tests/labo-epreuve-contenu.test.js` l'applique à tout Labo du registre qui déclare une épreuve. Modèle complet : `tests/fixtures/epreuve-test.js` (Labo de test `fixture-epreuve`, déclaré dans la page par `tests/parcours/epreuve-fixture.js`, jamais en production). Tests : `tests/labo-epreuve.test.js` (expressions, ensembles, tolérances, barème, points partiels, copies, stockage bloqué, progression), `tests/parcours/labo-epreuve.spec.js`.
+
+## 14. Langues : Labos d'exercices (en plus de la compréhension écrite)
+
+Chaque langue (en, es, de, it, ar) peut avoir autant de **Labos riches d'exercices** que voulu, à côté de `lng-<l>-lecture` : vocabulaire par thème, grammaire, conjugaison, faux amis, expressions, prépositions, connecteurs, traduction, etc. Ils s'affichent dans l'espace Labo sous la matière « Langues », groupés par langue (lecture d'abord).
+
+- Entrée dans `app/src/labo/registre/langues-<l>.js` : `export default [entreeLecture('<l>'), { id: 'lng-<l>-<sujet>', titre: 'Labo : …', emoji, resume, matiere: 'langues', langue: '<l>', theme: <thème de compréhension de la langue s'il existe, sinon l'omettre>, sections: [0], chapitre: '…', modules: [...], donnees: () => import('../data/lng-<l>-<sujet>.json') }]`.
+- Contenu : mêmes schémas que §3 (flashcards, qcm, vraiFaux, classer, cas, plusMoins). Consignes et explications en français, langue étudiée pour les énoncés ; arabe : `dir` rtl géré par l'affichage.
+- Pas de générateur chiffré. Valider avec `tests/labo-validation.js` comme les autres Labos riches.

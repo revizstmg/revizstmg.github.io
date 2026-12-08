@@ -5,8 +5,9 @@
 import { ALL_CHAPTERS, getSubject, matiereChargee } from '../data/index.js'
 import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme/index.js'
 import { laboAuto, matiereAvecLaboAuto } from './auto.js'
-import { laboDuChapitre, labosLecture } from './index.js'
-import { CODES_LANGUES, LANGUES } from './lecture.js'
+import { laboDuChapitre, labosLecture, lesLabos } from './index.js'
+
+import { CODES_LANGUES, LANGUES, estLecture } from './lecture.js'
 import { etatLabo, jauge } from './progression.js'
 
 // Langues : pas de Labo léger automatique, mais les Labos de compréhension écrite (un par langue) ; la carte « Langues » n'apparaît
@@ -19,11 +20,15 @@ const titreRiche = (labo) => String(labo.titre).replace(/^Labo\s*:\s*/, '')
 // [{ themeId, titre, groupes: [{ titre: string | null, lignes: [{ cle, labo, titre, riche }] }] }] ; [] si la matière n'est pas chargée.
 // Langues : un seul thème « Compréhension écrite », une ligne par langue qui a son Labo (aucun contenu de matière à charger).
 function planLangues() {
-  const lignes = labosLecture()
-    .filter((l) => LANGUES[l.langue])
-    .sort((a, b) => CODES_LANGUES.indexOf(a.langue) - CODES_LANGUES.indexOf(b.langue))
-    .map((labo) => ({ cle: labo.id, labo, titre: `${LANGUES[labo.langue].drapeau} ${LANGUES[labo.langue].nom}`, riche: false }))
-  return lignes.length ? [{ themeId: 'comprehension-ecrite', titre: 'Compréhension écrite', groupes: [{ titre: null, lignes }] }] : []
+  const labos = lesLabos().filter((l) => l.matiere === 'langues' && LANGUES[l.langue])
+  const themes = []
+  for (const code of CODES_LANGUES) {
+    const lg = LANGUES[code]
+    const lignes = [...labosLecture().filter((l) => l.langue === code), ...labos.filter((l) => l.langue === code && !estLecture(l))]
+      .map((labo) => ({ cle: labo.id, labo, titre: titreRiche(labo), riche: !estLecture(labo) }))
+    if (lignes.length) themes.push({ themeId: `langue-${code}`, titre: `${lg.drapeau} ${lg.nom}`, groupes: [{ titre: null, lignes }] })
+  }
+  return themes
 }
 
 export function plan(subjectId) {
