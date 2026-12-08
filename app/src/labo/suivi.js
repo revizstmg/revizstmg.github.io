@@ -7,7 +7,7 @@ export const CLE_SUIVI = 'stmg_labo_suivi_v1'
 // Répétition espacée simple : un item de la banque en sort après cette série de bonnes réponses.
 export const SORTIE_BANQUE = 2
 // Types d'items de la banque (le nom du module qui les pose).
-export const TYPES_ERREUR = ['qcm', 'vf', 'flash', 'classer', 'lecture']
+export const TYPES_ERREUR = ['qcm', 'vf', 'flash', 'classer', 'lecture', 'epreuve']
 const MAX_REPRISE = 20000 // octets : une reprise plus grosse est ignorée
 
 const vide = () => ({ erreurs: {}, reprises: {}, astuces: {} })

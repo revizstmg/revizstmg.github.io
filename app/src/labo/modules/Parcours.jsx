@@ -17,6 +17,7 @@ function resume(module, r) {
   if (module === 'vraiFaux' && Array.isArray(r.ids)) return `phrase ${Number(r.i) + 1}/${r.ids.length}`
   if (module === 'classer') return `exercice ${Number(r.courant) + 1}`
   if (module === 'cas') return `cas ${Number(r.courant) + 1}`
+  if (module === 'epreuve' && r.vid) return `copie ${r.vid.split('~')[0]}, ${r.repondues ?? 0}/${r.total ?? '?'} répondues`
   if (module === 'lecture' && Array.isArray(r.plan)) return `question ${Number(r.i) + 1}/${r.plan.length}`
   return null
 }
@@ -48,7 +49,7 @@ export default function Parcours() {
       <ol className="labo-parcours" data-parcours-liste>
         {etapes.map((e) => {
           const enCours = resume(e.module, reprise.lire(e.module))
-          const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? `Meilleur : ${e.meilleur} %` : null
+          const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? (e.module === 'epreuve' ? `Meilleur : ${String(Math.round((e.meilleur / 5) * 2) / 2).replace('.', ',')}/20` : `Meilleur : ${e.meilleur} %`) : null
           const niveauLec = e.module === 'lecture' ? niveauLecture(progression, labo.id) : null
           const etat = e.etat === 'maitrise' && SANS_SCORE.includes(e.module) ? '✓ Fait' : LIBELLE_ETAT[e.etat]
           return (

@@ -6,7 +6,8 @@ import { createPortal } from 'react-dom'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import Introuvable from '../pages/Introuvable.jsx'
 import { useStore } from '../store.jsx'
-import { getLabo, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDefaut, adresseCours, adresseLabo, ONGLETS, ONGLET_PARCOURS, ONGLET_ERREURS } from './index.js'
+import { epreuveDeVersion } from './epreuve/epreuve.js'
+import { getLabo, aEpreuve, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDefaut, adresseCours, adresseLabo, ONGLETS, ONGLET_PARCOURS, ONGLET_ERREURS } from './index.js'
 import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
@@ -25,9 +26,10 @@ const Classer = lazy(() => import('./modules/Classer.jsx'))
 const Cas = lazy(() => import('./modules/Cas.jsx'))
 const CalculGuide = lazy(() => import('./modules/CalculGuide.jsx'))
 const Lecture = lazy(() => import('./modules/Lecture.jsx'))
+const Epreuve = lazy(() => import('./modules/Epreuve.jsx'))
 const Parcours = lazy(() => import('./modules/Parcours.jsx'))
 const Erreurs = lazy(() => import('./modules/Erreurs.jsx'))
-const MODULES = { parcours: Parcours, erreurs: Erreurs, escalier: Escalier, flashcards: Flashcards, 'plus-moins': PlusOuMoins, qcm: Qcm, 'vrai-faux': VraiFaux, classer: Classer, cas: Cas, calcul: CalculGuide, lecture: Lecture }
+const MODULES = { parcours: Parcours, erreurs: Erreurs, escalier: Escalier, flashcards: Flashcards, 'plus-moins': PlusOuMoins, qcm: Qcm, 'vrai-faux': VraiFaux, classer: Classer, cas: Cas, calcul: CalculGuide, lecture: Lecture, epreuve: Epreuve }
 
 const DUREE_TOAST_MS = 2600
 
@@ -49,20 +51,21 @@ let venantDOnglet = false
 
 // Un Labo riche (/labo/:id/:onglet) ; le Labo léger d'un chapitre (/labo/auto/…) passe par LaboAuto.jsx, même moteur.
 export default function Labo() {
-  const { id, onglet } = useParams()
+  const { id, onglet, version } = useParams()
   const labo = getLabo(id)
   if (!labo) return <Introuvable />
-  return <LaboMoteur key={id} labo={labo} onglet={onglet} />
+  if (version && onglet !== 'epreuve') return <Introuvable />
+  return <LaboMoteur key={id} labo={labo} onglet={onglet} version={version} />
 }
 
-export function LaboMoteur({ labo, onglet }) {
+export function LaboMoteur({ labo, onglet, version }) {
   // Onglet inconnu, ou que ce Labo ne déclare pas : on ouvre son premier onglet.
   const propre = onglet === ONGLET_PARCOURS.id || onglet === ONGLET_ERREURS.id
   if (!ongletValide(onglet) || (!propre && !ongletsDeclares(labo).some((o) => o.id === onglet))) return <Navigate to={adresseLabo(labo, ongletParDefaut(labo))} replace />
-  return <LaboOuvert labo={labo} onglet={onglet} />
+  return <LaboOuvert labo={labo} onglet={onglet} version={version} />
 }
 
-function LaboOuvert({ labo, onglet }) {
+function LaboOuvert({ labo, onglet, version }) {
   const navigate = useNavigate()
   const { state, addXp } = useStore()
   const compte = state.account?.id || 'invite'
@@ -92,6 +95,15 @@ function LaboOuvert({ labo, onglet }) {
   useEffect(() => {
     let vivant = true
     labo.donnees().then((m) => { if (vivant) setDonnees(m.default || m) }).catch(() => { if (vivant) setErreurChargement(true) })
+    return () => { vivant = false }
+  }, [labo])
+
+  // Épreuves du Labo (fichier à part, chargé seulement si le Labo en déclare).
+  const [epreuves, setEpreuves] = useState(null)
+  useEffect(() => {
+    if (!aEpreuve(labo)) return undefined
+    let vivant = true
+    labo.epreuves().then((m) => { if (vivant) setEpreuves(m.default || m) }).catch(() => { if (vivant) setEpreuves({ id: labo.id, versions: [] }) })
     return () => { vivant = false }
   }, [labo])
 
@@ -176,9 +188,14 @@ function LaboOuvert({ labo, onglet }) {
   const itemsErreurs = useMemo(() => {
     const brut = erreursDuLabo(suivi, labo.id)
     if (!donnees) return brut
+    const epreuveOk = (e) => {
+      const [vid, cle] = String(e.id).split('|')
+      const ep = epreuves && epreuveDeVersion(epreuves, vid)
+      return !!ep && ep.exercices.some((ex) => ex.questions.some((q) => `${ex.id}.${q.id}` === cle))
+    }
     const liste = { qcm: donnees.qcm, vf: donnees.vraiFaux, flash: donnees.flashcards, classer: donnees.classer, lecture: toutesLesQuestions(donnees) }
-    return brut.filter((e) => Array.isArray(liste[e.m]) && liste[e.m].some((x) => x.id === e.id))
-  }, [suivi, labo.id, donnees])
+    return brut.filter((e) => (e.m === 'epreuve' ? epreuveOk(e) : Array.isArray(liste[e.m]) && liste[e.m].some((x) => x.id === e.id)))
+  }, [suivi, labo.id, donnees, epreuves])
   const nbErreurs = itemsErreurs.length
 
   const onglets = useMemo(() => ongletsDisponibles(labo, donnees, entreprise), [labo, donnees, entreprise])
@@ -191,8 +208,8 @@ function LaboOuvert({ labo, onglet }) {
 
   const contexte = useMemo(() => ({
     labo, generateur, donnees, entreprise, nouvelleEntreprise, memoire, etat, gagner, badge, meilleur, resultat, toast,
-    compte, progression, etapes, aller, reprise, astuces, noter, erreurs: itemsErreurs, nbErreurs, choisirNiveau, resultatTexte,
-  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast, compte, progression, etapes, aller, reprise, astuces, noter, itemsErreurs, nbErreurs, choisirNiveau, resultatTexte])
+    compte, progression, etapes, aller, reprise, astuces, noter, erreurs: itemsErreurs, nbErreurs, choisirNiveau, resultatTexte, epreuves, version,
+  }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast, compte, progression, etapes, aller, reprise, astuces, noter, itemsErreurs, nbErreurs, choisirNiveau, resultatTexte, epreuves, version])
 
   const titre = titreDe(etat.xp, titres)
   const badges = badgesDuLabo(onglets.map((o) => o.module))
@@ -261,7 +278,7 @@ function LaboOuvert({ labo, onglet }) {
       <div role="tabpanel" id="labo-panneau" aria-labelledby={`labo-onglet-${onglet}`} tabIndex={0} className="labo-panneau">
         {erreurChargement ? (
           <p className="card p-4" role="alert">Le contenu du Labo n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p>
-        ) : !donnees ? (
+        ) : !donnees || (aEpreuve(labo) && onglet === 'epreuve' && !epreuves) ? (
           <p className="card p-4" aria-busy="true">Chargement du Labo…</p>
         ) : (
           <LaboCtx.Provider value={contexte}>

@@ -5,7 +5,7 @@
 // Le Labo « léger » automatique de chaque chapitre est dans auto.js ; docs/LABO.md décrit tout.
 import { ENTREES } from './registre/index.js'
 
-// Les neuf modules du moteur (le dernier, « lecture », sert aux Labos de compréhension écrite des langues). `module` = nom déclaré dans `modules` d'une entrée, `id` = dernier segment de l'adresse.
+// Les dix modules du moteur (« lecture » sert aux Labos de compréhension écrite des langues, « epreuve » aux épreuves notées sur 20). `module` = nom déclaré dans `modules` d'une entrée, `id` = dernier segment de l'adresse.
 export const ONGLETS = [
   { id: 'escalier', module: 'escalier', titre: 'Escalier', icone: '📊' },
   { id: 'flashcards', module: 'flashcards', titre: 'Flashcards', icone: '🃏' },
@@ -16,6 +16,7 @@ export const ONGLETS = [
   { id: 'cas', module: 'cas', titre: 'Cas', icone: '📋' },
   { id: 'calcul', module: 'calcul', titre: 'Calcul guidé', icone: '🧮' },
   { id: 'lecture', module: 'lecture', titre: 'Lecture', icone: '📖' },
+  { id: 'epreuve', module: 'epreuve', titre: 'Épreuve', icone: '📝' },
 ]
 export const MODULES = ONGLETS.map((o) => o.module)
 // Une demi-phrase par module, pour le parcours du chapitre.
@@ -29,6 +30,7 @@ export const PHRASES = {
   cas: 'Une situation, étape par étape.',
   calcul: 'Calcule avec des chiffres neufs.',
   lecture: 'Choisis ton niveau, lis, réponds.',
+  epreuve: 'Une vraie épreuve, notée sur 20.',
 }
 // Deux onglets propres au moteur (aucun Labo ne les déclare) : l'entrée « Parcours » et la banque « À revoir ».
 export const ONGLET_PARCOURS = { id: 'parcours', module: 'parcours', titre: 'Parcours', icone: '🧭' }
@@ -76,9 +78,15 @@ export function aContenu(module, donnees, entreprise) {
   return Array.isArray(liste) && liste.length > 0
 }
 
+// Une épreuve existe pour ce Labo : il déclare le module « epreuve » et un fichier d'épreuves (`epreuves: () => import(…)`).
+export const aEpreuve = (labo) => Array.isArray(labo?.modules) && labo.modules.includes('epreuve') && typeof labo.epreuves === 'function'
+
+// L'entrée d'un Labo riche qui propose une épreuve pour ce chapitre (le Labo léger automatique y renvoie), ou null.
+export const epreuveDuChapitre = (themeId, idx) => [...lesLabos(), ...lecturesDeTest().filter((t) => !LABOS[t.id])].find((l) => aEpreuve(l) && desThemes(l).includes(themeId) && l.sections.includes(Number(idx))) || null
+
 // Onglets réellement affichés : déclarés ET garnis. Sans données (pas encore chargées), seul l'escalier est jugé.
 export function ongletsDisponibles(labo, donnees, entreprise) {
-  return ongletsDeclares(labo).filter((o) => (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise)))
+  return ongletsDeclares(labo).filter((o) => o.module === 'epreuve' ? aEpreuve(labo) : (donnees ? aContenu(o.module, donnees, entreprise) : o.module !== 'escalier' || aContenu('escalier', null, entreprise)))
 }
 
 // Onglet ouvert par /labo/:id : le parcours du chapitre ; la compréhension écrite s'ouvre directement sur le choix du niveau.

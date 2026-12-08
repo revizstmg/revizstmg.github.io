@@ -2171,3 +2171,9 @@ Prochaine action :
 - Vérifications : `tests/labo-progression.test.js` ; parcours `tests/parcours/labo-espace.spec.js` ; `labo.spec.js` adapté (`/labo` n'est plus une redirection).
 - Limites : XP et titres inchangés (`stmg_labo_v1`) ; progression locale à l'appareil, non synchronisée avec le compte ; l'accueil du Labo charge les matières de la filière pour compter les chapitres ; pas d'aperçu verrouillé des matières pour un compte gratuit (écran « Réservé aux abonnés »).
 
+
+## LABO-ÉPREUVE (08/12/2026)
+- Tâche : moteur d'épreuves interactives notées sur 20 pour tous les Labos (module `epreuve`), sans contenu. Branche `claude/labo-epreuve`.
+- Fichiers : `app/src/labo/epreuve/` (expr, ensembles, courbe, corriger, epreuve, Courbe/Saisies/Question/Riche), `modules/Epreuve.jsx`, intégration dans `index.js`, `Labo.jsx`, `progression.js` (étape « Épreuve », critère ≥ 14/20 = 70 %), `suivi.js` (type d'erreur `epreuve`), `xp.js` (badge), `modules/Erreurs.jsx`, `CarteLabo.jsx`, `pages/Chapter.jsx`, `App.jsx` (route `/labo/:id/:onglet/:version`), `labo.css`. Schéma et exemples : `docs/LABO.md` § 13.
+- Vérifications : `tests/labo-epreuve.test.js`, `labo-epreuve-contenu.test.js`, parcours `tests/parcours/labo-epreuve.spec.js` (Labo de test `tests/fixtures/epreuve-test.js`).
+- Limites : aucune épreuve de production (à écrire par matière) ; le mode guidé ne compte pas pour la maîtrise ; chrono non compté hors page ; tableau de signes à plus de 5 colonnes : défilement interne.

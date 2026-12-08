@@ -20,3 +20,19 @@ export default function CarteLabo({ labo }) {
     </OutilReserve>
   )
 }
+
+// Épreuve du chapitre (notée sur 20), proposée à côté du Labo léger quand une épreuve existe pour ce chapitre.
+export function CarteEpreuve({ labo }) {
+  return (
+    <OutilReserve icone="📝" titre="📝 Épreuve du chapitre">
+      <Link to={`/labo/${labo.id}/epreuve`} data-labo-carte-epreuve={labo.id} data-no-translate lang="fr" className="card group flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
+        <span className="w-6 shrink-0 text-center text-lg" aria-hidden>📝</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold leading-snug">Épreuve du chapitre</span>
+          <span className="block text-xs font-normal text-slate-600 dark:text-slate-300">Une vraie épreuve, notée sur 20.</span>
+        </span>
+        <span className="text-lg text-slate-300" aria-hidden>›</span>
+      </Link>
+    </OutilReserve>
+  )
+}
