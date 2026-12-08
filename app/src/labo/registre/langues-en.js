@@ -28,4 +28,7 @@ export default [
   labo('lng-en-irregular', 'Labo : irregular verbs', '🔤', 'Flashcards, QCM, vrai/faux et classements sur les verbes irréguliers (base, prétérit, participe passé).', 'Anglais : les verbes irréguliers', () => import('../data/lng-en-irregular.json')),
   labo('lng-en-present', 'Labo : present simple and continuous', '⏱️', 'Flashcards, QCM, vrai/faux et classements sur le présent simple et le présent continu.', 'Anglais : le présent simple et le présent continu', () => import('../data/lng-en-present.json')),
   labo('lng-en-perfect', 'Labo : present perfect and past simple', '⏪', 'Flashcards, QCM, vrai/faux et classements sur le present perfect, le prétérit et le past continuous.', 'Anglais : present perfect, prétérit et past continuous', () => import('../data/lng-en-perfect.json')),
+  labo('lng-en-future', 'Labo : future and conditionals', '🔮', 'Flashcards, QCM, vrai/faux et classements sur le futur et le conditionnel (types 0, 1, 2 et 3).', 'Anglais : le futur et les phrases conditionnelles', () => import('../data/lng-en-future.json')),
+  labo('lng-en-modals', 'Labo : modal verbs', '🧩', 'Flashcards, QCM, vrai/faux et classements sur les modaux : can, must, should, may, might, would…', 'Anglais : les verbes modaux', () => import('../data/lng-en-modals.json')),
+  labo('lng-en-passive', 'Labo : the passive voice', '🔁', 'Flashcards, QCM, vrai/faux et classements sur la voix passive à tous les temps.', 'Anglais : la voix passive', () => import('../data/lng-en-passive.json')),
 ]
