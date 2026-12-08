@@ -281,3 +281,6 @@ html.dark .ep-pointille { stroke: var(--c-accent); }
 .ep-mode-actif { border-color: var(--c-ink); box-shadow: inset 0 0 0 1px var(--c-ink); }
 .ep-versions { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .ep-pied { display: grid; gap: .5rem; padding-bottom: 1rem; }
+
+/* Fragment arabe dans un énoncé français (voir modules/bidi.jsx) : lecture de droite à gauche, taille et interligne adaptés. */
+.labo-ar { font-size: 1.15em; line-height: 1.8; unicode-bidi: isolate; }

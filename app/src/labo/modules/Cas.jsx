@@ -7,6 +7,7 @@ import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
 import { ordreDesChoix, ordreValide } from '../tirage.js'
 import { Astuce, Question, Suite } from './commun.jsx'
+import { Txt } from './bidi.jsx'
 
 const XP_ETAPE = 6
 const XP_PARFAIT = 10
@@ -64,7 +65,7 @@ function Partie({ cas, numero, total, suivant, depart }) {
     <div className="card p-4 space-y-2" data-no-translate lang="fr">
       <h2 id="cas-titre" className="font-display text-xl font-medium">Cas{cas.titre ? ` : ${cas.titre}` : ''}</h2>
       <p className="text-sm labo-doux" data-cas-compteur>Cas {numero + 1} sur {total}</p>
-      <p className="text-sm whitespace-pre-line" data-cas-contexte>{cas.contexte}</p>
+      <p className="text-sm whitespace-pre-line" data-cas-contexte><Txt>{cas.contexte}</Txt></p>
     </div>
   )
 

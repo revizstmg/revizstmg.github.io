@@ -9,6 +9,7 @@ import { melanger } from '../saisie.js'
 import { tirer } from '../tirage.js'
 import { MIN_REPONSES_VF } from '../progression.js'
 import { Astuce, BarreAction, ChoixNombre, Retour, Suite, Touche, useRaccourcis } from './commun.jsx'
+import { Txt } from './bidi.jsx'
 
 const DUREE_MS = 60000
 const PENALITE_MS = 3000
@@ -85,7 +86,7 @@ function ARetenir({ ratees }) {
       <ul className="mt-1 space-y-2 text-sm">
         {ratees.map((r) => (
           <li key={r.id}>
-            <span className="block">« {r.texte} »</span><strong>{r.vrai ? 'C’était vrai.' : 'C’était faux.'}</strong> {r.explication}
+            <span className="block">« <Txt>{r.texte}</Txt> »</span><strong>{r.vrai ? 'C’était vrai.' : 'C’était faux.'}</strong> <Txt>{r.explication}</Txt>
             {r.section != null && <> <Link className="lien-retour" to={adresseCours(labo, r.section)}>Revoir dans le cours</Link></>}
           </li>
         ))}
@@ -115,7 +116,7 @@ export function CarteVF({ s, reponse, onRepondre, onSuite, libelleSuite, compteu
         {compteur}
       </div>
       <div className="card p-4 space-y-4">
-        <p className="text-lg font-semibold leading-snug" ref={refEnonce} tabIndex={-1} data-vf-enonce>{s.texte}</p>
+        <p className="text-lg font-semibold leading-snug" ref={refEnonce} tabIndex={-1} data-vf-enonce><Txt>{s.texte}</Txt></p>
         <div className="grid grid-cols-2 gap-3">
           {[[true, 'Vrai', 'V'], [false, 'Faux', 'F']].map(([v, nom, touche]) => {
             const classe = !repondu ? '' : s.vrai === v ? 'labo-juste' : reponse === v ? 'labo-faux' : ''
@@ -253,7 +254,7 @@ function Manche({ liste, terminer }) {
       </div>
       {s && (
         <div className="card p-4 space-y-4">
-          <p className="text-lg font-semibold leading-snug" data-vf-enonce>{s.texte}</p>
+          <p className="text-lg font-semibold leading-snug" data-vf-enonce><Txt>{s.texte}</Txt></p>
           <div className="grid grid-cols-2 gap-3">
             <button type="button" className="btn-primary labo-gros" data-vf-reponse="vrai" onClick={() => repondre(true)}>Vrai <Touche>V</Touche></button>
             <button type="button" className="btn-primary labo-gros" data-vf-reponse="faux" onClick={() => repondre(false)}>Faux <Touche>F</Touche></button>
