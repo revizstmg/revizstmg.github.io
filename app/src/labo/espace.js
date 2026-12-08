@@ -67,3 +67,26 @@ export function bilanMatiere(lignes, prog) {
   return { total: lignes.length, maitrises, commences, pct: lignes.length ? Math.round(somme / lignes.length) : 0 }
 }
 
+
+// Recherche d'un chapitre : insensible aux accents et à la casse ; tous les mots saisis doivent se retrouver (titre, thème ou matière).
+export const normaliser = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
+export function chercher(plans, requete, limite = 30) {
+  const mots = normaliser(requete).split(' ').filter(Boolean)
+  if (!mots.length) return []
+  const trouves = []
+  for (const { matiere, themes } of plans) {
+    for (const t of themes) {
+      for (const g of t.groupes) {
+        for (const ligne of g.lignes) {
+          const titre = normaliser(ligne.titre)
+          const champs = `${titre} ${normaliser(t.titre)} ${normaliser(matiere.short || matiere.name)}`
+          if (!mots.every((m) => champs.includes(m))) continue
+          const rang = mots.every((m) => titre.includes(m)) ? 0 : 1
+          trouves.push({ rang, matiere, theme: t.titre, ligne })
+        }
+      }
+    }
+  }
+  return trouves.sort((a, b) => a.rang - b.rang).slice(0, limite)
+}
