@@ -166,7 +166,7 @@
     },
     {
       "id": "q5",
-      "question": "Welcher Satz ist richtig ?",
+      "question": "Quelle phrase est correcte au Perfekt avec besuchen ?",
       "choix": [
         "Ich habe dich gebesucht.",
         "Ich habe dich besucht.",
@@ -326,7 +326,7 @@
     },
     {
       "id": "q13",
-      "question": "Welcher Satz ist richtig ?",
+      "question": "Quelle phrase est correcte au Perfekt avec telefonieren ?",
       "choix": [
         "Er hat gestern getelefoniert.",
         "Er hat gestern telefoniert.",
@@ -388,7 +388,7 @@
       "id": "v4",
       "texte": "« Lesen » fait « er lest » au présent.",
       "vrai": false,
-      "explication": "Er liest."
+      "explication": "Er liest : e devient ie."
     },
     {
       "id": "v5",
