@@ -196,6 +196,12 @@ function Chapitres({ matiere }) {
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{matiere.icon || '📘'} </span>{nom}</h1>
         <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, langues ? 'langue' : 'chapitre', langues ? 'langues' : 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
       </header>
+      {matiere.id === 'management' && (
+        <Link to="/labo/outils/couts" className="card block p-4 no-underline" data-labo-couts-lien>
+          <span className="font-semibold"><span aria-hidden>🧮 </span>Feuille d’exercices : les coûts</span>
+          <span className="mt-1 block text-sm labo-doux">Coûts spécifiques et coûts complets : une nouvelle situation et de nouveaux chiffres à chaque fois, note sur 20.</span>
+        </Link>
+      )}
       {themes.length === 0 && <p className="card p-4">Pas encore de Labo pour cette matière.</p>}
       {themes.map((t) => (
         <section key={t.themeId} aria-labelledby={`labo-theme-${t.themeId}`} className="space-y-2">

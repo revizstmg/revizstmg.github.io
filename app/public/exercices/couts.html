@@ -1,0 +1,315 @@
+<title>Coûts spécifiques et coûts complets</title>
+<style>
+/* Feuille distribuée par un professeur : papier, filets fins, en-têtes de tableau grisés, imprimable. */
+:root{--paper:#fdfdfb;--bg:#e9e9e4;--ink:#16181b;--mut:#4a4f55;--rule:#9aa0a6;--grey:#e3e5e8;--cell:#f3f6fb;--acc:#1b4f8f;--accfg:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1c2025;--bg:#111417;--ink:#eceff2;--mut:#b2b9c1;--rule:#5b636b;--grey:#2c3238;--cell:#242a31;--acc:#8db8ee;--accfg:#0d1520;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1c2025;--bg:#111417;--ink:#eceff2;--mut:#b2b9c1;--rule:#5b636b;--grey:#2c3238;--cell:#242a31;--acc:#8db8ee;--accfg:#0d1520;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Times New Roman",Georgia,serif;margin:0;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:820px;margin:0 auto;background:var(--paper);border:1px solid var(--rule);padding:18px clamp(14px,4vw,40px) 26px;min-width:0}
+.head{font:600 .85rem/1.4 Arial,Helvetica,sans-serif;text-align:center;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:18px}
+.foot{font:.8rem/1.4 Arial,Helvetica,sans-serif;text-align:center;border-top:1px solid var(--rule);padding-top:10px;margin-top:22px;color:var(--mut)}
+hr.sep{border:0;border-top:2px solid var(--ink);margin:30px 0}
+.exo{display:grid;gap:12px;min-width:0}
+.boite{justify-self:center;border:1.5px solid var(--ink);padding:4px 26px;font-weight:700;font-size:1.15rem}
+h2{font-size:1.2rem;margin:6px 0 0}
+h3.annexe{text-align:center;text-decoration:underline;font-size:1.05rem;margin:14px 0 0}
+p{margin:0}
+.c{text-align:center}
+.u{text-decoration:underline}
+ul.liste{margin:0;padding-left:22px}
+.q{font-weight:700;margin-top:12px}
+.tw{overflow-x:auto;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--rule);padding:6px 8px;vertical-align:middle;text-align:left}
+th{background:var(--grey);font:700 .85rem Arial,Helvetica,sans-serif;text-align:center}
+td.sub{font-weight:700;text-decoration:underline}
+td.r{text-align:right;font-weight:700}
+td.num{width:36%;min-width:104px}
+td.num3{width:25%;min-width:90px}
+.sai{display:block;min-height:34px;padding:5px 8px;background:var(--cell);border-radius:3px;font:1rem Arial,Helvetica,sans-serif;text-align:right;outline:0;overflow-wrap:anywhere}
+.sai:focus{outline:2px solid var(--acc);outline-offset:1px}
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.champ input{min-height:44px;width:9rem;max-width:100%;padding:6px 10px;background:var(--cell);color:var(--ink);border:1px solid var(--rule);border-radius:3px;font:1rem Arial,Helvetica,sans-serif;text-align:right}
+.champ input:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:1px}
+textarea{width:100%;min-height:110px;margin-top:6px;padding:8px 10px;background:var(--cell);color:var(--ink);border:1px solid var(--rule);border-radius:3px;font:1rem/1.45 Arial,Helvetica,sans-serif;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+button{min-height:46px;padding:8px 16px;border-radius:4px;font:700 .95rem Arial,Helvetica,sans-serif;cursor:pointer}
+button.principal{background:var(--acc);color:var(--accfg);border:1px solid var(--acc)}
+button.second{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{min-height:2rem;margin-top:8px;font:700 1.15rem Arial,Helvetica,sans-serif}
+@media print{body{background:#fff;color:#000;padding:0}.sheet{border:0;max-width:none}.actions,.note{display:none}.sai{background:transparent}}
+</style>
+
+<main class="sheet">
+  <header class="head">Mme CHAUVIERE – Lycée Silvia Monfort – 2026-2027 – Académie Orléans-Tours</header>
+  <section class="exo" id="exA" aria-label="Exercice A : coûts spécifiques"></section>
+  <hr class="sep">
+  <section class="exo" id="exB" aria-label="Exercice B : coûts complets"></section>
+  <footer class="foot">MSGN – STMG Tle – Thème 1 : Les organisations et l’activité de production de biens et de services – Sous-thème 1.4 : Comment contrôler les coûts ?</footer>
+</main>
+
+<script>
+/* ---------- Outils ---------- */
+var pick = function (a) { return a[Math.floor(Math.random() * a.length)] }
+// Tirage dans [min ; max] par pas, en évitant les erreurs d'arrondi des flottants.
+var rnd = function (min, max, step, dec) {
+  var n = Math.round((max - min) / step)
+  return +(min + step * Math.floor(Math.random() * (n + 1))).toFixed(dec)
+}
+var f2 = function (x) { return x.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) }
+var f0 = function (x) { return x.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) }
+var f1 = function (x) { return x.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) }
+var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+// Lecture d'un nombre saisi : virgule ou point, espaces, « € » et « % » ignorés.
+var lire = function (s) {
+  var t = String(s == null ? '' : s).replace(/[\s  €%]/g, '').replace(',', '.')
+  return /^-?\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN
+}
+var proche = function (saisie, attendu, tol) { var v = lire(saisie); return !isNaN(v) && Math.abs(v - attendu) <= tol }
+var tolMontant = function (v) { return Math.max(0.02, 0.00001 * Math.abs(v)) }
+var sansAccent = function (s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() }
+var noteTexte = function (juste, total) { return 'Note : ' + (20 * juste / total).toFixed(1).replace('.', ',') + ' / 20' }
+
+/* ---------- Cellule de saisie ---------- */
+var cell = function (k, label, extra) {
+  return '<span class="sai" contenteditable="true" role="textbox" inputmode="decimal" spellcheck="false" data-k="' + k + '" aria-label="' + esc(label) + '"' + (extra || '') + '></span>'
+}
+
+/* ---------- EXERCICE A : coûts spécifiques ---------- */
+var DOMAINES = [
+  { nom: 'Domaine des Restanques', ville: 'Lourmarin', region: 'du Luberon', aoc: 'Luberon' },
+  { nom: 'Moulin de la Garrigue', ville: 'Vaison-la-Romaine', region: 'du Ventoux', aoc: 'Ventoux' },
+  { nom: 'Domaine des Oliviers Bleus', ville: 'Nyons', region: 'des Baronnies provençales', aoc: 'de Nyons' },
+  { nom: 'Mas de la Combe Claire', ville: 'Gordes', region: 'du Luberon', aoc: 'Luberon' }
+]
+var PRESTATAIRES = ['Boutique-Factory', 'WebMarché Pro', 'Vitrine-Express']
+
+function genererA() {
+  var d, tries = 0
+  do {
+    d = {
+      dom: pick(DOMAINES), presta: pick(PRESTATAIRES),
+      vol: pick([1500, 1800, 2000, 2200, 2500, 3000]),
+      prix: rnd(15, 22, 0.1, 2),
+      h: rnd(7, 11, 0.1, 2), b: rnd(0.6, 1, 0.05, 2), e: rnd(0.15, 0.35, 0.01, 2),
+      sm: rnd(0.1, 0.25, 0.01, 2), inao: rnd(0.1, 0.2, 0.01, 2),
+      av: rnd(2000, 6000, 100, 0), af: rnd(8000, 15000, 1, 0),
+      ss: pick([300, 350, 400, 450, 500]), ab: pick([30, 35, 40, 45, 50]), g: pick([300, 350, 400, 450])
+    }
+    var N = d.vol * 12
+    d.cv = (d.h + d.b + d.e + d.sm + d.inao) * N + d.av
+    d.cf = d.ss + d.ab * 12 + d.g + d.af
+    d.ca = d.prix * N
+    tries++
+  } while (!(d.ca - d.cv > 1.2 * d.cf) && tries < 200) // faisabilité : CA − CV > 1,2 × CF
+  var N2 = d.vol * 12
+  var l1 = [d.h * N2, d.b * N2, d.e * N2, d.sm * N2, d.inao * N2, d.av]
+  var mscv = d.ca - d.cv, res = mscv - d.cf, seuil = d.cf * d.ca / mscv
+  d.att = {
+    q1: l1.concat([l1.reduce(function (a, b) { return a + b }, 0)]),
+    q2: [d.ss, d.ab * 12, d.g, d.af, d.cf],
+    q3: { ca: d.ca, cv: d.cv, mscv: mscv, cf: d.cf, res: res, pm: mscv / d.ca * 100, pr: res / d.ca * 100 },
+    q4: { valeur: seuil, volume: seuil / d.prix }
+  }
+  return d
+}
+
+var LIGNES_Q1 = ['1 litre d’huile', 'Coût d’achat d’une bouteille de 1 litre', 'Coût d’achat d’une étiquette', 'Frais du service du moulin par litre', 'Frais d’agrément INAO par litre', 'Autres charges variables']
+var LIGNES_Q3 = ['CA mensuel', 'Charges variables', 'MSCV', 'Charges fixes', 'Résultat']
+var CLES_Q3 = ['ca', 'cv', 'mscv', 'cf', 'res']
+
+function dessinerA(d) {
+  var h = ''
+  h += '<div class="boite">Applications</div>'
+  h += '<h2>N°1 – ' + esc(d.dom.nom) + '</h2>'
+  h += '<p>' + esc(d.dom.nom) + ' situé à ' + esc(d.dom.ville) + ', au cœur ' + esc(d.dom.region) + ', produit et commercialise de l’huile d’olive AOC ' + esc(d.dom.aoc) + '.</p>'
+  h += '<p>Cette AOC bénéficie d’une excellente image au niveau national. Les propriétaires ont pour projet la création d’un site marchand.</p>'
+  h += '<p>Ils s’interrogent sur le potentiel de développement de leurs ventes par le canal Internet et sa rentabilité.</p>'
+
+  h += '<h3 class="annexe">ANNEXE 1 : Données chiffrées</h3>'
+  h += '<p class="c">Les propriétaires ont estimé leur activité Internet pour l’année 2027.</p>'
+  h += '<ul class="liste" style="list-style:none;padding-left:0">'
+  h += '<li>✓ Objectif de vente mensuel : ' + f0(d.vol) + ' litres d’huile d’olive au prix de vente unitaire de ' + f2(d.prix) + ' € HT.</li>'
+  h += '<li>✓ Montant des charges variables pour un litre :</li></ul>'
+  h += '<div class="tw"><table><tbody>'
+  h += '<tr><td>1 litre d’huile</td><td class="r" style="font-weight:400">' + f2(d.h) + ' €</td></tr>'
+  h += '<tr><td>Coût d’achat d’une bouteille d’1 litre</td><td class="r" style="font-weight:400">' + f2(d.b) + ' €</td></tr>'
+  h += '<tr><td>Coût d’achat d’une étiquette</td><td class="r" style="font-weight:400">' + f2(d.e) + ' €</td></tr>'
+  h += '<tr><td>Frais de service du moulin par litre</td><td class="r" style="font-weight:400">' + f2(d.sm) + ' €</td></tr>'
+  h += '<tr><td>Frais d’agrément INAO par litre</td><td class="r" style="font-weight:400">' + f2(d.inao) + ' €</td></tr>'
+  h += '</tbody></table></div>'
+  h += '<ul class="liste" style="list-style:none;padding-left:0"><li>✓ Montant des autres charges variables : ' + f0(d.av) + ' € HT</li>'
+  h += '<li>✓ Montant des autres charges fixes : ' + f0(d.af) + ' € HT</li></ul>'
+
+  h += '<h3 class="annexe">ANNEXE 2 : La création d’un site marchand</h3>'
+  h += '<p>' + esc(d.presta) + ' propose aux entreprises la création et la gestion de leur site marchand.</p>'
+  h += '<p class="c"><b>Page « Tarifs » du site internet de ' + esc(d.presta) + '</b></p>'
+  h += '<div class="tw"><table><tbody>'
+  h += '<tr><td>① Frais de souscription à l’offre pour l’année</td><td class="r" style="font-weight:400">' + f0(d.ss) + ' € HT</td></tr>'
+  h += '<tr><td>② Abonnement mensuel</td><td class="r" style="font-weight:400">' + f0(d.ab) + ' € HT / mois</td></tr>'
+  h += '<tr><td>③ Création de la charte graphique (à payer 1 fois)</td><td class="r" style="font-weight:400">' + f0(d.g) + ' € HT</td></tr>'
+  h += '</tbody></table></div>'
+
+  h += '<h3 class="annexe" style="text-decoration:none">Travail à faire</h3>'
+  // 1
+  h += '<p class="q">1. Calculez le montant des charges variables prévisionnelles.</p>'
+  h += '<div class="tw"><table><thead><tr><th>Éléments</th><th>Montant</th></tr></thead><tbody>'
+  LIGNES_Q1.forEach(function (l, i) { h += '<tr><td>' + l + '</td><td class="num">' + cell('a1_' + i, 'Montant : ' + l) + '</td></tr>' })
+  h += '<tr><td class="r">TOTAL CV</td><td class="num">' + cell('a1_6', 'Montant : TOTAL CV') + '</td></tr>'
+  h += '</tbody></table></div>'
+  // 2
+  h += '<p class="q">2. Calculez le montant des charges fixes prévisionnelles.</p>'
+  h += '<div class="tw"><table><thead><tr><th>Éléments</th><th>Montant</th></tr></thead><tbody>'
+  ;['I.', 'II.', 'III.', 'Autres charges fixes'].forEach(function (l, i) { h += '<tr><td>' + l + '</td><td class="num">' + cell('a2_' + i, 'Montant : ' + l) + '</td></tr>' })
+  h += '<tr><td class="r">TOTAL CF</td><td class="num">' + cell('a2_4', 'Montant : TOTAL CF') + '</td></tr>'
+  h += '</tbody></table></div>'
+  // 3
+  h += '<p class="q">3. Complétez le tableau différentiel pour l’année 2027.</p>'
+  h += '<div class="tw"><table><thead><tr><th>Éléments</th><th>Calcul / Montant</th><th>% CA</th></tr></thead><tbody>'
+  LIGNES_Q3.forEach(function (l, i) {
+    h += '<tr><td>' + l + '</td><td class="num3">' + cell('a3_' + CLES_Q3[i], 'Calcul ou montant : ' + l) + '</td><td class="num3">' + cell('a3p_' + CLES_Q3[i], 'Pourcentage du CA : ' + l) + '</td></tr>'
+  })
+  h += '</tbody></table></div>'
+  // 4
+  h += '<p class="q">4. Calculez le seuil de rentabilité (en valeur et en volume).</p>'
+  h += '<div class="champ"><label for="a4v">En valeur :</label><input id="a4v" data-k="a4v" type="text" inputmode="decimal" autocomplete="off"><span>€</span></div>'
+  h += '<div class="champ"><label for="a4q">En volume :</label><input id="a4q" data-k="a4q" type="text" inputmode="decimal" autocomplete="off"><span>unités</span></div>'
+  // 5
+  h += '<p class="q"><label for="a5">5. Appréciez la faisabilité de ce projet.</label></p>'
+  h += '<textarea id="a5" data-k="a5"></textarea>'
+  h += '<div class="actions"><button type="button" class="second" data-act="reset">Réinitialiser cet exercice</button><button type="button" class="principal" data-act="corriger">Correction</button></div>'
+  h += '<p class="note" role="status" aria-live="polite"></p>'
+  return h
+}
+
+function corrigerA(d, lire_) {
+  var v = lire_, juste = 0, total = 22, a = d.att
+  a.q1.forEach(function (x, i) { if (proche(v('a1_' + i), x, tolMontant(x))) juste++ })
+  a.q2.forEach(function (x, i) { if (proche(v('a2_' + i), x, tolMontant(x))) juste++ })
+  CLES_Q3.forEach(function (c) { if (proche(v('a3_' + c), a.q3[c], tolMontant(a.q3[c]))) juste++ })
+  if (proche(v('a3p_mscv'), a.q3.pm, 0.05)) juste++
+  if (proche(v('a3p_res'), a.q3.pr, 0.05)) juste++
+  if (proche(v('a4v'), a.q4.valeur, tolMontant(a.q4.valeur))) juste++
+  if (proche(v('a4q'), a.q4.volume, 0.5)) juste++
+  var t = sansAccent(v('a5'))
+  var positif = /faisable|realisable|possible/.test(t)
+  var negatif = /non faisable|pas faisable|irrealisable/.test(t)
+  if (positif && !negatif) juste++
+  return noteTexte(juste, total)
+}
+
+/* ---------- EXERCICE B : coûts complets ---------- */
+var ENTREPRISES = ['Atelier Mistral', 'Maison Calypso', 'Les Sacs d’Ysé', 'Maroquinerie Lumen', 'Atelier Bellevue']
+var CIBLES = ['pour femmes', 'de voyage', 'pour hommes']
+var TISSUS = ['du tissu Wax à base de coton enduit', 'de la toile de lin enduite', 'de la toile de coton enduite', 'du tissu imperméabilisé']
+var MODELES = ['Cabas', 'Besace', 'Bowling', 'Seau', 'Week-end']
+
+function genererB() {
+  var d = {
+    ent: pick(ENTREPRISES), cible: pick(CIBLES), tissu: pick(TISSUS), modele: pick(MODELES),
+    l1: rnd(0.9, 1.4, 0.1, 1), p1: rnd(4.5, 9.9, 0.1, 1),
+    l2: rnd(0.6, 1, 0.1, 1), p2: rnd(1.2, 2.8, 0.1, 1),
+    z: pick([300, 310, 320, 330, 340, 350, 360, 370, 380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740, 750, 760, 770, 780, 790, 800]),
+    f: rnd(0.4, 1.2, 0.02, 2),
+    rh: pick([18, 21, 24, 27, 30]), m1: rnd(3, 6, 1, 0), m2: rnd(7, 12, 1, 0), m3: rnd(2, 5, 1, 0),
+    v: rnd(0.9, 2, 0.05, 2), q: pick([120, 150, 160, 180, 200]), k: pick([6, 6.5, 7.2, 7.5, 8.4]),
+    c: rnd(1.8, 3.5, 0.1, 1), m: rnd(10, 30, 0.05, 2)
+  }
+  d.cfTotal = +(d.q * d.k).toFixed(2)
+  var achat = [d.l1 * d.p1, d.l2 * d.p2, d.z / 1000, d.f]
+  var prod = (d.m1 + d.m2 + d.m3) * d.rh / 60
+  var hors = [d.c, d.k, d.v]
+  var total = achat.concat([prod], hors).reduce(function (a, b) { return a + b }, 0)
+  d.att = { achat: achat, prod: prod, hors: hors, total: total, cru: total, pv: (total + d.m) * 1.2 }
+  return d
+}
+
+function dessinerB(d) {
+  var h = ''
+  h += '<h2>N°2 – ' + esc(d.ent) + '</h2>'
+  h += '<p>L’entreprise ' + esc(d.ent) + ' fabrique des sacs ' + d.cible + '.</p>'
+  h += '<p>Les sacs sont confectionnés dans ' + d.tissu + ' et comportent plusieurs poches intérieures avec rabats. Les produits sont fabriqués pour une part de façon industrielle (découpe du tissu et piquage à la machine), et les finitions sont faites à la main par des couturières expérimentées. Les sacs sont commercialisés sur le site Internet de l’entreprise.</p>'
+  h += '<p>La fabrication d’un sac ' + esc(d.modele) + ' nécessite les matières suivantes :</p>'
+  h += '<ul class="liste">'
+  h += '<li>Tissu extérieur : ' + f1(d.l1) + ' m de tissu à ' + f2(d.p1) + ' € le mètre</li>'
+  h += '<li>doublure intérieure : ' + f1(d.l2) + ' m de tissu à ' + f2(d.p2) + ' € le mètre</li>'
+  h += '<li>une fermeture éclair : ' + f0(d.z) + ' € les 1 000 unités</li>'
+  h += '<li>autres fournitures (fil, bouton, parement…) : ' + f2(d.f) + ' € par sac</li></ul>'
+  h += '<p>Les charges indirectes sont de ' + f0(d.rh) + ' € de l’heure :</p>'
+  h += '<ul class="liste"><li>' + d.m1 + ' min à l’atelier découpage</li><li>' + d.m2 + ' min à l’atelier assemblage</li><li>' + d.m3 + ' min à l’atelier contrôle et conditionnement</li></ul>'
+  h += '<p>sont imputables :</p>'
+  h += '<ul class="liste"><li>autres charges variables (transport, électricité…) : ' + f2(d.v) + ' € par sac</li>'
+  h += '<li>charges fixes (loyer, amortissement des machines, frais administratifs…) : ' + f2(d.cfTotal) + ' € pour ' + d.q + ' sacs</li></ul>'
+  h += '<p>Le sac est conditionné dans un carton d’expédition à ' + f2(d.c) + ' €. Les frais de livraison sont supportés par l’acheteur.</p>'
+
+  h += '<p class="q">1 – Calculez le coût de revient unitaire d’un sac ' + esc(d.modele) + '. Vous veillerez à distinguer les différents coûts dans le tableau ci-après.</p>'
+  h += '<div class="tw"><table><thead><tr><th>Désignation</th><th>Montant</th></tr></thead><tbody>'
+  var sub = function (t) { return '<tr><td class="sub" colspan="2">' + t + '</td></tr>' }
+  var ligne = function (l, k) { return '<tr><td>' + l + '</td><td class="num">' + cell(k, 'Montant : ' + l) + '</td></tr>' }
+  h += sub('Coût d’achat :')
+  h += ligne('Tissu extérieur', 'b1_0') + ligne('Doublure intérieure', 'b1_1') + ligne('Fermeture éclair', 'b1_2') + ligne('Autres fournitures', 'b1_3')
+  h += sub('Coût de production :')
+  h += ligne('Charges indirectes de production', 'b1_4')
+  h += sub('Coût hors production :')
+  h += ligne('Carton d’expédition', 'b1_5') + ligne('Charges fixes', 'b1_6') + ligne('Charges variables', 'b1_7')
+  h += '<tr><td class="r">TOTAL</td><td class="num">' + cell('b1_8', 'Montant : TOTAL') + '</td></tr>'
+  h += '<tr><td class="r u">COÛT DE REVIENT UNITAIRE :</td><td class="num">' + cell('b1_9', 'Montant : COÛT DE REVIENT UNITAIRE') + '</td></tr>'
+  h += '</tbody></table></div>'
+
+  h += '<p class="q"><label for="b2">2 – Sachant que l’entreprise souhaite pratiquer une marge de ' + f2(d.m) + ' € par sac, vous déterminerez le prix de vente public conseillé. Le taux de TVA appliqué est de 20 %.</label></p>'
+  h += '<div class="champ"><label for="b2">Prix de vente public conseillé :</label><input id="b2" data-k="b2" type="text" inputmode="decimal" autocomplete="off"><span>€</span></div>'
+  h += '<div class="actions"><button type="button" class="second" data-act="reset">Réinitialiser cet exercice</button><button type="button" class="principal" data-act="corriger">Correction</button></div>'
+  h += '<p class="note" role="status" aria-live="polite"></p>'
+  return h
+}
+
+function corrigerB(d, v) {
+  var a = d.att, juste = 0
+  var attendus = a.achat.concat([a.prod], a.hors, [a.total, a.cru])
+  attendus.forEach(function (x, i) { if (proche(v('b1_' + i), x, tolMontant(x))) juste++ })
+  if (proche(v('b2'), a.pv, tolMontant(a.pv))) juste++
+  return noteTexte(juste, 11)
+}
+
+/* ---------- Mise en page et événements ---------- */
+var App = {
+  A: { donnees: null, el: null }, B: { donnees: null, el: null },
+  valeur: function (racine) {
+    return function (k) {
+      var e = racine.querySelector('[data-k="' + k + '"]')
+      return e ? (e.value !== undefined && e.tagName !== 'SPAN' ? e.value : e.textContent) : ''
+    }
+  },
+  rendre: function (cle) {
+    var ex = App[cle]
+    ex.donnees = cle === 'A' ? genererA() : genererB()
+    ex.el.innerHTML = cle === 'A' ? dessinerA(ex.donnees) : dessinerB(ex.donnees)
+  }
+}
+App.A.el = document.getElementById('exA')
+App.B.el = document.getElementById('exB')
+;['A', 'B'].forEach(function (cle) {
+  var ex = App[cle]
+  ex.el.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-act]')
+    if (!b) return
+    if (b.dataset.act === 'reset') { App.rendre(cle); ex.el.querySelector('.note').textContent = ''; return }
+    var note = cle === 'A' ? corrigerA(ex.donnees, App.valeur(ex.el)) : corrigerB(ex.donnees, App.valeur(ex.el))
+    ex.el.querySelector('.note').textContent = note
+  })
+  // Cellules modifiables : texte brut uniquement, pas de saut de ligne.
+  ex.el.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('sai')) { e.preventDefault(); e.target.blur() }
+  })
+  ex.el.addEventListener('paste', function (e) {
+    if (e.target.classList && e.target.classList.contains('sai')) {
+      e.preventDefault()
+      var t = (e.clipboardData || window.clipboardData).getData('text').replace(/\s+/g, ' ')
+      document.execCommand('insertText', false, t)
+    }
+  })
+  App.rendre(cle)
+})
+</script>
