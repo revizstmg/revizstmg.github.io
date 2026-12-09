@@ -118,6 +118,14 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
     const jeux = ch.games.filter((g) => g.type === 'qcm').flatMap((g) => g.questions.map((q) => q.q.replace(/\s+/g, ' ').trim()))
     for (const q of c.qcm.filter((x) => jeux.length && jeux.includes(x.question.replace(/\s+/g, ' ').trim()))) expect(q.choix.length).toBeGreaterThanOrEqual(2)
   })
+  it('aucun QCM automatique n’a d’explication à lettres orphelines ni d’énoncé qui renvoie à un contexte absent', () => {
+    for (const { ch, theme } of resultats) {
+      for (const q of contenuAuto(ch, theme).qcm) {
+        expect(q.explication, `${theme.id} ${ch.idx} ${q.id}`).not.toMatch(/(?:^|\s)[A-F]\)\s/)
+        expect(q.question, `${theme.id} ${ch.idx} ${q.id}`).not.toMatch(/^(?:ici|là|dans ce cas|dans cet exemple)\b/i)
+      }
+    }
+  })
   it('taux de couverture', () => {
     const avec = resultats.filter((r) => r.labo).length
     const taux = avec / resultats.length
@@ -134,3 +142,4 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
     expect(SUBJECTS.length).toBeGreaterThan(10)
   })
 })
+

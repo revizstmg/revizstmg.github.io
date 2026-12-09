@@ -43,7 +43,7 @@ function corrigerNombre(q, rep) {
   if (vide(rep)) return sansReponse(max, attendu)
   // Unité finale tolérée : celle de la question (« litres »), « unités » ou « unité » (« 2 682 litres »).
   const sansUnite = typeof rep === 'string' ? rep.replace(/\s*(?:unit[ée]s?|[a-zµ]{2,12})\s*$/i, (m) => (q.unite && normaliserTexte(m).startsWith(normaliserTexte(q.unite).slice(0, 4)) ? '' : /unit[ée]/i.test(m) ? '' : m)) : rep
-  const v = lireValeur(sansUnite, { entier: q.entier })
+  const v = lireValeur(sansUnite, { entier: q.entier || q.unite === '€' })
   const cible = typeof q.reponse === 'number' ? q.reponse : lireValeur(q.reponse)
   const tol = Number.isFinite(q.tolerance) ? q.tolerance : 0
   const eleve = String(rep).trim()

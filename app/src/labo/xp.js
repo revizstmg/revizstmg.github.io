@@ -2,6 +2,7 @@
 // Le stockage peut être indisponible (navigation privée, données bloquées) : tout est dans un try/catch,
 // et une copie en mémoire garde la session cohérente.
 
+import { todayKey } from '../data/srs.js'
 export const CLE_LABO = 'stmg_labo_v1'
 
 export const TITRES = [
@@ -86,6 +87,23 @@ export function ecrireLabo(compte, etat) {
     localStorage.setItem(CLE_LABO, JSON.stringify({ ...tout, [compte]: propre }))
   } catch { /* stockage indisponible : la copie en mémoire suffit pour cette session */ }
   return propre
+}
+
+// Plafond d'XP du Labo par compte et par jour : rejouer le même QCM en boucle ne fait plus grimper l'XP du site ni les pièces.
+export const PLAFOND_XP_JOUR = 200
+export const CLE_XP_JOUR = 'stmg_labo_xpjour_v1'
+let xpJourMemoire = {}
+// Renvoie la part de `n` encore accordée aujourd'hui (0 si le plafond est atteint) et la compte. Stockage bloqué : copie en mémoire.
+export function xpAutorise(compte, n, jour = todayKey()) {
+  const veut = Math.max(0, Math.round(Number(n) || 0))
+  let tout = xpJourMemoire
+  try { const v = JSON.parse(localStorage.getItem(CLE_XP_JOUR) || 'null'); if (v && typeof v === 'object') tout = v } catch { /* mémoire seule */ }
+  const ligne = tout[compte]?.jour === jour ? Number(tout[compte].xp) || 0 : 0
+  const accorde = Math.min(veut, Math.max(0, PLAFOND_XP_JOUR - ligne))
+  const suivant = { ...tout, [compte]: { jour, xp: ligne + accorde } }
+  xpJourMemoire = suivant
+  try { localStorage.setItem(CLE_XP_JOUR, JSON.stringify(suivant)) } catch { /* mémoire seule */ }
+  return accorde
 }
 
 // Ajoute de l'XP : renvoie le nouvel état et, si on vient de changer de titre, le nouveau titre.
