@@ -107,7 +107,8 @@ export function rafraichirAcces({ force = false } = {}) {
   const courant = Promise.race([lireEtatPaiement(), delai])
     // Un compte qui s'est déconnecté entre-temps n'écrit rien : jamais l'abonnement de A pour B.
     .then((etat) => { if (compteCourant() === id) ecrireStock({ uid: id, ligne: etat?.abonnement || null, verifieLe: Date.now() }) })
-    .catch(() => { /* on garde l'état connu */ })
+    // Réseau absent ou fonction indisponible : on garde l'état connu. Refus du serveur (401/403) : l'accès mémorisé est faux, on le retire.
+    .catch((e) => { if ((e?.status === 401 || e?.status === 403) && compteCourant() === id) ecrireStock({ uid: id, ligne: null, verifieLe: Date.now() }) })
     .then(() => { if (enCours === courant) { enCours = null; enCoursPour = null } return niveauAcces() })
   enCours = courant
   return courant

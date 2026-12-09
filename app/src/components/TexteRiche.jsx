@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useAutoTranslate } from '../i18n.js'
 import { formatPublicText } from '../localisation/catalogue.js'
+import { cleanCopy } from '../presentation/style.js'
 
 const LIEN = 'font-semibold text-[#84671b] underline dark:text-[#d9bd77]'
 
@@ -9,7 +10,7 @@ const LIEN = 'font-semibold text-[#84671b] underline dark:text-[#d9bd77]'
 // [[libellé|mailto:adresse]] pour un lien e-mail.
 export default function TexteRiche({ texte, valeurs = {} }) {
   const traduit = useAutoTranslate(texte)
-  return formatPublicText(traduit, valeurs).split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\])/g).map((part, i) => {
+  return cleanCopy(formatPublicText(traduit, valeurs)).split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\])/g).map((part, i) => {
     if (part.startsWith('**')) return <b key={i}>{part.slice(2, -2)}</b>
     if (part.startsWith('[[')) {
       const [libelle, cible] = part.slice(2, -2).split('|')
