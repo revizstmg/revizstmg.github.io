@@ -1,5 +1,5 @@
 // Thèmes visuels du Labo (apparence seulement, aucun effet sur la progression). Le choix est propre à chaque compte.
-// « auto » : jeu télé pour les exercices rapides, journal comptable pour les cas et les calculs, sujet de bac pour l'épreuve.
+// « auto » : jeu télé pour les exercices rapides (pas la lecture : un texte long se lit sur fond calme), journal comptable pour les cas et les calculs, sujet de bac pour l'épreuve.
 export const THEMES = [
   { id: 'auto', nom: 'Automatique', info: 'Le thème s’adapte à l’exercice.' },
   { id: 'tele', nom: 'Jeu télé', info: 'Bleu nuit et or, comme un jeu télévisé.' },
@@ -19,7 +19,7 @@ export function themeEffectif(choix, onglet) {
   if (choix && choix !== 'auto' && IDS_THEMES.includes(choix)) return choix
   if (onglet === 'epreuve') return 'sujet'
   if (RAPIDES_SERIEUX.includes(onglet)) return 'compta'
-  if (['qcm', 'vraiFaux', 'flashcards', 'classer', 'lecture'].includes(onglet)) return 'tele'
+  if (['qcm', 'vraiFaux', 'flashcards', 'classer'].includes(onglet)) return 'tele'
   return 'classique' // parcours, erreurs…
 }
 

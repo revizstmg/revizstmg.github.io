@@ -10,10 +10,11 @@ describe('thèmes du Labo', () => {
     for (const t of THEMES) { expect(t.nom.length).toBeGreaterThan(2); expect(t.info.length).toBeGreaterThan(5) }
   })
   it('automatique : jeu télé pour les exercices rapides, journal pour les cas et calculs, sujet pour l’épreuve', () => {
-    for (const o of ['qcm', 'vraiFaux', 'flashcards', 'classer', 'lecture']) expect(themeEffectif('auto', o)).toBe('tele')
+    for (const o of ['qcm', 'vraiFaux', 'flashcards', 'classer']) expect(themeEffectif('auto', o)).toBe('tele')
     for (const o of ['cas', 'calcul', 'escalier', 'plusMoins']) expect(themeEffectif('auto', o)).toBe('compta')
     expect(themeEffectif('auto', 'epreuve')).toBe('sujet')
     expect(themeEffectif('auto', 'parcours')).toBe('classique')
+    expect(themeEffectif('auto', 'lecture')).toBe('classique') // un texte long se lit sur fond calme
   })
   it('le choix de l’élève l’emporte partout ; un choix inconnu retombe sur l’automatique', () => {
     expect(themeEffectif('nuit', 'epreuve')).toBe('nuit')

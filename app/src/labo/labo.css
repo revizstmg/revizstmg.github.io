@@ -333,3 +333,5 @@ html.dark .ep-pointille { stroke: var(--c-accent); }
 .labo-panneau[data-labo-theme='nuit'] .btn-ghost { color: #dbe3f0; border-color: #3a4766; }
 .labo-panneau[data-labo-theme='nuit'] .labo-reponse, .labo-panneau[data-labo-theme='nuit'] .labo-pm, .labo-panneau[data-labo-theme='nuit'] .labo-case { background: #232d44; color: #dbe3f0; }
 .labo-panneau[data-labo-theme='nuit'] a { color: #a9c5ff; }
+/* Pas de fondu de couleur quand le thème change d'un onglet à l'autre : l'élève ne voit pas de teintes intermédiaires. */
+.labo-panneau[data-labo-theme] * { transition: none !important; }
