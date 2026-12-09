@@ -94,7 +94,7 @@ function coutsSpecifiques(rng) {
           id: 'q3', type: 'tableau', points: 5, enonce: '3. Complète le tableau différentiel pour l’année 2027.',
           colonnes: ['Éléments', 'Calcul / Montant', '% CA'],
           lignes: [
-            { entete: 'CA mensuel', cellules: [cel(d.ca), ''] },
+            { entete: 'CA annuel', cellules: [cel(d.ca), ''] },
             { entete: 'Charges variables', cellules: [cel(d.cv), ''] },
             { entete: 'MSCV', cellules: [cel(mscv), { reponse: +pm.toFixed(4), tolerance: 0.05 }] },
             { entete: 'Charges fixes', cellules: [cel(d.cf), ''] },
@@ -104,17 +104,18 @@ function coutsSpecifiques(rng) {
         },
         {
           id: 'q4a', type: 'nombre', points: 1.5, enonce: '4. Calcule le seuil de rentabilité (en valeur et en volume).',
-          label: 'En valeur :', unite: '€', reponse: +seuil.toFixed(4), tolerance: tol(seuil),
+          label: 'En valeur :', unite: '€', reponse: +seuil.toFixed(4), tolerance: 0.01 * seuil,
           explication: `Seuil de rentabilité en valeur = charges fixes × CA ÷ MSCV = ${f2(d.cf)} × ${f2(d.ca)} ÷ ${f2(mscv)} = ${f2(seuil)} €.`,
         },
         {
           id: 'q4b', type: 'nombre', points: 1.5, enonce: 'Seuil de rentabilité en volume.',
-          label: 'En volume :', unite: 'unités', reponse: +volume.toFixed(4), tolerance: 0.5,
+          label: 'En volume :', unite: 'litres', reponse: +volume.toFixed(4), tolerance: Math.max(0.5, 0.01 * volume),
           explication: `Seuil en volume = seuil en valeur ÷ prix de vente unitaire = ${f2(seuil)} ÷ ${f2(d.prix)} = ${f1(volume)} litres.`,
         },
         {
           id: 'q5', type: 'texte', points: 2, enonce: '5. Apprécie la faisabilité de ce projet.', label: 'Ta réponse :',
-          groupes: [['est faisable', 'est realisable', 'est possible', 'est rentable', 'projet faisable', 'projet realisable', 'projet viable', 'oui']],
+          groupes: [['faisable', 'realisable', 'possible', 'rentable', 'viable', 'oui']],
+          refuses: ['non faisable', 'pas faisable', 'infaisable', 'irrealisable', 'non realisable', 'pas realisable', 'pas rentable', 'non rentable', 'pas viable', 'non viable', 'impossible', 'pas possible', 'non'],
           explication: `Le projet est faisable : le seuil de rentabilité (${f2(seuil)} €) est bien inférieur au CA prévu (${f2(d.ca)} €), et le résultat prévisionnel est positif (${f2(res)} €). Écris une phrase du type « le projet est faisable car… ».`,
         },
       ],

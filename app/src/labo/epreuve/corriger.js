@@ -41,7 +41,9 @@ function corrigerNombre(q, rep) {
   const max = pointsDe(q)
   const attendu = `${q.label || ''} ${typeof q.reponse === 'number' ? fmtV(q.reponse) : q.reponse}${q.unite ? ` ${q.unite}` : ''}`.trim()
   if (vide(rep)) return sansReponse(max, attendu)
-  const v = lireValeur(rep, { entier: q.entier })
+  // Unité finale tolérée : celle de la question (« litres »), « unités » ou « unité » (« 2 682 litres »).
+  const sansUnite = typeof rep === 'string' ? rep.replace(/\s*(?:unit[ée]s?|[a-zµ]{2,12})\s*$/i, (m) => (q.unite && normaliserTexte(m).startsWith(normaliserTexte(q.unite).slice(0, 4)) ? '' : /unit[ée]/i.test(m) ? '' : m)) : rep
+  const v = lireValeur(sansUnite, { entier: q.entier })
   const cible = typeof q.reponse === 'number' ? q.reponse : lireValeur(q.reponse)
   const tol = Number.isFinite(q.tolerance) ? q.tolerance : 0
   const eleve = String(rep).trim()
@@ -58,6 +60,8 @@ function corrigerTexte(q, rep) {
   const attendu = q.reponse || groupes.map((g) => g[0]).join(' + ')
   if (vide(rep)) return sansReponse(max, attendu)
   const t = normaliserTexte(rep)
+  // `refuses` : formulations qui annulent la réponse (« pas faisable »), même si un mot accepté est présent.
+  if ((q.refuses || []).some((m) => contient(t, m))) return resultat(max, 0, { eleve: String(rep).trim(), attendu })
   const trouves = groupes.filter((g) => g.some((m) => contient(t, m))).length
   return resultat(max, groupes.length ? trouves / groupes.length : 0, { eleve: String(rep).trim(), attendu })
 }

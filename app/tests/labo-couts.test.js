@@ -35,6 +35,20 @@ describe('épreuves de contrôle des coûts (management)', () => {
       expect(corrigerQuestion(q, 'Oui, le projet est faisable.').points).toBe(2)
       expect(corrigerQuestion(q, 'Ce projet n’est pas faisable.').points).toBe(0)
       expect(corrigerQuestion(q, 'Non faisable').points).toBe(0)
+      expect(corrigerQuestion(q, 'Faisable').points).toBe(2)
+      expect(corrigerQuestion(q, 'Le projet est viable car rentable').points).toBe(2)
+      expect(corrigerQuestion(q, 'oui non').points).toBe(0)
+    }
+  })
+  it('le seuil accepte l’unité (litres, unités) et un taux de MSCV arrondi', () => {
+    for (let graine = 1; graine <= 25; graine++) {
+      const qs = GEN.coutsSpecifiques(creerRng(graine)).exercices[0].questions
+      const vol = qs.find((x) => x.id === 'q4b')
+      const v = Math.round(vol.reponse)
+      expect(corrigerQuestion(vol, `${v} litres`).points).toBe(1.5)
+      expect(corrigerQuestion(vol, `${v} unités`).points).toBe(1.5)
+      const val = qs.find((x) => x.id === 'q4a')
+      expect(corrigerQuestion(val, String(Math.round(val.reponse * 1.004))).points).toBe(1.5)
     }
   })
   it('le prix de vente de l’exercice B vaut (coût de revient + marge) × 1,2', () => {
