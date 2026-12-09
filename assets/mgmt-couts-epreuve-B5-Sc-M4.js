@@ -1,0 +1,1 @@
+const e="mgmt-couts",t=[{id:"A",titre:"Exercice A : coûts spécifiques",generateur:"coutsSpecifiques",duree:40},{id:"B",titre:"Exercice B : coûts complets",generateur:"coutsComplets",duree:30}],s={id:e,versions:t};export{s as default,e as id,t as versions};
