@@ -29,7 +29,7 @@ Pour une matière `<m>` (`gestion-finance`, `maths`, `economie`, `droit`, `manag
 
 Ne modifiez **jamais** `registre/index.js`, `generateurs/index.js`, `chapitresProgramme/index.js`, `Labo.jsx`, `modules/*` (plateforme) ni les fichiers d'une autre matière. Si le moteur manque d'une fonction, signalez-le au propriétaire au lieu de le contourner.
 
-Les langues et l'EPS n'ont pas de Labos.
+L'EPS n'a pas de Labo. Les langues ont des Labos de compréhension écrite (§ 11 bis) et d'exercices (§ 14).
 
 ## 2. L'entrée du registre
 
@@ -369,7 +369,7 @@ Tout est dans le moteur : un Labo n'a rien à déclarer. Aucune nouvelle route (
 
 Tests : `tests/labo-suivi.test.js` (banque, répétition espacée, reprise, stockage bloqué ou corrompu, tirage par niveaux, parcours, jauge, « à revoir »), `tests/parcours/labo-ux.spec.js` (parcours, reprise après changement d'onglet et rechargement, banque d'erreurs, retours précis, raccourcis, astuce, fin de partie, 360 px clair et sombre, axe, cibles de 44 px, espace /labo).
 
-## 11. Compréhension écrite (langues)
+## 11 bis. Compréhension écrite (langues)
 
 Un Labo de lecture par langue (anglais, espagnol, allemand, italien, arabe), où l'élève **choisit son niveau (A2, B1 ou B2)**. Module `lecture` (`app/src/labo/modules/Lecture.jsx`, logique dans `app/src/labo/lecture.js`). Réservé Premium/Ultimate comme tout `/labo`.
 

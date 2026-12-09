@@ -83,6 +83,8 @@ export function contenuAuto(chapitre, theme) {
     const cles = textes.map(cle)
     if (cles.some((a, i) => cles.some((b, j) => i !== j && (' ' + b + ' ').includes(' ' + a + ' ')))) return
     if (/\b(ce même|cette même|ce dernier|cette dernière|ces deux|ci-dessus|ci-dessous)\b/i.test(q)) return
+    // Explication qui renvoie à des lettres (« A) inverse les signes ») devenues fausses après le mélange, ou énoncé à trous qui renvoie à un contexte absent.
+    if (/(?:^|\s)[A-F]\)\s/.test(net(explication)) || /^(?:ici|là|dans ce cas|dans cet exemple)\b/i.test(q)) return
     if (questions.has(cle(q)) || out.qcm.length >= PLAFOND.qcm) return
     questions.add(cle(q))
     out.qcm.push({ id: `q${out.qcm.length + 1}`, question: q, choix: textes, bonne, explication: net(explication) || `La bonne réponse : ${textes[bonne]}.`, section: idx })

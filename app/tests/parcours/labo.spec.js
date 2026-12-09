@@ -430,7 +430,7 @@ test('XP : gardé par compte après rechargement et ajouté à l’XP du site', 
   expect(await xpAffiche(page)).toBe(2)
   await expect.poll(async () => (await etat(page)).xp).toBeGreaterThanOrEqual(2)
   const cle = await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('stmg_labo')))
-  expect([...cle].sort()).toEqual(['stmg_labo_prog_v1', 'stmg_labo_suivi_v1', 'stmg_labo_v1']) // XP du Labo, progression du Labo et suivi (reprise, erreurs), par compte
+  expect([...cle].sort()).toEqual(['stmg_labo_prog_v1', 'stmg_labo_suivi_v1', 'stmg_labo_v1', 'stmg_labo_xpjour_v1']) // XP du Labo, progression du Labo, suivi (reprise, erreurs) et plafond d'XP du jour, par compte
   await page.reload(); await attendreAccueil(page)
   expect(await xpAffiche(page)).toBe(2)
   expect(erreurs).toEqual([])

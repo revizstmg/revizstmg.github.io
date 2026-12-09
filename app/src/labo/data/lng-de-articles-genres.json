@@ -275,7 +275,7 @@
       ],
       "bonne": 0,
       "indice": "Noms en -er, -el, -en.",
-      "explication": "Les noms masculins en -er sont invariables : die Lehrer.",
+      "explication": "Beaucoup de noms masculins en -er sont invariables au pluriel : die Lehrer. Quelques-uns prennent un tréma (der Vater, die Väter).",
       "retours": [
         "",
         "Le pluriel est en -en : die Frauen.",
@@ -386,7 +386,7 @@
     },
     {
       "id": "v4",
-      "texte": "Au pluriel, l’article défini est toujours « die ».",
+      "texte": "Au pluriel, au nominatif et à l’accusatif, l’article défini est toujours « die ».",
       "vrai": true,
       "explication": "Die Kinder, die Frauen, die Tage."
     },
@@ -406,7 +406,7 @@
       "id": "v7",
       "texte": "« Die Lehrer » est le pluriel de « der Lehrer ».",
       "vrai": true,
-      "explication": "Les noms en -er sont invariables."
+      "explication": "Beaucoup de noms en -er sont invariables au pluriel : die Lehrer. Quelques-uns prennent un tréma (der Vater, die Väter)."
     },
     {
       "id": "v8",

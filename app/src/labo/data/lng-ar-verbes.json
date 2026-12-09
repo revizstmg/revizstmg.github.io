@@ -79,7 +79,7 @@
       "question": "Quelle forme est à l’accompli ?",
       "choix": [
         "يَدْرُسُ",
-        "ذَهَبَ (accompli)",
+        "ذَهَبَ",
         "سَيَأْكُلُ",
         "اُكْتُبْ"
       ],
@@ -119,7 +119,7 @@
       "question": "Quel préfixe marque « je » à l’inaccompli ?",
       "choix": [
         "يَ",
-        "أَ (je)",
+        "أَ",
         "نَ",
         "تَ"
       ],
@@ -238,7 +238,7 @@
       "id": "q9",
       "question": "Comment dit-on « tu as étudié » (à un homme) ?",
       "choix": [
-        "دَرَسْتَ (tu, m.)",
+        "دَرَسْتَ",
         "دَرَسْتُ",
         "دَرَسَتْ",
         "تَدْرُسُ"

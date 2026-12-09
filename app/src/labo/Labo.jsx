@@ -17,7 +17,7 @@ import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo
 import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
-import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour } from './xp.js'
+import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour, xpAutorise } from './xp.js'
 
 const Escalier = lazy(() => import('./modules/Escalier.jsx'))
 const Flashcards = lazy(() => import('./modules/Flashcards.jsx'))
@@ -124,6 +124,7 @@ function LaboOuvert({ labo, onglet, version }) {
 
   const [toasts, setToasts] = useState([])
   const compteurToast = useRef(0)
+  const plafondAnnonce = useRef(false)
   const minuteurs = useRef([])
   useEffect(() => () => minuteurs.current.forEach(clearTimeout), [])
   const toast = useCallback((texte, genre = 'xp') => {
@@ -135,8 +136,13 @@ function LaboOuvert({ labo, onglet, version }) {
   const garder = useCallback((suivant) => { etatRef.current = ecrireLabo(compte, suivant); setEtat(etatRef.current) }, [compte])
 
   const gagner = useCallback((n, motif) => {
-    const gain = Math.round(n)
-    if (!(gain > 0)) return
+    const voulu = Math.round(n)
+    if (!(voulu > 0)) return
+    const gain = xpAutorise(compte, voulu)
+    if (!(gain > 0)) {
+      if (!plafondAnnonce.current) { plafondAnnonce.current = true; toast('Plafond d’XP du jour atteint : reviens demain pour en gagner encore.', 'niveau') }
+      return
+    }
     const r = gagnerXp(etatRef.current, gain, titres)
     garder(r.etat)
     try { ecrireProgression(compte, noterJour(lireProgression(compte))) } catch { /* la série est secondaire */ }

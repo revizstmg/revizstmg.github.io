@@ -94,7 +94,7 @@
       "question": "Que signifie ثَلَاثَة ?",
       "choix": [
         "quatre",
-        "trois (3)",
+        "trois",
         "cinq",
         "deux"
       ],
@@ -195,7 +195,7 @@
       "choix": [
         "dix",
         "mille",
-        "cent (100)",
+        "cent",
         "cinquante"
       ],
       "bonne": 2,
@@ -354,7 +354,7 @@
       "question": "Que vaut le chiffre arabe oriental ٣٠ ?",
       "choix": [
         "trois",
-        "trente (30)",
+        "trente",
         "treize",
         "vingt"
       ],

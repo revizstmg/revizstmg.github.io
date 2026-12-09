@@ -79,7 +79,7 @@
       "question": "Quelle expression signifie « le livre de l’étudiant » ?",
       "choix": [
         "الطَّالِبُ الكِتَابُ",
-        "كِتَابُ الطَّالِبِ (idafa)",
+        "كِتَابُ الطَّالِبِ",
         "كِتَابٌ الطَّالِبُ",
         "كِتَابَانِ الطَّالِبُ"
       ],
@@ -119,7 +119,7 @@
       "question": "Dans مَدْرَسَةُ البَنَاتِ, comment se lit la ة du premier mot ?",
       "choix": [
         "comme un « h »",
-        "comme un « t » (madrasatu)",
+        "comme un « t »",
         "elle ne se lit pas",
         "comme un « k »"
       ],
