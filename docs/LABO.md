@@ -509,3 +509,7 @@ Chaque langue (en, es, de, it, ar) peut avoir autant de **Labos riches d'exercic
 - Entrée dans `app/src/labo/registre/langues-<l>.js` : `export default [entreeLecture('<l>'), { id: 'lng-<l>-<sujet>', titre: 'Labo : …', emoji, resume, matiere: 'langues', langue: '<l>', theme: <thème de compréhension de la langue s'il existe, sinon l'omettre>, sections: [0], chapitre: '…', modules: [...], donnees: () => import('../data/lng-<l>-<sujet>.json') }]`.
 - Contenu : mêmes schémas que §3 (flashcards, qcm, vraiFaux, classer, cas, plusMoins). Consignes et explications en français, langue étudiée pour les énoncés ; arabe : `dir` rtl géré par l'affichage.
 - Pas de générateur chiffré. Valider avec `tests/labo-validation.js` comme les autres Labos riches.
+
+## 15. Thèmes visuels
+
+`app/src/labo/themes.js` (liste, thème automatique par exercice, choix mémorisé par compte dans `stmg_labo_theme_v1`), `ChoixTheme.jsx` (liste « Apparence » dans l'en-tête du Labo) et la fin de `labo.css`. Le thème est posé en `data-labo-theme` sur `#labo-panneau` ; chaque thème redéfinit les variables du site (`--c-ink`, `--c-card`, `--c-accent`…) dans ce panneau, donc tous les modules suivent sans changement de code. Automatique : jeu télé (QCM, flashcards, vrai/faux, classer, lecture), journal comptable (cas, calcul, escalier, plus ou moins), sujet de bac (épreuve), classique (parcours, erreurs). Un nouveau thème = un bloc CSS + une entrée dans `THEMES` ; `tests/parcours/labo-themes.spec.js` vérifie le contraste AA, les 44 px et l'absence de débordement à 360 px, en clair et en sombre.

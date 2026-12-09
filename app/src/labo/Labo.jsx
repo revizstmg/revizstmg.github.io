@@ -11,6 +11,8 @@ import { getLabo, aEpreuve, ongletValide, ongletsDeclares, ongletsDisponibles, o
 import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
+import ChoixTheme from './ChoixTheme.jsx'
+import { THEMES, ecrireTheme, lireTheme, themeEffectif } from './themes.js'
 import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo, etapesParcours, lireProgression, ecrireProgression, noterJour, noterOuverture, niveauxMaitrises } from './progression.js'
 import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
@@ -74,6 +76,8 @@ function LaboOuvert({ labo, onglet, version }) {
   const matiere = getSubject(labo.matiere)
 
   const [etat, setEtat] = useState(() => lireLabo(compte))
+  const [choixTheme, setChoixTheme] = useState(() => lireTheme(compte))
+  const changerTheme = (id) => { setChoixTheme(id); ecrireTheme(compte, id) }
   const etatRef = useRef(etat)
   useEffect(() => { const e = lireLabo(compte); etatRef.current = e; setEtat(e) }, [compte])
 
@@ -253,6 +257,10 @@ function LaboOuvert({ labo, onglet, version }) {
         </nav>
         <h1 className={`font-display font-medium leading-tight ${complet ? 'text-2xl' : 'text-xl'}`}><span aria-hidden>{labo.emoji} </span>{labo.titre}</h1>
         <p className="mt-1 text-sm" data-labo-niveau>{titre.nom} <span className="labo-doux">· {titre.xp} XP</span></p>
+        <details className="mt-1" data-labo-apparence>
+          <summary className="labo-resume">Apparence : {(THEMES.find((t) => t.id === choixTheme) || THEMES[0]).nom}</summary>
+          <ChoixTheme valeur={choixTheme} onChange={changerTheme} />
+        </details>
       </header>
 
       <div role="tablist" aria-label="Exercices du Labo" className="labo-onglets" style={{ '--labo-n': Math.min(Math.max(barre.length, 1), 6), '--labo-colonnes': barre.length > 6 ? 4 : 3 }}>
@@ -275,7 +283,7 @@ function LaboOuvert({ labo, onglet, version }) {
         ))}
       </div>
 
-      <div role="tabpanel" id="labo-panneau" aria-labelledby={`labo-onglet-${onglet}`} tabIndex={0} className="labo-panneau">
+      <div role="tabpanel" id="labo-panneau" aria-labelledby={`labo-onglet-${onglet}`} tabIndex={0} className="labo-panneau" data-labo-theme={themeEffectif(choixTheme, onglet)}>
         {erreurChargement ? (
           <p className="card p-4" role="alert">Le contenu du Labo n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p>
         ) : !donnees || (aEpreuve(labo) && onglet === 'epreuve' && !epreuves) ? (
