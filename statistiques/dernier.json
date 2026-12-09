@@ -1,8 +1,57 @@
 {
- "date": "2026-12-08",
- "heure": "2026-12-08T16:12:39.270Z",
+ "date": "2026-12-09",
+ "heure": "2026-12-09T18:40:33.459Z",
  "utilisation": {
-  "erreur": "Supabase injoignable (Le serveur ne répond pas. Vérifie ta connexion puis réessaie.)"
+  "profs": 4,
+  "eleves": 26,
+  "classes": 3,
+  "comptes": 30,
+  "niveaux": {
+   "premiere-stmg": 6,
+   "terminale-stmg": 20
+  },
+  "vues_7j": 324,
+  "actifs_1j": 3,
+  "actifs_7j": 10,
+  "ecrans_7j": {
+   "cgu": 1,
+   "moi": 1,
+   "amis": 2,
+   "defi": 3,
+   "guide": 11,
+   "theme": 39,
+   "classe": 4,
+   "entree": 59,
+   "accueil": 42,
+   "matiere": 71,
+   "boutique": 1,
+   "chapitre": 38,
+   "revision": 50,
+   "introuvable": 2
+  },
+  "vues_hier": 76,
+  "actifs_30j": 17,
+  "defis_amis": 0,
+  "visites_7j": 88,
+  "nouveaux_7j": 9,
+  "specialites": {
+   "sig": 1,
+   "mercatique": 5,
+   "gestion-finance": 10,
+   "rh-communication": 4
+  },
+  "joueurs_amis": 2,
+  "nouveaux_30j": 15,
+  "rappels_push": 0,
+  "visites_hier": 15,
+  "defis_amis_7j": 0,
+  "sessions_live": 0,
+  "quiz_de_classe": 0,
+  "suivis_parents": 0,
+  "signalements_7j": 0,
+  "eleves_en_classe": 2,
+  "signalements_a_traiter": 0,
+  "suivis_parents_actifs_7j": 0
  },
  "contenu": {
   "matieres": 19,
@@ -10,9 +59,9 @@
   "premiere": 8,
   "themes": 110,
   "chapitres": 862,
-  "series": 5357,
-  "questions": 25447,
-  "flashcards": 2430
+  "series": 5337,
+  "questions": 25347,
+  "flashcards": 2421
  },
  "publication": {
   "ci": {
@@ -21,13 +70,13 @@
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-12-08T15:51:18Z"
+   "date": "2026-12-09T16:05:48Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-12-08T15:51:18Z"
+   "date": "2026-12-09T16:05:48Z"
   },
-  "modifications7j": 26
+  "modifications7j": 28
  },
  "tests": "success"
 }
