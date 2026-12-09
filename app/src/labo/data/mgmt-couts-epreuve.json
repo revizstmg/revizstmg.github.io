@@ -1,0 +1,7 @@
+{
+  "id": "mgmt-couts",
+  "versions": [
+    { "id": "A", "titre": "Exercice A : coûts spécifiques", "generateur": "coutsSpecifiques", "duree": 40 },
+    { "id": "B", "titre": "Exercice B : coûts complets", "generateur": "coutsComplets", "duree": 30 }
+  ]
+}
