@@ -284,3 +284,54 @@ html.dark .ep-pointille { stroke: var(--c-accent); }
 
 /* Fragment arabe dans un énoncé français (voir modules/bidi.jsx) : lecture de droite à gauche, taille et interligne adaptés. */
 .labo-ar { font-size: 1.15em; line-height: 1.8; unicode-bidi: isolate; }
+
+/* ===== Thèmes visuels (themes.js) : on redéfinit les variables du site dans le panneau, les composants suivent ===== */
+.labo-theme { display: grid; gap: .35rem; padding: .25rem 0 .5rem; }
+.labo-theme-select { min-height: 48px; max-width: 22rem; padding: .4rem .75rem; font-size: 16px; color: var(--c-ink); background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 8px; }
+
+/* Jeu télé : bleu nuit et or. Réponses en rectangles très arrondis (pas de gélules : les phrases tiennent). */
+.labo-panneau[data-labo-theme='tele'] { --c-ink: #ffffff; --c-card: #241b7a; --c-accent: #ffcc29; --c-accent-fort: #ffcc29; --c-accent-texte: #ffd75e; --labo-trait: #ffcc29; --labo-ok: #7ff0b0; --labo-ko: #ffb3b6; --labo-ok-fond: #0f5a3a; --labo-ko-fond: #6a1d2b; padding: .75rem; border-radius: 20px; background: radial-gradient(120% 90% at 50% 0, #3a2bb8, #1b1464 70%); color: #fff; }
+.labo-panneau[data-labo-theme='tele'] .card { background: #241b7a; border: 2px solid #ffcc29; color: #fff; box-shadow: none; }
+.labo-panneau[data-labo-theme='tele'] .btn-primary { background: #ffcc29 !important; color: #1b1464 !important; }
+.labo-panneau[data-labo-theme='tele'] .btn-ghost { color: #fff; border-color: #ffcc29; }
+.labo-panneau[data-labo-theme='tele'] .labo-reponse, .labo-panneau[data-labo-theme='tele'] .labo-pm, .labo-panneau[data-labo-theme='tele'] .labo-case { background: linear-gradient(#2a2090, #1b1464); border: 2px solid #ffcc29; border-radius: 16px; color: #fff; }
+.labo-panneau[data-labo-theme='tele'] .labo-juste { background: #0f5a3a; border-color: #7ff0b0; }
+.labo-panneau[data-labo-theme='tele'] .labo-faux { background: #6a1d2b; border-color: #ffb3b6; }
+.labo-panneau[data-labo-theme='tele'] .labo-xp { background: #ffffff33; }
+.labo-panneau[data-labo-theme='tele'] .labo-xp > span { background: #ffcc29; }
+.labo-panneau[data-labo-theme='tele'] a { color: #ffd75e; }
+@media (min-width: 560px) { .labo-panneau[data-labo-theme='tele'] ul.space-y-2:has(> li > .labo-reponse) { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; } .labo-panneau[data-labo-theme='tele'] ul.space-y-2:has(> li > .labo-reponse) > li { margin: 0; } }
+.labo-panneau[data-labo-theme='tele'] ul.space-y-2:has(> li > .labo-reponse) .labo-reponse { height: 100%; }
+
+/* Journal comptable : papier vert pâle, colonne des montants, règle de livre de comptes. */
+.labo-panneau[data-labo-theme='compta'] { --c-ink: #1b2b22; --c-card: #f2f7ef; --c-accent: #1f6b45; --c-accent-fort: #1f6b45; --c-accent-texte: #165235; --labo-trait: #8fbba0; --labo-ok: #14633a; --labo-ko: #9b1c1c; --labo-ok-fond: #d6efdf; --labo-ko-fond: #f7dede; padding: .75rem; border-radius: 6px; background: #e4efe0; color: #1b2b22; font-variant-numeric: tabular-nums; }
+.labo-panneau[data-labo-theme='compta'] .card { background-color: #f2f7ef; background-image: repeating-linear-gradient(transparent 0 27px, #1f6b4522 27px 28px); border: 1px solid #8fbba0; border-radius: 3px; border-top: 3px solid #1f6b45; color: #1b2b22; box-shadow: none; }
+.labo-panneau[data-labo-theme='compta'] .btn-primary { background: #1f6b45 !important; color: #fff !important; border-radius: 2px; }
+.labo-panneau[data-labo-theme='compta'] .btn-ghost { color: #1b2b22; border-color: #1f6b45; }
+.labo-panneau[data-labo-theme='compta'] .labo-reponse, .labo-panneau[data-labo-theme='compta'] .labo-pm, .labo-panneau[data-labo-theme='compta'] .labo-case, .labo-panneau[data-labo-theme='compta'] .labo-ligne-barre { background: #fff; border-radius: 2px; color: #1b2b22; }
+.labo-panneau[data-labo-theme='compta'] .labo-montant, .labo-panneau[data-labo-theme='compta'] .labo-pm-etat { padding-left: .6rem; border-left: 1px solid #1f6b4566; }
+.labo-panneau[data-labo-theme='compta'] .labo-touche { border-radius: 2px; }
+
+/* Sujet de bac : blanc, noir, empattements, angles droits. */
+.labo-panneau[data-labo-theme='sujet'] { --c-ink: #111111; --c-card: #ffffff; --c-accent: #0b2f6b; --c-accent-fort: #0b2f6b; --c-accent-texte: #0b2f6b; --labo-trait: #111111; --labo-ok: #14633a; --labo-ko: #9b1c1c; --labo-ok-fond: #e1f3e8; --labo-ko-fond: #f8e3e3; padding: .75rem; background: #ececec; color: #111; font-family: Georgia, 'Times New Roman', serif; }
+.labo-panneau[data-labo-theme='sujet'] .card { background: #fff; border: 1.5px solid #111; border-radius: 0; box-shadow: none; color: #111; }
+.labo-panneau[data-labo-theme='sujet'] .card:first-child::before { content: 'BACCALAURÉAT STMG · ÉPREUVE BLANCHE'; display: block; margin-bottom: .6rem; padding-bottom: .5rem; border-bottom: 1.5px solid #111; font: 700 .72rem/1 system-ui, sans-serif; letter-spacing: .12em; }
+.labo-panneau[data-labo-theme='sujet'] .btn-primary { background: #0b2f6b !important; color: #fff !important; border-radius: 0; }
+.labo-panneau[data-labo-theme='sujet'] .btn-ghost { color: #111; border-color: #111; border-radius: 0; }
+.labo-panneau[data-labo-theme='sujet'] .labo-reponse, .labo-panneau[data-labo-theme='sujet'] .labo-pm, .labo-panneau[data-labo-theme='sujet'] .labo-case { border: 1.5px solid #111; border-radius: 0; background: #fff; color: #111; }
+
+/* Épure : papier crème, filets fins, rien qui distrait. */
+.labo-panneau[data-labo-theme='epure'] { --c-ink: #25262b; --c-card: #fbfaf7; --c-accent: #25262b; --c-accent-fort: #25262b; --c-accent-texte: #25262b; --labo-trait: #cfcbbd; --labo-ok: #1b6b43; --labo-ko: #a32a2a; --labo-ok-fond: #e3f1e8; --labo-ko-fond: #f6e1e1; padding: .75rem; background: #f1efe8; color: #25262b; }
+.labo-panneau[data-labo-theme='epure'] .card { background: #fbfaf7; border: 1px solid #d9d6cc; border-radius: 4px; box-shadow: none; color: #25262b; }
+.labo-panneau[data-labo-theme='epure'] .btn-primary { background: #25262b !important; color: #fbfaf7 !important; border-radius: 2px; }
+.labo-panneau[data-labo-theme='epure'] .labo-reponse, .labo-panneau[data-labo-theme='epure'] .labo-pm, .labo-panneau[data-labo-theme='epure'] .labo-case { background: transparent; border: 0; border-top: 1px solid #d9d6cc; border-radius: 0; color: #25262b; }
+
+/* Nuit calme : bleu-gris profond, contrastes doux. */
+.labo-panneau[data-labo-theme='nuit'] { --c-ink: #dbe3f0; --c-card: #1d2536; --c-accent: #8fb4ff; --c-accent-fort: #8fb4ff; --c-accent-texte: #a9c5ff; --labo-trait: #3a4766; --labo-ok: #7be0aa; --labo-ko: #ff9d9d; --labo-ok-fond: #12402c; --labo-ko-fond: #4a1f27; padding: .75rem; border-radius: 14px; background: #141a26; color: #dbe3f0; }
+.labo-panneau[data-labo-theme='nuit'] .card { background: #1d2536; border: 1px solid #3a4766; box-shadow: none; color: #dbe3f0; }
+.labo-panneau[data-labo-theme='nuit'] .btn-primary { background: #8fb4ff !important; color: #101624 !important; }
+.labo-panneau[data-labo-theme='nuit'] .btn-ghost { color: #dbe3f0; border-color: #3a4766; }
+.labo-panneau[data-labo-theme='nuit'] .labo-reponse, .labo-panneau[data-labo-theme='nuit'] .labo-pm, .labo-panneau[data-labo-theme='nuit'] .labo-case { background: #232d44; color: #dbe3f0; }
+.labo-panneau[data-labo-theme='nuit'] a { color: #a9c5ff; }
+/* Pas de fondu de couleur quand le thème change d'un onglet à l'autre : l'élève ne voit pas de teintes intermédiaires. */
+.labo-panneau[data-labo-theme] * { transition: none !important; }
