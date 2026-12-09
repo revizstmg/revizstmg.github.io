@@ -64,6 +64,7 @@ const Missions = lazy(() => import('./pages/Missions.jsx'))
 const Labo = lazy(() => import('./labo/Labo.jsx'))
 const LaboAuto = lazy(() => import('./labo/LaboAuto.jsx'))
 const LaboEspace = lazy(() => import('./labo/LaboEspace.jsx'))
+const LaboCouts = lazy(() => import('./labo/LaboCouts.jsx'))
 const LaboMatiere = lazy(() => import('./labo/LaboEspace.jsx').then((m) => ({ default: m.LaboMatiere })))
 const LaboAutoParDefaut = lazy(() => import('./labo/LaboAuto.jsx').then((m) => ({ default: m.LaboAutoParDefaut })))
 
@@ -140,6 +141,7 @@ export default function App() {
         <Route path="/jeu-maths/:tid/:cidx" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/jeu-maths/:tid/:cidx/:sous" element={<ContenuMatiere><JeuMathsPage /></ContenuMatiere>} />
         <Route path="/labo" element={<LaboEspace />} />
+        <Route path="/labo/outils/couts" element={<LaboCouts />} />
         <Route path="/labo/m" element={<Navigate to="/labo" replace />} />
         <Route path="/labo/m/:matiere" element={<LaboMatiere />} />
         <Route path="/labo/auto/:themeId/:idx" element={<LaboAutoParDefaut />} />
