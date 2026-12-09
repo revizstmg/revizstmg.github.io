@@ -38,3 +38,11 @@ test('un chapitre court ne multiplie pas les trois formats du même lot',()=>{
  expect(gaps[0].questions).toHaveLength(3)
  expect(gaps[0].questionCount).toBeLessThan(3)
 })
+test('un terme en gras qui contient « — » ne laisse aucun ** orphelin et les propositions d’un QCM sont toutes distinctes',()=>{
+ const blocs=[...cours(),{t:'list',c:Array.from({length:6},(_,i)=>`**Thèse ${i} — l’art imite ${i}** : une position précise et développée sur la question ${i}.`)}]
+ const games=chapter(blocs).games
+ const textes=JSON.stringify(games)
+ expect(textes).not.toMatch(/\*\*/)
+ const cle=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+ for(const g of games.filter(x=>x.type==='qcm'))for(const q of g.questions)expect(new Set(q.choices.map(cle)).size).toBe(q.choices.length)
+})

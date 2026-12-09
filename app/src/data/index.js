@@ -512,12 +512,21 @@ export function datesCompatibles(d1, d2) {
 // même section → l'exercice reste propre au chapitre.
 // exclut(p, a) : vrai si la réponse a ne peut pas servir de distracteur pour p
 // (notion liée : elle serait aussi juste).
+// Clé de comparaison de deux propositions : sans casse, accents ni ponctuation (« Rentabilité, profit » = « rentabilité profit »).
+const cleChoix = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+// « en 1945 », « en mars 1938 », « le 8 mai 1945 » : la préposition qui convient à la date.
+const enDate = (d) => (/^\d{1,2}(?:er)?\s+\p{L}+\s+\d{4}/u.test(String(d)) ? `le ${d}` : `en ${d}`)
 function qcmFromPairs(pairs, id, title, exclut = null) {
-  const answers = [...new Set(pairs.map((p) => p.a).filter((a) => a && a.length))]
+  const answers = [...new Map(pairs.map((p) => p.a).filter((a) => a && a.length).map((a) => [cleChoix(a), a])).values()]
   if (answers.length < 3) return null
   const questions = shuffle(pairs)
     .map((p) => {
-      const distractors = shuffle(answers.filter((a) => a !== p.a && !(exclut && exclut(p, a)))).slice(0, 3)
+      const distractors = []
+      for (const a of shuffle(answers)) {
+        if (distractors.length >= 3) break
+        if (cleChoix(a) === cleChoix(p.a) || (exclut && exclut(p, a))) continue
+        distractors.push(a)
+      }
       const choices = shuffle([p.a, ...distractors])
       return { q: p.q, choices, answer: choices.indexOf(p.a), explain: p.e || `${p.q} → ${p.a}`, drawSource: p.drawSource || p.q }
     })
@@ -718,11 +727,12 @@ function sectionPairs(sec) {
   for (const item of notionItems) {
     const s = String(item)
     if (!s.includes('**')) continue
-    const m = s.match(/^(.{3,60}?)\s*[:—–]\s+(.+)$/)
+    // Terme en gras entier (« **Thèse 1 — l’art imite** : … ») : on coupe après le gras, pas au premier « — » de l'intérieur.
+    const m = s.match(/^\*\*([^*]{3,60}?)\*\*\s*[:—–]\s+(.+)$/) || s.match(/^(.{3,60}?)\s*[:—–]\s+(.+)$/)
     if (!m) continue
     // « 5. La mineure » → « La mineure » : le numéro de liste n'est pas la notion.
-    const term = stripMd(m[1]).replace(/[;,.]$/, '').replace(/^\d+\s*[.)]\s*/, '').trim()
-    const def = stripMd(m[2]).replace(/[;.]$/, '').trim()
+    const term = stripMd(m[1]).replace(/\*\*/g, '').replace(/[;,.]$/, '').replace(/^\d+\s*[.)]\s*/, '').trim()
+    const def = stripMd(m[2]).replace(/\*\*/g, '').replace(/[;.]$/, '').trim()
     if (estEtapeMethode(term)) continue
     if (term && def.length > 3 && term.length <= 50) defPairs.push({ term, def })
   }
@@ -980,7 +990,7 @@ function sectionExercises(sec, theme, idx, complete = false) {
   // 1) QCM des dates + « écris la date » + remise en ordre chronologique.
   if (datePairs.length >= 3 && uniqEvents.length >= 3) {
     const dateDe = new Map(datePairs.map((p) => [p.e, p.d]))
-    const qDate = qcmFromPairs(datePairs.map((p) => ({ q: `Que se passe-t-il en ${p.d} ?`, a: p.e, e: `${p.d} : ${p.e}`, d: p.d })), `${base}::qdate`, 'QCM — les dates du chapitre', (p, a) => datesCompatibles(p.d, dateDe.get(a)))
+    const qDate = qcmFromPairs(datePairs.map((p) => ({ q: `Que se passe-t-il ${enDate(p.d)} ?`, a: p.e, e: `${p.d} : ${p.e}`, d: p.d })), `${base}::qdate`, 'QCM — les dates du chapitre', (p, a) => datesCompatibles(p.d, dateDe.get(a)))
     if (qDate && qDate.questions.length >= 3) out.push(qDate)
     const sDate = saisieFromItems(datePairs.filter((p) => String(p.d).length <= 24).map((p) => ({ prompt: `À quelle date : ${p.e} ?`, answer: p.d, explain: `${p.e} → ${p.d}` })), `${base}::sdate`, 'Écris la date — ce chapitre', '📅')
     if (sDate) out.push(sDate)

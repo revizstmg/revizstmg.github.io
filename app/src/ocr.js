@@ -3,6 +3,7 @@
 // navigateur : l'image ne quitte jamais l'appareil. Nécessite une connexion la
 // première fois (téléchargement du moteur + données de langue), puis c'est mis
 // en cache par le navigateur.
+const TESS_SRI = 'sha384-GJqSu7vueQ9qN0E9yLPb3Wtpd7OrgK8KmYzC8T1IysG1bcvxvIO4qtYR/D3A991F'
 const TESS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js'
 let loaderPromise = null
 
@@ -44,6 +45,8 @@ function loadTesseract() {
   loaderPromise = new Promise((resolve, reject) => {
     const s = document.createElement('script')
     s.src = TESS_URL
+    s.integrity = TESS_SRI // le script ne s'exécute que s'il est identique à celui qu'on a vérifié
+    s.crossOrigin = 'anonymous'
     s.async = true
     s.onload = () => (window.Tesseract ? resolve(window.Tesseract) : reject(new Error('ocr-unavailable')))
     s.onerror = () => { loaderPromise = null; reject(new Error('ocr-load-failed')) }
