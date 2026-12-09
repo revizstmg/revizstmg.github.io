@@ -187,7 +187,17 @@ export function PaginatedCourse({ sec, color, prevLabel, onPrev, themeId, subjec
     savePosition(state.account?.id, { subjectId, themeId, chapterIndex: sectionIdx, chapterTitle: sec.h, page })
   }, [state.account?.id, subjectId, themeId, sectionIdx, page])
   const last = list.length - 1
-  const toTop = (ref) => { try { (ref?.current || window).scrollTo({ top: 0, behavior: 'smooth' }) } catch { (ref?.current || window).scrollTo(0, 0) } }
+  // Plein écran : haut de la feuille. Vue normale : début de la feuille de cours (pas le haut de toute la page, qui ferait remonter
+  // jusqu'à l'en-tête du chapitre) ; si la feuille est déjà visible en entier, on ne bouge pas.
+  const racineRef = useRef(null)
+  const toTop = (ref) => {
+    if (ref?.current) { try { ref.current.scrollTo({ top: 0, behavior: 'smooth' }) } catch { ref.current.scrollTo(0, 0) } return }
+    const r = racineRef.current
+    if (!r) return
+    const haut = r.getBoundingClientRect().top
+    if (haut >= 56 && haut < window.innerHeight * 0.5) return
+    try { r.scrollIntoView({ block: 'start', behavior: 'smooth' }) } catch { r.scrollIntoView() }
+  }
   const goPrev = () => { if (page > 0) { setPage(page - 1); toTop(full ? fullRef : null) } else { setFull(false); onPrev?.() } }
   // La dernière fiche revient au début du même cours, y compris en plein écran.
   const goNext = () => { setPage(page < last ? page + 1 : 0); toTop(full ? fullRef : null) }
@@ -249,7 +259,7 @@ export function PaginatedCourse({ sec, color, prevLabel, onPrev, themeId, subjec
   )
 
   return (
-    <section className="reader">
+    <section className="reader" ref={racineRef} style={{ scrollMarginTop: 72 }}>
       {/* En-tête imprimé (visible uniquement à l'impression, en haut de chaque fiche) */}
       <div className="print-only print-header" style={{ display: 'none' }}>
         <div className="print-title"><CourseText text={sec.h || ''} /></div>
