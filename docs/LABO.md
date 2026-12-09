@@ -513,3 +513,13 @@ Chaque langue (en, es, de, it, ar) peut avoir autant de **Labos riches d'exercic
 ## 15. Thèmes visuels
 
 `app/src/labo/themes.js` (liste, thème automatique par exercice, choix mémorisé par compte dans `stmg_labo_theme_v1`), `ChoixTheme.jsx` (liste « Apparence » dans l'en-tête du Labo) et la fin de `labo.css`. Le thème est posé en `data-labo-theme` sur `#labo-panneau` ; chaque thème redéfinit les variables du site (`--c-ink`, `--c-card`, `--c-accent`…) dans ce panneau, donc tous les modules suivent sans changement de code. Automatique : jeu télé (QCM, flashcards, vrai/faux, classer), journal comptable (cas, calcul, escalier, plus ou moins), sujet de bac (épreuve), classique (parcours, erreurs). Un nouveau thème = un bloc CSS + une entrée dans `THEMES` ; `tests/parcours/labo-themes.spec.js` vérifie le contraste AA, les 44 px et l'absence de débordement à 360 px, en clair et en sombre.
+
+## 16. Management : épreuves de contrôle des coûts
+
+Labo `mgmt-couts` (`registre/management.js`, chapitre « La compétitivité : prix ou hors-prix, coûts ou différenciation », thème `mgmt-t1`, section 3). Il n'a que le module `epreuve` : deux versions générées, notées sur 20, à contexte et chiffres neufs à chaque tirage.
+
+- **A, coûts spécifiques** (`coutsSpecifiques`, `generateurs/management.js`) : charges variables, charges fixes, tableau différentiel, seuil de rentabilité en valeur et en volume, faisabilité. Le tirage est refait tant que CA − CV n'est pas supérieur à 1,2 × CF (projet toujours faisable). La faisabilité n'accepte que des formulations positives (« est faisable », « oui »…).
+- **B, coûts complets** (`coutsComplets`) : coût d'achat, de production, hors production, coût de revient unitaire, prix de vente public TTC ((coût de revient + marge) × 1,2).
+- Tolérance sur un montant : le plus grand de 0,02 € et de 0,001 % de la valeur ; pourcentages à 0,05 point ; volume à 0,5 unité.
+- Barème : le moteur limite une question à 10 points et en exige 3 au moins ; le tableau du coût de revient est donc découpé en trois (achat, production et hors production, total).
+- Test : `tests/labo-couts.test.js` (copie parfaite = 20/20 sur 25 tirages, copie vide = 0, faisabilité).
