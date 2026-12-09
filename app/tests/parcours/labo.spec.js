@@ -195,6 +195,7 @@ test('QCM : dix questions, indice, sans-faute et badge', async ({ page }) => {
 test('Vrai/Faux : 60 s, +3 XP par bonne réponse, −3 s par erreur, À retenir, record et badge', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
+  // Horloge simulée : la vérification « stable » de Playwright (images d'animation) peut rester bloquée, d'où click({ force: true }).
   await page.clock.install()
   await page.goto(`${LABO}/vrai-faux`); await attendreAccueil(page)
   await expect(page.locator('[data-vf-record]')).toContainText('Meilleur score : 0')
@@ -203,12 +204,12 @@ test('Vrai/Faux : 60 s, +3 XP par bonne réponse, −3 s par erreur, À retenir,
   const verite = (texte) => donnees.vraiFaux.find((v) => v.texte === texte).vrai
   // une erreur volontaire : −3 s
   const premier = await page.locator('[data-vf-enonce]').innerText()
-  await page.locator(`[data-vf-reponse="${verite(premier) ? 'faux' : 'vrai'}"]`).click()
+  await page.locator(`[data-vf-reponse="${verite(premier) ? 'faux' : 'vrai'}"]`).click({ force: true })
   await expect(page.locator('[data-vf-temps]')).toContainText(/Temps : 5[6-7] s/)
   // 15 bonnes réponses d'affilée
   for (let k = 0; k < 15; k++) {
     const t = await page.locator('[data-vf-enonce]').innerText()
-    await page.locator(`[data-vf-reponse="${verite(t) ? 'vrai' : 'faux'}"]`).click()
+    await page.locator(`[data-vf-reponse="${verite(t) ? 'vrai' : 'faux'}"]`).click({ force: true })
   }
   await expect(page.locator('[data-vf-score]')).toContainText('Score : 15')
   await page.clock.fastForward(61000)
