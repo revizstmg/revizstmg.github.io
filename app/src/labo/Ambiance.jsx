@@ -1,20 +1,46 @@
 // Décor du Labo (purement visuel, caché des lecteurs d'écran) : la paillasse du bandeau, et les confettis des grands moments.
 // Les animations ne tournent que si l'élève n'a pas demandé de mouvement réduit (voir labo.css).
-const BULLES = [
-  { g: 7, x: 12, d: 0, t: 7 }, { g: 11, x: 28, d: 2.2, t: 9 }, { g: 6, x: 47, d: 4.1, t: 6.5 },
-  { g: 9, x: 63, d: 1.3, t: 8 }, { g: 5, x: 78, d: 3.4, t: 7.5 }, { g: 10, x: 90, d: 5.2, t: 9.5 },
-]
-
+// Décor marin des bandeaux : vagues qui glissent et rose des vents (la carte d'exploration du Labo).
 export function Paillasse({ couleur }) {
   return (
     <span className="labo-deco" aria-hidden style={couleur ? { '--labo-teinte': couleur } : undefined}>
-      {BULLES.map((b, i) => <i key={i} className="labo-bulle" style={{ '--g': `${b.g}px`, left: `${b.x}%`, animationDelay: `${b.d}s`, animationDuration: `${b.t}s` }} />)}
-      <svg className="labo-fiole" viewBox="0 0 64 80" width="64" height="80" focusable="false">
-        <path d="M24 4h16v4h-3v18l17 36a8 8 0 0 1-7.2 11.5H17.2A8 8 0 0 1 10 62l17-36V8h-3z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M18 54h28l7.5 16a5 5 0 0 1-4.5 7H15a5 5 0 0 1-4.5-7z" fill="currentColor" opacity=".35" />
-        <circle cx="30" cy="62" r="2.5" fill="currentColor" /><circle cx="39" cy="67" r="1.8" fill="currentColor" />
+      <svg className="labo-rose" viewBox="0 0 80 80" width="84" height="84" focusable="false">
+        <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="1.5" /><circle cx="40" cy="40" r="26" fill="none" stroke="currentColor" strokeWidth=".8" strokeDasharray="2 3" />
+        <path d="M40 2l6 34 -6 6 -6 -6z M40 78l-6 -34 6 -6 6 6z M2 40l34 -6 6 6 -6 6z M78 40l-34 6 -6 -6 6 -6z" fill="currentColor" opacity=".8" />
+        <path d="M40 2l6 34h-12z" fill="#ffd75e" />
+      </svg>
+      <svg className="labo-vagues" viewBox="0 0 400 24" preserveAspectRatio="none" focusable="false">
+        <path d="M0 12c25 0 25-8 50-8s25 8 50 8 25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8 25-8 50-8 25 8 50 8V24H0z" fill="currentColor" />
       </svg>
     </span>
+  )
+}
+
+// Île d'une matière sur la carte : terre, arbres qui poussent avec la maîtrise, phare et drapeau quand tout est maîtrisé,
+// brume qui se lève (la brume est un calque CSS, voir .labo-brume). Pur décor : l'état est écrit dans le texte de la carte.
+const FORMES = [
+  'M14 52C6 40 12 22 30 16c14-5 24 2 40 0 16-2 30 8 32 24 2 16-10 30-30 32-18 2-26-6-44-4-12 1-20-4-14-16z',
+  'M10 46c-2-16 10-30 28-32 16-2 22 6 40 4 18-2 32 10 30 26-2 18-16 28-36 28-16 0-24-8-36-8-12 0-24-6-26-18z',
+  'M16 56C4 44 8 24 26 18c16-6 30 4 46-2 16-6 34 6 32 24-2 18-14 30-34 30-16 0-20-6-36-4-10 1-14-6-18-10z',
+]
+const ARBRES = [[34, 40], [58, 34], [76, 46], [46, 54], [88, 38], [66, 58], [28, 52]]
+export function Ile({ pct, forme = 0, maitrise }) {
+  const arbres = pct >= 85 ? 7 : pct >= 60 ? 5 : pct >= 35 ? 3 : pct >= 12 ? 1 : 0
+  return (
+    <svg className="labo-ile-art" viewBox="0 0 120 90" width="120" height="90" aria-hidden focusable="false" style={{ '--niveau': Math.max(0, Math.min(100, pct)) / 100 }}>
+      <path className="labo-ile-ecume" d={FORMES[forme % 3]} transform="translate(-2 -1) scale(1.03)" />
+      <path className="labo-ile-sable" d={FORMES[forme % 3]} />
+      <path className="labo-ile-herbe" d={FORMES[forme % 3]} transform="translate(12 9) scale(.86)" />
+      {ARBRES.slice(0, arbres).map(([x, y], i) => (
+        <g key={i} className="labo-arbre"><rect x={x - 1} y={y} width="2.4" height="6" fill="#6b4a2b" /><circle cx={x} cy={y - 2} r="6" fill="#2f7d4a" /><circle cx={x - 2} cy={y - 4} r="3" fill="#4aa163" /></g>
+      ))}
+      {maitrise && (
+        <g className="labo-phare">
+          <path d="M82 20l4-14h6l4 14z" fill="#f4efe6" stroke="#8a5a14" strokeWidth="1" /><rect x="84" y="10" width="10" height="3" fill="#c0392b" /><circle cx="89" cy="4" r="3.2" fill="#ffd75e" />
+          <path d="M24 30V12" stroke="#6b4a2b" strokeWidth="1.6" /><path d="M24 12l14 4-14 5z" fill="#c0392b" />
+        </g>
+      )}
+    </svg>
   )
 }
 

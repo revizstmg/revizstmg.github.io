@@ -33,6 +33,7 @@ import { estPagePayante } from '../data/acces.js'
 import { useFocus } from '../focus.jsx'
 import { useInstall } from '../pwa.js'
 import { compterEcran } from '../mesure.js'
+import BarreLabo from '../labo/Instruments.jsx'
 
 const LANGS = [{ code: 'de', label: 'Deutsch' }, { code: 'fr', label: 'Français' }, { code: 'en', label: 'English' }, { code: 'es', label: 'Español' }, { code: 'it', label: 'Italiano' }, { code: 'ar', label: 'العربية' }]
 
@@ -346,7 +347,7 @@ export default function Layout({ children }) {
 
       {/* Barre d'onglets en bas (application) : espace réservé + barre fixe. */}
       {state.track && <div aria-hidden className="no-print" style={{ height: 'calc(env(safe-area-inset-bottom) + 4.25rem)' }} />}
-      {state.track && <BottomNav />}
+      {state.track && (/^\/labo(\/|$)/.test(pathname) && !pathname.startsWith('/labo/outils') ? <BarreLabo repli={<BottomNav />} /> : <BottomNav />)}
 
       {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
       {dictOpen && <Dictionary onClose={() => setDictOpen(false)} />}

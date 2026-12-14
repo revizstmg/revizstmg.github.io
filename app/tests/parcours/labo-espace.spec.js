@@ -6,7 +6,7 @@ import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 const COMPTE = '00000000-0000-4000-8000-000000000001'
 const MATIERE = './#/labo/m/gestion-finance'
 // Les thèmes de la page matière sont repliés (sauf le premier à faire) : les tests qui visent une ligne les ouvrent d'abord.
-const ouvrirThemes = (page) => page.locator('[data-labo-theme-bloc]').evaluateAll((d) => d.forEach((x) => { x.open = true }))
+const ouvrirThemes = async (page) => { await page.locator('[data-labo-theme-bloc]').first().waitFor(); await page.locator('[data-labo-theme-bloc]').evaluateAll((d) => d.forEach((x) => { x.open = true })) }
 const ligneAuto = (page) => page.locator('[data-labo-ligne-type="auto"]').first()
 
 // Progression déjà écrite pour le compte de test (jour d'aujourd'hui + hier : série de 2 jours).
@@ -154,7 +154,12 @@ test('menu et barre du bas : entrée « Labo » dans le menu, onglet activable d
   await expect(barre.getByRole('link', { name: /Labo/ })).toBeVisible()
   await barre.getByRole('link', { name: /Labo/ }).click()
   await expect(page).toHaveURL(/#\/labo$/)
-  await expect(barre.getByRole('link', { name: /Labo/ })).toHaveAttribute('aria-current', 'page')
+  // Dans l'espace Labo, la barre du site laisse la place à la barre d'instruments (carte, reprise, erreurs, badges, sortie).
+  await expect(page.locator('[data-labo-instruments]')).toBeVisible()
+  await expect(barre.getByRole('link', { name: 'Carte du Labo' })).toHaveAttribute('aria-current', 'page')
+  await barre.getByRole('link', { name: 'Quitter le Labo' }).click()
+  await expect(page).toHaveURL(/#\/accueil$/)
+  await expect(page.locator('[data-labo-instruments]')).toHaveCount(0)
   await page.goto('./#/accueil')
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
   await menu.getByRole('link', { name: /^Labo/ }).click()
@@ -237,5 +242,20 @@ test('Langues : plusieurs Labos d’exercices par langue, ouverture d’un Labo 
     if (id.includes('-ar-')) await page.getByRole('button', { name: /^Toutes/ }).click()
     if (id.includes('-ar-')) expect(await page.locator('[dir="rtl"][lang="ar"]').count()).toBeGreaterThan(0)
   }
+  expect(erreurs).toEqual([])
+})
+
+test('carte : le bateau navigue, la carte zoome puis la matière s’ouvre ; la barre d’instruments ramène aux erreurs et aux badges', async ({ page }) => {
+  const erreurs = await preparer(page)
+  await page.goto('./#/labo'); await attendreAccueil(page)
+  await expect(page.locator('[data-labo-carte]')).toBeVisible()
+  await expect(page.locator('[data-labo-matiere]').first()).toHaveAttribute('data-labo-ile-etat', 'brume')
+  await page.locator('[data-labo-matiere="droit"]').click()
+  await expect(page).toHaveURL(/#\/labo\/m\/droit$/, { timeout: 10000 })
+  await expect(page.locator('[data-labo-instruments]')).toBeVisible()
+  await expect(page.locator('[data-instrument="route"]')).toHaveAttribute('aria-disabled', 'true')
+  await page.locator('[data-labo-instruments]').getByRole('link', { name: 'Mes badges' }).click()
+  await expect(page).toHaveURL(/#\/labo$/)
+  await expect(page.locator('#labo-badges')).toHaveJSProperty('open', true)
   expect(erreurs).toEqual([])
 })
