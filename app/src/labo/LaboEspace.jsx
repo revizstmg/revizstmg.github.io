@@ -240,11 +240,12 @@ function Chapitres({ matiere }) {
         const faits = lignes.filter((l) => etatLabo(prog, l.labo.id, l.labo.modules).etat === 'maitrise').length
         const pct = lignes.length ? Math.round((faits / lignes.length) * 100) : 0
         return (
-          <details key={t.themeId} className="card p-0" open={t.themeId === ouvert} data-labo-theme-bloc={t.themeId}>
-            <summary className="flex min-h-[56px] cursor-pointer items-center gap-3 p-3" data-labo-theme-titre>
+          <details key={t.themeId} className="card labo-baie p-0" open={t.themeId === ouvert} data-labo-theme-bloc={t.themeId}>
+            <summary className="labo-baie-titre flex min-h-[64px] cursor-pointer items-center gap-3 p-3" data-labo-theme-titre>
+              <span className="labo-ancre" aria-hidden>⚓</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-lg font-medium leading-snug">{t.titre}</span>
-                <span className="block text-xs labo-doux">{faits} sur {lignes.length} maîtrisé{faits > 1 ? 's' : ''}</span>
+                <span className="block text-xs labo-doux">{faits} sur {lignes.length} maîtrisé{faits > 1 ? 's' : ''} <span className="labo-etoiles" aria-hidden>{[0, 1, 2].map((k) => <span key={k} className={pct >= (k === 0 ? 34 : k === 1 ? 67 : 100) ? 'labo-etoile-pleine' : ''}>★</span>)}</span></span>
               </span>
               <span className="w-20 shrink-0"><Barre valeur={pct} nom={`${t.titre} : ${pct} % maîtrisé`} /></span>
             </summary>
@@ -273,8 +274,8 @@ function Ligne({ ligne, prog, suivi }) {
   const niveau = labo.modules.includes('lecture') ? niveauLecture(prog, labo.id) : null
   return (
     <li data-balise={e.etat}>
-      <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-no-translate lang="fr" className="card block min-h-[64px] space-y-1.5 p-3">
-        <span className="block font-semibold leading-snug">{ligne.titre}</span>
+      <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-no-translate lang="fr" className="labo-escale block min-h-[56px] space-y-1 px-3 py-2">
+        <span className="block text-[.95rem] font-semibold leading-snug">{ligne.titre}</span>
         <span className="flex flex-wrap items-center gap-x-3 text-xs">
           {ligne.riche && <span className="font-semibold" data-labo-riche><span aria-hidden>⭐ </span>riche</span>}
           <span className={e.etat === 'maitrise' ? 'labo-ok' : 'labo-doux'}>{LIBELLES_ETAT[e.etat]}{e.etat === 'en-cours' ? ` · ${pct} %` : ''}</span>

@@ -489,6 +489,24 @@ html.dark .labo-instruments { background: #071a2a; border-top-color: #4d7aa3; }
 .labo-sentier > li[data-balise='en-cours']::before { background: linear-gradient(90deg, #e0a800 50%, var(--c-card) 50%); border-color: #b07a00; }
 .labo-sentier > li[data-balise='maitrise']::before { content: '✓'; background: var(--labo-ok); border-color: var(--labo-ok); }
 html.dark .labo-sentier > li::before { border-color: #8ec5ff; }
-.labo-sentier > li:last-child::after { content: '⚑'; position: absolute; left: -1.62rem; bottom: -.9rem; font-size: .9rem; color: #c0392b; }
+.labo-sentier > li:last-child::after { content: none; }
+.labo-baie > div > div:last-child .labo-sentier > li:last-child::after { content: '⚑'; position: absolute; left: -1.62rem; bottom: -.9rem; font-size: .9rem; color: #c0392b; }
 @media (prefers-reduced-motion: no-preference) { .labo-sentier > li[data-balise='en-cours']::before { animation: labo-balise 2s ease-in-out infinite; } }
 @keyframes labo-balise { 0%, 100% { box-shadow: 0 0 0 0 #e0a80088; } 50% { box-shadow: 0 0 0 6px #e0a80000; } }
+
+/* ───────── Archipel de baies : un thème est une baie, ses chapitres sont des escales compactes. ───────── */
+.labo-baie { overflow: hidden; border: 2px solid color-mix(in srgb, var(--c-accent) 55%, transparent); border-radius: 26px 60px 26px 60px / 26px 40px 26px 40px;
+  background-image: linear-gradient(180deg, color-mix(in srgb, #4fb3ff 14%, var(--c-card)), var(--c-card) 90px); }
+.labo-baie[open] { border-radius: 26px 26px 26px 26px / 26px 26px 26px 26px; }
+.labo-baie-titre { position: relative; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='8'%3E%3Cpath d='M0 4c7.5 0 7.5-3 15-3s7.5 3 15 3 7.5-3 15-3 7.5 3 15 3' fill='none' stroke='%234fb3ff' stroke-opacity='.45' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: 0 100%; padding-bottom: 1rem; }
+.labo-ancre { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; font-size: 1.2rem; color: #fff; background: radial-gradient(circle at 35% 30%, #2f7d9a, #0b3446); border: 2px solid #b08d57; border-radius: 50%; }
+.labo-baie .labo-etoiles { font-size: .8rem; margin-left: .3rem; }
+html.dark .labo-baie { background-image: linear-gradient(180deg, color-mix(in srgb, #4fb3ff 10%, var(--c-card)), var(--c-card) 90px); }
+@media (prefers-reduced-motion: no-preference) { .labo-baie[open] .labo-ancre { animation: labo-tangage 3s ease-in-out infinite; } }
+
+/* Escale : une ligne compacte (balise, titre, état, petite barre). */
+.labo-escale { background: color-mix(in srgb, var(--c-card) 94%, var(--c-ink)); border: 1px solid var(--labo-trait); border-radius: 12px; color: var(--c-ink); transition: transform .15s ease, border-color .15s; }
+.labo-escale:hover, .labo-escale:focus-visible { transform: translateX(3px); border-color: var(--c-accent-fort); }
+.labo-escale .labo-xp { height: 5px; }
+.labo-sentier > li::before { top: .95rem; }
+.labo-sentier.space-y-2 > li + li { margin-top: .4rem; }

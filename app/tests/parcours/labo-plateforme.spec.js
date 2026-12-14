@@ -9,7 +9,7 @@ const CHAPITRE = './#/subject/droit/theme/droit-t5/chapter/0'
 const AUTO = './#/labo/auto/droit-t5/0'
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
 // Onglets des exercices (le parcours et la banque « À revoir » sont à part).
-const onglets = (page) => page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet).filter((o) => o !== 'parcours' && o !== 'erreurs'))
+const onglets = async (page) => { await page.locator('[role="tab"]:not([data-onglet="parcours"]):not([data-onglet="erreurs"])').first().waitFor(); return page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet).filter((o) => o !== 'parcours' && o !== 'erreurs')) }
 const lancerQcm = async (page) => { await page.locator('[data-qcm-debut], [data-qcm-compteur]').first().waitFor(); if (await page.locator('[data-choix-nombre]').count()) await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click() }
 
 test.describe('Labo léger automatique', () => {
