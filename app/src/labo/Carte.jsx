@@ -48,7 +48,7 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte
     }
     if (!de || !vers || m.id === courant) { zoomer(); return }
     const d = Math.hypot(vers.x - de.x, vers.y - de.y)
-    const a = bateau.current.animate([{ transform: `translate(${de.x}px, ${de.y}px)` }, { transform: `translate(${vers.x}px, ${vers.y}px)` }], { duration: Math.min(600, 250 + d * 0.3), easing: 'ease-in-out', fill: 'forwards' })
+    const a = bateau.current.animate([{ transform: `translate(${de.x}px, ${de.y}px)` }, { transform: `translate(${vers.x}px, ${vers.y}px)` }], { duration: Math.min(1200, 900 + d * 0.1), easing: 'ease-in-out', fill: 'forwards' })
     setOu(m.id)
     a.finished.then(zoomer, zoomer)
   }
