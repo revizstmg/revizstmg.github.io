@@ -3,7 +3,7 @@
 // Progression propre au Labo : progression.js ; XP et titres : xp.js. Le contenu d'une matière se charge à la demande.
 import './labo.css'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { subjectsForProf, subjectsForTrack } from '../data/tracks.js'
 import { chargerMatiere, getSubject, matiereChargee } from '../data/index.js'
@@ -15,6 +15,7 @@ import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
 import { adresseLabo } from './index.js'
 import { Medaillon, Paillasse } from './Ambiance.jsx'
+import CarteMatieres from './Carte.jsx'
 
 const salut = () => { const h = new Date().getHours(); return h < 5 || h >= 19 ? 'Bonne soirée au Labo' : h < 12 ? 'Bonne matinée au Labo' : 'Bon après-midi au Labo' }
 const pluriel = (n, un, plus) => `${n} ${n > 1 ? plus : un}`
@@ -43,6 +44,19 @@ export default function LaboEspace() {
   const [lignes, setLignes] = useState({}) // id de matière → lignes (quand la matière est chargée)
   const [plans, setPlans] = useState({}) // id de matière → plan complet (pour la recherche)
   const [requete, setRequete] = useState('')
+  // Raccourcis de la barre d'instruments (Erreurs, Badges) : on défile jusqu'à la section demandée.
+  const ancre = useLocation().state?.ancre
+  useEffect(() => {
+    if (!ancre) return
+    const t = setTimeout(() => {
+      const el = document.getElementById(ancre)
+      if (!el) return
+      if (el.tagName === 'DETAILS') el.open = true
+      el.scrollIntoView({ block: 'start', behavior: 'auto' })
+      el.focus?.({ preventScroll: true })
+    }, 80)
+    return () => clearTimeout(t)
+  }, [ancre])
 
   // Charge les matières l'une après l'autre : les cartes sont là tout de suite, les nombres arrivent ensuite.
   useEffect(() => {
@@ -91,7 +105,7 @@ export default function LaboEspace() {
           <li data-labo-serie className={jours > 0 ? 'labo-flamme' : undefined}><strong>{jours}</strong> {jours > 1 ? 'jours' : 'jour'} d’affilée</li>
           <li data-labo-maitrises><strong>{maitrises}</strong> {maitrises > 1 ? 'chapitres maîtrisés' : 'chapitre maîtrisé'}</li>
         </ul>
-        <details className="mt-2" data-labo-badges-espace>
+        <details className="mt-2" id="labo-badges" data-labo-badges-espace>
           <summary className="labo-resume">Mes badges ({badges.filter((b) => b.obtenu).length} sur {badges.length})</summary>
           <ul className="mt-2 space-y-1.5">
             {badges.map((b) => (
@@ -107,7 +121,7 @@ export default function LaboEspace() {
       {dernier && (
         <Link to={dernier.adresse} data-labo-reprendre className="card flex min-h-[64px] items-center gap-3 p-4">
           <span className="min-w-0 flex-1">
-            <span className="labo-kicker block">Reprendre</span>
+            <span className="labo-kicker block">Reprendre la route</span>
             <span className="block font-semibold leading-snug">{dernier.titre}</span>
           </span>
           <span className="text-lg" aria-hidden>›</span>
@@ -115,7 +129,7 @@ export default function LaboEspace() {
       )}
 
       {erreurs.length > 0 && (
-        <section aria-labelledby="labo-erreurs" data-labo-erreurs>
+        <section aria-labelledby="labo-erreurs" id="labo-erreurs-section" data-labo-erreurs>
           <h2 id="labo-erreurs" className="font-display text-xl font-medium">Mes erreurs à revoir ({totalErreurs})</h2>
           <ul className="mt-3 space-y-2">
             {erreurs.map(({ n, ligne }) => (
@@ -153,23 +167,8 @@ export default function LaboEspace() {
 
       <section aria-labelledby="labo-matieres">
         <h2 id="labo-matieres" className="font-display text-xl font-medium">Choisis ta matière</h2>
-        <ul className="mt-3 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2" data-labo-matieres>
-          {matieres.map((m) => {
-            const b = bilans[m.id]
-            return (
-              <li key={m.id}>
-                <Link to={`/labo/m/${m.id}`} data-labo-matiere={m.id} className="card labo-carte-matiere flex h-full min-h-[88px] flex-col gap-2 p-4" style={{ '--labo-matiere': m.color }}>
-                  <span className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-xl" style={{ backgroundColor: `${m.color}22` }} aria-hidden>{m.icon || '📘'}</span>
-                    <span className="font-display text-sm font-semibold leading-tight">{m.short || m.name}</span>
-                  </span>
-                  <span className="text-xs labo-doux" data-labo-compte>{b ? `${matiereLangues(m.id) ? pluriel(b.total, 'langue', 'langues') : pluriel(b.total, 'chapitre', 'chapitres')} · ${pluriel(b.maitrises, 'maîtrisé', 'maîtrisés')}` : 'Chargement…'}</span>
-                  {b && b.total > 0 && <Barre valeur={b.pct} nom={`Maîtrise en ${m.short || m.name}`} />}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
+        <CarteMatieres matieres={matieres} bilans={bilans} dernierMatiere={dernier?.matiere} Barre={Barre}
+          compte={(m, b) => (b ? `${matiereLangues(m.id) ? pluriel(b.total, 'langue', 'langues') : pluriel(b.total, 'chapitre', 'chapitres')} · ${pluriel(b.maitrises, 'maîtrisé', 'maîtrisés')}` : 'Chargement…')} />
       </section>
     </div>
   )
@@ -207,6 +206,7 @@ function Chapitres({ matiere }) {
             <li aria-current="page">{nom}</li>
           </ol>
         </nav>
+        <p className="labo-kicker">Cap sur l’île</p>
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{matiere.icon || '📘'} </span>{nom}</h1>
         <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, langues ? 'langue' : 'chapitre', langues ? 'langues' : 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
       </header>
@@ -252,7 +252,7 @@ function Chapitres({ matiere }) {
               {t.groupes.map((g, k) => (
                 <div key={k} className="space-y-2">
                   {g.titre && <h3 className="text-sm font-semibold labo-doux">{g.titre}</h3>}
-                  <ul className="space-y-2">
+                  <ul className="labo-sentier space-y-2">
                     {g.lignes.map((l) => <Ligne key={l.cle} ligne={l} prog={prog} suivi={suivi} />)}
                   </ul>
                 </div>
@@ -272,7 +272,7 @@ function Ligne({ ligne, prog, suivi }) {
   const revoir = aRevoir(prog, labo.id, labo.modules, nbErreurs(suivi, labo.id))
   const niveau = labo.modules.includes('lecture') ? niveauLecture(prog, labo.id) : null
   return (
-    <li>
+    <li data-balise={e.etat}>
       <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-no-translate lang="fr" className="card block min-h-[64px] space-y-1.5 p-3">
         <span className="block font-semibold leading-snug">{ligne.titre}</span>
         <span className="flex flex-wrap items-center gap-x-3 text-xs">

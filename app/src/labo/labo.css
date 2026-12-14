@@ -419,3 +419,76 @@ html.dark .labo .labo-hero { background-color: #081428; --c-card: #081428; }
 
 /* L'en-tête du site est translucide : sur les pages du Labo il devient opaque, pour que le bandeau sombre qui défile dessous ne dégrade pas le contraste du logo. */
 body:has(.labo-hero) .mobile-site-header { background-color: var(--c-bg) !important; backdrop-filter: none; }
+
+/* ───────── Carte d'exploration : mer, parchemin, îles, route, bateau, instruments, sentier ───────── */
+.labo .labo-hero { background-color: #0b3446 !important; }
+html.dark .labo .labo-hero { background-color: #071a2a !important; }
+.labo-vagues { position: absolute; left: 0; bottom: 4px; width: 200%; height: 22px; color: #ffffff14; }
+.labo-vagues:nth-of-type(2) { bottom: 0; }
+@keyframes labo-houle { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: no-preference) { .labo-vagues { animation: labo-houle 14s linear infinite; } }
+.labo-rose { position: absolute; right: .8rem; top: .6rem; opacity: .3; color: #ffffff; }
+@keyframes labo-arrivee { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) { .labo .labo-hero { animation: labo-arrivee .5s ease-out; } }
+
+/* Le parchemin (nuit étoilée en thème sombre) */
+.labo-carte-monde { --c-ink: #3b2a17; --c-card: #f3e7cb; --c-accent-fort: #8a5a14; --c-accent-texte: #7a4d0c; --labo-trait: #b08d5766; --labo-route: #8a5a14;
+  position: relative; margin-top: .75rem; padding: 1.25rem .75rem 2rem; color: var(--c-ink); background-color: #f3e7cb; border-radius: 14px; border: 2px solid #b08d57; box-shadow: inset 0 0 40px #b08d5755, 0 10px 24px -16px #3b2a17; overflow: hidden; }
+.labo-carte-monde::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; background-color: transparent;
+  background-image: radial-gradient(circle at 20% 15%, #fff7 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #b08d5733 0 1px, transparent 2px);
+  background-size: 46px 46px, 31px 31px; }
+html.dark .labo-carte-monde { --c-ink: #e8f1ff; --c-card: #0b2236; --c-accent-fort: #ffd75e; --c-accent-texte: #ffd75e; --labo-trait: #8ec5ff44; --labo-route: #8ec5ff; background-color: #0b2236; border-color: #2c5578; box-shadow: inset 0 0 50px #0006; }
+html.dark .labo-carte-monde::before { background-image: radial-gradient(circle at 20% 15%, #fff9 0 1px, transparent 2px), radial-gradient(circle at 70% 60%, #cfe6ff66 0 1.2px, transparent 2px); background-size: 61px 61px, 37px 37px; opacity: .7; }
+.labo-carte-rose { position: absolute; right: .6rem; top: .5rem; opacity: .3; color: var(--c-ink); }
+.labo-carte-liste { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 3.2rem; }
+.labo-ile { position: relative; z-index: 1; width: min(100%, 340px); }
+.labo-ile-droite { margin-left: auto; }
+.labo-ile-lien { display: flex; align-items: center; gap: .75rem; min-height: 96px; padding: .4rem; color: var(--c-ink); border-radius: 12px; transition: transform .2s ease; }
+.labo-ile-droite .labo-ile-lien { flex-direction: row-reverse; text-align: right; }
+.labo-ile-lien:hover, .labo-ile-lien:focus-visible { transform: translateY(-3px) scale(1.02); }
+.labo-ile-visuel { position: relative; flex: none; width: 120px; height: 90px; }
+.labo-ile-art { display: block; filter: drop-shadow(0 6px 6px #3b2a1766); }
+.labo-ile-ecume { fill: #ffffff; opacity: .85; } .labo-ile-sable { fill: #ecd9a4; stroke: #8a5a14; stroke-width: 1.2; }
+.labo-ile-herbe { fill: color-mix(in srgb, var(--labo-matiere, #2f7d4a) 60%, #2f7d4a); opacity: calc(.28 + var(--niveau, 0) * .72); }
+html.dark .labo-ile-sable { fill: #29435c; stroke: #8ec5ff; } html.dark .labo-ile-ecume { fill: #8ec5ff; opacity: .3; }
+.labo-brume { position: absolute; inset: -8px; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, #fffffff0, #ffffffa8 60%, transparent); filter: blur(3px); transition: opacity .8s ease; }
+html.dark .labo-brume { background: radial-gradient(closest-side, #b9d4ee99, #6f9bc566 60%, transparent); }
+.labo-ile-icone { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); font-size: 1.7rem; filter: drop-shadow(0 1px 2px #0006); }
+.labo-ile-texte { display: flex; flex: 1; flex-direction: column; gap: .2rem; min-width: 0; }
+.labo-etoiles { font-size: .95rem; letter-spacing: .1em; color: #b08d5766; }
+.labo-etoiles .labo-etoile-pleine { color: #e0a800; text-shadow: 0 0 6px #ffd75e99; }
+.labo-carte-monde .labo-xp { background: color-mix(in srgb, var(--c-ink) 14%, transparent); }
+.labo-route { position: absolute; left: 0; top: 100%; width: 100%; height: 3.2rem; z-index: 0; overflow: visible; pointer-events: none; }
+.labo-route path { stroke: var(--labo-route); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .8; }
+.labo-bateau { position: absolute; left: 0; top: 0; z-index: 3; font-size: 1.5rem; pointer-events: none; filter: drop-shadow(0 3px 2px #0005); }
+@keyframes labo-tangage { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@media (prefers-reduced-motion: no-preference) { .labo-bateau { animation: labo-tangage 3s ease-in-out infinite; } }
+
+/* Zoom sur l'île choisie, puis la matière s'ouvre. */
+.labo-zoom { position: fixed; inset: 0; z-index: 90; pointer-events: all; background: color-mix(in srgb, var(--zc) 70%, #0b3446); clip-path: circle(0 at var(--zx) var(--zy)); animation: labo-zoom .45s cubic-bezier(.5, 0, .3, 1) forwards; }
+@keyframes labo-zoom { to { clip-path: circle(150% at var(--zx) var(--zy)); } }
+
+/* Barre d'instruments (instruments de bord en laiton) */
+.labo-instruments { background: #0b3446; border-top: 3px solid #b08d57; border-radius: 18px 18px 0 0; box-shadow: 0 -6px 20px -8px #0b3446; color: #f3f7ff; }
+html.dark .labo-instruments { background: #071a2a; border-top-color: #4d7aa3; }
+.labo-instruments ul { list-style: none; margin: 0; padding: 0 .25rem; }
+.labo-instrument { position: relative; display: flex; min-height: 64px; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; color: #f3f7ff; font-size: .68rem; font-weight: 700; letter-spacing: .02em; }
+.labo-cadran { position: relative; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 1.05rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #1d5a74, #0b3446); border: 2px solid #b08d57; box-shadow: inset 0 0 6px #000a; transition: transform .15s, box-shadow .15s; }
+.labo-instrument[aria-current='page'] .labo-cadran { box-shadow: 0 0 0 2px #ffd75e, 0 0 14px #ffd75ecc; transform: scale(1.1); }
+.labo-instrument:active .labo-cadran { transform: scale(.94); }
+.labo-instrument[aria-disabled='true'] { opacity: .55; }
+.labo-pastille { position: absolute; right: -.45rem; top: -.35rem; min-width: 1.05rem; height: 1.05rem; padding: 0 .2rem; display: grid; place-items: center; font-size: .65rem; font-weight: 800; color: #fff; background: #c0392b; border-radius: 999px; }
+.labo-instrument:focus-visible { outline: 3px solid #ffd75e; outline-offset: -3px; border-radius: 10px; }
+
+/* Sentier de balises : chaque chapitre est une étape sur le chemin de l'île. */
+.labo-sentier { position: relative; margin-left: .55rem; padding-left: 1.5rem; }
+.labo-sentier::before { content: ''; position: absolute; left: .55rem; top: .6rem; bottom: .6rem; border-left: 3px dotted var(--labo-trait, #8a5a14); }
+.labo-sentier > li { position: relative; }
+.labo-sentier > li:nth-child(even) { margin-left: .5rem; }
+.labo-sentier > li::before { content: ''; position: absolute; left: -1.5rem; top: 1.15rem; width: 1.15rem; height: 1.15rem; border-radius: 50%; background: var(--c-card); border: 3px solid #8a5a14; box-sizing: border-box; z-index: 1; display: grid; place-items: center; font-size: .65rem; font-weight: 900; line-height: 1; color: #fff; }
+.labo-sentier > li[data-balise='en-cours']::before { background: linear-gradient(90deg, #e0a800 50%, var(--c-card) 50%); border-color: #b07a00; }
+.labo-sentier > li[data-balise='maitrise']::before { content: '✓'; background: var(--labo-ok); border-color: var(--labo-ok); }
+html.dark .labo-sentier > li::before { border-color: #8ec5ff; }
+.labo-sentier > li:last-child::after { content: '⚑'; position: absolute; left: -1.62rem; bottom: -.9rem; font-size: .9rem; color: #c0392b; }
+@media (prefers-reduced-motion: no-preference) { .labo-sentier > li[data-balise='en-cours']::before { animation: labo-balise 2s ease-in-out infinite; } }
+@keyframes labo-balise { 0%, 100% { box-shadow: 0 0 0 0 #e0a80088; } 50% { box-shadow: 0 0 0 6px #e0a80000; } }
