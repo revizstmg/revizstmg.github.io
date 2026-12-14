@@ -28,3 +28,15 @@ export function Confettis() {
     </span>
   )
 }
+
+// Médaillon de grade : anneau d'XP vers le prochain titre, numéro du grade au centre (décor : le texte du grade est juste à côté).
+export function Medaillon({ pct, rang }) {
+  const r = 26; const c = 2 * Math.PI * r
+  return (
+    <svg className="labo-medaillon" viewBox="0 0 64 64" width="64" height="64" aria-hidden focusable="false">
+      <circle cx="32" cy="32" r={r} fill="#ffffff14" stroke="#ffffff30" strokeWidth="5" />
+      <circle cx="32" cy="32" r={r} fill="none" stroke="#ffd75e" strokeWidth="5" strokeLinecap="round" strokeDasharray={`${(c * Math.max(2, Math.min(100, pct))) / 100} ${c}`} transform="rotate(-90 32 32)" />
+      <text x="32" y="39" textAnchor="middle" fontSize="20" fontWeight="800" fill="#ffffff">{rang}</text>
+    </svg>
+  )
+}

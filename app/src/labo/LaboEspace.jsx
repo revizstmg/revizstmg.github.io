@@ -14,7 +14,7 @@ import { LIBELLES_ETAT, aRevoir, badgesEspace, etatLabo, jauge, lireProgression,
 import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
 import { adresseLabo } from './index.js'
-import { Paillasse } from './Ambiance.jsx'
+import { Medaillon, Paillasse } from './Ambiance.jsx'
 
 const salut = () => { const h = new Date().getHours(); return h < 5 || h >= 19 ? 'Bonne soirée au Labo' : h < 12 ? 'Bonne matinée au Labo' : 'Bon après-midi au Labo' }
 const pluriel = (n, un, plus) => `${n} ${n > 1 ? plus : un}`
@@ -79,10 +79,13 @@ export default function LaboEspace() {
         <p className="labo-kicker">{salut()}</p>
         <h1 className="font-display text-3xl font-medium leading-tight"><span aria-hidden>🧪 </span>Labo</h1>
         <p className="mt-1 text-sm labo-doux">Exercices à part, pour t’entraîner chapitre par chapitre.</p>
-        <div className="mt-3" data-labo-niveau>
-          <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
-          <Barre valeur={titre.pct} nom="Progression vers le prochain titre" />
-          <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
+        <div className="mt-3 flex items-center gap-3" data-labo-niveau>
+          <Medaillon pct={titre.pct} rang={Math.max(1, TITRES_GENERAUX.findIndex((t) => t.nom === titre.nom) + 1)} />
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
+            <Barre valeur={titre.pct} nom="Progression vers le prochain titre" />
+            <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
+          </div>
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" data-labo-stats>
           <li data-labo-serie className={jours > 0 ? 'labo-flamme' : undefined}><strong>{jours}</strong> {jours > 1 ? 'jours' : 'jour'} d’affilée</li>

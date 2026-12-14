@@ -407,3 +407,12 @@ html.dark .labo .labo-hero { background-color: #081428; --c-card: #081428; }
 .labo-confettis i { position: absolute; width: 7px; height: 11px; border-radius: 2px; opacity: 0; }
 @keyframes labo-confetti { 0% { transform: rotate(var(--a)) translateY(0) scale(.6); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(calc(var(--r) * -1 - 34px)) rotate(240deg) scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) { .labo-confettis i { animation: labo-confetti .9s ease-out forwards; } }
+
+/* Halo de la page : une lueur discrète à la couleur de la matière, et un filet sous les titres de section. */
+.labo { background: radial-gradient(90% 360px at 50% -40px, color-mix(in srgb, var(--labo-matiere, #4fb3ff) 16%, transparent), transparent) no-repeat; }
+.labo h2.font-display { display: flex; align-items: center; gap: .75rem; }
+.labo h2.font-display::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--labo-trait), transparent); }
+.labo-medaillon { flex: none; filter: drop-shadow(0 0 10px #ffd75e55); }
+@keyframes labo-respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: no-preference) { .labo-medaillon { animation: labo-respire 4s ease-in-out infinite; } }
+.labo-sons input { width: 22px; height: 22px; accent-color: var(--c-accent-fort); flex: none; }
