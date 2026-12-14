@@ -1,6 +1,6 @@
 # 📊 Statistiques de RévizSTMG
 
-Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mise à jour : **13 décembre 2026 à 20:43**.
+Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mise à jour : **14 décembre 2026 à 22:58**.
 
 ## 👥 Utilisation
 
@@ -20,13 +20,14 @@ Indisponible aujourd'hui : Supabase injoignable (Le serveur ne répond pas. Vér
 
 - Tests du contenu et de la logique : ✅ réussis
 - Dernière CI sur main : ❌ —
-- Dernière mise en ligne réussie : ✅ 12 décembre 2026 à 21:24
-- Modifications de l'app ces 7 derniers jours : 20
+- Dernière mise en ligne réussie : ✅ 14 décembre 2026 à 21:50
+- Modifications de l'app ces 7 derniers jours : 22
 
 ## 📈 Évolution (14 derniers jours)
 
 | Date | Comptes | Actifs 7 j | Nouveaux 7 j | Visites la veille | Chapitres | Questions |
 |---|---|---|---|---|---|---|
+| 14 déc. | — | — | — | — | 862 | 25 347 |
 | 13 déc. | — | — | — | — | 862 | 25 347 |
 | 12 déc. | 30 | 7 | 4 | 3 | 862 | 25 347 |
 | 11 déc. | — | — | — | — | 862 | 25 347 |
@@ -40,5 +41,4 @@ Indisponible aujourd'hui : Supabase injoignable (Le serveur ne répond pas. Vér
 | 3 déc. | — | — | — | — | 862 | 25 447 |
 | 2 déc. | — | — | — | — | 862 | 25 445 |
 | 30 nov. | — | — | — | — | 862 | 25 445 |
-| 29 nov. | — | — | — | — | 862 | 25 445 |
 
