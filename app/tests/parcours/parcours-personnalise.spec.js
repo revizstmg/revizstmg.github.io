@@ -4,7 +4,7 @@ import {preparer,etatEleve,attendreAccueil,etat} from './eleve.js'
 
 const sansDebordement=page=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)
 const axe=async(page)=>{
- await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))))
+ await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))))
  expect((await new AxeBuilder({page}).include('main').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([])
 }
 

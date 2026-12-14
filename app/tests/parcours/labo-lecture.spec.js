@@ -7,7 +7,7 @@ import { installerLecture, LECTURE, LECTURE_AR } from './lecture-fixture.js'
 // type de question, texte toujours accessible, 360 px clair et sombre, arabe de droite à gauche, clavier, reprise, espace Labo.
 const REGLES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 const axe = async (page) => {
-  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))))
+  await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))))
   const r = await new AxeBuilder({ page }).withTags(REGLES).analyze()
   return r.violations.map((v) => `${v.id} (${v.nodes.length}) : ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`)
 }

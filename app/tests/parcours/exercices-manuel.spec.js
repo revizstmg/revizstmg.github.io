@@ -30,7 +30,7 @@ test('langues : les exercices du manuel se font sur le site, corrigés comme le 
  await page.getByLabel('Leçon').selectOption(await page.locator('#manuel-lecon option:not([disabled])').nth(2).getAttribute('value'))
  expect(await page.locator('[id^="manuel-en-ex-"]').count()).toBeLessThan(en.exercises.length)
  await page.getByLabel('Leçon').selectOption('')
- await page.evaluate(() => Promise.all(document.getAnimations().map(a => a.finished.catch(() => {}))))
+ await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))))
  expect((await new AxeBuilder({page}).include('#manuel-exercices').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([])
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true)
  await page.screenshot({path:info.outputPath('exercices-manuel.png'),fullPage:false})

@@ -75,7 +75,7 @@ for (const theme of ['light', 'dark']) {
     await page.goto('./#/offres')
     await expect(page.getByText('Mode test.')).toBeVisible()
     await page.getByRole('checkbox', { name: /18 ans/ }).check()
-    await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))))
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))))
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
     expect((await new AxeBuilder({ page }).include('main').withTags(['wcag2a', 'wcag2aa']).analyze()).violations.map((v) => `${v.id} ${v.nodes[0]?.html?.slice(0, 80)}`)).toEqual([])
     expect(erreurs).toEqual([])

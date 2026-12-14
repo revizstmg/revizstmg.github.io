@@ -361,7 +361,7 @@ html.dark .labo .labo-hero { background-color: #081428; --c-card: #081428; }
 
 .labo-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #ffffff; }
 .labo-fiole { position: absolute; right: .9rem; top: .7rem; opacity: .22; transform: rotate(8deg); }
-.labo-bulle { position: absolute; bottom: -14px; width: var(--g); height: var(--g); border-radius: 50%; border: 1.5px solid #ffffff66; background: #ffffff14; opacity: 0; }
+.labo-bulle { position: absolute; bottom: -14px; width: var(--g); height: var(--g); border-radius: 50%; border: 1.5px solid #ffffff66; background: transparent; opacity: 0; }
 @keyframes labo-monte { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-150px) translateX(10px); opacity: 0; } }
 @keyframes labo-flamme { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.12) rotate(3deg); } }
 .labo-flamme::before { content: '🔥'; display: inline-block; margin-right: .3rem; }
@@ -416,3 +416,6 @@ html.dark .labo .labo-hero { background-color: #081428; --c-card: #081428; }
 @keyframes labo-respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 @media (prefers-reduced-motion: no-preference) { .labo-medaillon { animation: labo-respire 4s ease-in-out infinite; } }
 .labo-sons input { width: 22px; height: 22px; accent-color: var(--c-accent-fort); flex: none; }
+
+/* L'en-tête du site est translucide : sur les pages du Labo il devient opaque, pour que le bandeau sombre qui défile dessous ne dégrade pas le contraste du logo. */
+body:has(.labo-hero) .mobile-site-header { background-color: var(--c-bg) !important; backdrop-filter: none; }
