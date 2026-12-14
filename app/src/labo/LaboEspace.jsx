@@ -184,6 +184,12 @@ function Chapitres({ matiere }) {
   const bilan = bilanMatiere(lignesDuPlan(themes), prog)
   const nom = matiere.short || matiere.name
   const langues = matiereLangues(matiere.id)
+  // Épreuves de la matière (carte « Se tester »), et thème à ouvrir : celui du premier chapitre pas encore maîtrisé.
+  const tests = useMemo(() => themes.flatMap((t) => t.groupes.flatMap((g) => g.lignes)).filter((l) => l.riche && l.labo.modules.includes('epreuve')), [themes])
+  const ouvert = useMemo(() => {
+    const t = themes.find((th) => th.groupes.some((g) => g.lignes.some((l) => etatLabo(prog, l.labo.id, l.labo.modules).etat !== 'maitrise')))
+    return (t || themes[0])?.themeId
+  }, [themes, prog])
   return (
     <div className="labo space-y-4" data-labo-matiere-page data-no-translate lang="fr">
       <header className="card p-4">
@@ -196,26 +202,57 @@ function Chapitres({ matiere }) {
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{matiere.icon || '📘'} </span>{nom}</h1>
         <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, langues ? 'langue' : 'chapitre', langues ? 'langues' : 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
       </header>
-      {matiere.id === 'management' && (
-        <Link to="/labo/outils/couts" className="card block p-4 no-underline" data-labo-couts-lien>
-          <span className="font-semibold"><span aria-hidden>🧮 </span>Feuille d’exercices : les coûts</span>
-          <span className="mt-1 block text-sm labo-doux">Coûts spécifiques et coûts complets : une nouvelle situation et de nouveaux chiffres à chaque fois, note sur 20.</span>
-        </Link>
+      {(tests.length > 0 || matiere.id === 'management') && (
+        <section className="card p-4 space-y-2" aria-labelledby="labo-tester" data-labo-se-tester>
+          <h2 id="labo-tester" className="font-display text-lg font-medium"><span aria-hidden>📝 </span>Se tester</h2>
+          <p className="text-sm labo-doux">Des épreuves notées sur 20, en conditions réelles.</p>
+          <ul className="space-y-2">
+            {tests.map((l) => (
+              <li key={l.cle}>
+                <Link to={adresseLabo(l.labo, 'epreuve')} className="labo-etape-ligne" data-labo-test={l.labo.id}>
+                  <span className="labo-etape-icone" aria-hidden>📝</span>
+                  <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">{l.titre}</span><span className="block text-sm labo-doux">Épreuve sur 20</span></span>
+                </Link>
+              </li>
+            ))}
+            {matiere.id === 'management' && (
+              <li>
+                <Link to="/labo/outils/couts" className="labo-etape-ligne" data-labo-couts-lien>
+                  <span className="labo-etape-icone" aria-hidden>🧮</span>
+                  <span className="min-w-0 flex-1"><span className="block font-semibold leading-snug">Feuille d’exercices : les coûts</span><span className="block text-sm labo-doux">Coûts spécifiques et coûts complets : nouvelle situation et nouveaux chiffres à chaque fois.</span></span>
+                </Link>
+              </li>
+            )}
+          </ul>
+        </section>
       )}
       {themes.length === 0 && <p className="card p-4">Pas encore de Labo pour cette matière.</p>}
-      {themes.map((t) => (
-        <section key={t.themeId} aria-labelledby={`labo-theme-${t.themeId}`} className="space-y-2">
-          <h2 id={`labo-theme-${t.themeId}`} className="font-display text-lg font-medium">{t.titre}</h2>
-          {t.groupes.map((g, k) => (
-            <div key={k} className="space-y-2">
-              {g.titre && <h3 className="text-sm font-semibold labo-doux">{g.titre}</h3>}
-              <ul className="space-y-2">
-                {g.lignes.map((l) => <Ligne key={l.cle} ligne={l} prog={prog} suivi={suivi} />)}
-              </ul>
+      {themes.map((t) => {
+        const lignes = t.groupes.flatMap((g) => g.lignes)
+        const faits = lignes.filter((l) => etatLabo(prog, l.labo.id, l.labo.modules).etat === 'maitrise').length
+        const pct = lignes.length ? Math.round((faits / lignes.length) * 100) : 0
+        return (
+          <details key={t.themeId} className="card p-0" open={t.themeId === ouvert} data-labo-theme-bloc={t.themeId}>
+            <summary className="flex min-h-[56px] cursor-pointer items-center gap-3 p-3" data-labo-theme-titre>
+              <span className="min-w-0 flex-1">
+                <span className="block font-display text-lg font-medium leading-snug">{t.titre}</span>
+                <span className="block text-xs labo-doux">{faits} sur {lignes.length} maîtrisé{faits > 1 ? 's' : ''}</span>
+              </span>
+              <span className="w-20 shrink-0"><Barre valeur={pct} nom={`${t.titre} : ${pct} % maîtrisé`} /></span>
+            </summary>
+            <div className="space-y-2 p-3 pt-0">
+              {t.groupes.map((g, k) => (
+                <div key={k} className="space-y-2">
+                  {g.titre && <h3 className="text-sm font-semibold labo-doux">{g.titre}</h3>}
+                  <ul className="space-y-2">
+                    {g.lignes.map((l) => <Ligne key={l.cle} ligne={l} prog={prog} suivi={suivi} />)}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </section>
-      ))}
+          </details>
+        )
+      })}
     </div>
   )
 }

@@ -1,5 +1,5 @@
 // Thèmes visuels du Labo (apparence seulement, aucun effet sur la progression). Le choix est propre à chaque compte.
-// « auto » : jeu télé pour les exercices rapides (pas la lecture : un texte long se lit sur fond calme), journal comptable pour les cas et les calculs, sujet de bac pour l'épreuve.
+// « auto » : le sobre « sujet de bac » pour tous les exercices ; le jeu télé, le journal comptable et les autres restent au choix de l'élève.
 export const THEMES = [
   { id: 'auto', nom: 'Automatique', info: 'Le thème s’adapte à l’exercice.' },
   { id: 'tele', nom: 'Jeu télé', info: 'Bleu nuit et or, comme un jeu télévisé.' },
@@ -14,13 +14,12 @@ const CLE = 'stmg_labo_theme_v1'
 
 const RAPIDES_SERIEUX = ['cas', 'calcul', 'escalier', 'plusMoins']
 
-// Thème effectivement appliqué : le choix de l'élève, sinon celui qui convient à l'onglet ouvert.
+// Thème effectivement appliqué : le choix de l'élève, sinon le sobre « sujet de bac » pour les exercices ; l'apparence habituelle du site
+// pour le parcours, la lecture et les erreurs (un texte long se lit sur fond calme).
+const EXERCICES = ['epreuve', 'cas', 'calcul', 'escalier', 'plusMoins', 'qcm', 'vraiFaux', 'flashcards', 'classer']
 export function themeEffectif(choix, onglet) {
   if (choix && choix !== 'auto' && IDS_THEMES.includes(choix)) return choix
-  if (onglet === 'epreuve') return 'sujet'
-  if (RAPIDES_SERIEUX.includes(onglet)) return 'compta'
-  if (['qcm', 'vraiFaux', 'flashcards', 'classer'].includes(onglet)) return 'tele'
-  return 'classique' // parcours, erreurs…
+  return EXERCICES.includes(onglet) ? 'sujet' : 'classique'
 }
 
 export function lireTheme(compte) {

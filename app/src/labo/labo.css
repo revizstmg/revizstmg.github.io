@@ -335,3 +335,7 @@ html.dark .ep-pointille { stroke: var(--c-accent); }
 .labo-panneau[data-labo-theme='nuit'] a { color: #a9c5ff; }
 /* Pas de fondu de couleur quand le thème change d'un onglet à l'autre : l'élève ne voit pas de teintes intermédiaires. */
 .labo-panneau[data-labo-theme] * { transition: none !important; }
+
+/* Parcours : titres d'étape (Apprendre, S'entraîner, Se tester) */
+.labo-etape-groupe { list-style: none; margin-top: .5rem; }
+.labo-etape-groupe h3 { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink); opacity: .75; }

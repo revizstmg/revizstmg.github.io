@@ -1,5 +1,6 @@
 // Parcours du chapitre : l'écran d'entrée d'un Labo. Une ligne par module, dans l'ordre pédagogique, avec son état et son meilleur
 // score ; un gros bouton « Continuer » vers la prochaine étape non maîtrisée ; la jauge de maîtrise et ce qui manque.
+import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { ONGLETS, PHRASES, adresseLabo } from '../index.js'
@@ -25,6 +26,10 @@ function resume(module, r) {
 const LIBELLE_ETAT = { 'a-faire': 'À faire', 'en-cours': 'En cours', maitrise: '✓ Maîtrisé' }
 const SANS_SCORE = ['flashcards', 'plusMoins', 'escalier']
 
+// Trois étapes : apprendre (cartes, escalier), s'entraîner (exercices rapides), se tester (cas, calcul, épreuve).
+const GROUPE_ETAPE = { escalier: 'apprendre', flashcards: 'apprendre', plusMoins: 'entrainer', qcm: 'entrainer', vraiFaux: 'entrainer', classer: 'entrainer', lecture: 'entrainer', cas: 'tester', calcul: 'tester', epreuve: 'tester' }
+const TITRES_GROUPE = { apprendre: 'Apprendre', entrainer: 'S’entraîner', tester: 'Se tester' }
+
 export default function Parcours() {
   const { labo, etapes, progression, reprise, nbErreurs } = useLabo()
   const { pct, manque, maitrise } = jauge(progression, labo.id, etapes.map((e) => e.module))
@@ -47,13 +52,17 @@ export default function Parcours() {
       </div>
 
       <ol className="labo-parcours" data-parcours-liste>
-        {etapes.map((e) => {
+        {etapes.map((e, k) => {
+          const groupe = GROUPE_ETAPE[e.module] || 'entrainer'
+          const titreGroupe = k === 0 || (GROUPE_ETAPE[etapes[k - 1].module] || 'entrainer') !== groupe ? TITRES_GROUPE[groupe] : null
           const enCours = resume(e.module, reprise.lire(e.module))
           const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? (e.module === 'epreuve' ? `Meilleur : ${String(Math.round((e.meilleur / 5) * 2) / 2).replace('.', ',')}/20` : `Meilleur : ${e.meilleur} %`) : null
           const niveauLec = e.module === 'lecture' ? niveauLecture(progression, labo.id) : null
           const etat = e.etat === 'maitrise' && SANS_SCORE.includes(e.module) ? '✓ Fait' : LIBELLE_ETAT[e.etat]
           return (
-            <li key={e.module}>
+            <Fragment key={e.module}>
+            {titreGroupe && <li className="labo-etape-groupe" data-parcours-groupe={groupe}><h3>{titreGroupe}</h3></li>}
+            <li>
               <Link to={adresseLabo(labo, ONGLET[e.module])} className="labo-etape-ligne" data-parcours-etape={e.module} data-etat={e.etat}>
                 <span className="labo-etape-icone" aria-hidden>{ICONE[e.module]}</span>
                 <span className="min-w-0 flex-1">
@@ -66,6 +75,7 @@ export default function Parcours() {
                 </span>
               </Link>
             </li>
+            </Fragment>
           )
         })}
         {nbErreurs > 0 && (
