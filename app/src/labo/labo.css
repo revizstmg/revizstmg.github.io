@@ -339,3 +339,71 @@ html.dark .ep-pointille { stroke: var(--c-accent); }
 /* Parcours : titres d'étape (Apprendre, S'entraîner, Se tester) */
 .labo-etape-groupe { list-style: none; margin-top: .5rem; }
 .labo-etape-groupe h3 { margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--c-ink); opacity: .75; }
+
+/* ───────── Ambiance du Labo : la paillasse (bandeau sombre, quadrillage de cahier, bulles), cartes colorées, fêtes. ───────── */
+.labo .labo-hero { position: relative; overflow: hidden; isolation: isolate; border: 0; color: var(--c-ink);
+  --c-ink: #f3f7ff; --c-card: #0c1f3d; --c-accent: #ffd75e; --c-accent-fort: #ffd75e; --c-accent-texte: #ffd75e; --labo-trait: #ffffff40;
+  --labo-teinte: var(--labo-matiere, #4fb3ff);
+  background-color: #0c1f3d !important;
+  background-image: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--labo-teinte) 38%, transparent), transparent 62%),
+    linear-gradient(#ffffff10 1px, transparent 1px), linear-gradient(90deg, #ffffff10 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px; box-shadow: 0 10px 28px -14px #0c1f3d; }
+html.dark .labo .labo-hero { background-color: #081428; --c-card: #081428; }
+.labo-hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 4px; z-index: 1; background: linear-gradient(90deg, var(--labo-teinte), #ffd75e); }
+.labo-hero > *:not(.labo-deco) { position: relative; z-index: 2; }
+.labo-hero h1 { letter-spacing: -.01em; text-wrap: balance; }
+.labo-hero .labo-xp { height: 12px; background: #ffffff26; border-radius: 6px; }
+.labo-hero .labo-xp > span { background: linear-gradient(90deg, #ffd75e, #7ff0b0); border-radius: 6px; box-shadow: 0 0 12px #ffd75e99; }
+.labo-hero .labo-resume, .labo-hero a { color: var(--c-ink); }
+.labo-hero .labo-fil a { color: #ffd75e; }
+.labo-hero-chapitre h1 { font-size: 1.35rem; }
+.labo-hero [data-labo-stats] strong { font-size: 1.4rem; font-family: var(--font-display, inherit); color: #ffd75e; }
+
+.labo-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #ffffff; }
+.labo-fiole { position: absolute; right: .9rem; top: .7rem; opacity: .22; transform: rotate(8deg); }
+.labo-bulle { position: absolute; bottom: -14px; width: var(--g); height: var(--g); border-radius: 50%; border: 1.5px solid #ffffff66; background: #ffffff14; opacity: 0; }
+@keyframes labo-monte { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-150px) translateX(10px); opacity: 0; } }
+@keyframes labo-flamme { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.12) rotate(3deg); } }
+.labo-flamme::before { content: '🔥'; display: inline-block; margin-right: .3rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .labo-bulle { animation: labo-monte 8s linear infinite; }
+  .labo-flamme::before { animation: labo-flamme 1.6s ease-in-out infinite; }
+}
+
+/* Cartes de matière : liseré à la couleur de la matière, relief au survol, entrée en cascade. */
+.labo-carte-matiere { position: relative; overflow: hidden; border-left: 5px solid var(--labo-matiere, var(--c-accent)); transition: transform .18s ease, box-shadow .18s ease; }
+.labo-carte-matiere::before { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, color-mix(in srgb, var(--labo-matiere, transparent) 12%, transparent), transparent 55%); pointer-events: none; }
+.labo-carte-matiere:hover, .labo-carte-matiere:focus-visible { transform: translateY(-2px); box-shadow: 0 10px 22px -12px color-mix(in srgb, var(--labo-matiere, #000) 70%, transparent); }
+@keyframes labo-entree { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  [data-labo-matieres] > li { animation: labo-entree .45s ease-out both; }
+  [data-labo-matieres] > li:nth-child(2) { animation-delay: .05s; } [data-labo-matieres] > li:nth-child(3) { animation-delay: .1s; }
+  [data-labo-matieres] > li:nth-child(4) { animation-delay: .15s; } [data-labo-matieres] > li:nth-child(n+5) { animation-delay: .2s; }
+}
+
+/* « Se tester » : un bloc d'épreuve, bandeau d'angle façon tampon de sujet. */
+.labo-tester { position: relative; border: 2px solid var(--c-ink); }
+.labo-tester::after { content: 'Sur 20'; position: absolute; top: .6rem; right: .6rem; padding: .1rem .5rem; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--labo-ko); border: 2px solid var(--labo-ko); border-radius: 4px; transform: rotate(4deg); }
+
+/* Thèmes repliés : ouverture douce et repère de progression. */
+[data-labo-theme-bloc][open] > summary { border-bottom: 1px solid var(--labo-trait); }
+[data-labo-theme-bloc] > summary { list-style: none; }
+[data-labo-theme-bloc] > summary::-webkit-details-marker { display: none; }
+[data-labo-theme-bloc] > summary::after { content: '›'; font-size: 1.4rem; transition: transform .2s; flex: none; }
+[data-labo-theme-bloc][open] > summary::after { transform: rotate(90deg); }
+
+/* Retours de réponse : la bonne réponse « claque », l'erreur secoue (une fois). */
+@keyframes labo-claque { 0% { transform: scale(.97); } 50% { transform: scale(1.025); } 100% { transform: scale(1); } }
+@keyframes labo-secoue { 0%, 100% { transform: none; } 20% { transform: translateX(-5px); } 60% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .labo-reponse.labo-juste, .labo-pm.labo-juste, .labo-classer-element.labo-juste { animation: labo-claque .35s ease-out; }
+  .labo-reponse.labo-faux, .labo-pm.labo-faux, .labo-classer-element.labo-faux { animation: labo-secoue .35s ease-out; }
+  .labo-onglet { transition: background-color .15s, transform .15s; } .labo-onglet:active { transform: scale(.96); }
+}
+
+/* Confettis des grands moments (titre, badge, chapitre maîtrisé). */
+.labo-toast { position: relative; }
+.labo-confettis { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.labo-confettis i { position: absolute; width: 7px; height: 11px; border-radius: 2px; opacity: 0; }
+@keyframes labo-confetti { 0% { transform: rotate(var(--a)) translateY(0) scale(.6); opacity: 1; } 100% { transform: rotate(var(--a)) translateY(calc(var(--r) * -1 - 34px)) rotate(240deg) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) { .labo-confettis i { animation: labo-confetti .9s ease-out forwards; } }

@@ -14,7 +14,9 @@ import { LIBELLES_ETAT, aRevoir, badgesEspace, etatLabo, jauge, lireProgression,
 import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
 import { adresseLabo } from './index.js'
+import { Paillasse } from './Ambiance.jsx'
 
+const salut = () => { const h = new Date().getHours(); return h < 5 || h >= 19 ? 'Bonne soirée au Labo' : h < 12 ? 'Bonne matinée au Labo' : 'Bon après-midi au Labo' }
 const pluriel = (n, un, plus) => `${n} ${n > 1 ? plus : un}`
 
 function useProgression() {
@@ -72,8 +74,10 @@ export default function LaboEspace() {
 
   return (
     <div className="labo space-y-4" data-labo-espace data-no-translate lang="fr">
-      <header className="card p-4">
-        <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>🧪 </span>Labo</h1>
+      <header className="card labo-hero p-4">
+        <Paillasse />
+        <p className="labo-kicker">{salut()}</p>
+        <h1 className="font-display text-3xl font-medium leading-tight"><span aria-hidden>🧪 </span>Labo</h1>
         <p className="mt-1 text-sm labo-doux">Exercices à part, pour t’entraîner chapitre par chapitre.</p>
         <div className="mt-3" data-labo-niveau>
           <p className="font-semibold">{titre.nom} <span className="font-normal">· {titre.xp} XP</span></p>
@@ -81,7 +85,7 @@ export default function LaboEspace() {
           <p className="mt-1 text-xs labo-doux">{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm" data-labo-stats>
-          <li data-labo-serie><strong>{jours}</strong> {jours > 1 ? 'jours' : 'jour'} d’affilée</li>
+          <li data-labo-serie className={jours > 0 ? 'labo-flamme' : undefined}><strong>{jours}</strong> {jours > 1 ? 'jours' : 'jour'} d’affilée</li>
           <li data-labo-maitrises><strong>{maitrises}</strong> {maitrises > 1 ? 'chapitres maîtrisés' : 'chapitre maîtrisé'}</li>
         </ul>
         <details className="mt-2" data-labo-badges-espace>
@@ -151,7 +155,7 @@ export default function LaboEspace() {
             const b = bilans[m.id]
             return (
               <li key={m.id}>
-                <Link to={`/labo/m/${m.id}`} data-labo-matiere={m.id} className="card flex h-full min-h-[88px] flex-col gap-2 p-4">
+                <Link to={`/labo/m/${m.id}`} data-labo-matiere={m.id} className="card labo-carte-matiere flex h-full min-h-[88px] flex-col gap-2 p-4" style={{ '--labo-matiere': m.color }}>
                   <span className="flex items-center gap-3">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-xl" style={{ backgroundColor: `${m.color}22` }} aria-hidden>{m.icon || '📘'}</span>
                     <span className="font-display text-sm font-semibold leading-tight">{m.short || m.name}</span>
@@ -192,7 +196,8 @@ function Chapitres({ matiere }) {
   }, [themes, prog])
   return (
     <div className="labo space-y-4" data-labo-matiere-page data-no-translate lang="fr">
-      <header className="card p-4">
+      <header className="card labo-hero p-4" style={{ '--labo-matiere': matiere.color }}>
+        <Paillasse couleur={matiere.color} />
         <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
           <ol className="labo-fil">
             <li><Link to="/labo">🧪 Labo</Link></li>
@@ -203,7 +208,7 @@ function Chapitres({ matiere }) {
         <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, langues ? 'langue' : 'chapitre', langues ? 'langues' : 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
       </header>
       {(tests.length > 0 || matiere.id === 'management') && (
-        <section className="card p-4 space-y-2" aria-labelledby="labo-tester" data-labo-se-tester>
+        <section className="card labo-tester p-4 space-y-2" aria-labelledby="labo-tester" data-labo-se-tester>
           <h2 id="labo-tester" className="font-display text-lg font-medium"><span aria-hidden>📝 </span>Se tester</h2>
           <p className="text-sm labo-doux">Des épreuves notées sur 20, en conditions réelles.</p>
           <ul className="space-y-2">

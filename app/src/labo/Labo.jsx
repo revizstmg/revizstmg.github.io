@@ -17,6 +17,7 @@ import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo
 import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
+import { Confettis, Paillasse } from './Ambiance.jsx'
 import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour, xpAutorise } from './xp.js'
 
 const Escalier = lazy(() => import('./modules/Escalier.jsx'))
@@ -253,7 +254,8 @@ function LaboOuvert({ labo, onglet, version }) {
 
   return (
     <div className="labo space-y-4" data-labo data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
-      <header className="card p-4">
+      <header className="card labo-hero labo-hero-chapitre p-4" style={matiere?.color ? { '--labo-matiere': matiere.color } : undefined}>
+        <Paillasse couleur={matiere?.color} />
         <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
           <ol className="labo-fil">
             <li><Link to="/labo">🧪 Labo</Link></li>
@@ -334,7 +336,7 @@ function LaboOuvert({ labo, onglet, version }) {
       {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
       {createPortal(
         <div data-no-translate lang="fr" className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
-          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}</p>)}
+          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}{t.genre === 'niveau' && !t.texte.startsWith('Plafond') && <Confettis />}</p>)}
         </div>,
         document.body,
       )}
