@@ -5,6 +5,8 @@ import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 // Espace Labo : accueil /labo, page matière /labo/m/:matiere, progression propre au Labo, menu et onglet du bas.
 const COMPTE = '00000000-0000-4000-8000-000000000001'
 const MATIERE = './#/labo/m/gestion-finance'
+// Les thèmes de la page matière sont repliés (sauf le premier à faire) : les tests qui visent une ligne les ouvrent d'abord.
+const ouvrirThemes = (page) => page.locator('[data-labo-theme-bloc]').evaluateAll((d) => d.forEach((x) => { x.open = true }))
 const ligneAuto = (page) => page.locator('[data-labo-ligne-type="auto"]').first()
 
 // Progression déjà écrite pour le compte de test (jour d'aujourd'hui + hier : série de 2 jours).
@@ -42,6 +44,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   await page.locator('[data-labo-matiere="gestion-finance"]').click()
   await expect(page).toHaveURL(/#\/labo\/m\/gestion-finance$/)
   await expect(page.locator('[data-labo-matiere-page]')).toBeVisible()
+  await ouvrirThemes(page)
   // Le Labo riche est signalé, les autres chapitres ont leur Labo léger ; tout est « pas commencé ».
   const riche = page.locator('[data-labo-ligne="gf-sig-caf"]')
   await expect(riche).toContainText('riche')
@@ -50,7 +53,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   // Gestion-Finance : les onze Labos riches couvrent tous les chapitres du programme, aucun Labo léger.
   expect(await page.locator('[data-labo-ligne-type="riche"]').count()).toBe(11)
   await expect(page.locator('[data-labo-ligne-type="auto"]')).toHaveCount(0)
-  await page.goto('./#/labo/m/droit'); await attendreAccueil(page)
+  await page.goto('./#/labo/m/droit'); await attendreAccueil(page); await ouvrirThemes(page)
   await ligneAuto(page).click()
   await expect(page).toHaveURL(/#\/labo\/auto\/droit-t\d+\/\d+\/[a-z-]+$/)
   await expect(page.locator('[data-labo]')).toHaveAttribute('data-labo-auto', '')
@@ -61,7 +64,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   await expect(fil.getByRole('link').nth(0)).toHaveAttribute('href', /#\/labo$/)
   await expect(fil.getByRole('link').nth(1)).toHaveAttribute('href', /#\/labo\/m\/droit$/)
   await expect(page.locator('[data-labo-cours="principal"]')).toContainText('fiche de cours')
-  await page.goto(MATIERE); await attendreAccueil(page)
+  await page.goto(MATIERE); await attendreAccueil(page); await ouvrirThemes(page)
   // On rejoue depuis l'espace, sans passer par un cours : le Labo riche s'ouvre aussi.
   await riche.click()
   await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/[a-z-]+$/)
@@ -71,7 +74,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
 test('progression : un QCM fait passe le chapitre « en cours », la série et « Reprendre » apparaissent', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
-  await page.goto('./#/labo/m/droit'); await attendreAccueil(page)
+  await page.goto('./#/labo/m/droit'); await attendreAccueil(page); await ouvrirThemes(page)
   const ligne = ligneAuto(page)
   const id = await ligne.getAttribute('data-labo-ligne')
   const titre = (await ligne.locator('span').first().innerText()).trim()

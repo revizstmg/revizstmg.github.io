@@ -11,13 +11,13 @@ const choisir = async (page, id) => { if (!(await page.locator('[data-labo-appar
 
 test.beforeEach(async ({ page }) => { await installerLaboTest(page); await installerEpreuve(page) })
 
-test('automatique : jeu télé au QCM, journal comptable au cas, sujet de bac à l’épreuve ; le choix est mémorisé', async ({ page }) => {
+test('automatique : sujet de bac sobre pour tous les exercices ; le choix est mémorisé', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
   await page.goto(`${LABO_TEST}/qcm`); await attendreAccueil(page)
-  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'tele')
+  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'sujet')
   await page.goto(`${LABO_TEST}/cas`); await attendreAccueil(page)
-  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'compta')
+  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'sujet')
   await page.goto(EPREUVE); await attendreAccueil(page)
   await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'sujet')
   await choisir(page, 'nuit')
