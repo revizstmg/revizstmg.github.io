@@ -12,11 +12,13 @@ import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
 import ChoixTheme from './ChoixTheme.jsx'
+import { ecrireSons, jouerSon, lireSons } from './sons.js'
 import { THEMES, ecrireTheme, lireTheme, themeEffectif } from './themes.js'
 import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo, etapesParcours, lireProgression, ecrireProgression, noterJour, noterOuverture, niveauxMaitrises } from './progression.js'
 import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
+import { Confettis, Paillasse } from './Ambiance.jsx'
 import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour, xpAutorise } from './xp.js'
 
 const Escalier = lazy(() => import('./modules/Escalier.jsx'))
@@ -78,6 +80,10 @@ function LaboOuvert({ labo, onglet, version }) {
   const [etat, setEtat] = useState(() => lireLabo(compte))
   const [choixTheme, setChoixTheme] = useState(() => lireTheme(compte))
   const changerTheme = (id) => { setChoixTheme(id); ecrireTheme(compte, id) }
+  const [sons, setSons] = useState(() => lireSons(compte))
+  const sonsRef = useRef(sons)
+  sonsRef.current = sons
+  const changerSons = (actif) => { setSons(actif); ecrireSons(compte, actif); if (actif) jouerSon('juste', true) }
   const etatRef = useRef(etat)
   useEffect(() => { const e = lireLabo(compte); etatRef.current = e; setEtat(e) }, [compte])
 
@@ -129,6 +135,7 @@ function LaboOuvert({ labo, onglet, version }) {
   useEffect(() => () => minuteurs.current.forEach(clearTimeout), [])
   const toast = useCallback((texte, genre = 'xp') => {
     const tid = ++compteurToast.current
+    if (genre === 'niveau' && !texte.startsWith('Plafond')) jouerSon('fete', sonsRef.current)
     setToasts((t) => [...t.slice(-3), { id: tid, texte, genre }])
     minuteurs.current.push(setTimeout(() => setToasts((t) => t.filter((x) => x.id !== tid)), DUREE_TOAST_MS))
   }, [])
@@ -193,7 +200,7 @@ function LaboOuvert({ labo, onglet, version }) {
     effacer: (module) => majSuivi((s) => retirerReprise(s, labo.id, module)),
   }), [labo.id, majSuivi])
   const astuces = useMemo(() => ({ vue: (cle) => astuceVue(suivi, cle), voir: (cle) => majSuivi((s) => voirAstuce(s, cle)) }), [suivi, majSuivi])
-  const noter = useCallback((type, id, juste) => majSuivi((s) => noterReponse(s, labo.id, type, id, juste)), [labo.id, majSuivi])
+  const noter = useCallback((type, id, juste) => { jouerSon(juste ? 'juste' : 'faux', sonsRef.current); return majSuivi((s) => noterReponse(s, labo.id, type, id, juste)) }, [labo.id, majSuivi])
   // Items à revoir encore présents dans le contenu (un item retiré du Labo ne compte plus).
   const itemsErreurs = useMemo(() => {
     const brut = erreursDuLabo(suivi, labo.id)
@@ -253,7 +260,8 @@ function LaboOuvert({ labo, onglet, version }) {
 
   return (
     <div className="labo space-y-4" data-labo data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
-      <header className="card p-4">
+      <header className="card labo-hero labo-hero-chapitre p-4" style={matiere?.color ? { '--labo-matiere': matiere.color } : undefined}>
+        <Paillasse couleur={matiere?.color} />
         <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
           <ol className="labo-fil">
             <li><Link to="/labo">🧪 Labo</Link></li>
@@ -265,7 +273,7 @@ function LaboOuvert({ labo, onglet, version }) {
         <p className="mt-1 text-sm" data-labo-niveau>{titre.nom} <span className="labo-doux">· {titre.xp} XP</span></p>
         <details className="mt-1" data-labo-apparence>
           <summary className="labo-resume">Apparence : {(THEMES.find((t) => t.id === choixTheme) || THEMES[0]).nom}</summary>
-          <ChoixTheme valeur={choixTheme} onChange={changerTheme} />
+          <ChoixTheme valeur={choixTheme} onChange={changerTheme} sons={sons} onSons={changerSons} />
         </details>
       </header>
 
@@ -334,7 +342,7 @@ function LaboOuvert({ labo, onglet, version }) {
       {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
       {createPortal(
         <div data-no-translate lang="fr" className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
-          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}</p>)}
+          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}{t.genre === 'niveau' && !t.texte.startsWith('Plafond') && <Confettis />}</p>)}
         </div>,
         document.body,
       )}
