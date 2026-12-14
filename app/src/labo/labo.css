@@ -510,3 +510,45 @@ html.dark .labo-baie { background-image: linear-gradient(180deg, color-mix(in sr
 .labo-escale .labo-xp { height: 5px; }
 .labo-sentier > li::before { top: .95rem; }
 .labo-sentier.space-y-2 > li + li { margin-top: .4rem; }
+
+/* ───────── Thème « Carte d'exploration » (défaut du Labo, sauf l'épreuve) : parchemin, laiton, nuit étoilée en sombre. ───────── */
+.labo-panneau[data-labo-theme='carte'] { --c-ink: #3b2a17; --c-card: #fbf3dd; --c-accent: #7a4d0c; --c-accent-fort: #8a5a14; --c-accent-texte: #7a4d0c; --labo-trait: #b08d57; --labo-ok: #166534; --labo-ko: #b91c1c; --labo-ok-fond: #dcfce7; --labo-ko-fond: #fee2e2;
+  position: relative; padding: .8rem; border-radius: 16px; color: var(--c-ink); background-color: #f3e7cb; border: 2px solid #b08d57; box-shadow: inset 0 0 36px #b08d5544; }
+.labo-panneau[data-labo-theme='carte']::before { content: ''; position: absolute; inset: 0; border-radius: 14px; pointer-events: none; opacity: .5; background-color: transparent;
+  background-image: radial-gradient(circle at 20% 15%, #fff7 0 2px, transparent 3px), radial-gradient(circle at 70% 60%, #b08d5733 0 1px, transparent 2px); background-size: 46px 46px, 31px 31px; }
+.labo-panneau[data-labo-theme='carte'] > * { position: relative; }
+.labo-panneau[data-labo-theme='carte'] .card { background: #fbf3dd; border: 1.5px solid #b08d57; border-radius: 14px; box-shadow: 0 2px 0 #b08d5566; color: var(--c-ink); }
+.labo-panneau[data-labo-theme='carte'] .btn-primary { background: #7a4d0c !important; color: #fff !important; border-radius: 10px; }
+.labo-panneau[data-labo-theme='carte'] .btn-ghost { color: var(--c-ink); border-color: #8a5a14; border-radius: 10px; }
+.labo-panneau[data-labo-theme='carte'] .labo-reponse, .labo-panneau[data-labo-theme='carte'] .labo-pm, .labo-panneau[data-labo-theme='carte'] .labo-case, .labo-panneau[data-labo-theme='carte'] .labo-etape-ligne, .labo-panneau[data-labo-theme='carte'] .labo-ligne-barre { background: #fffaf0; border: 1.5px solid #b08d57; color: var(--c-ink); }
+.labo-panneau[data-labo-theme='carte'] .labo-juste { background: var(--labo-ok-fond); border-color: var(--labo-ok); }
+.labo-panneau[data-labo-theme='carte'] .labo-faux { background: var(--labo-ko-fond); border-color: var(--labo-ko); }
+.labo-panneau[data-labo-theme='carte'] .labo-xp { background: #3b2a1722; }
+.labo-panneau[data-labo-theme='carte'] .labo-etape-icone { background: #ecd9a4; }
+.labo-panneau[data-labo-theme='carte'] a:not(.btn-primary):not(.btn-ghost) { color: #7a4d0c; }
+.labo-panneau[data-labo-theme='carte'] .labo-etape-groupe h3 { color: #7a4d0c; border-bottom: 2px dotted #b08d57; padding-bottom: .25rem; }
+html.dark .labo-panneau[data-labo-theme='carte'] { --c-ink: #e8f1ff; --c-card: #10304a; --c-accent: #ffd75e; --c-accent-fort: #ffd75e; --c-accent-texte: #ffd75e; --labo-trait: #3a6b95; --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d20; --labo-ko-fond: #4c1414; background-color: #0b2236; border-color: #2c5578; box-shadow: inset 0 0 50px #0006; }
+html.dark .labo-panneau[data-labo-theme='carte']::before { background-image: radial-gradient(circle at 20% 15%, #fff9 0 1px, transparent 2px), radial-gradient(circle at 70% 60%, #cfe6ff66 0 1.2px, transparent 2px); background-size: 61px 61px, 37px 37px; opacity: .7; }
+html.dark .labo-panneau[data-labo-theme='carte'] .card { background: #10304a; border-color: #2c5578; box-shadow: none; }
+html.dark .labo-panneau[data-labo-theme='carte'] .btn-primary { background: #ffd75e !important; color: #0b2236 !important; }
+html.dark .labo-panneau[data-labo-theme='carte'] .btn-ghost { color: #e8f1ff; border-color: #6f9bc5; }
+html.dark .labo-panneau[data-labo-theme='carte'] .labo-reponse, html.dark .labo-panneau[data-labo-theme='carte'] .labo-pm, html.dark .labo-panneau[data-labo-theme='carte'] .labo-case, html.dark .labo-panneau[data-labo-theme='carte'] .labo-etape-ligne, html.dark .labo-panneau[data-labo-theme='carte'] .labo-ligne-barre { background: #0f2a40; border-color: #3a6b95; color: #e8f1ff; }
+html.dark .labo-panneau[data-labo-theme='carte'] .labo-juste { background: var(--labo-ok-fond); border-color: var(--labo-ok); }
+html.dark .labo-panneau[data-labo-theme='carte'] .labo-faux { background: var(--labo-ko-fond); border-color: var(--labo-ko); }
+html.dark .labo-panneau[data-labo-theme='carte'] .labo-xp { background: #ffffff22; }
+html.dark .labo-panneau[data-labo-theme='carte'] .labo-etape-icone { background: #1d4566; }
+html.dark .labo-panneau[data-labo-theme='carte'] a:not(.btn-primary):not(.btn-ghost) { color: #ffd75e; }
+html.dark .labo-panneau[data-labo-theme='carte'] .labo-etape-groupe h3 { color: #ffd75e; border-bottom-color: #3a6b95; }
+
+/* Onglets d'exercices : cadrans de laiton, sur tous les thèmes. */
+.labo-onglet { border-color: #b08d57; }
+.labo-onglet[aria-selected='true'] { box-shadow: 0 0 0 2px #ffd75e66; }
+
+/* Horizon : la mer, trois îlots et un bateau au bas de chaque chapitre. */
+.labo-horizon { margin-top: 1rem; border-radius: 14px; overflow: hidden; line-height: 0; background: linear-gradient(180deg, transparent, color-mix(in srgb, #4fb3ff 22%, transparent)); }
+.labo-horizon svg { display: block; width: 100%; height: 90px; }
+.labo-horizon-iles path { fill: #b08d57; opacity: .55; } .labo-horizon-bateau path { fill: #7a4d0c; opacity: .75; }
+.labo-horizon-mer1 { fill: #4fb3ff; opacity: .35; } .labo-horizon-mer2 { fill: #2f7d9a; opacity: .55; }
+html.dark .labo-horizon-iles path { fill: #3a6b95; } html.dark .labo-horizon-bateau path { fill: #ffd75e; opacity: .7; } html.dark .labo-horizon-mer1 { fill: #8ec5ff; opacity: .25; }
+@keyframes labo-horizon-vogue { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(14px, -2px); } }
+@media (prefers-reduced-motion: no-preference) { .labo-horizon-bateau { animation: labo-horizon-vogue 6s ease-in-out infinite; } }

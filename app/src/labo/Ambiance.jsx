@@ -66,3 +66,17 @@ export function Medaillon({ pct, rang }) {
     </svg>
   )
 }
+
+// Horizon en bas des pages de chapitre : mer, îlots et bateau (décor, rien à lire).
+export function Horizon() {
+  return (
+    <div className="labo-horizon" aria-hidden>
+      <svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <g className="labo-horizon-iles"><path d="M20 70q20-26 46-8t30 8z" /><path d="M250 70q22-34 52-10t42 10z" /><path d="M330 70q10-14 30-6t24 6z" /></g>
+        <g className="labo-horizon-bateau"><path d="M150 62h34l-6 8h-22z" /><path d="M167 62V36l16 22z" /><path d="M165 60V40l-14 20z" /></g>
+        <path className="labo-horizon-mer1" d="M0 70c25 0 25-6 50-6s25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6V90H0z" />
+        <path className="labo-horizon-mer2" d="M0 78c25 0 25-6 50-6s25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6 25-6 50-6 25 6 50 6V90H0z" />
+      </svg>
+    </div>
+  )
+}
