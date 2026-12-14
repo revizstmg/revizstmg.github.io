@@ -18,7 +18,7 @@ import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo
 import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
-import { Confettis, Paillasse } from './Ambiance.jsx'
+import { Confettis, Horizon, Paillasse } from './Ambiance.jsx'
 import { badgesDuLabo, TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour, xpAutorise } from './xp.js'
 
 const Escalier = lazy(() => import('./modules/Escalier.jsx'))
@@ -338,6 +338,8 @@ function LaboOuvert({ labo, onglet, version }) {
           </nav>
         </section>
       )}
+
+      <Horizon />
 
       {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
       {createPortal(
