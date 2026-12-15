@@ -537,11 +537,6 @@ html.dark .labo-sentier > li::before { border-color: var(--u-acc, #8ec5ff); }
 .labo-carte-monde[data-univers='sobre']::before { content: none; }
 
 /* Mises en page de la carte : étagère (chimie), dossiers (examen, sobre). */
-.labo-carte-monde[data-univers='chimie'] .labo-carte-liste { grid-template-columns: 1fr 1fr; gap: 1.1rem .6rem; }
-.labo-carte-monde[data-univers='chimie'] .labo-ile { width: 100%; }
-.labo-carte-monde[data-univers='chimie'] .labo-ile-lien { flex-direction: column; text-align: center; min-height: 0; padding: .4rem .3rem .7rem; border-bottom: 6px solid color-mix(in srgb, var(--u-acc) 55%, transparent); border-radius: 6px; }
-.labo-carte-monde[data-univers='chimie'] .labo-ile-droite .labo-ile-lien { flex-direction: column; text-align: center; }
-.labo-carte-monde[data-univers='chimie'] .labo-ile-visuel { width: 96px; height: 110px; }
 .labo-carte-monde[data-univers='chimie'] .labo-carte-rose, .labo-carte-monde[data-univers='examen'] .labo-carte-rose, .labo-carte-monde[data-univers='sobre'] .labo-carte-rose { display: none; }
 .labo-carte-monde[data-univers='examen'] .labo-carte-liste, .labo-carte-monde[data-univers='sobre'] .labo-carte-liste { gap: .6rem; }
 .labo-carte-monde[data-univers='examen'] .labo-carte-liste { padding-left: 1.2rem; }
@@ -627,3 +622,13 @@ html.dark .labo-panneau[data-labo-theme='sujet'] { --c-ink: #111; }
 .labo-instruments[data-univers='sobre'] .labo-pastille { position: static; margin-left: .25rem; }
 .labo-instruments[data-univers='sobre'] .labo-instrument-nom { font-size: .8rem; }
 .labo-carte-monde::before, .labo-carte-monde::after, .labo-panneau::before { background-color: transparent !important; }
+
+/* Chimie : une paillasse en liste régulière, un flacon par ligne, alignés sur la même étagère. */
+.labo-carte-monde[data-univers='chimie'] .labo-carte-liste { gap: .7rem; }
+.labo-carte-monde[data-univers='chimie'] .labo-ile { width: 100%; }
+.labo-carte-monde[data-univers='chimie'] .labo-ile-lien, .labo-carte-monde[data-univers='chimie'] .labo-ile-droite .labo-ile-lien { flex-direction: row; text-align: left; align-items: center; gap: 1rem; min-height: 112px; padding: .5rem .9rem; background: var(--u-card); border: 1.5px solid var(--u-trait); border-bottom: 6px solid color-mix(in srgb, var(--u-acc) 60%, transparent); border-radius: 10px; }
+.labo-carte-monde[data-univers='chimie'] .labo-ile-visuel { flex: none; width: 70px; height: 96px; }
+.labo-carte-monde[data-univers='chimie'] .labo-ile-icone { left: 50%; top: 62%; font-size: 1.35rem; }
+.labo-carte-monde[data-univers='chimie'] .labo-ile-texte { align-items: flex-start; }
+.labo-carte-monde[data-univers='chimie'] .labo-ile-texte .labo-xp { width: 100%; }
+.labo-carte-monde[data-univers='chimie'] .labo-etoiles { display: none; }
