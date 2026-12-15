@@ -5,7 +5,7 @@ import { installerLaboTest, LABO_TEST } from './labo-fixture.js'
 import { installerEpreuve, EPREUVE } from './epreuve-fixture.js'
 
 // Thèmes visuels du Labo : automatique par exercice, choix mémorisé, contraste AA et pas de débordement à 360 px, clair et sombre.
-const THEMES = ['carte', 'tele', 'compta', 'sujet', 'epure', 'nuit', 'classique']
+const THEMES = ['carte', 'chimie', 'examen', 'observatoire', 'quete', 'sobre']
 const theme = (page) => page.locator('#labo-panneau').getAttribute('data-labo-theme')
 const choisir = async (page, id) => { if (!(await page.locator('[data-labo-apparence]').evaluate((d) => d.open))) await page.locator('[data-labo-apparence] summary').click(); await page.locator('#labo-theme-select').selectOption(id); await page.waitForTimeout(500) } // laisse finir les transitions de couleur avant de mesurer le contraste
 
@@ -20,10 +20,10 @@ test('automatique : carte d’exploration partout, sujet de bac à l’épreuve 
   await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'carte')
   await page.goto(EPREUVE); await attendreAccueil(page)
   await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'sujet')
-  await choisir(page, 'nuit')
-  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'nuit')
+  await choisir(page, 'observatoire')
+  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'observatoire')
   await page.goto(`${LABO_TEST}/qcm`); await attendreAccueil(page)
-  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'nuit') // mémorisé
+  await expect(page.locator('#labo-panneau')).toHaveAttribute('data-labo-theme', 'observatoire') // mémorisé
   expect(erreurs).toEqual([])
 })
 

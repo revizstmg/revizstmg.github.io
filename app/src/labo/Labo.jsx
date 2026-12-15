@@ -13,7 +13,8 @@ import { normaliserCalcul } from './calcul.js'
 import { LaboCtx } from './contexte.js'
 import ChoixTheme from './ChoixTheme.jsx'
 import { ecrireSons, jouerSon, lireSons } from './sons.js'
-import { THEMES, ecrireTheme, lireTheme, themeEffectif } from './themes.js'
+import { THEMES, themeEffectif } from './themes.js'
+import { useUnivers } from './univers.js'
 import { choisirNiveauLecture, enregistrerLecture, enregistrerResultat, etatLabo, etapesParcours, lireProgression, ecrireProgression, noterJour, noterOuverture, niveauxMaitrises } from './progression.js'
 import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
@@ -78,11 +79,10 @@ function LaboOuvert({ labo, onglet, version }) {
   const matiere = getSubject(labo.matiere)
 
   const [etat, setEtat] = useState(() => lireLabo(compte))
-  const [choixTheme, setChoixTheme] = useState(() => lireTheme(compte))
-  const changerTheme = (id) => { setChoixTheme(id); ecrireTheme(compte, id) }
+  const { choix: choixTheme, univers, choisir: changerTheme } = useUnivers(compte)
   const [sons, setSons] = useState(() => lireSons(compte))
   const sonsRef = useRef(sons)
-  sonsRef.current = sons
+  sonsRef.current = sons && univers !== 'sobre' // mode Sobre : aucun son
   const changerSons = (actif) => { setSons(actif); ecrireSons(compte, actif); if (actif) jouerSon('juste', true) }
   const etatRef = useRef(etat)
   useEffect(() => { const e = lireLabo(compte); etatRef.current = e; setEtat(e) }, [compte])
@@ -259,9 +259,9 @@ function LaboOuvert({ labo, onglet, version }) {
   if (donnees && onglets.length && onglet !== ONGLET_PARCOURS.id && onglet !== ONGLET_ERREURS.id && !onglets.some((o) => o.id === onglet)) return <Navigate to={adresseLabo(labo, ONGLET_PARCOURS.id)} replace />
 
   return (
-    <div className="labo space-y-4" data-labo data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
+    <div className="labo space-y-4" data-labo data-univers={univers} data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
       <header className="card labo-hero labo-hero-chapitre p-4" style={matiere?.color ? { '--labo-matiere': matiere.color } : undefined}>
-        <Paillasse couleur={matiere?.color} />
+        <Paillasse couleur={matiere?.color} univers={univers} />
         <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
           <ol className="labo-fil">
             <li><Link to="/labo">🧪 Labo</Link></li>
@@ -272,7 +272,7 @@ function LaboOuvert({ labo, onglet, version }) {
         <h1 className={`font-display font-medium leading-tight ${complet ? 'text-2xl' : 'text-xl'}`}><span aria-hidden>{labo.emoji} </span>{labo.titre}</h1>
         <p className="mt-1 text-sm" data-labo-niveau>{titre.nom} <span className="labo-doux">· {titre.xp} XP</span></p>
         <details className="mt-1" data-labo-apparence>
-          <summary className="labo-resume">Apparence : {(THEMES.find((t) => t.id === choixTheme) || THEMES[0]).nom}</summary>
+          <summary className="labo-resume">Apparence : {(THEMES.find((t) => t.id === univers) || THEMES[0]).nom}</summary>
           <ChoixTheme valeur={choixTheme} onChange={changerTheme} sons={sons} onSons={changerSons} />
         </details>
       </header>
@@ -339,12 +339,12 @@ function LaboOuvert({ labo, onglet, version }) {
         </section>
       )}
 
-      <Horizon />
+      <Horizon univers={univers} />
 
       {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
       {createPortal(
         <div data-no-translate lang="fr" className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
-          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}{t.genre === 'niveau' && !t.texte.startsWith('Plafond') && <Confettis />}</p>)}
+          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}{t.genre === 'niveau' && !t.texte.startsWith('Plafond') && univers !== 'sobre' && <Confettis />}</p>)}
         </div>,
         document.body,
       )}

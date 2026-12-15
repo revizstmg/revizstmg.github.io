@@ -15,6 +15,9 @@ import { labosAvecErreurs, lireSuivi, nbErreurs } from './suivi.js'
 import { TITRES_GENERAUX, lireLabo, titreDe } from './xp.js'
 import { adresseLabo } from './index.js'
 import { Medaillon, Paillasse } from './Ambiance.jsx'
+import { MOTS, useUnivers } from './univers.js'
+import { THEMES } from './themes.js'
+import { ecrireSons, lireSons, jouerSon } from './sons.js'
 import CarteMatieres from './Carte.jsx'
 
 const salut = () => { const h = new Date().getHours(); return h < 5 || h >= 19 ? 'Bonne soirée au Labo' : h < 12 ? 'Bonne matinée au Labo' : 'Bon après-midi au Labo' }
@@ -40,7 +43,9 @@ function useMatieres() {
 export default function LaboEspace() {
   const { state } = useStore()
   const matieres = useMatieres()
-  const { prog, suivi, xp } = useProgression()
+  const { compte, prog, suivi, xp } = useProgression()
+  const { choix, univers, choisir } = useUnivers(compte)
+  const mots = MOTS[univers]
   const [lignes, setLignes] = useState({}) // id de matière → lignes (quand la matière est chargée)
   const [plans, setPlans] = useState({}) // id de matière → plan complet (pour la recherche)
   const [requete, setRequete] = useState('')
@@ -87,9 +92,9 @@ export default function LaboEspace() {
   const totalErreurs = erreurs.reduce((n, x) => n + x.n, 0)
 
   return (
-    <div className="labo space-y-4" data-labo-espace data-no-translate lang="fr">
+    <div className="labo space-y-4" data-labo-espace data-univers={univers} data-no-translate lang="fr">
       <header className="card labo-hero p-4">
-        <Paillasse />
+        <Paillasse univers={univers} />
         <p className="labo-kicker">{salut()}</p>
         <h1 className="font-display text-3xl font-medium leading-tight"><span aria-hidden>🧪 </span>Labo</h1>
         <p className="mt-1 text-sm labo-doux">Exercices à part, pour t’entraîner chapitre par chapitre.</p>
@@ -121,7 +126,7 @@ export default function LaboEspace() {
       {dernier && (
         <Link to={dernier.adresse} data-labo-reprendre className="card flex min-h-[64px] items-center gap-3 p-4">
           <span className="min-w-0 flex-1">
-            <span className="labo-kicker block">Reprendre la route</span>
+            <span className="labo-kicker block">{mots.route}</span>
             <span className="block font-semibold leading-snug">{dernier.titre}</span>
           </span>
           <span className="text-lg" aria-hidden>›</span>
@@ -167,10 +172,40 @@ export default function LaboEspace() {
 
       <section aria-labelledby="labo-matieres">
         <h2 id="labo-matieres" className="font-display text-xl font-medium">Choisis ta matière</h2>
-        <CarteMatieres matieres={matieres} bilans={bilans} dernierMatiere={dernier?.matiere} Barre={Barre}
+        <CarteMatieres univers={univers} matieres={matieres} bilans={bilans} dernierMatiere={dernier?.matiere} Barre={Barre}
           compte={(m, b) => (b ? `${matiereLangues(m.id) ? pluriel(b.total, 'langue', 'langues') : pluriel(b.total, 'chapitre', 'chapitres')} · ${pluriel(b.maitrises, 'maîtrisé', 'maîtrisés')}` : 'Chargement…')} />
       </section>
+
+      <AmbianceChoix compte={compte} choix={choix} univers={univers} choisir={choisir} />
     </div>
+  )
+}
+
+// Bloc « Ambiance » : l'élève choisit l'univers de tout le Labo (vignettes d'aperçu), et règle les sons.
+function AmbianceChoix({ compte, choix, univers, choisir }) {
+  const [sons, setSons] = useState(() => lireSons(compte))
+  const changerSons = (actif) => { setSons(actif); ecrireSons(compte, actif); if (actif) jouerSon('juste', true) }
+  const courant = THEMES.find((t) => t.id === univers) || THEMES[0]
+  return (
+    <section aria-labelledby="labo-ambiance-titre" id="labo-ambiance" className="card p-4" data-labo-ambiance data-no-translate lang="fr">
+      <h2 id="labo-ambiance-titre" className="font-display text-xl font-medium">Ambiance</h2>
+      <p className="mt-1 text-sm labo-doux">Choisis l’univers de tout le Labo : la carte, les menus et les exercices changent. Ta progression reste la même.</p>
+      <ul className="labo-vignettes mt-3" role="list">
+        {THEMES.map((t) => (
+          <li key={t.id}>
+            <button type="button" className="labo-vignette" data-univers-vignette={t.id} aria-pressed={t.id === univers} onClick={() => choisir(t.id)}>
+              <span className="labo-vignette-apercu" data-apercu={t.id} aria-hidden>{t.emoji}</span>
+              <span className="labo-vignette-nom">{t.nom}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-sm labo-doux" data-labo-theme-info aria-live="polite">{choix === 'auto' ? 'Par défaut : ' : ''}{courant.info}</p>
+      <label className="labo-sons mt-2 flex min-h-[44px] cursor-pointer items-center gap-2 text-sm">
+        <input type="checkbox" checked={sons} onChange={(e) => changerSons(e.target.checked)} data-labo-sons-accueil />
+        <span>Sons et vibrations <span className="labo-doux">(bonne réponse, erreur, récompense)</span></span>
+      </label>
+    </section>
   )
 }
 
@@ -185,7 +220,9 @@ export function LaboMatiere() {
 }
 
 function Chapitres({ matiere }) {
-  const { prog, suivi } = useProgression()
+  const { compte, prog, suivi } = useProgression()
+  const { univers } = useUnivers(compte)
+  const mots = MOTS[univers]
   const themes = useMemo(() => plan(matiere.id), [matiere.id])
   const bilan = bilanMatiere(lignesDuPlan(themes), prog)
   const nom = matiere.short || matiere.name
@@ -197,16 +234,16 @@ function Chapitres({ matiere }) {
     return (t || themes[0])?.themeId
   }, [themes, prog])
   return (
-    <div className="labo space-y-4" data-labo-matiere-page data-no-translate lang="fr">
+    <div className="labo space-y-4" data-labo-matiere-page data-univers={univers} data-no-translate lang="fr">
       <header className="card labo-hero p-4" style={{ '--labo-matiere': matiere.color }}>
-        <Paillasse couleur={matiere.color} />
+        <Paillasse couleur={matiere.color} univers={univers} />
         <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
           <ol className="labo-fil">
             <li><Link to="/labo">🧪 Labo</Link></li>
             <li aria-current="page">{nom}</li>
           </ol>
         </nav>
-        <p className="labo-kicker">Cap sur l’île</p>
+        <p className="labo-kicker">{mots.cap}</p>
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{matiere.icon || '📘'} </span>{nom}</h1>
         <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.total, langues ? 'langue' : 'chapitre', langues ? 'langues' : 'chapitres')} · {pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')}</p>
       </header>
@@ -242,7 +279,7 @@ function Chapitres({ matiere }) {
         return (
           <details key={t.themeId} className="card labo-baie p-0" open={t.themeId === ouvert} data-labo-theme-bloc={t.themeId}>
             <summary className="labo-baie-titre flex min-h-[64px] cursor-pointer items-center gap-3 p-3" data-labo-theme-titre>
-              <span className="labo-ancre" aria-hidden>⚓</span>
+              <span className="labo-ancre" aria-hidden>{mots.ancre}</span>
               <span className="min-w-0 flex-1">
                 <span className="block font-display text-lg font-medium leading-snug">{t.titre}</span>
                 <span className="block text-xs labo-doux">{faits} sur {lignes.length} maîtrisé{faits > 1 ? 's' : ''} <span className="labo-etoiles" aria-hidden>{[0, 1, 2].map((k) => <span key={k} className={pct >= (k === 0 ? 34 : k === 1 ? 67 : 100) ? 'labo-etoile-pleine' : ''}>★</span>)}</span></span>
