@@ -3,13 +3,16 @@
 // il navigue jusqu'à l'île choisie, puis la carte zoome dessus avant d'ouvrir la matière.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Ile } from './Ambiance.jsx'
+import { Dossier, Flacon, Ile, Niveau, Planete } from './Ambiance.jsx'
+import { MOTS } from './univers.js'
 
 const CLE_BATEAU = 'stmg_labo_bateau_v1'
 const moins = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false } }
 const etoiles = (pct) => (pct >= 100 ? 3 : pct >= 67 ? 2 : pct >= 34 ? 1 : 0)
 
-export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte, Barre }) {
+export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte, Barre, univers = 'carte' }) {
+  const zigzag = univers === 'carte' || univers === 'observatoire' || univers === 'quete'
+  const mots = MOTS[univers] || MOTS.carte
   const navigate = useNavigate()
   const liste = useRef(null)
   const lis = useRef({})
@@ -39,13 +42,14 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte
     const adresse = `/labo/m/${m.id}`
     const ile = lis.current[m.id]?.querySelector('.labo-ile-art')
     try { sessionStorage.setItem(CLE_BATEAU, m.id) } catch { /* mémoire du bateau facultative */ }
-    if (moins() || !ile || !bateau.current || typeof bateau.current.animate !== 'function') { navigate(adresse); return }
-    const de = position(courant); const vers = position(m.id)
     const zoomer = () => {
       const r = ile.getBoundingClientRect()
       setZoom({ x: r.left + r.width / 2, y: r.top + r.height / 2, couleur: m.color || '#2f7d4a', adresse })
       filet.current = setTimeout(() => navigate(adresse), 1000) // filet de sécurité : la fin de l'animation navigue normalement
     }
+    const de = position(courant); const vers = position(m.id)
+    if (moins() || univers === 'sobre' || !ile) { navigate(adresse); return }
+    if (!zigzag || !bateau.current || typeof bateau.current.animate !== 'function') { zoomer(); return }
     if (!de || !vers || m.id === courant) { zoomer(); return }
     const d = Math.hypot(vers.x - de.x, vers.y - de.y)
     const a = bateau.current.animate([{ transform: `translate(${de.x}px, ${de.y}px)` }, { transform: `translate(${vers.x}px, ${vers.y}px)` }], { duration: Math.min(1200, 900 + d * 0.1), easing: 'ease-in-out', fill: 'forwards' })
@@ -54,7 +58,7 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte
   }
 
   return (
-    <div ref={liste} className="labo-carte-monde" data-labo-carte>
+    <div ref={liste} className="labo-carte-monde" data-labo-carte data-univers={univers}>
       <svg className="labo-carte-rose" viewBox="0 0 80 80" width="72" height="72" aria-hidden focusable="false">
         <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" strokeWidth="1.5" />
         <path d="M40 4l6 34 -6 6 -6 -6z M40 76l-6 -34 6 -6 6 6z M4 40l34 -6 6 6 -6 6z M76 40l-34 6 -6 -6 6 -6z" fill="currentColor" opacity=".75" />
@@ -67,11 +71,16 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte
           const maitrise = !!b && b.total > 0 && b.maitrises === b.total
           const n = etoiles(pct)
           return (
-            <li key={m.id} ref={(el) => { lis.current[m.id] = el }} className={`labo-ile ${i % 2 ? 'labo-ile-droite' : ''}`} style={{ '--labo-matiere': m.color }}>
+            <li key={m.id} ref={(el) => { lis.current[m.id] = el }} className={`labo-ile ${zigzag && i % 2 ? 'labo-ile-droite' : ''} ${m.id === dernierMatiere ? 'labo-ile-dernier' : ''}`} style={{ '--labo-matiere': m.color }}>
               <Link to={`/labo/m/${m.id}`} onClick={(e) => ouvrir(e, m)} data-labo-matiere={m.id} data-labo-ile-etat={maitrise ? 'liberee' : pct > 0 ? 'degagee' : 'brume'} className="labo-ile-lien">
                 <span className="labo-ile-visuel" aria-hidden>
-                  <Ile pct={pct} forme={i} maitrise={maitrise} />
-                  <span className="labo-brume" style={{ opacity: Math.max(0, Math.min(0.75, 0.75 - pct / 80)) }} />
+                  {univers === 'chimie' ? <Flacon pct={pct} couleur={m.color} maitrise={maitrise} />
+                    : univers === 'examen' ? <Dossier pct={pct} couleur={m.color} maitrise={maitrise} />
+                    : univers === 'observatoire' ? <Planete pct={pct} couleur={m.color} maitrise={maitrise} />
+                    : univers === 'quete' ? <Niveau rang={i + 1} pct={pct} couleur={m.color} maitrise={maitrise} />
+                    : univers === 'sobre' ? null
+                    : <Ile pct={pct} forme={i} maitrise={maitrise} />}
+                  {(univers === 'carte' || univers === 'observatoire') && <span className="labo-brume" style={{ opacity: Math.max(0, Math.min(0.75, 0.75 - pct / 80)) }} />}
                   <span className="labo-ile-icone">{m.icon || '📘'}</span>
                 </span>
                 <span className="labo-ile-texte">
@@ -81,7 +90,7 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte
                   {b && b.total > 0 && <Barre valeur={pct} nom={`Maîtrise en ${m.short || m.name}`} />}
                 </span>
               </Link>
-              {i < matieres.length - 1 && (
+              {zigzag && i < matieres.length - 1 && (
                 <svg className="labo-route" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden focusable="false">
                   <path d={i % 2 ? 'M78 0C78 34 22 24 22 60' : 'M22 0C22 34 78 24 78 60'} fill="none" vectorEffect="non-scaling-stroke" />
                 </svg>
@@ -90,7 +99,7 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, compte
           )
         })}
       </ul>
-      <span ref={bateau} className="labo-bateau" aria-hidden>⛵</span>
+      {zigzag && <span ref={bateau} className="labo-bateau" aria-hidden>{mots.repere}</span>}
       {zoom && <div className="labo-zoom" aria-hidden style={{ '--zx': `${zoom.x}px`, '--zy': `${zoom.y}px`, '--zc': zoom.couleur }} onAnimationEnd={() => { clearTimeout(filet.current); navigate(zoom.adresse) }} />}
     </div>
   )

@@ -1,23 +1,22 @@
-// Thèmes visuels du Labo (apparence seulement, aucun effet sur la progression). Le choix est propre à chaque compte.
-// « auto » : la carte d’exploration partout, sauf l’épreuve (le sobre « sujet de bac », comme un vrai sujet) ; le jeu télé, le journal comptable et les autres restent au choix de l'élève.
+// Univers du Labo : chacun change tout l'espace (accueil, matières, chapitres, barre du bas, décors), jamais la progression.
+// Le choix est propre à chaque compte. Sans choix, l'univers est la carte d'exploration (et le sujet de bac pour l'épreuve).
 export const THEMES = [
-  { id: 'auto', nom: 'Automatique', info: 'Le thème s’adapte à l’exercice.' },
-  { id: 'carte', nom: 'Carte d’exploration', info: 'Parchemin de cartographe, nuit étoilée en thème sombre.' },
-  { id: 'tele', nom: 'Jeu télé', info: 'Bleu nuit et or, comme un jeu télévisé.' },
-  { id: 'compta', nom: 'Journal comptable', info: 'Papier vert pâle et colonne de montants.' },
-  { id: 'sujet', nom: 'Sujet de bac', info: 'Page blanche, bordure noire, police à empattements.' },
-  { id: 'epure', nom: 'Épure', info: 'Papier crème, rien qui distrait.' },
-  { id: 'nuit', nom: 'Nuit calme', info: 'Bleu-gris profond, contrastes doux.' },
-  { id: 'classique', nom: 'Classique', info: 'L’apparence habituelle du site.' },
+  { id: 'carte', nom: 'Carte d’exploration', emoji: '🧭', info: 'Îles, brume qui se lève, bateau : chaque matière est une île à libérer.' },
+  { id: 'chimie', nom: 'Laboratoire de chimie', emoji: '🧪', info: 'Étagère de flacons qui se remplissent, paillasse et éprouvettes.' },
+  { id: 'examen', nom: 'Salle d’examen', emoji: '📝', info: 'Copie à carreaux, dossiers à onglets, tampons : sobre comme un sujet de bac.' },
+  { id: 'observatoire', nom: 'Observatoire', emoji: '🔭', info: 'Ciel étoilé : les matières sont des planètes, les chapitres des étoiles.' },
+  { id: 'quete', nom: 'Quête', emoji: '🎮', info: 'Carte de niveaux colorée : étoiles, mondes à débloquer, boss de fin de chapitre.' },
+  { id: 'sobre', nom: 'Sobre', emoji: '📘', info: 'Aucun décor, aucune animation ni confettis : seulement le contenu.' },
 ]
 export const IDS_THEMES = THEMES.map((t) => t.id)
 const CLE = 'stmg_labo_theme_v1'
 
-const RAPIDES_SERIEUX = ['cas', 'calcul', 'escalier', 'plusMoins']
+// Univers de l'espace (accueil, matières, barre) : le choix de l'élève, sinon la carte d'exploration.
+export const universDe = (choix) => (IDS_THEMES.includes(choix) ? choix : 'carte')
 
-// Thème effectivement appliqué : le choix de l'élève, sinon le sujet de bac pour l'épreuve et la carte d'exploration pour le reste.
+// Thème du panneau d'exercices : le choix de l'élève ; sans choix, la carte d'exploration, sauf l'épreuve (sujet de bac).
 export function themeEffectif(choix, onglet) {
-  if (choix && choix !== 'auto' && IDS_THEMES.includes(choix)) return choix
+  if (IDS_THEMES.includes(choix)) return choix
   return onglet === 'epreuve' ? 'sujet' : 'carte'
 }
 
@@ -25,7 +24,7 @@ export function lireTheme(compte) {
   try {
     const v = JSON.parse(localStorage.getItem(CLE) || 'null')
     const t = v && typeof v === 'object' ? v[compte] : null
-    return IDS_THEMES.includes(t) ? t : 'auto'
+    return IDS_THEMES.includes(t) ? t : 'auto' // « auto » : pas de choix (anciens thèmes compris)
   } catch { return 'auto' }
 }
 
@@ -35,4 +34,5 @@ export function ecrireTheme(compte, id) {
     const v = JSON.parse(localStorage.getItem(CLE) || 'null')
     localStorage.setItem(CLE, JSON.stringify({ ...(v && typeof v === 'object' ? v : {}), [compte]: id }))
   } catch { /* stockage indisponible : le choix vaut pour cette visite */ }
+  try { window.dispatchEvent(new Event('labo-univers')) } catch { /* pas de fenêtre */ }
 }
