@@ -1,6 +1,6 @@
 {
- "date": "2026-12-17",
- "heure": "2026-12-17T11:27:42.600Z",
+ "date": "2026-12-18",
+ "heure": "2026-12-18T10:57:16.745Z",
  "utilisation": {
   "erreur": "Supabase injoignable (Le serveur ne répond pas. Vérifie ta connexion puis réessaie.)"
  },
@@ -16,16 +16,16 @@
  },
  "publication": {
   "ci": {
-   "etat": "unknown",
-   "detail": "API GitHub inaccessible : CI non vérifiée"
+   "etat": "success",
+   "date": "2026-12-15T10:42:47Z"
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-12-16T15:48:50Z"
+   "date": "2026-12-17T11:28:35Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-12-16T15:48:50Z"
+   "date": "2026-12-17T11:28:35Z"
   },
   "modifications7j": 8
  },
