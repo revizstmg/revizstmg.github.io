@@ -24,7 +24,7 @@ function CarteClasse({ classe, active, ouvrir }) {
   const [erreur, setErreur] = useState(false)
   useEffect(() => {
     let vivant = true
-    fetchMembers(classe.code).then((m) => { if (vivant) setResume(resumeClasse(m, todayKey())) }).catch(() => { if (vivant) setErreur(true) })
+    fetchMembers(classe.code, { photo: false }).then((m) => { if (vivant) setResume(resumeClasse(m, todayKey())) }).catch(() => { if (vivant) setErreur(true) })
     return () => { vivant = false }
   }, [classe.code])
   return (
@@ -49,15 +49,17 @@ export default function AccueilProf() {
   const navigate = useNavigate()
   const classes = state.teacherClasses || []
   const [chargement, setChargement] = useState(false)
+  const [erreurListe, setErreurListe] = useState(false)
+  const [essai, setEssai] = useState(0)
   const compte = state.account?.id
   // À froid (nouvel appareil, rechargement), les classes ne sont pas encore connues : on les charge ici au lieu d'annoncer « Aucune classe ».
   useEffect(() => {
     if (!compte || state.teacherClasses?.length) return undefined
     let vivant = true
-    setChargement(true)
-    fetchTeacherClasses(compte).then((rows) => { if (vivant && rows?.length) { setTeacherClasses(rows.map((c) => ({ code: c.code, label: c.label }))); if (!state.classCode) setClassCode(rows[0].code) } }).catch(() => {}).finally(() => { if (vivant) setChargement(false) })
+    setChargement(true); setErreurListe(false)
+    fetchTeacherClasses(compte).then((rows) => { if (vivant && rows?.length) { setTeacherClasses(rows.map((c) => ({ code: c.code, label: c.label }))); if (!state.classCode) setClassCode(rows[0].code) } }).catch(() => { if (vivant) setErreurListe(true) }).finally(() => { if (vivant) setChargement(false) })
     return () => { vivant = false }
-  }, [compte]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [compte, essai]) // eslint-disable-line react-hooks/exhaustive-deps
   const prenom = state.profile?.firstName?.trim() || ''
   const ouvrir = (code) => { setClassCode(code); navigate('/classe') }
   return (
@@ -79,8 +81,17 @@ export default function AccueilProf() {
           </ul>
         ) : (
           <div className="card space-y-2 p-5 text-sm text-slate-500 dark:text-slate-400">
-            <p>{chargement ? 'Chargement de tes classes…' : 'Aucune classe pour l’instant.'}</p>
-            <Link to="/classe" className="inline-block font-semibold text-[var(--c-accent-texte)] underline">Créer une classe et donner son code aux élèves</Link>
+            {erreurListe && !chargement ? (
+              <>
+                <p role="alert" lang="fr" data-no-translate>Impossible de charger tes classes (connexion ?). Elles ne sont pas perdues.</p>
+                <button type="button" onClick={() => setEssai((n) => n + 1)} className="btn-primary !py-2 text-sm" style={{ backgroundColor: 'var(--c-accent-fort)' }}>Réessayer</button>
+              </>
+            ) : (
+              <>
+                <p>{chargement ? 'Chargement de tes classes…' : 'Aucune classe pour l’instant.'}</p>
+                <Link to="/classe" className="inline-block font-semibold text-[var(--c-accent-texte)] underline">Créer une classe et donner son code aux élèves</Link>
+              </>
+            )}
           </div>
         )}
       </section>

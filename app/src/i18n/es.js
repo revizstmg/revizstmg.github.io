@@ -252,6 +252,7 @@ export default {
   generateClassCode: 'Generar el código de mi clase',
   manageStudents: 'Gestionar alumnos', manageStudentsHint: 'Asigna un grupo o excluye a un alumno de la clase.',
   excludeConfirm: 'Excluir', exclude: 'Excluir de la clase', bannedFromClass: 'Has sido excluido de esta clase y ya no puedes unirte.',
+  bannedTitle: 'Alumnos excluidos', bannedStudent: 'Alumno excluido', reinstate: 'Readmitir', reinstateFailed: 'Error: inténtalo de nuevo.',
   iAm: 'Soy', forgotPassword: '¿Contraseña olvidada?',
   resetIntro: 'Introduce tu correo: te enviaremos un código de recuperación.',
   resetCodeIntro: 'Introduce el código del correo y elige una nueva contraseña.',

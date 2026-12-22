@@ -14,7 +14,7 @@ export default function ClassOverview({classCode,accountId,role,m,t,onSelect,lan
  if(!data)return <p role="status" className="class-empty card">{t('pleaseWait')}</p>
  const students=data.members?.filter(member=>member.role!=='prof')
  const quizzes=data.quizzes?.filter(quiz=>quiz.status!=='proposed')
- const unanswered=data.wall?.filter(post=>post.kind!=='bravo'&&!post.resolved&&!post.answer)
+ const unanswered=data.wall?.filter(post=>post.kind!=='announce'&&!post.resolved&&!post.answer)
  const teacher=role==='prof'
  const stats=[[students?.length,m.students],[students?.filter(member=>member.active_day===todayKey()).length,m.active],[quizzes?.length,m.quizzes],[unanswered?.length,m.questions]]
  const date=value=>{const d=value&&new Date(value);return d&&Number.isFinite(+d)?d.toLocaleDateString(lang || 'fr'):m.noDeadline}

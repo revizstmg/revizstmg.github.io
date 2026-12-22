@@ -650,6 +650,7 @@ export default {
   "manageStudents": "Schüler/innen verwalten",
   "manageStudentsHint": "Weise eine Gruppe zu oder entferne Schüler/innen aus der Klasse.",
   "excludeConfirm": "Ausschließen",
+  "bannedTitle": "Ausgeschlossene Schüler", "bannedStudent": "Ausgeschlossener Schüler", "reinstate": "Wieder aufnehmen", "reinstateFailed": "Fehlgeschlagen: noch einmal versuchen.",
   "exclude": "Vom Unterricht ausschließen",
   "bannedFromClass": "Du wurdest aus dieser Klasse ausgeschlossen und kannst ihr nicht erneut beitreten.",
   "iAm": "Ich bin",
