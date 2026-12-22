@@ -12,7 +12,7 @@
 //   STRIPE_SECRET_KEY (sk_test_… puis sk_live_…), STRIPE_WEBHOOK_SECRET (whsec_…),
 //   SITE_URL (facultatif, défaut https://revizstmg.github.io).
 // Sans STRIPE_SECRET_KEY, la fonction répond « not_configured » et le site cache les boutons.
-import { OFFRES, OFFRE_GO, PERIODES, TARIFS_VERSION, STATUTS_ACTIFS, cleDePrix, ligneDepuisAbonnement, parametresCheckout, verifierSignature } from './logique.js'
+import { OFFRES, OFFRE_GO, PERIODES, TARIFS_VERSION, STATUTS_ACTIFS, cleDePrix, ligneDepuisAbonnement, parametresCheckout, verifierSignature, ligneDuMode } from './logique.js'
 import { obtenirPrixStripe } from './prix.js'
 
 const env = (k: string) => Deno.env.get(k) || ''
@@ -164,7 +164,7 @@ async function action(req: Request) {
   const corps = await req.json().catch(() => ({}))
   const brute = await ligneDuCompte(u.id)
   // Une ligne issue de l'autre mode (test ou réel) est ignorée : jamais d'abonnement de test en réel.
-  const ligne = brute && brute.mode_test === MODE_TEST ? brute : null
+  const ligne = ligneDuMode(brute, MODE_TEST)
   const remise = brute && !ligne
     ? { statut: 'aucun', offre: null, periode: null, periode_fin: null, annulation_prevue: false, stripe_subscription_id: null }
     : {}

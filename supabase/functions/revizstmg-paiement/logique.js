@@ -41,6 +41,12 @@ export const STATUTS_ACTIFS = ['active', 'trialing', 'past_due']
 export const estActif = (ligne) => !!ligne && STATUTS_ACTIFS.includes(ligne.statut) &&
   (!ligne.periode_fin || new Date(ligne.periode_fin).getTime() > Date.now() - 86400000)
 
+// Ligne à prendre en compte pour ce mode (test ou réel) : celle du mode courant, ou une offre donnée à la main
+// par l'administrateur (revizstmg_admin_abonnement : active, sans abonnement Stripe, mode_test faux). Sans cela,
+// avec la clé Stripe de test, l'offre donnée n'apparaissait jamais côté élève.
+export const ligneDuMode = (brute, modeTest) =>
+  brute && (brute.mode_test === modeTest || (!brute.stripe_subscription_id && brute.mode_test === false && STATUTS_ACTIFS.includes(brute.statut))) ? brute : null
+
 // Paramètres d'une session Checkout (corps x-www-form-urlencoded).
 export function parametresCheckout({ prixId, userId, email, clientId, siteUrl }) {
   const p = new URLSearchParams()

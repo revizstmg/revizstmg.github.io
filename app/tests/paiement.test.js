@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { OFFRES, OFFRE_GO, PERIODES, cleDePrix, offreDeCle, parametresCheckout, ligneDepuisAbonnement, verifierSignature, estActif } from '../../supabase/functions/revizstmg-paiement/logique.js'
+import { OFFRES, OFFRE_GO, PERIODES, cleDePrix, offreDeCle, parametresCheckout, ligneDepuisAbonnement, verifierSignature, estActif, ligneDuMode } from '../../supabase/functions/revizstmg-paiement/logique.js'
 
 const hmac = async (secret, t, corps) => {
   const cle = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
@@ -104,5 +104,18 @@ describe('secrets', () => {
     const trouves = [...marche(join(racine, 'app/src')), ...marche(join(racine, 'supabase')), ...marche(join(racine, 'docs'))]
       .filter((f) => /(sk|rk)_(live|test)_[A-Za-z0-9]{10,}|whsec_[A-Za-z0-9]{10,}/.test(readFileSync(f, 'utf8')))
     expect(trouves).toEqual([])
+  })
+})
+
+describe('ligneDuMode : offre donnée par l’administrateur', () => {
+  const admin = { statut: 'active', offre: 'ultimate', mode_test: false, stripe_subscription_id: null }
+  it('visible même avec la clé Stripe de test', () => { expect(ligneDuMode(admin, true)).toBe(admin); expect(ligneDuMode(admin, false)).toBe(admin) })
+  it('une ligne du mode courant reste prise, celle de l’autre mode (Stripe) reste ignorée', () => {
+    const test = { statut: 'active', mode_test: true, stripe_subscription_id: 'sub_1' }
+    expect(ligneDuMode(test, true)).toBe(test)
+    expect(ligneDuMode(test, false)).toBe(null)
+    expect(ligneDuMode({ ...admin, stripe_subscription_id: 'sub_2' }, true)).toBe(null)
+    expect(ligneDuMode({ ...admin, statut: 'aucun' }, true)).toBe(null)
+    expect(ligneDuMode(null, true)).toBe(null)
   })
 })
