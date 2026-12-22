@@ -53,7 +53,7 @@ test('inscription : sans réponse, le compte se crée quand même (aucune métad
 })
 
 test('compte existant sans réponse : la question est posée une seule fois', async ({ page }) => {
-  const erreurs = await preparer(page)
+  const erreurs = await preparer(page, undefined, { source: true })
   const id = '00000000-0000-4000-8000-000000000001'
   const puts = []
   await page.route('https://*.supabase.co/**', (route) => {
