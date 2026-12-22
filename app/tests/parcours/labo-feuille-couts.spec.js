@@ -10,6 +10,7 @@ for (const mode of ['light', 'dark']) {
     const erreurs = await preparer(page, etatEleve({ theme: mode, track: { level: 'terminale-stmg', specialty: 'management' } }))
     await page.setViewportSize({ width: 360, height: 740 })
     await page.goto('./#/labo/m/management'); await attendreAccueil(page)
+    await page.locator('[data-labo-se-tester] summary').click()
     await page.locator('[data-labo-couts-lien]').click()
     await expect(page).toHaveURL(/#\/labo\/outils\/couts$/)
     const f = page.frameLocator('[data-labo-couts-cadre]')

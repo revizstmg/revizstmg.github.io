@@ -1,11 +1,14 @@
-// Parcours du chapitre : l'écran d'entrée d'un Labo. Une ligne par module, dans l'ordre pédagogique, avec son état et son meilleur
-// score ; un gros bouton « Continuer » vers la prochaine étape non maîtrisée ; la jauge de maîtrise et ce qui manque.
-import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+// La page d'un chapitre du Labo : un niveau, un nombre d'exercices, un bouton « Commencer ». Tout le reste (choisir un type
+// d'exercice, revoir ses erreurs, relire le cours) tient en trois liens. Les Labos sans exercices mélangeables (compréhension
+// écrite, épreuves seules) montrent directement la liste de leurs activités.
+import { Link, useNavigate } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
-import { ONGLETS, PHRASES, adresseLabo } from '../index.js'
+import { ONGLETS, PHRASES, adresseCours, adresseLabo } from '../index.js'
+import { NIVEAUX_EXO, TAILLES_SEANCE, avancement, niveauConseille, nomNiveau } from '../exercices.js'
 import { MIN_TEXTES_MAITRISE } from '../lecture.js'
-import { etapeARejouer, jauge, nomDuModule, prochaineEtape, niveauLecture, reussisDuNiveau } from '../progression.js'
+import { etapeARejouer, exosFaits, nomDuModule, prochaineEtape, niveauLecture, reussisDuNiveau } from '../progression.js'
+import { badgesDuLabo } from '../xp.js'
+import { lireSeance, neuve } from './Seance.jsx'
 
 const ICONE = Object.fromEntries(ONGLETS.map((o) => [o.module, o.icone]))
 const ONGLET = Object.fromEntries(ONGLETS.map((o) => [o.module, o.id]))
@@ -23,73 +26,120 @@ function resume(module, r) {
   return null
 }
 
-const LIBELLE_ETAT = { 'a-faire': 'À faire', 'en-cours': 'En cours', maitrise: '✓ Maîtrisé' }
 const SANS_SCORE = ['flashcards', 'plusMoins', 'escalier']
 
-// Trois étapes : apprendre (cartes, escalier), s'entraîner (exercices rapides), se tester (cas, calcul, épreuve).
-const GROUPE_ETAPE = { escalier: 'apprendre', flashcards: 'apprendre', plusMoins: 'entrainer', qcm: 'entrainer', vraiFaux: 'entrainer', classer: 'entrainer', lecture: 'entrainer', cas: 'tester', calcul: 'tester', epreuve: 'tester' }
-const TITRES_GROUPE = { apprendre: 'Apprendre', entrainer: 'S’entraîner', tester: 'Se tester' }
-
 export default function Parcours() {
-  const { labo, etapes, progression, reprise, nbErreurs } = useLabo()
-  const { pct, manque, maitrise } = jauge(progression, labo.id, etapes.map((e) => e.module))
+  const { labo, exos, etapes, nbErreurs } = useLabo()
+  const melange = exos.length > 0
+  return (
+    <section className="space-y-3" aria-label="Exercices du chapitre" data-no-translate lang="fr" data-parcours>
+      {melange ? <Depart /> : <Activites />}
+      <div className="labo-liens">
+        {nbErreurs > 0 && <Link to={adresseLabo(labo, 'erreurs')} data-parcours-erreurs>Revoir mes erreurs ({nbErreurs})<span aria-hidden> ›</span></Link>}
+        {melange && etapes.length > 0 && (
+          <details data-parcours-types>
+            <summary>Choisir un type d’exercice</summary>
+            <Liste />
+          </details>
+        )}
+        {labo.cours?.[0] && <Link to={adresseCours(labo, labo.cours[0].idx)} data-labo-cours="principal">Relire la fiche de cours<span aria-hidden> ›</span></Link>}
+      </div>
+    </section>
+  )
+}
+
+function Depart() {
+  const { labo, exos, progression, reprise, changerNiveau, changerTaille } = useLabo()
+  const navigate = useNavigate()
+  const fait = exosFaits(progression, labo.id)
+  const av = avancement(exos, fait)
+  const conseil = niveauConseille(av)
+  const niveau = av.niveaux.some((x) => x.n === fait.niveau) ? fait.niveau : conseil
+  const infos = NIVEAUX_EXO.find((x) => x.n === niveau)
+  const duNiveau = av.niveaux.find((x) => x.n === niveau).total
+  const taille = progression.taille
+  const enCours = lireSeance(reprise.lire('seance'), exos)
+  const ouvrir = () => navigate(adresseLabo(labo, 'seance'))
+  const commencer = () => { changerNiveau(niveau); reprise.ecrire('seance', neuve(exos, niveau, taille, fait)); ouvrir() }
+  return (
+    <div className="card labo-depart" data-depart data-no-translate lang="fr">
+      <fieldset>
+        <legend className="sr-only">Niveau des exercices</legend>
+        <div className="labo-segments" style={{ '--n': av.niveaux.length }}>
+          {av.niveaux.map(({ n, total, reussis }) => (
+            <label key={n} className="labo-segment" data-niveau={n}>
+              <input type="radio" name="labo-niveau" value={n} checked={n === niveau} onChange={() => changerNiveau(n)} />
+              <span><b>{nomNiveau(n)}</b><small>{reussis}/{total}<span className="sr-only"> réussis</span></small></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <p className="text-sm" data-niveau-info aria-live="polite">{infos.quoi}{niveau === conseil ? <strong> Conseillé pour toi.</strong> : ''}</p>
+      <fieldset className="labo-nombre">
+        <legend>Nombre d’exercices</legend>
+        <div className="labo-segments" style={{ '--n': 3 }}>
+          {TAILLES_SEANCE.map((t) => (
+            <label key={t} className="labo-segment labo-segment-petit" data-taille={t}>
+              <input type="radio" name="labo-taille" value={t} checked={t === taille} onChange={() => changerTaille(t)} />
+              <span><b>{t}</b></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      {enCours && <button type="button" className="btn-primary labo-gros w-full" data-seance-reprendre onClick={ouvrir}>Reprendre ({enCours.i + 1}/{enCours.cles.length})</button>}
+      <button type="button" className={`${enCours ? 'btn-ghost' : 'btn-primary labo-gros'} w-full`} data-commencer onClick={commencer}>{enCours ? 'Nouvelle série' : 'Commencer'}</button>
+      {duNiveau < taille && <p className="text-xs labo-doux text-center">Ce niveau compte {duNiveau} exercice{duNiveau > 1 ? 's' : ''} pour l’instant.</p>}
+    </div>
+  )
+}
+
+// Labo sans séance mélangée : un bouton vers la prochaine activité, et la liste.
+function Activites() {
+  const { labo, etapes } = useLabo()
   const prochaine = prochaineEtape(etapes)
   const cible = prochaine || etapeARejouer(etapes)
   return (
-    <section className="space-y-3" aria-labelledby="parcours-titre" data-no-translate lang="fr" data-parcours>
-      <div className="card p-4 space-y-3">
-        <h2 id="parcours-titre" className="font-display text-xl font-medium">Ton parcours</h2>
-        <div>
-          <p className="flex justify-between gap-3 text-sm font-semibold"><span>Maîtrise du chapitre</span><span data-parcours-pct>{pct} %</span></p>
-          <div className="labo-xp mt-1" role="progressbar" aria-label="Maîtrise du chapitre" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}><span style={{ width: `${pct}%` }} /></div>
-          <p className="mt-1 text-sm labo-doux" data-parcours-manque>{maitrise ? 'Chapitre maîtrisé ✓' : `Il te manque : ${manque.join(' ; ')}.`}</p>
-        </div>
-        {cible && (
-          <Link to={adresseLabo(labo, ONGLET[cible.module])} className="btn-primary labo-gros-lien" data-continuer={cible.module}>
-            {prochaine ? 'Continuer' : 'Rejouer'} <span className="font-normal">· {nomDuModule(cible.module)}</span>
-          </Link>
-        )}
-      </div>
+    <div className="card labo-depart" data-no-translate lang="fr">
+      {cible && <Link to={adresseLabo(labo, ONGLET[cible.module])} className="btn-primary labo-gros-lien" data-continuer={cible.module}>{prochaine ? 'Commencer' : 'Rejouer'}</Link>}
+      <Liste />
+    </div>
+  )
+}
 
-      <ol className="labo-parcours" data-parcours-liste>
-        {etapes.map((e, k) => {
-          const groupe = GROUPE_ETAPE[e.module] || 'entrainer'
-          const titreGroupe = k === 0 || (GROUPE_ETAPE[etapes[k - 1].module] || 'entrainer') !== groupe ? TITRES_GROUPE[groupe] : null
+function Liste() {
+  const { labo, etapes, progression, reprise, etat } = useLabo()
+  const badges = badgesDuLabo(etapes.map((e) => e.module))
+  return (
+    <>
+      <ul className="labo-types" data-parcours-liste data-no-translate lang="fr">
+        {etapes.map((e) => {
           const enCours = resume(e.module, reprise.lire(e.module))
-          const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? (e.module === 'epreuve' ? `Meilleur : ${String(Math.round((e.meilleur / 5) * 2) / 2).replace('.', ',')}/20` : `Meilleur : ${e.meilleur} %`) : null
+          const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? (e.module === 'epreuve' ? `${String(Math.round((e.meilleur / 5) * 2) / 2).replace('.', ',')}/20` : `${e.meilleur} %`) : null
           const niveauLec = e.module === 'lecture' ? niveauLecture(progression, labo.id) : null
-          const etat = e.etat === 'maitrise' && SANS_SCORE.includes(e.module) ? '✓ Fait' : LIBELLE_ETAT[e.etat]
           return (
-            <Fragment key={e.module}>
-            {titreGroupe && <li className="labo-etape-groupe" data-parcours-groupe={groupe}><h3>{titreGroupe}</h3></li>}
-            <li>
-              <Link to={adresseLabo(labo, ONGLET[e.module])} className="labo-etape-ligne" data-parcours-etape={e.module} data-etat={e.etat}>
-                <span className="labo-etape-icone" aria-hidden>{ICONE[e.module]}</span>
+            <li key={e.module}>
+              <Link to={adresseLabo(labo, ONGLET[e.module])} data-parcours-etape={e.module} data-etat={e.etat}>
+                <span aria-hidden>{ICONE[e.module]}</span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold leading-snug">{nomDuModule(e.module)}</span>
-                  <span className="block text-sm labo-doux" data-parcours-phrase>{e.module === 'lecture' && niveauLec ? `Niveau ${niveauLec} · ${reussisDuNiveau(progression, labo.id, niveauLec)} sur ${MIN_TEXTES_MAITRISE} textes réussis` : PHRASES[e.module]}</span>
+                  <b>{nomDuModule(e.module)}</b>
+                  <small data-parcours-phrase>{e.module === 'lecture' && niveauLec ? `Niveau ${niveauLec} · ${reussisDuNiveau(progression, labo.id, niveauLec)} sur ${MIN_TEXTES_MAITRISE} textes réussis` : enCours ? `Reprendre : ${enCours}` : PHRASES[e.module]}</small>
                 </span>
-                <span className="labo-etape-etat">
-                  <span className={e.etat === 'maitrise' ? 'labo-ok' : 'font-semibold'}>{etat}</span>
-                  {(enCours || score) && <span className="block text-xs labo-doux">{enCours ? `Reprendre : ${enCours}` : score}</span>}
-                </span>
+                {(score || e.etat === 'maitrise') && <span className={e.etat === 'maitrise' ? 'labo-ok' : 'labo-doux'}>{e.etat === 'maitrise' && '✓ '}{score || <span className="sr-only">Fait</span>}</span>}
               </Link>
             </li>
-            </Fragment>
           )
         })}
-        {nbErreurs > 0 && (
-          <li>
-            <Link to={adresseLabo(labo, 'erreurs')} className="labo-etape-ligne" data-parcours-erreurs>
-              <span className="labo-etape-icone" aria-hidden>🔁</span>
-              <span className="min-w-0 flex-1">
-                <span className="block font-semibold leading-snug">Revoir mes erreurs ({nbErreurs})</span>
-                <span className="block text-sm labo-doux">Juste deux fois de suite : l’erreur disparaît.</span>
-              </span>
-            </Link>
-          </li>
-        )}
-      </ol>
-    </section>
+      </ul>
+      {badges.length > 0 && (
+        <details data-labo-badges data-no-translate lang="fr">
+          <summary>Mes badges ({badges.filter((b) => etat.badges[b.id]).length} sur {badges.length})</summary>
+          <ul className="space-y-1.5 pb-2">
+            {badges.map((b) => (
+              <li key={b.id} className="text-sm"><strong>{b.nom}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span><span className="block text-xs labo-doux">{b.quoi}</span></li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </>
   )
 }

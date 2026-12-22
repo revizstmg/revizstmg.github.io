@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
+import { SEUIL_EXO } from '../exercices.js'
 import { ordreDesChoix, ordreValide } from '../tirage.js'
 import { Astuce, Question, Suite } from './commun.jsx'
 import { Txt } from './bidi.jsx'
@@ -36,7 +37,7 @@ export default function Cas() {
 }
 
 function Partie({ cas, numero, total, suivant, depart }) {
-  const { labo, gagner, badge, resultat, reprise } = useLabo()
+  const { labo, gagner, badge, resultat, reprise, noter } = useLabo()
   const [p, setP] = useState(() => depart || neuf(cas, numero))
   const [avance, setAvance] = useState(false)
   const nb = cas.etapes.length
@@ -49,6 +50,7 @@ function Partie({ cas, numero, total, suivant, depart }) {
     if (!fini) return
     reprise.effacer('cas')
     resultat('cas', (p.score / nb) * 100)
+    noter('cas', cas.id, p.score / nb >= SEUIL_EXO)
     if (p.score === nb) { gagner(XP_PARFAIT, 'cas sans faute'); badge('cas-parfait') }
   }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
 

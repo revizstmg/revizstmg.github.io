@@ -50,7 +50,7 @@ describe('Labo : banque « À revoir »', () => {
     expect(erreursDuLabo(s, 'L').map((e) => e.id)).toEqual(['a', 'c', 'b'])
   })
   it('un type ou un identifiant inconnu est ignoré', () => {
-    expect(noterReponse(vide, 'L', 'cas', 's1', false, J)).toBe(vide)
+    expect(noterReponse(vide, 'L', 'inconnu', 's1', false, J)).toBe(vide)
     expect(noterReponse(vide, 'L', 'qcm', '', false, J)).toBe(vide)
   })
 })

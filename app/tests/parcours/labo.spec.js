@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
+import { allerOnglet, installerLaboTest, LABO_TEST, ouvrirTypes } from './labo-fixture.js'
 import { preparer, etatEleve, attendreAccueil, etat } from './eleve.js'
 
 // Labo de Gestion-Finance : accès réservé aux abonnés, six exercices, XP, clavier, stockage bloqué, 360 px.
@@ -9,7 +10,7 @@ const THEME = './#/subject/gestion-finance/theme/gf-t2'
 const LABO = './#/labo/gf-sig-caf'
 const ONGLETS = ['escalier', 'flashcards', 'plus-moins', 'qcm', 'vrai-faux', 'classer', 'cas', 'calcul']
 const nombre = (t) => Number(String(t).replace(/[^\d,−-]/g, '').replace('−', '-').replace(',', '.'))
-const badges = async (page) => { await page.locator('[data-onglet="parcours"]').click(); return page.locator('[data-labo-badges]') }
+const badges = async (page) => { await allerOnglet(page, 'parcours'); await ouvrirTypes(page); return page.locator('[data-labo-badges]') }
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
 
 test('Premium : le Labo s’ouvre depuis l’onglet Outils du thème, et la fiche de cours mène à la section 8', async ({ page }) => {
@@ -20,8 +21,8 @@ test('Premium : le Labo s’ouvre depuis l’onglet Outils du thème, et la fich
   await expect(carte).toContainText('Labo : SIG, CAF et ratios')
   await carte.click()
   await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/parcours$/)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Labo : SIG, CAF et ratios')
-  await expect(page.getByRole('tab', { name: /Parcours/ })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('SIG, CAF et ratios')
+  await expect(page.locator('[data-commencer]')).toBeVisible()
   await page.locator('[data-labo-cours="principal"]').click()
   await expect(page).toHaveURL(/#\/subject\/gestion-finance\/theme\/gf-t2\/chapter\/8$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('soldes intermédiaires de gestion')
@@ -313,14 +314,14 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   await expect(analyse.locator('[data-analyse-modele]')).toContainText('Conclusion')
   expect(await xpAffiche(page)).toBe(14 * 5 + 25 + 10)
   await expect((await badges(page)).locator('summary')).toContainText('0 sur 5') // la solution a servi : pas de badge
-  await page.getByRole('tab', { name: /Calcul guidé/ }).click()
+  await allerOnglet(page, 'calcul')
 
   // le compte de résultat est repliable
   await page.locator('[data-compte] summary').click()
   await expect(page.locator('[data-compte] table').first()).toBeHidden()
   // changer d'onglet puis revenir : la progression est gardée ; une nouvelle entreprise repart de zéro
-  await page.getByRole('tab', { name: /Escalier/ }).click()
-  await page.getByRole('tab', { name: /Calcul guidé/ }).click()
+  await allerOnglet(page, 'escalier')
+  await allerOnglet(page, 'calcul')
   await expect(page.locator('[data-calcul-avancement]')).toContainText('15 calculs terminés sur 15')
   await page.locator('[data-nouvelle-entreprise]').click()
   await expect(page.locator('[data-calcul-avancement]')).toContainText('0 calcul terminé sur 15')
@@ -357,17 +358,19 @@ test('calcul guidé : entreprise bouclée sans indice = badge', async ({ page })
   expect(erreurs).toEqual([])
 })
 
-test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', async ({ page }) => {
+test('clavier seul : niveau, liste des types, Entrée sur les cartes et le QCM', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
   await page.goto(LABO); await attendreAccueil(page)
-  await page.locator('[data-onglet="parcours"]').focus()
-  for (const [touche, attendu] of [['ArrowRight', 'escalier'], ['ArrowRight', 'flashcards'], ['ArrowRight', 'plus-moins'], ['ArrowRight', 'qcm'], ['ArrowRight', 'vrai-faux'], ['ArrowRight', 'classer'], ['ArrowRight', 'cas'], ['ArrowRight', 'calcul'], ['ArrowRight', 'parcours'], ['ArrowLeft', 'calcul'], ['Home', 'parcours'], ['End', 'calcul'], ['Home', 'parcours'], ['ArrowRight', 'escalier'], ['ArrowRight', 'flashcards']]) {
-    await page.keyboard.press(touche)
-    await expect(page).toHaveURL(new RegExp(`#/labo/gf-sig-caf${'/' + attendu}$`))
-    await expect(page.locator(`[data-onglet="${attendu}"]`)).toBeFocused()
-    await expect(page.locator(`[data-onglet="${attendu}"]`)).toHaveAttribute('aria-selected', 'true')
-  }
+  // Niveau et nombre : flèches ; types : Entrée ouvre la liste, Tab puis Entrée ouvre la page.
+  await page.locator('[data-niveau="1"] input').focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('[data-niveau="2"] input')).toBeChecked()
+  await page.locator('[data-parcours-types] > summary').focus()
+  await page.keyboard.press('Enter')
+  await page.locator('[data-parcours-etape="flashcards"]').focus()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/flashcards$/)
   // Flashcards : Entrée retourne la carte, Tab atteint « Je savais », Entrée passe à la suivante
   await page.locator('[data-flash-carte]').focus()
   await page.keyboard.press('Enter')
@@ -379,8 +382,7 @@ test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', 
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-flash-compteur]')).toContainText(`Carte 2 sur ${donnees.flashcards.length}`)
   // QCM : tout au clavier
-  await page.locator('[data-onglet="qcm"]').focus()
-  await page.keyboard.press('Enter')
+  await allerOnglet(page, 'qcm')
   await page.locator('[data-nb="10"]').focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-qcm-compteur]')).toContainText('Question 1 sur 10')
@@ -392,8 +394,7 @@ test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', 
   }
   await expect(page.locator('[data-qcm-fin]')).toContainText('10 sur 10')
   // + ou − : Entrée sur un élément le fait tourner, Entrée sur « Vérifier » corrige
-  await page.locator('[data-onglet="plus-moins"]').focus()
-  await page.keyboard.press('Enter')
+  await allerOnglet(page, 'plus-moins')
   const premier = page.locator('[data-element]').first()
   await premier.focus()
   await page.keyboard.press('Enter')
@@ -404,8 +405,7 @@ test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', 
   await page.keyboard.press('Enter')
   await expect(page.locator('[data-resultat-pm]')).toBeVisible()
   // Vrai/Faux : « Commencer » puis « Vrai » au clavier
-  await page.locator('[data-onglet="vrai-faux"]').focus()
-  await page.keyboard.press('Enter')
+  await allerOnglet(page, 'vrai-faux')
   await page.locator('[data-vf-start]').focus()
   await page.keyboard.press('Enter')
   await page.locator('[data-vf-reponse="vrai"]').focus()
@@ -413,8 +413,7 @@ test('clavier seul : flèches entre onglets, Entrée sur les cartes et le QCM', 
   await expect(page.locator('[data-vf-reponse]')).toHaveCount(2)
   await expect(page.locator('[data-vf-temps]')).toContainText('Temps :')
   // Calcul guidé : saisie puis Entrée dans le champ
-  await page.locator('[data-onglet="calcul"]').focus()
-  await page.keyboard.press('Enter')
+  await allerOnglet(page, 'calcul')
   await page.locator('#calc-production').focus()
   await page.keyboard.type('12')
   await page.keyboard.press('Enter')
@@ -452,7 +451,7 @@ test('stockage bloqué : le Labo fonctionne sans erreur', async ({ page }) => {
   await expect(page.getByText('+2 XP')).toBeVisible()
   expect(await xpAffiche(page)).toBe(2)
   for (const o of ['escalier', 'plus-moins', 'qcm', 'vrai-faux', 'calcul']) {
-    await page.getByRole('tab', { name: new RegExp(o === 'plus-moins' ? '\\+ ou' : o === 'calcul' ? 'Calcul' : o === 'vrai-faux' ? 'Vrai' : o, 'i') }).click()
+    await allerOnglet(page, o)
     await expect(page.locator('#labo-panneau h2').first()).toBeVisible()
   }
   expect(erreurs).toEqual([])
@@ -473,8 +472,9 @@ test('mouvement réduit : pas d’animation de retournement', async ({ page }) =
 // La pastille « +2 XP » ne doit jamais flotter sur le contenu : elle reste en bas de l'écran, au-dessus de la barre d'onglets.
 test('la pastille d’XP est en bas de l’écran et ne couvre pas la carte retournée', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 })
+  await installerLaboTest(page) // cartes courtes : une réponse de six lignes descend forcément jusqu'à la barre d'action
   await preparer(page)
-  await page.goto(`${LABO}/flashcards`); await attendreAccueil(page)
+  await page.goto(`${LABO_TEST}/flashcards`); await attendreAccueil(page)
   await page.locator('[data-flash-carte]').click()
   const toast = page.locator('.labo-toast').first()
   await expect(toast).toBeVisible()

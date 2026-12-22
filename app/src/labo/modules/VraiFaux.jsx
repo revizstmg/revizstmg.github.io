@@ -96,7 +96,7 @@ function ARetenir({ ratees }) {
 }
 
 // Une phrase à juger, avec explication et barre « Suivant » : sert à l'entraînement sans chrono et à la banque « À revoir ».
-export function CarteVF({ s, reponse, onRepondre, onSuite, libelleSuite, compteur, avance }) {
+export function CarteVF({ s, reponse, onRepondre, onSuite, libelleSuite, compteur, avance, sansTete }) {
   const { labo } = useLabo()
   const refSuite = useRef(null)
   const refEnonce = useRef(null)
@@ -110,11 +110,11 @@ export function CarteVF({ s, reponse, onRepondre, onSuite, libelleSuite, compteu
     Espace: () => { if (!repondu) return false; onSuite() },
   })
   return (
-    <section className="space-y-3" aria-labelledby="vf-libre" data-no-translate lang="fr">
-      <div className="card p-4">
+    <section className="space-y-3" aria-label="Vrai ou faux" data-no-translate lang="fr">
+      {!sansTete && <div className="card p-4">
         <h2 id="vf-libre" className="font-display text-xl font-medium">Vrai ou faux ?</h2>
         {compteur}
-      </div>
+      </div>}
       <div className="card p-4 space-y-4">
         <p className="text-lg font-semibold leading-snug" ref={refEnonce} tabIndex={-1} data-vf-enonce><Txt>{s.texte}</Txt></p>
         <div className="grid grid-cols-2 gap-3">

@@ -3,7 +3,7 @@ import { CLE_PROGRESSION, SEUIL_MAITRISE, badgesEspace, criteres, ecrireProgress
 import { bilanMatiere, lignesDuPlan, plan, matiereDuLabo } from '../src/labo/espace.js'
 import { chargerMatiere, getSubject } from '../src/data/index.js'
 
-const vide = { labos: {}, jours: [], dernier: null }
+const vide = { labos: {}, jours: [], dernier: null, taille: 10 }
 const J = '2026-12-07'
 const fait = (p, id, module, score) => enregistrerResultat(p, id, module, score, J)
 

@@ -1,6 +1,7 @@
 // « + ou − ? » : on place chaque élément d'une formule (+, −, ou ✗ s'il n'en fait pas partie), puis on vérifie.
 import { useState } from 'react'
 import { useLabo } from '../contexte.js'
+import { SEUIL_EXO } from '../exercices.js'
 import { melanger } from '../saisie.js'
 import { Suite } from './commun.jsx'
 
@@ -36,20 +37,15 @@ export default function PlusOuMoins() {
 }
 
 function Formule({ formule, total, reussies, onReussie, suivante, recommencer }) {
-  const { gagner, resultat } = useLabo()
+  const { gagner, resultat, noter } = useLabo()
   const [elements] = useState(() => melanger(formule.elements))
   const [choix, setChoix] = useState({})
   const [verifie, setVerifie] = useState(false)
 
-  const tourner = (el) => {
-    if (verifie) return
-    const k = CYCLE.indexOf(choix[el.id] || null)
-    const prochain = CYCLE[(k + 1) % CYCLE.length] || '+' // + → − → ✗ → +
-    setChoix({ ...choix, [el.id]: prochain })
-  }
   const bien = elements.filter((el) => choix[el.id] === el.signe).length
   const verifier = () => {
     setVerifie(true)
+    noter('pm', formule.id, bien / elements.length >= SEUIL_EXO)
     if (bien === elements.length && !reussies.has(formule.id)) {
       reussies.add(formule.id)
       gagner(XP_PARFAIT, 'formule parfaite')
@@ -62,40 +58,14 @@ function Formule({ formule, total, reussies, onReussie, suivante, recommencer })
     <div className="space-y-3" data-no-translate lang="fr">
       <div className="card p-4">
         <p className="font-semibold">{formule.resultat} = …</p>
-        <ul className="mt-3 space-y-2" aria-label={`Éléments de la formule : ${formule.resultat}`}>
-          {elements.map((el) => {
-            const c = choix[el.id] || null
-            const juste = verifie && c === el.signe
-            const faux = verifie && c !== el.signe
-            return (
-              <li key={el.id}>
-                <button
-                  type="button"
-                  className={`labo-pm ${juste ? 'labo-juste' : ''} ${faux ? 'labo-faux' : ''}`}
-                  data-element={el.id}
-                  disabled={verifie}
-                  aria-label={`${el.texte} : ${c ? DIT[c] : 'pas encore placé'}${verifie ? (juste ? '. Bien placé.' : `. Mal placé, la bonne réponse est : ${DIT[el.signe]}.`) : '. Touche pour changer.'}`}
-                  onClick={() => tourner(el)}
-                >
-                  <span className="labo-signe" aria-hidden>{c ? SYMBOLE[c] : '?'}</span>
-                  <span className="labo-pm-texte">{el.texte}</span>
-                  {verifie && <span className="labo-pm-etat" aria-hidden>{juste ? '✓' : `✗ ${SYMBOLE[el.signe]}`}</span>}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <ElementsFormule formule={formule} elements={elements} choix={choix} setChoix={setChoix} verifie={verifie} />
         {!verifie && <button type="button" className="btn-primary mt-4 w-full" data-verifier onClick={verifier}>Vérifier</button>}
       </div>
 
       {verifie && (
         <div className="card p-4 space-y-2" data-resultat-pm>
           <p className="font-semibold" role="status">{bien}/{elements.length} bien placés{bien === elements.length ? ` : parfait, +${XP_PARFAIT} XP la première fois` : ''}</p>
-          <p className="formula" data-formule-complete>{formule.formule}</p>
-          {formule.piege && <p className="text-sm"><strong>Piège :</strong> {formule.piege}</p>}
-          <ul className="space-y-1 text-sm">
-            {elements.filter((el) => choix[el.id] !== el.signe && el.note).map((el) => <li key={el.id}><strong>{el.texte}</strong> : {el.note}</li>)}
-          </ul>
+          {corrigeFormule(formule, elements, choix)}
           <div className="grid grid-cols-2 gap-3 pt-1">
             <button type="button" className="btn-ghost" onClick={recommencer}>Recommencer</button>
             <button type="button" className="btn-primary" onClick={suivante}>Formule suivante</button>
@@ -104,5 +74,51 @@ function Formule({ formule, total, reussies, onReussie, suivante, recommencer })
         </div>
       )}
     </div>
+  )
+}
+
+// Les éléments à placer (un toucher fait tourner : + puis − puis ✗) ; partagés avec la séance mélangée (Exo.jsx).
+export function ElementsFormule({ formule, elements, choix, setChoix, verifie }) {
+  const tourner = (el) => {
+    if (verifie) return
+    const k = CYCLE.indexOf(choix[el.id] || null)
+    setChoix({ ...choix, [el.id]: CYCLE[(k + 1) % CYCLE.length] || '+' }) // + → − → ✗ → +
+  }
+  return (
+    <ul className="mt-3 space-y-2" aria-label={`Éléments de la formule : ${formule.resultat}`} data-no-translate lang="fr">
+      {elements.map((el) => {
+        const c = choix[el.id] || null
+        const juste = verifie && c === el.signe
+        const faux = verifie && c !== el.signe
+        return (
+          <li key={el.id}>
+            <button
+              type="button"
+              className={`labo-pm ${juste ? 'labo-juste' : ''} ${faux ? 'labo-faux' : ''}`}
+              data-element={el.id}
+              disabled={verifie}
+              aria-label={`${el.texte} : ${c ? DIT[c] : 'pas encore placé'}${verifie ? (juste ? '. Bien placé.' : `. Mal placé, la bonne réponse est : ${DIT[el.signe]}.`) : '. Touche pour changer.'}`}
+              onClick={() => tourner(el)}
+            >
+              <span className="labo-signe" aria-hidden>{c ? SYMBOLE[c] : '?'}</span>
+              <span className="labo-pm-texte">{el.texte}</span>
+              {verifie && <span className="labo-pm-etat" aria-hidden>{juste ? '✓' : `✗ ${SYMBOLE[el.signe]}`}</span>}
+            </button>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+export function corrigeFormule(formule, elements, choix) {
+  return (
+    <>
+      <p className="formula" data-formule-complete data-no-translate lang="fr">{formule.formule}</p>
+      {formule.piege && <p className="text-sm" data-no-translate lang="fr"><strong>Piège :</strong> {formule.piege}</p>}
+      <ul className="space-y-1 text-sm" data-no-translate lang="fr">
+        {elements.filter((el) => choix[el.id] !== el.signe && el.note).map((el) => <li key={el.id}><strong>{el.texte}</strong> : {el.note}</li>)}
+      </ul>
+    </>
   )
 }

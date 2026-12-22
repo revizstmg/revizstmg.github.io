@@ -38,7 +38,7 @@ export default function Classer() {
 }
 
 // `revue` : dans la banque « À revoir » (pas d'XP, pas de score de module, un seul bouton) ; `aVerifie(juste)` y annonce le résultat.
-export function Exercice({ exercice, numero, total, deja, suivant, depart, recommencer, revue, aVerifie }) {
+export function Exercice({ exercice, numero, total, deja, suivant, depart, recommencer, revue, aVerifie, sansTete, libelleSuite = 'Suivant' }) {
   const { gagner, badge, resultat, labo, reprise, noter } = useLabo()
   const [elements] = useState(() => (depart ? depart.ordre.map((id) => exercice.elements.find((e) => e.id === id)) : melanger(exercice.elements)))
   const [rangs, setRangs] = useState(depart?.rangs || {}) // id d'élément → id de catégorie
@@ -57,7 +57,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
 
   const verifier = () => {
     setVerifie(true)
-    if (revue) { aVerifie?.(justes === elements.length); return }
+    if (revue) { aVerifie?.(justes === elements.length, justes / elements.length); return }
     noter('classer', exercice.id, justes === elements.length)
     resultat('classer', (justes / elements.length) * 100)
     if (deja.has(exercice.id)) return
@@ -72,15 +72,15 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
   return (
     <section className="space-y-3" aria-labelledby="classer-titre" data-no-translate lang="fr">
       <div className="card p-4">
-        <div className="flex items-center justify-between gap-3">
+        <div className={sansTete ? 'hidden' : 'flex items-center justify-between gap-3'}>
           <h2 id="classer-titre" className="font-display text-xl font-medium">Classer{exercice.titre ? ` : ${exercice.titre}` : ''}</h2>
           {!revue && !verifie && places > 0 && <button type="button" className="btn-ghost labo-petit" data-recommencer-debut onClick={() => recommencer()}>Effacer</button>}
         </div>
         {!revue && <p className="mt-1 text-sm labo-doux" data-classer-compteur>Exercice {numero + 1} sur {total}</p>}
-        <p className="mt-2 text-sm" data-classer-consigne><Txt>{exercice.consigne}</Txt></p>
-        <p className="mt-2 text-sm labo-doux">Touche la catégorie de chaque élément. {places} sur {elements.length} rangés.</p>
+        <p className={sansTete ? 'font-semibold leading-snug' : 'mt-2 text-sm'} data-classer-consigne><Txt>{exercice.consigne}</Txt></p>
+        <p className="mt-2 text-sm labo-doux">{!sansTete && 'Touche la catégorie de chaque élément. '}{places} sur {elements.length} rangés.</p>
       </div>
-      <Astuce cle="classer">Un élément, une catégorie. Entrée pour vérifier.</Astuce>
+      {!sansTete && <Astuce cle="classer">Un élément, une catégorie. Entrée pour vérifier.</Astuce>}
 
       <ul className="labo-classer" data-classer-liste>
         {elements.map((e) => {
@@ -116,7 +116,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
           {exercice.explication && <p className="text-sm"><Txt>{exercice.explication}</Txt></p>}
           {exercice.section != null && <Link className="lien-retour" data-revoir-cours to={adresseCours(labo, exercice.section)}>Revoir dans le cours</Link>}
           {revue ? (
-            <button type="button" className="btn-primary w-full" data-suite onClick={suivant}>Suivant <Touche>Entrée</Touche></button>
+            <button type="button" className="btn-primary w-full" data-suite onClick={suivant}>{libelleSuite} <Touche>Entrée</Touche></button>
           ) : (
             <>
               <div className="grid gap-2 sm:grid-cols-2">

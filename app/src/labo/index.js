@@ -35,7 +35,10 @@ export const PHRASES = {
 // Deux onglets propres au moteur (aucun Labo ne les déclare) : l'entrée « Parcours » et la banque « À revoir ».
 export const ONGLET_PARCOURS = { id: 'parcours', module: 'parcours', titre: 'Parcours', icone: '🧭' }
 export const ONGLET_ERREURS = { id: 'erreurs', module: 'erreurs', titre: 'À revoir', icone: '🔁' }
-export const ongletValide = (id) => ONGLETS.some((o) => o.id === id) || id === ONGLET_PARCOURS.id || id === ONGLET_ERREURS.id
+// La séance mélangée lancée par « Commencer » (exercices.js, modules/Seance.jsx).
+export const ONGLET_SEANCE = { id: 'seance', module: 'seance', titre: 'Exercices', icone: '▶' }
+export const ONGLETS_MOTEUR = [ONGLET_PARCOURS.id, ONGLET_ERREURS.id, ONGLET_SEANCE.id]
+export const ongletValide = (id) => ONGLETS.some((o) => o.id === id) || ONGLETS_MOTEUR.includes(id)
 
 export const LABOS = Object.fromEntries(ENTREES.map((e) => [e.id, e]))
 
@@ -93,3 +96,6 @@ export function ongletsDisponibles(labo, donnees, entreprise) {
 export const ongletParDefaut = (labo) => (estLecture(labo) && labo.modules.length === 1 ? 'lecture' : ONGLET_PARCOURS.id)
 // Premier module déclaré (premier exercice du Labo).
 export const premierOnglet = (labo) => ongletsDeclares(labo)[0]?.id || 'qcm'
+
+// Titre d'un Labo sans « Labo : », avec une majuscule (listes, page du chapitre).
+export const titreCourt = (labo) => { const t = String(labo.titre).replace(/^Labo( du chapitre)?\s*:\s*/, ''); return t.charAt(0).toUpperCase() + t.slice(1) }
