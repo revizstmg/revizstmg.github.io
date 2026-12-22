@@ -125,6 +125,7 @@ export default {
   duelConfirmHint: 'Tu joues les mêmes questions, en chrono. Prêt ?', duelAcceptPlay: 'Accepter & jouer', duelDecline: 'Refuser', timeUp: 'Temps écoulé',
   rankPrivacy: 'Ton prénom et ta photo seront visibles par les autres élèves de la classe.',
   account: 'Compte', createAccount: 'Créer un compte', loginTab: 'Se connecter', createMyAccount: 'Créer mon compte',
+  heardTitle: 'Comment as-tu entendu parler de nous ?', optional: 'facultatif', heard_ia: 'Une IA (ChatGPT…)', heard_tiktok: 'TikTok', heard_instagram: 'Instagram', heard_youtube: 'YouTube', heard_bouche: 'Bouche à oreille', heard_google: 'Recherche Google', heard_prof: 'Mon prof ou mon lycée', heard_autre: 'Autre',
   roleStudent: 'Élève', roleTeacher: 'Professeur', emailField: 'Adresse e-mail', passwordField: 'Mot de passe',
   classCodeOptional: 'Code de classe (optionnel)', continueNoAccount: 'Continuer sans compte', pleaseWait: 'Un instant…',
   confirmEmailMsg: 'Compte créé ! Vérifie ton e-mail pour le confirmer, puis connecte-toi.',

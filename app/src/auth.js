@@ -151,10 +151,17 @@ export async function authFetch(url, opts = {}) {
 // redirect_to : le lien de confirmation ramène sur RévizSTMG. Sans lui, Supabase
 // renvoie vers l'adresse par défaut du projet, qui est celle de NAH (projet
 // partagé). L'adresse doit figurer dans les « Redirect URLs » de Supabase.
-export async function signUp({ email, password }) {
-  const data = await gotrue(`signup?redirect_to=${encodeURIComponent(oauthRedirectTarget())}`, { email, password })
+export async function signUp({ email, password, data: meta }) {
+  // `data` : métadonnées du compte (ex. { source } : comment l'élève a connu RévizSTMG), gardées par Supabase Auth.
+  const data = await gotrue(`signup?redirect_to=${encodeURIComponent(oauthRedirectTarget())}`, meta ? { email, password, data: meta } : { email, password })
   if (data.access_token) { saveSession(data); return { needsConfirm: false } }
   return { needsConfirm: true }
+}
+
+// Ajoute des métadonnées au compte connecté (compte Google ou Apple qui finit son inscription).
+export async function majMetadonnees(meta) {
+  const res = await authFetch(`${SUPA_URL}/auth/v1/user`, { method: 'PUT', body: JSON.stringify({ data: meta }) })
+  if (!res.ok) throw new Error('metadonnees ' + res.status)
 }
 
 export async function signIn({ email, password }) {

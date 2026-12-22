@@ -7,7 +7,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { LEVELS, subjectsForTrack } from '../data/tracks.js'
 import { useT } from '../i18n.js'
-import { signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
+import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem } from '../classroom.js'
 import { emailValide, motDePasseValide, nomValide, inscriptionSuspecte, pauseConnexion } from '../formulaires.js'
@@ -33,6 +33,9 @@ const TAUGHT = [
 function shouldWelcome(state){
  try{const key='revizstmg-welcome:'+ (state.account?.id||'trial');return !sessionStorage.getItem(key)}catch{return true}
 }
+// Comment l'élève a connu RévizSTMG : identifiants gardés avec le compte (métadonnées Supabase Auth), libellés traduits.
+const SOURCES = [['ia', '🤖'], ['tiktok', '🎵'], ['instagram', '📸'], ['youtube', '▶️'], ['bouche', '🗣️'], ['google', '🔎'], ['prof', '🏫'], ['autre', '✨']]
+
 export default function Welcome() {
   const { state, applyOnboarding, setAccount, setClassCode, setPhoto, setTeacherClasses, restoreAccount } = useStore()
   const t = useT()
@@ -80,6 +83,7 @@ export default function Welcome() {
   const [essai, setEssai] = useState(false) // écran « Essayer sans compte »
   const [code, setCode] = useState('')
   const [newPass, setNewPass] = useState('')
+  const [source, setSource] = useState('') // « comment as-tu connu RévizSTMG ? » (facultatif)
   const [consent, setConsent] = useState(false) // acceptation politique de confidentialité
   const [showPrivacy, setShowPrivacy] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -262,7 +266,7 @@ export default function Welcome() {
       } else {
         // Compte OAuth déjà authentifié : on ne recrée pas de compte, on complète.
         if (!oauthNew) {
-          const { needsConfirm } = await signUp({ email: email.trim(), password })
+          const { needsConfirm } = await signUp({ email: email.trim(), password, data: source ? { source } : undefined })
           if (needsConfirm) { setInfo(t('confirmEmailMsg')); setAuthMode('login'); setBusy(false); return }
           // Le compte existe : une erreur de code doit permettre de corriger
           // le formulaire sans tenter de recréer ce compte.
@@ -274,6 +278,7 @@ export default function Welcome() {
         }
         const fullName = `${firstName.trim()} ${lastName.trim()}`.trim()
         const uid = getSession()?.user?.id
+        if (oauthNew && source) { try { await majMetadonnees({ source }) } catch { /* facultatif : l'inscription continue */ } }
         setAccount({ id: uid, email: email.trim(), role })
         if (role === 'prof') {
           const subjectLabels = TAUGHT.filter((s) => taught.includes(s.id)).map((s) => s.label).join(', ')
@@ -634,6 +639,12 @@ export default function Welcome() {
                     <input id="w-cc" className="welcome-input" value={classCodeInput} onChange={(e) => setClassCodeInput(e.target.value)} placeholder="ex : stmg-a3k9p" maxLength={24} />
                   </>
                 )}
+                <span className="welcome-label" id="w-source">{t('heardTitle')} <span className="font-normal opacity-70">({t('optional')})</span></span>
+                <div className="flex flex-wrap gap-2" role="group" aria-labelledby="w-source" data-source-inscription>
+                  {SOURCES.map(([id, ico]) => (
+                    <button key={id} type="button" aria-pressed={source === id} onClick={() => setSource((v) => (v === id ? '' : id))} className={seg(source === id)}>{ico} {t('heard_' + id)}</button>
+                  ))}
+                </div>
                 <div className="mt-3">
                   <label className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
                     <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0" />
