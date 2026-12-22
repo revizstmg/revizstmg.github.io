@@ -630,3 +630,5 @@ html.dark .labo-panneau[data-labo-theme='sujet'] { --c-ink: #111; }
 .labo-panneau:focus { outline: none; }
 [data-seance-fin] h2.font-display { justify-content: center; } .labo [data-seance-fin] h2.font-display::after { content: none; }
 .labo-liens > details > summary::after { content: ' ›'; } .labo-liens > details[open] > summary::after { content: ' ⌄'; }
+/* Écran court : la flashcard rétrécit pour que la pastille d'XP reste entre elle et la barre d'action. */
+@media (max-height: 820px) { .labo-carte { min-height: 170px; padding: 1rem; } .labo-carte-face { min-height: 136px; } }

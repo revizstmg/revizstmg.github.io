@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
-import { allerOnglet, ouvrirTypes } from './labo-fixture.js'
+import { allerOnglet, installerLaboTest, LABO_TEST, ouvrirTypes } from './labo-fixture.js'
 import { preparer, etatEleve, attendreAccueil, etat } from './eleve.js'
 
 // Labo de Gestion-Finance : accès réservé aux abonnés, six exercices, XP, clavier, stockage bloqué, 360 px.
@@ -472,8 +472,9 @@ test('mouvement réduit : pas d’animation de retournement', async ({ page }) =
 // La pastille « +2 XP » ne doit jamais flotter sur le contenu : elle reste en bas de l'écran, au-dessus de la barre d'onglets.
 test('la pastille d’XP est en bas de l’écran et ne couvre pas la carte retournée', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 })
+  await installerLaboTest(page) // cartes courtes : une réponse de six lignes descend forcément jusqu'à la barre d'action
   await preparer(page)
-  await page.goto(`${LABO}/flashcards`); await attendreAccueil(page)
+  await page.goto(`${LABO_TEST}/flashcards`); await attendreAccueil(page)
   await page.locator('[data-flash-carte]').click()
   const toast = page.locator('.labo-toast').first()
   await expect(toast).toBeVisible()
