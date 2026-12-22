@@ -56,7 +56,7 @@ function Sources() {
   const d = etat.data
   const total = (d?.reponses || []).reduce((a, l) => a + Number(l.n), 0)
   return (
-    <section className="adm-bloc">
+    <section className="adm-bloc" lang="fr" data-no-translate>
       <h2>Comment ils nous ont connus</h2>
       {!etat.charge && <p role="status">Chargement…</p>}
       {etat.charge && !etat.ok && <p className="adm-doux">Pas encore disponible (la fonction de lecture n’est pas encore installée dans la base).</p>}
