@@ -1,13 +1,12 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
-import { installerLaboTest, LABO_TEST, DONNEES_TEST } from './labo-fixture.js'
+import { allerOnglet as onglet, installerLaboTest, LABO_TEST, DONNEES_TEST, ouvrirTypes } from './labo-fixture.js'
 
 // Expérience du Labo : parcours guidé, reprise après changement d'onglet et rechargement, banque « À revoir »,
 // retours précis, raccourcis clavier, première astuce, fin de partie, espace /labo. Labo de test : 8 flashcards, 8 QCM,
 // 8 vrai/faux, 2 classer, 2 cas, calcul (aucun n'est dans le registre de production).
 const COMPTE = '00000000-0000-4000-8000-000000000001'
-const onglet = (page, nom) => page.locator(`[data-onglet="${nom}"]`).click()
 const bonne = async (page) => { await page.locator('[data-choix="bonne"]').click(); await page.locator('[data-suite]').click() }
 const aller = async (page, adresse = LABO_TEST) => { await page.goto(adresse); await attendreAccueil(page) }
 const lireSuivi = (page) => page.evaluate((c) => JSON.parse(localStorage.getItem('stmg_labo_suivi_v1') || '{}')[c] || null, COMPTE)
@@ -20,17 +19,16 @@ const jouerQcm = async (page, fautes = 0) => {
 
 test.beforeEach(async ({ page }) => { await installerLaboTest(page) })
 
-test('parcours : modules dans l’ordre, jauge, « Il te manque », Continuer mène à la prochaine étape', async ({ page }) => {
+test('parcours : modules dans l’ordre, bouton « Commencer », types repliés, étoiles et compteur', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
   await aller(page)
   await expect(page).toHaveURL(/#\/labo\/fixture-labo\/parcours$/)
   await expect(page.locator('[data-parcours-pct]')).toHaveText('0 %')
-  await expect(page.locator('[data-parcours-manque]')).toContainText('Il te manque : le QCM à 80 %')
-  await expect(page.locator('[data-parcours-manque]')).toContainText('le Vrai/Faux à 80 %')
   await expect(page.locator('[data-parcours-etape]').first()).toHaveAttribute('data-etat', 'a-faire')
-  await expect(page.locator('[data-continuer]')).toContainText('Continuer')
-  await expect(page.locator('[data-continuer]')).toHaveAttribute('data-continuer', 'flashcards')
+  await expect(page.locator('[data-commencer]')).toHaveText('Commencer')
+  await expect(page.locator('[data-parcours-etape]').first()).toBeHidden() // la liste des types est repliée
+  await ouvrirTypes(page)
   // Une demi-phrase par module, pas de long texte.
   await expect(page.locator('[data-parcours-etape="qcm"]')).toContainText('Teste-toi')
   // Un QCM sans faute : maîtrisé, meilleur score, la jauge monte, Continuer reste sur ce qui n'est pas fait.
@@ -40,10 +38,11 @@ test('parcours : modules dans l’ordre, jauge, « Il te manque », Continuer m�
   await page.locator('[data-vers-parcours]').click()
   await expect(page).toHaveURL(/\/parcours$/)
   await expect(page.locator('[data-parcours-etape="qcm"]')).toHaveAttribute('data-etat', 'maitrise')
-  await expect(page.locator('[data-parcours-etape="qcm"]')).toContainText('Meilleur : 100 %')
+  await expect(page.locator('[data-parcours-etape="qcm"]')).toContainText('100 %')
   await expect(page.locator('[data-parcours-pct]')).not.toHaveText('0 %')
-  await expect(page.locator('[data-parcours-manque]')).not.toContainText('QCM')
-  await page.locator('[data-continuer]').click()
+  await expect(page.locator('[data-labo-exos]')).toContainText('8 / 20 exercices')
+  await ouvrirTypes(page)
+  await page.locator('[data-parcours-etape="flashcards"]').click()
   await expect(page).toHaveURL(/\/flashcards$/)
   expect(erreurs).toEqual([])
 })
@@ -203,7 +202,6 @@ test('banque « À revoir » : erreurs mémorisées, rejeu, deux bonnes réponse
   // Parcours : le compteur et la rangée.
   await onglet(page, 'parcours')
   await expect(page.locator('[data-parcours-erreurs]')).toContainText('Revoir mes erreurs (4)')
-  await expect(page.locator('[data-onglet="erreurs"]')).toContainText('À revoir (4)')
   // Rejeu : chaque item deux fois, tous réussis.
   await page.locator('[data-parcours-erreurs]').click()
   await expect(page).toHaveURL(/\/erreurs$/)
@@ -228,10 +226,8 @@ test('banque « À revoir » : erreurs mémorisées, rejeu, deux bonnes réponse
   await expect(page.locator('[data-erreurs-fin]')).toContainText('4 erreurs réglées')
   expect(reglees.length).toBe(8) // chaque item vu deux fois : juste, puis juste de nouveau
   expect((await lireSuivi(page)).erreurs).toEqual({})
-  await expect(page.locator('[data-onglet="erreurs"]')).toHaveCount(1) // l'onglet reste le temps de la séance
   await onglet(page, 'parcours')
   await expect(page.locator('[data-parcours-erreurs]')).toHaveCount(0)
-  await expect(page.locator('[data-onglet="erreurs"]')).toHaveCount(0)
   // Une erreur refaite au rejeu remet la série à zéro.
   await page.goto(`${LABO_TEST}/erreurs`)
   await expect(page.locator('[data-erreurs-fin]')).toContainText('Rien à revoir')
@@ -405,18 +401,18 @@ test('espace /labo : maîtrise réelle, chapitre à revoir, mes erreurs à revoi
   await aller(page, './#/labo/m/gestion-finance')
   const ancien = page.locator('[data-labo-ligne="gf-sig-caf"]')
   await expect(ancien).toHaveAttribute('data-etat', 'maitrise')
-  await expect(ancien.locator('[data-labo-a-revoir]')).toContainText('À revoir')
   await expect(ancien.locator('[data-labo-a-revoir]')).toHaveAttribute('data-labo-a-revoir', 'erreurs') // 3 erreurs en attente d'abord
   await expect(ancien.locator('[data-labo-a-revoir]')).toContainText('3 erreurs')
   const encours = page.locator('[data-labo-ligne="gf-tva"]')
   await expect(encours).toHaveAttribute('data-etat', 'en-cours')
-  await expect(encours).toContainText(/En cours · \d+ %/)
-  await expect(encours.locator('[role="progressbar"]')).toHaveAttribute('aria-valuenow', /^(?!0$)\d+$/)
+  await expect(encours).toContainText(/En cours, \d+ %/)
+  await expect(encours).toHaveAttribute('data-pct', /^(?!0$)\d+$/)
   await aller(page, './#/labo')
-  await expect(page.locator('[data-labo-erreurs] h2')).toContainText('Mes erreurs à revoir (3)')
+  await expect(page.locator('[data-labo-erreurs] summary')).toContainText('Mes erreurs à revoir (3)')
   const ligne = page.locator('[data-labo-erreurs-ligne="gf-sig-caf"]')
   await expect(ligne).toContainText('3')
-  await expect(page.locator('[data-labo-matiere="gestion-finance"] [role="progressbar"]')).toHaveAttribute('aria-valuenow', /^(?!0$)\d+$/)
+  await expect(page.locator('[data-labo-matiere="gestion-finance"] [data-labo-compte]')).toContainText(/, (?!0 )\d+ %/)
+  await page.locator('[data-labo-erreurs] summary').click()
   await ligne.click()
   await expect(page).toHaveURL(/#\/labo\/gf-sig-caf\/erreurs$/)
   await expect(page.locator('[data-erreurs]')).toBeVisible()
@@ -429,7 +425,7 @@ test('espace /labo : un chapitre maîtrisé depuis longtemps est signalé « à 
   await aller(page, './#/labo/m/gestion-finance')
   const l = page.locator('[data-labo-ligne="gf-sig-caf"] [data-labo-a-revoir]')
   await expect(l).toHaveAttribute('data-labo-a-revoir', 'ancien')
-  await expect(l).toContainText('fait il y a 6 sem.')
+  await expect(l).toContainText('À revoir')
   await aller(page, './#/labo')
   await expect(page.locator('[data-labo-erreurs]')).toHaveCount(0)
   expect(erreurs).toEqual([])
@@ -445,20 +441,20 @@ test('erreurs de plusieurs Labos : agrégées dans l’espace', async ({ page })
     localStorage.setItem('stmg_labo_suivi_v1', JSON.stringify({ [compte]: { erreurs: { 'gf-sig-caf': { 'qcm:q1': e('q1') }, 'gf-tva': { 'qcm:q1': e('q1'), 'qcm:q2': e('q2') } }, reprises: {}, astuces: {} } }))
   }, [COMPTE])
   await aller(page, './#/labo')
-  await expect(page.locator('[data-labo-erreurs] h2')).toContainText('Mes erreurs à revoir (3)')
+  await expect(page.locator('[data-labo-erreurs] summary')).toContainText('Mes erreurs à revoir (3)')
   await expect(page.locator('[data-labo-erreurs-ligne]')).toHaveCount(2)
   expect(erreurs).toEqual([])
 })
 
-test('sons : désactivés par défaut, l’élève peut les activer dans Apparence (choix mémorisé)', async ({ page }) => {
+test('sons : désactivés par défaut, l’élève peut les activer dans les réglages (choix mémorisé)', async ({ page }) => {
   await installerLaboTest(page)
   await preparer(page)
   await page.goto(`${LABO_TEST}/qcm`); await attendreAccueil(page)
-  await page.locator('[data-labo-apparence] summary').click()
+  await page.locator('[data-labo-reglages]').click()
   const sons = page.locator('[data-labo-sons]')
   await expect(sons).not.toBeChecked()
   await sons.check()
   await page.reload(); await attendreAccueil(page)
-  await page.locator('[data-labo-apparence] summary').click()
+  await page.locator('[data-labo-reglages]').click()
   await expect(page.locator('[data-labo-sons]')).toBeChecked()
 })

@@ -5,7 +5,7 @@
 import { ALL_CHAPTERS, getSubject, matiereChargee } from '../data/index.js'
 import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme/index.js'
 import { laboAuto, matiereAvecLaboAuto } from './auto.js'
-import { laboDuChapitre, labosLecture, lesLabos } from './index.js'
+import { laboDuChapitre, labosLecture, lesLabos, titreCourt } from './index.js'
 
 import { CODES_LANGUES, LANGUES, estLecture } from './lecture.js'
 import { etatLabo, jauge } from './progression.js'
@@ -15,7 +15,7 @@ import { etatLabo, jauge } from './progression.js'
 export const matiereLangues = (id) => id === 'langues' || id === 'p1-langues'
 export const matiereDuLabo = (subject) => !!subject && !subject.comingSoon && (matiereLangues(subject.id) ? labosLecture().length > 0 : !subject.resourceOnly && matiereAvecLaboAuto(subject.id))
 
-const titreRiche = (labo) => String(labo.titre).replace(/^Labo\s*:\s*/, '')
+const titreRiche = titreCourt
 
 // [{ themeId, titre, groupes: [{ titre: string | null, lignes: [{ cle, labo, titre, riche }] }] }] ; [] si la matière n'est pas chargée.
 // Langues : un seul thème « Compréhension écrite », une ligne par langue qui a son Labo (aucun contenu de matière à charger).

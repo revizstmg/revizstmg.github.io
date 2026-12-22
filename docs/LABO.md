@@ -110,7 +110,7 @@ Tout élément (flashcard, QCM, vrai/faux, classer, cas, étape de cas) peut por
 - Questions uniques. L'ordre des questions et des choix est mélangé à chaque partie ; l'élève choisit 10, 20 ou toutes les questions avant de commencer (s'il y en a moins de 10, la partie démarre directement).
 - **Champs facultatifs** (le moteur les gère, les tests les valident s'ils existent ; rien n'est à changer pour les Labos existants) :
   - `retours` : tableau d'explications **par réponse**, dans le même ordre que `choix` (même longueur ; la case de la bonne réponse peut rester vide `""`). Après une mauvaise réponse, l'élève lit l'explication de **la réponse qu'il a choisie** ; si l'entrée est vide ou si `retours` manque, c'est l'`explication` générale. Chaque retour non vide fait 10 caractères au moins. Exemple : `"retours": ["", "Non : la résolution suppose un contrat valable.", "Non : la caducité vient après la formation.", "Non : il y a toujours une sanction."]`. Les étapes d'un `cas` acceptent aussi `retours`.
-  - `niveau` : 1 (facile), 2 ou 3 (difficile), sur un QCM ou un vrai/faux. Quand des questions portent un niveau, le tirage de 10 ou 20 questions prend à tour de rôle dans chaque niveau (une question sans niveau compte comme niveau 2).
+  - `niveau` : 1 (facile) à 4 (bac), voir §3.6 ter. Quand des questions portent un niveau, le tirage de 10 ou 20 questions prend à tour de rôle dans chaque niveau (une question sans niveau compte comme niveau 2).
 
 ### 3.3 `vraiFaux` (minimum 8, vrais ET faux)
 
@@ -183,6 +183,22 @@ Placer chaque élément d'une formule : `+` (s'ajoute), `-` (se retire) ou `x` (
 }
 ```
 (Voir `data/gf-sig-caf.json` pour un exemple complet.) `formule` doit contenir `=`.
+
+### 3.6 bis `saisie` (réponse à écrire, facultatif)
+
+Jouée seulement dans la séance mélangée (§12) ; ne se déclare pas dans `modules`. Deux formes :
+
+```json
+{ "id": "s1", "question": "Prix HT : 250 €. TVA à 20 %. Combien vaut la TVA ?", "reponse": 50, "unite": "€", "indice": "Multiplie le prix HT par le taux.", "explication": "250 × 20 % = 50 €.", "section": 1, "niveau": 2 }
+{ "id": "s2", "question": "Écris le verbe « go » au prétérit.", "accepte": ["went"], "indice": "C'est un verbe irrégulier.", "explication": "go, went, gone.", "section": 0, "niveau": 1 }
+```
+
+- Nombre : `tolerance` obligatoire si la réponse a des décimales, et la question dit l'arrondi attendu.
+- Texte : majuscules, espaces et ponctuation finale sont ignorés ; un accent oublié est accepté mais signalé. Réserver aux réponses courtes et sans ambiguïté, et lister toutes les écritures justes.
+
+### 3.6 ter `niveau` (sur tous les exercices sauf les flashcards)
+
+`1` Facile (reconnaître une notion), `2` Moyen (appliquer, calculer), `3` Difficile (cas, pièges), `4` Bac (écrit comme à l'examen). Sans `niveau` : vrai/faux 1 ; QCM, saisie, classer et + ou − 2 ; cas 3. Objectif : une centaine d'exercices par Labo, sans doublon, hors flashcards.
 
 ### 3.7 `analyse` (commentaire final du calcul guidé, facultatif)
 
@@ -319,8 +335,8 @@ Réservé aux abonnés comme tout le préfixe `/labo`. Un compte gratuit voit l'
 
 | Adresse | Page | Fichier |
 |---|---|---|
-| `/labo` | accueil : titre et XP du Labo, série de jours, chapitres maîtrisés, badges, « Reprendre » (dernier Labo ouvert), « Mes erreurs à revoir » (toutes matières), « Choisis ta matière » (barre = maîtrise moyenne) | `app/src/labo/LaboEspace.jsx` |
-| `/labo/m/<matière>` | les chapitres de la matière : titre, « ⭐ riche » si Labo riche, état (pas commencé, en cours + %, maîtrisé), une barre de maîtrise réelle et « À revoir » (erreurs en attente, ou maîtrisé depuis 21 jours ou plus) | `LaboMatiere` dans le même fichier |
+| `/labo` | accueil léger : titre et XP, « Reprendre », les matières en tuiles sur deux colonnes (visibles sans défiler), puis repliés : recherche, « Mes erreurs à revoir », « Mes progrès » (série, badges) | `app/src/labo/LaboEspace.jsx`, `Carte.jsx` |
+| `/labo/m/<matière>` | les chapitres : titre, étoiles, nombre d'erreurs ; thèmes repliables | `LaboMatiere` dans le même fichier |
 | `/labo/<id>/<onglet>` et `/labo/auto/<thème>/<n°>/<onglet>` | un Labo (inchangé) ; son fil d'Ariane est `Labo > Matière > Chapitre` | `Labo.jsx`, `LaboAuto.jsx` |
 
 - Matières proposées : celles de la filière de l'élève, sans langues ni EPS (`matiereDuLabo`, `espace.js`). Une matière inconnue ou sans Labo : page introuvable. `/labo/m` seul renvoie à `/labo`. La route statique `/labo/m/…` l'emporte sur `/labo/:id/:onglet` ; n'appelez donc jamais un Labo `m`.
@@ -340,7 +356,7 @@ Par Labo : pour chaque module joué, le **meilleur score** (en %) et le nombre d
 3. s'il y a du classer, un cas ou un calcul guidé : au moins un de ces modules à ≥ 80 % ;
 4. s'il n'y a aucun de ces modules (flashcards, + ou −, escalier seulement) : avoir fait un module.
 
-Tous les critères qui existent pour ce Labo doivent être remplis. État : « pas commencé » (aucun module joué), « en cours », « maîtrisé » ; la barre montre la part des critères remplis. Un mauvais essai ne retire rien (meilleur score gardé). Le moteur affiche « Chapitre maîtrisé ! » au moment où le dernier critère est rempli.
+Tous les critères qui existent pour ce Labo doivent être remplis. **Autre chemin** : avoir réussi au moins 80 % des exercices du Labo (`SEUIL_EXERCICES`), dans les séances mélangées ou sur les pages par type. État : « pas commencé » (aucun module joué), « en cours », « maîtrisé » ; la barre montre la part des critères remplis. Un mauvais essai ne retire rien (meilleur score gardé). Le moteur affiche « Chapitre maîtrisé ! » au moment où le dernier critère est rempli.
 
 Série : nombre de jours d'affilée avec une activité dans le Labo (un résultat ou de l'XP gagnée), jusqu'à aujourd'hui ou hier (la série n'est pas perdue avant la fin de la journée). Badges de l'espace (calculés, rien à stocker) : premier chapitre maîtrisé, cinq chapitres, série de 3 jours, série de 7 jours.
 
@@ -355,13 +371,17 @@ Les QCM sont tirés dix (ou vingt, ou tous, au choix de l'élève) parmi ceux du
 
 ## 12. Parcours, reprise et banque « À revoir » (l'expérience du Labo)
 
-Tout est dans le moteur : un Labo n'a rien à déclarer. Aucune nouvelle route (les onglets `parcours` et `erreurs` passent par `/labo/:id/:onglet` et `/labo/auto/:thème/:n°/:onglet`).
+Tout est dans le moteur : un Labo n'a rien à déclarer. Aucune nouvelle route (les pages `parcours`, `seance` et `erreurs` passent par `/labo/:id/:onglet` et `/labo/auto/:thème/:n°/:onglet`).
 
-**Parcours** (`modules/Parcours.jsx`, onglet `parcours`, ouvert par `/labo/<id>`). Une ligne par module disponible, dans l'ordre : Escalier (vue d'ensemble), Flashcards, QCM, Vrai/Faux, Classer, + ou −, Cas, Calcul guidé. Chaque ligne : icône, une demi-phrase (`PHRASES` dans `index.js`), état (À faire, En cours, ✓ Maîtrisé ; ✓ Fait pour flashcards, + ou −, escalier), meilleur score ou « Reprendre : question 4/10 ». Le gros bouton « Continuer » mène à la première étape non maîtrisée (« Rejouer » quand tout l'est, sur l'étape la plus faible). La jauge de maîtrise (0 à 100 %) reprend la règle du §10.1 : chaque critère compte pour son score divisé par 80 % (plafonné à 1), la jauge n'atteint 100 % que lorsque le chapitre est maîtrisé, et « Il te manque : … » nomme ce qui reste (`jauge()` dans `progression.js`). Niveau, badges et fiches de cours sont sous la liste ; sur les autres onglets, l'en-tête se réduit au titre et à l'XP.
+**Page du chapitre** (`modules/Parcours.jsx`, page `parcours`, ouverte par `/labo/<id>`). Titre, étoiles, « 34 / 100 exercices », puis : le niveau (Facile, Moyen, Difficile, Bac, tous ouverts ; l'application en conseille un), le nombre d'exercices (5, 10 ou 20) et « Commencer ». Dessous, en petit : « Revoir mes erreurs (N) », « Choisir un type d'exercice » (les pages par type, repliées) et les fiches de cours. Un Labo sans exercice à mélanger (lecture, épreuve) garde « Continuer ».
+
+**Séance mélangée** (`modules/Seance.jsx`, `modules/Exo.jsx`, règles dans `exercices.js`, page `seance`). Tire les exercices du niveau choisi : d'abord ceux jamais faits, puis les ratés, puis les réussis, jamais trois fois le même type d'affilée. Chaque exercice affiche sa consigne. Un exercice à plusieurs réponses est réussi à 75 % (`SEUIL_EXO`). Niveau conseillé : le premier dont moins de 70 % des exercices sont réussis. Le bilan propose de continuer, de monter (80 % ou plus) ou de descendre d'un niveau. Tests : `tests/labo-exercices.test.js`, `tests/parcours/labo-seance.spec.js`.
+
+**Réglages** (`BarreHaut.jsx`). La roue ⚙ en haut de chaque page ouvre l'ambiance (six univers) et les sons.
 
 **Reprise** (`suivi.js`, clé `stmg_labo_suivi_v1`, par compte, copie en mémoire si le stockage est bloqué ou corrompu). La partie en cours survit au changement d'onglet et au rechargement : QCM (« Reprendre à la question 4/10 » ou « Recommencer »), vrai/faux sans chrono, flashcards, classer, cas. La manche éclair de 60 s n'est pas reprise. Une reprise n'est reprise que si ses éléments existent encore tels quels dans le contenu (sinon elle est ignorée) ; elle est effacée à la fin de la partie.
 
-**Banque « À revoir »** (onglet `erreurs`, `modules/Erreurs.jsx`). Chaque erreur (QCM, vrai/faux, flashcard « je ne savais pas », exercice « classer » non parfait) est mémorisée par Labo et par item (`qcm:q1`). Un item juste **2 fois de suite** (`SORTIE_BANQUE`), en jeu normal comme en revue, sort de la banque ; une erreur remet la série à zéro. « Revoir mes erreurs (N) » rejoue uniquement ces items, un item raté ou réussi une seule fois revenant en fin de file (3 passages au plus par séance). Le compteur est sur le parcours, dans l'onglet « À revoir (N) » et, pour tous les Labos, dans « Mes erreurs à revoir » de `/labo`. Un item retiré du contenu ne compte plus.
+**Banque « À revoir »** (onglet `erreurs`, `modules/Erreurs.jsx`). Chaque erreur (QCM, vrai/faux, flashcard « je ne savais pas », exercice « classer » non parfait) est mémorisée par Labo et par item (`qcm:q1`). Un item juste **2 fois de suite** (`SORTIE_BANQUE`), en jeu normal comme en revue, sort de la banque ; une erreur remet la série à zéro. « Revoir mes erreurs (N) » rejoue uniquement ces items, un item raté ou réussi une seule fois revenant en fin de file (3 passages au plus par séance). Le compteur est sur la page du chapitre et, pour tous les Labos, dans « Mes erreurs à revoir » de `/labo`. Un item retiré du contenu ne compte plus.
 
 **Aide à l'écran.** Choix 10 / 20 / toutes avant un QCM ; barre d'action collée en bas (au-dessus de la barre du site) pour « Question suivante », « Vérifier », « Retourner la carte » ; raccourcis clavier (1 à 4 pour répondre, Entrée pour continuer, V et F au vrai/faux, Espace et ← / → aux flashcards), affichés près des boutons avec un clavier et une souris ; une astuce courte et fermable à la première visite de chaque module (mémorisée) ; chaque fin de partie propose « Suite : <module suivant> », rejouer, « Parcours » et « Revoir mes erreurs (N) ».
 
@@ -512,7 +532,7 @@ Chaque langue (en, es, de, it, ar) peut avoir autant de **Labos riches d'exercic
 
 ## 15. Thèmes visuels
 
-`app/src/labo/themes.js` (liste, thème automatique par exercice, choix mémorisé par compte dans `stmg_labo_theme_v1`), `ChoixTheme.jsx` (liste « Apparence » dans l'en-tête du Labo) et la fin de `labo.css`. Le thème est posé en `data-labo-theme` sur `#labo-panneau` ; chaque thème redéfinit les variables du site (`--c-ink`, `--c-card`, `--c-accent`…) dans ce panneau, donc tous les modules suivent sans changement de code. Automatique : jeu télé (QCM, flashcards, vrai/faux, classer), journal comptable (cas, calcul, escalier, plus ou moins), sujet de bac (épreuve), classique (parcours, erreurs). Un nouveau thème = un bloc CSS + une entrée dans `THEMES` ; `tests/parcours/labo-themes.spec.js` vérifie le contraste AA, les 44 px et l'absence de débordement à 360 px, en clair et en sombre.
+`app/src/labo/themes.js` (liste, thème automatique par exercice, choix mémorisé par compte dans `stmg_labo_theme_v1`), `BarreHaut.jsx` (roue des réglages) et la fin de `labo.css`. Le thème est posé en `data-labo-theme` sur `#labo-panneau` ; chaque thème redéfinit les variables du site (`--c-ink`, `--c-card`, `--c-accent`…) dans ce panneau, donc tous les modules suivent sans changement de code. Automatique : jeu télé (QCM, flashcards, vrai/faux, classer), journal comptable (cas, calcul, escalier, plus ou moins), sujet de bac (épreuve), classique (parcours, erreurs). Un nouveau thème = un bloc CSS + une entrée dans `THEMES` ; `tests/parcours/labo-themes.spec.js` vérifie le contraste AA, les 44 px et l'absence de débordement à 360 px, en clair et en sombre.
 
 ## 16. Management : épreuves de contrôle des coûts
 

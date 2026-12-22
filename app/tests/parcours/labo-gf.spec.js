@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { readFileSync } from 'node:fs'
+import { typesProposes as onglets } from './labo-fixture.js'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 
 // Les onze Labos de Gestion-Finance (un par chapitre du programme), un parcours par thème : ouvrir un Labo, un module
@@ -13,7 +14,6 @@ const THEMES = {
   'gf-t3': { labos: { 'gf-seuil-rentabilite': [0, BASE], 'gf-couts-decision': [6, BASE], 'gf-budgets-investissement': [12, BASE] } },
 }
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
-const onglets = (page) => page.getByRole('tab').evaluateAll((l) => l.map((e) => e.dataset.onglet).filter((o) => o !== 'parcours' && o !== 'erreurs'))
 
 for (const [theme, { labos }] of Object.entries(THEMES)) {
   const ids = Object.keys(labos)
@@ -35,8 +35,8 @@ for (const [theme, { labos }] of Object.entries(THEMES)) {
     await page.goto(`./#/subject/gestion-finance/theme/${theme}?tab=outils`); await attendreAccueil(page)
     await page.locator(`[data-labo-carte="${premier}"]`).click()
     await expect(page).toHaveURL(new RegExp(`#/labo/${premier}/[a-z-]+$`))
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Labo')
-    expect(await onglets(page)).toEqual(labos[premier][1])
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    expect((await onglets(page)).sort()).toEqual([...labos[premier][1]].sort())
     const LABO = `./#/labo/${premier}`
 
     // flashcards : retourner la carte

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { allerOnglet } from './labo-fixture.js'
 import AxeBuilder from '@axe-core/playwright'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 import { installerLecture, LECTURE, LECTURE_AR } from './lecture-fixture.js'
@@ -129,12 +130,12 @@ test('lecture complète d’un texte A2 : chaque type de question, surbrillance,
   await expect(page.locator('[data-niveau-actuel]')).toHaveText('A2')
   await expect(page.locator('[data-lec-reussis]')).toHaveText('1/6')
   // Banque « À revoir » : la question ratée revient, avec le texte à côté
-  await page.getByRole('tab', { name: /À revoir/ }).click()
+  await allerOnglet(page, 'erreurs')
   await expect(page.locator('[data-erreurs-compteur]')).toContainText('Lecture')
   await expect(page.locator('[data-lec-corps]')).toContainText('Tom works at the market')
   await expect(page.locator('[data-lec-question="vf"]')).toBeVisible()
   // Parcours : une seule étape « Lire et répondre » avec le niveau
-  await page.getByRole('tab', { name: /Parcours/ }).click()
+  await allerOnglet(page, 'parcours')
   await expect(page.locator('[data-parcours-liste] [data-parcours-etape]')).toHaveCount(1)
   await expect(page.locator('[data-parcours-etape="lecture"]')).toContainText('Lire et répondre')
   await expect(page.locator('[data-parcours-etape="lecture"]')).toContainText('Niveau A2 · 1 sur 4 textes réussis')
@@ -243,10 +244,6 @@ test('clavier : touches 1 à 4 et Entrée, vrai/faux V et F, flèches de l’ord
   await page.keyboard.press('Enter')
   await expect(page.locator(`[data-descendre="${premier}"]`)).toBeFocused()
   expect(await page.locator('[data-ordre-element]').nth(1).getAttribute('data-ordre-element')).toBe(premier)
-  // Les onglets du Labo gardent leur navigation aux flèches
-  await page.locator('#labo-onglet-lecture').focus()
-  await page.keyboard.press('ArrowRight')
-  await expect(page.locator('[role="tab"][aria-selected="true"]')).not.toHaveText(/Lecture/)
 })
 
 test('arabe : texte de droite à gauche (dir=rtl, lang=ar), sans défilement horizontal, axe, clair et sombre', async ({ page }) => {
@@ -328,18 +325,17 @@ test('maîtrise : quatre textes réussis maîtrisent le niveau (jauge du parcour
     async () => { await page.locator('[data-choix="bonne"]').click() },
   ]) { await f(); await suite(page).click() }
   await expect(page.locator('.labo-toast-niveau', { hasText: 'Niveau A2 maîtrisé' })).toBeVisible()
-  await page.getByRole('tab', { name: /Parcours/ }).click()
+  await allerOnglet(page, 'parcours')
   await expect(page.locator('[data-parcours-pct]')).toHaveText('100 %')
-  await expect(page.locator('[data-parcours-manque]')).toContainText('Chapitre maîtrisé')
   // Espace Labo : la carte Langues, puis la langue
   await page.goto('./#/labo'); await attendreAccueil(page)
   await expect(page.locator('[data-labo-matiere="langues"]')).toBeVisible()
-  await expect(page.locator('[data-labo-matiere="langues"] [data-labo-compte]')).toContainText(/\d+ langues? · 1 maîtrisé/)
+  await expect(page.locator('[data-labo-matiere="langues"] [data-labo-compte]')).toContainText(/1 sur \d+ maîtrisé/)
   await expect(page.locator('[data-labo-matiere="eps"]')).toHaveCount(0)
   await page.locator('[data-labo-matiere="langues"]').click()
   await expect(page).toHaveURL(/#\/labo\/m\/langues$/)
   await expect(page.locator('[data-labo-ligne="fixture-lecture"]')).toHaveAttribute('data-etat', 'maitrise')
-  await expect(page.locator('[data-labo-ligne="fixture-lecture"]')).toContainText('Niveau A2')
+  await expect(page.locator('[data-labo-ligne="fixture-lecture"]')).toContainText('A2')
   await expect(page.locator('[data-labo-ligne="fixture-lecture-ar"]')).toHaveAttribute('data-etat', 'pas-commence')
   await page.locator('[data-labo-ligne="fixture-lecture"]').click()
   await expect(page).toHaveURL(/#\/labo\/(fixture-lecture|lng-en-lecture)\/lecture$/)

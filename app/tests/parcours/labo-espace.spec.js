@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { allerOnglet } from './labo-fixture.js'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 
 // Espace Labo : accueil /labo, page matière /labo/m/:matiere, progression propre au Labo, menu et onglet du bas.
@@ -40,16 +41,13 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   const ids = await cartes.evaluateAll((l) => l.map((e) => e.dataset.laboMatiere))
   expect(ids).toContain('gestion-finance')
   expect(ids.filter((i) => /eps/.test(i))).toEqual([]) // pas de Labo pour l'EPS (les langues ont la compréhension écrite)
-  await expect(page.locator('[data-labo-matiere="gestion-finance"] [data-labo-compte]')).toContainText(/\d+ chapitres? · 0 maîtrisé/)
+  await expect(page.locator('[data-labo-matiere="gestion-finance"] [data-labo-compte]')).toContainText(/0 sur \d+ maîtrisé/)
   await page.locator('[data-labo-matiere="gestion-finance"]').click()
   await expect(page).toHaveURL(/#\/labo\/m\/gestion-finance$/)
   await expect(page.locator('[data-labo-matiere-page]')).toBeVisible()
   await ouvrirThemes(page)
-  // Le Labo riche est signalé, les autres chapitres ont leur Labo léger ; tout est « pas commencé ».
   const riche = page.locator('[data-labo-ligne="gf-sig-caf"]')
-  await expect(riche).toContainText('riche')
   await expect(riche).toHaveAttribute('data-etat', 'pas-commence')
-  await expect(riche).toContainText('Pas commencé')
   // Gestion-Finance : les onze Labos riches couvrent tous les chapitres du programme, aucun Labo léger.
   expect(await page.locator('[data-labo-ligne-type="riche"]').count()).toBe(11)
   await expect(page.locator('[data-labo-ligne-type="auto"]')).toHaveCount(0)
@@ -60,7 +58,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   // Fil d'Ariane : Labo > Matière > Chapitre, dans l'espace Labo.
   const fil = page.locator('[data-labo-fil]')
   await expect(fil.getByRole('link')).toHaveCount(2)
-  await expect(fil.locator('[aria-current="page"]')).toBeVisible()
+  await expect(fil.locator('[aria-current="page"]')).toHaveCount(1)
   await expect(fil.getByRole('link').nth(0)).toHaveAttribute('href', /#\/labo$/)
   await expect(fil.getByRole('link').nth(1)).toHaveAttribute('href', /#\/labo\/m\/droit$/)
   await expect(page.locator('[data-labo-cours="principal"]')).toContainText('fiche de cours')
@@ -79,7 +77,7 @@ test('progression : un QCM fait passe le chapitre « en cours », la série et �
   const id = await ligne.getAttribute('data-labo-ligne')
   const titre = (await ligne.locator('span').first().innerText()).trim()
   await ligne.click()
-  await page.locator('[data-onglet="qcm"]').click()
+  await allerOnglet(page, 'qcm')
   await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click()
   for (let i = 0; i < 12; i++) {
     if (await page.locator('[data-qcm-fin]').count()) break
@@ -107,11 +105,11 @@ test('chapitres maîtrisés, série et badges d’après la progression enregist
   const riche = page.locator('[data-labo-ligne="gf-sig-caf"]')
   await expect(riche).toHaveAttribute('data-etat', 'maitrise')
   await expect(riche).toContainText('Maîtrisé')
-  await expect(page.locator('[data-labo-matiere-page] [data-labo-compte]')).toContainText('1 maîtrisé')
+  await expect(page.locator('[data-labo-matiere-page] [data-labo-compte]')).toContainText('1 maîtrisé sur')
   await page.goto('./#/labo')
   await expect(page.locator('[data-labo-maitrises]')).toContainText('1 chapitre maîtrisé')
   await expect(page.locator('[data-labo-serie]')).toContainText('2 jours')
-  await expect(page.locator('[data-labo-matiere="gestion-finance"] [data-labo-compte]')).toContainText('1 maîtrisé')
+  await expect(page.locator('[data-labo-matiere="gestion-finance"] [data-labo-compte]')).toContainText('1 sur')
   await page.locator('[data-labo-badges-espace] summary').click()
   await expect(page.locator('[data-labo-badges-espace]')).toContainText('Premier chapitre maîtrisé')
   await expect(page.locator('[data-labo-badges-espace]').getByText('(obtenu)')).toHaveCount(1)
@@ -266,7 +264,8 @@ test('ambiance : le choix d’un univers sur l’accueil change l’accueil, la 
   await page.goto('./#/labo'); await attendreAccueil(page)
   await expect(page.locator('[data-labo-espace]')).toHaveAttribute('data-univers', 'carte')
   const bloc = page.locator('[data-labo-ambiance]')
-  await bloc.scrollIntoViewIfNeeded()
+  await expect(bloc).toHaveCount(0) // rangée derrière la roue
+  await page.locator('[data-labo-reglages]').click()
   await expect(bloc.locator('[data-univers-vignette]')).toHaveCount(6)
   await bloc.locator('[data-univers-vignette="chimie"]').click()
   await expect(bloc.locator('[data-univers-vignette="chimie"]')).toHaveAttribute('aria-pressed', 'true')
@@ -277,6 +276,7 @@ test('ambiance : le choix d’un univers sur l’accueil change l’accueil, la 
   // Sobre : plus de décor, la carte reste utilisable.
   await bloc.locator('[data-univers-vignette="sobre"]').click()
   await expect(page.locator('[data-labo-carte]')).toHaveAttribute('data-univers', 'sobre')
+  await page.keyboard.press('Escape')
   await page.locator('[data-labo-matiere="droit"]').click()
   await expect(page).toHaveURL(/#\/labo\/m\/droit$/, { timeout: 10000 })
   await expect(page.locator('[data-labo-matiere-page]')).toHaveAttribute('data-univers', 'sobre')

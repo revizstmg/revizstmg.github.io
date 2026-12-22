@@ -7,7 +7,7 @@ import { installerEpreuve, EPREUVE } from './epreuve-fixture.js'
 // Thèmes visuels du Labo : automatique par exercice, choix mémorisé, contraste AA et pas de débordement à 360 px, clair et sombre.
 const THEMES = ['carte', 'chimie', 'examen', 'observatoire', 'quete', 'sobre']
 const theme = (page) => page.locator('#labo-panneau').getAttribute('data-labo-theme')
-const choisir = async (page, id) => { if (!(await page.locator('[data-labo-apparence]').evaluate((d) => d.open))) await page.locator('[data-labo-apparence] summary').click(); await page.locator('#labo-theme-select').selectOption(id); await page.waitForTimeout(500) } // laisse finir les transitions de couleur avant de mesurer le contraste
+const choisir = async (page, id) => { await page.locator('[data-labo-reglages]').click(); await page.locator(`[data-univers-vignette="${id}"]`).click(); await page.keyboard.press('Escape'); await expect(page.locator('[data-labo-ambiance]')).toHaveCount(0); await page.waitForTimeout(500) } // laisse finir les transitions de couleur avant de mesurer le contraste
 
 test.beforeEach(async ({ page }) => { await installerLaboTest(page); await installerEpreuve(page) })
 

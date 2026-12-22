@@ -8,6 +8,7 @@
 //  - s'il a du Classer, un Cas ou un Calcul guidé : au moins un de ces modules réussi à ≥ 80 % ;
 //  - s'il a de la lecture (compréhension écrite des langues) : un niveau (A2, B1 ou B2) maîtrisé, c'est-à-dire au moins
 //    MIN_TEXTES_MAITRISE (4) textes de ce niveau réussis à 80 % ou plus ;
+//  - ou bien, quel que soit le Labo : 80 % de ses exercices (tous types, tous niveaux) réussis au moins une fois ;
 //  - sinon (flashcards, + ou −, escalier seulement) : avoir fait au moins un de ses modules.
 import { todayKey, addDays, daysBetween } from '../data/srs.js'
 import { MIN_TEXTES_MAITRISE, NIVEAUX, NIVEAU_OK } from './lecture.js'
@@ -23,7 +24,7 @@ const MAX_JOURS = 400
 const MODULES_PRATIQUE = ['classer', 'cas', 'calcul']
 const MODULES_LECTURE = ['flashcards', 'plusMoins', 'escalier']
 
-const vide = () => ({ labos: {}, jours: [], dernier: null })
+const vide = () => ({ labos: {}, jours: [], dernier: null, taille: 10 })
 let copie = {}
 
 const pct = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)))
@@ -39,6 +40,15 @@ function lectureProprete(x) {
   return niveau || Object.keys(textes).length ? { niveau, textes } : null
 }
 
+// Exercices d'un Labo : { total, ok: [clés réussies au moins une fois], rate: [clés ratées, pas encore réussies], niveau: dernier niveau choisi }.
+const cles = (l) => (Array.isArray(l) ? [...new Set(l.filter((x) => typeof x === 'string' && x.length < 80))].slice(0, 400) : [])
+function exosPropres(x) {
+  if (!x || typeof x !== 'object') return null
+  const ok = cles(x.ok)
+  const niveau = [1, 2, 3, 4].includes(x.niveau) ? x.niveau : null
+  return { total: Math.max(0, Math.round(Number(x.total) || 0)), ok, rate: cles(x.rate).filter((k) => !ok.includes(k)), niveau }
+}
+
 function proprete(e) {
   const labos = {}
   if (e?.labos && typeof e.labos === 'object' && !Array.isArray(e.labos)) {
@@ -51,12 +61,15 @@ function proprete(e) {
       labos[id] = { modules, derniere: typeof l.derniere === 'string' ? l.derniere : null }
       const lecture = lectureProprete(l.lecture)
       if (lecture) labos[id].lecture = lecture
+      const exos = exosPropres(l.exos)
+      if (exos) labos[id].exos = exos
     }
   }
   const jours = Array.isArray(e?.jours) ? [...new Set(e.jours.filter((j) => /^\d{4}-\d{2}-\d{2}$/.test(j)))].sort().slice(-MAX_JOURS) : []
   const d = e?.dernier
   const dernier = d && typeof d === 'object' && typeof d.id === 'string' && typeof d.adresse === 'string' ? { id: d.id, adresse: d.adresse, titre: String(d.titre || ''), matiere: String(d.matiere || ''), jour: String(d.jour || '') } : null
-  return { labos, jours, dernier }
+  const taille = [5, 10, 20].includes(e?.taille) ? e.taille : 10
+  return { labos, jours, dernier, taille }
 }
 
 function lireTout() {
@@ -132,14 +145,22 @@ export function criteres(modules) {
   return c
 }
 
+// Part des exercices d'un Labo réussis au moins une fois (0 à 1) ; 0 tant que le Labo n'a pas été ouvert.
+export const SEUIL_EXERCICES = 0.8
+export function partExercices(prog, laboId) {
+  const x = prog?.labos?.[laboId]?.exos
+  return x?.total ? Math.min(1, x.ok.length / x.total) : 0
+}
+
 // État d'un Labo : { etat: 'pas-commence' | 'en-cours' | 'maitrise', pct, criteres: [{ …, ok }] }.
 export function etatLabo(prog, laboId, modules) {
   const l = prog?.labos?.[laboId]
   const liste = criteres(modules).map((c) => ({ ...c, ok: c.lecture ? niveauxMaitrises(prog, laboId).length > 0 : c.modules.some((x) => { const r = l?.modules?.[x]; return !!r && (c.sansSeuil || r.meilleur >= (c.seuil ?? SEUIL_MAITRISE)) }) }))
-  const faits = Object.keys(l?.modules || {}).length
+  const part = partExercices(prog, laboId)
+  const faits = Object.keys(l?.modules || {}).length + (l?.exos?.ok.length || 0) + (l?.exos?.rate.length || 0)
   if (!faits) return { etat: 'pas-commence', pct: 0, criteres: liste }
   const ok = liste.filter((c) => c.ok).length
-  const maitrise = liste.length > 0 && ok === liste.length
+  const maitrise = (liste.length > 0 && ok === liste.length) || part >= SEUIL_EXERCICES
   return { etat: maitrise ? 'maitrise' : 'en-cours', pct: maitrise ? 100 : liste.length ? Math.round((ok / liste.length) * 100) : 0, criteres: liste }
 }
 
@@ -198,6 +219,8 @@ export const nomDuModule = (m) => NOMS_MODULES[m] || m
 export function jauge(prog, laboId, modules) {
   const l = prog?.labos?.[laboId]
   const liste = criteres(modules)
+  const part = partExercices(prog, laboId) / SEUIL_EXERCICES
+  if (part >= 1) return { pct: 100, manque: [], maitrise: true }
   if (!liste.length) return { pct: l && Object.keys(l.modules || {}).length ? 100 : 0, manque: [], maitrise: !!(l && Object.keys(l.modules || {}).length) }
   let somme = 0
   const manque = []
@@ -224,7 +247,7 @@ export function jauge(prog, laboId, modules) {
     else manque.push(`un module (${noms.join(', ')})`)
   }
   const maitrise = manque.length === 0
-  const pct = maitrise ? 100 : Math.min(99, Math.round((somme / liste.length) * 100))
+  const pct = maitrise ? 100 : Math.min(99, Math.round(Math.max(somme / liste.length, part) * 100))
   return { pct, manque, maitrise }
 }
 
@@ -277,3 +300,30 @@ export function meilleurNiveauLecture(prog, laboId) {
   for (const n of NIVEAUX) { const r = reussisDuNiveau(prog, laboId, n); if (r > meilleur.reussis) meilleur = { niveau: n, reussis: r } }
   return meilleur
 }
+
+// ---------- Exercices réussis (séances mélangées et modules) ----------
+
+const exosDe = (prog, laboId) => prog?.labos?.[laboId]?.exos || { total: 0, ok: [], rate: [], niveau: null }
+export const exosFaits = exosDe
+const majExos = (prog, laboId, champs) => {
+  const p = proprete(prog)
+  const l = p.labos[laboId] || { modules: {}, derniere: null }
+  return { ...p, labos: { ...p.labos, [laboId]: { ...l, exos: { ...exosDe(p, laboId), ...champs } } } }
+}
+// Nombre d'exercices du contenu, noté à l'ouverture du Labo (l'accueil et la matière n'ont pas à charger le contenu) ;
+// les clés d'exercices disparus du contenu sont oubliées.
+export function noterTotalExos(prog, laboId, clesPresentes) {
+  const x = exosDe(prog, laboId)
+  const la = new Set(clesPresentes)
+  return proprete(majExos(prog, laboId, { total: la.size, ok: x.ok.filter((k) => la.has(k)), rate: x.rate.filter((k) => la.has(k)) }))
+}
+export function noterExo(prog, laboId, cle, juste, jour = todayKey()) {
+  const x = exosDe(prog, laboId)
+  const ok = juste && !x.ok.includes(cle) ? [...x.ok, cle] : x.ok
+  const rate = juste ? x.rate.filter((k) => k !== cle) : x.ok.includes(cle) || x.rate.includes(cle) ? x.rate : [...x.rate, cle]
+  const p = majExos(prog, laboId, { ok, rate })
+  p.labos[laboId].derniere = jour
+  return noterJour(p, jour)
+}
+export const choisirNiveauExos = (prog, laboId, niveau) => proprete(majExos(prog, laboId, { niveau }))
+export const choisirTaille = (prog, taille) => proprete({ ...proprete(prog), taille })

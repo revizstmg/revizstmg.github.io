@@ -5,6 +5,8 @@ import { useLabo } from '../contexte.js'
 import { SORTIE_BANQUE } from '../suivi.js'
 import { ordreDesChoix } from '../tirage.js'
 import { Astuce, BarreAction, Question, Suite, Touche, useRaccourcis } from './commun.jsx'
+import Exo from './Exo.jsx'
+import { TYPES_EXO, cleExo } from '../exercices.js'
 import { CarteVF } from './VraiFaux.jsx'
 import { Exercice } from './Classer.jsx'
 import { Lecteur } from './Lecture.jsx'
@@ -15,12 +17,12 @@ import { epreuveDeVersion } from '../epreuve/epreuve.js'
 import { corrigerQuestion } from '../epreuve/corriger.js'
 
 const PASSAGES = 3
-const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer', lecture: 'Lecture', epreuve: 'Épreuve' }
+const NOMS = { qcm: 'QCM', vf: 'Vrai/Faux', flash: 'Flashcard', classer: 'Classer', lecture: 'Lecture', epreuve: 'Épreuve', saisie: 'Réponse à écrire', cas: 'Cas', pm: '+ ou −' }
 
 const construire = (erreurs) => erreurs.map((e) => ({ type: e.m, id: e.id, suite: e.suite, essais: 0 }))
 
 export default function Erreurs() {
-  const { erreurs, nbErreurs, donnees, noter, epreuves, labo } = useLabo()
+  const { erreurs, nbErreurs, donnees, noter, epreuves, labo, exos } = useLabo()
   const [file, setFile] = useState(() => construire(erreurs))
   const [bilan, setBilan] = useState({ vus: 0, sortis: 0 })
   const [seance, setSeance] = useState(0)
@@ -65,6 +67,7 @@ export default function Erreurs() {
       {courant.type === 'flash' && <RevueFlash key={cle} carte={donnees.flashcards.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'lecture' && <RevueLecture key={cle} item={trouverQuestion(donnees, courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'epreuve' && <RevueEpreuve key={cle} item={courant.id} epreuves={epreuves} labo={labo} compteur={compteur} repondu={repondu} suivant={suivant} />}
+      {['saisie', 'cas', 'pm'].includes(courant.type) && <div key={cle} className="space-y-3"><Entete compteur={compteur} /><p className="labo-consigne">{TYPES_EXO[courant.type].consigne}</p><Exo revue exo={exos.find((e) => e.cle === cleExo(courant.type, courant.id))} onFini={repondu} onSuite={suivant} libelleSuite="Suivant" /></div>}
       {courant.type === 'classer' && (() => { const k = donnees.classer.findIndex((x) => x.id === courant.id); return <Exercice key={cle} exercice={donnees.classer[k]} numero={k} total={donnees.classer.length} revue suivant={suivant} aVerifie={repondu} /> })()}
     </div>
   )

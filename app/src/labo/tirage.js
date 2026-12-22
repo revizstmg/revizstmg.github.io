@@ -1,10 +1,10 @@
 // Tirage des questions d'un QCM (ou des phrases d'un vrai/faux) : n éléments au hasard, en équilibrant les niveaux quand
-// les éléments en portent (`niveau` de 1 à 3, facultatif : voir docs/LABO.md).
+// les éléments en portent (`niveau` de 1 à 4, facultatif : voir docs/LABO.md).
 import { melanger } from './saisie.js'
 
 export const TAILLES = [10, 20]
 
-const niveauDe = (x) => { const n = Number(x?.niveau); return n >= 1 && n <= 3 && Number.isInteger(n) ? n : null }
+const niveauDe = (x) => { const n = Number(x?.niveau); return n >= 1 && n <= 4 && Number.isInteger(n) ? n : null }
 export const aDesNiveaux = (liste) => liste.some((x) => niveauDe(x) !== null)
 
 // Tailles proposées pour une liste de `total` éléments : 10 et 20 s'ils sont plus petits que le total, puis « toutes ».
@@ -18,7 +18,7 @@ export function tirer(liste, n, rng = Math.random) {
   const total = liste.length
   if (!(n < total)) return melanger(liste, rng)
   if (!aDesNiveaux(liste)) return melanger(liste, rng).slice(0, Math.max(0, n))
-  const groupes = [1, 2, 3].map((nv) => melanger(liste.filter((x) => (niveauDe(x) ?? 2) === nv), rng)).filter((g) => g.length)
+  const groupes = [1, 2, 3, 4].map((nv) => melanger(liste.filter((x) => (niveauDe(x) ?? 2) === nv), rng)).filter((g) => g.length)
   const pris = []
   while (pris.length < n && groupes.some((g) => g.length)) {
     for (const g of groupes) {
