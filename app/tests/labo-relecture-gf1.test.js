@@ -30,11 +30,11 @@ describe.each(IDS)('relecture %s', (id) => {
     }
   })
 
-  it('chaque flashcard, QCM, vrai/faux, classer et cas porte un niveau 1, 2 ou 3, avec les trois niveaux présents dans les QCM', () => {
+  it('chaque flashcard, QCM, vrai/faux, classer et cas porte un niveau 1 à 4, avec les quatre niveaux présents dans les QCM', () => {
     for (const liste of [d.flashcards, d.qcm, d.vraiFaux, d.classer, d.cas]) {
-      for (const x of liste) expect([1, 2, 3], x.id).toContain(x.niveau)
+      for (const x of liste) expect([1, 2, 3, 4], x.id).toContain(x.niveau)
     }
-    expect(new Set(d.qcm.map((q) => q.niveau)).size).toBe(3)
+    expect(new Set(d.qcm.map((q) => q.niveau)).size).toBe(4)
   })
 
   it('aucune question de QCM ne dépend d’une autre question (« ce même », « cette annuité », « leur montant »)', () => {
@@ -73,7 +73,7 @@ describe('erreurs corrigées à la relecture', () => {
   })
 
   it('tva : un seul classement des taux (le second doublonnait le premier) et le QCM q28 doublon est retiré', () => {
-    expect(labo['gf-tva'].classer.map((x) => x.id)).toEqual(['c1', 'c2', 'c3'])
+    expect(labo['gf-tva'].classer.filter((x) => /Quel taux/.test(x.titre))).toHaveLength(1)
     expect(labo['gf-tva'].qcm.find((x) => x.id === 'q28')).toBeUndefined()
   })
 

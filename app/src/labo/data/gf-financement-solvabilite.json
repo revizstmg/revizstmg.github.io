@@ -780,6 +780,141 @@
         "180 000 € : tu as seulement retiré les dividendes de l’investissement.",
         "80 000 € est l’autofinancement : il reste à le retirer de l’investissement."
       ]
+    },
+    {
+      "id": "q33",
+      "question": "Capitaux propres 150 000 €, total du bilan 600 000 €. Quelle est l'autonomie financière ?",
+      "choix": [
+        "25 %",
+        "4 %",
+        "75 %",
+        "40 %"
+      ],
+      "bonne": 0,
+      "indice": "Capitaux propres ÷ total du bilan.",
+      "explication": "150 000 ÷ 600 000 = 0,25, soit 25 %.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "q34",
+      "question": "Une entreprise rembourse 50 000 € de dettes à court terme avec sa banque. Actif circulant 200 000 €, dettes à court terme 100 000 € au départ. Que devient la liquidité générale ?",
+      "choix": [
+        "Elle passe de 2 à 3",
+        "Elle passe de 2 à 1,5",
+        "Elle passe de 2 à 4",
+        "Elle reste à 2"
+      ],
+      "bonne": 0,
+      "indice": "Les deux montants baissent de 50 000 €.",
+      "explication": "Avant : 200 ÷ 100 = 2. Après : 150 ÷ 50 = 3.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Une start-up sans garanties ni bénéfices cherche 500 000 €. Quel financement est le plus réaliste ?",
+      "choix": [
+        "Un emprunt bancaire classique",
+        "L'autofinancement",
+        "Un découvert permanent",
+        "L'entrée d'investisseurs au capital"
+      ],
+      "bonne": 3,
+      "indice": "Qui accepte de prendre ce risque ?",
+      "explication": "Pas de CAF à autofinancer, pas de garanties pour la banque : des investisseurs partagent le risque contre une part du capital.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Un matériel coûte 24 000 € à l'achat ou 550 € par mois pendant 48 mois en crédit-bail, option finale de 1 000 €. Quel est le surcoût du crédit-bail ?",
+      "choix": [
+        "1 000 €",
+        "3 400 €",
+        "26 400 €",
+        "2 400 €"
+      ],
+      "bonne": 1,
+      "indice": "Calcule le total versé avec l'option.",
+      "explication": "550 × 48 = 26 400 € ; + 1 000 = 27 400 €. Surcoût : 3 400 €.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : dettes financières N 180 000 €, N+1 240 000 € ; CAF N 60 000 €, N+1 60 000 €. Quel commentaire est exact ?",
+      "choix": [
+        "La capacité de remboursement passe de 33 % à 25 % : elle se dégrade",
+        "La capacité de remboursement reste stable, car la CAF ne change pas",
+        "La capacité de remboursement passe de 3 à 4 ans : elle s'améliore",
+        "La capacité de remboursement passe de 3 à 4 ans : elle se dégrade"
+      ],
+      "bonne": 3,
+      "indice": "Dettes ÷ CAF, en années.",
+      "explication": "180 ÷ 60 = 3 ans ; 240 ÷ 60 = 4 ans. Il faut plus de temps pour rembourser : c'est une dégradation.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Une PME familiale rentable, peu endettée, veut garder tout le contrôle et investir 300 000 € dans un atelier. Quel financement conseiller en premier ?",
+      "choix": [
+        "Un découvert bancaire négocié",
+        "Une augmentation de capital ouverte à un tiers",
+        "Un emprunt à long terme",
+        "Un délai supplémentaire auprès des fournisseurs"
+      ],
+      "bonne": 2,
+      "indice": "Relis : contrôle, faible dette, bien durable.",
+      "explication": "Peu endettée, elle peut emprunter sans diluer le pouvoir de la famille, et le bien durable est financé à long terme.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Liquidité générale 0,7 ; solvabilité générale 1,9. Quel diagnostic ?",
+      "choix": [
+        "Une situation sans risque, car la moyenne des ratios dépasse 1",
+        "Du patrimoine, mais un risque de ne pas payer les prochaines échéances",
+        "Aucun patrimoine, mais de quoi payer les prochaines échéances",
+        "Une faillite certaine, car un des deux ratios est inférieur à 1"
+      ],
+      "bonne": 1,
+      "indice": "L'un concerne le court terme, l'autre l'ensemble.",
+      "explication": "L'actif total couvre largement les dettes, mais l'actif circulant ne couvre pas les dettes à court terme.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "« Le crédit-bail coûte plus cher, il ne faut jamais l'utiliser. » Quelle nuance apporter ?",
+      "choix": [
+        "Il est toujours moins cher que l'achat au bout de quelques années",
+        "Il évite un apport et préserve la trésorerie et la capacité d'emprunt",
+        "Il augmente les capitaux propres de l'entreprise dès la signature",
+        "Il est gratuit quand le matériel est rendu avant la fin du contrat"
+      ],
+      "bonne": 1,
+      "indice": "Pense à ce que l'entreprise n'a pas à débourser au départ.",
+      "explication": "Son coût total est plus élevé, mais une jeune entreprise sans apport peut s'équiper tout de suite.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "L'autonomie financière d'une entreprise passe de 42 % à 28 % en un an. Quelle explication est cohérente ?",
+      "choix": [
+        "Elle a conservé la totalité de ses bénéfices",
+        "Elle a reçu un gros apport de ses associés",
+        "Elle a beaucoup emprunté pour investir",
+        "Elle a remboursé la plupart de ses emprunts"
+      ],
+      "bonne": 2,
+      "indice": "La part des capitaux propres dans le bilan a baissé.",
+      "explication": "Un nouvel emprunt augmente le total du bilan sans augmenter les capitaux propres : leur part recule.",
+      "section": 14,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1038,6 +1173,46 @@
       "explication": "Il augmente le risque : le levier amplifie les pertes comme les gains.",
       "section": 13,
       "niveau": 3
+    },
+    {
+      "id": "v33",
+      "texte": "Avec une CAF de 80 000 € et 30 000 € de dividendes, l'autofinancement est de 110 000 €.",
+      "vrai": false,
+      "explication": "On retire les dividendes : 80 000 − 30 000 = 50 000 €.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "v34",
+      "texte": "Deux entreprises qui ont la même dette peuvent avoir des capacités de remboursement très différentes.",
+      "vrai": true,
+      "explication": "Tout dépend de leur CAF : 200 000 € de dettes se remboursent en 2 ans avec 100 000 € de CAF, en 10 ans avec 20 000 €.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "v35",
+      "texte": "Une entreprise qui verse plus de dividendes que sa CAF s'autofinance davantage.",
+      "vrai": false,
+      "explication": "Son autofinancement devient négatif : elle puise dans ses ressources.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v36",
+      "texte": "Une entreprise dont la CAF est négative peut calculer une capacité de remboursement satisfaisante.",
+      "vrai": false,
+      "explication": "Sans CAF, elle ne dégage rien pour rembourser : le ratio n'a plus de sens et le signal est très défavorable.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "v37",
+      "texte": "Une dette de 150 000 € avec une CAF de 50 000 € représente 3 ans de remboursement.",
+      "vrai": true,
+      "explication": "150 000 ÷ 50 000 = 3 ans, sous le repère de 4 ans.",
+      "section": 14,
+      "niveau": 2
     }
   ],
   "classer": [
@@ -1458,6 +1633,122 @@
       "explication": "La liquidité se juge à court terme ; la solvabilité à long terme ; l’autonomie et la capacité de remboursement complètent le diagnostic.",
       "section": 14,
       "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Qu'est-ce que l'opération améliore ou dégrade ?",
+      "consigne": "Regarde l'effet sur l'autonomie financière (capitaux propres ÷ total du bilan).",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "L'autonomie s'améliore"
+        },
+        {
+          "id": "c2",
+          "libelle": "L'autonomie se dégrade"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'entreprise contracte un gros emprunt",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Les associés apportent de l'argent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Les dividendes versés dépassent le bénéfice de l'année",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un emprunt est remboursé avec la trésorerie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Le bénéfice est conservé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Une perte réduit les capitaux propres",
+          "categorie": "c2"
+        }
+      ],
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quel financement pour ce projet ?",
+      "consigne": "Associe chaque projet au financement le plus adapté.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Emprunt à long terme"
+        },
+        {
+          "id": "c2",
+          "libelle": "Apport de nouveaux associés"
+        },
+        {
+          "id": "c3",
+          "libelle": "Crédit-bail"
+        },
+        {
+          "id": "c4",
+          "libelle": "Découvert de courte durée"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Renforcer des capitaux propres trop faibles",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Lancer une innovation risquée sans garanties",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Attendre dix jours un gros règlement client",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "S'équiper sans aucun apport",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Équiper une flotte de voitures renouvelée tous les 4 ans",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Financer une chaîne de production avec une bonne CAF",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Passer un creux de fin de mois",
+          "categorie": "c4"
+        },
+        {
+          "id": "e8",
+          "texte": "Acheter un entrepôt en gardant le contrôle",
+          "categorie": "c1"
+        }
+      ],
+      "section": 13,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1702,6 +1993,189 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le dossier bancaire de Pluméris",
+      "contexte": "La société fictive Pluméris présente (en k€) : immobilisations 450, actif circulant 350 ; capitaux propres 320, emprunts 280, dettes à court terme 200 ; CAF 80. Elle demande 100 k€ de plus à sa banque.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est son autonomie financière ?",
+          "choix": [
+            "40 %",
+            "60 %",
+            "35 %",
+            "53 %"
+          ],
+          "bonne": 0,
+          "explication": "320 ÷ 800 = 0,40, soit 40 %.",
+          "section": 14
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est sa liquidité générale ?",
+          "choix": [
+            "4",
+            "0,57",
+            "1,67",
+            "1,75"
+          ],
+          "bonne": 3,
+          "explication": "350 ÷ 200 = 1,75.",
+          "section": 14
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est sa capacité de remboursement avant le nouveau prêt ?",
+          "choix": [
+            "3,5 ans",
+            "2,5 ans",
+            "6 ans",
+            "4 ans"
+          ],
+          "bonne": 0,
+          "explication": "280 ÷ 80 = 3,5 ans.",
+          "section": 14
+        },
+        {
+          "id": "s4",
+          "question": "Et après le nouveau prêt, à CAF égale ?",
+          "choix": [
+            "2,25 ans : la situation s'améliore",
+            "4,75 ans : en dessous du repère de 4 ans",
+            "3,5 ans : rien ne change",
+            "4,75 ans : au-delà du repère de 4 ans"
+          ],
+          "bonne": 3,
+          "explication": "(280 + 100) ÷ 80 = 4,75 ans. La banque voudra des garanties ou une hausse de CAF.",
+          "section": 14
+        }
+      ],
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : financer l'atelier de Lunavel",
+      "contexte": "Document : la société fictive Lunavel investit 400 000 €. CAF 140 000 €, dividendes 40 000 €. Dettes financières actuelles 120 000 €. Elle peut emprunter le reste à 5 % par an ou accueillir un associé qui détiendrait 35 % du capital.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel montant peut-elle autofinancer cette année ?",
+          "choix": [
+            "180 000 €",
+            "40 000 €",
+            "100 000 €",
+            "140 000 €"
+          ],
+          "bonne": 2,
+          "explication": "140 000 − 40 000 = 100 000 €.",
+          "section": 13
+        },
+        {
+          "id": "s2",
+          "question": "Quel montant reste à trouver ?",
+          "choix": [
+            "280 000 €",
+            "260 000 €",
+            "300 000 €",
+            "400 000 €"
+          ],
+          "bonne": 2,
+          "explication": "400 000 − 100 000 = 300 000 €.",
+          "section": 13
+        },
+        {
+          "id": "s3",
+          "question": "Si elle emprunte ce montant, quels sont les intérêts de la première année ?",
+          "choix": [
+            "20 000 €",
+            "1 500 €",
+            "5 000 €",
+            "15 000 €"
+          ],
+          "bonne": 3,
+          "explication": "300 000 × 5 % = 15 000 €.",
+          "section": 13
+        },
+        {
+          "id": "s4",
+          "question": "Que devient sa capacité de remboursement avec cet emprunt ?",
+          "choix": [
+            "4,2 ans",
+            "2,1 ans",
+            "0,9 an",
+            "3 ans"
+          ],
+          "bonne": 3,
+          "explication": "(120 000 + 300 000) ÷ 140 000 = 3 ans, sous le repère de 4 ans.",
+          "section": 13
+        },
+        {
+          "id": "s5",
+          "question": "Quel argument appuie l'emprunt plutôt que l'associé ?",
+          "choix": [
+            "L'emprunt augmente les capitaux propres de l'entreprise",
+            "Les dirigeants gardent le contrôle et la dette reste supportable",
+            "L'associé demanderait le remboursement du capital chaque mois",
+            "L'emprunt ne coûte rien et ne se rembourse jamais"
+          ],
+          "bonne": 1,
+          "explication": "35 % du capital donnerait un vrai pouvoir au nouvel associé, alors que la capacité de remboursement reste correcte.",
+          "section": 13
+        }
+      ],
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : deux entreprises, une seule banque",
+      "contexte": "Document : Arvenzo et Belcastre (fictives) demandent chacune 50 k€. Arvenzo : liquidité 1,4 ; autonomie 45 % ; remboursement 2 ans. Belcastre : liquidité 0,8 ; autonomie 18 % ; remboursement 6 ans.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Laquelle rassure le plus la banque ?",
+          "choix": [
+            "Aucune : les ratios sont identiques",
+            "Belcastre, sur les trois critères",
+            "Arvenzo, sur les trois critères",
+            "Arvenzo, mais seulement sur la liquidité"
+          ],
+          "bonne": 2,
+          "explication": "Arvenzo respecte les trois repères : plus de 1, plus de 30 %, moins de 4 ans.",
+          "section": 14
+        },
+        {
+          "id": "s2",
+          "question": "Que risque Belcastre à court terme ?",
+          "choix": [
+            "Rembourser trop vite ses emprunts",
+            "Payer moins d'intérêts que prévu",
+            "Avoir trop de capitaux propres",
+            "Ne pas pouvoir payer ses dettes à l'échéance"
+          ],
+          "bonne": 3,
+          "explication": "Liquidité de 0,8 : son actif circulant ne couvre que 80 % des dettes à court terme.",
+          "section": 14
+        },
+        {
+          "id": "s3",
+          "question": "Quelle action Belcastre devrait-elle engager d'abord ?",
+          "choix": [
+            "Renforcer ses capitaux propres",
+            "Verser davantage de dividendes",
+            "Financer ses machines par découvert",
+            "Allonger encore le délai de ses clients"
+          ],
+          "bonne": 0,
+          "explication": "Un apport des associés améliore à la fois l'autonomie et la liquidité.",
+          "section": 14
+        }
+      ],
+      "section": 14,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1736,6 +2210,77 @@
         }
       ],
       "niveau": 1
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Dettes financières : 90 000 €. CAF : 45 000 €. Calcule la capacité de remboursement, en années.",
+      "reponse": 2,
+      "indice": "Dettes financières ÷ CAF.",
+      "explication": "90 000 ÷ 45 000 = 2 ans.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "CAF : 125 000 €. Dividendes : 45 000 €. Calcule l'autofinancement, en euros.",
+      "reponse": 80000,
+      "unite": "€",
+      "indice": "Retire ce qui est versé aux associés.",
+      "explication": "125 000 − 45 000 = 80 000 €.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Actif circulant : 260 000 €. Dettes à court terme : 200 000 €. Calcule la liquidité générale (deux chiffres après la virgule si besoin).",
+      "reponse": 1.3,
+      "tolerance": 0.005,
+      "indice": "Actif circulant ÷ dettes à court terme.",
+      "explication": "260 000 ÷ 200 000 = 1,3 : supérieur à 1, c'est souhaitable.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une banque refuse de dépasser une capacité de remboursement de 4 ans. La CAF est de 35 000 € et les dettes actuelles de 90 000 €. Quel nouvel emprunt maximal, en euros ?",
+      "reponse": 50000,
+      "unite": "€",
+      "indice": "Calcule d'abord la dette maximale.",
+      "explication": "Dette maximale : 35 000 × 4 = 140 000 €. Reste : 140 000 − 90 000 = 50 000 €.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "s5",
+      "question": "Capitaux propres : 240 000 €. Autonomie financière : 40 %. Calcule le total du bilan, en euros.",
+      "reponse": 600000,
+      "unite": "€",
+      "indice": "Total = capitaux propres ÷ taux.",
+      "explication": "240 000 ÷ 0,40 = 600 000 €.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Document : machine de 150 000 €, financée par 20 % d'apport, 30 000 € de subvention, le reste par emprunt. Calcule le montant de l'emprunt, en euros.",
+      "reponse": 90000,
+      "unite": "€",
+      "indice": "Calcule l'apport, puis ce qui manque.",
+      "explication": "Apport : 30 000 €. 150 000 − 30 000 − 30 000 = 90 000 €.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Document (en k€) : immobilisations 700, actif circulant 300 ; capitaux propres 350, emprunts 400, dettes à court terme 250. Calcule la solvabilité générale (arrondie au centième).",
+      "reponse": 1.54,
+      "tolerance": 0.006,
+      "indice": "Total de l'actif ÷ total des dettes.",
+      "explication": "Actif : 1 000. Dettes : 650. 1 000 ÷ 650 = 1,538, soit 1,54.",
+      "section": 14,
+      "niveau": 4
     }
   ]
 }

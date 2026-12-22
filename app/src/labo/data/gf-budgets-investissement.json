@@ -774,6 +774,141 @@
         "60 000 € est le montant investi : il faut retirer les gains cumulés.",
         "Rien n’est encore entièrement récupéré après 2 ans : 40 000 € sur 60 000 €."
       ]
+    },
+    {
+      "id": "q33",
+      "question": "On prévoit de vendre 900 articles. Le stock initial est de 100 et le stock final voulu de 150. Combien faut-il en produire ?",
+      "choix": [
+        "900",
+        "850",
+        "1 150",
+        "950"
+      ],
+      "bonne": 3,
+      "indice": "Ventes + stock final − stock initial.",
+      "explication": "900 + 150 − 100 = 950 articles.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "q34",
+      "question": "Une vente de janvier de 12 000 € TTC est payée moitié comptant, moitié à 30 jours. Que lit-on au budget de trésorerie ?",
+      "choix": [
+        "6 000 € en janvier et 6 000 € en février",
+        "6 000 € en janvier et 5 000 € en février",
+        "12 000 € en janvier et rien en février",
+        "10 000 € en janvier et 2 000 € en février"
+      ],
+      "bonne": 0,
+      "indice": "On note l'argent quand il entre.",
+      "explication": "La trésorerie suit les encaissements TTC : la moitié en janvier, l'autre en février.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Quelle ligne ne figure jamais dans un budget de trésorerie ?",
+      "choix": [
+        "La dotation aux amortissements",
+        "Le paiement des salaires",
+        "Le remboursement d'un emprunt",
+        "L'encaissement d'une subvention"
+      ],
+      "bonne": 0,
+      "indice": "Laquelle ne fait pas bouger l'argent ?",
+      "explication": "La dotation est une charge calculée : aucun argent ne sort.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Ventes prévues : 1 000 unités à 20 €. Ventes réelles : 1 100 unités à 18 €. Quel est l'écart sur le chiffre d'affaires ?",
+      "choix": [
+        "−2 000 €, défavorable",
+        "+2 000 €, favorable",
+        "−200 €, défavorable",
+        "+200 €, favorable"
+      ],
+      "bonne": 2,
+      "indice": "Calcule les deux chiffres d'affaires.",
+      "explication": "Prévu 20 000 € ; réel 19 800 €. Les quantités ont monté, mais la baisse de prix a tout effacé.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : investissement 100 000 € ; gains nets : année 1 : 20 000 €, année 2 : 30 000 €, année 3 : 40 000 €, année 4 : 40 000 €. Quand l'investissement est-il récupéré ?",
+      "choix": [
+        "À la fin de la 2e année",
+        "À la fin de la 3e année",
+        "Au cours de la 5e année",
+        "Au cours de la 4e année"
+      ],
+      "bonne": 3,
+      "indice": "Additionne les gains année après année.",
+      "explication": "Cumul : 20, 50, 90, 130 k€. Les 100 k€ sont dépassés pendant la 4e année.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : charges de personnel, budget 80 000 €, réel 88 000 € ; ventes, budget 300 000 €, réel 345 000 €. Quel commentaire est le plus juste ?",
+      "choix": [
+        "Le dépassement de charges accompagne une hausse des ventes plus forte",
+        "Le dépassement de charges prouve à lui seul une mauvaise gestion",
+        "Les deux écarts sont défavorables, car le réel dépasse le prévu",
+        "Les deux écarts sont favorables, car le réel dépasse le prévu"
+      ],
+      "bonne": 0,
+      "indice": "Compare les deux hausses en pourcentage.",
+      "explication": "Charges +10 %, ventes +15 %. L'écart de charges est défavorable, mais il s'explique par l'activité.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Un budget de trésorerie prévoit −9 k€ en mars et +14 k€ en avril. Quelle décision est la mieux adaptée ?",
+      "choix": [
+        "Attendre le mois de mars avant de prévenir la banque",
+        "Contracter un emprunt sur dix ans pour couvrir le mois de mars",
+        "Négocier dès maintenant un découvert de courte durée",
+        "Vendre une machine indispensable à la production"
+      ],
+      "bonne": 2,
+      "indice": "Le manque dure un mois.",
+      "explication": "Le besoin est court et prévu : un découvert négocié à l'avance suffit. Un emprunt long serait disproportionné.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Deux projets se récupèrent en 3 ans. Le projet B crée quatre emplois et réduit de 40 % la consommation d'énergie. Que conclure ?",
+      "choix": [
+        "Le délai de récupération interdit de choisir entre eux",
+        "Le projet B est plus risqué, car il crée des emplois",
+        "À délai égal, les critères qualitatifs font pencher vers B",
+        "À délai égal, les deux projets sont forcément identiques"
+      ],
+      "bonne": 2,
+      "indice": "Que regarde-t-on quand le chiffre ne départage pas ?",
+      "explication": "L'emploi, l'environnement et l'image départagent deux projets au délai identique.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Le budget prévoit 1 200 unités à 9 € et 300 unités à 15 €. Quel chiffre d'affaires est prévu ?",
+      "choix": [
+        "15 300 €",
+        "36 000 €",
+        "13 500 €",
+        "10 800 €"
+      ],
+      "bonne": 0,
+      "indice": "Calcule produit par produit.",
+      "explication": "1 200 × 9 = 10 800 € ; 300 × 15 = 4 500 € ; total 15 300 €.",
+      "section": 12,
+      "niveau": 2
     }
   ],
   "vraiFaux": [
@@ -1024,6 +1159,38 @@
       "explication": "Délai = montant investi ÷ gain annuel.",
       "section": 14,
       "niveau": 1
+    },
+    {
+      "id": "v32",
+      "texte": "Un projet de 40 000 € qui rapporte 8 000 € par an est récupéré en 4 ans.",
+      "vrai": false,
+      "explication": "40 000 ÷ 8 000 = 5 ans.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "v33",
+      "texte": "Une entreprise peut prévoir un bénéfice et un solde de trésorerie négatif pour le même mois.",
+      "vrai": true,
+      "explication": "Les ventes à crédit comptent dans le résultat avant d'être encaissées.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "v34",
+      "texte": "Un écart nul sur le chiffre d'affaires signifie que tout s'est passé comme prévu.",
+      "vrai": false,
+      "explication": "Des quantités en hausse et des prix en baisse peuvent se compenser exactement.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v35",
+      "texte": "Deux investissements de même délai de récupération peuvent rapporter des sommes très différentes sur leur durée de vie.",
+      "vrai": true,
+      "explication": "Le délai ignore tout ce qui se passe après la récupération.",
+      "section": 14,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1412,6 +1579,117 @@
       "explication": "Le délai seul ne suffit pas : un projet stratégiquement décisif peut être préférable.",
       "section": 14,
       "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Dans quel mois passe l'argent ?",
+      "consigne": "Budget de trésorerie : place chaque opération dans le mois où l'argent bouge.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "En janvier"
+        },
+        {
+          "id": "c2",
+          "libelle": "En février"
+        },
+        {
+          "id": "c3",
+          "libelle": "Jamais"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La dotation aux amortissements",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Les salaires de janvier versés le 31",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La dépréciation d'un stock",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Une facture de janvier à payer le 28 février",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Une vente de janvier encaissée à 30 jours",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Un achat de janvier payé comptant",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Une vente de décembre encaissée à 30 jours",
+          "categorie": "c1"
+        }
+      ],
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quelle action corrective ?",
+      "consigne": "Associe chaque écart à la réponse la plus adaptée.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Agir sur la demande"
+        },
+        {
+          "id": "c2",
+          "libelle": "Agir sur les prix d'achat"
+        },
+        {
+          "id": "c3",
+          "libelle": "Agir sur l'organisation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les visites en magasin reculent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Les heures de travail par produit dépassent le prévu",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Un fournisseur a augmenté ses tarifs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Les quantités vendues chutent, les prix tiennent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Le coût des matières dépasse le budget, les quantités sont conformes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Les déchets de matière sont plus élevés que prévu",
+          "categorie": "c3"
+        }
+      ],
+      "section": 13,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1720,6 +1998,189 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Le premier trimestre de Tisanéa",
+      "contexte": "La boutique fictive Tisanéa commence l'année avec 4 000 €. Encaissements : janvier 9 000 €, février 7 000 €, mars 15 000 €. Décaissements : janvier 10 500 €, février 11 000 €, mars 10 000 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la trésorerie fin janvier ?",
+          "choix": [
+            "4 000 €",
+            "5 500 €",
+            "−1 500 €",
+            "2 500 €"
+          ],
+          "bonne": 3,
+          "explication": "4 000 + 9 000 − 10 500 = 2 500 €.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Et fin février ?",
+          "choix": [
+            "2 500 €",
+            "−4 000 €",
+            "−1 500 €",
+            "1 500 €"
+          ],
+          "bonne": 2,
+          "explication": "2 500 + 7 000 − 11 000 = −1 500 €.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Et fin mars ?",
+          "choix": [
+            "3 500 €",
+            "5 000 €",
+            "6 500 €",
+            "−1 500 €"
+          ],
+          "bonne": 0,
+          "explication": "−1 500 + 15 000 − 10 000 = 3 500 €.",
+          "section": 12
+        },
+        {
+          "id": "s4",
+          "question": "Quelle mesure éviterait le découvert de février ?",
+          "choix": [
+            "Reporter 2 000 € de paiements de février à mars",
+            "Reporter 2 000 € d'encaissements de février à mars",
+            "Augmenter les stocks de tisane en février",
+            "Avancer 2 000 € de paiements de mars à février"
+          ],
+          "bonne": 0,
+          "explication": "Avec 2 000 € payés plus tard, février finit à +500 € et mars reste positif.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : les écarts de Novaliste",
+      "contexte": "Document : la société fictive Novaliste avait prévu 5 000 unités à 24 € et des charges de 98 000 €. Réel : 5 400 unités à 22,50 € et 104 000 € de charges.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le chiffre d'affaires réel ?",
+          "choix": [
+            "120 000 €",
+            "129 600 €",
+            "112 500 €",
+            "121 500 €"
+          ],
+          "bonne": 3,
+          "explication": "5 400 × 22,50 = 121 500 €.",
+          "section": 13
+        },
+        {
+          "id": "s2",
+          "question": "Quel est l'écart sur le chiffre d'affaires ?",
+          "choix": [
+            "+9 600 €, favorable",
+            "−8 100 €, défavorable",
+            "+1 500 €, favorable",
+            "−1 500 €, défavorable"
+          ],
+          "bonne": 2,
+          "explication": "121 500 − 120 000 = +1 500 €.",
+          "section": 13
+        },
+        {
+          "id": "s3",
+          "question": "Quel est l'écart sur le résultat ?",
+          "choix": [
+            "−6 000 €, défavorable",
+            "+7 500 €, favorable",
+            "+1 500 €, favorable",
+            "−4 500 €, défavorable"
+          ],
+          "bonne": 3,
+          "explication": "Prévu : 22 000 €. Réel : 17 500 €. Écart : −4 500 €.",
+          "section": 13
+        },
+        {
+          "id": "s4",
+          "question": "Quelle analyse est la plus complète ?",
+          "choix": [
+            "La baisse de prix a fait fuir les clients et baisser le chiffre d'affaires",
+            "La baisse de prix a attiré des clients, mais les charges ont augmenté davantage",
+            "Tout va bien, puisque le chiffre d'affaires dépasse la prévision",
+            "Le résultat baisse uniquement parce que les quantités ont diminué"
+          ],
+          "bonne": 1,
+          "explication": "+8 % de quantités et −6,25 % de prix donnent un CA presque stable, face à 6 000 € de charges en plus.",
+          "section": 13
+        }
+      ],
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : deux machines pour Papélia",
+      "contexte": "Document : la papeterie fictive Papélia hésite. Machine X : 72 000 €, gains nets 24 000 € par an pendant 5 ans. Machine Y : 90 000 €, gains nets 25 000 € par an pendant 8 ans, 30 % d'énergie en moins.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le délai de récupération de X ?",
+          "choix": [
+            "2 ans",
+            "3 ans",
+            "3,6 ans",
+            "5 ans"
+          ],
+          "bonne": 1,
+          "explication": "72 000 ÷ 24 000 = 3 ans.",
+          "section": 14
+        },
+        {
+          "id": "s2",
+          "question": "Quel est celui de Y ?",
+          "choix": [
+            "3,6 ans",
+            "3 ans",
+            "4,5 ans",
+            "8 ans"
+          ],
+          "bonne": 0,
+          "explication": "90 000 ÷ 25 000 = 3,6 ans.",
+          "section": 14
+        },
+        {
+          "id": "s3",
+          "question": "Quel gain total net du coût chaque machine apporte-t-elle sur sa durée ?",
+          "choix": [
+            "X : 48 000 € ; Y : 35 000 €",
+            "X : 24 000 € ; Y : 25 000 €",
+            "X : 120 000 € ; Y : 200 000 €",
+            "X : 48 000 € ; Y : 110 000 €"
+          ],
+          "bonne": 3,
+          "explication": "X : 5 × 24 − 72 = 48 k€. Y : 8 × 25 − 90 = 110 k€.",
+          "section": 14
+        },
+        {
+          "id": "s4",
+          "question": "Quelle recommandation est la mieux argumentée ?",
+          "choix": [
+            "X : elle rapporte davantage sur l'ensemble de sa durée de vie",
+            "Y : elle est récupérée plus vite que X et coûte moins cher",
+            "X : les critères qualitatifs sont tous en sa faveur",
+            "Y : un peu plus longue à récupérer, mais plus rentable et plus sobre"
+          ],
+          "bonne": 3,
+          "explication": "Le délai seul favorise X de peu. La durée, le gain total et l'énergie favorisent Y, si l'entreprise peut attendre.",
+          "section": 14
+        }
+      ],
+      "section": 14,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1754,6 +2215,86 @@
         }
       ],
       "niveau": 1
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Un four coûte 24 000 € et rapporte 8 000 € nets par an. Calcule le délai de récupération, en années.",
+      "reponse": 3,
+      "indice": "Investissement ÷ gain annuel.",
+      "explication": "24 000 ÷ 8 000 = 3 ans.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Charges prévues : 32 000 €. Charges réelles : 34 500 €. Calcule l'écart (réel − prévu), en euros.",
+      "reponse": 2500,
+      "unite": "€",
+      "indice": "Réel moins prévu.",
+      "explication": "34 500 − 32 000 = 2 500 € : défavorable, car il s'agit de charges.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Trésorerie de départ : 6 000 €. Encaissements du mois : 21 000 €. Décaissements : 24 500 €. Calcule la trésorerie de fin de mois, en euros.",
+      "reponse": 2500,
+      "unite": "€",
+      "indice": "Départ + entrées − sorties.",
+      "explication": "6 000 + 21 000 − 24 500 = 2 500 €.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Chaque table demande 4 kg de bois. On produira 250 tables. Stock initial 200 kg, stock final voulu 300 kg. Combien de kg faut-il acheter ?",
+      "reponse": 1100,
+      "unite": "kg",
+      "indice": "Besoin + stock final − stock initial.",
+      "explication": "250 × 4 = 1 000 kg ; 1 000 + 300 − 200 = 1 100 kg.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "s5",
+      "question": "Document : ventes TTC de mars 48 000 €, avril 60 000 €. Les clients paient 40 % comptant et 60 % à 30 jours. Calcule les encaissements d'avril, en euros.",
+      "reponse": 52800,
+      "unite": "€",
+      "indice": "Une part vient d'avril, l'autre de mars.",
+      "explication": "60 000 × 40 % = 24 000 € ; 48 000 × 60 % = 28 800 € ; total 52 800 €.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "s6",
+      "question": "Document : prévu 2 500 unités à 12 € ; réel 2 300 unités à 13 €. Calcule l'écart sur le chiffre d'affaires (réel − prévu), en euros, avec son signe.",
+      "reponse": -100,
+      "unite": "€",
+      "indice": "Calcule chaque chiffre d'affaires.",
+      "explication": "Prévu 30 000 € ; réel 29 900 € ; écart −100 €. Le prix a presque compensé la baisse des quantités.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Un camion de 63 000 € permet d'économiser 26 000 € de transport par an et coûte 5 000 € d'entretien par an. Calcule le délai de récupération, en années.",
+      "reponse": 3,
+      "indice": "Calcule d'abord le gain net annuel.",
+      "explication": "Gain net : 21 000 € ; 63 000 ÷ 21 000 = 3 ans.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Trésorerie de départ 3 500 €. Mai : entrées 18 000 €, sorties 24 000 €. Juin : entrées 27 000 €, sorties 21 500 €. Calcule la trésorerie à la fin de juin, en euros.",
+      "reponse": 3000,
+      "unite": "€",
+      "indice": "Passe par la fin de mai.",
+      "explication": "Fin mai : −2 500 €. Fin juin : −2 500 + 27 000 − 21 500 = 3 000 €.",
+      "section": 12,
+      "niveau": 4
     }
   ]
 }

@@ -10,7 +10,7 @@ const items = (d) => [...(d.flashcards || []), ...(d.qcm || []), ...(d.vraiFaux 
 describe('relecture gf 2 : champs retours et niveau', () => {
   it.each(IDS)('%s : niveau valide partout, au moins 10 QCM avec retours alignés sur les choix', (id) => {
     const d = labos[id]
-    for (const x of items(d)) expect([1, 2, 3], `${id} ${x.id} : niveau`).toContain(x.niveau)
+    for (const x of items(d)) expect([1, 2, 3, 4], `${id} ${x.id} : niveau`).toContain(x.niveau)
     const avec = d.qcm.filter((q) => q.retours)
     expect(avec.length, id).toBeGreaterThanOrEqual(10)
     for (const q of avec) {
@@ -21,8 +21,8 @@ describe('relecture gf 2 : champs retours et niveau', () => {
       })
     }
   })
-  it.each(IDS)('%s : les trois niveaux sont représentés parmi les QCM', (id) => {
-    expect(new Set(labos[id].qcm.map((q) => q.niveau)).size, id).toBe(3)
+  it.each(IDS)('%s : les quatre niveaux sont représentés parmi les QCM', (id) => {
+    expect(new Set(labos[id].qcm.map((q) => q.niveau)).size, id).toBe(4)
   })
 })
 

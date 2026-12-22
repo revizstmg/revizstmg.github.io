@@ -800,6 +800,126 @@
       "notion": "Vérification du seuil",
       "section": 16,
       "niveau": 2
+    },
+    {
+      "id": "q35",
+      "question": "CA 500 000 €, charges variables 300 000 €, charges fixes 150 000 €. Quel est le seuil de rentabilité ?",
+      "choix": [
+        "375 000 €",
+        "250 000 €",
+        "200 000 €",
+        "450 000 €"
+      ],
+      "bonne": 0,
+      "indice": "Calcule le taux de MCV.",
+      "explication": "MCV : 200 000 €, soit 40 %. Seuil : 150 000 ÷ 0,40 = 375 000 €.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q36",
+      "question": "Un stand a un seuil de 600 glaces. Son loyer baisse de 20 % et c'est sa seule charge fixe. Quel est le nouveau seuil, à marge égale ?",
+      "choix": [
+        "600 glaces",
+        "580 glaces",
+        "480 glaces",
+        "720 glaces"
+      ],
+      "bonne": 2,
+      "indice": "Le seuil est proportionnel aux charges fixes.",
+      "explication": "600 × 0,80 = 480 glaces.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Le prix de vente d'un article passe de 20 € à 18 €, le coût variable reste à 12 €. De combien la MCV unitaire baisse-t-elle, en pourcentage ?",
+      "choix": [
+        "2 %",
+        "25 %",
+        "10 %",
+        "33 %"
+      ],
+      "bonne": 1,
+      "indice": "Compare les deux marges.",
+      "explication": "La MCV passe de 8 € à 6 € : −2 ÷ 8 = −25 %. Une baisse de prix de 10 % enlève un quart de la marge.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q38",
+      "question": "Un commerçant achète 30 € HT et veut un taux de marque de 40 %. Quel prix de vente HT fixe-t-il ?",
+      "choix": [
+        "75 €",
+        "48 €",
+        "50 €",
+        "42 €"
+      ],
+      "bonne": 2,
+      "indice": "La marge représente 40 % du prix de vente, donc le coût en représente 60 %.",
+      "explication": "30 ÷ 0,60 = 50 €. Avec 42 €, c'est le taux de marge qui serait de 40 %.",
+      "section": 17,
+      "niveau": 3
+    },
+    {
+      "id": "q39",
+      "question": "Document : CA 360 000 € régulier sur l'année, taux de MCV 45 %, charges fixes 121 500 €. À quelle date le point mort est-il atteint (année de 360 jours, début en janvier) ?",
+      "choix": [
+        "À la fin de juin",
+        "À la mi-mai",
+        "À la fin de novembre",
+        "À la fin de septembre"
+      ],
+      "bonne": 3,
+      "indice": "Seuil, puis jours, puis mois de 30 jours.",
+      "explication": "Seuil : 121 500 ÷ 0,45 = 270 000 €. 270 000 ÷ 360 000 × 360 = 270 jours, soit 9 mois.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Une entreprise a un CA de 210 000 € et un seuil de 200 000 €. Que doit-elle retenir ?",
+      "choix": [
+        "Elle est bénéficiaire, mais une faible baisse des ventes la ferait passer en perte",
+        "Elle est bénéficiaire et peut perdre un quart de ses ventes sans risque",
+        "Elle gagne exactement 10 000 €, soit la différence entre CA et seuil",
+        "Elle est en perte, car son CA dépasse à peine le seuil de rentabilité"
+      ],
+      "bonne": 0,
+      "indice": "Regarde l'écart entre le CA et le seuil.",
+      "explication": "L'écart n'est que de 10 000 €, moins de 5 % du CA. Le bénéfice est cet écart multiplié par le taux de MCV.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Un food-truck envisage une hausse de prix de 8 € à 9 €. Coût variable 3 €, charges fixes 4 200 €. De combien le seuil baisse-t-il ?",
+      "choix": [
+        "840 burgers",
+        "100 burgers",
+        "700 burgers",
+        "140 burgers"
+      ],
+      "bonne": 3,
+      "indice": "Calcule les deux seuils.",
+      "explication": "Avant : 4 200 ÷ 5 = 840. Après : 4 200 ÷ 6 = 700. Baisse : 140 burgers.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "« Mon produit a une marge de 5 €, donc je suis forcément rentable. » Que répondre ?",
+      "choix": [
+        "C'est faux : une marge de 5 € est toujours insuffisante",
+        "Tout dépend du nombre de ventes et des charges fixes à couvrir",
+        "C'est exact : une marge positive garantit toujours un bénéfice",
+        "C'est exact, à condition que le prix comprenne la TVA"
+      ],
+      "bonne": 1,
+      "indice": "La marge sert d'abord à payer quoi ?",
+      "explication": "Avec 4 000 € de charges fixes, il faut 800 ventes à 5 € de marge avant le premier euro de bénéfice.",
+      "section": 1,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1058,6 +1178,38 @@
       "explication": "La marge est un montant ; les deux taux sont des pourcentages calculés sur des bases différentes.",
       "section": 17,
       "niveau": 1
+    },
+    {
+      "id": "v34",
+      "texte": "Avec 9 000 € de charges fixes et une MCV unitaire de 15 €, il faut 600 ventes pour atteindre le seuil.",
+      "vrai": true,
+      "explication": "9 000 ÷ 15 = 600.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "v35",
+      "texte": "Si les ventes augmentent de 10 %, le seuil de rentabilité augmente de 10 %.",
+      "vrai": false,
+      "explication": "Le seuil dépend des charges fixes et du taux de marge, pas du niveau des ventes.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v36",
+      "texte": "Deux entreprises qui ont le même chiffre d'affaires ont le même seuil de rentabilité.",
+      "vrai": false,
+      "explication": "Le seuil dépend de la structure des coûts : charges fixes et taux de MCV.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v37",
+      "texte": "Si le chiffre d'affaires réel est plus élevé que prévu, le point mort arrive plus tard dans l'année.",
+      "vrai": false,
+      "explication": "Le seuil est atteint plus vite quand on vend davantage chaque jour : la date avance.",
+      "section": 5,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1386,6 +1538,132 @@
       "explication": "Sous le seuil on perd, au seuil le résultat est nul, au-dessus on gagne.",
       "section": 5,
       "niveau": 3
+    },
+    {
+      "id": "c5",
+      "titre": "Quel effet sur le seuil de rentabilité ?",
+      "consigne": "Range chaque décision selon son effet sur le seuil (le reste ne change pas).",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Le seuil baisse"
+        },
+        {
+          "id": "c2",
+          "libelle": "Le seuil augmente"
+        },
+        {
+          "id": "c3",
+          "libelle": "Le seuil ne change pas"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Subir une hausse du prix de la farine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Vendre 100 unités de plus",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Augmenter le prix de vente",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Encaisser les clients plus vite",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Accorder une remise à tous les clients",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Négocier un loyer plus bas",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Trouver une matière première moins chère",
+          "categorie": "c1"
+        },
+        {
+          "id": "e8",
+          "texte": "Embaucher un salarié permanent",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Fixe, variable ou mixte ?",
+      "consigne": "Attention, certaines charges ont une partie fixe et une partie variable.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Charge fixe"
+        },
+        {
+          "id": "c2",
+          "libelle": "Charge variable"
+        },
+        {
+          "id": "c3",
+          "libelle": "Charge mixte"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'emballage de chaque produit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "L'assurance annuelle",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La commission de 5 % sur chaque vente",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le loyer du local",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Un abonnement électrique plus la consommation",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Le salaire fixe du gérant",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Un salaire fixe plus une prime par vente",
+          "categorie": "c3"
+        },
+        {
+          "id": "e8",
+          "texte": "Le tissu utilisé",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1672,6 +1950,202 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le concert de l'association Vibralto",
+      "contexte": "L'association fictive Vibralto organise un concert. Place : 18 €. Coût variable par spectateur (boisson, billet) : 3 €. Charges fixes : salle 2 000 €, artistes 3 400 €, publicité 600 €. La salle contient 500 places.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le montant des charges fixes ?",
+          "choix": [
+            "6 000 €",
+            "5 400 €",
+            "6 003 €",
+            "2 600 €"
+          ],
+          "bonne": 0,
+          "explication": "2 000 + 3 400 + 600 = 6 000 €.",
+          "section": 16
+        },
+        {
+          "id": "s2",
+          "question": "Combien de places faut-il vendre pour ne rien perdre ?",
+          "choix": [
+            "500",
+            "600",
+            "334",
+            "400"
+          ],
+          "bonne": 3,
+          "explication": "6 000 ÷ (18 − 3) = 400 places.",
+          "section": 16
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le bénéfice si la salle est pleine ?",
+          "choix": [
+            "9 000 €",
+            "7 500 €",
+            "1 500 €",
+            "1 800 €"
+          ],
+          "bonne": 2,
+          "explication": "500 × 15 = 7 500 € ; 7 500 − 6 000 = 1 500 €.",
+          "section": 16
+        },
+        {
+          "id": "s4",
+          "question": "Une salle à 1 000 € de plus contient 700 places. Quel est le nouveau seuil ?",
+          "choix": [
+            "400 places",
+            "389 places",
+            "500 places",
+            "467 places"
+          ],
+          "bonne": 3,
+          "explication": "7 000 ÷ 15 = 466,7 : il faut 467 places.",
+          "section": 16
+        }
+      ],
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la rentabilité de Marbella Glaces",
+      "contexte": "Document : le glacier fictif Marbella Glaces réalise 240 000 € de CA, dont 60 % en été. Charges variables : 96 000 €. Charges fixes : 108 000 €. Le gérant envisage un local plus grand : +24 000 € de charges fixes, +25 % de CA.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le taux de MCV ?",
+          "choix": [
+            "15 %",
+            "40 %",
+            "45 %",
+            "60 %"
+          ],
+          "bonne": 3,
+          "explication": "240 − 96 = 144 k€ ; 144 ÷ 240 = 60 %.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le résultat actuel ?",
+          "choix": [
+            "144 000 €",
+            "48 000 €",
+            "132 000 €",
+            "36 000 €"
+          ],
+          "bonne": 3,
+          "explication": "144 000 − 108 000 = 36 000 €.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Quel serait le résultat avec le nouveau local ?",
+          "choix": [
+            "36 000 €",
+            "12 000 €",
+            "48 000 €",
+            "60 000 €"
+          ],
+          "bonne": 2,
+          "explication": "CA 300 000 € ; MCV 180 000 € ; charges fixes 132 000 € ; résultat 48 000 €.",
+          "section": 2
+        },
+        {
+          "id": "s4",
+          "question": "Que devient le seuil de rentabilité ?",
+          "choix": [
+            "Il passe de 108 000 € à 132 000 €",
+            "Il reste à 180 000 €",
+            "Il passe de 180 000 € à 220 000 €",
+            "Il passe de 220 000 € à 180 000 €"
+          ],
+          "bonne": 2,
+          "explication": "108 000 ÷ 0,60 = 180 000 € ; 132 000 ÷ 0,60 = 220 000 €. Le projet rapporte plus, mais il est plus risqué.",
+          "section": 2
+        },
+        {
+          "id": "s5",
+          "question": "Pourquoi le point mort calculé sur une activité régulière est-il trompeur ici ?",
+          "choix": [
+            "Le CA est inférieur à 1 million d'euros",
+            "Les charges fixes changent chaque jour",
+            "Le taux de MCV est supérieur à 50 %",
+            "Les ventes se concentrent sur l'été"
+          ],
+          "bonne": 3,
+          "explication": "La formule suppose des ventes identiques chaque jour, ce qui est faux pour un glacier.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : fixer le prix d'une lampe",
+      "contexte": "Document : la boutique fictive Clarévia achète une lampe 48 € HT. Elle veut un taux de marque de 36 %. Un concurrent vend une lampe proche 84 € TTC (TVA 20 %).",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel prix de vente HT donne ce taux de marque ?",
+          "choix": [
+            "65,28 €",
+            "84 €",
+            "75 €",
+            "133,33 €"
+          ],
+          "bonne": 2,
+          "explication": "Le coût représente 64 % du prix : 48 ÷ 0,64 = 75 €.",
+          "section": 17
+        },
+        {
+          "id": "s2",
+          "question": "Quel est alors le prix TTC ?",
+          "choix": [
+            "84 €",
+            "62,50 €",
+            "95 €",
+            "90 €"
+          ],
+          "bonne": 3,
+          "explication": "75 × 1,20 = 90 €.",
+          "section": 17
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le prix HT du concurrent ?",
+          "choix": [
+            "100,80 €",
+            "64 €",
+            "67,20 €",
+            "70 €"
+          ],
+          "bonne": 3,
+          "explication": "84 ÷ 1,20 = 70 €.",
+          "section": 17
+        },
+        {
+          "id": "s4",
+          "question": "Si Clarévia s'aligne sur ce prix, quel est son taux de marque ?",
+          "choix": [
+            "31,4 % environ",
+            "45,8 % environ",
+            "36 %",
+            "22 % environ"
+          ],
+          "bonne": 0,
+          "explication": "Marge : 70 − 48 = 22 € ; 22 ÷ 70 = 31,4 %.",
+          "section": 17
+        }
+      ],
+      "section": 17,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1744,6 +2218,85 @@
         }
       ],
       "niveau": 1
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Un cahier est vendu 5 € et son coût variable est de 3 €. Calcule la marge sur coût variable unitaire, en euros.",
+      "reponse": 2,
+      "unite": "€",
+      "indice": "Prix moins coût variable.",
+      "explication": "5 − 3 = 2 €.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Prix 25 €, coût variable 10 €, charges fixes 4 500 €. Calcule le seuil de rentabilité en quantité.",
+      "reponse": 300,
+      "indice": "Charges fixes ÷ MCV unitaire.",
+      "explication": "4 500 ÷ 15 = 300 unités.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Charges fixes 84 000 €, taux de MCV 35 %. Calcule le seuil de rentabilité en chiffre d'affaires, en euros.",
+      "reponse": 240000,
+      "unite": "€",
+      "indice": "Charges fixes ÷ taux de MCV.",
+      "explication": "84 000 ÷ 0,35 = 240 000 €.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Coût d'achat 60 € HT, prix de vente 90 € HT. Calcule le taux de marge, en %.",
+      "reponse": 50,
+      "unite": "%",
+      "indice": "La marge se compare au coût d'achat.",
+      "explication": "Marge 30 € ; 30 ÷ 60 = 50 %.",
+      "section": 17,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Prix 40 €, coût variable 24 €, charges fixes 9 600 €. Combien d'unités faut-il vendre pour gagner 3 200 € ?",
+      "reponse": 800,
+      "indice": "Ajoute le bénéfice voulu aux charges fixes.",
+      "explication": "(9 600 + 3 200) ÷ 16 = 800 unités.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Document : CA 640 000 € ; achats consommés 320 000 € et autres charges variables 64 000 € ; charges fixes 192 000 €. Calcule le seuil de rentabilité, en euros.",
+      "reponse": 480000,
+      "unite": "€",
+      "indice": "Additionne toutes les charges variables d'abord.",
+      "explication": "MCV : 640 − 384 = 256 k€, soit 40 %. Seuil : 192 000 ÷ 0,40 = 480 000 €.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Avec les données suivantes, calcule le résultat, en euros : 1 500 unités vendues 32 €, coût variable unitaire 20 €, charges fixes 14 500 €.",
+      "reponse": 3500,
+      "unite": "€",
+      "indice": "MCV totale moins charges fixes.",
+      "explication": "1 500 × 12 = 18 000 € ; 18 000 − 14 500 = 3 500 €.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Une créatrice vend ses bijoux 28 €, coût variable 13 €, charges fixes 1 950 € par mois. Elle veut se verser 1 500 € de plus grâce au bénéfice. Combien de bijoux par mois doit-elle vendre ?",
+      "reponse": 230,
+      "indice": "Le bénéfice voulu s'ajoute aux charges fixes.",
+      "explication": "(1 950 + 1 500) ÷ 15 = 230 bijoux.",
+      "section": 7,
+      "niveau": 4
     }
   ]
 }

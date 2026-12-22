@@ -198,7 +198,7 @@ Jouée seulement dans la séance mélangée (§12) ; ne se déclare pas dans `mo
 
 ### 3.6 ter `niveau` (sur tous les exercices sauf les flashcards)
 
-`1` Facile (reconnaître une notion), `2` Moyen (appliquer, calculer), `3` Difficile (cas, pièges), `4` Bac (écrit comme à l'examen). Sans `niveau` : vrai/faux 1 ; QCM, saisie, classer et + ou − 2 ; cas 3. Objectif : une centaine d'exercices par Labo, sans doublon, hors flashcards.
+`1` Facile (reconnaître une notion), `2` Moyen (appliquer, calculer), `3` Difficile (cas, pièges), `4` Bac (écrit comme à l'examen). Sans `niveau` : vrai/faux 1 ; QCM, saisie, classer et + ou − 2 ; cas 3. Objectif : une centaine d'exercices par Labo, sans doublon, hors flashcards. Pour en ajouter vite : `node scripts/labo-ajouter.mjs <id> <fichier.txt>` (format en tête du script), puis inscrire le Labo terminé dans `tests/labo-cent.test.js`.
 
 ### 3.7 `analyse` (commentaire final du calcul guidé, facultatif)
 

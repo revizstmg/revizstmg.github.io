@@ -787,6 +787,141 @@
       "notion": "Cycle d’achat",
       "section": 20,
       "niveau": 1
+    },
+    {
+      "id": "q33",
+      "question": "Une facture porte sur 25 articles à 16 € HT, avec 5 % de remise. Quel est le net commercial ?",
+      "choix": [
+        "400 €",
+        "420 €",
+        "380 €",
+        "395 €"
+      ],
+      "bonne": 2,
+      "indice": "Calcule d'abord le brut.",
+      "explication": "Brut : 25 × 16 = 400 €. Remise : 20 €. Net commercial : 380 €.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q34",
+      "question": "Une facture prévoit deux remises successives de 10 % puis 5 % sur un brut de 1 000 € HT. Quel est le net commercial ?",
+      "choix": [
+        "845 €",
+        "855 €",
+        "900 €",
+        "850 €"
+      ],
+      "bonne": 1,
+      "indice": "La seconde remise porte sur le montant déjà réduit.",
+      "explication": "1 000 − 10 % = 900 € ; 900 − 5 % = 855 €. On n'additionne pas les deux taux.",
+      "section": 22,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un client règle 1 058,40 € au lieu de 1 080 € grâce à un paiement rapide. Que mesure cet écart, TVA comprise ?",
+      "choix": [
+        "L'effet de l'escompte sur le net à payer",
+        "Le montant de la TVA déductible",
+        "Le coût du transport de la marchandise",
+        "L'effet de la remise sur le net à payer"
+      ],
+      "bonne": 0,
+      "indice": "Quelle réduction dépend de la date de paiement ?",
+      "explication": "Un escompte récompense un paiement rapide. 1 080 × 2 % = 21,60 €, soit 1 058,40 € à payer.",
+      "section": 22,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Le salaire brut augmente de 100 €. Cotisations salariales 22 %, patronales 42 %. De combien le coût pour l'employeur augmente-t-il ?",
+      "choix": [
+        "122 €",
+        "100 €",
+        "78 €",
+        "142 €"
+      ],
+      "bonne": 3,
+      "indice": "Ajoute les cotisations patronales au brut.",
+      "explication": "100 + 42 = 142 €, alors que le salarié ne reçoit que 78 € nets de plus.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : 40 chaises à 35 € HT, remise 10 %, port facturé 40 € HT, TVA 20 %, pas d'escompte. Quel est le net à payer TTC ?",
+      "choix": [
+        "1 728 €",
+        "1 300 €",
+        "1 560 €",
+        "1 512 €"
+      ],
+      "bonne": 2,
+      "indice": "Le port s'ajoute après la remise, avant la TVA.",
+      "explication": "Brut 1 400 € ; net commercial 1 260 € ; avec le port 1 300 € HT ; TVA 260 € ; total 1 560 €.",
+      "section": 22,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : relevé bancaire du 18 juin, « virement reçu : 2 400 €, facture n° 87 ». La vente avait été enregistrée en mai. Quelle conséquence sur le résultat de juin ?",
+      "choix": [
+        "Aucune : la vente est déjà enregistrée",
+        "Une hausse de 2 000 €",
+        "Une baisse de 400 €",
+        "Une hausse de 2 400 €"
+      ],
+      "bonne": 0,
+      "indice": "Le produit naît à la vente, pas au paiement.",
+      "explication": "Le règlement transforme une créance en argent : débit 512, crédit 411. Aucun compte de produit n'est touché.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Un salarié trouve « injuste » que son employeur dise payer 3 550 € alors qu'il reçoit 1 950 € nets pour 2 500 € bruts. Quelle explication est exacte ?",
+      "choix": [
+        "L'écart correspond à l'impôt sur les bénéfices de l'entreprise",
+        "L'écart finance la protection sociale par les deux types de cotisations",
+        "L'écart sera versé au salarié à la fin de son contrat",
+        "L'écart est une marge conservée par l'employeur chaque mois"
+      ],
+      "bonne": 1,
+      "indice": "Additionne cotisations salariales et patronales.",
+      "explication": "Cotisations salariales : 550 € ; patronales : 1 050 €. Elles financent la santé, la retraite, le chômage.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Un acheteur hésite : payer 5 000 € dans 45 jours, ou tout de suite avec 2 % d'escompte. Sa trésorerie est confortable. Quel choix est le mieux justifié ?",
+      "choix": [
+        "Payer dans 45 jours : l'escompte ferait baisser la qualité livrée",
+        "Payer dans 45 jours : un escompte se rembourse au vendeur ensuite",
+        "Payer tout de suite : l'escompte double la durée de la garantie",
+        "Payer tout de suite : il économise 100 € sans se mettre en difficulté"
+      ],
+      "bonne": 3,
+      "indice": "Compare le gain et l'état de la trésorerie.",
+      "explication": "5 000 × 2 % = 100 € de gain. Avec une trésorerie confortable, le paiement comptant est intéressant.",
+      "section": 20,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Un client fidèle a acheté pour 80 000 € HT dans l'année. Le contrat prévoit une ristourne de 2 % au-delà de 50 000 € HT, sur la seule partie qui dépasse. Quel est son montant ?",
+      "choix": [
+        "1 600 €",
+        "1 000 €",
+        "2 600 €",
+        "600 €"
+      ],
+      "bonne": 3,
+      "indice": "Calcule d'abord la partie qui dépasse 50 000 €.",
+      "explication": "80 000 − 50 000 = 30 000 € ; 30 000 × 2 % = 600 €.",
+      "section": 10,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1037,6 +1172,46 @@
       "explication": "Sans pièce, pas d’écriture.",
       "section": 10,
       "niveau": 1
+    },
+    {
+      "id": "v32",
+      "texte": "Un salarié payé 2 000 € bruts reçoit 2 000 € sur son compte.",
+      "vrai": false,
+      "explication": "Il reçoit le net : le brut moins les cotisations salariales (et l'impôt prélevé à la source s'il en paie).",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "v33",
+      "texte": "Une remise de 10 % puis une TVA de 20 % sur 100 € HT donnent 108 € à payer.",
+      "vrai": true,
+      "explication": "100 − 10 = 90 € ; 90 × 1,20 = 108 €.",
+      "section": 22,
+      "niveau": 2
+    },
+    {
+      "id": "v34",
+      "texte": "Une ristourne apparaît toujours sur la facture de chaque commande.",
+      "vrai": false,
+      "explication": "Elle est calculée en fin de période sur l'ensemble des achats, souvent sur un avoir.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v35",
+      "texte": "Augmenter les cotisations patronales sans changer le brut laisse le salaire net inchangé.",
+      "vrai": true,
+      "explication": "Le net dépend du brut et des cotisations salariales. Seul le coût pour l'employeur monte.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "v36",
+      "texte": "Accorder 10 % de remise ou 10 % d'escompte a le même effet dans les comptes du vendeur.",
+      "vrai": false,
+      "explication": "La remise réduit la vente enregistrée ; l'escompte est inscrit à part, en charge financière.",
+      "section": 22,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1298,6 +1473,122 @@
       "explication": "Le salarié perçoit le net ; l’employeur dépense le brut et les cotisations patronales.",
       "section": 12,
       "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Dans quel ordre calcule-t-on ?",
+      "consigne": "Range chaque élément à son étape du calcul de la facture.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avant le net commercial"
+        },
+        {
+          "id": "c2",
+          "libelle": "Entre net commercial et net financier"
+        },
+        {
+          "id": "c3",
+          "libelle": "Après le net financier"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Rabais pour un défaut",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "TVA à 20 %",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Escompte de 2 %",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Réduction pour paiement sous 8 jours",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Net à payer TTC",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Quantité × prix unitaire",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Remise de 5 %",
+          "categorie": "c1"
+        }
+      ],
+      "section": 22,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Qui doit de l'argent à qui ?",
+      "consigne": "Après chaque opération, dis si l'entreprise a une créance, une dette ou ni l'une ni l'autre.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "L'entreprise a une créance"
+        },
+        {
+          "id": "c2",
+          "libelle": "L'entreprise a une dette"
+        },
+        {
+          "id": "c3",
+          "libelle": "Ni dette ni créance"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Elle n'a pas encore versé les salaires du mois",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Elle reçoit des marchandises à payer plus tard",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Elle facture une prestation à crédit",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Elle livre un client qui paiera à 30 jours",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Elle paie sa facture le jour de l'achat",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Elle doit les cotisations du mois à l'URSSAF",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "Elle vend au comptant en espèces",
+          "categorie": "c3"
+        }
+      ],
+      "section": 11,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1556,6 +1847,237 @@
         }
       ],
       "niveau": 2
+    },
+    {
+      "id": "k5",
+      "titre": "Deux offres pour le même achat",
+      "contexte": "L'entreprise fictive Velmaro veut 200 cahiers. Fournisseur A : 2 € HT l'un, remise 10 %, port gratuit. Fournisseur B : 1,85 € HT l'un, sans remise, port 20 € HT. TVA 20 % dans les deux cas.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le coût HT chez A ?",
+          "choix": [
+            "360 €",
+            "400 €",
+            "380 €",
+            "432 €"
+          ],
+          "bonne": 0,
+          "explication": "200 × 2 = 400 € ; remise 40 € ; 360 €.",
+          "section": 20
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le coût HT chez B ?",
+          "choix": [
+            "444 €",
+            "370 €",
+            "390 €",
+            "350 €"
+          ],
+          "bonne": 2,
+          "explication": "200 × 1,85 = 370 € ; plus 20 € de port : 390 €.",
+          "section": 20
+        },
+        {
+          "id": "s3",
+          "question": "Quel est l'écart TTC entre les deux offres ?",
+          "choix": [
+            "10 € en faveur de B",
+            "36 € en faveur de B",
+            "30 € en faveur de A",
+            "36 € en faveur de A"
+          ],
+          "bonne": 3,
+          "explication": "(390 − 360) × 1,20 = 36 €.",
+          "section": 20
+        },
+        {
+          "id": "s4",
+          "question": "Quel autre critère pourrait changer la décision ?",
+          "choix": [
+            "Le taux de TVA, identique partout",
+            "Le numéro de la facture",
+            "La couleur du logo du fournisseur",
+            "Les délais de livraison et de paiement"
+          ],
+          "bonne": 3,
+          "explication": "Le prix ne suffit pas : délais, qualité et fiabilité comptent aussi.",
+          "section": 20
+        }
+      ],
+      "section": 20,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la facture de Lamorine",
+      "contexte": "Document : la société fictive Lamorine vend à un hôtel 50 paires de draps à 48 € HT la paire. Remise 10 % pour quantité ; escompte 2 % si paiement sous 10 jours ; TVA 20 %. L'hôtel paie le 6e jour par virement.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le net commercial ?",
+          "choix": [
+            "2 160 €",
+            "2 112 €",
+            "2 400 €",
+            "2 116,80 €"
+          ],
+          "bonne": 0,
+          "explication": "50 × 48 = 2 400 € ; remise 240 € ; net commercial 2 160 €.",
+          "section": 22
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le montant de l'escompte ?",
+          "choix": [
+            "48 €",
+            "21,60 €",
+            "51,84 €",
+            "43,20 €"
+          ],
+          "bonne": 3,
+          "explication": "2 160 × 2 % = 43,20 €.",
+          "section": 22
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le net à payer TTC ?",
+          "choix": [
+            "2 592 €",
+            "2 116,80 €",
+            "2 540,16 €",
+            "2 822,40 €"
+          ],
+          "bonne": 2,
+          "explication": "Net financier 2 116,80 € ; TVA 423,36 € ; total 2 540,16 €.",
+          "section": 22
+        },
+        {
+          "id": "s4",
+          "question": "Dans les comptes de Lamorine, que représente l'escompte ?",
+          "choix": [
+            "Une dette envers l'hôtel",
+            "Une diminution des ventes",
+            "Une charge financière",
+            "Un produit financier"
+          ],
+          "bonne": 2,
+          "explication": "Le vendeur accorde l'escompte : c'est une charge financière pour lui, un produit financier pour l'acheteur.",
+          "section": 22
+        }
+      ],
+      "section": 22,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : embaucher chez Brumelle",
+      "contexte": "Document : la société fictive Brumelle embauche une vendeuse à 1 850 € bruts sur 12 mois. Cotisations salariales 22 %, patronales 42 %. Elle attend de cette embauche 55 000 € de ventes supplémentaires, avec une marge de 60 % sur ces ventes.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le coût annuel de l'embauche ?",
+          "choix": [
+            "2 627 €",
+            "22 200 €",
+            "31 524 €",
+            "27 084 €"
+          ],
+          "bonne": 2,
+          "explication": "1 850 × 1,42 = 2 627 € par mois, soit 31 524 € par an.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Quelle marge supplémentaire est attendue ?",
+          "choix": [
+            "22 000 €",
+            "31 524 €",
+            "33 000 €",
+            "55 000 €"
+          ],
+          "bonne": 2,
+          "explication": "55 000 × 60 % = 33 000 €.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le gain annuel attendu de l'embauche ?",
+          "choix": [
+            "23 476 €",
+            "−1 476 €",
+            "1 476 €",
+            "10 800 €"
+          ],
+          "bonne": 2,
+          "explication": "33 000 − 31 524 = 1 476 €.",
+          "section": 12
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la plus prudente ?",
+          "choix": [
+            "L'embauche est rentable de peu : si les ventes déçoivent, elle coûte",
+            "L'embauche ne change rien, car le salaire est une dette",
+            "L'embauche est toujours rentable, car le net est inférieur au brut",
+            "L'embauche rapporte 55 000 € de bénéfice par an"
+          ],
+          "bonne": 0,
+          "explication": "Le gain est mince : une baisse de quelques milliers d'euros de ventes suffit à l'effacer.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : un avoir pour Tilderac",
+      "contexte": "Document : la société fictive Tilderac a acheté 1 200 € HT de peinture (TVA 20 %, payable à 30 jours). Deux pots sont abîmés : le fournisseur envoie un avoir de 100 € HT, soit 120 € TTC.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment s'appelle la réduction accordée ?",
+          "choix": [
+            "Un rabais",
+            "Une remise de fidélité",
+            "Un escompte",
+            "Une ristourne"
+          ],
+          "bonne": 0,
+          "explication": "Elle compense un défaut de qualité : c'est un rabais.",
+          "section": 20
+        },
+        {
+          "id": "s2",
+          "question": "Combien Tilderac paie-t-elle finalement ?",
+          "choix": [
+            "1 340 €",
+            "1 320 €",
+            "1 440 €",
+            "1 100 €"
+          ],
+          "bonne": 1,
+          "explication": "1 440 − 120 = 1 320 € TTC.",
+          "section": 20
+        },
+        {
+          "id": "s3",
+          "question": "Quelle TVA peut-elle déduire au total ?",
+          "choix": [
+            "200 €",
+            "264 €",
+            "220 €",
+            "240 €"
+          ],
+          "bonne": 2,
+          "explication": "La base est ramenée à 1 100 € HT : 1 100 × 20 % = 220 €.",
+          "section": 20
+        }
+      ],
+      "section": 20,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1626,6 +2148,79 @@
           "note": "C’est ce que reçoit le salarié, pas le coût pour l’employeur."
         }
       ]
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Une facture porte sur 12 lampes à 25 € HT. Calcule le prix brut HT, en euros.",
+      "reponse": 300,
+      "unite": "€",
+      "indice": "Quantité × prix unitaire.",
+      "explication": "12 × 25 = 300 €.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Le brut est de 2 400 € HT, la remise de 15 %. Calcule le net commercial, en euros.",
+      "reponse": 2040,
+      "unite": "€",
+      "indice": "Retire 15 % du brut.",
+      "explication": "Remise : 360 €. Net commercial : 2 400 − 360 = 2 040 €.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Le net commercial est de 1 500 € HT et l'escompte de 2 %. Calcule le net financier, en euros.",
+      "reponse": 1470,
+      "unite": "€",
+      "indice": "L'escompte se calcule sur le net commercial.",
+      "explication": "1 500 × 2 % = 30 € ; 1 500 − 30 = 1 470 €.",
+      "section": 22,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Salaire brut : 1 900 €. Cotisations salariales : 22 %. Calcule le salaire net avant impôt, en euros.",
+      "reponse": 1482,
+      "unite": "€",
+      "indice": "Retire 22 % du brut.",
+      "explication": "1 900 × 0,22 = 418 € ; 1 900 − 418 = 1 482 €.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Le coût total d'un salarié pour l'employeur est de 3 124 €. Les cotisations patronales valent 42 % du brut. Calcule le salaire brut, en euros.",
+      "reponse": 2200,
+      "unite": "€",
+      "indice": "Coût total = brut × 1,42.",
+      "explication": "3 124 ÷ 1,42 = 2 200 €.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Document : 80 cartons à 15 € HT, remise 5 %, escompte 1 %, TVA 20 %. Calcule le net à payer TTC, en euros (deux décimales).",
+      "reponse": 1354.32,
+      "unite": "€",
+      "tolerance": 0.01,
+      "indice": "Enchaîne : brut, remise, escompte, TVA.",
+      "explication": "Brut 1 200 ; net commercial 1 140 ; escompte 11,40 ; net financier 1 128,60 ; TVA 225,72 ; TTC 1 354,32 €.",
+      "section": 22,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Une équipe compte 3 salariés à 1 800 € bruts et 1 responsable à 2 600 € bruts. Cotisations patronales : 42 %. Calcule le coût mensuel total pour l'employeur, en euros.",
+      "reponse": 11360,
+      "unite": "€",
+      "indice": "Additionne les bruts avant d'appliquer 42 %.",
+      "explication": "Bruts : 5 400 + 2 600 = 8 000 €. Coût : 8 000 × 1,42 = 11 360 €.",
+      "section": 12,
+      "niveau": 4
     }
   ]
 }

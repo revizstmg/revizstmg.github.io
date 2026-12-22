@@ -746,6 +746,141 @@
         "La valeur nette n'intervient pas dans le calcul de la trésorerie nette.",
         "Il y a bien une erreur : le sens de la soustraction."
       ]
+    },
+    {
+      "id": "q33",
+      "question": "Ressources stables 275 k€, emplois stables 240 k€, BFR 20 k€. Quelle est la trésorerie nette ?",
+      "choix": [
+        "35 k€",
+        "55 k€",
+        "−15 k€",
+        "15 k€"
+      ],
+      "bonne": 3,
+      "indice": "Calcule d'abord le FRNG.",
+      "explication": "FRNG = 275 − 240 = 35 k€. Trésorerie nette = 35 − 20 = 15 k€.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "q34",
+      "question": "Une entreprise obtient de ses fournisseurs 30 jours de plus pour payer 40 k€ d'achats. Que devient sa trésorerie nette, le reste ne changeant pas ?",
+      "choix": [
+        "Elle ne change pas",
+        "Elle se dégrade de 40 k€",
+        "Elle s'améliore de 30 k€",
+        "Elle s'améliore de 40 k€"
+      ],
+      "bonne": 3,
+      "indice": "Les dettes d'exploitation augmentent de 40 k€.",
+      "explication": "Le BFR baisse de 40 k€. Comme la trésorerie nette = FRNG − BFR, elle augmente de 40 k€.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Une boulangerie encaisse ses clients tout de suite et paie ses fournisseurs à 30 jours. Son BFR est de −8 k€. Que signifie ce signe ?",
+      "choix": [
+        "L'exploitation dégage de la trésorerie au lieu d'en demander",
+        "La boulangerie doit emprunter 8 k€ à long terme",
+        "L'exploitation perd 8 k€ chaque mois",
+        "Les stocks ont une valeur négative dans le bilan"
+      ],
+      "bonne": 0,
+      "indice": "Compare ce qu'elle encaisse et ce qu'elle doit encore payer.",
+      "explication": "Un BFR négatif est une ressource : les fournisseurs financent l'activité.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Une entreprise achète une machine de 50 k€ avec l'argent de sa banque, sans emprunt. Quel est l'effet immédiat ?",
+      "choix": [
+        "Le FRNG baisse de 50 k€, la trésorerie aussi",
+        "Le FRNG augmente de 50 k€, la trésorerie aussi",
+        "Le BFR baisse de 50 k€, la trésorerie augmente",
+        "Le BFR augmente de 50 k€, le FRNG aussi"
+      ],
+      "bonne": 0,
+      "indice": "La machine est un emploi stable.",
+      "explication": "Les emplois stables augmentent de 50 k€ sans ressource stable nouvelle : FRNG et trésorerie nette baissent d'autant.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document (en k€) : N : FRNG 90, BFR 60. N+1 : FRNG 95, BFR 110. Quel diagnostic est exact ?",
+      "choix": [
+        "La trésorerie passe de −30 à +15, grâce à la hausse du FRNG",
+        "La trésorerie passe de +30 à −15, car le FRNG s'est effondré",
+        "La trésorerie passe de +30 à −15, car le BFR a presque doublé",
+        "La trésorerie reste stable, car FRNG et BFR ont augmenté"
+      ],
+      "bonne": 2,
+      "indice": "Calcule les deux trésoreries, puis cherche ce qui a le plus changé.",
+      "explication": "N : 90 − 60 = 30. N+1 : 95 − 110 = −15. Le FRNG a légèrement monté : la cause est le BFR.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Une PME a une trésorerie nette de −20 k€ à cause de clients qui paient à 75 jours. Quelle solution traite la cause ?",
+      "choix": [
+        "Emprunter à court terme pour couvrir le découvert",
+        "Augmenter les stocks pour vendre davantage",
+        "Payer les fournisseurs plus tôt pour les fidéliser",
+        "Relancer les clients et réduire le délai accordé"
+      ],
+      "bonne": 3,
+      "indice": "Le découvert est l'effet, pas la cause.",
+      "explication": "Le BFR est gonflé par les créances. Le découvert soulage, mais ne règle rien.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document (en k€) : capitaux propres 180, amortissements 60, emprunts à long terme 110, découvert 25, fournisseurs 70. Quel est le total des ressources stables ?",
+      "choix": [
+        "375 k€",
+        "445 k€",
+        "350 k€",
+        "290 k€"
+      ],
+      "bonne": 2,
+      "indice": "Le découvert et les fournisseurs n'en font pas partie.",
+      "explication": "180 + 60 + 110 = 350 k€. On n'oublie pas les amortissements.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "« Nous avons fait 80 k€ de bénéfice, nous pouvons donc distribuer 80 k€ demain. » Quelle réponse convient ?",
+      "choix": [
+        "Oui : le bénéfice est égal à la trésorerie nette du bilan",
+        "Oui : le bénéfice se trouve toujours sur le compte bancaire",
+        "Pas forcément : le bénéfice peut être bloqué en stocks et en créances",
+        "Non : un bénéfice doit être reversé en totalité à l'État"
+      ],
+      "bonne": 2,
+      "indice": "Résultat et trésorerie sont deux choses différentes.",
+      "explication": "Une vente à crédit crée du bénéfice sans argent disponible. Il faut regarder la trésorerie nette.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document (en k€) : trésorerie active 18, découvert 42, BFR 74. Quel est le FRNG ?",
+      "choix": [
+        "−24 k€",
+        "134 k€",
+        "50 k€",
+        "98 k€"
+      ],
+      "bonne": 2,
+      "indice": "Calcule d'abord la trésorerie nette par le bas du bilan.",
+      "explication": "Trésorerie nette : 18 − 42 = −24 k€. FRNG = BFR + trésorerie nette = 74 − 24 = 50 k€.",
+      "section": 16,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1004,6 +1139,38 @@
       "explication": "Le haut concerne le long terme ; le bas, le court terme.",
       "section": 3,
       "niveau": 1
+    },
+    {
+      "id": "v33",
+      "texte": "Avec 30 k€ de stocks, 50 k€ de créances et 45 k€ de dettes fournisseurs, le BFR est de 125 k€.",
+      "vrai": false,
+      "explication": "30 + 50 − 45 = 35 k€ : les dettes se retirent.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "v34",
+      "texte": "Vendre à perte un vieux stock peut améliorer la trésorerie.",
+      "vrai": true,
+      "explication": "Le résultat baisse, mais l'argent rentre et le stock diminue : le BFR recule.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v35",
+      "texte": "Deux entreprises ayant la même trésorerie nette ont le même équilibre financier.",
+      "vrai": false,
+      "explication": "L'une peut avoir un FRNG de 100 et un BFR de 90, l'autre 15 et 5 : les situations et les risques diffèrent.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v36",
+      "texte": "Pour améliorer sa trésorerie, une entreprise doit toujours augmenter son FRNG.",
+      "vrai": false,
+      "explication": "Elle peut aussi réduire son BFR : relancer les clients, alléger les stocks, négocier avec les fournisseurs.",
+      "section": 4,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1427,6 +1594,122 @@
       "explication": "Le BFR baisse quand on encaisse plus vite, stocke moins ou paie plus tard.",
       "section": 5,
       "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "FRNG, BFR : qu'est-ce qui bouge ?",
+      "consigne": "Pour chaque opération, dis quel indicateur change en premier.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Le FRNG augmente"
+        },
+        {
+          "id": "c2",
+          "libelle": "Le FRNG baisse"
+        },
+        {
+          "id": "c3",
+          "libelle": "Le BFR augmente"
+        },
+        {
+          "id": "c4",
+          "libelle": "Le BFR baisse"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un stock mieux géré",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Des clients qui paient plus tard",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Un apport d'argent des associés",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un nouvel emprunt sur 7 ans",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Des fournisseurs payés plus tard",
+          "categorie": "c4"
+        },
+        {
+          "id": "e6",
+          "texte": "Le remboursement anticipé d'un emprunt long",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "L'achat d'un entrepôt payé avec la trésorerie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e8",
+          "texte": "Un stock de sécurité plus gros",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quelle cause pour ce découvert ?",
+      "consigne": "Toutes ces entreprises ont une trésorerie négative. Trouve la cause principale.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Un FRNG trop faible"
+        },
+        {
+          "id": "c2",
+          "libelle": "Un BFR trop élevé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Des pertes qui ont rongé les capitaux propres",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Des ventes qui ont doublé en six mois",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une usine neuve payée avec le découvert",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Des clients qui paient à 90 jours",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un camion acheté sans aucun emprunt",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Des stocks de saison invendus",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1685,6 +1968,189 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Du bilan au verdict chez Mirelune",
+      "contexte": "Bilan fonctionnel de la société fictive Mirelune (en k€). Immobilisations brutes 500. Stocks 80, créances 120, banque 5. Capitaux propres 300, amortissements 90, emprunts 130. Fournisseurs 110, découvert 75.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le FRNG ?",
+          "choix": [
+            "20 k€",
+            "110 k€",
+            "95 k€",
+            "−70 k€"
+          ],
+          "bonne": 0,
+          "explication": "Ressources stables : 300 + 90 + 130 = 520. FRNG : 520 − 500 = 20 k€.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le BFR ?",
+          "choix": [
+            "90 k€",
+            "200 k€",
+            "310 k€",
+            "15 k€"
+          ],
+          "bonne": 0,
+          "explication": "80 + 120 − 110 = 90 k€.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est la trésorerie nette ?",
+          "choix": [
+            "70 k€",
+            "110 k€",
+            "−70 k€",
+            "−75 k€"
+          ],
+          "bonne": 2,
+          "explication": "20 − 90 = −70 k€. Vérification : 5 − 75 = −70 k€.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Quel est le verdict ?",
+          "choix": [
+            "L'entreprise n'a aucun besoin de financement",
+            "Le FRNG est positif, mais bien trop faible face au BFR",
+            "L'équilibre est bon, car le FRNG est positif",
+            "Le FRNG est négatif et le BFR est nul"
+          ],
+          "bonne": 1,
+          "explication": "Un FRNG positif ne suffit pas : il doit couvrir le BFR.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la croissance de Cyclova",
+      "contexte": "Document : la société fictive Cyclova assemble des vélos. En k€, N puis N+1 : ventes 800 puis 1 200 ; FRNG 100 puis 105 ; stocks 70 puis 130 ; créances 90 puis 160 ; dettes fournisseurs 85 puis 120.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le BFR de N, puis de N+1 ?",
+          "choix": [
+            "105 puis 150",
+            "75 puis 170",
+            "160 puis 290",
+            "245 puis 410"
+          ],
+          "bonne": 1,
+          "explication": "N : 70 + 90 − 85 = 75. N+1 : 130 + 160 − 120 = 170.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la trésorerie nette de N+1 ?",
+          "choix": [
+            "−170 k€",
+            "65 k€",
+            "−65 k€",
+            "25 k€"
+          ],
+          "bonne": 2,
+          "explication": "105 − 170 = −65 k€ (elle était de +25 k€ en N).",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "De combien les ventes ont-elles augmenté ?",
+          "choix": [
+            "33 %",
+            "40 %",
+            "50 %",
+            "150 %"
+          ],
+          "bonne": 2,
+          "explication": "(1 200 − 800) ÷ 800 = 50 %.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Quelle phrase résume le mieux la situation ?",
+          "choix": [
+            "Les fournisseurs sont payés trop tôt, ce qui réduit le FRNG",
+            "Les ventes ont augmenté, donc la trésorerie a augmenté aussi",
+            "Le BFR a augmenté plus vite que les ventes, sans FRNG pour le financer",
+            "L'entreprise est en faillite, car sa trésorerie est négative"
+          ],
+          "bonne": 2,
+          "explication": "Le BFR a plus que doublé (+127 %) quand les ventes montaient de 50 %. Le FRNG n'a presque pas bougé.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : trois solutions pour Boréval",
+      "contexte": "Document : la société fictive Boréval a un FRNG de 60 k€ et un BFR de 95 k€. Trois propositions : A) réduire le stock de 25 k€ ; B) emprunter 40 k€ sur 5 ans ; C) accorder un délai plus long aux clients, soit +20 k€ de créances.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la trésorerie nette actuelle ?",
+          "choix": [
+            "−35 k€",
+            "155 k€",
+            "35 k€",
+            "−95 k€"
+          ],
+          "bonne": 0,
+          "explication": "60 − 95 = −35 k€.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Que devient-elle avec la seule proposition A ?",
+          "choix": [
+            "−60 k€",
+            "25 k€",
+            "−10 k€",
+            "10 k€"
+          ],
+          "bonne": 2,
+          "explication": "BFR : 70. Trésorerie nette : 60 − 70 = −10 k€.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Que devient-elle avec A et B ensemble ?",
+          "choix": [
+            "65 k€",
+            "−10 k€",
+            "5 k€",
+            "30 k€"
+          ],
+          "bonne": 3,
+          "explication": "FRNG : 100. BFR : 70. Trésorerie nette : 30 k€.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Pourquoi écarter la proposition C ?",
+          "choix": [
+            "Elle oblige à acheter une machine neuve",
+            "Elle réduit le FRNG et supprime l'emprunt",
+            "Elle fait baisser immédiatement le résultat",
+            "Elle augmente le BFR et creuse le découvert"
+          ],
+          "bonne": 3,
+          "explication": "Avec C seule : 60 − 115 = −55 k€.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1801,6 +2267,78 @@
         }
       ],
       "niveau": 1
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Ressources stables : 200 k€. Emplois stables : 170 k€. Calcule le FRNG, en k€.",
+      "reponse": 30,
+      "unite": "k€",
+      "indice": "Ressources stables moins emplois stables.",
+      "explication": "200 − 170 = 30 k€.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Stocks 45 k€, créances clients 60 k€, dettes fournisseurs 38 k€, dettes fiscales 12 k€. Calcule le BFR, en k€.",
+      "reponse": 55,
+      "unite": "k€",
+      "indice": "Retire toutes les dettes d'exploitation.",
+      "explication": "45 + 60 − 38 − 12 = 55 k€.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "FRNG de 72 k€ et BFR de 90 k€. Calcule la trésorerie nette, en k€ (attention au signe).",
+      "reponse": -18,
+      "unite": "k€",
+      "indice": "FRNG moins BFR.",
+      "explication": "72 − 90 = −18 k€ : le FRNG ne couvre pas le BFR.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "La trésorerie nette est de 12 k€ et le BFR de 48 k€. Calcule le FRNG, en k€.",
+      "reponse": 60,
+      "unite": "k€",
+      "indice": "Trésorerie nette = FRNG − BFR.",
+      "explication": "FRNG = 12 + 48 = 60 k€.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s5",
+      "question": "FRNG de 85 k€. On veut une trésorerie nette d'au moins 25 k€. Quel est le BFR maximal, en k€ ?",
+      "reponse": 60,
+      "unite": "k€",
+      "indice": "Retourne la formule.",
+      "explication": "85 − BFR = 25, donc BFR = 60 k€.",
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Document (en k€) : immobilisations brutes 640 ; capitaux propres 380 ; amortissements 120 ; emprunts 210 ; stocks 75 ; clients 115 ; fournisseurs 98 ; dettes fiscales 32. Calcule la trésorerie nette, en k€.",
+      "reponse": 10,
+      "unite": "k€",
+      "indice": "FRNG, puis BFR, puis la différence.",
+      "explication": "FRNG : 710 − 640 = 70. BFR : 190 − 130 = 60. Trésorerie nette : 10 k€.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Les ventes annuelles TTC sont de 720 000 € (année de 360 jours). Le délai client passe de 60 à 45 jours. De combien les créances diminuent-elles, en euros ?",
+      "reponse": 30000,
+      "unite": "€",
+      "indice": "Calcule les ventes d'une journée.",
+      "explication": "720 000 ÷ 360 = 2 000 € par jour ; 15 jours de moins : 30 000 €.",
+      "section": 5,
+      "niveau": 4
     }
   ]
 }
