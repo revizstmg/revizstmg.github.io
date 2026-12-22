@@ -245,7 +245,7 @@ function ChapitreCours() {
             ⚡ <TextePublic text="Jouer maintenant" />
           </button>
         )}
-        {(() => { if (tab !== 'exos') return null; const labo = laboDuChapitre(tid, chapter.idx) || laboAuto(tid, chapter.idx); const ep = labo?.auto ? epreuveDuChapitre(tid, chapter.idx) : null; return labo ? <><CarteLabo labo={labo} />{ep && <CarteEpreuve labo={ep} />}</> : null })()}
+        {(() => { if (tab !== 'exos') return null; const labo = laboDuChapitre(tid, chapter.idx) || laboAuto(tid, chapter.idx); const e = epreuveDuChapitre(tid, chapter.idx), ep = labo && e?.id !== labo.id ? e : null; return labo ? <><CarteLabo labo={labo} />{ep && <CarteEpreuve labo={ep} />}</> : null })()}
         {(() => {
           const deck = gratuit ? null : games.find((g) => g.type === 'flashcard')
           if (!deck) return null

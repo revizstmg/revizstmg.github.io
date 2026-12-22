@@ -4,7 +4,8 @@ import { listeExos } from '../src/labo/exercices.js'
 
 // Les Labos complets : une centaine d'exercices (hors flashcards), les quatre niveaux, rien en double.
 // Ajouter ici chaque Labo terminé.
-const COMPLETS = ['gf-compta-regles', 'gf-tva', 'gf-facture-paie', 'gf-immos-inventaire', 'gf-si', 'gf-equilibre', 'gf-sig-caf', 'gf-financement-solvabilite', 'gf-seuil-rentabilite', 'gf-couts-decision', 'gf-budgets-investissement']
+const COMPLETS = ['gf-compta-regles', 'gf-tva', 'gf-facture-paie', 'gf-immos-inventaire', 'gf-si', 'gf-equilibre', 'gf-sig-caf', 'gf-financement-solvabilite', 'gf-seuil-rentabilite', 'gf-couts-decision', 'gf-budgets-investissement',
+  'mgmt-valeur', 'mgmt-produire']
 const lire = (id) => JSON.parse(readFileSync(new URL(`../src/labo/data/${id}.json`, import.meta.url), 'utf8'))
 const enonce = (e) => e.item.question || e.item.texte || e.item.contexte || e.item.formule || `${e.item.titre} ${e.item.consigne}`
 // Mots et nombres de l'énoncé : deux énoncés qui partagent tout (dans n'importe quel ordre) sont le même exercice.
