@@ -108,7 +108,8 @@ export async function fetchWall(classCode) {
     return getJSON(rest(`class_wall?select=*&class_code=eq.${enc(cc)}&order=created_at.desc&limit=100`))
   }
 }
-const COLONNES_MUR = 'id,class_code,name,kind,text,chapter_label,answer,answered_by,reactions,is_anon,resolved,created_at'
+// `name` n'est pas relu : la base le masque pour les messages anonymes (migration revizstmg_mur_nom_masque).
+const COLONNES_MUR = 'id,class_code,kind,text,chapter_label,answer,answered_by,reactions,is_anon,resolved,created_at'
 export async function postWall({ classCode, name, kind, text, chapterLabel, isAnon }) {
   const res = await send('POST', `class_wall?select=${COLONNES_MUR}`, [{
     class_code: normalizeCode(classCode), device_id: deviceId(), name: String(name || '').slice(0, 40),
@@ -117,7 +118,7 @@ export async function postWall({ classCode, name, kind, text, chapterLabel, isAn
   }], 'return=representation')
   const rows = await res.json().catch(() => [])
   // device_id n'est plus lisible en retour : c'est le sien, on le rajoute.
-  return rows[0] ? { ...rows[0], device_id: deviceId() } : rows[0]
+  return rows[0] ? { ...rows[0], device_id: deviceId(), name: String(name || '').slice(0, 40) } : rows[0]
 }
 export async function answerWall(id, answer, by) {
   await send('PATCH', `class_wall?id=eq.${enc(id)}`, { answer: String(answer || '').slice(0, 1000), answered_by: String(by || '').slice(0, 40) }, 'return=minimal')
