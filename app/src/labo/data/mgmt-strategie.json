@@ -1,0 +1,2137 @@
+{
+  "id": "mgmt-strategie",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Qu'est-ce qu'une stratégie ?",
+      "verso": "Un ensemble de choix de long terme pour obtenir un avantage concurrentiel durable.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Que veut dire SWOT, en français ?",
+      "verso": "Forces, faiblesses (interne), opportunités, menaces (externe).",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Que contient PESTEL ?",
+      "verso": "Politique, économique, socioculturel, technologique, environnemental, légal.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "f4",
+      "recto": "Qu'est-ce qu'un facteur clé de succès ?",
+      "verso": "Ce qu'il faut absolument maîtriser pour réussir sur un marché.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "f5",
+      "recto": "Spécialisation ou diversification ?",
+      "verso": "Spécialisation : un seul métier. Diversification : de nouveaux produits ou de nouveaux marchés.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Croissance interne ou externe ?",
+      "verso": "Interne : grandir par ses propres moyens. Externe : racheter une entreprise ou fusionner.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Qu'est-ce qu'une alliance ?",
+      "verso": "Une coopération entre entreprises qui restent indépendantes.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "f8",
+      "recto": "Cite les trois stratégies de Porter.",
+      "verso": "Domination par les coûts, différenciation, focalisation.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "f9",
+      "recto": "Quand un avantage concurrentiel est-il durable ?",
+      "verso": "Quand il repose sur des ressources rares, précieuses, difficiles à copier et à remplacer.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "f10",
+      "recto": "Intégration en amont ou en aval ?",
+      "verso": "Amont : vers les fournisseurs. Aval : vers la distribution et le client.",
+      "section": 9,
+      "niveau": 2
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Une stratégie engage l'entreprise sur…",
+      "choix": [
+        "la journée",
+        "la semaine",
+        "une seule commande",
+        "le long terme"
+      ],
+      "bonne": 3,
+      "indice": "Pense à un projet sur plusieurs années.",
+      "explication": "La stratégie fixe une orientation pour plusieurs années.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Quel est le but d'une stratégie ?",
+      "choix": [
+        "Changer de logo tous les ans",
+        "Ranger les stocks par taille",
+        "Obtenir un avantage concurrentiel durable",
+        "Remplir chaque jour le planning de la semaine"
+      ],
+      "bonne": 2,
+      "indice": "Que veut l'entreprise face à ses concurrents ?",
+      "explication": "La stratégie vise à faire mieux que les concurrents, durablement.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Dans la matrice SWOT, une force est un élément…",
+      "choix": [
+        "interne et positif",
+        "externe et positif",
+        "externe et négatif",
+        "interne et négatif"
+      ],
+      "bonne": 0,
+      "indice": "La force appartient à l'entreprise.",
+      "explication": "Les forces et les faiblesses sont internes. La force est l'élément favorable.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Dans la matrice SWOT, une menace est un élément…",
+      "choix": [
+        "externe et positif",
+        "interne et négatif",
+        "externe et négatif",
+        "interne et positif"
+      ],
+      "bonne": 2,
+      "indice": "Elle vient de l'extérieur.",
+      "explication": "Les menaces viennent de l'environnement et peuvent nuire à l'entreprise.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Que désigne le L de PESTEL ?",
+      "choix": [
+        "Logistique",
+        "Légal",
+        "Local",
+        "Loisirs"
+      ],
+      "bonne": 1,
+      "indice": "Pense aux lois.",
+      "explication": "L comme légal : les lois et les règlements.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "L'outil PESTEL étudie…",
+      "choix": [
+        "l'environnement externe de l'entreprise",
+        "les machines de l'atelier",
+        "la trésorerie et les dettes de l'entreprise",
+        "les salaires du personnel"
+      ],
+      "bonne": 0,
+      "indice": "Interne ou externe ?",
+      "explication": "PESTEL passe en revue six familles de facteurs externes.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Une entreprise qui ne fait que des pianos est…",
+      "choix": [
+        "fusionnée",
+        "externalisée",
+        "spécialisée",
+        "diversifiée"
+      ],
+      "bonne": 2,
+      "indice": "Combien de métiers exerce-t-elle ?",
+      "explication": "Un seul métier : c'est la spécialisation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Un fabricant de pneus se met à éditer des guides de voyage. Que fait-il ?",
+      "choix": [
+        "Il se diversifie",
+        "Il se spécialise",
+        "Il se recentre",
+        "Il sous-traite"
+      ],
+      "bonne": 0,
+      "indice": "Fait-il la même chose qu'avant ?",
+      "explication": "Il ajoute une activité nouvelle : c'est une diversification.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Racheter un concurrent, c'est une croissance…",
+      "choix": [
+        "nulle",
+        "interne",
+        "naturelle",
+        "externe"
+      ],
+      "bonne": 3,
+      "indice": "L'entreprise grandit grâce à une autre.",
+      "explication": "La croissance externe passe par un rachat ou une fusion.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Ouvrir un nouveau magasin avec son propre argent, c'est une croissance…",
+      "choix": [
+        "négative",
+        "externe",
+        "partagée",
+        "interne"
+      ],
+      "bonne": 3,
+      "indice": "Avec quels moyens l'entreprise grandit-elle ?",
+      "explication": "L'entreprise se développe par ses propres moyens : croissance interne.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quel est le principal risque d'une stratégie de prix bas ?",
+      "choix": [
+        "Le manque de clients pressés",
+        "La guerre des prix",
+        "L'imitation d'un design de luxe",
+        "La perte d'un brevet"
+      ],
+      "bonne": 1,
+      "indice": "Que font les concurrents quand on baisse ses prix ?",
+      "explication": "Si tous baissent leurs prix, les marges disparaissent.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Laquelle de ces ressources est la plus difficile à copier ?",
+      "choix": [
+        "Un local bien placé en plein centre-ville",
+        "Un logiciel du commerce",
+        "Une imprimante récente",
+        "Une réputation construite en quarante ans"
+      ],
+      "bonne": 3,
+      "indice": "Laquelle ne s'achète pas ?",
+      "explication": "La réputation se construit avec le temps : un concurrent ne peut pas l'acheter.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Pourquoi l'exemple de Netflix et Blockbuster illustre-t-il l'importance de la stratégie ?",
+      "choix": [
+        "L'un a anticipé Internet, l'autre est resté attaché à ses magasins",
+        "L'un avait plus de magasins, l'autre avait plus de vendeurs",
+        "L'un a baissé ses prix, l'autre a changé de nom",
+        "L'un vendait des films, l'autre louait des voitures"
+      ],
+      "bonne": 0,
+      "indice": "Qui a vu venir le changement ?",
+      "explication": "Netflix a préparé l'avenir. Blockbuster n'a pas su adapter son modèle.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Une petite marque bio profite de la mode du naturel. Dans quelle case de la matrice SWOT ranger cette mode ?",
+      "choix": [
+        "Faiblesses",
+        "Menaces",
+        "Opportunités",
+        "Forces"
+      ],
+      "bonne": 2,
+      "indice": "La marque a-t-elle créé cette mode ?",
+      "explication": "La mode vient de l'extérieur et elle est favorable : c'est une opportunité.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une entreprise dépend d'un seul client pour 70 % de ses ventes. Dans quelle case classer cela ?",
+      "choix": [
+        "Forces",
+        "Opportunités",
+        "Faiblesses",
+        "Menaces"
+      ],
+      "bonne": 2,
+      "indice": "C'est la situation de l'entreprise elle-même.",
+      "explication": "La dépendance est une fragilité interne : une faiblesse.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Le vieillissement de la population relève de quel facteur PESTEL ?",
+      "choix": [
+        "Environnemental",
+        "Technologique",
+        "Légal",
+        "Socioculturel"
+      ],
+      "bonne": 3,
+      "indice": "On parle de la société.",
+      "explication": "L'âge de la population et les modes de vie sont des facteurs socioculturels.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "La hausse des taux d'intérêt relève de quel facteur PESTEL ?",
+      "choix": [
+        "Légal",
+        "Socioculturel",
+        "Politique",
+        "Économique"
+      ],
+      "bonne": 3,
+      "indice": "On parle d'argent et de crédit.",
+      "explication": "Taux, inflation et pouvoir d'achat sont des facteurs économiques.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Pour un site de livraison de repas, quel est le facteur clé de succès le plus évident ?",
+      "choix": [
+        "La hauteur des bureaux",
+        "La rapidité de livraison",
+        "L'âge du dirigeant",
+        "Le nombre de réunions"
+      ],
+      "bonne": 1,
+      "indice": "Qu'attend un client affamé ?",
+      "explication": "Sans livraison rapide, le client choisit un concurrent : il faut absolument maîtriser ce point.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Quel est l'avantage principal de la diversification ?",
+      "choix": [
+        "Répartir les risques entre plusieurs activités",
+        "Réduire le nombre de salariés",
+        "Devenir le meilleur expert d'un seul produit",
+        "Supprimer tous les concurrents"
+      ],
+      "bonne": 0,
+      "indice": "« Ne pas mettre tous ses œufs dans le même panier ».",
+      "explication": "Si une activité baisse, une autre peut compenser.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Quel est le risque principal de la spécialisation ?",
+      "choix": [
+        "Dépendre d'un seul marché",
+        "Perdre son expertise",
+        "Avoir une image confuse",
+        "Disperser ses moyens"
+      ],
+      "bonne": 0,
+      "indice": "Que se passe-t-il si ce marché s'effondre ?",
+      "explication": "Tout repose sur une activité : sa chute menace toute l'entreprise.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Un torréfacteur rachète une plantation de café. De quoi s'agit-il ?",
+      "choix": [
+        "D'une intégration en aval",
+        "D'une focalisation",
+        "D'une intégration en amont",
+        "D'une externalisation"
+      ],
+      "bonne": 2,
+      "indice": "La plantation est-elle avant ou après lui dans la filière ?",
+      "explication": "La plantation est son fournisseur : il remonte la filière vers l'amont.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Un fabricant de vêtements ouvre ses propres boutiques. De quoi s'agit-il ?",
+      "choix": [
+        "D'une intégration en amont",
+        "D'une intégration en aval",
+        "D'une fusion",
+        "D'une sous-traitance"
+      ],
+      "bonne": 1,
+      "indice": "La boutique est-elle avant ou après l'usine ?",
+      "explication": "La distribution vient après la fabrication : c'est l'aval.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Pourquoi une recette facile à deviner ne donne-t-elle pas un avantage durable ?",
+      "choix": [
+        "Les clients n'aiment pas les recettes simples",
+        "Les concurrents peuvent vite proposer la même",
+        "La loi interdit les recettes secrètes",
+        "Elle coûte trop cher à cuisiner"
+      ],
+      "bonne": 1,
+      "indice": "Combien de temps faut-il pour la copier ?",
+      "explication": "Un avantage durable doit être difficile à imiter.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Un café réputé pour sa qualité voit un géant du prix bas ouvrir en face. Quelle réaction s'appuie sur ses forces ?",
+      "choix": [
+        "Fermer l'après-midi",
+        "Mettre en avant l'origine du café et l'accueil",
+        "Acheter un café moins cher et de moins bonne qualité",
+        "Baisser ses prix de moitié"
+      ],
+      "bonne": 1,
+      "indice": "Quelle est sa force ?",
+      "explication": "Sa force est la différenciation : il faut la renforcer, pas entrer dans une guerre des prix.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Pourquoi choisir la croissance externe plutôt qu'interne ?",
+      "choix": [
+        "Pour garder exactement la même équipe et la même taille",
+        "Pour grandir vite et gagner tout de suite des clients",
+        "Pour ne rien dépenser",
+        "Pour éviter tout risque"
+      ],
+      "bonne": 1,
+      "indice": "Compare la vitesse.",
+      "explication": "Le rachat donne immédiatement des clients, des salariés et des sites, mais il coûte cher.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Une entreprise a une force (forte équipe de recherche) et voit une opportunité (marché de l'hydrogène en hausse). Que suggère le croisement des deux ?",
+      "choix": [
+        "Se recentrer sur un marché en baisse",
+        "Lancer un projet sur l'hydrogène",
+        "Réduire l'équipe de recherche",
+        "Attendre que les concurrents avancent"
+      ],
+      "bonne": 1,
+      "indice": "Une force sert à saisir une opportunité.",
+      "explication": "La matrice SWOT est utile quand on croise l'interne et l'externe pour décider.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Pourquoi une loi sur les emballages peut-elle être à la fois une menace et une opportunité ?",
+      "choix": [
+        "Elle change de sens selon le jour de la semaine",
+        "Elle s'applique aux entreprises étrangères et jamais aux entreprises locales",
+        "Elle est interne et externe en même temps",
+        "Elle pénalise ceux qui la subissent et avantage ceux qui l'ont anticipée"
+      ],
+      "bonne": 3,
+      "indice": "Pense à une entreprise déjà prête.",
+      "explication": "Une même évolution externe peut gêner une entreprise et donner une avance à une autre.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Une entreprise de piscines ajoute une activité de patinoires. Quel est l'intérêt de cette diversification ?",
+      "choix": [
+        "Concentrer tous les risques sur un seul et même marché",
+        "Dépendre davantage de la météo d'été",
+        "Abandonner son métier d'origine",
+        "Compenser les saisons creuses avec des savoir-faire proches"
+      ],
+      "bonne": 3,
+      "indice": "À quelle période chaque activité tourne-t-elle ?",
+      "explication": "L'activité d'hiver compense celle d'été, et les techniques de froid et de traitement de l'eau sont voisines.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Que reproche Porter à l'« enlisement dans la voie médiane » ?",
+      "choix": [
+        "N'être ni le moins cher, ni vraiment différent",
+        "Vendre à la fois sur internet et en magasin",
+        "Racheter trop de fournisseurs",
+        "Choisir une niche trop petite"
+      ],
+      "bonne": 0,
+      "indice": "L'entreprise n'a pas choisi.",
+      "explication": "Sans choix clair, elle perd les clients sensibles au prix et ceux qui cherchent l'exception.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un distributeur rachète ses fournisseurs, puis ses ventes chutent de 30 %. Pourquoi souffre-t-il plus qu'un concurrent qui achète à l'extérieur ?",
+      "choix": [
+        "Ses coûts fixes restent à payer",
+        "Ses prix sont fixés par la loi",
+        "Ses clients sont obligés de partir",
+        "Ses fournisseurs refusent de le livrer"
+      ],
+      "bonne": 0,
+      "indice": "Que devient une usine quand les ventes baissent ?",
+      "explication": "L'intégration alourdit les coûts fixes : ils ne baissent pas avec les ventes.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Une entreprise possède des données sur 20 millions d'utilisateurs, accumulées en dix ans. Pourquoi est-ce un avantage solide ?",
+      "choix": [
+        "Ces données appartiennent à tout le monde",
+        "Un concurrent peut les télécharger librement",
+        "Un nouveau concurrent mettrait des années à en réunir autant",
+        "Ces données prennent beaucoup de place sur les serveurs du groupe"
+      ],
+      "bonne": 2,
+      "indice": "Rare, précieux, difficile à copier ?",
+      "explication": "Ces données sont rares et longues à constituer : une ressource stratégique.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Un élève propose à un artisan de luxe de « casser les prix pour battre les grands groupes ». Pourquoi le correcteur sanctionne-t-il ?",
+      "choix": [
+        "La proposition est écrite dans un français trop simple",
+        "La proposition parle d'argent, ce qui est interdit",
+        "La proposition ne s'appuie pas sur les forces du diagnostic",
+        "La proposition cite un trop grand nombre de concurrents"
+      ],
+      "bonne": 2,
+      "indice": "Quelles sont les forces d'un artisan de luxe ?",
+      "explication": "Une recommandation doit découler du diagnostic. Ici, elle ignore la qualité et l'image.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Deux constructeurs partagent le coût d'un moteur électrique, mais vendent chacun leurs voitures. Pourquoi choisir une alliance plutôt qu'une fusion ?",
+      "choix": [
+        "Pour payer deux fois la recherche",
+        "Pour n'avoir plus qu'un seul dirigeant à la tête des deux marques",
+        "Pour partager la dépense en restant concurrents et indépendants",
+        "Pour supprimer une des deux marques"
+      ],
+      "bonne": 2,
+      "indice": "Que garde chacun ?",
+      "explication": "L'alliance réduit la dépense et le risque sans perdre son indépendance.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Un dirigeant veut racheter un concurrent, mais son principal actionnaire refuse. Quel est l'argument le plus utile pour le convaincre ?",
+      "choix": [
+        "Un calcul de la rentabilité attendue et des risques prévus",
+        "Le nombre d'articles publiés sur le concurrent",
+        "Le souhait personnel de diriger un groupe plus grand",
+        "La liste des bureaux qui seront repeints"
+      ],
+      "bonne": 0,
+      "indice": "Qu'attend un actionnaire ?",
+      "explication": "L'actionnaire attend de la rentabilité et veut mesurer le risque.",
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Document : « L'entreprise fictive Aquaria a une usine récente et des ingénieurs réputés. Son marché recule de 4 % par an. Une norme rendra bientôt son produit obligatoire dans les écoles. » Combien d'éléments externes lis-tu ?",
+      "choix": [
+        "Un seul : le recul du marché",
+        "Deux : l'usine et les ingénieurs",
+        "Deux : le recul du marché et la norme",
+        "Trois : l'usine, le marché et la norme"
+      ],
+      "bonne": 2,
+      "indice": "Que l'entreprise ne maîtrise-t-elle pas ?",
+      "explication": "Le marché (menace) et la norme (opportunité) sont externes. L'usine et les ingénieurs sont des forces internes.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Document : le fabricant fictif Rollux fait 92 % de ses ventes avec des rollers, un marché en baisse de 7 % par an. Il est réputé pour ses roulements à billes. Quelle diversification est la plus cohérente ?",
+      "choix": [
+        "Des vêtements pour jeunes enfants",
+        "Des séjours à la montagne",
+        "Une chaîne de restaurants sportifs",
+        "Des roulements pour fauteuils et vélos"
+      ],
+      "bonne": 3,
+      "indice": "Pars de son savoir-faire.",
+      "explication": "Une diversification réussie s'appuie sur une compétence existante : ici, les roulements.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : l'entreprise A, coût 30 €, prix 38 €, 2 millions d'unités. L'entreprise B, coût 55 €, prix 95 €, 300 000 unités. Que montrent ces chiffres ?",
+      "choix": [
+        "B perd de l'argent, car elle vend moins",
+        "A est différenciée, B domine par les coûts",
+        "Deux stratégies opposées, toutes deux rentables",
+        "A et B suivent la même stratégie"
+      ],
+      "bonne": 2,
+      "indice": "Calcule la marge totale de chacune.",
+      "explication": "A gagne 16 M€ avec de petits prix, B gagne 12 M€ avec une offre plus chère : les deux stratégies fonctionnent.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Un élève écrit : « L'entreprise a un bon site internet, donc un avantage concurrentiel durable. » Quelle question du correcteur vise juste ?",
+      "choix": [
+        "Un concurrent peut-il faire aussi bien rapidement ?",
+        "Le site internet a-t-il été créé avant l'entreprise ?",
+        "Combien de pages le site internet contient-il aujourd'hui ?",
+        "Le site utilise-t-il les couleurs du logo de l'entreprise ?"
+      ],
+      "bonne": 0,
+      "indice": "Pense aux critères d'un avantage durable.",
+      "explication": "Un bon site est utile, mais facile à imiter. Il manque la rareté et la difficulté de copie.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Dans une étude de cas, quelle recommandation est la mieux construite ?",
+      "choix": [
+        "« Faire de la publicité, car toutes les entreprises en font »",
+        "« Fidéliser les clients, car la qualité est la force repérée »",
+        "« Baisser les prix, car les clients aiment payer moins cher »",
+        "« Se diversifier, car il faut toujours avoir plusieurs activités »"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le lien avec le diagnostic.",
+      "explication": "Une bonne recommandation s'appuie sur un élément précis du diagnostic, pas sur une généralité.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : pour entrer au Japon, une PME fictive dispose de 400 k€. Ouvrir une filiale coûte 900 k€. Racheter un acteur local coûte 3 M€. Un distributeur japonais propose un partenariat à 150 k€. Que recommander ?",
+      "choix": [
+        "La filiale, en empruntant plus que ses moyens",
+        "L'abandon, car aucune solution n'est possible",
+        "Le rachat, car il est le plus rapide des trois",
+        "Le partenariat, en prévoyant un contrat précis"
+      ],
+      "bonne": 3,
+      "indice": "Compare chaque coût à 400 k€.",
+      "explication": "Seul le partenariat est à sa portée. Le contrat limite le risque de dépendance envers le distributeur.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Quel plan répond le mieux à la question « Faut-il changer de stratégie ? »",
+      "choix": [
+        "Diagnostic, options possibles, choix justifié et limites",
+        "Présentation des concurrents, puis conclusion",
+        "Définition de la stratégie, puis avis personnel",
+        "Histoire de l'entreprise, puis liste des produits vendus"
+      ],
+      "bonne": 0,
+      "indice": "On décide après avoir analysé.",
+      "explication": "On part de la situation, on compare des options, puis on justifie son choix en montrant ses limites.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Une marque bio est réputée pour sa qualité. Dans quelle case de la matrice SWOT ranger sa réputation ?",
+      "choix": [
+        "Menaces",
+        "Opportunités",
+        "Faiblesses",
+        "Forces"
+      ],
+      "bonne": 3,
+      "indice": "Elle appartient à la marque et lui est utile.",
+      "explication": "Interne et favorable : c'est une force.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q43",
+      "question": "Une chaîne de magasins vend très peu cher grâce à d'énormes volumes. Quelle est sa stratégie ?",
+      "choix": [
+        "L'alliance",
+        "La domination par les coûts",
+        "La focalisation",
+        "La différenciation"
+      ],
+      "bonne": 1,
+      "indice": "Pourquoi peut-elle vendre moins cher ?",
+      "explication": "Les grands volumes réduisent le coût de chaque produit.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Une marque bio veut protéger sa réputation « authentique ». Quelle décision serait la plus dangereuse ?",
+      "choix": [
+        "Utiliser un ingrédient synthétique sans le dire",
+        "Publier la liste complète de ses producteurs",
+        "Répondre aux avis des clients",
+        "Garder les mêmes emballages"
+      ],
+      "bonne": 0,
+      "indice": "Quelle décision trahit la promesse ?",
+      "explication": "La réputation est sa ressource rare : un mensonge découvert la détruirait.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Quelle modalité de croissance entraîne souvent un fort endettement ?",
+      "choix": [
+        "Le rachat d'une entreprise",
+        "Le partenariat commercial",
+        "L'embauche d'un vendeur",
+        "La formation des équipes"
+      ],
+      "bonne": 0,
+      "indice": "Laquelle demande beaucoup d'argent d'un seul coup ?",
+      "explication": "Un rachat coûte cher et se finance souvent par l'emprunt.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "De grands groupes arrivent sur le marché du bio. Pourquoi une petite marque ne doit-elle pas forcément y voir une fin annoncée ?",
+      "choix": [
+        "Leur arrivée est interdite sur les petits marchés",
+        "Les clients n'achètent jamais les produits des grands groupes",
+        "Les grands groupes ne savent pas faire de publicité",
+        "Leur arrivée peut faire grandir le marché et valoriser l'authenticité"
+      ],
+      "bonne": 3,
+      "indice": "Une menace peut-elle avoir un bon côté ?",
+      "explication": "Plus de clients découvrent le bio, et la petite marque peut se distinguer par sa sincérité.",
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Un manque d'argent est une faiblesse de l'entreprise.",
+      "vrai": true,
+      "explication": "C'est un élément interne et défavorable.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "L'arrivée d'un nouveau concurrent est une faiblesse.",
+      "vrai": false,
+      "explication": "Elle vient de l'extérieur : c'est une menace.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Le diagnostic se fait avant de choisir une stratégie.",
+      "vrai": true,
+      "explication": "On étudie d'abord la situation, puis on décide.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Se diversifier, c'est abandonner toutes ses activités sauf une.",
+      "vrai": false,
+      "explication": "C'est l'inverse : on ajoute des produits ou des marchés.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Une alliance permet de coopérer sans fusionner.",
+      "vrai": true,
+      "explication": "Chaque entreprise reste indépendante.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Commander des stylos est une décision stratégique.",
+      "vrai": false,
+      "explication": "C'est une décision du quotidien, sans effet sur l'avenir de l'entreprise.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Une offre perçue comme unique peut se vendre plus cher.",
+      "vrai": true,
+      "explication": "C'est le principe de la différenciation.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Une même information, par exemple « le marché grandit », peut être une force.",
+      "vrai": false,
+      "explication": "C'est un élément externe : on le classe dans les opportunités.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "PESTEL sert à classer les forces et les faiblesses.",
+      "vrai": false,
+      "explication": "PESTEL étudie l'externe : il aide à trouver opportunités et menaces.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "L'intégration augmente souvent les coûts fixes.",
+      "vrai": true,
+      "explication": "L'entreprise doit payer elle-même les locaux, les machines et le personnel.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Après un rachat, il peut être difficile de faire travailler ensemble deux équipes.",
+      "vrai": true,
+      "explication": "Les habitudes et les cultures d'entreprise sont différentes.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "La croissance interne est la façon la plus rapide de s'implanter dans vingt pays.",
+      "vrai": false,
+      "explication": "Elle est progressive. Un rachat ou une alliance va plus vite.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Une entreprise peut se diversifier par la croissance externe.",
+      "vrai": true,
+      "explication": "Elle peut racheter une société qui exerce un autre métier.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Un diagnostic SWOT vieillit : il faut le refaire régulièrement.",
+      "vrai": true,
+      "explication": "Le marché change et l'entreprise aussi.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Plus une entreprise est diversifiée, plus elle est rentable.",
+      "vrai": false,
+      "explication": "Trop de diversification peut disperser les moyens et brouiller l'image.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Une entreprise peut dominer par les coûts sans être la moins chère à court terme.",
+      "vrai": true,
+      "explication": "Avoir les coûts les plus bas permet de baisser les prix, mais elle peut choisir de garder une marge plus forte.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Un brevet garantit un avantage pour toujours.",
+      "vrai": false,
+      "explication": "Il protège vingt ans au maximum, et des techniques différentes peuvent le contourner.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Un diagnostic externe favorable suffit pour se lancer sur un marché.",
+      "vrai": false,
+      "explication": "Il faut aussi des forces internes : une opportunité ne profite qu'à ceux qui ont les moyens de la saisir.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v19",
+      "texte": "Deux entreprises peuvent être alliées sur un projet et concurrentes sur le reste.",
+      "vrai": true,
+      "explication": "On parle parfois de coopétition.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "v20",
+      "texte": "L'externalisation et l'intégration ne peuvent pas coexister dans une entreprise.",
+      "vrai": false,
+      "explication": "Une entreprise peut garder son cœur de métier et confier le reste à l'extérieur.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Pour une marque bio, la hausse du prix des plantes est une menace.",
+      "vrai": true,
+      "explication": "L'élément vient du marché et augmente ses coûts.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v22",
+      "texte": "Un avantage concurrentiel dure toujours, une fois obtenu.",
+      "vrai": false,
+      "explication": "Les concurrents imitent et les goûts changent : il faut continuer à innover.",
+      "section": 11,
+      "niveau": 1
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Écris le sigle anglais de la matrice forces, faiblesses, opportunités, menaces.",
+      "accepte": [
+        "SWOT",
+        "S.W.O.T."
+      ],
+      "indice": "Quatre lettres.",
+      "explication": "Strengths, Weaknesses, Opportunities, Threats.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Une chaîne avait 40 magasins. Elle en ouvre 6 et rachète une enseigne de 14 magasins. Combien en a-t-elle désormais ?",
+      "reponse": 60,
+      "indice": "Additionne les deux formes de croissance.",
+      "explication": "40 + 6 + 14 = 60 magasins.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Le chiffre d'affaires passe de 8 M€ à 11 M€, dont 2 M€ apportés par un rachat. Calcule la croissance interne, en M€.",
+      "reponse": 1,
+      "unite": "M€",
+      "indice": "Retire ce qui vient du rachat.",
+      "explication": "11 − 8 = 3 M€ de hausse ; 3 − 2 = 1 M€ de croissance interne.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une entreprise baisse son prix de 50 € à 44 €. Son coût est de 38 €. Calcule sa nouvelle marge par unité, en euros.",
+      "reponse": 6,
+      "unite": "€",
+      "indice": "Prix − coût.",
+      "explication": "44 − 38 = 6 €, contre 12 € avant : la marge est divisée par deux.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Complète : dans PESTEL, le premier E signifie économique et le second E signifie …",
+      "accepte": [
+        "environnemental",
+        "environnement",
+        "écologique",
+        "ecologique"
+      ],
+      "indice": "Pense au climat et à la pollution.",
+      "explication": "P, É(conomique), S, T, E(nvironnemental), L.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Quel mot complète la phrase ? Viser un segment précis du marché, c'est la stratégie de … (Porter).",
+      "accepte": [
+        "focalisation",
+        "niche",
+        "concentration"
+      ],
+      "indice": "On concentre ses efforts.",
+      "explication": "La focalisation cible une niche.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "s7",
+      "question": "Une société vaut 12 M€. L'acheteur dispose de 5 M€ et emprunte le reste sur 7 ans, à parts égales chaque année (hors intérêts). Calcule le remboursement annuel, en M€.",
+      "reponse": 1,
+      "unite": "M€",
+      "indice": "Calcule d'abord le montant emprunté.",
+      "explication": "12 − 5 = 7 M€ ; 7 ÷ 7 = 1 M€ par an.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Une entreprise fait 65 % de ses 20 M€ de ventes avec un seul produit. Le marché de ce produit baisse de 10 %, et elle suit cette baisse. Calcule la perte de chiffre d'affaires, en M€.",
+      "reponse": 1.3,
+      "unite": "M€",
+      "tolerance": 0.01,
+      "indice": "Commence par les ventes de ce produit.",
+      "explication": "20 × 65 % = 13 M€ ; 13 × 10 % = 1,3 M€.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Un concurrent a un coût de 52 € et toi de 60 €. Tu vends 75 €. S'il s'aligne sur une marge de 10 €, à quel prix vendra-t-il, en euros ?",
+      "reponse": 62,
+      "unite": "€",
+      "indice": "Coût + marge.",
+      "explication": "52 + 10 = 62 €. À ce prix, il te resterait 2 € de marge : une guerre des prix serait perdue.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s10",
+      "question": "Document : chiffre d'affaires N : 50 M€. N+1 : 64 M€, dont 9 M€ venant d'une société rachetée. Calcule le taux de croissance interne, en %.",
+      "reponse": 10,
+      "unite": "%",
+      "indice": "Retire d'abord les ventes de la société rachetée.",
+      "explication": "64 − 9 = 55 M€ ; (55 − 50) ÷ 50 = 10 %.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Document : 100 000 unités vendues à 24 €, coût 18 €. Une baisse de prix à 22 € ferait vendre 140 000 unités, au même coût unitaire. Calcule la variation de la marge totale, en euros, avec son signe.",
+      "reponse": -40000,
+      "unite": "€",
+      "indice": "Calcule la marge totale dans les deux cas.",
+      "explication": "Avant : 100 000 × 6 = 600 000 €. Après : 140 000 × 4 = 560 000 €. Variation : −40 000 €.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "s12",
+      "question": "Une stratégie prévoit de passer de 5 à 20 magasins en cinq ans, au même rythme chaque année. Combien de magasins faut-il ouvrir par an ?",
+      "reponse": 3,
+      "indice": "Magasins à ouvrir ÷ nombre d'années.",
+      "explication": "20 − 5 = 15 ; 15 ÷ 5 = 3 magasins par an.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s13",
+      "question": "Un produit coûte 14 € et se vend 21 €. Calcule la marge par unité, en euros.",
+      "reponse": 7,
+      "unite": "€",
+      "indice": "Prix − coût.",
+      "explication": "21 − 14 = 7 €.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s14",
+      "question": "Un client représente 1,8 M€ de ventes sur un total de 7,5 M€. Calcule sa part dans les ventes, en %.",
+      "reponse": 24,
+      "unite": "%",
+      "indice": "Ventes au client ÷ ventes totales × 100.",
+      "explication": "1,8 ÷ 7,5 × 100 = 24 % : une dépendance à signaler dans les faiblesses.",
+      "section": 1,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Interne ou externe ?",
+      "consigne": "Range chaque élément du diagnostic.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Interne"
+        },
+        {
+          "id": "c2",
+          "libelle": "Externe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une équipe bien formée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un concurrent qui ferme",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Des machines anciennes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une marque connue",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une nouvelle loi",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Une mode qui change",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Trois façons de grandir",
+      "consigne": "Associe chaque situation à la bonne modalité.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Croissance interne"
+        },
+        {
+          "id": "c2",
+          "libelle": "Croissance externe"
+        },
+        {
+          "id": "c3",
+          "libelle": "Alliance"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Fusionner avec une autre société",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Créer une voiture avec un autre constructeur",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Embaucher dix vendeurs",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Partager un réseau de livraison",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Ouvrir une boutique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Racheter un concurrent",
+          "categorie": "c2"
+        }
+      ],
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Spécialisation ou diversification ?",
+      "consigne": "Range chaque choix.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Spécialisation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Diversification"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ne vendre que du thé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Ajouter une assurance à la vente de voitures",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Garder un seul métier, l'horlogerie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Passer du yaourt à l'eau minérale",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Remplis la matrice SWOT de Colibri-Bike",
+      "consigne": "L'entreprise fictive Colibri-Bike fabrique des vélos électriques. Range chaque constat.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Force"
+        },
+        {
+          "id": "c2",
+          "libelle": "Faiblesse"
+        },
+        {
+          "id": "c3",
+          "libelle": "Opportunité"
+        },
+        {
+          "id": "c4",
+          "libelle": "Menace"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Des concurrents asiatiques arrivent",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "De nouvelles pistes cyclables",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Le prix des batteries augmente",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Un seul produit au catalogue",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Une image haut de gamme",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Une trésorerie fragile",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "Un savoir-faire reconnu",
+          "categorie": "c1"
+        },
+        {
+          "id": "e8",
+          "texte": "Des aides publiques à l'achat de vélos",
+          "categorie": "c3"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quel facteur PESTEL ?",
+      "consigne": "Associe chaque événement à son facteur.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Socioculturel"
+        },
+        {
+          "id": "c3",
+          "libelle": "Technologique"
+        },
+        {
+          "id": "c4",
+          "libelle": "Légal"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le télétravail devient courant",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "La durée des garanties est allongée par la loi",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "L'inflation ralentit",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les jeunes mangent moins de viande",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "L'intelligence artificielle progresse",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Une loi interdit les sacs en plastique",
+          "categorie": "c4"
+        },
+        {
+          "id": "e7",
+          "texte": "Le pouvoir d'achat recule",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Amont ou aval ?",
+      "consigne": "Où l'entreprise s'étend-elle dans la filière ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Vers l'amont (fournisseurs)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Vers l'aval (clients)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un boulanger achète un moulin",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un viticulteur ouvre un bar à vin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un fabricant de lunettes crée son site de vente",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un fabricant de meubles achète une scierie",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Que décider à partir du SWOT ?",
+      "consigne": "Associe chaque croisement à la réaction logique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Force et opportunité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Faiblesse et menace"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Équipe d'ingénieurs experts, nouvelle technologie demandée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "attaquer : Marque connue, marché en hausse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un seul fournisseur, risque de pénurie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "se protéger : Trésorerie faible, crise annoncée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c8",
+      "titre": "Avantage ou risque ?",
+      "consigne": "Range chaque effet de la diversification.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avantage"
+        },
+        {
+          "id": "c2",
+          "libelle": "Risque"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'image de la marque devient floue",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Les clients d'une activité découvrent l'autre",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une activité en hausse compense une activité en baisse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les dirigeants connaissent mal le nouveau métier",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Quelle modalité conseiller ?",
+      "consigne": "Lis la contrainte principale de chaque entreprise.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Croissance interne"
+        },
+        {
+          "id": "c2",
+          "libelle": "Croissance externe"
+        },
+        {
+          "id": "c3",
+          "libelle": "Alliance"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Elle doit être présente dans trois mois et dispose de 50 M€",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Elle veut tester un pays avec une entreprise locale",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Elle veut garder la maîtrise totale et n'est pas pressée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Elle veut récupérer vite les clients d'un concurrent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Elle n'a pas les moyens de financer seule un projet énorme",
+          "categorie": "c3"
+        }
+      ],
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Constat, notion ou recommandation ?",
+      "consigne": "Dans une copie d'étude de cas, à quoi sert chaque phrase ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Constat tiré du document"
+        },
+        {
+          "id": "c2",
+          "libelle": "Notion du cours"
+        },
+        {
+          "id": "c3",
+          "libelle": "Recommandation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les ventes reculent de 6 % en un an",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "La différenciation permet de vendre plus cher",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Allonger la garantie à cinq ans",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Un avantage durable est difficile à imiter",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Signer des contrats longs avec les producteurs",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "70 % des clients citent la qualité",
+          "categorie": "c1"
+        }
+      ],
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Décision stratégique ou non ?",
+      "consigne": "La décision engage-t-elle l'avenir de l'entreprise ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Stratégique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Du quotidien"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Abandonner un métier historique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Répondre à un client",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Se lancer dans un nouveau pays",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Racheter un concurrent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Choisir les horaires de la semaine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Commander du papier",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "c12",
+      "titre": "Avantage solide ou fragile ?",
+      "consigne": "Un concurrent peut-il faire pareil rapidement ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Solide"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fragile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un savoir-faire transmis depuis cinquante ans",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un nouvel uniforme pour les vendeurs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une communauté de fans très fidèles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une remise de 10 %",
+          "categorie": "c2"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le diagnostic de Pure Peau",
+      "contexte": "La marque fictive Pure Peau vend des crèmes bio. Ses clientes la jugent « authentique ». Elle compte neuf salariés et peu de budget. Les ventes de cosmétiques naturels progressent de 8 % par an, mais deux grands groupes lancent leur gamme bio.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est sa force ?",
+          "choix": [
+            "L'arrivée des groupes",
+            "La hausse du marché",
+            "Ses neuf salariés",
+            "Son image authentique"
+          ],
+          "bonne": 3,
+          "explication": "C'est un élément interne et favorable.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est sa principale faiblesse ?",
+          "choix": [
+            "Son image",
+            "La hausse du marché",
+            "Un budget limité",
+            "Les deux grands groupes"
+          ],
+          "bonne": 2,
+          "explication": "Le manque de moyens est interne et défavorable.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Où classer la hausse de 8 % du marché ?",
+          "choix": [
+            "Dans les forces",
+            "Dans les faiblesses",
+            "Dans les menaces",
+            "Dans les opportunités"
+          ],
+          "bonne": 3,
+          "explication": "Elle vient de l'extérieur et peut profiter à la marque.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Sur quoi construire son avantage concurrentiel ?",
+          "choix": [
+            "Sur ses budgets publicitaires",
+            "Sur ses prix, forcément plus bas que ceux des groupes",
+            "Sur son authenticité, difficile à imiter pour un grand groupe",
+            "Sur le nombre de ses salariés"
+          ],
+          "bonne": 2,
+          "explication": "Une réputation d'authenticité est rare et longue à construire.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Grandir, mais comment ?",
+      "contexte": "L'école de conduite fictive Volanéo a trois agences. Elle hésite entre ouvrir deux agences (180 000 €, un an et demi) et racheter un concurrent de deux agences (320 000 €, trois mois).",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel nom donner à l'ouverture de deux agences ?",
+          "choix": [
+            "Alliance",
+            "Croissance interne",
+            "Croissance externe",
+            "Externalisation"
+          ],
+          "bonne": 1,
+          "explication": "Volanéo utilise ses propres moyens.",
+          "section": 15
+        },
+        {
+          "id": "s2",
+          "question": "Quel est l'avantage du rachat ?",
+          "choix": [
+            "Il est plus rapide",
+            "Il est moins cher",
+            "Il est sans risque",
+            "Il ne demande aucun financement"
+          ],
+          "bonne": 0,
+          "explication": "Trois mois au lieu de dix-huit, avec des élèves déjà inscrits.",
+          "section": 15
+        },
+        {
+          "id": "s3",
+          "question": "Combien coûte le rachat en plus ?",
+          "choix": [
+            "180 000 €",
+            "500 000 €",
+            "320 000 €",
+            "140 000 €"
+          ],
+          "bonne": 3,
+          "explication": "320 000 − 180 000 = 140 000 €.",
+          "section": 15
+        },
+        {
+          "id": "s4",
+          "question": "Quelle difficulté le rachat peut-il créer ?",
+          "choix": [
+            "Construire une notoriété à partir de zéro",
+            "Trouver des clients pour des agences vides",
+            "Faire travailler ensemble deux équipes aux habitudes différentes",
+            "Attendre la fin de travaux très longs"
+          ],
+          "bonne": 2,
+          "explication": "L'intégration de la nouvelle équipe est un risque classique de la croissance externe.",
+          "section": 15
+        }
+      ],
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le café Colibri face au géant",
+      "contexte": "La chaîne fictive Colibri vend des cafés de spécialité à 4 €, avec un coût de 2,60 €. Un géant ouvre en face et vend le sien 2,20 €, avec un coût de 1,30 €. Le prix du café en grain augmente. 80 % des clients de Colibri viennent « pour le goût et l'accueil ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la marge de Colibri par café ?",
+          "choix": [
+            "2,60 €",
+            "0,90 €",
+            "1,40 €",
+            "1,80 €"
+          ],
+          "bonne": 2,
+          "explication": "4 − 2,60 = 1,40 €.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Que se passerait-il si Colibri s'alignait à 2,20 € ?",
+          "choix": [
+            "Elle gagnerait 0,40 € par café",
+            "Elle gagnerait 0,90 € par café",
+            "Elle garderait la même marge",
+            "Elle perdrait 0,40 € par café"
+          ],
+          "bonne": 3,
+          "explication": "2,20 − 2,60 = −0,40 € : la vente se ferait à perte.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Où classer la hausse du prix du café en grain ?",
+          "choix": [
+            "Dans les faiblesses",
+            "Dans les forces",
+            "Dans les opportunités",
+            "Dans les menaces"
+          ],
+          "bonne": 3,
+          "explication": "C'est un élément externe et défavorable.",
+          "section": 12
+        },
+        {
+          "id": "s4",
+          "question": "Quelle recommandation s'appuie sur le diagnostic ?",
+          "choix": [
+            "Remplacer le café par des boissons gazeuses",
+            "Fidéliser par la qualité, l'accueil et l'origine du café",
+            "Réduire le personnel d'accueil de moitié",
+            "Vendre les mêmes cafés que le géant"
+          ],
+          "bonne": 1,
+          "explication": "80 % des clients viennent pour le goût et l'accueil : c'est la force à renforcer.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "k4",
+      "titre": "Un rachat contesté",
+      "contexte": "Le dirigeant de la PME fictive Toléo veut racheter un concurrent. Les salariés craignent des licenciements. Un actionnaire, qui possède 40 % du capital, craint l'endettement.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De quel niveau est cette décision ?",
+          "choix": [
+            "Stratégique",
+            "Quotidienne",
+            "Tactique",
+            "Opérationnelle"
+          ],
+          "bonne": 0,
+          "explication": "Un rachat engage toute l'entreprise sur le long terme.",
+          "section": 16
+        },
+        {
+          "id": "s2",
+          "question": "Quelle modalité de développement est choisie ?",
+          "choix": [
+            "L'externalisation",
+            "L'alliance",
+            "La croissance interne",
+            "La croissance externe"
+          ],
+          "bonne": 3,
+          "explication": "Toléo achète une autre entreprise.",
+          "section": 16
+        },
+        {
+          "id": "s3",
+          "question": "Pourquoi l'actionnaire peut-il peser ?",
+          "choix": [
+            "Il détient une grande part du capital et des votes",
+            "Il est le plus ancien client",
+            "Il travaille à la production",
+            "Il connaît tous les salariés par leur prénom"
+          ],
+          "bonne": 0,
+          "explication": "Avec 40 % des voix, il peut bloquer certaines décisions.",
+          "section": 16
+        },
+        {
+          "id": "s4",
+          "question": "Quelle démarche augmente les chances de réussite ?",
+          "choix": [
+            "Négocier des garanties sur l'emploi et un plan de financement prudent",
+            "Annoncer le rachat sans prévenir personne",
+            "Emprunter le maximum pour aller plus vite",
+            "Retirer aux salariés leurs représentants"
+          ],
+          "bonne": 0,
+          "explication": "Chaque inquiétude reçoit une réponse : l'emploi pour les uns, l'endettement pour l'autre.",
+          "section": 16
+        }
+      ],
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : quel avenir pour Montalis ?",
+      "contexte": "Document : la société fictive Montalis fabrique des skis. Ventes : 30 M€, dont 88 % de skis. Le nombre de jours de neige baisse chaque année. Forces : maîtrise des matériaux légers, marque connue. Faiblesse : peu présente en ville. Trois pistes : (1) réduire les prix des skis, (2) créer des vélos ultralégers, (3) ouvrir des hôtels.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel facteur PESTEL menace Montalis ?",
+          "choix": [
+            "Politique",
+            "Environnemental",
+            "Légal",
+            "Technologique"
+          ],
+          "bonne": 1,
+          "explication": "La baisse de l'enneigement vient du changement climatique.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi sa situation est-elle fragile ?",
+          "choix": [
+            "Elle dépend presque d'une seule activité",
+            "Elle vend trop en ville",
+            "Elle a une marque trop connue",
+            "Elle maîtrise trop de matériaux"
+          ],
+          "bonne": 0,
+          "explication": "88 % des ventes viennent des skis, sur un marché menacé.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quelle piste s'appuie le mieux sur ses forces ?",
+          "choix": [
+            "Aucune des trois",
+            "Les hôtels",
+            "Les vélos ultralégers",
+            "La baisse du prix des skis"
+          ],
+          "bonne": 2,
+          "explication": "La maîtrise des matériaux légers et la marque sont utiles pour les vélos.",
+          "section": 4
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite faut-il signaler ?",
+          "choix": [
+            "La marque devra disparaître",
+            "Les vélos dépendent aussi de la neige",
+            "Il faudra apprendre à vendre en ville",
+            "Les matériaux légers sont inutiles aux vélos"
+          ],
+          "bonne": 2,
+          "explication": "Le document signale cette faiblesse : une alliance avec des magasins urbains peut aider.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la croissance de Librivo",
+      "contexte": "Document : la librairie en ligne fictive Librivo hésite. Option A : embaucher et ouvrir un entrepôt, 2 M€, +10 % de ventes par an. Option B : racheter Papyrus, 6 M€, +45 % de ventes dès la première année. Ventes actuelles : 20 M€. Trésorerie : 3 M€. Papyrus perd 0,4 M€ par an.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel chiffre d'affaires l'option B donnerait-elle la première année ?",
+          "choix": [
+            "22 M€",
+            "26 M€",
+            "24,5 M€",
+            "29 M€"
+          ],
+          "bonne": 3,
+          "explication": "20 × 1,45 = 29 M€.",
+          "section": 15
+        },
+        {
+          "id": "s2",
+          "question": "Combien faudrait-il emprunter pour l'option B, en utilisant toute la trésorerie ?",
+          "choix": [
+            "3 M€",
+            "6 M€",
+            "1 M€",
+            "9 M€"
+          ],
+          "bonne": 0,
+          "explication": "6 − 3 = 3 M€.",
+          "section": 15
+        },
+        {
+          "id": "s3",
+          "question": "Quel élément du document rend l'option B risquée ?",
+          "choix": [
+            "Papyrus perd de l'argent chaque année",
+            "L'option A est plus lente",
+            "Papyrus vend aussi des livres",
+            "L'option B augmente les ventes"
+          ],
+          "bonne": 0,
+          "explication": "Librivo devrait redresser Papyrus tout en remboursant son emprunt.",
+          "section": 15
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la mieux argumentée ?",
+          "choix": [
+            "Les deux options sont identiques, puisqu'elles augmentent les ventes",
+            "L'option B est toujours meilleure, puisque le chiffre d'affaires augmente davantage",
+            "L'option A convient si Librivo privilégie la sécurité, l'option B si un plan de redressement est prêt",
+            "L'option A est impossible, puisque la trésorerie dépasse son coût"
+          ],
+          "bonne": 2,
+          "explication": "Une bonne conclusion relie le choix à une priorité et à des conditions de réussite.",
+          "section": 15
+        }
+      ],
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : l'avantage de Voxea menacé",
+      "contexte": "Document : l'application fictive Voxea traduit les conversations. Elle est la seule à couvrir 60 langues régionales, grâce à 4 000 bénévoles enregistrés depuis huit ans. Un géant annonce une traduction gratuite de 100 langues, sans langue régionale.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle ressource est rare et difficile à imiter ?",
+          "choix": [
+            "Le principe de la traduction",
+            "L'application mobile en général",
+            "Le réseau de 4 000 bénévoles",
+            "Le prix de l'abonnement"
+          ],
+          "bonne": 2,
+          "explication": "Huit ans de relations et d'enregistrements ne se copient pas vite.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "Quelle stratégie de Porter Voxea suit-elle ?",
+          "choix": [
+            "La diversification dans les loisirs",
+            "La domination par les coûts",
+            "L'intégration de ses fournisseurs",
+            "La focalisation sur une niche"
+          ],
+          "bonne": 3,
+          "explication": "Elle vise un segment précis : les langues régionales.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réaction serait incohérente ?",
+          "choix": [
+            "Ajouter des langues régionales",
+            "Traduire les mêmes 100 langues que le géant",
+            "Fidéliser les bénévoles",
+            "Signer avec les régions et les écoles"
+          ],
+          "bonne": 1,
+          "explication": "Elle affronterait le géant sur son terrain, avec bien moins de moyens.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Fleur de Sauge veut résister",
+      "contexte": "La marque fictive Fleur de Sauge vend des savons bio 6 €, avec un coût de 3,50 €. Un grand groupe vend un savon « nature » à 3 €. Fleur de Sauge travaille avec douze producteurs locaux, qu'aucun concurrent ne connaît.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la marge par savon ?",
+          "choix": [
+            "2,50 €",
+            "3 €",
+            "3,50 €",
+            "9,50 €"
+          ],
+          "bonne": 0,
+          "explication": "6 − 3,50 = 2,50 €.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi ne peut-elle pas s'aligner sur 3 € ?",
+          "choix": [
+            "Elle n'aurait plus de producteurs",
+            "Elle vendrait en dessous de son coût",
+            "Elle vendrait trop peu de savons",
+            "Elle perdrait son label tout de suite"
+          ],
+          "bonne": 1,
+          "explication": "3 € est inférieur au coût de 3,50 € : elle perdrait 0,50 € par savon.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle ressource est la plus difficile à imiter ?",
+          "choix": [
+            "Le prix de vente à 6 €",
+            "La forme rectangulaire du savon",
+            "L'emballage en carton recyclé",
+            "Le réseau de douze producteurs locaux"
+          ],
+          "bonne": 3,
+          "explication": "Ces relations sont rares et demandent du temps.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    }
+  ]
+}

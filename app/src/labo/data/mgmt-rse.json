@@ -1,0 +1,2092 @@
+{
+  "id": "mgmt-rse",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Qu'est-ce que la RSE ?",
+      "verso": "L'intégration volontaire des enjeux sociaux et environnementaux dans l'activité de l'entreprise.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Quels sont les trois piliers du développement durable ?",
+      "verso": "Économique, social, environnemental.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Comment le rapport Brundtland (1987) définit-il le développement durable ?",
+      "verso": "Répondre aux besoins du présent sans empêcher les générations futures de répondre aux leurs.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "f4",
+      "recto": "Qu'est-ce que le greenwashing ?",
+      "verso": "Se dire écologique dans sa communication sans l'être dans ses actes.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Qu'est-ce qu'une externalité ?",
+      "verso": "Un effet, positif ou négatif, subi par des personnes extérieures à l'échange.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "f6",
+      "recto": "Qui compose l'économie sociale et solidaire (ESS) ?",
+      "verso": "Les associations, les coopératives, les mutuelles et les fondations.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Gouvernance actionnariale ou partenariale ?",
+      "verso": "Actionnariale : priorité aux propriétaires. Partenariale : équilibre entre toutes les parties prenantes.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "f8",
+      "recto": "ISO 26000 est-elle un label ?",
+      "verso": "Non. C'est une norme de lignes directrices : elle guide, mais ne se certifie pas.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "f9",
+      "recto": "Qu'est-ce que l'économie circulaire ?",
+      "verso": "Réduire, réutiliser, réparer, recycler, au lieu d'extraire, produire et jeter.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Qu'est-ce que l'économie de la fonctionnalité ?",
+      "verso": "Vendre l'usage d'un bien plutôt que le bien : louer au lieu de posséder.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "f11",
+      "recto": "Qu'est-ce que la valeur partagée (Porter et Kramer) ?",
+      "verso": "Créer de la valeur pour l'entreprise et pour la société en même temps.",
+      "section": 10,
+      "niveau": 2
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Que signifie le sigle RSE ?",
+      "choix": [
+        "Règlement social européen",
+        "Ressources et services externes de l'État",
+        "Responsabilité sociétale des entreprises",
+        "Réseau des salariés engagés"
+      ],
+      "bonne": 2,
+      "indice": "Le R veut dire responsabilité.",
+      "explication": "RSE = responsabilité sociétale des entreprises.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "La démarche RSE est…",
+      "choix": [
+        "réservée aux associations",
+        "obligatoire pour tous",
+        "interdite aux petites entreprises",
+        "volontaire"
+      ],
+      "bonne": 3,
+      "indice": "L'entreprise la choisit.",
+      "explication": "La RSE va plus loin que la loi : l'entreprise s'engage d'elle-même.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Trier les déchets d'une usine relève de quel pilier ?",
+      "choix": [
+        "Juridique",
+        "Économique",
+        "Environnemental",
+        "Social"
+      ],
+      "bonne": 2,
+      "indice": "On parle de la planète.",
+      "explication": "Réduire et trier les déchets protège l'environnement.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Former les salariés et améliorer leurs conditions de travail relève de quel pilier ?",
+      "choix": [
+        "Technologique",
+        "Économique",
+        "Social",
+        "Environnemental"
+      ],
+      "bonne": 2,
+      "indice": "On prend soin des personnes.",
+      "explication": "Le pilier social concerne les conditions de travail, l'égalité et la formation.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Une marque se dit « verte » sans rien changer à sa production. Comment appelle-t-on cela ?",
+      "choix": [
+        "Le réemploi",
+        "Le greenwashing",
+        "Le reporting",
+        "L'éco-conception"
+      ],
+      "bonne": 1,
+      "indice": "On « lave » son image en vert.",
+      "explication": "Le greenwashing (écoblanchiment) consiste à communiquer sans agir.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Une association loi 1901 a un but…",
+      "choix": [
+        "de dividendes maximums",
+        "fiscal",
+        "militaire",
+        "non lucratif"
+      ],
+      "bonne": 3,
+      "indice": "Partage-t-elle ses bénéfices entre ses membres ?",
+      "explication": "Une association ne distribue pas de bénéfices à ses membres.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Dans une coopérative, quelle règle de vote s'applique en général ?",
+      "choix": [
+        "Seul le fondateur vote",
+        "Un euro, une voix",
+        "Une action, une voix",
+        "Une personne, une voix"
+      ],
+      "bonne": 3,
+      "indice": "C'est un vote démocratique.",
+      "explication": "Chaque membre compte autant, quel que soit l'argent apporté.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Qu'attend d'abord un salarié de son entreprise ?",
+      "choix": [
+        "Un salaire et de bonnes conditions de travail",
+        "Un paiement à trente jours",
+        "Une baisse des impôts locaux de l'entreprise",
+        "Des dividendes élevés"
+      ],
+      "bonne": 0,
+      "indice": "Mets-toi à sa place.",
+      "explication": "Salaire, sécurité de l'emploi et conditions de travail sont ses attentes principales.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Une ONG qui surveille la pollution est une partie prenante…",
+      "choix": [
+        "interne",
+        "salariée",
+        "actionnaire",
+        "externe"
+      ],
+      "bonne": 3,
+      "indice": "Fait-elle partie de l'entreprise ?",
+      "explication": "Elle n'appartient pas à l'entreprise, mais elle est concernée par son activité.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Louer une perceuse au lieu de l'acheter illustre…",
+      "choix": [
+        "le greenwashing",
+        "l'économie de la fonctionnalité",
+        "la délocalisation",
+        "le modèle linéaire classique"
+      ],
+      "bonne": 1,
+      "indice": "On paie l'usage, pas l'objet.",
+      "explication": "On vend l'usage d'un bien : un même objet sert à plusieurs clients.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "La fumée d'une usine qui gêne le quartier est…",
+      "choix": [
+        "une externalité négative",
+        "un label",
+        "une externalité positive",
+        "un dividende"
+      ],
+      "bonne": 0,
+      "indice": "L'effet est-il agréable pour les voisins ?",
+      "explication": "Les voisins subissent un effet sans avoir rien acheté ni vendu.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "À quoi sert un label reconnu ?",
+      "choix": [
+        "À prouver le respect d'un cahier des charges",
+        "À fixer le prix des concurrents",
+        "À remplacer le contrat de travail des salariés",
+        "À supprimer les contrôles"
+      ],
+      "bonne": 0,
+      "indice": "Pense au logo du commerce équitable.",
+      "explication": "Un organisme vérifie que des règles précises sont respectées.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Pourquoi dit-on que la RSE n'est pas de la charité ?",
+      "choix": [
+        "Elle renforce aussi l'image et la performance de l'entreprise",
+        "Elle interdit à l'entreprise de gagner de l'argent",
+        "Elle est payée uniquement par les clients et par l'État",
+        "Elle consiste à donner tous les bénéfices"
+      ],
+      "bonne": 0,
+      "indice": "Que gagne l'entreprise en étant responsable ?",
+      "explication": "Elle fidélise clients et salariés, réduit les risques et peut créer un avantage concurrentiel.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Quelle preuve rend un engagement écologique crédible ?",
+      "choix": [
+        "Le mot « éco » dans le nom du produit",
+        "Une étiquette de couleur verte",
+        "Une photo de forêt sur le site",
+        "Un rapport chiffré vérifié par un tiers"
+      ],
+      "bonne": 3,
+      "indice": "Qui a vérifié ?",
+      "explication": "Des chiffres contrôlés par un organisme indépendant valent mieux qu'un slogan.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une entreprise forme chaque année vingt jeunes qui partent ensuite travailler ailleurs. Quel est l'effet pour la société ?",
+      "choix": [
+        "Une externalité positive",
+        "Une externalité négative",
+        "Un conflit d'intérêts",
+        "Un greenwashing"
+      ],
+      "bonne": 0,
+      "indice": "D'autres en profitent sans payer.",
+      "explication": "D'autres entreprises et les jeunes profitent de cette formation.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Le secret professionnel d'un médecin relève…",
+      "choix": [
+        "du marketing",
+        "de l'économie circulaire",
+        "de la gouvernance actionnariale",
+        "de la déontologie"
+      ],
+      "bonne": 3,
+      "indice": "C'est une règle propre à un métier.",
+      "explication": "La déontologie est l'ensemble des règles de conduite d'une profession.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Que fait une organisation de l'ESS de l'essentiel de ses excédents ?",
+      "choix": [
+        "Elle les verse à des actionnaires",
+        "Elle les réinvestit dans son projet",
+        "Elle les partage entre ses dirigeants",
+        "Elle les rend à l'État"
+      ],
+      "bonne": 1,
+      "indice": "On parle de lucrativité limitée.",
+      "explication": "La finalité sociale passe avant le profit : l'argent sert d'abord le projet.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Une fondation se distingue d'une association parce qu'elle…",
+      "choix": [
+        "affecte de l'argent à une cause d'intérêt général",
+        "doit verser des dividendes",
+        "n'a aucun but précis",
+        "appartient toujours à ses salariés et à ses clients"
+      ],
+      "bonne": 0,
+      "indice": "Que lui confie un donateur ?",
+      "explication": "La fondation repose sur des fonds apportés pour financer une cause.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Une usine textile veut délocaliser. Quelle partie prenante craint surtout la perte d'activité de la commune ?",
+      "choix": [
+        "L'actionnaire",
+        "La collectivité locale",
+        "Le transporteur maritime",
+        "Le client étranger"
+      ],
+      "bonne": 1,
+      "indice": "Qui reçoit les impôts et vit avec les habitants ?",
+      "explication": "La fermeture d'une usine touche l'emploi, les commerces et les recettes de la commune.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Pourquoi un manager doit-il hiérarchiser les attentes des parties prenantes ?",
+      "choix": [
+        "Parce qu'elles sont souvent impossibles à satisfaire toutes ensemble",
+        "Parce qu'une seule partie prenante a vraiment le droit de s'exprimer",
+        "Parce que les salariés passent toujours en dernier",
+        "Parce que la loi interdit d'écouter les clients"
+      ],
+      "bonne": 0,
+      "indice": "Les moyens sont limités.",
+      "explication": "Il doit arbitrer selon l'importance et le pouvoir de chacun, sans oublier les acteurs plus discrets.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Une marque de chocolat forme ses producteurs. Leurs revenus montent, et la qualité du cacao aussi. Quelle notion illustre ce cas ?",
+      "choix": [
+        "Le greenwashing",
+        "Le modèle linéaire",
+        "La gouvernance actionnariale",
+        "La valeur partagée"
+      ],
+      "bonne": 3,
+      "indice": "Combien de gagnants ?",
+      "explication": "La société et l'entreprise y gagnent en même temps (Porter et Kramer).",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Une direction ferme un site rentable pour augmenter encore le dividende. De quelle gouvernance est-ce le signe ?",
+      "choix": [
+        "Associative",
+        "Partenariale",
+        "Démocratique",
+        "Actionnariale"
+      ],
+      "bonne": 3,
+      "indice": "Qui profite de la décision ?",
+      "explication": "La priorité est donnée à la valeur pour les actionnaires.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Pourquoi une entreprise ne peut-elle pas être « certifiée ISO 26000 » ?",
+      "choix": [
+        "La norme a été supprimée",
+        "La norme donne des conseils, pas des exigences à contrôler",
+        "La norme est réservée aux administrations",
+        "La norme ne concerne que les produits alimentaires et agricoles"
+      ],
+      "bonne": 1,
+      "indice": "Compare un guide et un examen.",
+      "explication": "ISO 26000 propose des lignes directrices : elle guide la démarche sans délivrer de certificat.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Quelle décision relève de l'éco-conception ?",
+      "choix": [
+        "Offrir un casque pour deux achetés",
+        "Vendre le casque dans un bel emballage doré et rigide",
+        "Livrer le casque en avion",
+        "Dessiner un casque audio dont la batterie se change"
+      ],
+      "bonne": 3,
+      "indice": "Quel choix allonge la vie du produit ?",
+      "explication": "Un produit démontable se répare : il dure plus longtemps.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Une marque de mode reprend les vêtements usagés et les revend. Quel est l'intérêt économique ?",
+      "choix": [
+        "Une hausse automatique des stocks de neuf",
+        "Une obligation de vendre plus cher le neuf",
+        "Une disparition de tous ses coûts",
+        "Un nouveau marché, celui de la seconde main"
+      ],
+      "bonne": 3,
+      "indice": "Que peut-elle vendre désormais ?",
+      "explication": "La seconde main attire de nouveaux clients et répond à leurs attentes écologiques.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Pourquoi un investisseur peut-il s'intéresser à la RSE d'une entreprise ?",
+      "choix": [
+        "Elle supprime tout risque de perte",
+        "Elle garantit un bénéfice en hausse chaque année",
+        "Elle le renseigne sur des risques futurs",
+        "Elle lui donne droit à deux voix par action"
+      ],
+      "bonne": 2,
+      "indice": "Pense aux procès, aux scandales, aux futures lois.",
+      "explication": "Une entreprise peu responsable est plus exposée aux scandales, aux sanctions et aux nouvelles règles.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Comment une taxe sur la pollution agit-elle sur une externalité négative ?",
+      "choix": [
+        "Elle supprime toute production",
+        "Elle fait payer les voisins à sa place",
+        "Elle fait payer le coût au pollueur",
+        "Elle transforme la pollution en bénéfice"
+      ],
+      "bonne": 2,
+      "indice": "Qui paie avant, qui paie après ?",
+      "explication": "La taxe fait entrer le coût dans les comptes du pollueur, qui a alors intérêt à réduire.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quelle difficulté une organisation de l'ESS rencontre-t-elle souvent pour grandir ?",
+      "choix": [
+        "Respecter le vote de ses membres",
+        "Trouver une finalité sociale à son activité",
+        "Interdire à ses salariés de prendre part aux décisions",
+        "Attirer des capitaux sans promettre de gros dividendes"
+      ],
+      "bonne": 3,
+      "indice": "Que cherche un investisseur classique ?",
+      "explication": "La lucrativité limitée attire peu les investisseurs qui cherchent un fort rendement.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Une entreprise délocalise pour gagner 2 M€ par an. Un boycott lui en fait perdre 3 M€. Quelle leçon en tirer ?",
+      "choix": [
+        "Une délocalisation est toujours rentable à court terme, et jamais ensuite",
+        "Négliger des parties prenantes peut coûter plus que le gain espéré",
+        "Seuls les actionnaires comptent dans la décision",
+        "Les clients ne s'intéressent qu'au prix de vente"
+      ],
+      "bonne": 1,
+      "indice": "Compare le gain et la perte.",
+      "explication": "La décision ne regardait que le coût. L'effet sur l'image a été sous-estimé : −1 M€ au total.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Des riverains sont peu nombreux et sans pouvoir officiel. Pourquoi ne pas les ignorer ?",
+      "choix": [
+        "Ils fixent le prix des matières premières de la région",
+        "Ils possèdent la majorité du capital",
+        "Ils décident du salaire du dirigeant",
+        "Ils peuvent alerter les médias, les élus et la justice"
+      ],
+      "bonne": 3,
+      "indice": "Un acteur faible peut-il trouver des alliés ?",
+      "explication": "Un petit groupe peut nuire à la réputation ou bloquer un projet devant un tribunal.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Quel dispositif réduit le risque qu'un dirigeant agisse contre l'intérêt de l'entreprise ?",
+      "choix": [
+        "Un dirigeant qui contrôle lui-même ses comptes et ses primes",
+        "Une prime versée quel que soit le résultat",
+        "Une suppression des assemblées d'actionnaires",
+        "Un conseil d'administration avec des membres indépendants"
+      ],
+      "bonne": 3,
+      "indice": "Qui contrôle le dirigeant ?",
+      "explication": "Des personnes indépendantes surveillent la direction : c'est un mécanisme de gouvernance.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Un reporting extra-financier annonce « nos émissions baissent », sans chiffre ni méthode. Que lui manque-t-il ?",
+      "choix": [
+        "Des données mesurées et comparables d'une année à l'autre",
+        "Une mise en page plus moderne, avec davantage de photos",
+        "Une signature de tous les clients",
+        "Une traduction en cinq langues"
+      ],
+      "bonne": 0,
+      "indice": "Peut-on vérifier l'affirmation ?",
+      "explication": "Sans mesure ni méthode, on ne peut ni vérifier ni comparer.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Un fabricant d'ampoules vend désormais « de la lumière » : il installe, entretient et reste propriétaire. Pourquoi a-t-il intérêt à fabriquer des ampoules solides ?",
+      "choix": [
+        "Il est obligé de les vendre à l'unité",
+        "Il gagne plus quand elles tombent en panne",
+        "Il ne peut plus les récupérer",
+        "Il paie lui-même les remplacements"
+      ],
+      "bonne": 3,
+      "indice": "Qui supporte le coût d'une panne ?",
+      "explication": "Avec l'économie de la fonctionnalité, la durée de vie devient rentable pour le fabricant.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Une marque de « fast fashion » lance 5 % de vêtements en coton bio, et augmente sa production totale de 30 %. Que penser de sa communication « verte » ?",
+      "choix": [
+        "Elle est exacte, car 5 % est supérieur à zéro",
+        "Elle cache une hausse probable de son impact total",
+        "Elle relève de l'économie circulaire",
+        "Elle prouve que son impact total diminue"
+      ],
+      "bonne": 1,
+      "indice": "Regarde les volumes, pas seulement la part de bio.",
+      "explication": "Produire 30 % de plus pèse bien plus lourd que 5 % de bio.",
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Document : la société fictive Ombrelle a réduit ses déchets de 30 %, son taux de démission de 14 % à 9 %, et son bénéfice progresse de 6 %. Quelle conclusion est la mieux formulée ?",
+      "choix": [
+        "La RSE a coûté trop cher, puisque le bénéfice ne monte que de 6 %",
+        "La performance environnementale suffit à juger l'entreprise",
+        "Le bénéfice a progressé grâce à la baisse des déchets seule",
+        "Les trois dimensions de la performance globale progressent"
+      ],
+      "bonne": 3,
+      "indice": "Prudence : corrélation n'est pas preuve.",
+      "explication": "Chaque indicateur illustre une dimension. Rien ne prouve qu'une seule cause explique le bénéfice.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Document : « Notre emballage contient 80 % de carton. » L'emballage précédent en contenait 85 %. Que doit remarquer une copie attentive ?",
+      "choix": [
+        "Le chiffre ne concerne pas l'environnement",
+        "Le chiffre est faux, car il devrait atteindre 100 %",
+        "Le chiffre prouve un progrès environnemental",
+        "Le chiffre est vrai, mais il cache un recul"
+      ],
+      "bonne": 3,
+      "indice": "Compare avec l'ancien emballage.",
+      "explication": "Une information exacte peut tromper si l'on cache la comparaison : 80 % est moins bien que 85 %.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : bénéfice 10 M€. Dividendes 8 M€, formation 0,2 M€, investissements écologiques 0,3 M€. Le dirigeant se dit « partenarial ». Que répondre ?",
+      "choix": [
+        "La répartition montre une priorité donnée aux actionnaires",
+        "La répartition est équilibrée, car chaque poste reçoit de l'argent",
+        "La répartition ne dit rien sur la gouvernance",
+        "La répartition montre une priorité donnée aux salariés"
+      ],
+      "bonne": 0,
+      "indice": "Calcule la part des dividendes.",
+      "explication": "80 % du bénéfice va aux actionnaires, 5 % aux salariés et à l'environnement : les faits contredisent le discours.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Pour comparer la RSE de deux entreprises, quel document est le plus utile ?",
+      "choix": [
+        "Deux interviews de leurs dirigeants",
+        "Deux logos créés par les entreprises elles-mêmes",
+        "Deux rapports vérifiés, avec les mêmes indicateurs",
+        "Deux publicités diffusées la même semaine"
+      ],
+      "bonne": 2,
+      "indice": "Il faut des données comparables et contrôlées.",
+      "explication": "Des indicateurs identiques et vérifiés permettent une vraie comparaison.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : une enseigne fictive de mode veut devenir « circulaire ». Quelle première mesure s'attaque au cœur du problème ?",
+      "choix": [
+        "Imprimer ses catalogues sur du papier recyclé",
+        "Produire moins de collections, mais plus solides",
+        "Planter un arbre pour cent t-shirts vendus",
+        "Remplacer les cintres en plastique des magasins"
+      ],
+      "bonne": 1,
+      "indice": "D'où vient l'essentiel de l'impact ?",
+      "explication": "L'impact vient surtout de la quantité produite et de la courte durée de vie des vêtements.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Dans une étude de cas, quelle phrase analyse vraiment un conflit entre parties prenantes ?",
+      "choix": [
+        "« Les parties prenantes sont importantes pour une entreprise »",
+        "« Fermer le site augmente le dividende, mais supprime 90 emplois »",
+        "« L'entreprise a de nombreuses parties prenantes internes et externes »",
+        "« Les parties prenantes sont les salariés, les clients et les actionnaires »"
+      ],
+      "bonne": 1,
+      "indice": "Cherche deux intérêts opposés.",
+      "explication": "Elle montre qui gagne, qui perd et à cause de quelle décision.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Un élève écrit : « Une association ne peut pas être bien gérée, car elle ne cherche pas le profit ». Quel argument le corrige ?",
+      "choix": [
+        "Elle n'a ni recettes ni dépenses à gérer",
+        "Elle doit équilibrer ses comptes pour réaliser sa mission",
+        "Elle est toujours gérée directement par l'État",
+        "Elle doit verser des dividendes à tous ses adhérents"
+      ],
+      "bonne": 1,
+      "indice": "But non lucratif veut-il dire sans gestion ?",
+      "explication": "Sans recettes suffisantes, plus de projet : une bonne gestion est indispensable, même sans but lucratif.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Délocaliser, c'est…",
+      "choix": [
+        "vendre ses produits sur internet",
+        "réparer ses machines",
+        "embaucher dans sa ville",
+        "déplacer la production dans un autre pays"
+      ],
+      "bonne": 3,
+      "indice": "On change de lieu.",
+      "explication": "L'entreprise ferme ou réduit une production ici pour la faire ailleurs.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q43",
+      "question": "Qui sont les propriétaires d'une société par actions ?",
+      "choix": [
+        "Les riverains",
+        "Les actionnaires",
+        "Les fournisseurs",
+        "Les clients"
+      ],
+      "bonne": 1,
+      "indice": "Ils possèdent des actions.",
+      "explication": "Chaque action représente une part du capital.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Quel comportement est contraire à l'éthique des affaires ?",
+      "choix": [
+        "Refuser un client violent",
+        "Comparer deux fournisseurs",
+        "Publier ses prix",
+        "Payer un élu pour obtenir un marché"
+      ],
+      "bonne": 3,
+      "indice": "Lequel relève de la corruption ?",
+      "explication": "La corruption est illégale et contraire à l'honnêteté.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Le fondateur de Patagonia a transféré la propriété de son entreprise à une structure dédiée au climat. Pourquoi cet exemple est-il souvent cité ?",
+      "choix": [
+        "La marque a cessé de vendre des vêtements",
+        "La RSE y sert seulement à la publicité",
+        "La RSE y est placée au cœur de la stratégie",
+        "La marque a été achetée par un concurrent"
+      ],
+      "bonne": 2,
+      "indice": "À quoi servent désormais les bénéfices ?",
+      "explication": "Les bénéfices financent la protection de l'environnement : l'engagement va bien au-delà d'un slogan.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "Une marque est critiquée pour ses sous-traitants. Que peut-elle inscrire dans ses contrats ?",
+      "choix": [
+        "Des critères sociaux et des contrôles réguliers",
+        "L'interdiction de former les salariés",
+        "Un prix toujours plus bas chaque année",
+        "L'obligation de garder le secret sur les abus"
+      ],
+      "bonne": 0,
+      "indice": "Comment vérifier les conditions de travail ?",
+      "explication": "Les critères et les audits donnent un moyen d'agir sur le sous-traitant.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "q47",
+      "question": "Une entreprise compense un pilier social dégradé par un excellent bilan carbone. Est-ce du développement durable ?",
+      "choix": [
+        "Oui, le social ne compte que pour les associations",
+        "Non, seul le pilier économique compte",
+        "Oui, un pilier excellent suffit toujours",
+        "Non, les trois piliers doivent être conciliés"
+      ],
+      "bonne": 3,
+      "indice": "Combien de piliers faut-il tenir ?",
+      "explication": "Le développement durable cherche l'équilibre : un pilier ne remplace pas l'autre.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q48",
+      "question": "Une charte éthique existe, mais personne ne l'applique. Quel est le meilleur moyen de la rendre utile ?",
+      "choix": [
+        "L'afficher uniquement dans le bureau du dirigeant",
+        "La réécrire avec des mots plus élégants",
+        "Former les équipes et prévoir des sanctions",
+        "La remplacer par une publicité"
+      ],
+      "bonne": 2,
+      "indice": "Un texte seul change-t-il les comportements ?",
+      "explication": "Un engagement vit s'il est connu, expliqué et contrôlé.",
+      "section": 10,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La RSE ne concerne que l'environnement.",
+      "vrai": false,
+      "explication": "Elle a aussi un pilier social et un pilier économique.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Une mutuelle de santé appartient à l'économie sociale et solidaire.",
+      "vrai": true,
+      "explication": "Les mutuelles reposent sur la solidarité entre leurs adhérents.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Réparer un appareil fait partie de l'économie circulaire.",
+      "vrai": true,
+      "explication": "On prolonge sa durée de vie au lieu de le jeter.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Toutes les parties prenantes veulent la même chose.",
+      "vrai": false,
+      "explication": "Leurs attentes sont souvent opposées : prix bas, salaires, dividendes, calme du quartier.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Une charte éthique écrit les valeurs que l'entreprise s'engage à respecter.",
+      "vrai": true,
+      "explication": "Elle rend les engagements clairs pour tous.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le greenwashing est sans danger pour une marque.",
+      "vrai": false,
+      "explication": "S'il est découvert, la confiance se perd pour longtemps, et des sanctions sont possibles.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "La gouvernance partenariale tient compte des salariés et des clients.",
+      "vrai": true,
+      "explication": "Elle cherche l'équilibre entre toutes les parties prenantes.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Une entreprise qui respecte la loi fait déjà de la RSE.",
+      "vrai": false,
+      "explication": "La loi est un minimum. La RSE commence quand l'entreprise va plus loin, volontairement.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Une organisation de l'ESS n'a pas le droit de faire de bénéfices.",
+      "vrai": false,
+      "explication": "Elle peut en faire. Elle les réinvestit surtout dans son projet : on parle de lucrativité limitée.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Une décision légale peut être contraire à l'éthique.",
+      "vrai": true,
+      "explication": "L'éthique concerne les valeurs morales, au-delà de ce que la loi impose.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Un label sérieux est contrôlé par un organisme indépendant.",
+      "vrai": true,
+      "explication": "Le contrôle par un tiers donne confiance.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Recycler est toujours préférable à réparer.",
+      "vrai": false,
+      "explication": "Réparer évite de refabriquer : cela demande en général moins d'énergie et de matière.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Une externalité négative est payée par l'entreprise qui la cause.",
+      "vrai": false,
+      "explication": "Elle est supportée par d'autres, sauf si une taxe ou une règle l'oblige à payer.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Une politique RSE peut réduire certains coûts.",
+      "vrai": true,
+      "explication": "Économies d'énergie, moins de déchets, moins d'absences : la responsabilité peut aussi faire économiser.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Une gouvernance partenariale ignore les actionnaires.",
+      "vrai": false,
+      "explication": "Elle les prend en compte, mais avec les autres parties prenantes.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Deux entreprises qui publient un rapport RSE ont le même niveau d'engagement.",
+      "vrai": false,
+      "explication": "Il faut comparer les objectifs, les chiffres et les vérifications.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La valeur partagée va plus loin qu'un don à une association.",
+      "vrai": true,
+      "explication": "Le don est ponctuel. La valeur partagée intègre l'utilité sociale à l'activité elle-même.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Pour prouver qu'une démarche RSE est sincère, il suffit de montrer que les ventes augmentent.",
+      "vrai": false,
+      "explication": "Les ventes ne disent rien des actes. Il faut des résultats sociaux et environnementaux mesurés.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "v19",
+      "texte": "Une même décision peut améliorer la performance économique et dégrader la performance sociale.",
+      "vrai": true,
+      "explication": "Une fermeture de site peut augmenter le profit et supprimer des emplois.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v20",
+      "texte": "Louer un produit est toujours plus écologique que l'acheter.",
+      "vrai": false,
+      "explication": "Tout dépend de la durée de vie, des transports et du nombre d'utilisateurs réels.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une fondation sert à verser des dividendes à son créateur.",
+      "vrai": false,
+      "explication": "Elle affecte de l'argent à une cause d'intérêt général.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v22",
+      "texte": "La délocalisation peut allonger les délais de livraison.",
+      "vrai": true,
+      "explication": "La production est plus loin des clients.",
+      "section": 8,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien de piliers le développement durable compte-t-il ?",
+      "reponse": 3,
+      "indice": "Économique, social…",
+      "explication": "Économique, social et environnemental.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Écris le sigle de l'économie sociale et solidaire.",
+      "accepte": [
+        "ESS",
+        "E.S.S."
+      ],
+      "indice": "Trois lettres.",
+      "explication": "ESS = économie sociale et solidaire.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Une usine réduit ses émissions de 2 500 à 2 100 tonnes de CO2. Calcule la baisse, en % (sans signe).",
+      "reponse": 16,
+      "unite": "%",
+      "indice": "Écart ÷ valeur de départ.",
+      "explication": "400 ÷ 2 500 × 100 = 16 %.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Sur 900 vestes reprises, 540 sont revendues. Calcule le taux de réemploi, en %.",
+      "reponse": 60,
+      "unite": "%",
+      "indice": "Revendues ÷ reprises × 100.",
+      "explication": "540 ÷ 900 × 100 = 60 %.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Donne le mot français proche de « greenwashing ».",
+      "accepte": [
+        "écoblanchiment",
+        "ecoblanchiment",
+        "éco-blanchiment",
+        "eco-blanchiment",
+        "verdissement"
+      ],
+      "indice": "Éco + blanchir.",
+      "explication": "On parle d'écoblanchiment.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Une coopérative compte 80 membres. L'un a apporté 20 % du capital. De combien de voix dispose-t-il ?",
+      "reponse": 1,
+      "indice": "Une personne…",
+      "explication": "Une personne, une voix : l'argent apporté ne donne pas plus de pouvoir.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s7",
+      "question": "Une entreprise annonce 40 % de baisse de ses émissions, de 5 000 à 3 000 tonnes. Mais elle a sous-traité une activité qui en émet 1 200. Calcule la vraie baisse, en %.",
+      "reponse": 16,
+      "unite": "%",
+      "indice": "Ajoute les émissions déplacées.",
+      "explication": "3 000 + 1 200 = 4 200 tonnes ; (5 000 − 4 200) ÷ 5 000 = 16 %.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Un téléphone neuf émet 80 kg de CO2 à la fabrication, un reconditionné 12 kg. Une entreprise achète 150 téléphones reconditionnés au lieu de neufs. Combien de kg de CO2 évite-t-elle ?",
+      "reponse": 10200,
+      "unite": "kg",
+      "indice": "Calcule l'écart par téléphone.",
+      "explication": "80 − 12 = 68 kg ; 68 × 150 = 10 200 kg.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : émissions 8 400 tonnes pour 60 M€ de ventes en N ; 8 800 tonnes pour 80 M€ en N+1. Calcule les émissions par million d'euros de ventes en N+1, en tonnes.",
+      "reponse": 110,
+      "unite": "tonnes",
+      "indice": "Émissions ÷ ventes, pour N+1.",
+      "explication": "8 800 ÷ 80 = 110 tonnes par M€, contre 140 en N : l'entreprise est plus efficace, mais pollue plus au total.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : une marque vend 500 000 pièces neuves par an. Elle veut remplacer 12 % de ces ventes par de la seconde main, puis augmenter ce nombre de moitié l'année suivante. Combien de pièces de seconde main la deuxième année ?",
+      "reponse": 90000,
+      "indice": "Calcule d'abord 12 %.",
+      "explication": "500 000 × 12 % = 60 000 ; 60 000 × 1,5 = 90 000 pièces.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Un magasin loue une tondeuse à 24 clients par an, au lieu de vendre 24 tondeuses. Combien de tondeuses n'ont pas besoin d'être fabriquées ?",
+      "reponse": 23,
+      "indice": "Une seule suffit pour tous.",
+      "explication": "24 − 1 = 23 tondeuses évitées : c'est l'intérêt de l'économie de la fonctionnalité.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "s12",
+      "question": "Une réunion rassemble 6 salariés, 3 clients, 2 riverains et 1 banquier. Combien de parties prenantes externes y participent ?",
+      "reponse": 6,
+      "indice": "Retire les personnes qui font partie de l'entreprise.",
+      "explication": "Clients, riverains et banquier : 3 + 2 + 1 = 6.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s13",
+      "question": "Un bénéfice de 6 M€ est réparti : 45 % aux actionnaires, 25 % aux salariés, le reste investi. Calcule la somme investie, en M€.",
+      "reponse": 1.8,
+      "unite": "M€",
+      "tolerance": 0.01,
+      "indice": "Calcule d'abord la part restante.",
+      "explication": "100 − 45 − 25 = 30 % ; 6 × 30 % = 1,8 M€.",
+      "section": 13,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quel pilier du développement durable ?",
+      "consigne": "Range chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Social"
+        },
+        {
+          "id": "c3",
+          "libelle": "Environnemental"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Investir pour durer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Prévenir les accidents",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Réduire les émissions de CO2",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Économiser l'eau",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Rester rentable",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Garantir l'égalité des salaires",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Que veut chaque partie prenante ?",
+      "consigne": "Associe chaque attente à l'acteur.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Actionnaires"
+        },
+        {
+          "id": "c2",
+          "libelle": "Salariés"
+        },
+        {
+          "id": "c3",
+          "libelle": "Clients"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un produit de qualité",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Un emploi stable",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Des dividendes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une action qui prend de la valeur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Un bon salaire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Un prix juste",
+          "categorie": "c3"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Linéaire ou circulaire ?",
+      "consigne": "Range chaque pratique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Modèle linéaire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Économie circulaire"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un téléphone reconditionné",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un appareil impossible à réparer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un pull fait de fibres recyclées",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un gobelet jeté après usage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une bouteille consignée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quelle organisation de l'ESS ?",
+      "consigne": "Associe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Association"
+        },
+        {
+          "id": "c2",
+          "libelle": "Coopérative"
+        },
+        {
+          "id": "c3",
+          "libelle": "Mutuelle"
+        },
+        {
+          "id": "c4",
+          "libelle": "Fondation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un don important finance la recherche médicale",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Une société dirigée par ses salariés associés",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un club de judo géré par des bénévoles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une laiterie détenue par ses éleveurs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Des adhérents cotisent pour leurs frais de santé",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Une épicerie solidaire sans but lucratif",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Externalité positive ou négative ?",
+      "consigne": "Quel est l'effet sur les autres ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Positive"
+        },
+        {
+          "id": "c2",
+          "libelle": "Négative"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Des abeilles pollinisent le verger voisin",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Des rejets salissent la rivière",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une façade rénovée embellit la rue",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Des camions font du bruit la nuit",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Actionnariale ou partenariale ?",
+      "consigne": "À quelle gouvernance chaque décision se rattache-t-elle ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Actionnariale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Partenariale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Consulter les riverains avant d'agrandir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Faire entrer des salariés au conseil",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Verser tout le bénéfice en dividendes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Payer le dirigeant selon le cours de l'action",
+          "categorie": "c1"
+        }
+      ],
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Preuve ou slogan ?",
+      "consigne": "Peut-on vérifier chaque affirmation ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Vérifiable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Slogan"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Nous aimons la planète »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Label commerce équitable obtenu en 2024 »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Émissions réduites de 18 % depuis 2020, audit publié »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« La marque verte par excellence »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "« Un produit naturellement responsable »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c8",
+      "titre": "Quel acteur s'oppose à quel projet ?",
+      "consigne": "Une usine veut travailler la nuit. Que pense probablement chaque acteur ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Plutôt favorable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Plutôt défavorable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le riverain, qui craint le bruit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le salarié, qui craint pour son sommeil",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Le client pressé d'être livré",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "L'actionnaire, qui attend plus de ventes",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Quelle pratique circulaire ?",
+      "consigne": "Associe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Réemploi et réparation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Recyclage"
+        },
+        {
+          "id": "c3",
+          "libelle": "Économie de la fonctionnalité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une boutique de seconde main",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un atelier de pièces détachées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Des vélos loués au mois",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Des pneus transformés en sol de jeu",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Du verre fondu pour refaire du verre",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Des photocopieurs facturés à la page",
+          "categorie": "c3"
+        }
+      ],
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Relier, pas seulement lister",
+      "consigne": "Quel moyen d'action chaque acteur possède-t-il ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Le vote"
+        },
+        {
+          "id": "c2",
+          "libelle": "L'arrêt du travail"
+        },
+        {
+          "id": "c3",
+          "libelle": "Le refus d'acheter"
+        },
+        {
+          "id": "c4",
+          "libelle": "La plainte en justice"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un actionnaire en assemblée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un membre de coopérative",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Des salariés en désaccord avec les horaires",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Une cantine qui change de fournisseur",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Des clients choqués par une publicité",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Des riverains gênés par une pollution illégale",
+          "categorie": "c4"
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "ESS ou entreprise classique ?",
+      "consigne": "Range chaque organisation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Économie sociale et solidaire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Entreprise classique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une chaîne de magasins détenue par un groupe",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Une société cotée en bourse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une mutuelle",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une coopérative",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une association d'aide aux devoirs",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les bouteilles de Sourcéa",
+      "contexte": "La marque fictive Sourcéa colle une feuille verte sur ses bouteilles et écrit « 100 % respectueuse de la nature ». Les bouteilles ne contiennent aucun plastique recyclé, et l'usine n'a rien changé.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment qualifier cette communication ?",
+          "choix": [
+            "Du greenwashing",
+            "Un label",
+            "Un reporting",
+            "De l'éco-conception"
+          ],
+          "bonne": 0,
+          "explication": "Le message n'est suivi d'aucun acte.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le risque principal ?",
+          "choix": [
+            "Une baisse de la natalité",
+            "Une perte de confiance durable",
+            "Un manque d'eau dans l'usine",
+            "Une hausse du prix du verre"
+          ],
+          "bonne": 1,
+          "explication": "Une fois découverte, la tromperie abîme la réputation, et la marque peut être sanctionnée.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle première action serait sincère ?",
+          "choix": [
+            "Tourner une publicité en forêt",
+            "Agrandir la feuille verte sur l'étiquette",
+            "Changer le nom de la source",
+            "Intégrer du plastique recyclé et publier le pourcentage"
+          ],
+          "bonne": 3,
+          "explication": "L'action est réelle et mesurable.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Une enquête embarrassante",
+      "contexte": "Une ONG révèle que des sous-traitants de la marque fictive Filéa font travailler leurs salariés 14 heures par jour. Des clients appellent au boycott. L'action de Filéa perd 12 %.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle partie prenante donne l'alerte ?",
+          "choix": [
+            "L'ONG",
+            "L'actionnaire",
+            "L'État",
+            "Le fournisseur"
+          ],
+          "bonne": 0,
+          "explication": "C'est elle qui publie l'enquête.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Quel pilier du développement durable est en cause ?",
+          "choix": [
+            "Économique",
+            "Aucun",
+            "Environnemental",
+            "Social"
+          ],
+          "bonne": 3,
+          "explication": "Il s'agit des conditions de travail.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réponse est la plus solide ?",
+          "choix": [
+            "Contrôler les ateliers et publier les résultats",
+            "Attaquer l'ONG en public",
+            "Lancer une promotion de 50 %",
+            "Attendre que les clients oublient"
+          ],
+          "bonne": 0,
+          "explication": "On agit sur la cause du problème, et on le prouve.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Faut-il délocaliser chez Coutura ?",
+      "contexte": "L'entreprise fictive Coutura emploie 120 personnes. Délocaliser ferait passer le coût d'une chemise de 18 € à 11 €, pour 200 000 chemises par an. Une étude prévoit que 15 % des clients partiraient, choqués. Chaque chemise se vend 30 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la marge totale actuelle ?",
+          "choix": [
+            "3 800 000 €",
+            "6 000 000 €",
+            "2 400 000 €",
+            "1 200 000 €"
+          ],
+          "bonne": 2,
+          "explication": "(30 − 18) × 200 000 = 2 400 000 €.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quelle serait la marge totale après délocalisation ?",
+          "choix": [
+            "3 230 000 €",
+            "3 800 000 €",
+            "5 100 000 €",
+            "2 040 000 €"
+          ],
+          "bonne": 0,
+          "explication": "200 000 × 85 % = 170 000 chemises ; 170 000 × 19 = 3 230 000 €.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que montre cette comparaison ?",
+          "choix": [
+            "Le projet est neutre pour toutes les parties",
+            "Le projet est rentable et sans effet sur l'emploi",
+            "Le projet est rentable, mais son coût social est élevé",
+            "Le projet fait perdre de l'argent à Coutura"
+          ],
+          "bonne": 2,
+          "explication": "L'économique progresse, mais 120 emplois et l'image sont en jeu.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle solution chercherait un compromis ?",
+          "choix": [
+            "Garder le haut de gamme en France et automatiser une partie",
+            "Doubler le prix sans rien changer",
+            "Fermer l'usine sans prévenir les salariés",
+            "Délocaliser en cachant l'information aux clients"
+          ],
+          "bonne": 0,
+          "explication": "On améliore les coûts tout en gardant des emplois et l'image de la marque.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "k4",
+      "titre": "Un café pas comme les autres",
+      "contexte": "Le café fictif La Passerelle est une coopérative de 15 salariés associés. Bénéfice de l'année : 40 000 €. L'assemblée décide de garder 60 % pour rénover la cuisine et de répartir le reste à parts égales entre les salariés.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle somme va à la rénovation ?",
+          "choix": [
+            "24 000 €",
+            "40 000 €",
+            "16 000 €",
+            "60 000 €"
+          ],
+          "bonne": 0,
+          "explication": "40 000 × 60 % = 24 000 €.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Combien reçoit chaque salarié, arrondi à l'euro ?",
+          "choix": [
+            "2 667 €",
+            "1 600 €",
+            "400 €",
+            "1 067 €"
+          ],
+          "bonne": 3,
+          "explication": "16 000 ÷ 15 = 1 066,67 €, soit environ 1 067 €.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Un salarié qui a apporté plus de capital vote-t-il davantage ?",
+          "choix": [
+            "Oui, selon son apport",
+            "Non, chacun a une voix",
+            "Oui, s'il est là depuis longtemps",
+            "Non, seul le gérant vote"
+          ],
+          "bonne": 1,
+          "explication": "C'est le principe démocratique de la coopérative.",
+          "section": 4
+        },
+        {
+          "id": "s4",
+          "question": "Quel principe de l'ESS montre la rénovation ?",
+          "choix": [
+            "La recherche du dividende maximum",
+            "La gestion par l'État",
+            "Le réinvestissement des bénéfices dans le projet",
+            "L'absence totale de bénéfice"
+          ],
+          "bonne": 2,
+          "explication": "L'argent sert d'abord le projet commun.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : Modalys change de modèle",
+      "contexte": "Document : la chaîne fictive Modalys vend 4 millions de vêtements par an, portés sept fois en moyenne. Les invendus (8 %) sont détruits. Une loi va interdire cette destruction. Un concurrent fait déjà 10 % de ses ventes en seconde main. Le fonds actionnaire exige « zéro baisse du bénéfice ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien de vêtements invendus Modalys détruit-elle chaque année ?",
+          "choix": [
+            "320 000",
+            "500 000",
+            "400 000",
+            "32 000"
+          ],
+          "bonne": 0,
+          "explication": "4 000 000 × 8 % = 320 000 vêtements.",
+          "section": 16
+        },
+        {
+          "id": "s2",
+          "question": "Quel facteur externe oblige Modalys à réagir vite ?",
+          "choix": [
+            "La nouvelle loi",
+            "Le prix du coton",
+            "La couleur des vêtements",
+            "Le nombre de magasins"
+          ],
+          "bonne": 0,
+          "explication": "Une contrainte légale s'impose à tous, à une date précise.",
+          "section": 16
+        },
+        {
+          "id": "s3",
+          "question": "Quelle proposition répond à la loi et au bénéfice attendu ?",
+          "choix": [
+            "Revendre les invendus et les retours en seconde main",
+            "Stocker les invendus dans un entrepôt pendant dix ans",
+            "Doubler la production pour baisser les coûts",
+            "Donner les vêtements neufs sans limite"
+          ],
+          "bonne": 0,
+          "explication": "On transforme un déchet en recette, comme le fait déjà un concurrent.",
+          "section": 16
+        },
+        {
+          "id": "s4",
+          "question": "Quel message publicitaire éviterait le greenwashing ?",
+          "choix": [
+            "« Achetez plus, vous protégerez la nature »",
+            "« Une collection 100 % verte et naturelle »",
+            "« Modalys, la mode qui sauve la planète »",
+            "« 320 000 vêtements sauvés cette année : voici comment »"
+          ],
+          "bonne": 3,
+          "explication": "Le message cite une action réelle et un chiffre vérifiable.",
+          "section": 16
+        }
+      ],
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la gouvernance de Solarena",
+      "contexte": "Document : la société fictive Solarena installe des panneaux solaires. Conseil d'administration : 8 représentants des actionnaires, 0 salarié, 0 membre indépendant. Le dirigeant préside le conseil. Accidents : +40 % en un an. Dividendes : +25 %. Une association de clients demande un « siège à la table ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel problème de contrôle ce conseil pose-t-il ?",
+          "choix": [
+            "Le conseil a trop de membres indépendants",
+            "Le conseil compte trop de salariés",
+            "Le dirigeant préside l'organe qui doit le contrôler",
+            "Le conseil se réunit dans une salle trop petite"
+          ],
+          "bonne": 2,
+          "explication": "Celui qui est contrôlé dirige le contrôle : l'équilibre des pouvoirs est faible.",
+          "section": 13
+        },
+        {
+          "id": "s2",
+          "question": "Quelle gouvernance décrivent ces données ?",
+          "choix": [
+            "Démocratique",
+            "Coopérative",
+            "Partenariale",
+            "Actionnariale"
+          ],
+          "bonne": 3,
+          "explication": "Seuls les actionnaires sont représentés, et le dividende augmente fortement.",
+          "section": 13
+        },
+        {
+          "id": "s3",
+          "question": "Quel indicateur doit alerter le conseil ?",
+          "choix": [
+            "Le nombre de ses membres",
+            "La hausse des dividendes",
+            "La demande de panneaux",
+            "La hausse des accidents"
+          ],
+          "bonne": 3,
+          "explication": "+40 % d'accidents : la performance sociale se dégrade.",
+          "section": 13
+        },
+        {
+          "id": "s4",
+          "question": "Quelle réforme rendrait la gouvernance plus partenariale ?",
+          "choix": [
+            "Supprimer le conseil d'administration",
+            "Augmenter encore les dividendes",
+            "Ajouter deux représentants des actionnaires",
+            "Ouvrir des sièges aux salariés et à des membres indépendants"
+          ],
+          "bonne": 3,
+          "explication": "D'autres intérêts seraient représentés, et le contrôle serait plus indépendant.",
+          "section": 13
+        }
+      ],
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : la crise de Chaussalia",
+      "contexte": "Document : la marque fictive Chaussalia est accusée de polluer une rivière par l'un de ses fournisseurs. Ventes : −9 % en un mois. Le service communication propose une campagne « Nous aimons l'eau ». Le service achats propose de changer les contrats : contrôle annuel des rejets et rupture en cas de fraude, pour 0,4 M€ par an.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle proposition traite la cause ?",
+          "choix": [
+            "Aucune des deux",
+            "Les deux de la même façon",
+            "Celle du service communication",
+            "Celle du service achats"
+          ],
+          "bonne": 3,
+          "explication": "Elle agit sur les rejets du fournisseur, à l'origine de la crise.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi la campagne seule serait-elle dangereuse ?",
+          "choix": [
+            "Elle passerait pour du greenwashing",
+            "Elle est interdite aux marques de chaussures",
+            "Elle ferait connaître la rivière",
+            "Elle coûterait forcément plus de 0,4 M€"
+          ],
+          "bonne": 0,
+          "explication": "Communiquer sans agir aggraverait la perte de confiance.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Les ventes mensuelles étaient de 5 M€. Combien Chaussalia a-t-elle perdu ce mois-là ?",
+          "choix": [
+            "0,9 M€",
+            "4,55 M€",
+            "0,05 M€",
+            "0,45 M€"
+          ],
+          "bonne": 3,
+          "explication": "5 × 9 % = 0,45 M€, soit plus que le coût annuel des contrôles.",
+          "section": 12
+        },
+        {
+          "id": "s4",
+          "question": "Dans quel ordre agir ?",
+          "choix": [
+            "Corriger la pollution, faire vérifier, puis communiquer",
+            "Changer de logo, puis corriger la pollution",
+            "Communiquer, attendre, puis corriger si besoin",
+            "Faire vérifier, communiquer, puis ne rien changer"
+          ],
+          "bonne": 0,
+          "explication": "Les actes et les preuves viennent avant le message.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "La nuit chez Panorine",
+      "contexte": "La boulangerie industrielle fictive Panorine veut produire la nuit. Les riverains craignent le bruit. Les salariés demandent une prime. Le supermarché client veut être livré à 6 heures. L'actionnaire attend une hausse des ventes.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qui est une partie prenante interne ?",
+          "choix": [
+            "La mairie",
+            "Les riverains",
+            "Le supermarché",
+            "Les salariés"
+          ],
+          "bonne": 3,
+          "explication": "Les salariés font partie de l'entreprise.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel acteur est favorable au projet ?",
+          "choix": [
+            "L'association antibruit",
+            "Le riverain",
+            "Le voisin de l'usine",
+            "Le supermarché client"
+          ],
+          "bonne": 3,
+          "explication": "Il veut être livré tôt le matin.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quelle solution répond aux riverains sans abandonner le projet ?",
+          "choix": [
+            "Interdire aux riverains de se plaindre",
+            "Isoler l'atelier et utiliser des camions silencieux",
+            "Supprimer la prime des salariés",
+            "Livrer le supermarché à midi"
+          ],
+          "bonne": 1,
+          "explication": "On réduit la gêne : c'est un compromis entre des attentes opposées.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    }
+  ]
+}
