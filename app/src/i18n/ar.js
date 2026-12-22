@@ -251,6 +251,7 @@ export default {
   generateClassCode: 'إنشاء رمز قسمي',
   manageStudents: 'إدارة التلاميذ', manageStudentsHint: 'عيّن مجموعة أو استبعد تلميذًا من القسم.',
   excludeConfirm: 'استبعاد', exclude: 'استبعاد من القسم', bannedFromClass: 'تم استبعادك من هذا القسم ولا يمكنك الانضمام إليه بعد الآن.',
+  bannedTitle: 'الطلاب المستبعدون', bannedStudent: 'طالب مستبعد', reinstate: 'إعادة القبول', reinstateFailed: 'فشل: أعد المحاولة.',
   iAm: 'أنا', forgotPassword: 'نسيت كلمة المرور؟',
   resetIntro: 'أدخل بريدك الإلكتروني: سنرسل لك رمز استرداد.',
   resetCodeIntro: 'أدخل الرمز الذي وصلك بالبريد، ثم اختر كلمة مرور جديدة.',

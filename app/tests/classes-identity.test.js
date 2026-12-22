@@ -69,3 +69,14 @@ test('duel : un réessai après réponse perdue réutilise la clé primaire et v
   getJSON.mockResolvedValue([{id:args.requestId,challenger_score:999}])
   await expect(createDuel(args)).rejects.toThrow('duplicate')
 })
+
+describe('membres de la classe',()=>{
+ test('les cours d’une ancienne semaine ne comptent pas cette semaine, et la photo peut être omise',async()=>{
+  const {fetchMembers}=await import('../src/classroom.js')
+  const {isoWeekKey}=await import('../src/classroom.js')
+  getJSON.mockResolvedValue([{device_id:'a',courses_week:5,week:'2020-W01'},{device_id:'b',courses_week:3,week:isoWeekKey()}])
+  const rows=await fetchMembers('stmg-abc23',{photo:false})
+  expect(rows.map(r=>r.courses_week)).toEqual([0,3])
+  expect(String(getJSON.mock.calls.at(-1)[0])).not.toContain('photo')
+ })
+})

@@ -42,9 +42,13 @@ export async function ensureMember({ classCode, name, photo }) {
   }], 'resolution=ignore-duplicates,return=minimal')
 }
 
-export async function fetchMembers(classCode) {
-  const cols = 'device_id,name,photo,role,group_id,xp,streak,courses_week,week,active_day,subjects,updated_at'
-  return getJSON(rest(`class_member?select=${cols}&class_code=eq.${enc(normalizeCode(classCode))}&order=courses_week.desc,xp.desc&limit=300`))
+// `photo: false` : sans les photos (jusqu'à 40 ko chacune), pour les écrans qui n'affichent que des chiffres.
+// `courses_week` n'est valable que pour la semaine en cours : un élève absent garde sinon les cours de la semaine passée.
+export async function fetchMembers(classCode, { photo = true } = {}) {
+  const cols = `device_id,name,${photo ? 'photo,' : ''}role,group_id,xp,streak,courses_week,week,active_day,subjects,updated_at`
+  const semaine = isoWeekKey()
+  const rows = await getJSON(rest(`class_member?select=${cols}&class_code=eq.${enc(normalizeCode(classCode))}&order=courses_week.desc,xp.desc&limit=300`))
+  return rows.map((m) => (m.week && m.week !== semaine ? { ...m, courses_week: 0 } : m))
 }
 
 // Les adhésions sont distinctes de la classe active du profil.
@@ -330,6 +334,10 @@ export async function banStudent({ classCode, deviceId: dev }) {
 }
 export async function unbanStudent({ classCode, deviceId: dev }) {
   await send('DELETE', `class_ban?class_code=eq.${enc(normalizeCode(classCode))}&device_id=eq.${enc(dev)}`)
+}
+export async function fetchBans(classCode) {
+  const rows = await getJSON(rest(`class_ban?select=device_id&class_code=eq.${enc(normalizeCode(classCode))}&limit=200`))
+  return rows.map((r) => r.device_id)
 }
 export async function isBanned(classCode, dev) {
   const rows = await getJSON(rest(`class_ban?select=device_id&class_code=eq.${enc(normalizeCode(classCode))}&device_id=eq.${enc(dev || deviceId())}&limit=1`))
