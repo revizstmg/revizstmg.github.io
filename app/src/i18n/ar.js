@@ -162,6 +162,7 @@ export default {
   rankPrivacy: 'سيكون اسمك وصورتك مرئيَّين لبقية تلاميذ القسم.',
   account: 'الحساب', createAccount: 'إنشاء حساب', loginTab: 'تسجيل الدخول', createMyAccount: 'إنشاء حسابي',
   heardTitle: 'كيف سمعت عنا؟', optional: 'اختياري', heard_ia: 'ذكاء اصطناعي (ChatGPT…)', heard_tiktok: 'تيك توك', heard_instagram: 'إنستغرام', heard_youtube: 'يوتيوب', heard_bouche: 'من صديق أو زميل', heard_google: 'بحث في غوغل', heard_prof: 'أستاذي أو مدرستي', heard_autre: 'أخرى',
+  heardWhy: 'سؤال واحد فقط لنعرف أين نعرّف بالموقع.', heardSkip: 'لا، شكرًا', heardSend: 'إرسال',
   roleStudent: 'تلميذ', roleTeacher: 'أستاذ', emailField: 'البريد الإلكتروني', passwordField: 'كلمة المرور',
   classCodeOptional: 'رمز القسم (اختياري)', continueNoAccount: 'المتابعة بدون حساب', pleaseWait: 'لحظة…',
   confirmEmailMsg: 'تم إنشاء الحساب! تحقق من بريدك لتأكيده، ثم سجّل الدخول.',

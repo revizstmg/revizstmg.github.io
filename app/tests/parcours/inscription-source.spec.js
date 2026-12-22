@@ -51,3 +51,29 @@ test('inscription : sans réponse, le compte se crée quand même (aucune métad
   expect(corps[0].data).toBeUndefined()
   expect(erreurs).toEqual([])
 })
+
+test('compte existant sans réponse : la question est posée une seule fois', async ({ page }) => {
+  const erreurs = await preparer(page)
+  const id = '00000000-0000-4000-8000-000000000001'
+  const puts = []
+  await page.route('https://*.supabase.co/**', (route) => {
+    const req = route.request(), path = new URL(req.url()).pathname
+    const json = (b) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(b) })
+    if (path.endsWith('/auth/v1/user') && req.method() === 'PUT') { puts.push(req.postDataJSON()); return json({ id, email: 'lea@test.fr', user_metadata: req.postDataJSON().data }) }
+    return json([])
+  })
+  await page.addInitScript((uid) => {
+    localStorage.setItem('stmg_cookies_info', '1'); localStorage.setItem('stmg_session', JSON.stringify({ token: 'jeton-de-test-assez-long-123456', refresh: 'r', expires_at: Math.floor(Date.now() / 1000) + 3000, user: { id: uid, email: 'lea@test.fr' } }))
+  }, id)
+  await page.goto('./')
+  const fenetre = page.getByRole('dialog', { name: /Comment as-tu entendu parler de nous/ })
+  await fenetre.getByRole('button', { name: 'Instagram' }).click()
+  await fenetre.getByRole('button', { name: 'Envoyer' }).click()
+  await expect(fenetre).toHaveCount(0)
+  await expect.poll(() => puts.length).toBe(1)
+  expect(puts[0]).toEqual({ data: { source: 'instagram' } })
+  await page.reload()
+  await attendreAccueil(page)
+  await expect(page.getByRole('dialog', { name: /Comment as-tu entendu parler de nous/ })).toHaveCount(0)
+  expect(erreurs).toEqual([])
+})

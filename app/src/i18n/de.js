@@ -395,6 +395,7 @@ export default {
   "loginTab": "Einloggen",
   "createMyAccount": "Mein Konto erstellen",
   "heardTitle": "Wie hast du von uns erfahren?",
+  "heardWhy": "Nur eine Frage, damit wir wissen, wo wir bekannter werden sollten.", "heardSkip": "Nein danke", "heardSend": "Senden",
   "optional": "optional",
   "heard_ia": "Eine KI (ChatGPT…)",
   "heard_tiktok": "TikTok",

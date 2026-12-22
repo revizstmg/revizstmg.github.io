@@ -162,6 +162,8 @@ export async function signUp({ email, password, data: meta }) {
 export async function majMetadonnees(meta) {
   const res = await authFetch(`${SUPA_URL}/auth/v1/user`, { method: 'PUT', body: JSON.stringify({ data: meta }) })
   if (!res.ok) throw new Error('metadonnees ' + res.status)
+  const user = await res.json().catch(() => null)
+  if (user?.id && getSession()?.user?.id === user.id) saveSession({ access_token: getSession().token, user })
 }
 
 export async function signIn({ email, password }) {

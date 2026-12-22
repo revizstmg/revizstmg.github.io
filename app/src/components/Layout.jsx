@@ -26,6 +26,7 @@ import { useFenetreClavier } from './clavier.js'
 import { InstallBanner } from './InstallApp.jsx'
 import { BandeauCookies, useInfoCookiesLue } from './BandeauCookies.jsx'
 import { BandeauEssai } from './CompteRequis.jsx'
+import QuestionSource from './QuestionSource.jsx'
 import EtatSauvegarde, { IndicateurSauvegarde } from './EtatSauvegarde.jsx'
 import { usePublicText, useT, useLang } from '../i18n.js'
 import { useNiveauAcces } from './Reserve.jsx'
@@ -355,6 +356,7 @@ export default function Layout({ children }) {
       {a11yOpen && <Suspense fallback={null}><Accessibility onClose={() => setA11yOpen(false)} /></Suspense>}
       <BadgeToast />
       <DailyRewardModal />
+      <QuestionSource />
       <BandeauCookies />
       <InstallBanner />
       <ReminderScheduler />

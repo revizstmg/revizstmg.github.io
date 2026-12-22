@@ -7,6 +7,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { LEVELS, subjectsForTrack } from '../data/tracks.js'
 import { useT } from '../i18n.js'
+import { SOURCES } from '../sources.js'
 import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem } from '../classroom.js'
@@ -33,9 +34,6 @@ const TAUGHT = [
 function shouldWelcome(state){
  try{const key='revizstmg-welcome:'+ (state.account?.id||'trial');return !sessionStorage.getItem(key)}catch{return true}
 }
-// Comment l'élève a connu RévizSTMG : identifiants gardés avec le compte (métadonnées Supabase Auth), libellés traduits.
-const SOURCES = [['ia', '🤖'], ['tiktok', '🎵'], ['instagram', '📸'], ['youtube', '▶️'], ['bouche', '🗣️'], ['google', '🔎'], ['prof', '🏫'], ['autre', '✨']]
-
 export default function Welcome() {
   const { state, applyOnboarding, setAccount, setClassCode, setPhoto, setTeacherClasses, restoreAccount } = useStore()
   const t = useT()
