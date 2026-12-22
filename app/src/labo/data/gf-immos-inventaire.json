@@ -810,6 +810,141 @@
       "notion": "Charge calculée",
       "section": 7,
       "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Un four acheté 9 000 € HT est amorti sur 5 ans en linéaire. Quelle est l'annuité ?",
+      "choix": [
+        "2 160 €",
+        "1 800 €",
+        "1 500 €",
+        "9 000 €"
+      ],
+      "bonne": 1,
+      "indice": "Divise la valeur d'origine par la durée.",
+      "explication": "9 000 ÷ 5 = 1 800 € par an.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q35",
+      "question": "Une machine de 24 000 € amortie sur 4 ans est mise en service le 1er juillet. Exercice du 1er janvier au 31 décembre. Quelle est la dotation de la première année ?",
+      "choix": [
+        "12 000 €",
+        "3 000 €",
+        "4 000 €",
+        "6 000 €"
+      ],
+      "bonne": 1,
+      "indice": "Elle n'a servi que six mois.",
+      "explication": "Annuité pleine : 6 000 €. Pour 6 mois sur 12 : 6 000 × 6 ÷ 12 = 3 000 €.",
+      "section": 23,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Une machine de 30 000 €, amortie en linéaire, a une VNC de 12 000 € après 3 ans complets. Quelle est la durée d'amortissement ?",
+      "choix": [
+        "6 ans",
+        "4 ans",
+        "5 ans",
+        "3 ans"
+      ],
+      "bonne": 2,
+      "indice": "Trouve d'abord l'annuité.",
+      "explication": "Cumul : 18 000 € en 3 ans, donc 6 000 € par an. 30 000 ÷ 6 000 = 5 ans.",
+      "section": 23,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Le stock final a été compté 2 000 € trop haut. Quel est l'effet sur le résultat ?",
+      "choix": [
+        "Il est trop élevé de 4 000 €",
+        "Il est trop faible de 2 000 €",
+        "Il ne change pas",
+        "Il est trop élevé de 2 000 €"
+      ],
+      "bonne": 3,
+      "indice": "Un stock final plus haut réduit les achats consommés.",
+      "explication": "Les charges consommées sont sous-évaluées de 2 000 €, donc le résultat est surévalué d'autant.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q38",
+      "question": "Document : machine 42 000 € HT ; transport 1 200 € HT ; mise en service 1 800 € HT ; formation du personnel 900 € HT ; TVA 20 %. Seuls le prix, le transport et la mise en service entrent dans le coût. Quelle est la valeur d'origine ?",
+      "choix": [
+        "45 000 €",
+        "42 000 €",
+        "54 000 €",
+        "45 900 €"
+      ],
+      "bonne": 0,
+      "indice": "Additionne les montants HT retenus.",
+      "explication": "42 000 + 1 200 + 1 800 = 45 000 €. La formation reste en charge et la TVA est déductible.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "« Notre dotation aux amortissements de 12 000 € a vidé notre compte en banque. » Quelle correction faut-il apporter ?",
+      "choix": [
+        "C'est une charge calculée : l'argent est sorti à l'achat du bien",
+        "C'est une dette : l'argent sortira à la fin de l'amortissement",
+        "C'est une épargne : l'argent est déposé sur un compte bloqué",
+        "C'est un produit calculé : l'argent est entré à l'achat du bien"
+      ],
+      "bonne": 0,
+      "indice": "Quand le bien a-t-il été payé ?",
+      "explication": "La dotation constate l'usure. Elle diminue le résultat, mais aucun argent ne sort cette année-là.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : prime d'assurance de 2 400 € payée le 1er octobre N pour 12 mois. Exercice clos le 31 décembre. Quelle part concerne l'exercice N ?",
+      "choix": [
+        "800 €",
+        "1 800 €",
+        "2 400 €",
+        "600 €"
+      ],
+      "bonne": 3,
+      "indice": "Compte les mois d'octobre à décembre.",
+      "explication": "3 mois sur 12 : 2 400 × 3 ÷ 12 = 600 €. Les 1 800 € restants sont une charge constatée d'avance.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Une créance de 3 600 € TTC (TVA 20 %) était dépréciée à 30 %. Le client est maintenant en faillite, sans rien pour payer. Quelle est la perte définitive HT ?",
+      "choix": [
+        "3 600 €",
+        "900 €",
+        "3 000 €",
+        "2 100 €"
+      ],
+      "bonne": 2,
+      "indice": "Passe au hors taxes.",
+      "explication": "3 600 ÷ 1,20 = 3 000 € HT. La TVA est récupérable et la dépréciation, devenue inutile, est reprise.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Une boutique de mode a un stock final trois fois plus élevé que d'habitude. Quel risque ce stock crée-t-il ?",
+      "choix": [
+        "Une dette envers les clients qui n'ont pas encore acheté",
+        "Une baisse immédiate du montant des ventes de l'année",
+        "Une hausse des dotations aux amortissements des vêtements",
+        "Des articles invendus et de l'argent immobilisé"
+      ],
+      "bonne": 3,
+      "indice": "Pense à la trésorerie et à la mode qui change.",
+      "explication": "L'argent est bloqué dans les stocks et les articles peuvent se démoder : il faudra peut-être les déprécier.",
+      "section": 13,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1060,6 +1195,38 @@
       "explication": "Ils appliquent la prudence et l’indépendance des exercices.",
       "section": 15,
       "niveau": 1
+    },
+    {
+      "id": "v32",
+      "texte": "Une machine de 10 000 € amortie sur 5 ans vaut 6 000 € en comptabilité après 2 ans.",
+      "vrai": true,
+      "explication": "Annuité 2 000 € ; cumul 4 000 € ; VNC 6 000 €.",
+      "section": 23,
+      "niveau": 2
+    },
+    {
+      "id": "v33",
+      "texte": "La VNC indique le prix auquel on pourra revendre le bien.",
+      "vrai": false,
+      "explication": "C'est une valeur comptable. Le prix de revente dépend du marché.",
+      "section": 23,
+      "niveau": 3
+    },
+    {
+      "id": "v34",
+      "texte": "À achats égaux, plus le stock final est élevé, plus le résultat de l'exercice est élevé.",
+      "vrai": true,
+      "explication": "Le stock final réduit les achats consommés, donc les charges.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v35",
+      "texte": "Une machine totalement amortie doit être retirée de l'entreprise.",
+      "vrai": false,
+      "explication": "Sa VNC est nulle, mais elle peut continuer à servir tant qu'elle fonctionne.",
+      "section": 23,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1381,6 +1548,118 @@
       "explication": "Marchandises consommées = achats + stock initial − stock final : si le stock augmente, on retire cette part des charges.",
       "section": 13,
       "niveau": 3
+    },
+    {
+      "id": "c5",
+      "titre": "Quel effet sur le résultat de l'année ?",
+      "consigne": "Range chaque travail d'inventaire selon son effet sur le résultat.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Le résultat baisse"
+        },
+        {
+          "id": "c2",
+          "libelle": "Le résultat monte"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Constater que le stock a augmenté",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Déprécier une créance douteuse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Reprendre une dépréciation devenue inutile",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Reporter à l'an prochain une assurance payée d'avance",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Ajouter une facture d'électricité à recevoir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Constater que le stock a diminué",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Constater une dotation aux amortissements",
+          "categorie": "c1"
+        }
+      ],
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "L'histoire d'une créance",
+      "consigne": "Range chaque événement au bon stade.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Créance normale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Créance douteuse"
+        },
+        {
+          "id": "c3",
+          "libelle": "Créance irrécouvrable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le client paiera à 30 jours, sans difficulté",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "La perte est enregistrée au compte 654",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "La facture vient d'être émise",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La faillite est close, rien ne sera versé",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Le client ne répond plus aux relances",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "La créance passe au compte 416",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "Une dépréciation de 40 % est constatée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 16,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1625,6 +1904,189 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le plan d'amortissement de Dorlande",
+      "contexte": "L'atelier fictif Dorlande met en service le 1er janvier N une machine de valeur d'origine 40 000 €, amortie en linéaire sur 5 ans, sans valeur résiduelle.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est l'annuité ?",
+          "choix": [
+            "10 000 €",
+            "4 000 €",
+            "8 000 €",
+            "40 000 €"
+          ],
+          "bonne": 2,
+          "explication": "40 000 ÷ 5 = 8 000 €.",
+          "section": 23
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le cumul des amortissements à la fin de N+2 ?",
+          "choix": [
+            "32 000 €",
+            "8 000 €",
+            "16 000 €",
+            "24 000 €"
+          ],
+          "bonne": 3,
+          "explication": "N, N+1 et N+2 font trois annuités : 24 000 €.",
+          "section": 23
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est la VNC à la fin de N+2 ?",
+          "choix": [
+            "32 000 €",
+            "16 000 €",
+            "24 000 €",
+            "8 000 €"
+          ],
+          "bonne": 1,
+          "explication": "40 000 − 24 000 = 16 000 €.",
+          "section": 23
+        },
+        {
+          "id": "s4",
+          "question": "La machine est revendue 18 000 € à cette date. Que constate l'entreprise ?",
+          "choix": [
+            "Une perte de 22 000 € par rapport à la VNC",
+            "Un gain de 18 000 € par rapport à la VNC",
+            "Un gain de 2 000 € par rapport à la VNC",
+            "Ni gain ni perte par rapport à la VNC"
+          ],
+          "bonne": 2,
+          "explication": "18 000 − 16 000 = 2 000 € de plus que la valeur comptable.",
+          "section": 23
+        }
+      ],
+      "section": 23,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la clôture de Fibrelune",
+      "contexte": "Document : à la clôture N, la société fictive Fibrelune relève : matériel de 60 000 € amorti sur 8 ans (année complète) ; créance de 4 800 € TTC (4 000 € HT) sur un client en redressement, perte estimée à 60 % ; loyer de janvier N+1, 1 100 €, déjà payé et enregistré en décembre N.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la dotation aux amortissements de N ?",
+          "choix": [
+            "7 500 €",
+            "8 000 €",
+            "60 000 €",
+            "6 000 €"
+          ],
+          "bonne": 0,
+          "explication": "60 000 ÷ 8 = 7 500 €.",
+          "section": 15
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la dépréciation de la créance ?",
+          "choix": [
+            "2 880 €",
+            "1 600 €",
+            "4 000 €",
+            "2 400 €"
+          ],
+          "bonne": 3,
+          "explication": "On part du HT : 4 000 × 60 % = 2 400 €.",
+          "section": 15
+        },
+        {
+          "id": "s3",
+          "question": "Que fait-on du loyer de janvier N+1 ?",
+          "choix": [
+            "On l'inscrit en immobilisation",
+            "On le laisse en N, car il est déjà payé",
+            "On l'ajoute aux charges de N : charge à payer",
+            "On le retire des charges de N : charge constatée d'avance"
+          ],
+          "bonne": 3,
+          "explication": "Il concerne N+1. Le payer en décembre ne suffit pas pour le compter en N.",
+          "section": 15
+        },
+        {
+          "id": "s4",
+          "question": "Quel est l'effet total de ces trois travaux sur le résultat de N ?",
+          "choix": [
+            "Une hausse de 1 100 €",
+            "Une baisse de 11 000 €",
+            "Une baisse de 8 800 €",
+            "Une baisse de 9 900 €"
+          ],
+          "bonne": 2,
+          "explication": "−7 500 − 2 400 + 1 100 = −8 800 €.",
+          "section": 15
+        }
+      ],
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : acheter ou mettre en charge ?",
+      "contexte": "Document : la société fictive Quintorre achète la même semaine : un chariot élévateur à 21 000 € HT (utilisé 7 ans), du papier à 180 € HT et une prestation de nettoyage à 250 € HT. Avant ces opérations, son résultat est de 30 000 €. On suppose une année complète d'utilisation.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel achat est une immobilisation ?",
+          "choix": [
+            "Le papier",
+            "Le chariot élévateur",
+            "Le nettoyage",
+            "Les trois achats"
+          ],
+          "bonne": 1,
+          "explication": "Lui seul sert durablement, sur plusieurs exercices.",
+          "section": 14
+        },
+        {
+          "id": "s2",
+          "question": "Quelle charge le chariot apporte-t-il la première année ?",
+          "choix": [
+            "0 €",
+            "25 200 €",
+            "3 000 €",
+            "21 000 €"
+          ],
+          "bonne": 2,
+          "explication": "21 000 ÷ 7 = 3 000 € de dotation.",
+          "section": 14
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le résultat après ces trois opérations ?",
+          "choix": [
+            "26 570 €",
+            "27 000 €",
+            "26 820 €",
+            "8 570 €"
+          ],
+          "bonne": 0,
+          "explication": "30 000 − 3 000 − 180 − 250 = 26 570 €.",
+          "section": 14
+        },
+        {
+          "id": "s4",
+          "question": "Un stagiaire a tout mis en charge. Quelle erreur en découle ?",
+          "choix": [
+            "Un résultat trop élevé de 18 000 €",
+            "Un résultat trop faible de 21 000 €",
+            "Un résultat trop faible de 18 000 €",
+            "Aucune erreur sur le résultat"
+          ],
+          "bonne": 2,
+          "explication": "Il a compté 21 000 € au lieu de 3 000 € : 18 000 € de charges en trop.",
+          "section": 14
+        }
+      ],
+      "section": 14,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1720,6 +2182,88 @@
           "note": "Un produit, pas un coût d’achat."
         }
       ]
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Un ordinateur de 1 200 € est amorti sur 3 ans en linéaire. Calcule l'annuité, en euros.",
+      "reponse": 400,
+      "unite": "€",
+      "indice": "Valeur d'origine ÷ durée.",
+      "explication": "1 200 ÷ 3 = 400 €.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Une presse coûte 16 000 € HT, le transport 700 € HT et l'installation 1 300 € HT. Calcule le coût d'acquisition, en euros.",
+      "reponse": 18000,
+      "unite": "€",
+      "indice": "Ajoute les frais au prix d'achat.",
+      "explication": "16 000 + 700 + 1 300 = 18 000 €.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Un véhicule de 28 000 € est amorti sur 7 ans en linéaire. Calcule sa VNC après 3 ans complets, en euros.",
+      "reponse": 16000,
+      "unite": "€",
+      "indice": "Cherche l'annuité, puis le cumul.",
+      "explication": "Annuité 4 000 € ; cumul 12 000 € ; VNC 28 000 − 12 000 = 16 000 €.",
+      "section": 23,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Stock initial 7 000 €, achats 52 000 €, stock final 9 500 €. Calcule le coût d'achat des marchandises vendues, en euros.",
+      "reponse": 49500,
+      "unite": "€",
+      "indice": "Achats + stock initial − stock final.",
+      "explication": "52 000 + 7 000 − 9 500 = 49 500 €.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Créance de 1 440 € TTC (TVA 20 %), risque de perte estimé à 50 %. Calcule la dépréciation, en euros.",
+      "reponse": 600,
+      "unite": "€",
+      "indice": "Calcule le HT avant d'appliquer 50 %.",
+      "explication": "1 440 ÷ 1,20 = 1 200 € HT ; 1 200 × 50 % = 600 €.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Une machine de 36 000 € amortie sur 6 ans est mise en service le 1er octobre. Exercice clos le 31 décembre. Calcule la dotation de la première année, en euros.",
+      "reponse": 1500,
+      "unite": "€",
+      "indice": "Annuité × nombre de mois ÷ 12.",
+      "explication": "Annuité 6 000 € ; 3 mois : 6 000 × 3 ÷ 12 = 1 500 €.",
+      "section": 23,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Document : résultat provisoire 24 000 €. À ajouter : dotation aux amortissements 7 500 €, dépréciation d'une créance 1 200 €, facture non reçue 800 €. Calcule le résultat après inventaire, en euros.",
+      "reponse": 14500,
+      "unite": "€",
+      "indice": "Ces trois éléments sont des charges.",
+      "explication": "24 000 − 7 500 − 1 200 − 800 = 14 500 €.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Document : ventes 90 000 €, achats 48 000 €, stock initial 6 000 €, stock final 10 000 €. Calcule la marge commerciale, en euros.",
+      "reponse": 46000,
+      "unite": "€",
+      "indice": "Calcule d'abord le coût d'achat des marchandises vendues.",
+      "explication": "48 000 + 6 000 − 10 000 = 44 000 € ; 90 000 − 44 000 = 46 000 €.",
+      "section": 13,
+      "niveau": 4
     }
   ]
 }

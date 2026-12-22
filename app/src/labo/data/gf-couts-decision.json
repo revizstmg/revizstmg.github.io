@@ -794,6 +794,141 @@
       "notion": "Compte différentiel",
       "section": 11,
       "niveau": 2
+    },
+    {
+      "id": "q33",
+      "question": "Un centre « découpe » coûte 27 000 € pour 1 800 heures de machine. Un meuble demande 2 heures. Quelle charge indirecte lui impute-t-on ?",
+      "choix": [
+        "60 €",
+        "13 500 €",
+        "15 €",
+        "30 €"
+      ],
+      "bonne": 3,
+      "indice": "Trouve d'abord le coût d'une heure.",
+      "explication": "27 000 ÷ 1 800 = 15 € par heure ; 2 × 15 = 30 €.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q34",
+      "question": "Coût variable 14 €, coût complet 20 €. Un client régulier demande 16 € pour toutes ses commandes à venir. Quelle réponse est la plus sage ?",
+      "choix": [
+        "Accepter : le prix dépasse le coût complet de l'entreprise",
+        "Refuser : le prix est inférieur au coût variable unitaire",
+        "Refuser : à la longue, les charges fixes ne seraient pas couvertes",
+        "Accepter : le prix dépasse le coût variable, donc il suffit toujours"
+      ],
+      "bonne": 2,
+      "indice": "Commande ponctuelle ou durable ?",
+      "explication": "16 € couvre le variable, ce qui suffirait pour une commande ponctuelle. Pour une relation durable, il faut couvrir le coût complet.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un atelier produit 500 puis 1 000 pièces. Charges fixes 10 000 €, coût variable 8 € par pièce. Comment évolue le coût complet unitaire ?",
+      "choix": [
+        "Il passe de 28 € à 14 €",
+        "Il passe de 28 € à 18 €",
+        "Il passe de 18 € à 28 €",
+        "Il reste à 18 €"
+      ],
+      "bonne": 1,
+      "indice": "Répartis les charges fixes sur chaque volume.",
+      "explication": "500 pièces : 8 + 20 = 28 €. 1 000 pièces : 8 + 10 = 18 €. Seule la part fixe diminue.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Le CA monte de 10 % et le résultat de 40 %. À quelle entreprise cela correspond-il le mieux ?",
+      "choix": [
+        "Une entreprise sans aucune charge fixe",
+        "Une entreprise en dessous de son seuil de rentabilité",
+        "Une entreprise dont toutes les charges sont variables",
+        "Une entreprise avec beaucoup de charges fixes"
+      ],
+      "bonne": 3,
+      "indice": "Quelles charges ne bougent pas quand les ventes montent ?",
+      "explication": "Plus les charges fixes pèsent, plus le résultat réagit aux ventes : c'est le levier d'exploitation.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : hôtel de 80 chambres, 60 occupées ce soir. Prix habituel 95 €, coût complet 70 €, coût marginal d'une nuit 18 €. Un site propose 45 € pour 10 chambres ce soir. Quelle décision ?",
+      "choix": [
+        "Accepter : chaque chambre apporte 27 € de plus que son coût marginal",
+        "Refuser : le prix proposé est inférieur au prix habituel de 95 €",
+        "Refuser : le prix proposé est inférieur au coût complet de 70 €",
+        "Accepter : chaque chambre rapporte 25 € de plus que son coût complet total"
+      ],
+      "bonne": 0,
+      "indice": "Les chambres seraient vides sinon.",
+      "explication": "45 − 18 = 27 € par chambre, soit 270 € de résultat en plus, avec de la capacité disponible.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : fabriquer coûte 7 € de variable par pièce et 30 000 € de charges fixes par an, toutes évitables. Un fournisseur propose 10 €. À partir de quel volume annuel vaut-il mieux fabriquer ?",
+      "choix": [
+        "Au-delà de 4 286 pièces",
+        "Au-delà de 10 000 pièces",
+        "Quel que soit le volume annuel",
+        "Au-delà de 3 000 pièces"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le volume où les deux coûts sont égaux.",
+      "explication": "30 000 ÷ (10 − 7) = 10 000 pièces. Au-delà, l'économie de 3 € par pièce dépasse les charges fixes.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Le coût complet d'un sac est de 52 €. Les concurrents vendent un sac équivalent 49 € HT. Quelle piste est la plus cohérente ?",
+      "choix": [
+        "Réduire les coûts ou justifier un prix plus élevé par la qualité",
+        "Retirer les charges indirectes du calcul pour afficher 40 €",
+        "Ignorer le marché et ajouter 40 % de marge au coût complet",
+        "Vendre durablement 45 € pour prendre des parts de marché"
+      ],
+      "bonne": 0,
+      "indice": "Le coût n'est qu'un des éléments du prix.",
+      "explication": "Le prix dépend aussi du marché. Il faut baisser le coût ou se différencier, pas maquiller le calcul.",
+      "section": 18,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Deux produits passent dans le même atelier : A utilise 1 heure, B en utilise 4. Le comptable partage les charges de l'atelier moitié-moitié. Quel est le risque ?",
+      "choix": [
+        "Les deux coûts sont sous-évalués du même montant",
+        "Le coût de A est surévalué et celui de B sous-évalué",
+        "Les coûts sont justes, car le total est respecté",
+        "Le coût de A est sous-évalué et celui de B surévalué"
+      ],
+      "bonne": 1,
+      "indice": "Qui consomme vraiment l'atelier ?",
+      "explication": "B utilise plus l'atelier : une répartition selon les heures lui attribuerait davantage. On pourrait abandonner A à tort.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Prix 50 €, coût variable 35 €. Combien chaque vente apporte-t-elle pour couvrir les charges fixes ?",
+      "choix": [
+        "50 €",
+        "15 €",
+        "85 €",
+        "35 €"
+      ],
+      "bonne": 1,
+      "indice": "Prix moins coût variable.",
+      "explication": "50 − 35 = 15 € par vente.",
+      "section": 6,
+      "niveau": 2
     }
   ],
   "vraiFaux": [
@@ -1052,6 +1187,38 @@
       "explication": "Il sert à répartir les charges indirectes.",
       "section": 18,
       "niveau": 1
+    },
+    {
+      "id": "v33",
+      "texte": "Le coût complet d'un produit est toujours au moins égal à son coût variable.",
+      "vrai": true,
+      "explication": "Il ajoute les charges fixes et indirectes au coût variable.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v34",
+      "texte": "Il faut arrêter tout produit dont le résultat en coût complet est négatif.",
+      "vrai": false,
+      "explication": "S'il couvre ses charges variables, il participe aux charges fixes : l'arrêter peut aggraver la perte.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v35",
+      "texte": "Un train à moitié vide a intérêt à vendre ses dernières places moins cher que le coût complet.",
+      "vrai": true,
+      "explication": "Le trajet a lieu de toute façon : un voyageur de plus ne coûte presque rien.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v36",
+      "texte": "Une entreprise dont toutes les charges sont variables a un fort levier d'exploitation.",
+      "vrai": false,
+      "explication": "C'est l'inverse : sans charges fixes, le résultat évolue au même rythme que le chiffre d'affaires.",
+      "section": 11,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1447,6 +1614,108 @@
       "explication": "On ne compare que les coûts réellement évités (charges variables et charges fixes évitables), puis on ajoute l’analyse qualitative.",
       "section": 10,
       "niveau": 3
+    },
+    {
+      "id": "c6",
+      "titre": "Quelle unité d'œuvre ?",
+      "consigne": "Choisis l'unité la plus logique pour répartir chaque centre.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Heure de machine"
+        },
+        {
+          "id": "c2",
+          "libelle": "Heure de main-d'œuvre"
+        },
+        {
+          "id": "c3",
+          "libelle": "Nombre de commandes ou de colis"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Centre découpe automatisée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Centre finition artisanale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Centre montage à la main",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Centre impression sur presse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Centre expédition",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Centre préparation des commandes",
+          "categorie": "c3"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Argument pour produire ou pour sous-traiter ?",
+      "consigne": "Range chaque argument du bon côté.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pour produire soi-même"
+        },
+        {
+          "id": "c2",
+          "libelle": "Pour sous-traiter"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Se concentrer sur son métier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Garder un savoir-faire secret",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Utiliser des machines déjà payées et inoccupées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Éviter l'achat d'une machine coûteuse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Maîtriser la qualité et les délais",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Absorber un pic de commandes exceptionnel",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1719,6 +1988,189 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Faut-il arrêter le modèle Brise ?",
+      "contexte": "La société fictive Aérolis vend deux ventilateurs. Brise : CA 90 000 €, charges variables 70 000 €, charges fixes réparties 30 000 €. Tornade : CA 210 000 €, charges variables 120 000 €, charges fixes réparties 60 000 €. Les charges fixes totales (90 000 €) resteraient si l'on arrêtait Brise.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le résultat de Brise en coût complet ?",
+          "choix": [
+            "20 000 €",
+            "−30 000 €",
+            "−10 000 €",
+            "10 000 €"
+          ],
+          "bonne": 2,
+          "explication": "90 − 70 − 30 = −10 k€.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la MCV de Brise ?",
+          "choix": [
+            "60 000 €",
+            "20 000 €",
+            "−10 000 €",
+            "30 000 €"
+          ],
+          "bonne": 1,
+          "explication": "90 000 − 70 000 = 20 000 €.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le résultat total actuel ?",
+          "choix": [
+            "110 000 €",
+            "30 000 €",
+            "40 000 €",
+            "20 000 €"
+          ],
+          "bonne": 3,
+          "explication": "−10 000 + 30 000 = 20 000 €.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Que devient-il si l'on arrête Brise ?",
+          "choix": [
+            "Il devient nul",
+            "Il reste à 20 000 €",
+            "Il devient −10 000 €",
+            "Il monte à 30 000 €"
+          ],
+          "bonne": 0,
+          "explication": "Tornade seule : 90 000 − 90 000 = 0. On perd les 20 000 € de MCV de Brise.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : le coût d'une table chez Boisalto",
+      "contexte": "Document : la société fictive Boisalto fabrique des tables. Par table : bois 46 €, main-d'œuvre 1,5 h à 22 €. Centre usinage : 96 000 € pour 4 000 heures-machine, 0,5 h par table. Centre distribution : 27 000 € pour 3 000 tables. Marge visée : 30 % du coût.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le total des charges directes par table ?",
+          "choix": [
+            "79 €",
+            "101 €",
+            "68 €",
+            "46 €"
+          ],
+          "bonne": 0,
+          "explication": "46 + 1,5 × 22 = 46 + 33 = 79 €.",
+          "section": 18
+        },
+        {
+          "id": "s2",
+          "question": "Quelle charge d'usinage impute-t-on à une table ?",
+          "choix": [
+            "48 €",
+            "12 €",
+            "24 €",
+            "32 €"
+          ],
+          "bonne": 1,
+          "explication": "96 000 ÷ 4 000 = 24 € par heure ; 0,5 × 24 = 12 €.",
+          "section": 18
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le coût complet d'une table ?",
+          "choix": [
+            "88 €",
+            "112 €",
+            "100 €",
+            "91 €"
+          ],
+          "bonne": 2,
+          "explication": "79 + 12 + 9 (distribution : 27 000 ÷ 3 000) = 100 €.",
+          "section": 18
+        },
+        {
+          "id": "s4",
+          "question": "Quel prix de vente HT atteint la marge visée ?",
+          "choix": [
+            "142,86 €",
+            "100 €",
+            "133 €",
+            "130 €"
+          ],
+          "bonne": 3,
+          "explication": "100 × 1,30 = 130 €.",
+          "section": 18
+        }
+      ],
+      "section": 18,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : produire ou acheter les boîtes ?",
+      "contexte": "Document : la société fictive Confidoux fabrique 20 000 boîtes par an. Coût variable 0,90 € par boîte ; charges fixes de l'atelier 14 000 € par an, dont 5 000 € subsisteraient. Un fournisseur propose 1,25 € par boîte, livraison comprise.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le coût total actuel ?",
+          "choix": [
+            "32 000 €",
+            "18 000 €",
+            "23 000 €",
+            "27 000 €"
+          ],
+          "bonne": 0,
+          "explication": "20 000 × 0,90 + 14 000 = 32 000 €.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Quel coût l'arrêt de l'atelier permet-il d'éviter ?",
+          "choix": [
+            "32 000 €",
+            "27 000 €",
+            "23 000 €",
+            "18 000 €"
+          ],
+          "bonne": 1,
+          "explication": "18 000 € de variable + 9 000 € de charges fixes évitables.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Combien coûterait l'achat des 20 000 boîtes ?",
+          "choix": [
+            "12 500 €",
+            "30 000 €",
+            "26 250 €",
+            "25 000 €"
+          ],
+          "bonne": 3,
+          "explication": "20 000 × 1,25 = 25 000 €.",
+          "section": 10
+        },
+        {
+          "id": "s4",
+          "question": "Que montre la comparaison ?",
+          "choix": [
+            "Produire économise 7 000 € par an, un écart important",
+            "Les deux solutions coûtent exactement le même prix",
+            "Acheter économise 7 000 € par an, un écart important",
+            "Acheter économise 2 000 € par an, un écart assez faible"
+          ],
+          "bonne": 3,
+          "explication": "27 000 évités contre 25 000 payés : 2 000 €. Qualité, délais et dépendance peuvent peser plus que cet écart.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1791,6 +2243,78 @@
         }
       ],
       "niveau": 1
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Charges directes : 17 €. Charges indirectes : 5 €. Calcule le coût complet unitaire, en euros.",
+      "reponse": 22,
+      "unite": "€",
+      "indice": "Additionne.",
+      "explication": "17 + 5 = 22 €.",
+      "section": 18,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Un centre coûte 54 000 € pour 4 500 heures. Calcule le coût de l'unité d'œuvre, en euros par heure.",
+      "reponse": 12,
+      "unite": "€",
+      "indice": "Total du centre ÷ nombre d'heures.",
+      "explication": "54 000 ÷ 4 500 = 12 € par heure.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Coût complet : 45 €. Taux de marge : 40 % du coût. Calcule le prix de vente HT, en euros.",
+      "reponse": 63,
+      "unite": "€",
+      "indice": "Coût × 1,40.",
+      "explication": "45 × 1,40 = 63 €.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Produire 1 000 pièces coûte 24 000 €. Produire 1 001 pièces coûte 24 015 €. Calcule le coût marginal de la 1 001e pièce, en euros.",
+      "reponse": 15,
+      "unite": "€",
+      "indice": "C'est le coût de l'unité supplémentaire.",
+      "explication": "24 015 − 24 000 = 15 €, moins que le coût moyen de 24 €.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s5",
+      "question": "Document : matières 1,5 kg à 8 € le kg ; main-d'œuvre 0,5 h à 24 € l'heure ; centre montage 60 000 € pour 5 000 h, 0,75 h par produit. Calcule le coût complet unitaire, en euros.",
+      "reponse": 33,
+      "unite": "€",
+      "indice": "Trois blocs : matières, main-d'œuvre, montage.",
+      "explication": "12 + 12 + 0,75 × 12 = 33 €.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "s6",
+      "question": "CA 480 000 €, taux de MCV 35 %, charges fixes 126 000 €. Le CA augmente de 10 %. Calcule le nouveau résultat, en euros.",
+      "reponse": 58800,
+      "unite": "€",
+      "indice": "Les charges fixes ne changent pas.",
+      "explication": "CA 528 000 € ; MCV 184 800 € ; résultat 184 800 − 126 000 = 58 800 € (contre 42 000 €).",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Document : prix proposé 21 €, coût variable 16 €, 800 unités, 1 200 € de charges fixes supplémentaires pour cette commande. Calcule l'effet de la commande sur le résultat, en euros.",
+      "reponse": 2800,
+      "unite": "€",
+      "indice": "Marge totale moins charges fixes nouvelles.",
+      "explication": "800 × 5 = 4 000 € ; 4 000 − 1 200 = 2 800 € de résultat en plus.",
+      "section": 6,
+      "niveau": 4
     }
   ]
 }

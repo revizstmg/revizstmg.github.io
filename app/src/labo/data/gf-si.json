@@ -849,6 +849,156 @@
         "Elle accompagne l'adoption d'un outil, elle ne supprime pas les procédures."
       ],
       "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Dans un hôtel, le planning des chambres occupées ce soir sert à quel niveau de décision ?",
+      "choix": [
+        "Stratégique",
+        "Tactique",
+        "Opérationnel",
+        "Aucun"
+      ],
+      "bonne": 2,
+      "indice": "Est-ce une décision du jour ou de long terme ?",
+      "explication": "Organiser le ménage et l'accueil du soir relève de l'action quotidienne.",
+      "section": 25,
+      "niveau": 2
+    },
+    {
+      "id": "q37",
+      "question": "Une société sauvegarde ses comptes chaque nuit sur un serveur distant. Quelle exigence protège-t-elle surtout ?",
+      "choix": [
+        "La permanence",
+        "La disponibilité",
+        "La prudence",
+        "La confidentialité"
+      ],
+      "bonne": 1,
+      "indice": "Que se passe-t-il si le serveur principal tombe en panne ?",
+      "explication": "Avec une sauvegarde, les données restent accessibles après une panne ou un vol.",
+      "section": 24,
+      "niveau": 2
+    },
+    {
+      "id": "q38",
+      "question": "Deux salariés partagent le même mot de passe du logiciel comptable. Quelle exigence est touchée en premier ?",
+      "choix": [
+        "La disponibilité",
+        "La traçabilité",
+        "La dématérialisation",
+        "La ressaisie"
+      ],
+      "bonne": 1,
+      "indice": "Peut-on savoir qui a agi ?",
+      "explication": "Avec un compte partagé, impossible de prouver qui a passé une écriture.",
+      "section": 24,
+      "niveau": 3
+    },
+    {
+      "id": "q39",
+      "question": "Le PGI d'une usine tombe en panne une journée. Pourquoi l'effet est-il plus large qu'avec des logiciels séparés ?",
+      "choix": [
+        "Les logiciels séparés ne tombent jamais en panne",
+        "Le PGI ne contient que des données comptables",
+        "Tous les services dépendent de la même base de données",
+        "Chaque service doit alors racheter une licence"
+      ],
+      "bonne": 2,
+      "indice": "Quel est le point commun à tous les modules ?",
+      "explication": "La base unique évite les ressaisies, mais une panne bloque ventes, stocks et comptabilité à la fois.",
+      "section": 25,
+      "niveau": 3
+    },
+    {
+      "id": "q40",
+      "question": "Une appli de sport vend la liste de ses clients sans leur accord. Quelle règle viole-t-elle ?",
+      "choix": [
+        "La règle d'or du financement",
+        "Le RGPD",
+        "Le Plan comptable général",
+        "Le principe de prudence"
+      ],
+      "bonne": 1,
+      "indice": "Il s'agit de données sur des personnes.",
+      "explication": "Le RGPD encadre l'utilisation des données personnelles et demande une base légale, par exemple le consentement.",
+      "section": 25,
+      "niveau": 3
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Depuis l'installation du PGI, les erreurs de stock ont baissé de 60 %, mais un vendeur sur deux dit ne pas savoir s'en servir. » Quelle action traite la difficulté décrite ?",
+      "choix": [
+        "Organiser des formations et un accompagnement des vendeurs",
+        "Augmenter le nombre de contrôles du commissaire aux comptes",
+        "Supprimer le module de gestion des stocks du PGI",
+        "Remplacer la base unique par un fichier pour chaque service"
+      ],
+      "bonne": 0,
+      "indice": "Le problème est-il technique ou humain ?",
+      "explication": "L'outil fonctionne ; ce sont les utilisateurs qu'il faut accompagner : conduite du changement.",
+      "section": 25,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : un salarié crée un faux fournisseur, puis enregistre et paie seul ses factures. Quelle mesure aurait le mieux limité ce risque ?",
+      "choix": [
+        "Séparer l'enregistrement et le paiement entre deux personnes",
+        "Imprimer toutes les factures sur du papier sécurisé",
+        "Changer la couleur des écrans du service comptable",
+        "Calculer la TVA à un taux plus élevé chaque mois"
+      ],
+      "bonne": 0,
+      "indice": "Une seule personne faisait tout.",
+      "explication": "La séparation des tâches oblige deux personnes à intervenir : la fraude devient plus difficile.",
+      "section": 24,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "« Notre logiciel est certifié, donc nos comptes sont forcément justes. » Quelle réponse est la mieux argumentée ?",
+      "choix": [
+        "Vrai : la certification remplace le contrôle du commissaire aux comptes",
+        "Faux : le logiciel traite ce qu'on lui donne, une saisie fausse reste fausse",
+        "Vrai : un logiciel certifié refuse toute écriture qui contient une erreur",
+        "Faux : un logiciel ne sait jamais additionner les débits et les crédits"
+      ],
+      "bonne": 1,
+      "indice": "D'où vient l'information d'entrée ?",
+      "explication": "Le logiciel peut vérifier l'équilibre débit crédit, pas la réalité de l'opération.",
+      "section": 24,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Quelle suite illustre le passage de la donnée à la connaissance ?",
+      "choix": [
+        "Mardi est calme ; 37 clients mardi ; 37",
+        "37 ; le mardi est notre jour le plus calme ; 37 clients mardi",
+        "37 clients mardi ; 37 ; le mardi est notre jour le plus calme",
+        "37 ; 37 clients mardi ; le mardi est notre jour le plus calme"
+      ],
+      "bonne": 3,
+      "indice": "Du brut vers le sens, puis vers l'action.",
+      "explication": "Le nombre seul est une donnée ; avec son contexte, une information ; analysé, une connaissance.",
+      "section": 25,
+      "niveau": 4
+    },
+    {
+      "id": "q45",
+      "question": "Document : le bilan sera lu par la banque, l'État, les associés et le comité de direction. Lequel de ces lecteurs est un utilisateur interne ?",
+      "choix": [
+        "L'État",
+        "Aucun des quatre",
+        "Le comité de direction",
+        "La banque"
+      ],
+      "bonne": 2,
+      "indice": "Qui travaille dans l'entreprise ?",
+      "explication": "Le comité de direction pilote l'entreprise de l'intérieur. La banque et l'État sont externes.",
+      "section": 24,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1091,6 +1241,38 @@
       "explication": "Sa finalité : la bonne information, à la bonne personne, au bon moment.",
       "section": 25,
       "niveau": 1
+    },
+    {
+      "id": "v31",
+      "texte": "Lettrer un compte client aide à repérer les factures impayées.",
+      "vrai": true,
+      "explication": "Une facture sans règlement en face reste non lettrée : elle est à relancer.",
+      "section": 24,
+      "niveau": 2
+    },
+    {
+      "id": "v32",
+      "texte": "Le RGPD interdit aux entreprises de garder des données sur leurs clients.",
+      "vrai": false,
+      "explication": "Il l'autorise sous conditions : une finalité claire, une durée limitée, des droits pour les personnes.",
+      "section": 25,
+      "niveau": 3
+    },
+    {
+      "id": "v33",
+      "texte": "Le SI d'une association comprend aussi ses bénévoles et ses procédures.",
+      "vrai": true,
+      "explication": "Un SI combine personnes, matériel, logiciels, données et procédures, dans toute organisation.",
+      "section": 25,
+      "niveau": 4
+    },
+    {
+      "id": "v34",
+      "texte": "Un compte peut être juste sans aucune pièce justificative si le comptable est honnête.",
+      "vrai": false,
+      "explication": "La preuve est exigée : sans pièce, l'écriture ne peut pas être contrôlée.",
+      "section": 24,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1635,6 +1817,127 @@
       "explication": "Le SIC est le sous-système comptable du SI : il s’alimente du SI et lui restitue une information financière.",
       "section": 25,
       "niveau": 3
+    },
+    {
+      "id": "c8",
+      "titre": "Quel niveau de décision ?",
+      "consigne": "Range chaque décision selon son niveau.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Opérationnel"
+        },
+        {
+          "id": "c2",
+          "libelle": "Tactique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Stratégique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Remplacer un caissier absent ce matin",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Répondre à la réclamation d'un client",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Racheter un concurrent",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Se lancer dans la vente en ligne",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Préparer le planning du trimestre",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Ouvrir une filiale à l'étranger",
+          "categorie": "c3"
+        },
+        {
+          "id": "e7",
+          "texte": "Répartir le budget publicitaire entre les magasins",
+          "categorie": "c2"
+        },
+        {
+          "id": "e8",
+          "texte": "Commander du papier pour la semaine",
+          "categorie": "c1"
+        }
+      ],
+      "section": 25,
+      "niveau": 2
+    },
+    {
+      "id": "c9",
+      "titre": "Quelle mesure de protection pour quel risque ?",
+      "consigne": "Range chaque mesure sous le risque qu'elle réduit le mieux.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Panne ou perte de données"
+        },
+        {
+          "id": "c2",
+          "libelle": "Accès non autorisé"
+        },
+        {
+          "id": "c3",
+          "libelle": "Fraude ou erreur cachée"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un mot de passe personnel",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un serveur de secours",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Des droits différents selon le poste",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Une double validation des paiements",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Un historique des modifications",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Un contrôle de la balance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e7",
+          "texte": "Une sauvegarde quotidienne",
+          "categorie": "c1"
+        }
+      ],
+      "section": 24,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1893,6 +2196,230 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La salle de sport connectée",
+      "contexte": "La salle fictive Kinébro remplace ses cahiers par un PGI à 18 000 €. Elle économise 25 heures de saisie par mois, estimées à 20 € l'heure. Deux salariés craignent de perdre leur poste.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle économie annuelle le PGI permet-il ?",
+          "choix": [
+            "5 000 €",
+            "18 000 €",
+            "500 €",
+            "6 000 €"
+          ],
+          "bonne": 3,
+          "explication": "25 × 20 = 500 € par mois, soit 6 000 € par an.",
+          "section": 25
+        },
+        {
+          "id": "s2",
+          "question": "En combien d'années l'achat est-il récupéré ?",
+          "choix": [
+            "36 ans",
+            "6 ans",
+            "2 ans",
+            "3 ans"
+          ],
+          "bonne": 3,
+          "explication": "18 000 ÷ 6 000 = 3 ans.",
+          "section": 25
+        },
+        {
+          "id": "s3",
+          "question": "Que doit faire la direction face aux craintes ?",
+          "choix": [
+            "Installer l'outil sans prévenir pour gagner du temps",
+            "Supprimer l'accès des deux salariés à l'outil",
+            "Garder en plus les cahiers pendant plusieurs années",
+            "Expliquer le projet, former et associer les salariés"
+          ],
+          "bonne": 3,
+          "explication": "La conduite du changement limite les résistances.",
+          "section": 25
+        }
+      ],
+      "section": 25,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : le vol de données chez Orbelio",
+      "contexte": "Document : la boutique en ligne fictive Orbelio constate qu'un ancien salarié, dont l'accès n'avait pas été supprimé, a copié le fichier de 12 000 clients. Les comptes, eux, n'ont pas été modifiés. Le site a continué de fonctionner.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle exigence de sécurité est violée ?",
+          "choix": [
+            "La confidentialité",
+            "La disponibilité",
+            "L'intégrité",
+            "Aucune"
+          ],
+          "bonne": 0,
+          "explication": "Des données ont été vues par une personne non autorisée. Elles n'ont été ni modifiées ni bloquées.",
+          "section": 24
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi l'intégrité est-elle respectée ?",
+          "choix": [
+            "Les données n'ont pas été modifiées",
+            "Le site est resté ouvert aux clients",
+            "Les données ne concernent que des clients",
+            "Le voleur a été identifié par la boutique"
+          ],
+          "bonne": 0,
+          "explication": "L'intégrité signifie que l'information reste exacte et complète.",
+          "section": 24
+        },
+        {
+          "id": "s3",
+          "question": "Quelle règle protège les clients concernés ?",
+          "choix": [
+            "Le RGPD",
+            "La règle d'or",
+            "Le Code des marchés publics",
+            "Le Plan comptable général"
+          ],
+          "bonne": 0,
+          "explication": "Il s'agit de données personnelles : l'entreprise a des obligations, dont prévenir l'autorité compétente.",
+          "section": 24
+        },
+        {
+          "id": "s4",
+          "question": "Quelle procédure éviterait ce problème ?",
+          "choix": [
+            "Partager un mot de passe entre tous les services",
+            "Fermer les accès le jour du départ d'un salarié",
+            "Imprimer le fichier des clients chaque semaine",
+            "Doubler le nombre de clients dans le fichier"
+          ],
+          "bonne": 1,
+          "explication": "La faille vient d'un accès resté ouvert.",
+          "section": 24
+        }
+      ],
+      "section": 24,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : choisir un PGI pour Tavernelle",
+      "contexte": "Document : la chaîne fictive de restaurants Tavernelle utilise cinq logiciels qui ne communiquent pas. Les stocks sont ressaisis chaque soir. Le PGI envisagé coûte 45 000 €, puis 3 000 € par an ; il ferait gagner 18 000 € par an.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel problème le PGI règle-t-il d'abord ?",
+          "choix": [
+            "Le montant de la TVA à payer",
+            "La hausse du prix des matières premières",
+            "Les ressaisies et les écarts entre logiciels",
+            "Le manque de clients le soir"
+          ],
+          "bonne": 2,
+          "explication": "Une base unique : une donnée saisie une fois sert partout.",
+          "section": 25
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le gain net par an une fois le PGI installé ?",
+          "choix": [
+            "18 000 €",
+            "15 000 €",
+            "42 000 €",
+            "21 000 €"
+          ],
+          "bonne": 1,
+          "explication": "18 000 − 3 000 = 15 000 €.",
+          "section": 25
+        },
+        {
+          "id": "s3",
+          "question": "En combien de temps l'investissement est-il récupéré ?",
+          "choix": [
+            "3 ans",
+            "5 ans",
+            "15 ans",
+            "2,5 ans"
+          ],
+          "bonne": 0,
+          "explication": "45 000 ÷ 15 000 = 3 ans.",
+          "section": 25
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite faut-il anticiper ?",
+          "choix": [
+            "L'interdiction d'utiliser un logiciel de caisse",
+            "Le temps de formation et l'adaptation des équipes",
+            "L'obligation de fermer les restaurants le soir",
+            "La disparition de toute donnée sur les stocks"
+          ],
+          "bonne": 1,
+          "explication": "Un PGI est coûteux et change les habitudes : il faut accompagner les équipes.",
+          "section": 25
+        }
+      ],
+      "section": 25,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien de fonctions le système d'information comptable compte-t-il ? (un nombre)",
+      "reponse": 5,
+      "indice": "Collecter, saisir… continue la liste.",
+      "explication": "Collecter, saisir, classer, traiter, restituer : cinq fonctions.",
+      "section": 24,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Écris le sigle français d'un logiciel qui relie tous les services autour d'une base de données unique.",
+      "accepte": [
+        "PGI",
+        "ERP"
+      ],
+      "indice": "Progiciel de gestion…",
+      "explication": "PGI : progiciel de gestion intégré (ERP en anglais).",
+      "section": 25,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Écris le nom du document qui certifie une opération et permet de l'enregistrer : la pièce…",
+      "accepte": [
+        "justificative",
+        "pièce justificative",
+        "la pièce justificative"
+      ],
+      "indice": "Une facture en est une.",
+      "explication": "Sans pièce justificative, pas d'écriture : elle prouve l'opération.",
+      "section": 24,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Un logiciel relève 1 250 factures, dont 2 % contiennent une erreur de saisie. Combien de factures faut-il corriger ?",
+      "reponse": 25,
+      "indice": "Calcule 2 % de 1 250.",
+      "explication": "1 250 × 0,02 = 25 factures.",
+      "section": 24,
+      "niveau": 3
+    },
+    {
+      "id": "s5",
+      "question": "Document : saisir une vente prend 6 minutes avec trois logiciels et 2 minutes avec un PGI. L'entreprise traite 900 ventes par mois. Calcule le temps gagné par mois, en heures.",
+      "reponse": 60,
+      "indice": "Trouve le gain par vente, puis convertis en heures.",
+      "explication": "4 minutes × 900 = 3 600 minutes, soit 60 heures.",
+      "section": 25,
+      "niveau": 4
     }
   ]
 }

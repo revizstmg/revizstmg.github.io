@@ -798,6 +798,156 @@
         "Une dotation n'est pas payée : aucune somme ne sort."
       ],
       "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "L'entreprise emprunte 30 000 € à sa banque ; la somme arrive sur son compte. Quelle écriture est juste ?",
+      "choix": [
+        "Débit 164 Emprunts ; crédit 512 Banque",
+        "Débit 661 Intérêts ; crédit 512 Banque",
+        "Débit 512 Banque ; crédit 707 Ventes",
+        "Débit 512 Banque ; crédit 164 Emprunts"
+      ],
+      "bonne": 3,
+      "indice": "L'argent entre à la banque ; une dette naît.",
+      "explication": "La banque augmente (débit) et la dette envers la banque augmente (crédit). Un emprunt n'est pas un produit.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q35",
+      "question": "L'entreprise paie son loyer de 900 € par virement. Quel compte est crédité ?",
+      "choix": [
+        "401 Fournisseurs",
+        "706 Prestations de services",
+        "512 Banque",
+        "613 Locations"
+      ],
+      "bonne": 2,
+      "indice": "D'où sort l'argent ?",
+      "explication": "Le loyer (613) est débité, car c'est une charge ; la banque est créditée, car elle diminue.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q36",
+      "question": "Une entreprise retire de ses charges une facture de 4 000 € qui concerne bien l'exercice. Quel est l'effet sur le résultat affiché ?",
+      "choix": [
+        "Il est trop élevé de 4 000 €",
+        "Il est trop élevé de 8 000 €",
+        "Il ne change pas",
+        "Il est trop faible de 4 000 €"
+      ],
+      "bonne": 0,
+      "indice": "Résultat = produits − charges.",
+      "explication": "Avec 4 000 € de charges en moins, le résultat est surévalué de 4 000 € : l'image n'est plus fidèle.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "L'entreprise achète 5 000 € de marchandises à crédit et les met en stock. Que devient le total du bilan ?",
+      "choix": [
+        "Il augmente de 5 000 € à l'actif et au passif",
+        "Seul l'actif augmente de 5 000 €",
+        "Il diminue de 5 000 € à l'actif et au passif",
+        "Il ne change pas du tout"
+      ],
+      "bonne": 0,
+      "indice": "Un bien entre, une dette naît.",
+      "explication": "Le stock augmente l'actif et la dette fournisseur augmente le passif : l'équilibre est conservé.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q38",
+      "question": "Une vente de 600 € HT (TVA 20 %) est réglée tout de suite par carte. Quelle écriture est juste ?",
+      "choix": [
+        "Débit 512 : 720 ; crédit 707 : 600 et 44571 : 120",
+        "Débit 411 : 600 ; crédit 707 : 480 et 44571 : 120",
+        "Débit 707 : 600 et 44571 : 120 ; crédit 512 : 720",
+        "Débit 512 : 600 ; crédit 707 : 720"
+      ],
+      "bonne": 0,
+      "indice": "Paiement immédiat : la banque est débitée du TTC.",
+      "explication": "La banque reçoit 720 € TTC ; la vente (600) et la TVA collectée (120) sont au crédit.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q39",
+      "question": "Document : ventes 620 000 € ; achats consommés 290 000 € ; services extérieurs 85 000 € ; salaires et cotisations 170 000 € ; dotations 25 000 € ; intérêts 6 000 €. Quel est le résultat avant impôt ?",
+      "choix": [
+        "75 000 €",
+        "69 000 €",
+        "50 000 €",
+        "44 000 €"
+      ],
+      "bonne": 3,
+      "indice": "Additionne toutes les charges, y compris les dotations et les intérêts.",
+      "explication": "Charges : 290 + 85 + 170 + 25 + 6 = 576 k€. Résultat : 620 − 576 = 44 k€.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document (en k€) : immobilisations nettes 180, stocks 40, créances 55, banque 15 ; emprunts 90, dettes fournisseurs 60, capital 110. Quel est le résultat inscrit au passif ?",
+      "choix": [
+        "30 k€",
+        "45 k€",
+        "140 k€",
+        "20 k€"
+      ],
+      "bonne": 0,
+      "indice": "Actif = passif.",
+      "explication": "Actif : 180 + 40 + 55 + 15 = 290. Passif connu : 90 + 60 + 110 = 260. Résultat : 290 − 260 = 30 k€.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Le gérant veut inscrire dès décembre une commande signée, mais livrée et facturée en février. Quelle réponse est la mieux justifiée ?",
+      "choix": [
+        "Accepter : la prudence demande d'enregistrer les gains au plus tôt",
+        "Refuser : une vente ne s'enregistre qu'au moment où le client paie",
+        "Accepter : la commande signée suffit à constater un produit certain",
+        "Refuser : le produit se rattache à l'exercice où la vente est réalisée"
+      ],
+      "bonne": 3,
+      "indice": "Pense à l'indépendance des exercices.",
+      "explication": "La vente est réalisée à la livraison, en février : elle appartient à l'exercice suivant. Le paiement n'est pas le critère.",
+      "section": 19,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Un auditeur part d'un montant du bilan et veut retrouver la facture d'origine. Quel chemin suit-il ?",
+      "choix": [
+        "Bilan, grand livre, balance, pièce justificative, journal",
+        "Bilan, pièce justificative, journal, grand livre, balance",
+        "Bilan, balance, grand livre, journal, pièce justificative",
+        "Bilan, journal, balance, grand livre, pièce justificative"
+      ],
+      "bonne": 2,
+      "indice": "Remonte la chaîne comptable à l'envers.",
+      "explication": "La chaîne normale va de la pièce au bilan. L'auditeur la remonte étape par étape.",
+      "section": 18,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Un banquier et un salarié lisent les mêmes comptes annuels. Que cherche en priorité le banquier ?",
+      "choix": [
+        "Le détail des tâches confiées à chaque service",
+        "La capacité de l'entreprise à rembourser ses dettes",
+        "Le prix de vente de chaque produit du catalogue",
+        "Le montant de la prime versée en fin d'année"
+      ],
+      "bonne": 1,
+      "indice": "Demande-toi ce que risque un prêteur.",
+      "explication": "Le banquier est un utilisateur externe : il évalue le risque de ne pas être remboursé.",
+      "section": 1,
+      "niveau": 4
     }
   ],
   "vraiFaux": [
@@ -1048,6 +1198,38 @@
       "explication": "Il se reporte dans les capitaux propres : les deux documents sont liés.",
       "section": 8,
       "niveau": 1
+    },
+    {
+      "id": "v32",
+      "texte": "Le compte 512 Banque est un compte de charges.",
+      "vrai": false,
+      "explication": "Il commence par 5 : c'est un compte financier, qui figure au bilan.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v33",
+      "texte": "Payer une dette fournisseur ne modifie pas le résultat.",
+      "vrai": true,
+      "explication": "La banque et la dette diminuent ensemble : aucune charge n'est créée, elle l'a été à l'achat.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v34",
+      "texte": "Un résultat bénéficiaire signifie que l'argent correspondant est à la banque.",
+      "vrai": false,
+      "explication": "Le bénéfice peut être dans des créances ou des stocks : résultat et trésorerie sont différents.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v35",
+      "texte": "Quand une entreprise rembourse un emprunt avec l'argent de sa banque, le total de son bilan diminue.",
+      "vrai": true,
+      "explication": "La banque (actif) et l'emprunt (passif) baissent du même montant.",
+      "section": 8,
+      "niveau": 4
     }
   ],
   "classer": [
@@ -1468,6 +1650,146 @@
       "explication": "Le bilan photographie le patrimoine à une date ; le compte de résultat raconte l’activité de l’année.",
       "section": 8,
       "niveau": 1
+    },
+    {
+      "id": "c6",
+      "titre": "L'effet d'une opération sur le résultat",
+      "consigne": "Pour chaque opération, dis si elle augmente, diminue ou ne change pas le résultat.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Augmente le résultat"
+        },
+        {
+          "id": "c2",
+          "libelle": "Diminue le résultat"
+        },
+        {
+          "id": "c3",
+          "libelle": "Ne change pas le résultat"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Recevoir la facture d'électricité",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Encaisser un loyer pour un local que l'on loue à un tiers",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Encaisser une créance client",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Vendre une prestation de service",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Constater une dotation aux amortissements",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Payer un fournisseur déjà enregistré",
+          "categorie": "c3"
+        },
+        {
+          "id": "e7",
+          "texte": "Recevoir des intérêts d'un placement",
+          "categorie": "c1"
+        },
+        {
+          "id": "e8",
+          "texte": "Acheter une machine",
+          "categorie": "c3"
+        },
+        {
+          "id": "e9",
+          "texte": "Verser les salaires du mois",
+          "categorie": "c2"
+        },
+        {
+          "id": "e10",
+          "texte": "Rembourser le capital d'un emprunt",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quel principe n'est pas respecté ?",
+      "consigne": "Chaque situation contient une erreur. Trouve le principe comptable en cause.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Indépendance des exercices"
+        },
+        {
+          "id": "c2",
+          "libelle": "Prudence"
+        },
+        {
+          "id": "c3",
+          "libelle": "Non-compensation"
+        },
+        {
+          "id": "c4",
+          "libelle": "Coût historique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Reporter à l'an prochain une charge de cette année",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Augmenter la valeur d'une machine parce que son prix a monté",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Enregistrer un gain espéré mais non réalisé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Afficher seulement la différence entre une dette et une créance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Déduire un produit d'une charge sans le montrer",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Inscrire un terrain à son prix de vente espéré",
+          "categorie": "c4"
+        },
+        {
+          "id": "e7",
+          "texte": "Taire une perte probable sur un client",
+          "categorie": "c2"
+        },
+        {
+          "id": "e8",
+          "texte": "Compter en N la vente livrée en N+1",
+          "categorie": "c1"
+        }
+      ],
+      "section": 19,
+      "niveau": 3
     }
   ],
   "cas": [
@@ -1698,6 +2020,176 @@
         }
       ],
       "niveau": 2
+    },
+    {
+      "id": "k5",
+      "titre": "Trois écritures à corriger",
+      "contexte": "Un stagiaire a passé trois écritures dans l'entreprise fictive Nordalga. 1) Achat de marchandises à crédit, 400 € HT : débit 607 : 480, crédit 401 : 480. 2) Règlement d'un client, 240 € : débit 411, crédit 512. 3) Achat d'une machine de 10 000 € HT : débit 607 : 10 000, 44566 : 2 000, crédit 401 : 12 000.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est l'erreur de l'écriture 1 ?",
+          "choix": [
+            "Le compte 607 devrait être crédité",
+            "Le compte fournisseur devrait être débité",
+            "La TVA déductible n'est pas séparée du prix HT",
+            "Le total des débits diffère du total des crédits"
+          ],
+          "bonne": 2,
+          "explication": "Il fallait débiter 607 de 400 € et 44566 de 80 €. L'écriture est équilibrée, mais fausse.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Comment corriger l'écriture 2 ?",
+          "choix": [
+            "Débit 401, crédit 512",
+            "Débit 512, crédit 707",
+            "Débit 512, crédit 411",
+            "Débit 411, crédit 707"
+          ],
+          "bonne": 2,
+          "explication": "L'argent entre en banque (débit) et la créance disparaît (crédit).",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est l'erreur de l'écriture 3 ?",
+          "choix": [
+            "La TVA sur une machine n'est pas déductible",
+            "La machine est une immobilisation, à inscrire en classe 2",
+            "La machine doit être inscrite au crédit",
+            "Le fournisseur devrait être débité de 12 000 €"
+          ],
+          "bonne": 1,
+          "explication": "Une machine sert plusieurs années : compte de classe 2 (et TVA déductible sur immobilisations).",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quel est l'effet de l'erreur 3 sur le résultat ?",
+          "choix": [
+            "Il est sous-évalué de 12 000 € avant amortissement",
+            "Il est surévalué de 10 000 € avant amortissement",
+            "Il n'est pas modifié",
+            "Il est sous-évalué de 10 000 € avant amortissement"
+          ],
+          "bonne": 3,
+          "explication": "10 000 € ont été comptés en charges alors que c'est un bien durable.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : lire le bilan de Verrania",
+      "contexte": "Document : bilan simplifié de la société fictive Verrania (en k€). Actif : immobilisations 420, stocks 90, créances clients 130, banque 20. Passif : capital 250, réserves 80, résultat 30, emprunts 200, dettes fournisseurs 100.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le total de l'actif ?",
+          "choix": [
+            "530 k€",
+            "640 k€",
+            "690 k€",
+            "660 k€"
+          ],
+          "bonne": 3,
+          "explication": "420 + 90 + 130 + 20 = 660, égal au passif : 250 + 80 + 30 + 200 + 100 = 660.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le montant des capitaux propres ?",
+          "choix": [
+            "560 k€",
+            "250 k€",
+            "330 k€",
+            "360 k€"
+          ],
+          "bonne": 3,
+          "explication": "Capital 250 + réserves 80 + résultat 30 = 360 k€.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que signifie le résultat de 30 k€ ?",
+          "choix": [
+            "La banque a augmenté de 30 k€ pendant l'année",
+            "Les produits de l'année ont dépassé les charges de 30 k€",
+            "Les ventes de l'année ont atteint 30 k€",
+            "Les associés ont apporté 30 k€ pendant l'année"
+          ],
+          "bonne": 1,
+          "explication": "Le résultat vient du compte de résultat. Il ne dit rien, seul, de l'argent en banque.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Verrania rembourse 50 k€ d'emprunt avec un nouvel apport des associés de 50 k€. Que devient le total du bilan ?",
+          "choix": [
+            "Il passe à 610 k€",
+            "Il passe à 760 k€",
+            "Il reste à 660 k€",
+            "Il passe à 710 k€"
+          ],
+          "bonne": 2,
+          "explication": "Le capital augmente de 50 et l'emprunt baisse de 50 : le passif change de composition, pas de total.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : arrêter les comptes de Solévia",
+      "contexte": "Document : au 31 décembre N, la société fictive Solévia a trois questions. A) Une réparation faite en décembre sera facturée 1 500 € en janvier. B) Un client de 3 000 € est en grande difficulté. C) Un terrain acheté 80 000 € en vaudrait 120 000 € aujourd'hui.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que fait-elle pour la réparation (A) ?",
+          "choix": [
+            "Elle inscrit la charge en N",
+            "Elle inscrit la charge en N+1",
+            "Elle attend le paiement",
+            "Elle ne l'inscrit nulle part"
+          ],
+          "bonne": 0,
+          "explication": "Le service a été rendu en N : indépendance des exercices.",
+          "section": 19
+        },
+        {
+          "id": "s2",
+          "question": "Quel principe guide le cas du client (B) ?",
+          "choix": [
+            "La permanence : attendre la fin du procès",
+            "La prudence : constater la perte probable",
+            "Le coût historique : garder 3 000 € sans rien noter",
+            "La non-compensation : effacer la créance"
+          ],
+          "bonne": 1,
+          "explication": "Une perte probable se constate dès qu'elle est connue.",
+          "section": 19
+        },
+        {
+          "id": "s3",
+          "question": "À quelle valeur le terrain (C) reste-t-il inscrit ?",
+          "choix": [
+            "100 000 €",
+            "120 000 €",
+            "80 000 €",
+            "40 000 €"
+          ],
+          "bonne": 2,
+          "explication": "Coût historique : on garde le prix d'achat. Le gain espéré de 40 000 € n'est pas réalisé.",
+          "section": 19
+        }
+      ],
+      "section": 19,
+      "niveau": 4
     }
   ],
   "plusMoins": [
@@ -1780,6 +2272,87 @@
           "note": "Ils font partie du passif."
         }
       ]
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Produits de l'année : 95 000 €. Charges de l'année : 82 000 €. Calcule le résultat, en euros.",
+      "reponse": 13000,
+      "unite": "€",
+      "indice": "Produits moins charges.",
+      "explication": "95 000 − 82 000 = 13 000 € : c'est un bénéfice.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Au bilan, le total de l'actif est de 340 000 €. Les dettes sont de 215 000 €. Calcule les capitaux propres (résultat compris), en euros.",
+      "reponse": 125000,
+      "unite": "€",
+      "indice": "Le passif a le même total que l'actif.",
+      "explication": "340 000 − 215 000 = 125 000 €.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Une vente à crédit porte sur 750 € HT, TVA à 20 %. Quel montant débites-tu au compte 411 Clients, en euros ?",
+      "reponse": 900,
+      "unite": "€",
+      "indice": "Le client doit le prix TTC.",
+      "explication": "750 × 1,20 = 900 €.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Écris le numéro de la classe où se rangent les comptes de produits (un seul chiffre).",
+      "reponse": 7,
+      "indice": "Après les charges.",
+      "explication": "La classe 6 regroupe les charges, la classe 7 les produits.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Dans une balance, les débits font 48 600 €. Les crédits recopiés font 47 900 €, mais on a oublié une dette fournisseur. Quel est le montant de cette dette, en euros ?",
+      "reponse": 700,
+      "unite": "€",
+      "indice": "Les deux totaux doivent être égaux.",
+      "explication": "48 600 − 47 900 = 700 €.",
+      "section": 18,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Une entreprise réalise 410 000 € de ventes et reçoit 5 000 € d'intérêts. Ses charges sont : achats 190 000 €, salaires 130 000 €, dotations 22 000 €, autres charges 48 000 €. Calcule le résultat avant impôt, en euros.",
+      "reponse": 25000,
+      "unite": "€",
+      "indice": "N'oublie pas les produits financiers.",
+      "explication": "Produits 415 000 € ; charges 390 000 €. Résultat : 25 000 €.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "s7",
+      "question": "Document (en k€) : immobilisations nettes 260, stocks 35, créances 80, banque 25 ; capital et réserves 210, résultat 18, emprunts 95. Calcule les dettes d'exploitation, en k€.",
+      "reponse": 77,
+      "unite": "k€",
+      "indice": "Le total du passif est égal au total de l'actif.",
+      "explication": "Actif : 400 k€. Dettes d'exploitation : 400 − 210 − 18 − 95 = 77 k€.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "L'entreprise vend à crédit 40 lampes à 45 € HT l'une, TVA 20 %. Quel montant crédites-tu au compte 707, en euros ?",
+      "reponse": 1800,
+      "unite": "€",
+      "indice": "Le compte de ventes reçoit le montant hors taxes.",
+      "explication": "40 × 45 = 1 800 € HT. Les 360 € de TVA vont au crédit du compte 44571.",
+      "section": 6,
+      "niveau": 4
     }
   ]
 }

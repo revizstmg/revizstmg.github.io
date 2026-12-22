@@ -1,5 +1,6 @@
 // Ajoute des exercices à un Labo à partir d'un texte court. Usage : node scripts/labo-ajouter.mjs <id> <fichier.txt> [--essai]
 // Une ligne par exercice, champs séparés par « | », lignes vides et lignes « # » ignorées :
+//   F1 s17 | question de la flashcard | réponse (hors du compte des exercices)
 //   Q4 s17 | question | bonne réponse | fausse | fausse | fausse | indice | explication
 //   V3 s5 F | phrase | explication
 //   S2 s21 | question | 1200 € (ou 33,3 % ~0,05, ou =took/taken) | indice | explication
@@ -11,11 +12,11 @@ import { creerRng, melanger } from '../src/labo/saisie.js'
 
 const [id, source, essai] = process.argv.slice(2)
 const chemin = new URL(`../src/labo/data/${id}.json`, import.meta.url)
-const d = JSON.parse(fs.readFileSync(chemin, 'utf8'))
+const d = fs.existsSync(chemin) ? JSON.parse(fs.readFileSync(chemin, 'utf8')) : { id } // nouveau Labo : fichier créé
 const erreur = (n, t) => { console.error(`${source}:${n} ${t}`); process.exitCode = 1 }
-const nouveaux = Object.fromEntries(['qcm', 'vraiFaux', 'saisie', 'classer', 'cas'].map((k) => [k, []]))
+const nouveaux = Object.fromEntries(['flashcards', 'qcm', 'vraiFaux', 'saisie', 'classer', 'cas'].map((k) => [k, []]))
 const norm = (t) => String(t).toLowerCase().replace(/\s+/g, ' ').trim()
-const prises = { qcm: 'question', vraiFaux: 'texte', saisie: 'question', classer: 'titre', cas: 'contexte' }
+const prises = { flashcards: 'recto', qcm: 'question', vraiFaux: 'texte', saisie: 'question', classer: 'titre', cas: 'contexte' }
 const vus = Object.fromEntries(Object.entries(prises).map(([k, c]) => [k, new Set((d[k] || []).map((x) => norm(x[c])))]))
 const suivant = (k, l) => { let n = (d[k] || []).length + nouveaux[k].length + 1; const pris = new Set([...(d[k] || []), ...nouveaux[k]].map((x) => x.id)); while (pris.has(l + n)) n++; return l + n }
 const graine = (t) => [...t].reduce((h, c) => (h * 31 + c.codePointAt(0)) >>> 0, 7)
@@ -34,10 +35,11 @@ fs.readFileSync(source, 'utf8').split('\n').forEach((ligne, i) => {
     return
   }
   const [tete, ...c] = l.split('|').map((x) => x.trim())
-  const m = /^([QVSCK])([1-4]) s(\d+)(?: ([VF]))?$/.exec(tete)
+  const m = /^([FQVSCK])([1-4]) s(\d+)(?: ([VF]))?$/.exec(tete)
   if (!m) return erreur(n, `en-tête illisible « ${tete} »`)
   const niveau = Number(m[2]), section = Number(m[3])
   const poser = (k, lettre, x) => { const t = norm(x[prises[k]]); if (vus[k].has(t)) return erreur(n, 'doublon'); vus[k].add(t); const y = { id: suivant(k, lettre), ...x, section, niveau }; nouveaux[k].push(y); return y }
+  if (m[1] === 'F') { if (c.length !== 2) return erreur(n, 'flashcard : question | réponse'); poser('flashcards', 'f', { recto: c[0], verso: c[1] }) }
   if (m[1] === 'Q') { if (c.length !== 7) return erreur(n, `7 champs attendus, ${c.length} lus`); poser('qcm', 'q', { question: c[0], ...ranger(c[1], c.slice(2, 5), c[0]), indice: c[5], explication: c[6] }) }
   if (m[1] === 'V') { if (c.length !== 2 || !m[4]) return erreur(n, 'V ou F, puis phrase | explication'); poser('vraiFaux', 'v', { texte: c[0], vrai: m[4] === 'V', explication: c[1] }) }
   if (m[1] === 'S') {

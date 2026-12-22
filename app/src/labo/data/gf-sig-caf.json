@@ -1464,6 +1464,86 @@
       "notion": "Délai clients",
       "section": 18,
       "niveau": 3
+    },
+    {
+      "id": "q47",
+      "question": "Document : production 940 000 €, consommations de tiers 410 000 €, impôts et taxes 25 000 €, personnel 355 000 €, subvention d'exploitation 10 000 €. Quel est l'EBE ?",
+      "choix": [
+        "160 000 €",
+        "530 000 €",
+        "140 000 €",
+        "150 000 €"
+      ],
+      "bonne": 0,
+      "indice": "VA d'abord, puis ajoute la subvention.",
+      "explication": "VA : 530 000 €. EBE : 530 + 10 − 25 − 355 = 160 k€.",
+      "section": 8,
+      "niveau": 4,
+      "notion": "Calcul de l’EBE"
+    },
+    {
+      "id": "q48",
+      "question": "Résultat net −15 000 €, dotations 48 000 €, aucune reprise ni cession. Quelle phrase est exacte ?",
+      "choix": [
+        "La CAF est de −63 000 € : l'activité consomme des ressources",
+        "La CAF est de 33 000 € : l'activité dégage encore des ressources",
+        "La CAF est nulle, car le résultat net est négatif",
+        "La CAF est de 63 000 € : l'activité est très rentable"
+      ],
+      "bonne": 1,
+      "indice": "Ajoute les charges non décaissées.",
+      "explication": "−15 000 + 48 000 = 33 000 €. La perte vient des dotations, qui ne font pas sortir d'argent.",
+      "section": 10,
+      "niveau": 4,
+      "notion": "CAF et résultat net négatif"
+    },
+    {
+      "id": "q49",
+      "question": "Document : N : CA 1 500 k€, EBE 210 k€. N+1 : CA 1 800 k€, EBE 216 k€. Quel commentaire est le plus complet ?",
+      "choix": [
+        "L'EBE recule de 14 % à 12 %, donc le CA diminue aussi",
+        "L'EBE et le CA progressent au même rythme de 20 %",
+        "L'EBE monte, donc la performance s'améliore nettement",
+        "L'EBE monte, mais sa part dans le CA recule de 14 % à 12 %"
+      ],
+      "bonne": 3,
+      "indice": "Calcule le taux d'EBE des deux années.",
+      "explication": "210 ÷ 1 500 = 14 % ; 216 ÷ 1 800 = 12 %. Le CA gagne 20 %, l'EBE seulement 3 %.",
+      "section": 17,
+      "niveau": 4,
+      "notion": "Taux d’EBE"
+    },
+    {
+      "id": "q50",
+      "question": "Rentabilité économique 9 %, coût de la dette 5 %. L'année suivante, la rentabilité économique tombe à 4 %. Que devient l'effet de l'endettement ?",
+      "choix": [
+        "Il passe d'un effet de massue à un effet de levier",
+        "Il reste positif, car le coût de la dette ne change pas",
+        "Il disparaît, car l'entreprise n'a plus de dettes",
+        "Il passe d'un effet de levier à un effet de massue"
+      ],
+      "bonne": 3,
+      "indice": "Compare la rentabilité économique au coût de la dette.",
+      "explication": "9 % > 5 % : la dette aide. 4 % < 5 % : elle pénalise les associés.",
+      "section": 12,
+      "niveau": 4,
+      "notion": "Effet de levier et de massue"
+    },
+    {
+      "id": "q51",
+      "question": "Une entreprise du bâtiment a un délai clients de 62 jours, contre 48 un an plus tôt. Le secteur est à 50. Quelle recommandation ?",
+      "choix": [
+        "Ne rien faire, car le bâtiment paie toujours tard",
+        "Allonger encore le délai pour gagner des clients",
+        "Relancer plus tôt et demander des acomptes",
+        "Réduire les stocks de matériaux de moitié"
+      ],
+      "bonne": 2,
+      "indice": "Compare au passé et au secteur.",
+      "explication": "Le délai se dégrade de 14 jours et dépasse le secteur : les relances et les acomptes réduisent les créances.",
+      "section": 18,
+      "niveau": 4,
+      "notion": "Délai clients"
     }
   ],
   "vraiFaux": [
@@ -1850,6 +1930,22 @@
       "explication": "Les repères sont indicatifs, pas des obligations légales.",
       "section": 6,
       "niveau": 1
+    },
+    {
+      "id": "v49",
+      "texte": "Une entreprise peut avoir une bonne profitabilité et une faible rentabilité.",
+      "vrai": true,
+      "explication": "Elle peut garder beaucoup sur chaque vente, mais mobiliser d'énormes capitaux pour vendre peu.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "v50",
+      "texte": "Une entreprise qui vend un immeuble avec un gros gain améliore sa CAF d'autant.",
+      "vrai": false,
+      "explication": "Les produits de cession sont retirés du calcul : ils ne viennent pas de l'activité courante.",
+      "section": 10,
+      "niveau": 4
     }
   ],
   "analyse": {
@@ -2614,6 +2710,193 @@
         }
       ],
       "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : les soldes de Ferrandis Meubles",
+      "contexte": "Document : l'entreprise fictive Ferrandis Meubles présente (en k€) : marge commerciale 180, production 620, consommations de tiers 350, impôts et taxes 30, personnel 300, dotations 65, charges financières 15, impôt sur les bénéfices 10. Ni subvention, ni autre élément.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la valeur ajoutée ?",
+          "choix": [
+            "270 k€",
+            "420 k€",
+            "800 k€",
+            "450 k€"
+          ],
+          "bonne": 3,
+          "explication": "180 + 620 − 350 = 450 k€.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quel est l'EBE ?",
+          "choix": [
+            "55 k€",
+            "150 k€",
+            "120 k€",
+            "420 k€"
+          ],
+          "bonne": 2,
+          "explication": "450 − 30 − 300 = 120 k€.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le résultat d'exploitation ?",
+          "choix": [
+            "120 k€",
+            "185 k€",
+            "40 k€",
+            "55 k€"
+          ],
+          "bonne": 3,
+          "explication": "120 − 65 = 55 k€.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quel est le résultat net ?",
+          "choix": [
+            "30 k€",
+            "55 k€",
+            "45 k€",
+            "40 k€"
+          ],
+          "bonne": 0,
+          "explication": "55 − 15 = 40 (RCAI) ; 40 − 10 = 30 k€.",
+          "section": 8
+        },
+        {
+          "id": "s5",
+          "question": "Quelle est la CAF ?",
+          "choix": [
+            "65 k€",
+            "30 k€",
+            "95 k€",
+            "120 k€"
+          ],
+          "bonne": 2,
+          "explication": "30 + 65 = 95 k€. Vérification : 120 − 15 − 10 = 95 k€.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : juger la santé de Quilenne",
+      "contexte": "Document : la société fictive Quilenne (en k€). Capitaux propres N 200, N+1 210. Dettes financières N 150, N+1 294. Total du bilan N 500, N+1 700. Rentabilité économique N+1 : 7 % ; taux des emprunts : 5 %.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le taux d'endettement de N, puis de N+1 ?",
+          "choix": [
+            "0,4 puis 0,3",
+            "1,33 puis 0,71",
+            "0,75 puis 1,4",
+            "0,3 puis 0,42"
+          ],
+          "bonne": 2,
+          "explication": "150 ÷ 200 = 0,75 ; 294 ÷ 210 = 1,4.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Comment évolue l'autonomie financière ?",
+          "choix": [
+            "Elle passe de 40 % à 30 %",
+            "Elle passe de 30 % à 40 %",
+            "Elle reste à 40 %",
+            "Elle passe de 75 % à 140 %"
+          ],
+          "bonne": 0,
+          "explication": "200 ÷ 500 = 40 % ; 210 ÷ 700 = 30 %.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quel est l'effet de la dette sur les associés en N+1 ?",
+          "choix": [
+            "Un effet de levier positif, car 7 % dépasse 5 %",
+            "Aucun effet, car le bilan est équilibré",
+            "Un effet de massue, car 5 % est inférieur à 7 %",
+            "Un effet de massue, car la dette a presque doublé"
+          ],
+          "bonne": 0,
+          "explication": "La rentabilité économique dépasse le coût de la dette.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la plus nuancée ?",
+          "choix": [
+            "La dette n'a aucune importance si le total du bilan progresse",
+            "La dette est encore profitable, mais la dépendance aux banques augmente",
+            "La dette est dangereuse et doit être remboursée tout de suite",
+            "La dette est sans risque, puisque l'effet de levier est positif"
+          ],
+          "bonne": 1,
+          "explication": "Le levier joue, mais une baisse de rentabilité le retournerait, avec une dette bien plus lourde.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Marge commerciale 60 000 €, production 240 000 €, consommations intermédiaires 130 000 €. Calcule la valeur ajoutée, en euros.",
+      "reponse": 170000,
+      "unite": "€",
+      "indice": "Additionne puis retire les consommations.",
+      "explication": "60 000 + 240 000 − 130 000 = 170 000 €.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "s2",
+      "question": "L'EBE est de 96 000 € et le chiffre d'affaires de 800 000 €. Calcule le taux d'EBE, en %.",
+      "reponse": 12,
+      "unite": "%",
+      "indice": "EBE ÷ CA × 100.",
+      "explication": "96 000 ÷ 800 000 = 12 %.",
+      "section": 17,
+      "niveau": 2
+    },
+    {
+      "id": "s3",
+      "question": "Le chiffre d'affaires TTC est de 900 000 € et le délai clients de 40 jours (année de 360 jours). Calcule les créances clients, en euros.",
+      "reponse": 100000,
+      "unite": "€",
+      "indice": "Retourne la formule du délai.",
+      "explication": "900 000 × 40 ÷ 360 = 100 000 €.",
+      "section": 18,
+      "niveau": 3
+    },
+    {
+      "id": "s4",
+      "question": "Document : résultat net 72 000 € ; dotations 54 000 € ; reprises 6 000 € ; produit de cession 30 000 € ; VNC du bien cédé 22 000 €. Calcule la CAF, en euros.",
+      "reponse": 112000,
+      "unite": "€",
+      "indice": "Méthode additive : attention aux signes.",
+      "explication": "72 + 54 − 6 − 30 + 22 = 112 k€.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "s5",
+      "question": "Résultat net 45 000 €. Les associés ont apporté 220 000 € et les réserves sont de 80 000 €. Calcule la rentabilité financière sur ces capitaux propres, en %.",
+      "reponse": 15,
+      "unite": "%",
+      "indice": "Additionne d'abord les capitaux propres.",
+      "explication": "45 000 ÷ 300 000 = 15 %.",
+      "section": 11,
+      "niveau": 4
     }
   ]
 }
