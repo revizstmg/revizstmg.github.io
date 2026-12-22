@@ -43,6 +43,33 @@ function Barres({ lignes, cle, valeur, libelle, onChoisir }) {
   )
 }
 
+const NOMS_SOURCES = { ia: 'Une IA (ChatGPT…)', tiktok: 'TikTok', instagram: 'Instagram', youtube: 'YouTube', bouche: 'Bouche à oreille', google: 'Recherche Google', prof: 'Prof ou lycée', autre: 'Autre' }
+
+// Résultats de « Comment as-tu entendu parler de nous ? » (réponses gardées dans les métadonnées du compte).
+function Sources() {
+  const [etat, setEtat] = useState({ charge: false })
+  useEffect(() => {
+    let vivant = true
+    appelAdmin('revizstmg_admin_sources').then((r) => { if (vivant) setEtat({ charge: true, ...r }) })
+    return () => { vivant = false }
+  }, [])
+  const d = etat.data
+  const total = (d?.reponses || []).reduce((a, l) => a + Number(l.n), 0)
+  return (
+    <section className="adm-bloc" lang="fr" data-no-translate>
+      <h2>Comment ils nous ont connus</h2>
+      {!etat.charge && <p role="status">Chargement…</p>}
+      {etat.charge && !etat.ok && <p className="adm-doux">Pas encore disponible (la fonction de lecture n’est pas encore installée dans la base).</p>}
+      {d && (
+        <>
+          <p className="adm-doux" style={{ marginBottom: 8 }}>{total} réponse{total > 1 ? 's' : ''} · {d.refus} « non merci » · {d.sans_reponse} comptes sans réponse (pas encore reconnectés)</p>
+          {total ? <Barres lignes={d.reponses.map((l) => ({ ...l, nom: NOMS_SOURCES[l.source] || l.source }))} cle="nom" valeur="n" libelle={(l) => `${l.nom} · ${Math.round((100 * l.n) / total)} %`} /> : <p>Aucune réponse pour le moment.</p>}
+        </>
+      )}
+    </section>
+  )
+}
+
 function Apercu({ donnees, aller }) {
   const c = donnees.comptes || {}
   const o = donnees.offres
@@ -77,6 +104,7 @@ function Apercu({ donnees, aller }) {
         <h2>Spécialités <span className="adm-doux">(touche pour voir les comptes)</span></h2>
         <Barres lignes={donnees.specialites || []} cle="specialite" valeur="n" onChoisir={(l) => aller('comptes', { specialite: l.specialite })} />
       </section>
+      <Sources />
       <section className="adm-bloc">
         <h2>Pages les plus vues (30 jours)</h2>
         <Barres lignes={donnees.pages_30j || []} cle="page" valeur="vues" libelle={(l) => `${l.page} · ${l.visites} visites`} />

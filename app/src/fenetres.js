@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react'
 
 const CLE = 'stmg_fenetre_visite'
-const ORDRE = ['cookies', 'recompense', 'installer']
+const ORDRE = ['cookies', 'source', 'recompense', 'installer']
 const demandes = new Set()
 const abonnes = new Set()
 let choisie = (() => { try { return sessionStorage.getItem(CLE) } catch { return null } })()

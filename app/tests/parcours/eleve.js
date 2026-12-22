@@ -22,7 +22,7 @@ export function etatEleve(extra = {}) {
 // en dépendent). `abonnement: null` simule un compte gratuit ; 'ultimate' l'offre complète.
 const ligneAbonnement = (offre) => ({ statut: 'active', offre, periode: 'mensuel', periode_fin: '2999-01-01T00:00:00Z', mode_test: true })
 
-export async function preparer(page, etat = etatEleve(), { bienvenue = false, abonnement = 'premium' } = {}) {
+export async function preparer(page, etat = etatEleve(), { bienvenue = false, abonnement = 'premium', source = false } = {}) {
   // Les tests de Bienvenue optent explicitement pour une session neuve.
   if (!bienvenue && etat?.onboarded) await page.addInitScript(id => sessionStorage.setItem(`revizstmg-welcome:${id}`, "1"), etat.account?.id || "trial")
   await page.addInitScript(() => { try { localStorage.setItem('stmg_maths_mode', 'entreprise') } catch { /* rien */ } }) // les parcours de maths visent le jeu, sauf ceux qui choisissent un autre mode
@@ -44,16 +44,18 @@ export async function preparer(page, etat = etatEleve(), { bienvenue = false, ab
   // Un test qui simule lui-même cette fonction l'emporte : il est enregistré après.
   await page.route('**/functions/v1/revizstmg-paiement', (route) =>
     route.fulfill({ contentType: 'application/json', body: JSON.stringify({ mode: 'test', abonnement: abonnement ? ligneAbonnement(abonnement) : null }) }))
-  await page.addInitScript(([e, ligne]) => {
+  await page.addInitScript(([e, ligne, fenetreSource]) => {
     if (sessionStorage.getItem('__seeded') || window.name.includes('__revizstmg_parcours_seeded__')) return
     window.name += '__revizstmg_parcours_seeded__'
     sessionStorage.setItem('__seeded', '1')
     localStorage.setItem('stmg_reset_v2', '1')
     if (e) localStorage.setItem('stmg_progress_v2', JSON.stringify(e))
+    // La question « comment as-tu connu RévizSTMG » (comptes anciens) ne doit pas masquer les autres parcours.
+    if (e?.account?.id && !fenetreSource) localStorage.setItem(`stmg_source_${e.account.id}`, 'non')
     // Un profil local ne suffit pas à authentifier les espaces sociaux.
     if(e?.account?.id && ligne)localStorage.setItem('stmg_acces',JSON.stringify({uid:e.account.id,ligne,verifieLe:Date.now()}))
     if(e?.account?.id && !localStorage.getItem('stmg_session'))localStorage.setItem('stmg_session',JSON.stringify({token:'jeton-fictif-parcours',refresh:'renouvellement-fictif',user:{id:e.account.id,email:e.account.email},expires_at:9999999999}))
-  }, [etat, abonnement ? ligneAbonnement(abonnement) : null])
+  }, [etat, abonnement ? ligneAbonnement(abonnement) : null, source])
   return erreurs
 }
 
