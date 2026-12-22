@@ -1,0 +1,2114 @@
+{
+  "id": "droit-contrat",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Qu'est-ce qu'un contrat (art. 1101) ?",
+      "verso": "Un accord de volontés entre deux ou plusieurs personnes, destiné à créer des obligations.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Quelles sont les trois conditions de validité (art. 1128) ?",
+      "verso": "Le consentement, la capacité, un contenu licite et certain.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Quels sont les trois vices du consentement ?",
+      "verso": "L'erreur, le dol, la violence.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Erreur ou dol ?",
+      "verso": "Erreur : je me trompe seul. Dol : l'autre me trompe volontairement.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "f5",
+      "recto": "Que dit la force obligatoire (art. 1103) ?",
+      "verso": "Le contrat légalement formé tient lieu de loi à ceux qui l'ont fait.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "f6",
+      "recto": "Quelles sanctions en cas d'inexécution ?",
+      "verso": "Exception d'inexécution, exécution forcée, réduction du prix, résolution, dommages-intérêts.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "f7",
+      "recto": "Quels sont les trois critères de la force majeure (art. 1218) ?",
+      "verso": "Un événement hors de contrôle, imprévisible à la conclusion du contrat, et irrésistible.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "f8",
+      "recto": "Quel est le délai de rétractation pour un achat à distance ?",
+      "verso": "14 jours, sans motif, avec des exceptions.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Que devient une clause abusive ?",
+      "verso": "Elle est réputée non écrite : on fait comme si elle n'existait pas.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "f10",
+      "recto": "Quels sont les trois temps du syllogisme ?",
+      "verso": "Majeure (la règle), mineure (les faits confrontés à la règle), conclusion.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "f11",
+      "recto": "Nullité ou résolution ?",
+      "verso": "Nullité : le contrat était mal formé. Résolution : il était valable, mais n'a pas été exécuté.",
+      "section": 7,
+      "niveau": 2
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Comment se forme un contrat ?",
+      "choix": [
+        "Par le paiement du prix uniquement",
+        "Par la signature d'un notaire dans tous les cas",
+        "Par la remise d'un ticket",
+        "Par la rencontre d'une offre et d'une acceptation"
+      ],
+      "bonne": 3,
+      "indice": "Deux volontés doivent se rencontrer.",
+      "explication": "L'une propose, l'autre accepte : le contrat est formé.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Combien de conditions de validité l'article 1128 du Code civil pose-t-il ?",
+      "choix": [
+        "Une seule",
+        "Cinq",
+        "Trois",
+        "Deux"
+      ],
+      "bonne": 2,
+      "indice": "Consentement, …",
+      "explication": "Consentement, capacité, contenu licite et certain.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Signer un contrat sous la menace, c'est un cas de…",
+      "choix": [
+        "violence",
+        "force majeure",
+        "erreur",
+        "dol"
+      ],
+      "bonne": 0,
+      "indice": "La personne a peur.",
+      "explication": "La contrainte, physique ou morale, est un vice du consentement appelé violence.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Croire acheter un tableau original et recevoir une copie, sans mensonge du vendeur, c'est…",
+      "choix": [
+        "une erreur",
+        "une violence",
+        "un dol",
+        "une clause abusive"
+      ],
+      "bonne": 0,
+      "indice": "Personne n'a menti.",
+      "explication": "L'acheteur s'est trompé seul sur une qualité essentielle.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Un vendeur cache volontairement un défaut grave. De quel vice s'agit-il ?",
+      "choix": [
+        "L'incapacité",
+        "La violence",
+        "L'erreur",
+        "Le dol"
+      ],
+      "bonne": 3,
+      "indice": "Il y a une intention de tromper.",
+      "explication": "Le dol est une tromperie volontaire.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Qui n'a pas, en principe, la capacité de conclure seul un contrat important ?",
+      "choix": [
+        "Une personne étrangère",
+        "Une personne à la retraite",
+        "Une personne de 30 ans",
+        "Une personne de 15 ans"
+      ],
+      "bonne": 3,
+      "indice": "Pense à l'âge de la majorité.",
+      "explication": "Un mineur est juridiquement incapable pour les actes importants.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Combien de jours a-t-on, en principe, pour se rétracter après un achat en ligne ?",
+      "choix": [
+        "30",
+        "14",
+        "7",
+        "90"
+      ],
+      "bonne": 1,
+      "indice": "Deux semaines.",
+      "explication": "Le délai de rétractation est de 14 jours pour la plupart des achats à distance.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel article de loi demande d'exécuter le contrat de bonne foi ?",
+      "choix": [
+        "L'article 1104 du Code civil",
+        "L'article 1 du Code de la route",
+        "L'article 49-3 de la Constitution",
+        "L'article 1240 du Code civil"
+      ],
+      "bonne": 0,
+      "indice": "Il suit l'article sur la force obligatoire.",
+      "explication": "L'article 1104 impose la bonne foi, de la négociation à l'exécution.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Dans une vente, quelle est l'obligation principale de l'acheteur ?",
+      "choix": [
+        "Payer le prix",
+        "Livrer la chose",
+        "Garantir la chose",
+        "Réparer la chose"
+      ],
+      "bonne": 0,
+      "indice": "Que doit-il au vendeur ?",
+      "explication": "L'acheteur paie, le vendeur livre : les obligations sont réciproques.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Un contrat où chacun s'oblige envers l'autre est dit…",
+      "choix": [
+        "unilatéral",
+        "synallagmatique",
+        "solennel",
+        "gratuit"
+      ],
+      "bonne": 1,
+      "indice": "Obligations réciproques.",
+      "explication": "Synallagmatique veut dire que les obligations sont réciproques.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "À quoi sert le « double clic » lors d'un achat en ligne ?",
+      "choix": [
+        "À créer un second compte",
+        "À vérifier sa commande avant de la confirmer",
+        "À payer deux fois",
+        "À annuler le droit de rétractation"
+      ],
+      "bonne": 1,
+      "indice": "Que peut-on corriger entre les deux clics ?",
+      "explication": "Le premier clic passe la commande, le second la confirme après vérification.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Quelle clause fixe à l'avance l'indemnité due en cas de manquement ?",
+      "choix": [
+        "La clause de non-concurrence",
+        "La clause pénale",
+        "La clause résolutoire",
+        "La clause de confidentialité"
+      ],
+      "bonne": 1,
+      "indice": "Elle prévoit une « peine » en argent.",
+      "explication": "La clause pénale fixe le montant de l'indemnité.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Un abonnement téléphonique, dont on ne peut discuter aucune clause, est un contrat…",
+      "choix": [
+        "à titre gratuit",
+        "solennel",
+        "d'adhésion",
+        "de gré à gré"
+      ],
+      "bonne": 2,
+      "indice": "Le client peut seulement accepter ou refuser.",
+      "explication": "Les conditions générales sont fixées à l'avance : c'est un contrat d'adhésion.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Une donation doit en principe être faite devant notaire. De quel type de contrat s'agit-il ?",
+      "choix": [
+        "Solennel",
+        "D'adhésion",
+        "Synallagmatique",
+        "Consensuel"
+      ],
+      "bonne": 0,
+      "indice": "Une forme particulière est exigée.",
+      "explication": "Un contrat solennel n'est valable que s'il respecte une forme imposée.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Que signifie l'autonomie de la volonté ?",
+      "choix": [
+        "On peut signer à la place d'un ami",
+        "On peut vendre n'importe quel objet",
+        "On ne s'engage que parce qu'on l'a voulu",
+        "On peut quitter tout contrat quand on veut"
+      ],
+      "bonne": 2,
+      "indice": "Liberté de contracter ou non.",
+      "explication": "Chacun est libre de contracter, de choisir son partenaire et de discuter le contenu, dans le respect de la loi.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Un vendeur de voiture ne dit pas qu'elle a été gravement accidentée, alors qu'il le sait. Il n'a pas menti : il s'est tu. Y a-t-il dol ?",
+      "choix": [
+        "Oui, mais seulement si la voiture est neuve et vendue par un professionnel",
+        "Non, car l'acheteur devait deviner l'accident",
+        "Oui, le silence volontaire sur un point décisif peut être un dol",
+        "Non, car il n'a prononcé aucun mensonge"
+      ],
+      "bonne": 2,
+      "indice": "La dissimulation compte-t-elle ?",
+      "explication": "L'article 1137 vise aussi la dissimulation volontaire d'une information déterminante.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Que veut dire un vice « déterminant » ?",
+      "choix": [
+        "Il concerne un achat de plus de 1 000 € conclu entre deux particuliers",
+        "Il a été découvert dans les 14 jours",
+        "Sans lui, la personne n'aurait pas signé, ou à d'autres conditions",
+        "Il a été reconnu par le vendeur"
+      ],
+      "bonne": 2,
+      "indice": "Imagine ce qui se serait passé sans la tromperie.",
+      "explication": "Le vice doit avoir pesé de façon décisive sur l'accord.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Quel est l'effet de la nullité d'un contrat ?",
+      "choix": [
+        "Le contrat est effacé, comme s'il n'avait jamais existé",
+        "Le contrat est transmis à une autre personne",
+        "Le contrat continue avec un prix plus bas",
+        "Le contrat s'arrête seulement pour l'avenir"
+      ],
+      "bonne": 0,
+      "indice": "Que devient ce qui a déjà été payé ?",
+      "explication": "Chacun rend ce qu'il a reçu : l'effet est rétroactif.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Un traiteur ne livre pas le buffet. Le client refuse de payer. Comment s'appelle ce moyen de défense ?",
+      "choix": [
+        "L'exception d'inexécution",
+        "L'exécution forcée",
+        "La nullité pour dol",
+        "La clause pénale"
+      ],
+      "bonne": 0,
+      "indice": "« Tu n'exécutes pas, je n'exécute pas. »",
+      "explication": "Une partie peut suspendre son obligation tant que l'autre n'exécute pas la sienne.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un fleuriste livre la moitié des fleurs commandées. Le client garde la livraison, mais veut payer moins. Que demande-t-il ?",
+      "choix": [
+        "La nullité",
+        "La réduction du prix",
+        "La résolution",
+        "La rétractation"
+      ],
+      "bonne": 1,
+      "indice": "Il ne veut pas tout annuler.",
+      "explication": "La réduction du prix adapte le paiement à une exécution imparfaite.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Laquelle de ces situations ressemble le plus à une force majeure ?",
+      "choix": [
+        "Une inondation soudaine et exceptionnelle détruit l'atelier",
+        "Le prix du bois a augmenté de 5 % en un mois, sans prévenir les artisans",
+        "Le fournisseur a oublié la commande",
+        "Le vendeur est parti en vacances"
+      ],
+      "bonne": 0,
+      "indice": "Hors de contrôle, imprévisible, irrésistible.",
+      "explication": "Seul cet événement échappe au débiteur et rend l'exécution impossible.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Un contrat de salle de sport interdit au client de résilier, même en cas de déménagement, mais permet au club de tout changer. Comment qualifier cette clause ?",
+      "choix": [
+        "Pénale",
+        "Abusive",
+        "Résolutoire",
+        "Confidentielle"
+      ],
+      "bonne": 1,
+      "indice": "Y a-t-il un équilibre ?",
+      "explication": "Elle crée un déséquilibre significatif au détriment du consommateur : elle est réputée non écrite.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Que peut faire le juge face à une clause pénale manifestement excessive ?",
+      "choix": [
+        "La transmettre à la police",
+        "Réduire son montant",
+        "La rendre publique",
+        "La doubler"
+      ],
+      "bonne": 1,
+      "indice": "Il peut la réviser.",
+      "explication": "Le juge peut modérer une clause pénale manifestement excessive.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Laquelle de ces commandes échappe en principe au droit de rétractation ?",
+      "choix": [
+        "Un billet de concert à date fixe",
+        "Une lampe achetée par téléphone",
+        "Un casque audio acheté sur un site",
+        "Un pull commandé en ligne"
+      ],
+      "bonne": 0,
+      "indice": "Pense à un loisir daté.",
+      "explication": "Les activités de loisirs fournies à une date précise sont exclues.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Pourquoi le droit protège-t-il le consommateur face au professionnel ?",
+      "choix": [
+        "Parce que le consommateur est toujours une personne mineure ou protégée",
+        "Parce que le consommateur paie des impôts",
+        "Parce que le professionnel n'a pas de droits",
+        "Parce que le professionnel connaît le produit et rédige le contrat"
+      ],
+      "bonne": 3,
+      "indice": "Qui a le plus d'informations ?",
+      "explication": "La relation est inégale : la loi rétablit l'équilibre.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Quelle étape manque si un site débite la carte dès le premier clic, sans récapitulatif ?",
+      "choix": [
+        "L'accord d'un juge",
+        "La présence d'un témoin",
+        "La possibilité de vérifier et de corriger la commande",
+        "La signature d'un contrat papier devant un notaire"
+      ],
+      "bonne": 2,
+      "indice": "Repense au double clic.",
+      "explication": "L'acheteur doit pouvoir vérifier sa commande avant de confirmer.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "q27",
+      "question": "Louise achète un terrain en pensant, seule, qu'il prendra de la valeur. Ce n'est pas le cas. Peut-elle faire annuler la vente pour erreur ?",
+      "choix": [
+        "Oui, car le vendeur aurait dû prédire le marché",
+        "Non, car un terrain ne peut jamais être rendu",
+        "Oui, car toute erreur permet d'annuler un contrat dans les 14 jours",
+        "Non, car son erreur ne porte pas sur une qualité essentielle"
+      ],
+      "bonne": 3,
+      "indice": "Sur quoi s'est-elle trompée ?",
+      "explication": "L'erreur sur la valeur ou sur un simple espoir de gain n'est pas une cause de nullité.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quelle différence entre la nullité et la résiliation ?",
+      "choix": [
+        "La nullité efface le contrat, la résiliation l'arrête pour l'avenir",
+        "La nullité punit le vendeur, la résiliation punit l'acheteur",
+        "La nullité vient des parties, la résiliation vient toujours du juge",
+        "La nullité concerne les ventes, la résiliation les donations"
+      ],
+      "bonne": 0,
+      "indice": "Que devient le passé ?",
+      "explication": "La nullité est rétroactive. La résiliation laisse subsister ce qui a déjà été exécuté.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un musicien annule un concert à cause d'une grippe annoncée dans tout le pays depuis un mois. Pourquoi la force majeure est-elle discutée ?",
+      "choix": [
+        "La force majeure ne concerne que les catastrophes naturelles",
+        "Une maladie ne peut jamais empêcher un concert",
+        "L'événement n'était peut-être pas imprévisible",
+        "Le musicien n'avait signé aucun contrat"
+      ],
+      "bonne": 2,
+      "indice": "Vérifie chaque critère.",
+      "explication": "L'imprévisibilité s'apprécie à la date du contrat : le juge regardera quand il a été signé et ce que l'on savait.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Une entreprise livre un logiciel avec un petit défaut de couleur. Le client demande la résolution. Que répondra sans doute le juge ?",
+      "choix": [
+        "La résolution est automatique au moindre défaut",
+        "Le client n'a droit à aucune sanction",
+        "Le manquement n'est pas assez grave pour une résolution",
+        "Le contrat est nul depuis le début"
+      ],
+      "bonne": 2,
+      "indice": "Compare la gravité et la sanction.",
+      "explication": "La résolution suppose une inexécution suffisamment grave. D'autres sanctions restent possibles.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Une clause limite l'indemnité à 100 € si le déménageur perd tous les meubles. Pourquoi un juge pourrait-il l'écarter ?",
+      "choix": [
+        "Elle ne cite pas la marque des meubles",
+        "Elle prive l'obligation principale de sa substance",
+        "Elle est écrite en petits caractères sur la dernière page",
+        "Elle fixe un montant en chiffres ronds"
+      ],
+      "bonne": 1,
+      "indice": "Que reste-t-il de la promesse du déménageur ?",
+      "explication": "Une clause qui vide de son contenu l'obligation essentielle est réputée non écrite. Envers un consommateur, elle est aussi abusive.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Sofia achète un canapé dans un magasin, l'essaie, puis change d'avis le lendemain. A-t-elle un droit légal de rétractation ?",
+      "choix": [
+        "Oui, pendant 14 jours dans tous les cas",
+        "Oui, mais seulement si elle a payé par carte",
+        "Non, sauf si elle est mineure",
+        "Non, sauf si le magasin l'accepte"
+      ],
+      "bonne": 3,
+      "indice": "L'achat a-t-il été fait à distance ?",
+      "explication": "Le droit de rétractation vise surtout les achats à distance ou hors établissement. Le magasin peut offrir un échange par geste commercial.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Un ami promet : « Je te donnerai peut-être mon vélo un jour. » Y a-t-il un contrat ?",
+      "choix": [
+        "Oui, car un vélo est un objet déterminé",
+        "Non, il n'y a pas de volonté ferme de s'engager",
+        "Oui, car toute parole crée une obligation",
+        "Non, car un vélo ne peut pas être donné"
+      ],
+      "bonne": 1,
+      "indice": "Regarde le mot « peut-être ».",
+      "explication": "Une offre doit être ferme et précise. Une parole vague n'engage pas juridiquement.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Dans un cas pratique, à quoi sert la qualification juridique ?",
+      "choix": [
+        "À donner son avis sur les personnes",
+        "À citer le plus d'articles possible",
+        "À traduire les faits en termes de droit",
+        "À raconter les faits avec plus de détails"
+      ],
+      "bonne": 2,
+      "indice": "« Il a menti » devient…",
+      "explication": "« Il a menti pour vendre » devient « manœuvre constitutive d'un dol » : on sait alors quelle règle appliquer.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un client a suspendu ses paiements dès le premier jour de retard, minime, d'un prestataire. Quel risque prend-il ?",
+      "choix": [
+        "Que le juge trouve sa réaction disproportionnée",
+        "Que le contrat devienne une donation",
+        "Que le prestataire soit condamné au pénal",
+        "Que le retard devienne une force majeure"
+      ],
+      "bonne": 0,
+      "indice": "L'exception d'inexécution a une condition.",
+      "explication": "L'inexécution doit être suffisamment grave : une réaction excessive peut être fautive.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Document : « Le vendeur m'a dit que l'appartement était calme. Il savait qu'une boîte de nuit allait ouvrir en dessous. Je cherchais un lieu pour mon bébé. » Quelle qualification est la plus précise ?",
+      "choix": [
+        "Inexécution d'une clause du contrat de vente",
+        "Dol par dissimulation d'une information déterminante",
+        "Violence morale exercée contre une acheteuse fragile",
+        "Erreur sur la valeur du bien acheté"
+      ],
+      "bonne": 1,
+      "indice": "Le vendeur savait, et le calme était décisif.",
+      "explication": "Il cache volontairement une information dont il connaît l'importance pour l'acheteuse (art. 1137).",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Article 9 : en cas de retard, le prestataire versera 5 000 € par jour. » Le contrat vaut 6 000 €. Que peut soutenir le prestataire devant le juge ?",
+      "choix": [
+        "La clause pénale est toujours interdite",
+        "Le contrat entier est nul pour violence",
+        "Le retard est forcément une force majeure",
+        "La clause pénale est manifestement excessive"
+      ],
+      "bonne": 3,
+      "indice": "Compare les deux montants.",
+      "explication": "Le juge peut réduire une clause pénale manifestement excessive : ici, un jour de retard coûte presque le prix total.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Une copie écrit : « Le vendeur a menti, donc la vente est nulle. » Que manque-t-il ?",
+      "choix": [
+        "La règle de droit et ses conditions",
+        "Une opinion personnelle sur le mensonge",
+        "Le montant exact de l'amende",
+        "Le nom complet du vendeur"
+      ],
+      "bonne": 0,
+      "indice": "Quel temps du syllogisme est absent ?",
+      "explication": "Il manque la majeure : il faut citer le dol, ses conditions, puis les appliquer.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : Hugo, 17 ans, loue seul un studio pour trois ans. Le bailleur demande le loyer. Quel problème de droit formuler ?",
+      "choix": [
+        "Un mineur peut-il conclure seul un contrat de location ?",
+        "Combien coûte un studio pour trois ans ?",
+        "Hugo a-t-il les moyens de payer son loyer ?",
+        "Le bailleur est-il sympathique avec ses locataires ?"
+      ],
+      "bonne": 0,
+      "indice": "Le problème de droit est une question juridique et générale.",
+      "explication": "On passe des faits (Hugo, 17 ans) à une question générale sur la capacité.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : dans des conditions générales : « Le professionnel peut modifier le prix à tout moment. Le client ne peut pas résilier. » Quelle analyse est la meilleure ?",
+      "choix": [
+        "Clause valable, car le client l'a acceptée en cochant la case",
+        "Contrat nul en entier, car une clause est injuste",
+        "Déséquilibre significatif : la clause est réputée non écrite",
+        "Clause valable, car elle s'applique à tous les clients"
+      ],
+      "bonne": 2,
+      "indice": "Que devient la clause, et que devient le reste ?",
+      "explication": "La clause abusive disparaît, et le reste du contrat continue s'il peut exister sans elle.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : un site annonce « Aucun retour possible » pour des vêtements. Une cliente se rétracte au 9e jour. Quel argument est le plus solide ?",
+      "choix": [
+        "Le vêtement est trop grand pour elle, ce qui prouve à lui seul un défaut de conformité",
+        "La cliente n'a pas lu la phrase, donc elle n'est pas engagée",
+        "Le droit de rétractation est d'ordre public : le site ne peut pas l'écarter",
+        "Le site a déjà remboursé d'autres clientes dans le passé"
+      ],
+      "bonne": 2,
+      "indice": "La loi peut-elle être écartée par une phrase du site ?",
+      "explication": "Un professionnel ne peut pas supprimer une protection impérative du consommateur.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Quel ordre respecte la méthode du cas pratique ?",
+      "choix": [
+        "Règle, faits, conclusion, problème, application, opinion",
+        "Conclusion, faits, règle, opinion, problème, application",
+        "Problème, conclusion, faits, qualification, règle, application",
+        "Faits, qualification, problème, règle, application, conclusion"
+      ],
+      "bonne": 3,
+      "indice": "On part de l'histoire et on finit par la réponse.",
+      "explication": "On résume, on qualifie, on pose la question, puis on déroule le syllogisme.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Pourquoi l'écrit reste-t-il utile, même quand il n'est pas obligatoire ?",
+      "choix": [
+        "Il rend le contrat gratuit",
+        "Il remplace l'accord des parties",
+        "Il supprime tout risque de litige entre les parties",
+        "Il permet de prouver ce qui a été convenu"
+      ],
+      "bonne": 3,
+      "indice": "Pense à un désaccord devant le juge.",
+      "explication": "L'accord suffit souvent pour former le contrat, mais il faut pouvoir le prouver.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q44",
+      "question": "Un vendeur affirme : « Le client de 13 ans avait l'air majeur, donc la vente du vélo électrique à 1 900 € est valable. » Que lui répondre ?",
+      "choix": [
+        "L'apparence suffit toujours à rendre un contrat valable et définitif",
+        "Un vélo électrique est un contenu illicite",
+        "Le vendeur a commis une violence morale",
+        "L'apparence ne rend pas le mineur capable de conclure seul cet achat"
+      ],
+      "bonne": 3,
+      "indice": "La capacité dépend-elle de l'apparence ?",
+      "explication": "La capacité est une condition légale : le vendeur devait vérifier l'âge.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q45",
+      "question": "Un client reçoit un récapitulatif et confirme, puis dit : « Je n'ai rien signé, donc je ne dois rien. » Que répondre ?",
+      "choix": [
+        "Il est engagé uniquement au-delà de 100 €",
+        "Le second clic a formé le contrat, il est engagé",
+        "Sans signature à la main, il n'y a aucun contrat",
+        "Il doit payer seulement si le colis est ouvert"
+      ],
+      "bonne": 1,
+      "indice": "Comment donne-t-on son accord en ligne ?",
+      "explication": "La confirmation vaut acceptation. Il garde toutefois ses droits, comme la rétractation.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "Document : un site livré avec deux mois de retard, inutilisable, malgré trois relances. Le client veut récupérer son argent et quitter ce prestataire. Quelle sanction répond le mieux à son but ?",
+      "choix": [
+        "La nullité, pour absence de consentement du client",
+        "La résolution, avec restitution et dommages-intérêts",
+        "La réduction du prix, en conservant le site livré",
+        "L'exécution forcée, avec un nouveau délai pour finir"
+      ],
+      "bonne": 1,
+      "indice": "Son but : quitter le prestataire.",
+      "explication": "La résolution met fin au contrat. Les autres sanctions le maintiennent, et la nullité suppose un défaut de formation.",
+      "section": 13,
+      "niveau": 4
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Un contrat doit toujours être écrit pour être valable.",
+      "vrai": false,
+      "explication": "La plupart des contrats se forment par le seul accord. L'écrit sert surtout de preuve.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Un contrat qui porte sur la vente de drogue est nul.",
+      "vrai": true,
+      "explication": "Son contenu est illicite.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Un mineur ne peut même pas acheter une baguette seul.",
+      "vrai": false,
+      "explication": "Il peut faire les actes de la vie courante.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Une signature électronique peut avoir la même valeur qu'une signature sur papier.",
+      "vrai": true,
+      "explication": "La loi reconnaît la signature électronique.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Un contrat valable s'impose à ceux qui l'ont conclu.",
+      "vrai": true,
+      "explication": "C'est la force obligatoire du contrat.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Avoir payé trop cher suffit toujours pour faire annuler une vente.",
+      "vrai": false,
+      "explication": "L'erreur sur la valeur n'est pas, en principe, une cause de nullité.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Un professionnel doit informer le consommateur du prix avant l'achat.",
+      "vrai": true,
+      "explication": "C'est l'obligation d'information précontractuelle.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Un contrat peut obliger un voisin qui ne l'a pas signé.",
+      "vrai": false,
+      "explication": "Effet relatif : le contrat n'oblige que les parties.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Un majeur sous tutelle peut avoir besoin de son tuteur pour vendre un bien important.",
+      "vrai": true,
+      "explication": "Il fait partie des majeurs protégés, dont la capacité est limitée.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Seules les menaces physiques constituent une violence.",
+      "vrai": false,
+      "explication": "La contrainte peut aussi être morale ou économique.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "La victime d'un dol peut demander la nullité et des dommages-intérêts.",
+      "vrai": true,
+      "explication": "Le dol vicie le consentement et constitue aussi une faute.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Le consommateur doit donner un bon motif pour se rétracter.",
+      "vrai": false,
+      "explication": "Aucun motif n'est exigé pendant le délai légal.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Une clause de confidentialité interdit de divulguer certaines informations.",
+      "vrai": true,
+      "explication": "Elle protège les secrets échangés entre les parties.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Pour qu'il y ait dol, il suffit que l'acheteur soit déçu.",
+      "vrai": false,
+      "explication": "Il faut une manœuvre, un mensonge ou une dissimulation volontaire, qui a été déterminante.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Un contrat peut être licite dans sa forme et illicite par son but.",
+      "vrai": true,
+      "explication": "Louer un local n'a rien d'illicite, mais un contrat ne peut pas avoir un but contraire à l'ordre public.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "La victime d'une inexécution peut cumuler résolution et dommages-intérêts.",
+      "vrai": true,
+      "explication": "Les sanctions compatibles se cumulent, et les dommages-intérêts s'y ajoutent.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Un contrat conclu sur un téléphone ne peut pas servir de preuve.",
+      "vrai": false,
+      "explication": "L'écrit électronique a la même force que le papier, si l'auteur est identifiable et le contenu bien conservé.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Le client déçu peut choisir librement entre nullité et résolution.",
+      "vrai": false,
+      "explication": "La nullité suppose un défaut lors de la formation, la résolution une inexécution. Ce sont deux situations différentes.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v19",
+      "texte": "Une clause abusive entraîne toujours la nullité de tout le contrat.",
+      "vrai": false,
+      "explication": "Seule la clause est écartée, si le contrat peut subsister sans elle.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v20",
+      "texte": "Un même contrat peut être à la fois consensuel, synallagmatique, onéreux et d'adhésion.",
+      "vrai": true,
+      "explication": "C'est le cas d'un abonnement : les critères de classement se combinent.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une clause pénale ne peut servir que si le client prouve le montant exact de son préjudice.",
+      "vrai": false,
+      "explication": "Son intérêt est justement de fixer l'indemnité à l'avance.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v22",
+      "texte": "Le contrat de travail est un contrat à titre onéreux.",
+      "vrai": true,
+      "explication": "Le salarié travaille, l'employeur paie : chacun reçoit une contrepartie.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v23",
+      "texte": "La force majeure peut libérer celui qui n'a pas pu exécuter le contrat.",
+      "vrai": true,
+      "explication": "Elle l'exonère, sans dommages-intérêts à payer.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v24",
+      "texte": "Dans un syllogisme, la mineure énonce la règle de droit.",
+      "vrai": false,
+      "explication": "La mineure confronte les faits à la règle. C'est la majeure qui énonce la règle.",
+      "section": 8,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Comment appelle-t-on le raisonnement en trois temps : majeure, mineure, conclusion ?",
+      "accepte": [
+        "syllogisme",
+        "le syllogisme",
+        "syllogisme juridique"
+      ],
+      "indice": "Le mot commence par syll…",
+      "explication": "C'est le syllogisme juridique.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "À quel âge devient-on majeur en France ?",
+      "reponse": 18,
+      "unite": "ans",
+      "indice": "L'âge du droit de vote.",
+      "explication": "À 18 ans, on a en principe la pleine capacité juridique.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Donne le mot : anéantir un contrat valable parce que l'autre partie ne l'a pas exécuté, c'est la … du contrat.",
+      "accepte": [
+        "résolution",
+        "resolution"
+      ],
+      "indice": "Ce n'est pas la nullité.",
+      "explication": "La résolution sanctionne une inexécution grave.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une clause prévoit 40 € par jour de retard. Un artisan livre avec 12 jours de retard. Calcule l'indemnité prévue, en euros.",
+      "reponse": 480,
+      "unite": "€",
+      "indice": "Montant × jours.",
+      "explication": "40 × 12 = 480 €.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Camille reçoit un colis le 3 mai. Le délai de 14 jours commence le lendemain. Quel jour de mai est le dernier jour pour se rétracter ?",
+      "reponse": 17,
+      "indice": "Compte 14 jours à partir du 4.",
+      "explication": "Du 4 au 17 mai inclus : 14 jours. Le délai finit donc le 17 mai.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Quel numéro d'article du Code civil pose les trois conditions de validité du contrat ?",
+      "accepte": [
+        "1128",
+        "art. 1128",
+        "article 1128",
+        "l'article 1128"
+      ],
+      "indice": "Un nombre à quatre chiffres, qui commence par 11.",
+      "explication": "L'article 1128 : consentement, capacité, contenu licite et certain.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s7",
+      "question": "Une boutique en ligne perd 150 € de bénéfice par jour de panne. Son prestataire la laisse 18 jours en panne, puis lui rembourse déjà 700 €. Quel dédommagement reste-t-il à demander, en euros ?",
+      "reponse": 2000,
+      "unite": "€",
+      "indice": "Calcule la perte totale, puis retire le remboursement.",
+      "explication": "18 × 150 = 2 700 € ; 2 700 − 700 = 2 000 €.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Un photographe facture 1 200 € pour 60 photos. Il n'en livre que 45. Calcule le prix réduit en proportion, en euros.",
+      "reponse": 900,
+      "unite": "€",
+      "indice": "Prix d'une photo × photos livrées.",
+      "explication": "1 200 ÷ 60 = 20 € ; 45 × 20 = 900 €.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : contrat de 12 000 €. Le client a versé 40 %. Le juge prononce la résolution et accorde 1 500 € de dommages-intérêts. Calcule la somme totale due au client, en euros.",
+      "reponse": 6300,
+      "unite": "€",
+      "indice": "Restitution + dommages-intérêts.",
+      "explication": "12 000 × 40 % = 4 800 € ; 4 800 + 1 500 = 6 300 €.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : clause pénale de 2 % du prix par semaine de retard, plafonnée à 10 %. Prix : 15 000 €. Retard : 7 semaines. Calcule la somme due, en euros.",
+      "reponse": 1500,
+      "unite": "€",
+      "indice": "Compare le total au plafond.",
+      "explication": "7 × 2 % = 14 %, plafonné à 10 % : 15 000 × 10 % = 1 500 €.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Quel mot désigne un contrat où une seule partie s'oblige, comme une donation ? Un contrat…",
+      "accepte": [
+        "unilatéral",
+        "unilateral"
+      ],
+      "indice": "Uni = un seul.",
+      "explication": "Une seule partie s'engage : le contrat est unilatéral.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s12",
+      "question": "Quel vice du consentement reconnaît-on quand un vendeur trompe volontairement l'acheteur ?",
+      "accepte": [
+        "dol",
+        "le dol"
+      ],
+      "indice": "Un mot de trois lettres.",
+      "explication": "Le dol est une erreur provoquée.",
+      "section": 6,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quelle condition de validité manque ?",
+      "consigne": "Associe chaque situation à la condition absente.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Consentement"
+        },
+        {
+          "id": "c2",
+          "libelle": "Capacité"
+        },
+        {
+          "id": "c3",
+          "libelle": "Contenu licite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un acheteur est trompé par un mensonge",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Une personne signe sous la menace",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un enfant de 12 ans achète un scooter",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "La vente d'un organe",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Un majeur sous tutelle vend seul sa maison",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "La vente d'un faux passeport",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Erreur, dol ou violence ?",
+      "consigne": "Range chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Erreur"
+        },
+        {
+          "id": "c2",
+          "libelle": "Dol"
+        },
+        {
+          "id": "c3",
+          "libelle": "Violence"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un vendeur ment sur l'âge d'une maison",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Signer parce qu'on est menacé",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Céder à un chantage",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Un vendeur trafique le compteur d'une voiture",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Croire, seul, acheter une bague en or",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Louer une salle en croyant, sans mensonge du bailleur, qu'elle a une scène",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Contrat à titre onéreux ou gratuit ?",
+      "consigne": "Y a-t-il une contrepartie ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "À titre onéreux"
+        },
+        {
+          "id": "c2",
+          "libelle": "À titre gratuit"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une donation",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Une location",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une vente",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un prêt de vélo entre amis",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un contrat de travail",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Classe chaque contrat selon sa forme",
+      "consigne": "Le simple accord suffit-il ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Consensuel (l'accord suffit)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Solennel (forme imposée)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une donation devant notaire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un contrat de mariage",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "L'achat d'un livre",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La vente d'un vélo entre voisins",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une coupe de cheveux",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quelle sanction demander ?",
+      "consigne": "Associe chaque souhait du client.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Exécution forcée"
+        },
+        {
+          "id": "c2",
+          "libelle": "Résolution"
+        },
+        {
+          "id": "c3",
+          "libelle": "Réduction du prix"
+        },
+        {
+          "id": "c4",
+          "libelle": "Dommages-intérêts"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Je veux être dédommagé de mes pertes »",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "« Je veux que le peintre termine »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Je veux tout annuler et être remboursé »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Je garde le travail, mais je paie moins »",
+          "categorie": "c3"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Quelle clause ?",
+      "consigne": "Associe chaque phrase à son nom.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Clause pénale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Clause résolutoire"
+        },
+        {
+          "id": "c3",
+          "libelle": "Clause limitative de responsabilité"
+        },
+        {
+          "id": "c4",
+          "libelle": "Clause de confidentialité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Notre indemnité ne dépassera pas 500 € »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "« 50 € dus par jour de retard »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Le contrat prend fin de plein droit si le loyer n'est pas payé »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Le client ne révélera pas la recette »",
+          "categorie": "c4"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Majeure, mineure ou conclusion ?",
+      "consigne": "Range chaque phrase d'un cas pratique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Majeure (la règle)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Mineure (les faits confrontés à la règle)"
+        },
+        {
+          "id": "c3",
+          "libelle": "Conclusion"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'acheteuse peut demander la nullité de la vente",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "L'article 1137 définit le dol",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Ici, le vendeur a caché la panne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le consentement doit être libre et éclairé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "En l'espèce, l'acheteuse ignorait le défaut",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Nullité ou résolution ?",
+      "consigne": "Le contrat était-il mal formé, ou mal exécuté ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Nullité (mal formé)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Résolution (mal exécuté)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le vendeur ne livre jamais",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le vendeur a menti sur l'origine du bien",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le maçon abandonne le chantier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "L'acheteur a signé sous la menace",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "L'objet vendu est interdit",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Force majeure ou non ?",
+      "consigne": "Vérifie : hors de contrôle, imprévisible, irrésistible.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Peut être une force majeure"
+        },
+        {
+          "id": "c2",
+          "libelle": "Ce n'est pas une force majeure"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le prix de l'essence monte un peu",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un séisme détruit l'entrepôt",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une décision soudaine de l'État interdit l'activité",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un salarié oublie la livraison",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Le camion, jamais entretenu, tombe en panne",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Droit de rétractation ?",
+      "consigne": "Classe selon la règle légale des 14 jours.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Oui, en principe"
+        },
+        {
+          "id": "c2",
+          "libelle": "Non, en principe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un abonnement signé après un démarchage à domicile",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Des chaussures achetées sur un site",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une veste achetée en boutique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un gâteau personnalisé commandé en ligne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un billet de théâtre à date fixe",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Fait utile ou inutile ?",
+      "consigne": "Nora achète une voiture dont le vendeur a caché l'accident. Que garder pour le cas pratique ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Utile"
+        },
+        {
+          "id": "c2",
+          "libelle": "Inutile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le vendeur connaissait l'accident",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Nora est venue avec sa cousine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Le rapport d'un garage prouve la réparation",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La voiture est bleue",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Nora avait demandé si la voiture avait eu un choc",
+          "categorie": "c1"
+        }
+      ],
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "c12",
+      "titre": "Remets chaque phrase à son étape",
+      "consigne": "Affaire : un antiquaire a vendu une copie récente comme meuble ancien.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Faits"
+        },
+        {
+          "id": "c2",
+          "libelle": "Qualification"
+        },
+        {
+          "id": "c3",
+          "libelle": "Problème de droit"
+        },
+        {
+          "id": "c4",
+          "libelle": "Conclusion"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le mensonge sur l'âge d'un bien permet-il d'annuler la vente ?",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "L'acheteur obtiendra l'annulation et la restitution du prix",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Cette présentation mensongère est une manœuvre dolosive",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "L'antiquaire a vendu une armoire « du XVIIIe siècle » fabriquée en 2010",
+          "categorie": "c1"
+        }
+      ],
+      "section": 12,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La guitare de collection",
+      "contexte": "Yanis achète 1 500 € une guitare « de 1965 » à un vendeur qui sait qu'elle date de 2015. Yanis l'achetait uniquement pour son ancienneté.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel vice du consentement reconnaît-on ?",
+          "choix": [
+            "L'erreur seule, sans tromperie",
+            "La violence",
+            "L'incapacité",
+            "Le dol"
+          ],
+          "bonne": 3,
+          "explication": "Le vendeur connaissait la vérité et a trompé Yanis.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi le mensonge est-il déterminant ?",
+          "choix": [
+            "La guitare fonctionne mal",
+            "Le vendeur est un particulier",
+            "Yanis achetait la guitare pour son ancienneté",
+            "La guitare coûte plus de 1 000 €"
+          ],
+          "bonne": 2,
+          "explication": "Sans ce mensonge, il n'aurait pas acheté.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Que peut demander Yanis au juge ?",
+          "choix": [
+            "Une peine de prison pour le vendeur",
+            "Un délai de rétractation de 14 jours",
+            "Une seconde guitare gratuite",
+            "La nullité de la vente et des dommages-intérêts"
+          ],
+          "bonne": 3,
+          "explication": "Il rend la guitare, récupère son argent, et peut être dédommagé.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le scooter de Mia",
+      "contexte": "Mia, 16 ans, achète seule à crédit un scooter à 2 000 €. Ses parents découvrent le contrat et refusent de payer.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle condition de validité pose problème ?",
+          "choix": [
+            "La capacité",
+            "L'écrit",
+            "Le prix",
+            "Le contenu licite"
+          ],
+          "bonne": 0,
+          "explication": "Mia est mineure et ce n'est pas un acte courant.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Que risque le contrat ?",
+          "choix": [
+            "De devenir une donation",
+            "D'être annulé",
+            "De doubler de prix",
+            "D'être transmis au notaire"
+          ],
+          "bonne": 1,
+          "explication": "Une condition manque : la nullité peut être demandée.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Et si Mia avait acheté un sandwich ?",
+          "choix": [
+            "L'achat serait valable, c'est un acte de la vie courante",
+            "L'achat exigerait la signature des deux parents",
+            "L'achat serait nul, comme pour le scooter",
+            "L'achat exigerait un notaire"
+          ],
+          "bonne": 0,
+          "explication": "Un mineur peut faire seul les petits achats du quotidien.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le téléphone « neuf » de Léa",
+      "contexte": "Léa commande en ligne à un professionnel un téléphone « neuf » à 600 €. Elle reçoit un appareil reconditionné et rayé. Un courriel interne prouve que le vendeur le savait. Elle s'en plaint trois semaines après la livraison.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Peut-elle encore utiliser le droit de rétractation, si le site l'avait bien informée ?",
+          "choix": [
+            "Oui, le délai est d'un an dans tous les cas",
+            "Oui, car l'appareil est rayé",
+            "Non, les 14 jours sont passés",
+            "Non, car un téléphone est toujours exclu"
+          ],
+          "bonne": 2,
+          "explication": "Trois semaines dépassent le délai légal de 14 jours.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quelle règle constitue la majeure ?",
+          "choix": [
+            "Le vendeur est quelqu'un de malhonnête",
+            "Léa a reçu un téléphone rayé",
+            "Léa sera remboursée de 600 €",
+            "Le dol, tromperie volontaire et déterminante, rend le contrat annulable"
+          ],
+          "bonne": 3,
+          "explication": "La majeure énonce la règle de droit, sans parler des faits.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel fait prouve l'intention de tromper ?",
+          "choix": [
+            "Les rayures seules",
+            "La date de la plainte de Léa",
+            "Le courriel interne du vendeur",
+            "Le prix de 600 €"
+          ],
+          "bonne": 2,
+          "explication": "Il montre que le vendeur savait que l'appareil n'était pas neuf.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la plus complète ?",
+          "choix": [
+            "Léa doit garder le téléphone, car elle a dépassé 14 jours",
+            "Léa peut demander la nullité, la restitution du prix et des dommages-intérêts",
+            "Léa peut faire emprisonner le vendeur par le juge civil",
+            "Léa peut seulement obtenir une réduction sur son prochain achat"
+          ],
+          "bonne": 1,
+          "explication": "Le dol permet d'annuler et de réparer, même après le délai de rétractation.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "k4",
+      "titre": "Le site en retard",
+      "contexte": "L'agence fictive Webora doit livrer un site de vente le 1er mars pour 8 000 €. Le client a versé 3 000 €. Le site arrive le 5 mai, avec des paiements qui ne fonctionnent pas. Le client a envoyé trois relances écrites. Webora invoque « une forte charge de travail ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "La charge de travail est-elle une force majeure ?",
+          "choix": [
+            "Oui, car le client avait payé une partie",
+            "Non, elle était prévisible et sous le contrôle de Webora",
+            "Oui, car elle a empêché la livraison",
+            "Non, car la force majeure n'existe pas entre entreprises"
+          ],
+          "bonne": 1,
+          "explication": "Aucun des critères n'est rempli.",
+          "section": 13
+        },
+        {
+          "id": "s2",
+          "question": "À quoi servent les trois relances écrites ?",
+          "choix": [
+            "À annuler automatiquement le contrat",
+            "À prouver le retard et les demandes du client",
+            "À transformer le contrat en contrat de travail",
+            "À fixer un nouveau prix"
+          ],
+          "bonne": 1,
+          "explication": "En droit, il faut pouvoir prouver ce que l'on affirme.",
+          "section": 13
+        },
+        {
+          "id": "s3",
+          "question": "Le client peut-il refuser de verser les 5 000 € restants ?",
+          "choix": [
+            "Non, car il a déjà versé 3 000 €",
+            "Non, il doit toujours payer d'abord",
+            "Oui, car un site ne vaut jamais 8 000 €",
+            "Oui, par l'exception d'inexécution"
+          ],
+          "bonne": 3,
+          "explication": "L'inexécution est grave : l'outil de paiement ne marche pas.",
+          "section": 13
+        },
+        {
+          "id": "s4",
+          "question": "Le client choisit la résolution. Que doit rendre Webora ?",
+          "choix": [
+            "Les 3 000 € déjà versés",
+            "Les 8 000 € du contrat",
+            "Les 5 000 € restants",
+            "Rien du tout"
+          ],
+          "bonne": 0,
+          "explication": "La résolution remet les parties dans leur situation de départ : elle rend ce qu'elle a reçu.",
+          "section": 13
+        }
+      ],
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : l'atelier de Maya",
+      "contexte": "Document : Maya, potière, achète 22 000 € un atelier « raccordé au gaz », condition indispensable pour son four, qu'elle avait écrite dans un courriel au vendeur. Après la vente, elle découvre que le gaz a été coupé il y a deux ans. Le vendeur répond : « Vous n'aviez qu'à vérifier. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel document prouve que le gaz était déterminant ?",
+          "choix": [
+            "La réponse du vendeur",
+            "L'acte de naissance de Maya",
+            "La facture du four",
+            "Le courriel de Maya"
+          ],
+          "bonne": 3,
+          "explication": "Il montre que le vendeur connaissait l'importance du raccordement.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le problème de droit ?",
+          "choix": [
+            "Maya peut-elle acheter un four électrique ?",
+            "Le vendeur doit-il des excuses à Maya ?",
+            "La dissimulation d'une information déterminante rend-elle la vente annulable ?",
+            "Le prix de 22 000 € est-il trop élevé ?"
+          ],
+          "bonne": 2,
+          "explication": "La question doit être juridique et générale.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle règle utiliser ?",
+          "choix": [
+            "L'article 1218 sur la force majeure",
+            "L'article 1242 sur le fait des choses",
+            "L'article 1137 sur le dol",
+            "L'article 1240 sur la faute sans contrat"
+          ],
+          "bonne": 2,
+          "explication": "Le vendeur a volontairement caché une information déterminante.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle réponse au « Vous n'aviez qu'à vérifier » ?",
+          "choix": [
+            "La négligence de Maya supprime toujours son droit d'agir",
+            "Le vendeur n'a aucune obligation d'information envers elle",
+            "Le vendeur qui trompe ne peut pas se cacher derrière la négligence de l'acheteuse",
+            "Maya avait l'obligation légale de tester le gaz avant la vente"
+          ],
+          "bonne": 2,
+          "explication": "L'erreur provoquée par un dol est toujours excusable (art. 1139).",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : le mariage sans musique",
+      "contexte": "Document : un couple engage le groupe fictif Les Accords pour 1 800 €, dont 600 € versés. La veille du mariage, le groupe annule : il a accepté un concert mieux payé. Le couple trouve un autre groupe en urgence, pour 2 500 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment qualifier la situation ?",
+          "choix": [
+            "Une incapacité du groupe",
+            "Un vice du consentement",
+            "Une force majeure",
+            "Une inexécution volontaire du contrat"
+          ],
+          "bonne": 3,
+          "explication": "Le contrat était valable, mais le groupe a choisi de ne pas l'exécuter.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Le groupe peut-il invoquer la force majeure ?",
+          "choix": [
+            "Non, l'annulation vient de son propre choix",
+            "Oui, car la date était trop proche",
+            "Oui, car le concert était mieux payé",
+            "Non, car un groupe de musique n'est pas une entreprise"
+          ],
+          "bonne": 0,
+          "explication": "L'événement ne lui échappe pas : il l'a décidé.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Quel surcoût le couple a-t-il subi par rapport au prix prévu ?",
+          "choix": [
+            "1 100 €",
+            "2 500 €",
+            "700 €",
+            "1 900 €"
+          ],
+          "bonne": 2,
+          "explication": "2 500 − 1 800 = 700 €.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Que peut réclamer le couple au total, hors préjudice moral ?",
+          "choix": [
+            "2 500 €",
+            "600 €",
+            "1 300 €",
+            "700 €"
+          ],
+          "bonne": 2,
+          "explication": "Restitution des 600 € et réparation du surcoût de 700 € : 1 300 €.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : l'aspirateur d'Awa",
+      "contexte": "Document : Awa achète 320 € un aspirateur robot sur le site d'un professionnel. Livraison le 2 juin. Le 10 juin, elle demande à se rétracter. Le site refuse : « La boîte a été ouverte. » Le 1er août, l'appareil d'une voisine, acheté sur le même site il y a huit mois, tombe en panne.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Awa est-elle dans le délai ?",
+          "choix": [
+            "Non, il fallait agir avant la livraison",
+            "Oui, car le délai est de deux ans",
+            "Oui, huit jours après la livraison",
+            "Non, le délai était de sept jours"
+          ],
+          "bonne": 2,
+          "explication": "Le délai légal est de 14 jours après la réception.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "L'ouverture de la boîte supprime-t-elle le droit d'Awa ?",
+          "choix": [
+            "Oui, si elle a payé par carte",
+            "Non, elle peut examiner le produit",
+            "Oui, dans tous les cas",
+            "Non, sauf si le produit est rouge"
+          ],
+          "bonne": 1,
+          "explication": "On peut ouvrir pour vérifier, comme en magasin. Un usage excessif peut seulement réduire le remboursement.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Sur quoi la voisine peut-elle se fonder ?",
+          "choix": [
+            "La nullité pour incapacité",
+            "La force majeure",
+            "Le droit de rétractation",
+            "La garantie légale de conformité"
+          ],
+          "bonne": 3,
+          "explication": "Le délai de 14 jours est passé, mais un bien neuf est couvert deux ans par la garantie de conformité.",
+          "section": 10
+        },
+        {
+          "id": "s4",
+          "question": "Que peut-elle demander en premier ?",
+          "choix": [
+            "La réparation ou le remplacement",
+            "Une peine de prison",
+            "Un nouvel appareil et le remboursement ensemble",
+            "Une amende au profit de l'État"
+          ],
+          "bonne": 0,
+          "explication": "La mise en conformité passe d'abord par la réparation ou le remplacement.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "La commande trop rapide",
+      "contexte": "Adam commande des baskets sur le site d'un professionnel. Le site affiche un récapitulatif : pointure 42, 89 €, livraison 6 €. Adam confirme, puis voit qu'il chausse du 43.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "À quel moment le contrat est-il formé ?",
+          "choix": [
+            "Quand Adam confirme la commande",
+            "Quand Adam ouvre le site",
+            "Quand le colis est livré",
+            "Quand Adam porte les baskets"
+          ],
+          "bonne": 0,
+          "explication": "Le second clic vaut acceptation.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "Quel total Adam s'est-il engagé à payer ?",
+          "choix": [
+            "95 €",
+            "89 €",
+            "101 €",
+            "83 €"
+          ],
+          "bonne": 0,
+          "explication": "89 + 6 = 95 €.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Quelle solution est la plus simple pour lui ?",
+          "choix": [
+            "Porter plainte au pénal",
+            "Se rétracter dans les 14 jours",
+            "Invoquer la force majeure",
+            "Demander la nullité pour violence"
+          ],
+          "bonne": 1,
+          "explication": "L'achat est fait à distance : aucun motif n'est exigé.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 2
+    }
+  ]
+}

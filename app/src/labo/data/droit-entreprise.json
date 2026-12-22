@@ -1,0 +1,2168 @@
+{
+  "id": "droit-entreprise",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Quelle différence entre personne physique et personne morale ?",
+      "verso": "Physique : un être humain. Morale : un groupement qui a la personnalité juridique, comme une société.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Qu'est-ce que le patrimoine ?",
+      "verso": "L'ensemble des biens et des dettes d'une personne.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Un animal est-il une personne juridique ?",
+      "verso": "Non : c'est un être vivant doué de sensibilité, soumis au régime des biens.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "f4",
+      "recto": "Que change la réforme de 2022 pour l'entrepreneur individuel ?",
+      "verso": "Son patrimoine professionnel et son patrimoine personnel sont séparés de plein droit.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "f5",
+      "recto": "Quels sont les trois éléments du contrat de société ?",
+      "verso": "Des apports, l'affectio societatis, le partage des bénéfices et des pertes.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "f6",
+      "recto": "Qu'est-ce que l'affectio societatis ?",
+      "verso": "La volonté commune des associés de collaborer.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "f7",
+      "recto": "Que signifie « responsabilité limitée aux apports » ?",
+      "verso": "L'associé ne peut perdre, en principe, que ce qu'il a apporté.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "f8",
+      "recto": "Qu'est-ce qu'une caution personnelle ?",
+      "verso": "L'engagement de payer la dette de la société si elle ne paie pas.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "f9",
+      "recto": "SARL, SAS ou EURL ?",
+      "verso": "EURL : un seul associé. SARL : 2 à 100 associés. SAS : un ou plusieurs associés, très souple.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "f10",
+      "recto": "À quoi sert un bail commercial ?",
+      "verso": "À louer un local pour y exploiter un fonds de commerce, pour 9 ans au minimum.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "f11",
+      "recto": "Franchise ou sous-traitance ?",
+      "verso": "Franchise : exploiter la marque et le savoir-faire d'un autre. Sous-traitance : confier une partie d'un contrat à un autre entrepreneur.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "f12",
+      "recto": "Quelles sont les trois façons de transmettre une entreprise ?",
+      "verso": "La cession (vente), la donation, la succession.",
+      "section": 11,
+      "niveau": 2
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Laquelle de ces entités est une personne morale ?",
+      "choix": [
+        "Un chat",
+        "Un robot",
+        "Une salariée",
+        "Une association déclarée"
+      ],
+      "bonne": 3,
+      "indice": "C'est un groupement.",
+      "explication": "Une association déclarée a la personnalité juridique.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Un chat peut-il hériter d'une maison ?",
+      "choix": [
+        "Oui, s'il a plus de dix ans",
+        "Non, il n'est pas une personne juridique",
+        "Oui, si son maître l'écrit",
+        "Non, sauf s'il est de race"
+      ],
+      "bonne": 1,
+      "indice": "Qui peut avoir des droits ?",
+      "explication": "Seules les personnes, physiques ou morales, peuvent hériter.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Quelle est la forme la plus simple pour créer seul une activité ?",
+      "choix": [
+        "La coopérative",
+        "La société anonyme",
+        "L'association",
+        "L'entreprise individuelle"
+      ],
+      "bonne": 3,
+      "indice": "Pas de nouvelle personne juridique.",
+      "explication": "L'entreprise individuelle se crée seul, sans statuts de société.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Comment appelle-t-on ce que chaque associé donne à la société au départ ?",
+      "choix": [
+        "Un apport",
+        "Un impôt",
+        "Un loyer",
+        "Un salaire"
+      ],
+      "bonne": 0,
+      "indice": "Argent, bien ou savoir-faire.",
+      "explication": "L'apport peut être en argent, en nature ou en industrie.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Dans une SARL, que risque en principe un associé ?",
+      "choix": [
+        "Tous ses biens",
+        "Son salaire futur",
+        "Son apport",
+        "Sa maison"
+      ],
+      "bonne": 2,
+      "indice": "La responsabilité est limitée.",
+      "explication": "Il perd au maximum ce qu'il a apporté.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Quelle société compte un seul associé ?",
+      "choix": [
+        "L'association",
+        "L'EURL",
+        "La SA cotée",
+        "La SARL à deux associés"
+      ],
+      "bonne": 1,
+      "indice": "Le U veut dire « unipersonnelle ».",
+      "explication": "L'EURL est une société à associé unique.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Quel contrat permet de louer un local pour y tenir une boutique ?",
+      "choix": [
+        "Le contrat de franchise",
+        "Le contrat de travail",
+        "Le bail commercial",
+        "Le contrat de mariage"
+      ],
+      "bonne": 2,
+      "indice": "On loue un lieu.",
+      "explication": "Le bail commercial porte sur le local où l'on exploite un fonds de commerce.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Que paie un franchisé au franchiseur ?",
+      "choix": [
+        "Une amende",
+        "Un héritage",
+        "Un salaire",
+        "Une redevance"
+      ],
+      "bonne": 3,
+      "indice": "En échange de la marque et du savoir-faire.",
+      "explication": "La redevance rémunère le droit d'utiliser le concept.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Vendre son entreprise à un repreneur, c'est une…",
+      "choix": [
+        "caution",
+        "cession",
+        "succession",
+        "donation"
+      ],
+      "bonne": 1,
+      "indice": "Il y a un prix.",
+      "explication": "La cession est une vente.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Transmettre gratuitement son entreprise à sa fille de son vivant, c'est une…",
+      "choix": [
+        "donation",
+        "succession",
+        "cession",
+        "faillite"
+      ],
+      "bonne": 0,
+      "indice": "C'est gratuit et de son vivant.",
+      "explication": "La donation est une transmission à titre gratuit.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Que garantit la liberté d'entreprendre ?",
+      "choix": [
+        "Le droit de créer et d'exercer une activité économique",
+        "Le droit de ne payer aucun impôt",
+        "Le droit de copier un concurrent",
+        "Le droit de vendre tous les produits, même interdits"
+      ],
+      "bonne": 0,
+      "indice": "Elle a une valeur constitutionnelle.",
+      "explication": "Chacun peut entreprendre, dans le respect de la loi.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Comment appelle-t-on l'adresse officielle d'une société ?",
+      "choix": [
+        "Le bilan",
+        "Le capital social",
+        "Le siège social",
+        "L'objet social"
+      ],
+      "bonne": 2,
+      "indice": "C'est son domicile.",
+      "explication": "Le siège social est le domicile de la personne morale.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Le gérant d'une SARL a signé une caution personnelle pour un prêt. La société ne rembourse plus. Que peut faire la banque ?",
+      "choix": [
+        "Se tourner vers les biens personnels du gérant",
+        "Saisir les biens de tous les salariés",
+        "Demander une peine de prison",
+        "Rien, car une SARL protège toujours le gérant"
+      ],
+      "bonne": 0,
+      "indice": "Relis le mot « caution ».",
+      "explication": "La caution fait tomber la protection : le gérant a promis de payer à la place de la société.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Avant 2022, sur quoi répondait en principe un entrepreneur individuel de ses dettes professionnelles ?",
+      "choix": [
+        "Uniquement sur son stock",
+        "Sur les biens de ses clients",
+        "Sur presque tout son patrimoine, sauf sa résidence principale",
+        "Uniquement sur son apport au capital, comme un associé de SARL"
+      ],
+      "bonne": 2,
+      "indice": "On parlait d'unicité du patrimoine.",
+      "explication": "Une seule personne, un seul patrimoine. La résidence principale était déjà protégée depuis 2015.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une entrepreneuse individuelle ne paie plus un fournisseur en 2025. Que peut saisir ce créancier en principe ?",
+      "choix": [
+        "La maison de ses parents",
+        "Son livret d'épargne personnel",
+        "Les biens utiles à son activité",
+        "Les meubles de son salon"
+      ],
+      "bonne": 2,
+      "indice": "Pense aux deux patrimoines.",
+      "explication": "Depuis 2022, les créanciers professionnels ont pour gage le patrimoine professionnel.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Deux amies veulent accueillir facilement des investisseurs et organiser librement leur société. Quelle forme leur convient le mieux ?",
+      "choix": [
+        "L'entreprise individuelle",
+        "L'association",
+        "L'EURL",
+        "La SAS"
+      ],
+      "bonne": 3,
+      "indice": "Cherche la souplesse et les levées de fonds.",
+      "explication": "La SAS laisse une grande liberté dans les statuts et facilite l'entrée d'investisseurs.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pourquoi l'entreprise individuelle ne convient-elle pas à trois associés ?",
+      "choix": [
+        "Elle ne peut avoir qu'une seule personne à sa tête",
+        "Elle oblige à être coté en Bourse",
+        "Elle exige trois ans d'existence",
+        "Elle est réservée aux entrepreneurs de moins de 40 ans"
+      ],
+      "bonne": 0,
+      "indice": "Regarde le mot « individuelle ».",
+      "explication": "À plusieurs, il faut créer une société.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Karine et Paul partagent les frais d'un trajet en voiture. Est-ce une société ?",
+      "choix": [
+        "Non, car une société compte au moins trois personnes",
+        "Oui, car ils sont deux",
+        "Oui, car partager une dépense suffit à créer une société",
+        "Non, il n'y a ni entreprise commune ni volonté de s'associer"
+      ],
+      "bonne": 3,
+      "indice": "Vérifie les trois éléments.",
+      "explication": "Pas d'affectio societatis ni d'activité commune.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Quelle différence y a-t-il entre un sous-traitant et un salarié ?",
+      "choix": [
+        "Le sous-traitant est indépendant, le salarié est subordonné",
+        "Le sous-traitant est payé, le salarié est bénévole",
+        "Le sous-traitant est une personne, le salarié une société",
+        "Le sous-traitant a un CDI, le salarié un CDD"
+      ],
+      "bonne": 0,
+      "indice": "Qui reçoit des ordres ?",
+      "explication": "Le sous-traitant organise librement son travail.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un peintre sous-traitant rate un mur. À qui le client final s'adresse-t-il d'abord ?",
+      "choix": [
+        "Au sous-traitant, son seul cocontractant",
+        "Au vendeur de peinture",
+        "À l'entreprise avec laquelle il a signé",
+        "À l'inspection du travail"
+      ],
+      "bonne": 2,
+      "indice": "Avec qui a-t-il un contrat ?",
+      "explication": "L'entreprise principale reste responsable envers son client.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Pourquoi la loi protège-t-elle le commerçant locataire ?",
+      "choix": [
+        "Il est salarié du propriétaire",
+        "Il est toujours plus pauvre que le propriétaire",
+        "Sa clientèle dépend souvent de l'emplacement",
+        "Il ne peut pas lire un contrat"
+      ],
+      "bonne": 2,
+      "indice": "Que perd-il s'il doit partir ?",
+      "explication": "Changer de lieu peut faire perdre la clientèle, donc la valeur du fonds de commerce.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Pourquoi est-il souvent plus simple de transmettre une société qu'une entreprise individuelle ?",
+      "choix": [
+        "Une société ne peut pas avoir de dettes au moment de la vente",
+        "L'acheteur devient salarié du vendeur",
+        "Une société ne vaut jamais rien",
+        "On cède des parts, et la personne morale continue"
+      ],
+      "bonne": 3,
+      "indice": "Qui est propriétaire des contrats ?",
+      "explication": "La société reste la même personne : seuls les associés changent.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Une dame veut assurer l'avenir de son chien après sa mort. Que peut-elle faire ?",
+      "choix": [
+        "Désigner le chien comme associé",
+        "Donner une somme à une personne chargée de s'en occuper",
+        "Mettre la maison au nom du chien",
+        "Ouvrir un compte bancaire au nom du chien, géré par la banque"
+      ],
+      "bonne": 1,
+      "indice": "Il faut une personne juridique.",
+      "explication": "Elle peut léguer à une personne ou à une association, avec la charge de soigner l'animal.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Un entrepreneur individuel déjà protégé depuis 2022 envisage une SAS. Quel avantage nouveau y trouve-t-il surtout ?",
+      "choix": [
+        "Séparer pour la première fois ses biens personnels",
+        "Ne plus avoir aucune formalité",
+        "Ne plus jamais pouvoir être caution",
+        "Faire entrer des associés et des investisseurs"
+      ],
+      "bonne": 3,
+      "indice": "La séparation des patrimoines existe déjà.",
+      "explication": "La société permet d'ouvrir le capital, ce qu'une entreprise individuelle ne permet pas.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q25",
+      "question": "Pourquoi une banque demande-t-elle souvent une caution au dirigeant d'une petite SARL ?",
+      "choix": [
+        "La caution remplace le capital social",
+        "La SARL n'a pas le droit d'emprunter",
+        "Le patrimoine de la société peut être insuffisant pour rembourser",
+        "La loi impose une caution personnelle pour chaque prêt professionnel"
+      ],
+      "bonne": 2,
+      "indice": "Que risque la banque si la société n'a presque rien ?",
+      "explication": "La responsabilité limitée protège les associés : la banque cherche donc une garantie en plus.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q26",
+      "question": "Un « associé » n'a rien apporté, n'a aucune part et reçoit des ordres chaque jour. Quelle est sa situation la plus probable ?",
+      "choix": [
+        "Il est caution de la société",
+        "Il est associé, car on l'appelle ainsi",
+        "Il est salarié, malgré son titre",
+        "Il est franchisé de la société"
+      ],
+      "bonne": 2,
+      "indice": "Vérifie apport, partage et subordination.",
+      "explication": "Sans apport ni affectio societatis, mais avec subordination, c'est plutôt un contrat de travail.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Un franchiseur impose au franchisé ses horaires de repos, sanctionne ses absences et décide de ses congés. Quel risque prend-il ?",
+      "choix": [
+        "La fusion automatique des entreprises",
+        "La requalification en contrat de travail",
+        "La nullité de la marque",
+        "La transformation en bail commercial"
+      ],
+      "bonne": 1,
+      "indice": "L'indépendance existe-t-elle encore ?",
+      "explication": "Un vrai lien de subordination peut faire tomber l'étiquette « franchise ».",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Une association peut-elle être condamnée à payer des dommages-intérêts ?",
+      "choix": [
+        "Oui, elle est une personne morale responsable de ses actes",
+        "Non, seuls ses membres peuvent être condamnés à titre personnel",
+        "Non, car elle n'a pas de but lucratif",
+        "Oui, mais seulement si elle emploie des salariés"
+      ],
+      "bonne": 0,
+      "indice": "Elle a des droits, donc aussi…",
+      "explication": "La personnalité juridique donne des droits et des obligations.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un acheteur reprend toutes les parts d'une SARL. Que deviennent les contrats de travail et les dettes de la société ?",
+      "choix": [
+        "Ils sont transférés au vendeur",
+        "Ils sont annulés par la vente",
+        "Ils disparaissent avec l'ancien associé",
+        "Ils restent à la société, qui continue"
+      ],
+      "bonne": 3,
+      "indice": "La personne morale a-t-elle changé ?",
+      "explication": "La société reste la même : l'acheteur doit donc bien vérifier ses dettes avant d'acheter.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Quelle raison justifie le mieux le choix d'une SAS plutôt que d'une SARL ?",
+      "choix": [
+        "Le projet exige des levées de fonds et des statuts souples",
+        "Les fondateurs veulent limiter leur responsabilité à leurs apports",
+        "Les fondateurs veulent créer une personne morale",
+        "Le projet est porté par deux personnes"
+      ],
+      "bonne": 0,
+      "indice": "Quel critère les distingue vraiment ?",
+      "explication": "Les trois autres raisons sont vraies aussi pour une SARL.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un artisan mélange tout : il paie ses vacances et ses fournisseurs avec le même compte, sans aucune trace. Quelle difficulté cela crée-t-il ?",
+      "choix": [
+        "Il devient automatiquement une SARL",
+        "Il devient responsable des dettes de ses fournisseurs",
+        "Il perd sa liberté d'entreprendre",
+        "Il devient difficile de prouver ce qui est personnel"
+      ],
+      "bonne": 3,
+      "indice": "La séparation existe en droit, mais il faut pouvoir la prouver.",
+      "explication": "En cas de litige, la confusion des comptes complique la distinction des deux patrimoines.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Document : « Je suis peintre, seul, sans projet d'associé, et je veux peu de formalités. Mon voisin me dit de créer une SA. » Quel conseil est le plus adapté ?",
+      "choix": [
+        "L'entreprise individuelle suffit : elle est simple et protège déjà ses biens personnels",
+        "L'association lui permettra de partager ses bénéfices",
+        "La SA est idéale : elle convient aux grandes entreprises et rassure toujours les clients",
+        "La SARL est obligatoire dès le premier client"
+      ],
+      "bonne": 0,
+      "indice": "Pars de ses besoins.",
+      "explication": "Seul, activité simple, peu de formalités : l'entreprise individuelle répond à chaque critère.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q33",
+      "question": "Document : « Article 4 : le gérant se porte caution du prêt de 30 000 €. » La gérante dit : « Je ne risque rien, c'est une SARL. » Quelle réponse est juste ?",
+      "choix": [
+        "La caution ne porte que sur le capital social",
+        "La clause l'engage sur ses biens personnels, malgré la SARL",
+        "La forme SARL annule d'office toute clause de caution signée",
+        "La clause ne vaut que pour les salariés"
+      ],
+      "bonne": 1,
+      "indice": "Lis la clause avant la forme juridique.",
+      "explication": "La caution est un contrat distinct, conclu personnellement avec la banque.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q34",
+      "question": "Document : un testament dit « Je lègue 80 000 € à mon perroquet Coco ». Que peut-on répondre avec une règle de droit ?",
+      "choix": [
+        "Le legs est valable si Coco est bien identifié",
+        "Le legs est valable, car la volonté du défunt passe avant la loi",
+        "Le legs est impossible : seule une personne juridique peut recevoir",
+        "Le legs est impossible, car la somme est trop élevée"
+      ],
+      "bonne": 2,
+      "indice": "Quelle est la condition pour hériter ?",
+      "explication": "Coco n'a pas la personnalité juridique. Il faudrait léguer à une personne avec la charge d'en prendre soin.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q35",
+      "question": "Une copie écrit : « Il faut créer une SAS, car c'est mieux. » Que manque-t-il pour avoir les points ?",
+      "choix": [
+        "Une définition du mot « mieux »",
+        "La liste complète des avantages fiscaux de toutes les sociétés",
+        "L'opinion d'un entrepreneur célèbre",
+        "Le lien entre les besoins des fondateurs et les règles de la SAS"
+      ],
+      "bonne": 3,
+      "indice": "On doit justifier avec des critères.",
+      "explication": "Il faut comparer les formes selon le nombre d'associés, la responsabilité, la souplesse et le financement.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Document : un bail commercial signé il y a neuf ans arrive à son terme. Le propriétaire veut reprendre le local pour y loger sa boutique. Que peut demander le commerçant, sans faute de sa part ?",
+      "choix": [
+        "Une indemnité d'éviction",
+        "La propriété du local",
+        "Une réduction d'impôt automatique",
+        "Un contrat de travail"
+      ],
+      "bonne": 0,
+      "indice": "Il a droit au renouvellement.",
+      "explication": "Le propriétaire peut refuser, mais il doit réparer la perte causée au commerçant.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Nous avons mis en commun 10 000 €, tenu un stand chaque week-end et partagé les gains, sans rien signer. » Quel élément prouve le mieux l'affectio societatis ?",
+      "choix": [
+        "Le travail commun et régulier sur le stand",
+        "Le montant de 10 000 €",
+        "Le fait d'habiter le même quartier",
+        "L'absence de signature"
+      ],
+      "bonne": 0,
+      "indice": "On cherche la volonté de collaborer.",
+      "explication": "Participer ensemble et sur un pied d'égalité montre cette volonté.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Quel bien de l'entrepreneur individuel est protégé des créanciers professionnels ?",
+      "choix": [
+        "Ses machines",
+        "Sa résidence principale",
+        "Son stock",
+        "Sa vitrine"
+      ],
+      "bonne": 1,
+      "indice": "C'est un bien personnel.",
+      "explication": "La résidence principale est insaisissable par les créanciers professionnels.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q39",
+      "question": "Dans une société, qui possède le patrimoine de l'entreprise ?",
+      "choix": [
+        "La société elle-même",
+        "Le dirigeant seul",
+        "Le client",
+        "La banque"
+      ],
+      "bonne": 0,
+      "indice": "C'est une personne morale.",
+      "explication": "La société a son propre patrimoine, distinct de celui des associés.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q40",
+      "question": "Un fondateur est seul, mais veut une société souple qui pourra accueillir plus tard des associés. Quelle forme choisir ?",
+      "choix": [
+        "La SA cotée",
+        "L'association",
+        "La SASU",
+        "L'entreprise individuelle"
+      ],
+      "bonne": 2,
+      "indice": "C'est une SAS avec un seul associé.",
+      "explication": "La SASU devient une simple SAS dès qu'un deuxième associé arrive.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "q41",
+      "question": "Dans une SCOP, qui détient la majorité du capital ?",
+      "choix": [
+        "Les fournisseurs",
+        "L'État",
+        "Les banques",
+        "Les salariés"
+      ],
+      "bonne": 3,
+      "indice": "C'est une société coopérative.",
+      "explication": "Les salariés associés décident selon le principe « une personne, une voix ».",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q42",
+      "question": "Qui signe concrètement un contrat au nom d'une société ?",
+      "choix": [
+        "Le plus ancien salarié",
+        "Son représentant, par exemple le gérant",
+        "Le greffier du tribunal de commerce",
+        "Chaque client"
+      ],
+      "bonne": 1,
+      "indice": "Une société n'a pas de main pour signer.",
+      "explication": "Le dirigeant agit au nom de la personne morale : c'est elle qui est engagée.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "q43",
+      "question": "Pourquoi un fournisseur peut-il demander le paiement d'avance à une SARL au capital de 100 € ?",
+      "choix": [
+        "Une SARL n'a pas le droit d'acheter à crédit",
+        "Le gérant est forcément malhonnête",
+        "La garantie offerte par la société est très faible",
+        "Le capital sert à payer les impôts"
+      ],
+      "bonne": 2,
+      "indice": "Que peut saisir le fournisseur ?",
+      "explication": "Les associés ne risquent que 100 € : le fournisseur se protège autrement.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q44",
+      "question": "Document : un fondateur veut transmettre à sa fille, sans la faire payer, tout en restant en vie pour l'aider. Quelle opération répond à ces trois critères ?",
+      "choix": [
+        "La succession",
+        "La location du local",
+        "La cession des parts",
+        "La donation des parts"
+      ],
+      "bonne": 3,
+      "indice": "Gratuit et de son vivant.",
+      "explication": "La cession a un prix, et la succession n'a lieu qu'au décès.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "q45",
+      "question": "Document : « La société Verdi a pollué une rivière. Le juge condamne Verdi à 40 000 €. » Un associé qui a apporté 1 000 € s'inquiète. Que lui dire ?",
+      "choix": [
+        "Il ne peut rien perdre, pas même son apport",
+        "La dette est celle de Verdi : il risque en principe son seul apport",
+        "Il doit payer 40 000 € avec les autres associés",
+        "Il doit payer une part de l'amende égale à celle que paiera le dirigeant"
+      ],
+      "bonne": 1,
+      "indice": "Qui a été condamné ?",
+      "explication": "La personne morale est condamnée sur son propre patrimoine. L'associé peut perdre ses 1 000 €.",
+      "section": 13,
+      "niveau": 4
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Une société peut signer un contrat en son propre nom.",
+      "vrai": true,
+      "explication": "Elle a la personnalité juridique, et agit par son représentant.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "En droit français, l'animal est un être vivant doué de sensibilité.",
+      "vrai": true,
+      "explication": "C'est l'article 515-14 du Code civil.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Créer une entreprise individuelle fait naître une nouvelle personne morale.",
+      "vrai": false,
+      "explication": "L'entrepreneur et son entreprise sont une seule personne juridique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Une SAS peut avoir plusieurs associés.",
+      "vrai": true,
+      "explication": "Elle en a un ou plusieurs. Avec un seul, on parle de SASU.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Les associés partagent les bénéfices, mais jamais les pertes.",
+      "vrai": false,
+      "explication": "Ils doivent aussi contribuer aux pertes.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Un franchisé est un commerçant indépendant.",
+      "vrai": true,
+      "explication": "Il n'est pas le salarié du franchiseur.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "La responsabilité limitée protège le dirigeant même en cas de faute de gestion grave.",
+      "vrai": false,
+      "explication": "Une faute de gestion peut engager ses biens personnels.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v8",
+      "texte": "Une SA cotée en Bourse doit avoir au moins sept actionnaires.",
+      "vrai": true,
+      "explication": "Le minimum est de deux si elle n'est pas cotée.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Les dettes d'une SAS sont, en principe, celles de la société et non celles des associés.",
+      "vrai": true,
+      "explication": "La société a son propre patrimoine.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le franchiseur est responsable de payer les salariés du franchisé.",
+      "vrai": false,
+      "explication": "Le franchisé est indépendant : c'est lui l'employeur.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Le décès du fondateur met automatiquement fin à une SAS qui compte quatre associés.",
+      "vrai": false,
+      "explication": "La personne morale continue. Les actions vont aux héritiers, selon les statuts.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "L'EURL permet d'entreprendre seul tout en créant une personne morale.",
+      "vrai": true,
+      "explication": "C'est une société à associé unique.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Une SARL peut compter 150 associés.",
+      "vrai": false,
+      "explication": "Le maximum est de 100 associés.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v14",
+      "texte": "Un entrepreneur individuel peut renoncer à sa protection pour obtenir un prêt.",
+      "vrai": true,
+      "explication": "Il peut, sous conditions, renoncer à la séparation au profit d'un créancier précis.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Le propriétaire d'un local commercial peut refuser le renouvellement sans aucune conséquence.",
+      "vrai": false,
+      "explication": "En principe, il doit alors une indemnité d'éviction, sauf motif grave.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Un animal peut être vendu tout en étant protégé contre les mauvais traitements.",
+      "vrai": true,
+      "explication": "Il suit le régime des biens, mais la loi le protège comme être sensible.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Créer une société met toujours le dirigeant à l'abri de toute perte personnelle.",
+      "vrai": false,
+      "explication": "Il peut perdre son apport, et plus encore en cas de caution ou de faute de gestion.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v18",
+      "texte": "Une société peut agir en justice contre l'un de ses propres associés.",
+      "vrai": true,
+      "explication": "Elle est une personne distincte, avec ses propres intérêts.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v19",
+      "texte": "Une entreprise peut continuer après le départ de son fondateur.",
+      "vrai": true,
+      "explication": "Elle peut être vendue, donnée ou transmise par succession.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "v20",
+      "texte": "Le bail commercial sert à embaucher un salarié.",
+      "vrai": false,
+      "explication": "Il sert à louer un local pour exploiter un fonds de commerce.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "v21",
+      "texte": "Puisqu'il n'est pas une personne, un animal peut être maltraité par son propriétaire.",
+      "vrai": false,
+      "explication": "La loi punit les mauvais traitements : l'animal est un être sensible.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v22",
+      "texte": "Le partage des bénéfices n'est pas toujours proportionnel aux apports.",
+      "vrai": true,
+      "explication": "Les statuts peuvent prévoir une autre répartition, sans priver totalement un associé de bénéfices.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v23",
+      "texte": "Un contrat intitulé « partenariat » exclut tout contrat de travail.",
+      "vrai": false,
+      "explication": "Le juge regarde la réalité : une subordination suffit à requalifier.",
+      "section": 6,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien d'associés au minimum une SARL « classique » (qui n'est pas une EURL) compte-t-elle ?",
+      "reponse": 2,
+      "indice": "Un seul associé, ce serait une EURL.",
+      "explication": "Une SARL réunit de 2 à 100 associés.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Quelle est la durée minimale d'un bail commercial, en années ?",
+      "reponse": 9,
+      "unite": "ans",
+      "indice": "Trois périodes de trois ans.",
+      "explication": "Le bail commercial dure au moins 9 ans.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Ana apporte 6 000 €, Marc 4 000 €. La société distribue 5 000 € de bénéfices, partagés selon les apports. Calcule la part d'Ana, en euros.",
+      "reponse": 3000,
+      "unite": "€",
+      "indice": "Quelle part du capital Ana possède-t-elle ?",
+      "explication": "6 000 ÷ 10 000 = 60 % ; 5 000 × 60 % = 3 000 €.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une SARL laisse 45 000 € de dettes. Driss a apporté 3 000 €, sans caution ni faute. Combien peut-il perdre au maximum, en euros ?",
+      "reponse": 3000,
+      "unite": "€",
+      "indice": "Responsabilité limitée.",
+      "explication": "Il perd au plus son apport : 3 000 €.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Un franchisé paie une redevance de 5 % de son chiffre d'affaires. Il réalise 240 000 € de ventes. Calcule la redevance, en euros.",
+      "reponse": 12000,
+      "unite": "€",
+      "indice": "Applique le pourcentage.",
+      "explication": "240 000 × 5 % = 12 000 €.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Trois associés apportent 8 000 €, 7 000 € et 5 000 €. La perte est de 9 000 €, répartie selon les apports. Quelle part supporte le deuxième (7 000 €), en euros ?",
+      "reponse": 3150,
+      "unite": "€",
+      "indice": "Calcule son pourcentage du capital.",
+      "explication": "7 000 ÷ 20 000 = 35 % ; 9 000 × 35 % = 3 150 €.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Une SARL a 60 000 € de dettes bancaires et ne peut en payer que 22 000 €. La gérante est caution à hauteur de 25 000 €. Combien la banque peut-elle lui réclamer, en euros ?",
+      "reponse": 25000,
+      "unite": "€",
+      "indice": "Compare la dette restante et le plafond de la caution.",
+      "explication": "60 000 − 22 000 = 38 000 €, mais la caution est limitée à 25 000 €.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Document : Hugo apporte 9 000 € à une SAS et se porte caution pour 15 000 €. La société fait faillite et la banque utilise toute la caution. Calcule la perte totale de Hugo, en euros.",
+      "reponse": 24000,
+      "unite": "€",
+      "indice": "Apport + caution.",
+      "explication": "9 000 + 15 000 = 24 000 €.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Document : droit d'entrée 18 000 €, puis redevance de 6 % des ventes. Ventes de la première année : 310 000 €. Calcule ce que le franchisé paie au franchiseur la première année, en euros.",
+      "reponse": 36600,
+      "unite": "€",
+      "indice": "Redevance + droit d'entrée.",
+      "explication": "310 000 × 6 % = 18 600 € ; 18 600 + 18 000 = 36 600 €.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Complète : l'ensemble des biens et des dettes d'une personne s'appelle son…",
+      "accepte": [
+        "patrimoine"
+      ],
+      "indice": "Le mot commence par p.",
+      "explication": "Le patrimoine réunit ce que l'on possède et ce que l'on doit.",
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "s11",
+      "question": "Une SARL a déjà 96 associés. Combien peut-elle encore en accueillir au maximum ?",
+      "reponse": 4,
+      "indice": "Cherche le plafond légal.",
+      "explication": "100 − 96 = 4 associés.",
+      "section": 8,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Personne physique, personne morale ou ni l'une ni l'autre ?",
+      "consigne": "Qui peut avoir des droits, et à quel titre ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Personne physique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Personne morale"
+        },
+        {
+          "id": "c3",
+          "libelle": "Aucune des deux"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une boulangère",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un bébé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un robot",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Une association déclarée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un chien",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Une SARL",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "Une commune",
+          "categorie": "c2"
+        }
+      ],
+      "section": 13,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Quel type d'apport ?",
+      "consigne": "Que donne chaque associé ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "En argent"
+        },
+        {
+          "id": "c2",
+          "libelle": "En nature"
+        },
+        {
+          "id": "c3",
+          "libelle": "En industrie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un ordinateur",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "5 000 € versés à la banque",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une camionnette",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Son savoir-faire de cuisinier",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Un virement de 800 €",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Son temps de travail de développeuse",
+          "categorie": "c3"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Quelle transmission ?",
+      "consigne": "Associe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cession"
+        },
+        {
+          "id": "c2",
+          "libelle": "Donation"
+        },
+        {
+          "id": "c3",
+          "libelle": "Succession"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un père offre ses actions à son fils",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Mme Kaya vend ses parts à un repreneur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "À la mort du fondateur, ses héritiers reçoivent l'atelier",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Une nièce hérite d'une boutique",
+          "categorie": "c3"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quel contrat ?",
+      "consigne": "Associe chaque besoin au bon contrat.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bail commercial"
+        },
+        {
+          "id": "c2",
+          "libelle": "Franchise"
+        },
+        {
+          "id": "c3",
+          "libelle": "Sous-traitance"
+        },
+        {
+          "id": "c4",
+          "libelle": "Vente commerciale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Confier l'électricité d'un chantier à une autre entreprise",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Utiliser l'enseigne d'un réseau connu",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Acheter 300 chaises à un grossiste",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Louer un local pour ouvrir un salon de thé",
+          "categorie": "c1"
+        }
+      ],
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "c5",
+      "titre": "Quelle forme juridique ?",
+      "consigne": "Associe chaque projet à la forme la plus adaptée.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Entreprise individuelle"
+        },
+        {
+          "id": "c2",
+          "libelle": "EURL"
+        },
+        {
+          "id": "c3",
+          "libelle": "SARL"
+        },
+        {
+          "id": "c4",
+          "libelle": "SAS"
+        },
+        {
+          "id": "c5",
+          "libelle": "SA"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Trois amis cherchent des investisseurs pour leur application",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Un jardinier travaille seul et veut des démarches simples",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une consultante seule veut créer une société",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Deux sœurs reprennent la boulangerie familiale",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Un grand groupe veut entrer en Bourse",
+          "categorie": "c5"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Biens protégés ou exposés ?",
+      "consigne": "Entrepreneur individuel en 2025, dette envers un fournisseur, sans caution.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Exposé (professionnel)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Protégé (personnel)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La résidence principale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le compte bancaire professionnel",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le stock de farine",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La voiture familiale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Le four de la pizzeria",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Franchiseur ou franchisé ?",
+      "consigne": "Qui fait quoi ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Franchiseur"
+        },
+        {
+          "id": "c2",
+          "libelle": "Franchisé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Possède la marque",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Reçoit la redevance",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Transmet son savoir-faire",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Exploite un magasin à ses risques",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Paie la redevance",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Associé ou société ?",
+      "consigne": "À qui appartient chaque élément dans une SARL ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "À la société"
+        },
+        {
+          "id": "c2",
+          "libelle": "À l'associé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les dettes envers les fournisseurs",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Son appartement",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Le compte bancaire de la SARL",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le local acheté par la SARL",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Ses parts sociales",
+          "categorie": "c2"
+        }
+      ],
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "c9",
+      "titre": "Entreprise individuelle ou société ?",
+      "consigne": "À quelle forme correspond chaque phrase ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Entreprise individuelle"
+        },
+        {
+          "id": "c2",
+          "libelle": "Société"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une seule personne juridique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Des parts que l'on peut céder",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Deux patrimoines séparés de droit depuis 2022",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une personne morale distincte",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un capital formé d'apports",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Aucun associé possible",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Qui paie ?",
+      "consigne": "Une SAS ne rembourse plus ses dettes.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "La société seule"
+        },
+        {
+          "id": "c2",
+          "libelle": "Le dirigeant peut aussi payer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une dette de loyer sans garantie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Une facture d'électricité impayée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une perte causée par sa faute de gestion grave",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un prêt pour lequel il s'est porté caution",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Indépendance ou subordination ?",
+      "consigne": "Range chaque clause.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Partenariat entre indépendants"
+        },
+        {
+          "id": "c2",
+          "libelle": "Signe de contrat de travail"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Chacun embauche ses propres salariés",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Chacun fixe ses horaires",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le prix est prévu pour un travail précis",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "L'un peut sanctionner l'autre",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "L'un contrôle chaque heure de l'autre",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "c12",
+      "titre": "Quel besoin, quel critère ?",
+      "consigne": "Traduis chaque phrase d'un entrepreneur en critère juridique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Responsabilité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Nombre d'associés"
+        },
+        {
+          "id": "c3",
+          "libelle": "Financement"
+        },
+        {
+          "id": "c4",
+          "libelle": "Fonctionnement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Nous sommes quatre à nous lancer »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Nous voulons écrire nos propres règles de vote »",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "« Un fonds veut entrer au capital »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "« Je veux limiter mes pertes »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "« Je ne veux pas risquer ma maison »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "c13",
+      "titre": "Seul ou à plusieurs ?",
+      "consigne": "Combien de personnes chaque forme accepte-t-elle ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Une seule personne"
+        },
+        {
+          "id": "c2",
+          "libelle": "Deux personnes ou plus"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La SARL entre deux sœurs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "L'entreprise individuelle",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "L'EURL",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La SASU",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "La SA",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "c14",
+      "titre": "Remets la réponse en ordre",
+      "consigne": "Deux amis veulent une société souple pour accueillir des investisseurs.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Majeure (les règles)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Mineure (les faits)"
+        },
+        {
+          "id": "c3",
+          "libelle": "Conclusion"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les deux amis prévoient une levée de fonds",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "La SAS est la forme la mieux adaptée",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Ils refusent d'exposer leurs biens",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "La SAS a des statuts libres et des associés dont le risque est limité",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "L'entreprise individuelle n'accepte aucun associé",
+          "categorie": "c1"
+        }
+      ],
+      "section": 12,
+      "niveau": 4
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le salon de Lila",
+      "contexte": "Lila ouvre un salon de coiffure en entreprise individuelle en 2024. Elle doit 14 000 € à un fournisseur. Elle possède du matériel professionnel (9 000 €) et une épargne personnelle (20 000 €).",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Le fournisseur peut-il saisir l'épargne personnelle ?",
+          "choix": [
+            "Oui, car elle dépasse la dette",
+            "Non, elle est dans le patrimoine personnel",
+            "Oui, Lila répond de tout",
+            "Non, car le fournisseur doit d'abord prévenir sa famille"
+          ],
+          "bonne": 1,
+          "explication": "La séparation est automatique depuis 2022.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Que peut-il saisir ?",
+          "choix": [
+            "Les bijoux de famille",
+            "La résidence principale",
+            "La voiture de sa sœur",
+            "Le matériel du salon"
+          ],
+          "bonne": 3,
+          "explication": "Le matériel est utile à l'activité.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle partie de la dette risque de rester impayée ?",
+          "choix": [
+            "14 000 €",
+            "9 000 €",
+            "6 000 €",
+            "5 000 €"
+          ],
+          "bonne": 3,
+          "explication": "14 000 − 9 000 = 5 000 €.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le restaurant de Bao",
+      "contexte": "Bao loue un local par bail commercial et utilise l'enseigne fictive Wok&Co contre 4 % de ses ventes. Pour refaire la façade, il signe avec l'entreprise Bati, qui confie la peinture à Colorix.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel contrat lie Bao à Wok&Co ?",
+          "choix": [
+            "Une franchise",
+            "Une donation",
+            "Une sous-traitance",
+            "Un contrat de travail"
+          ],
+          "bonne": 0,
+          "explication": "Il exploite l'enseigne contre une redevance.",
+          "section": 14
+        },
+        {
+          "id": "s2",
+          "question": "Quel contrat lie Bati à Colorix ?",
+          "choix": [
+            "Une sous-traitance",
+            "Une société",
+            "Une franchise",
+            "Un bail"
+          ],
+          "bonne": 0,
+          "explication": "Bati confie une partie de son contrat.",
+          "section": 14
+        },
+        {
+          "id": "s3",
+          "question": "Colorix travaille mal. À qui Bao s'adresse-t-il ?",
+          "choix": [
+            "À Bati",
+            "Au propriétaire du local",
+            "À Wok&Co",
+            "Au client du restaurant"
+          ],
+          "bonne": 0,
+          "explication": "Bati reste responsable envers Bao.",
+          "section": 14
+        }
+      ],
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "L'application de recettes",
+      "contexte": "Jade, Sam et Ilyes veulent créer une application. Ils ont 12 000 €, veulent protéger leurs biens et accueillir un investisseur dans un an. Ils tiennent à fixer librement leurs règles internes.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle forme peut-on exclure tout de suite ?",
+          "choix": [
+            "La SAS",
+            "L'entreprise individuelle",
+            "La SARL",
+            "La SA"
+          ],
+          "bonne": 1,
+          "explication": "Ils sont trois.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Quel critère départage la SAS et la SARL ?",
+          "choix": [
+            "La souplesse et l'entrée d'investisseurs",
+            "La personnalité morale",
+            "La responsabilité limitée",
+            "Le nombre d'associés"
+          ],
+          "bonne": 0,
+          "explication": "Les deux formes offrent les trois autres points.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Quelle forme recommander ?",
+          "choix": [
+            "L'association",
+            "L'EURL",
+            "La SAS",
+            "L'entreprise individuelle"
+          ],
+          "bonne": 2,
+          "explication": "Elle est souple et adaptée aux levées de fonds.",
+          "section": 12
+        },
+        {
+          "id": "s4",
+          "question": "L'investisseur apporte 8 000 €. Quelle part du capital aura-t-il, si les apports font le partage ?",
+          "choix": [
+            "40 %",
+            "20 %",
+            "66,7 %",
+            "60 %"
+          ],
+          "bonne": 0,
+          "explication": "8 000 ÷ (12 000 + 8 000) = 40 %.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "k4",
+      "titre": "L'atelier de Mme Ferry",
+      "contexte": "Mme Ferry dirige une SARL de menuiserie dont elle a 70 % des parts. Elle veut partir à la retraite. Son fils veut continuer. Un concurrent propose 210 000 € pour ses parts.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment appelle-t-on la vente au concurrent ?",
+          "choix": [
+            "Une cession",
+            "Une sous-traitance",
+            "Une succession",
+            "Une donation"
+          ],
+          "bonne": 0,
+          "explication": "Il y a un prix.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la valeur de la société entière selon cette offre ?",
+          "choix": [
+            "300 000 €",
+            "280 000 €",
+            "210 000 €",
+            "147 000 €"
+          ],
+          "bonne": 0,
+          "explication": "210 000 ÷ 70 % = 300 000 €.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Quelle opération choisit-elle si elle donne ses parts à son fils ?",
+          "choix": [
+            "Un bail",
+            "Une cession",
+            "Une succession",
+            "Une donation"
+          ],
+          "bonne": 3,
+          "explication": "C'est gratuit, et de son vivant.",
+          "section": 11
+        },
+        {
+          "id": "s4",
+          "question": "Les salariés gardent-ils leur contrat ?",
+          "choix": [
+            "Oui, mais en CDD",
+            "Oui, la SARL reste leur employeur",
+            "Non, sauf accord du concurrent",
+            "Non, tout contrat s'arrête"
+          ],
+          "bonne": 1,
+          "explication": "La personne morale continue.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : la torréfaction d'Inès",
+      "contexte": "Document : Inès torréfie du café en entreprise individuelle depuis 2023. Ventes : 95 000 €. Sa cousine veut investir 20 000 € et participer aux décisions. Inès a une maison et une dette professionnelle de 12 000 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Pourquoi Inès doit-elle changer de forme ?",
+          "choix": [
+            "Ses ventes dépassent 50 000 €",
+            "Sa maison n'est pas protégée",
+            "Une entreprise individuelle ne peut pas accueillir d'associée",
+            "Une dette interdit de rester en entreprise individuelle"
+          ],
+          "bonne": 2,
+          "explication": "Sa cousine veut entrer dans le capital et décider.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Sa maison est-elle menacée par la dette de 12 000 € ?",
+          "choix": [
+            "Oui, sauf si elle crée une SAS",
+            "Non, car la dette est inférieure à 20 000 €",
+            "Non, la résidence principale est protégée",
+            "Oui, elle sera vendue en premier"
+          ],
+          "bonne": 2,
+          "explication": "Elle fait partie du patrimoine personnel et est insaisissable par les créanciers professionnels.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "L'entreprise apportée par Inès vaut 60 000 €. Quelle part aura la cousine ?",
+          "choix": [
+            "20 %",
+            "75 %",
+            "25 %",
+            "33,3 %"
+          ],
+          "bonne": 2,
+          "explication": "20 000 ÷ (60 000 + 20 000) = 25 %.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la mieux justifiée ?",
+          "choix": [
+            "Une association, car elles sont de la même famille",
+            "Une SARL ou une SAS : elles sont deux et leur risque est limité aux apports",
+            "Une EURL, car il n'y a qu'une activité",
+            "Une SA cotée, car la cousine investit"
+          ],
+          "bonne": 1,
+          "explication": "On relie chaque besoin à une règle.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la boutique Lin&Co",
+      "contexte": "Document : Omar loue un local 1 100 € par mois par bail commercial signé il y a 4 ans. Il envisage de rejoindre un réseau : droit d'entrée 10 000 €, redevance 5 %. Le contrat précise : « Le franchisé reste maître de ses embauches. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien d'années de bail reste-t-il au minimum, si le bail est de 9 ans ?",
+          "choix": [
+            "5 ans",
+            "13 ans",
+            "4 ans",
+            "9 ans"
+          ],
+          "bonne": 0,
+          "explication": "9 − 4 = 5 ans.",
+          "section": 14
+        },
+        {
+          "id": "s2",
+          "question": "Que montre la phrase sur les embauches ?",
+          "choix": [
+            "Un contrat de société",
+            "L'indépendance du franchisé",
+            "Une caution",
+            "Un lien de subordination"
+          ],
+          "bonne": 1,
+          "explication": "Il gère son personnel lui-même.",
+          "section": 14
+        },
+        {
+          "id": "s3",
+          "question": "Avec 180 000 € de ventes, combien paie-t-il au réseau la première année ?",
+          "choix": [
+            "10 000 €",
+            "9 000 €",
+            "19 000 €",
+            "28 000 €"
+          ],
+          "bonne": 2,
+          "explication": "180 000 × 5 % = 9 000 € ; 9 000 + 10 000 = 19 000 €.",
+          "section": 14
+        },
+        {
+          "id": "s4",
+          "question": "Quel argument peut le faire hésiter ?",
+          "choix": [
+            "Il perd automatiquement son bail",
+            "Il devient salarié du réseau",
+            "Il ne peut plus avoir de clients",
+            "Il perd une partie de sa liberté sur le concept et paie une redevance"
+          ],
+          "bonne": 3,
+          "explication": "Il doit respecter le concept du franchiseur.",
+          "section": 14
+        }
+      ],
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "La friterie de Tess et Noam",
+      "contexte": "Tess apporte 3 000 €, Noam apporte une remorque estimée à 2 000 €. Ils tiennent la friterie ensemble et partagent les gains selon leurs apports.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De quel type est l'apport de Noam ?",
+          "choix": [
+            "À crédit",
+            "En industrie",
+            "En argent",
+            "En nature"
+          ],
+          "bonne": 3,
+          "explication": "Une remorque est un bien.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la part de Tess dans le capital ?",
+          "choix": [
+            "30 %",
+            "60 %",
+            "40 %",
+            "50 %"
+          ],
+          "bonne": 1,
+          "explication": "3 000 ÷ 5 000 = 60 %.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Le bénéfice est de 1 500 €. Combien reçoit Noam ?",
+          "choix": [
+            "600 €",
+            "500 €",
+            "750 €",
+            "900 €"
+          ],
+          "bonne": 0,
+          "explication": "1 500 × 40 % = 600 €.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k8",
+      "titre": "Trois dettes, trois réponses",
+      "contexte": "Rémi dirige une SAS. Elle doit 5 000 € à un fournisseur, 20 000 € à la banque (Rémi est caution) et 2 000 € de loyer. La SAS n'a plus rien.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Le fournisseur peut-il poursuivre Rémi ?",
+          "choix": [
+            "Non, la dette est celle de la SAS",
+            "Oui, car Rémi dirige la société",
+            "Non, car la dette est trop petite",
+            "Oui, pour la moitié"
+          ],
+          "bonne": 0,
+          "explication": "Sans caution ni faute, Rémi n'est pas tenu.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Combien Rémi peut-il devoir payer sur ses biens personnels ?",
+          "choix": [
+            "7 000 €",
+            "0 €",
+            "20 000 €",
+            "27 000 €"
+          ],
+          "bonne": 2,
+          "explication": "Il n'a garanti que le prêt bancaire.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quelle erreur Rémi aurait-il pu éviter ?",
+          "choix": [
+            "Signer une caution sans limite ni négociation",
+            "Louer un local",
+            "Créer une personne morale",
+            "Avoir un seul fournisseur"
+          ],
+          "bonne": 0,
+          "explication": "Il aurait pu demander un plafond ou une autre garantie.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    }
+  ]
+}

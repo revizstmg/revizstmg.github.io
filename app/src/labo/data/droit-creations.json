@@ -1,0 +1,2204 @@
+{
+  "id": "droit-creations",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Que protège un brevet ?",
+      "verso": "Une invention technique, pendant 20 ans, après dépôt à l'INPI.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Que protège une marque ?",
+      "verso": "Un signe distinctif (nom, logo), 10 ans renouvelables, après dépôt.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Que protège le droit d'auteur ?",
+      "verso": "Une œuvre originale, sans dépôt, toute la vie de l'auteur et 70 ans après.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Que protègent les dessins et modèles ?",
+      "verso": "L'apparence d'un produit, 5 ans renouvelables jusqu'à 25 ans.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "f5",
+      "recto": "Peut-on protéger une simple idée ?",
+      "verso": "Non : seule sa mise en forme est protégée.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Qu'est-ce que la contrefaçon ?",
+      "verso": "La copie ou l'utilisation sans autorisation d'une création protégée.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "f7",
+      "recto": "Quels sont les quatre actes de concurrence déloyale ?",
+      "verso": "Dénigrement, imitation, désorganisation, parasitisme.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "f8",
+      "recto": "Qu'est-ce qu'une entente ?",
+      "verso": "Un accord entre entreprises qui fausse la concurrence, par exemple sur les prix.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "f9",
+      "recto": "Qu'est-ce qu'un abus de position dominante ?",
+      "verso": "Profiter de sa très forte place sur un marché pour écarter les concurrents.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "f10",
+      "recto": "Quels sont les grands principes du RGPD ?",
+      "verso": "Finalité, minimisation, consentement (ou autre base légale), sécurité, droits des personnes.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "f11",
+      "recto": "Quel est le rôle de la CNIL ?",
+      "verso": "Elle contrôle le respect des données personnelles et peut sanctionner.",
+      "section": 15,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Où dépose-t-on une marque en France ?",
+      "choix": [
+        "À la mairie",
+        "À la CNIL",
+        "Aux prud'hommes",
+        "À l'INPI"
+      ],
+      "bonne": 3,
+      "indice": "Institut national de la propriété…",
+      "explication": "L'INPI reçoit les marques, les brevets et les dessins et modèles.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Combien de temps un brevet protège-t-il une invention, au maximum en principe ?",
+      "choix": [
+        "70 ans",
+        "100 ans",
+        "20 ans",
+        "5 ans"
+      ],
+      "bonne": 2,
+      "indice": "Deux décennies.",
+      "explication": "Le brevet donne un monopole de 20 ans.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Quel droit protège une chanson dès sa création ?",
+      "choix": [
+        "Le brevet",
+        "La marque",
+        "Le bail commercial",
+        "Le droit d'auteur"
+      ],
+      "bonne": 3,
+      "indice": "Aucun dépôt n'est nécessaire.",
+      "explication": "Une chanson est une œuvre de l'esprit.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Quel titre protège une nouvelle machine qui purifie l'eau ?",
+      "choix": [
+        "Le droit d'auteur",
+        "Le brevet",
+        "La marque",
+        "Le nom de domaine"
+      ],
+      "bonne": 1,
+      "indice": "C'est une invention technique.",
+      "explication": "Une solution technique nouvelle se protège par un brevet.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Quel titre protège le nom d'une boisson ?",
+      "choix": [
+        "La marque",
+        "Le brevet",
+        "Le droit d'asile",
+        "Le permis"
+      ],
+      "bonne": 0,
+      "indice": "Un nom permet de distinguer un produit.",
+      "explication": "Un nom commercialisé est protégé par une marque déposée.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Vendre de faux sacs d'une grande marque, c'est…",
+      "choix": [
+        "une contrefaçon",
+        "une donation",
+        "une entente",
+        "une franchise"
+      ],
+      "bonne": 0,
+      "indice": "C'est une copie interdite.",
+      "explication": "La contrefaçon porte atteinte à une marque protégée.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Que protège le RGPD ?",
+      "choix": [
+        "Les logos",
+        "Les loyers",
+        "Les données personnelles",
+        "Les inventions"
+      ],
+      "bonne": 2,
+      "indice": "Nom, adresse, photo…",
+      "explication": "Le règlement général sur la protection des données protège les personnes.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Laquelle de ces informations est une donnée personnelle ?",
+      "choix": [
+        "Le prix d'un café",
+        "La hauteur de la tour Eiffel",
+        "Une adresse de courriel nominative",
+        "La date du 14 juillet"
+      ],
+      "bonne": 2,
+      "indice": "Elle permet d'identifier quelqu'un.",
+      "explication": "Une donnée personnelle concerne une personne identifiable.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Quel organisme contrôle les données personnelles en France ?",
+      "choix": [
+        "La Banque de France",
+        "L'INPI",
+        "L'Autorité de la concurrence",
+        "La CNIL"
+      ],
+      "bonne": 3,
+      "indice": "Informatique et libertés.",
+      "explication": "La CNIL informe, contrôle et sanctionne.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Dire publiquement et à tort que les produits d'un concurrent sont dangereux, c'est…",
+      "choix": [
+        "du dénigrement",
+        "un brevet",
+        "une marque",
+        "une franchise"
+      ],
+      "bonne": 0,
+      "indice": "On abîme sa réputation.",
+      "explication": "Le dénigrement est un acte de concurrence déloyale.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Deux entreprises se mettent d'accord en secret pour fixer les mêmes prix élevés. C'est…",
+      "choix": [
+        "une rétractation",
+        "une entente",
+        "un apport",
+        "une donation"
+      ],
+      "bonne": 1,
+      "indice": "Un accord entre concurrents.",
+      "explication": "L'entente est interdite, car elle fausse la concurrence.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Quelle autorité surveille les ententes en France ?",
+      "choix": [
+        "L'Autorité de la concurrence",
+        "L'INPI",
+        "La Sécurité sociale",
+        "La CNIL"
+      ],
+      "bonne": 0,
+      "indice": "Son nom contient la réponse.",
+      "explication": "Elle enquête et peut infliger des amendes.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Un restaurant copie le style, le menu et la réputation d'un rival connu, sans effort propre, pour profiter de son succès. Quel acte est-ce ?",
+      "choix": [
+        "Une entente",
+        "Une franchise",
+        "Du parasitisme",
+        "Un abus de position dominante"
+      ],
+      "bonne": 2,
+      "indice": "Il vit aux dépens d'un autre.",
+      "explication": "Le parasite profite sans payer des efforts et de la renommée d'autrui.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Un ancien associé vole le fichier clients de son concurrent et débauche toute son équipe. Quel acte est-ce ?",
+      "choix": [
+        "Une entente",
+        "Une désorganisation",
+        "Un dénigrement",
+        "Une rétractation"
+      ],
+      "bonne": 1,
+      "indice": "Il perturbe le fonctionnement interne.",
+      "explication": "Désorganiser une entreprise rivale est un acte de concurrence déloyale.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une entreprise possède 90 % d'un marché. Est-ce interdit ?",
+      "choix": [
+        "Oui, sauf si elle est installée dans un autre pays",
+        "Non, aucune règle ne la concerne",
+        "Oui, au-dessus de 50 %",
+        "Non, c'est l'abus de cette position qui est interdit"
+      ],
+      "bonne": 3,
+      "indice": "Position et abus sont deux choses différentes.",
+      "explication": "On peut dominer par ses qualités, mais pas exclure ses concurrents par des pratiques abusives.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Sur quel fondement agit la victime d'une concurrence déloyale ?",
+      "choix": [
+        "Le droit du travail",
+        "Le droit des successions",
+        "La force majeure",
+        "La responsabilité civile"
+      ],
+      "bonne": 3,
+      "indice": "Faute, préjudice, lien.",
+      "explication": "Elle prouve un acte déloyal, un préjudice et un lien de causalité.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pourquoi une entreprise accepte-t-elle de rendre publique son invention en déposant un brevet ?",
+      "choix": [
+        "Elle obtient en échange un monopole d'exploitation",
+        "Elle ne paie plus d'impôts",
+        "Elle y est obligée par la CNIL, sans contrepartie",
+        "Elle devient une société"
+      ],
+      "bonne": 0,
+      "indice": "C'est un échange avec la société.",
+      "explication": "L'invention est publiée, mais personne ne peut l'exploiter sans accord pendant la protection.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Un designer crée une lampe à la forme originale. Quel titre protège surtout son apparence ?",
+      "choix": [
+        "Le contrat de travail",
+        "Le nom de domaine",
+        "Le dessin ou modèle",
+        "Le brevet"
+      ],
+      "bonne": 2,
+      "indice": "Ce n'est pas la technique, mais la forme.",
+      "explication": "Les dessins et modèles protègent l'apparence, de 5 à 25 ans.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Une marque choisie est « Pain » pour vendre du pain. Pourquoi l'INPI peut-il la refuser ?",
+      "choix": [
+        "Elle est écrite en français",
+        "Elle ne permet pas de distinguer le produit",
+        "Ce mot est déjà protégé par un brevet",
+        "Elle est trop courte"
+      ],
+      "bonne": 1,
+      "indice": "Tous les boulangers utilisent ce mot.",
+      "explication": "Une marque doit être distinctive : un nom courant du produit ne l'est pas.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un site de chaussures demande la religion de ses clients. Quel principe n'est pas respecté ?",
+      "choix": [
+        "La minimisation",
+        "La liberté d'entreprendre",
+        "La portabilité",
+        "Le droit d'auteur"
+      ],
+      "bonne": 0,
+      "indice": "Cette donnée est-elle utile ?",
+      "explication": "On ne collecte que le nécessaire. De plus, la religion est une donnée sensible.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Un club collecte des adresses pour envoyer les horaires, puis les vend à une marque. Quel principe viole-t-il d'abord ?",
+      "choix": [
+        "La finalité",
+        "Le renouvellement",
+        "La subordination",
+        "L'affectio societatis"
+      ],
+      "bonne": 0,
+      "indice": "Le but annoncé a changé.",
+      "explication": "Les données servent seulement au but annoncé.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Un ancien client demande la suppression de son compte et de ses données. Quel droit exerce-t-il ?",
+      "choix": [
+        "Le droit à l'effacement",
+        "Le droit de rétractation",
+        "Le droit de retrait",
+        "Le droit de grève"
+      ],
+      "bonne": 0,
+      "indice": "On l'appelle aussi « droit à l'oubli ».",
+      "explication": "Le droit à l'effacement s'exerce sauf si la loi oblige à garder certaines données.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Un étudiant utilise pour son affiche une photo trouvée en ligne, sans autorisation. Pourquoi est-ce risqué ?",
+      "choix": [
+        "La photo est protégée même sans mention",
+        "Le risque existe seulement pour les logos",
+        "Seules les photos déposées sont protégées",
+        "Une photo en ligne est toujours libre"
+      ],
+      "bonne": 0,
+      "indice": "Le droit d'auteur est automatique.",
+      "explication": "L'absence de « tous droits réservés » ne rend pas l'image libre.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Une inventrice présente son procédé dans une vidéo publique, puis demande un brevet un mois plus tard. Quel problème rencontre-t-elle ?",
+      "choix": [
+        "L'invention n'est plus nouvelle",
+        "Le procédé est devenu une marque",
+        "Elle doit d'abord vendre son produit",
+        "La vidéo remplace le dépôt"
+      ],
+      "bonne": 0,
+      "indice": "Un brevet exige la nouveauté.",
+      "explication": "Une invention divulguée avant le dépôt perd en principe sa nouveauté : il faut garder le secret.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q25",
+      "question": "Une entreprise préfère garder sa recette secrète plutôt que de déposer un brevet. Quel est son principal avantage ?",
+      "choix": [
+        "Le secret peut durer plus de 20 ans",
+        "Le secret empêche tout rival de trouver seul la même recette",
+        "Le secret donne un monopole garanti par l'INPI",
+        "Le secret coûte toujours plus cher"
+      ],
+      "bonne": 0,
+      "indice": "Que se passe-t-il au bout de 20 ans avec un brevet ?",
+      "explication": "Le secret n'a pas de fin fixée. En revanche, si un rival trouve seul la recette, il peut l'utiliser.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q26",
+      "question": "Un concurrent affirme, preuves à l'appui, qu'un produit rival contient une substance interdite, dans un message agressif envoyé à tous ses clients. Que dire ?",
+      "choix": [
+        "Il peut y avoir dénigrement même si l'information est exacte",
+        "Une information exacte exclut toujours la faute de son auteur",
+        "C'est une contrefaçon de marque",
+        "C'est une entente entre concurrents"
+      ],
+      "bonne": 0,
+      "indice": "Le dénigrement dépend aussi de la manière.",
+      "explication": "Une information vraie peut être fautive si elle est diffusée sans mesure ni intérêt général.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Comment la victime d'une concurrence déloyale peut-elle prouver son préjudice ?",
+      "choix": [
+        "En montrant que son rival est plus riche et plus connu",
+        "En affirmant qu'elle est honnête",
+        "En montrant une baisse de ventes après l'acte déloyal",
+        "En déposant sa marque après les faits"
+      ],
+      "bonne": 2,
+      "indice": "Il faut un avant et un après.",
+      "explication": "Une comparaison des chiffres aide à établir le préjudice et le lien de causalité.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Une banque garde le nom et les opérations d'un client qui demande l'effacement immédiat de tout. Peut-elle refuser en partie ?",
+      "choix": [
+        "Non, sauf si elle verse une amende",
+        "Oui, si la loi l'oblige à conserver certaines données",
+        "Non, l'effacement est toujours total et immédiat",
+        "Oui, car une banque n'est pas soumise au RGPD"
+      ],
+      "bonne": 1,
+      "indice": "Le droit à l'effacement a des limites.",
+      "explication": "Certaines données doivent être conservées pendant un délai légal.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Une boutique doit connaître l'adresse d'un acheteur pour le livrer. Doit-elle lui demander un consentement séparé pour cela ?",
+      "choix": [
+        "Non, car une adresse n'est pas une donnée personnelle",
+        "Oui, le consentement est toujours la seule base possible",
+        "Oui, avec une signature devant notaire",
+        "Non, l'adresse est nécessaire pour exécuter le contrat"
+      ],
+      "bonne": 3,
+      "indice": "Le consentement n'est qu'une des bases légales.",
+      "explication": "L'exécution du contrat est une autre base légale. Pour de la publicité, il faudrait en revanche un accord.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Une salariée dessine un logo pour son employeur, puis l'entreprise le dépose. Une rivale l'utilise pour les mêmes produits. Quelle action est la plus directe ?",
+      "choix": [
+        "La demande de rétractation",
+        "La plainte à la CNIL",
+        "L'action en contrefaçon de marque",
+        "L'action aux prud'hommes"
+      ],
+      "bonne": 2,
+      "indice": "Le logo est déposé.",
+      "explication": "Le titulaire d'une marque déposée agit en contrefaçon.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Document : « J'ai montré mon moteur à la télévision en janvier. J'ai déposé un brevet en mars. En juin, un rival me copie. » Quel argument le rival peut-il soulever ?",
+      "choix": [
+        "Le brevet dure seulement trois mois",
+        "Le brevet n'est pas valable, car l'invention était déjà divulguée",
+        "Le brevet exige un passage à la télévision",
+        "Le brevet n'est pas valable, car un moteur est une œuvre de l'esprit"
+      ],
+      "bonne": 1,
+      "indice": "Regarde l'ordre des dates.",
+      "explication": "La nouveauté s'apprécie au jour du dépôt.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "q32",
+      "question": "Document : « Depuis l'ouverture de MaxiPain, qui copie notre façade verte et notre slogan, des clients se trompent de porte. » Quelle qualification est la plus précise ?",
+      "choix": [
+        "Dénigrement public de la boulangerie la plus ancienne",
+        "Entente illégale entre les deux boulangeries du quartier",
+        "Abus de position dominante de la boulangerie MaxiPain",
+        "Concurrence déloyale par imitation, créant une confusion"
+      ],
+      "bonne": 3,
+      "indice": "« Des clients se trompent de porte ».",
+      "explication": "L'erreur des clients prouve la confusion créée par l'imitation.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q33",
+      "question": "Document : un formulaire de jeu-concours demande nom, courriel, revenus des parents et état de santé. Quelle critique est la plus complète ?",
+      "choix": [
+        "Collecte permise, si le lot est assez important",
+        "Collecte interdite, car un concours ne peut avoir de formulaire",
+        "Collecte normale, car le jeu est gratuit",
+        "Collecte excessive, avec une donnée sensible inutile au jeu"
+      ],
+      "bonne": 3,
+      "indice": "Trie ce qui est utile.",
+      "explication": "Le nom et le courriel suffisent : la minimisation n'est pas respectée, et la santé est une donnée sensible.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "q34",
+      "question": "Une copie affirme : « L'entreprise a 85 % du marché, elle abuse donc de sa position. » Quelle erreur commet-elle ?",
+      "choix": [
+        "Elle aurait dû calculer la part exacte",
+        "Elle confond la domination et l'abus",
+        "Elle confond l'entente et le brevet",
+        "Elle aurait dû citer le RGPD"
+      ],
+      "bonne": 1,
+      "indice": "Il manque un comportement.",
+      "explication": "Il faut décrire une pratique qui écarte les concurrents ou exploite les clients.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q35",
+      "question": "Document : un restaurant dépose le nom « La Pizza » pour ses pizzas et attaque un voisin qui écrit « Nos pizzas » sur sa carte. Quelle issue est la plus probable ?",
+      "choix": [
+        "L'action échoue, car le terme est courant et non distinctif",
+        "L'action réussit, car le nom a été déposé en premier",
+        "L'action échoue, car un restaurant n'a pas droit à une marque",
+        "L'action réussit, car le voisin vend aussi des pizzas"
+      ],
+      "bonne": 0,
+      "indice": "Qui peut s'approprier un mot du langage courant ?",
+      "explication": "Personne ne peut interdire l'usage normal du nom d'un produit.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Document : Lola a écrit un tutoriel, dessiné un logo non déposé et inventé un outil non breveté. Un rival copie les trois. Où sa position est-elle la plus forte ?",
+      "choix": [
+        "Sur l'outil, car une invention est protégée d'office",
+        "Sur l'outil, car il est le plus utile",
+        "Sur aucun des trois, faute de dépôt",
+        "Sur le tutoriel, protégé sans dépôt"
+      ],
+      "bonne": 3,
+      "indice": "Quelle protection est automatique ?",
+      "explication": "Le texte est protégé d'office. Un logo original peut aussi relever du droit d'auteur, mais pas l'outil technique.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Une artiste publie un dessin original en ligne. Que doit-elle faire pour en être l'autrice ?",
+      "choix": [
+        "Le déposer à la CNIL",
+        "Le vendre au moins une fois",
+        "Attendre vingt ans",
+        "Rien de plus, la création suffit"
+      ],
+      "bonne": 3,
+      "indice": "Le droit d'auteur est automatique.",
+      "explication": "La protection naît au moment de la création.",
+      "section": 16,
+      "niveau": 1
+    },
+    {
+      "id": "q38",
+      "question": "Que donne une marque déposée à son propriétaire ?",
+      "choix": [
+        "Le droit d'interdire toute publicité",
+        "Un monopole sur ce signe pour ses produits",
+        "Le droit de fixer les prix des concurrents",
+        "Une exonération totale d'impôts"
+      ],
+      "bonne": 1,
+      "indice": "Personne d'autre ne peut l'utiliser sans accord.",
+      "explication": "Le titulaire peut seul exploiter ce signe pour les produits désignés.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q39",
+      "question": "Un logiciel comptable est copié et revendu sans accord. Quel droit est atteint en premier ?",
+      "choix": [
+        "Le droit du travail",
+        "Le droit au bail",
+        "Le droit des dessins et modèles",
+        "Le droit d'auteur"
+      ],
+      "bonne": 3,
+      "indice": "Un logiciel est un texte de code.",
+      "explication": "Le code d'un logiciel est protégé comme une œuvre.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "q40",
+      "question": "Une entreprise veut utiliser légalement l'invention brevetée d'une autre. Que doit-elle obtenir ?",
+      "choix": [
+        "Une licence d'exploitation",
+        "Une convention collective",
+        "Une rupture conventionnelle",
+        "Une caution personnelle"
+      ],
+      "bonne": 0,
+      "indice": "Elle paie pour avoir l'autorisation.",
+      "explication": "Le titulaire autorise l'usage par une licence, souvent contre des redevances.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q41",
+      "question": "Pourquoi interdit-on les ententes sur les prix ?",
+      "choix": [
+        "Elles font payer plus cher les clients",
+        "Elles font baisser les salaires des juges",
+        "Elles obligent à embaucher en CDD",
+        "Elles empêchent de déposer une marque"
+      ],
+      "bonne": 0,
+      "indice": "Que se passe-t-il quand la concurrence disparaît ?",
+      "explication": "Sans concurrence, les entreprises n'ont plus de raison de baisser leurs prix.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q42",
+      "question": "Une entreprise dépose sa marque uniquement pour des vêtements. Un garagiste utilise le même nom pour réparer des voitures. Que peut-elle faire en principe ?",
+      "choix": [
+        "Peu de choses, car les produits sont différents",
+        "Exiger le chiffre d'affaires du garagiste",
+        "Demander un brevet sur le nom du garage",
+        "Tout interdire, car un nom déposé vaut pour tout"
+      ],
+      "bonne": 0,
+      "indice": "Une marque est déposée pour certaines catégories.",
+      "explication": "La protection vaut pour les produits désignés, sauf marque très connue.",
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "q43",
+      "question": "Un leader du marché vend longtemps à perte pour faire disparaître son seul petit concurrent, puis double ses prix. Quelle pratique reconnaît-on ?",
+      "choix": [
+        "Un abus de position dominante",
+        "Une entente entre deux concurrents",
+        "Une contrefaçon de brevet",
+        "Une baisse de prix ordinaire"
+      ],
+      "bonne": 0,
+      "indice": "Regarde le but et la taille de l'entreprise.",
+      "explication": "L'entreprise utilise sa puissance pour exclure un rival : les clients le paient ensuite.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q44",
+      "question": "Document : « Brevet déposé en 2004. Un rival fabrique l'objet en 2026. » Quelle réponse est juste ?",
+      "choix": [
+        "Le brevet a pris fin en 2009 : le rival peut fabriquer",
+        "Le brevet a pris fin en 2024 : le rival peut fabriquer",
+        "Le brevet se renouvelle : le rival est en faute",
+        "Le brevet dure 70 ans : le rival est en faute"
+      ],
+      "bonne": 1,
+      "indice": "Calcule la date de fin.",
+      "explication": "2004 + 20 = 2024 : l'invention est dans le domaine public.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q45",
+      "question": "Document : « En vous inscrivant, vous acceptez tout usage de vos données par nos partenaires. » Quel est le défaut principal de cette phrase ?",
+      "choix": [
+        "Le consentement devrait être donné au tribunal",
+        "Le consentement n'est ni précis ni distinct",
+        "La phrase devrait être écrite en anglais",
+        "La phrase devrait citer le prix du service"
+      ],
+      "bonne": 1,
+      "indice": "« Tout usage », « nos partenaires »…",
+      "explication": "La personne doit savoir qui utilise quoi, et pour quel but.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "q46",
+      "question": "Document : deux sociétés revendiquent la marque Lumio pour des lampes. A l'utilise depuis 2019 sans dépôt. B l'a déposée en 2021, de bonne foi. Qui a, en principe, la marque ?",
+      "choix": [
+        "B, car le droit sur une marque naît du dépôt",
+        "A, car l'usage ancien suffit toujours en France",
+        "Personne, car une lampe ne peut avoir de marque",
+        "Les deux, car elles vendent le même produit"
+      ],
+      "bonne": 0,
+      "indice": "Utiliser et déposer sont deux choses différentes.",
+      "explication": "En France, la marque s'acquiert par l'enregistrement. D'où l'intérêt de déposer tôt.",
+      "section": 16,
+      "niveau": 4
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Une idée de film racontée à un ami est protégée par un brevet.",
+      "vrai": false,
+      "explication": "Une idée seule n'est pas protégée, et un film ne relève pas du brevet.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Une marque peut être renouvelée tous les dix ans.",
+      "vrai": true,
+      "explication": "La protection peut durer aussi longtemps qu'on la renouvelle.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Il faut déposer son roman à l'INPI pour en être l'auteur.",
+      "vrai": false,
+      "explication": "Le droit d'auteur naît avec la création, sans formalité.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Une personne peut demander à voir les données qu'une entreprise a sur elle.",
+      "vrai": true,
+      "explication": "C'est le droit d'accès.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "La libre concurrence permet de copier l'enseigne de son voisin.",
+      "vrai": false,
+      "explication": "Créer une confusion dans l'esprit des clients est déloyal.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Une entreprise peut garder toutes les données de ses clients, pour toujours.",
+      "vrai": false,
+      "explication": "La durée doit être limitée à ce qui est nécessaire.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Un brevet peut être renouvelé sans limite, comme une marque.",
+      "vrai": false,
+      "explication": "Le brevet prend fin après 20 ans. Seule la marque se renouvelle sans limite.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v8",
+      "texte": "Les photos des élèves d'un lycée sont des données personnelles.",
+      "vrai": true,
+      "explication": "On peut identifier chaque personne.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Une entreprise peut subir une concurrence déloyale sans avoir déposé de marque.",
+      "vrai": true,
+      "explication": "L'action repose sur la responsabilité civile, pas sur un dépôt.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "On peut librement copier un logiciel, car il est immatériel.",
+      "vrai": false,
+      "explication": "Un logiciel est protégé par le droit d'auteur.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Une case déjà cochée suffit pour obtenir un consentement valable.",
+      "vrai": false,
+      "explication": "Le consentement demande un acte positif et clair.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Baisser ses prix pendant les soldes est un acte de concurrence déloyale.",
+      "vrai": false,
+      "explication": "C'est une pratique normale, si elle respecte la loi.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Une marque déposée en France est automatiquement protégée dans le monde entier.",
+      "vrai": false,
+      "explication": "La protection vaut pour le territoire du dépôt. Il faut étendre la protection à d'autres pays.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v14",
+      "texte": "On peut citer un court extrait d'un livre dans un exposé si on nomme l'auteur et la source.",
+      "vrai": true,
+      "explication": "L'exception de courte citation le permet.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Une entente peut être sanctionnée même si aucun écrit n'a été signé.",
+      "vrai": true,
+      "explication": "Une simple entente orale ou un échange d'informations peut suffire.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Le RGPD ne s'applique pas à une entreprise américaine qui vise des clients en France.",
+      "vrai": false,
+      "explication": "Il s'applique dès que l'on propose des biens ou des services à des personnes situées dans l'Union européenne.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Une entreprise qui a obtenu le consentement d'un client peut ensuite utiliser ses données pour n'importe quel but.",
+      "vrai": false,
+      "explication": "Le consentement vaut pour un but précis. Il peut aussi être retiré.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "v18",
+      "texte": "Quand un brevet prend fin, seul l'inventeur peut encore vendre l'objet.",
+      "vrai": false,
+      "explication": "L'invention tombe dans le domaine public : chacun peut l'exploiter.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "v19",
+      "texte": "Copier un produit breveté sans autorisation est interdit.",
+      "vrai": true,
+      "explication": "C'est une contrefaçon, sanctionnée au civil et au pénal.",
+      "section": 16,
+      "niveau": 1
+    },
+    {
+      "id": "v20",
+      "texte": "Changer une seule lettre d'une marque connue suffit pour l'utiliser librement.",
+      "vrai": false,
+      "explication": "Un signe semblable peut créer une confusion : c'est aussi une contrefaçon.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "v21",
+      "texte": "Une invention peut combiner plusieurs protections : brevet, marque et modèle.",
+      "vrai": true,
+      "explication": "Chaque titre protège un aspect différent : la technique, le nom, l'apparence.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v22",
+      "texte": "Il suffit de prouver un acte déloyal pour obtenir des dommages-intérêts, sans parler de préjudice.",
+      "vrai": false,
+      "explication": "La responsabilité civile exige aussi un préjudice et un lien de causalité.",
+      "section": 5,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Après la mort de l'auteur, pendant combien d'années ses héritiers gardent-ils les droits d'exploitation, en principe ?",
+      "reponse": 70,
+      "unite": "ans",
+      "indice": "Vie de l'auteur + …",
+      "explication": "Le droit d'auteur dure toute la vie, puis 70 ans.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Écris le sigle du règlement européen sur les données personnelles.",
+      "accepte": [
+        "RGPD"
+      ],
+      "indice": "Quatre lettres.",
+      "explication": "Règlement général sur la protection des données.",
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Un brevet est déposé en 2015. En quelle année sa protection de 20 ans prend-elle fin ?",
+      "reponse": 2035,
+      "indice": "Ajoute la durée.",
+      "explication": "2015 + 20 = 2035.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une marque déposée en 2012 est renouvelée à chaque fois. Vers quelle année a lieu son deuxième renouvellement ?",
+      "reponse": 2032,
+      "indice": "Premier renouvellement en 2022.",
+      "explication": "2012 + 10 = 2022, puis 2022 + 10 = 2032.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Une autrice meurt en 1980. Ses romans restent protégés 70 ans après sa mort. En quelle année cette protection prend-elle fin ?",
+      "reponse": 2050,
+      "indice": "Ajoute 70 ans.",
+      "explication": "1980 + 70 = 2050.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Avant une campagne de rumeurs, un café faisait 18 000 € de ventes par mois. Après, il fait 13 500 €. Sa marge est de 60 % des ventes. Calcule la marge perdue en 3 mois, en euros.",
+      "reponse": 8100,
+      "unite": "€",
+      "indice": "Ventes perdues par mois, puis marge, puis 3 mois.",
+      "explication": "18 000 − 13 500 = 4 500 € ; 4 500 × 60 % = 2 700 € ; 2 700 × 3 = 8 100 €.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Une amende du RGPD peut atteindre 4 % du chiffre d'affaires mondial pour les cas les plus graves. Calcule 4 % de 850 millions d'euros, en millions d'euros.",
+      "reponse": 34,
+      "indice": "Multiplie par 0,04.",
+      "explication": "850 × 4 % = 34 millions d'euros. Le plafond légal est de 20 millions d'euros ou de ce pourcentage, le plus élevé des deux.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Document : une contrefaçon a fait perdre 1 200 ventes à 18 € de marge. Le juge ajoute 6 400 € pour l'atteinte à l'image. Calcule la somme totale, en euros.",
+      "reponse": 28000,
+      "unite": "€",
+      "indice": "Marge perdue, puis atteinte à l'image.",
+      "explication": "1 200 × 18 = 21 600 € ; 21 600 + 6 400 = 28 000 €.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Document : un site compte 48 000 comptes. 35 % sont inactifs depuis trop longtemps et doivent être supprimés. Combien de comptes restent ?",
+      "reponse": 31200,
+      "indice": "Garde 65 % des comptes.",
+      "explication": "48 000 × 65 % = 31 200 comptes.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Combien de conditions faut-il prouver dans une action en concurrence déloyale ?",
+      "reponse": 3,
+      "indice": "Comme pour toute responsabilité civile.",
+      "explication": "Un acte déloyal, un préjudice, un lien de causalité.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "s11",
+      "question": "Une licence de brevet rapporte 3 € par objet vendu. Le fabricant vend 4 500 objets. Calcule la redevance totale, en euros.",
+      "reponse": 13500,
+      "unite": "€",
+      "indice": "Prix par objet × nombre d'objets.",
+      "explication": "3 × 4 500 = 13 500 €.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "s12",
+      "question": "Document : à cause d'une entente, 2 600 clients ont payé 14 € de trop par mois pendant 5 mois. Calcule le surcoût total, en euros.",
+      "reponse": 182000,
+      "unite": "€",
+      "indice": "Surcoût par mois, puis 5 mois.",
+      "explication": "2 600 × 14 = 36 400 € ; 36 400 × 5 = 182 000 €.",
+      "section": 5,
+      "niveau": 4
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Brevet, marque ou droit d'auteur ?",
+      "consigne": "Associe chaque création à sa protection.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Brevet"
+        },
+        {
+          "id": "c2",
+          "libelle": "Marque"
+        },
+        {
+          "id": "c3",
+          "libelle": "Droit d'auteur"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un nouveau système de freinage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Une musique",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Un roman",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Un procédé qui recycle le plastique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Le nom d'un parfum",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Une photographie",
+          "categorie": "c3"
+        },
+        {
+          "id": "e7",
+          "texte": "Le logo d'une chaîne de restaurants",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Dépôt nécessaire ou non ?",
+      "consigne": "Faut-il déposer pour être protégé ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Dépôt nécessaire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Aucun dépôt"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le texte d'un blog",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Une marque",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La forme d'un flacon, en tant que modèle",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un poème",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Une invention",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Donnée personnelle ou non ?",
+      "consigne": "Peut-on identifier une personne ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Donnée personnelle"
+        },
+        {
+          "id": "c2",
+          "libelle": "Pas une donnée personnelle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La température du magasin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un numéro de téléphone portable",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une photo de visage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une adresse IP",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Le nombre total de visiteurs du jour",
+          "categorie": "c2"
+        }
+      ],
+      "section": 15,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Concurrence loyale ou déloyale ?",
+      "consigne": "Range chaque comportement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Loyale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Déloyale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Améliorer son service",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Imiter son emballage pour tromper les clients",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Baisser ses prix",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Diffuser une fausse rumeur sur un concurrent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Faire de la publicité exacte",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "c5",
+      "titre": "Quel acte déloyal ?",
+      "consigne": "Associe chaque comportement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Dénigrement"
+        },
+        {
+          "id": "c2",
+          "libelle": "Imitation"
+        },
+        {
+          "id": "c3",
+          "libelle": "Désorganisation"
+        },
+        {
+          "id": "c4",
+          "libelle": "Parasitisme"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un rival détourne le fichier clients",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Un inconnu profite de la renommée d'un chef célèbre sans payer",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "« Leur viande est avariée », écrit faussement un rival",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un rival débauche toute l'équipe pour la bloquer",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Un magasin copie l'enseigne et les couleurs du voisin",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Quel principe du RGPD ?",
+      "consigne": "Associe chaque bonne pratique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Finalité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Minimisation"
+        },
+        {
+          "id": "c3",
+          "libelle": "Sécurité"
+        },
+        {
+          "id": "c4",
+          "libelle": "Droits des personnes"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ne pas demander l'âge pour vendre un stylo",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Annoncer que l'adresse servira à la livraison",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Chiffrer les mots de passe",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Corriger une adresse à la demande du client",
+          "categorie": "c4"
+        },
+        {
+          "id": "e5",
+          "texte": "Limiter l'accès aux dossiers",
+          "categorie": "c3"
+        }
+      ],
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Combien de temps ?",
+      "consigne": "Associe chaque protection à sa durée.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "20 ans"
+        },
+        {
+          "id": "c2",
+          "libelle": "10 ans renouvelables"
+        },
+        {
+          "id": "c3",
+          "libelle": "Vie de l'auteur + 70 ans"
+        },
+        {
+          "id": "c4",
+          "libelle": "5 ans, jusqu'à 25 ans"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le nom d'une marque de sport",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Une bande dessinée",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "L'apparence d'une chaise, comme modèle",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Le brevet d'un moteur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une sculpture",
+          "categorie": "c3"
+        }
+      ],
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Entente ou abus de position dominante ?",
+      "consigne": "Un accord à plusieurs, ou la force d'un seul ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Entente"
+        },
+        {
+          "id": "c2",
+          "libelle": "Abus de position dominante"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le leader impose à ses clients de ne rien acheter ailleurs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le leader refuse sans raison un accès indispensable à un petit rival",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Deux fabricants fixent ensemble un prix minimum",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Trois opérateurs se partagent les clients",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c9",
+      "titre": "Quelle action choisir ?",
+      "consigne": "Un droit déposé existe-t-il ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Action en contrefaçon"
+        },
+        {
+          "id": "c2",
+          "libelle": "Action en concurrence déloyale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un rival imite un décor jamais déposé pour tromper les clients",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un rival diffuse une fausse rumeur",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un rival fabrique une machine brevetée sans accord",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un rival copie un logo déposé",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Conforme au RGPD ou non ?",
+      "consigne": "Vérifie chaque principe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Conforme"
+        },
+        {
+          "id": "c2",
+          "libelle": "Non conforme"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les vieux comptes inactifs sont supprimés",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un lien permet de se désinscrire facilement",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un formulaire explique à quoi serviront les données",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les adresses sont vendues sans le dire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Les mots de passe sont affichés dans un tableau partagé",
+          "categorie": "c2"
+        }
+      ],
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Un seul produit, plusieurs protections",
+      "consigne": "Une montre connectée fictive, la Tiko.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Brevet"
+        },
+        {
+          "id": "c2",
+          "libelle": "Marque"
+        },
+        {
+          "id": "c3",
+          "libelle": "Dessin ou modèle"
+        },
+        {
+          "id": "c4",
+          "libelle": "Droit d'auteur"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La musique de son réveil",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Son nouveau capteur de fatigue",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La forme arrondie de son boîtier",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Le nom Tiko",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Le code de son logiciel",
+          "categorie": "c4"
+        },
+        {
+          "id": "e6",
+          "texte": "Le petit oiseau stylisé",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "c12",
+      "titre": "Construis la réponse",
+      "consigne": "Une styliste a déposé la marque Nuélo. Un site vend des vestes « Nuelo ».",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Majeure"
+        },
+        {
+          "id": "c2",
+          "libelle": "Mineure"
+        },
+        {
+          "id": "c3",
+          "libelle": "Conclusion"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les deux vendent des vêtements",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Les noms Nuélo et Nuelo se ressemblent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La marque a été déposée avant",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "La styliste peut agir en contrefaçon",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Le titulaire d'une marque déposée peut interdire un signe semblable pour les mêmes produits",
+          "categorie": "c1"
+        }
+      ],
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "c13",
+      "titre": "Le bon réflexe",
+      "consigne": "Associe chaque situation à la première démarche.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Déposer à l'INPI"
+        },
+        {
+          "id": "c2",
+          "libelle": "Aucun dépôt obligatoire"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "J'ai inventé un nouveau verrou",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "J'ai composé une mélodie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "J'ai écrit une nouvelle",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Je veux protéger le nom de ma marque",
+          "categorie": "c1"
+        }
+      ],
+      "section": 16,
+      "niveau": 1
+    },
+    {
+      "id": "c14",
+      "titre": "Avec ou sans autorisation ?",
+      "consigne": "Faut-il demander l'accord du créateur ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Autorisation nécessaire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Autorisation inutile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Jouer une œuvre de Mozart",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Fabriquer un objet dont le brevet a pris fin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Fabriquer un objet breveté depuis 5 ans",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Imprimer une photo d'artiste sur un tee-shirt à vendre",
+          "categorie": "c1"
+        }
+      ],
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "c15",
+      "titre": "L'avis de la CNIL",
+      "consigne": "Une salle de sport installe des caméras. Que va-t-on lui reprocher ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Reproche fondé"
+        },
+        {
+          "id": "c2",
+          "libelle": "Pratique acceptable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une caméra filme les vestiaires",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Aucun panneau n'informe les clients",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Seule la direction voit les images",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Les images sont gardées deux ans",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une caméra filme la porte d'entrée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 15,
+      "niveau": 4
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les gourdes de Salomé",
+      "contexte": "Salomé invente un filtre pour gourde, choisit le nom Ozéa, écrit un guide illustré. Elle a déposé le nom à l'INPI, mais pas le filtre.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel titre protégerait le filtre ?",
+          "choix": [
+            "Un droit d'auteur",
+            "Un brevet",
+            "Un bail",
+            "Une marque"
+          ],
+          "bonne": 1,
+          "explication": "C'est une invention technique.",
+          "section": 16
+        },
+        {
+          "id": "s2",
+          "question": "Le nom Ozéa est-il protégé ?",
+          "choix": [
+            "Non, un nom ne se protège pas",
+            "Non, il faut attendre 20 ans",
+            "Oui, mais seulement par un brevet",
+            "Oui, la marque est déposée"
+          ],
+          "bonne": 3,
+          "explication": "Le dépôt à l'INPI protège le nom pendant 10 ans renouvelables.",
+          "section": 16
+        },
+        {
+          "id": "s3",
+          "question": "Le guide est-il protégé sans dépôt ?",
+          "choix": [
+            "Oui, par le droit d'auteur",
+            "Non, jamais sans dépôt",
+            "Non, car il parle d'un produit",
+            "Oui, par un brevet"
+          ],
+          "bonne": 0,
+          "explication": "Une œuvre originale est protégée dès sa création.",
+          "section": 16
+        }
+      ],
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La fuite de données",
+      "contexte": "Le site fictif Sportéo stocke 12 000 comptes sans protection. Un pirate copie les noms et les adresses. Sportéo attend deux mois avant d'en parler.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel principe a été violé en premier ?",
+          "choix": [
+            "L'effet relatif",
+            "La subordination",
+            "La liberté d'entreprendre",
+            "La sécurité"
+          ],
+          "bonne": 3,
+          "explication": "Les données n'étaient pas protégées.",
+          "section": 15
+        },
+        {
+          "id": "s2",
+          "question": "Qui Sportéo devait-elle prévenir rapidement ?",
+          "choix": [
+            "La CNIL",
+            "La Bourse",
+            "Les prud'hommes",
+            "L'INPI"
+          ],
+          "bonne": 0,
+          "explication": "Une violation présentant un risque doit être notifiée en principe sous 72 heures.",
+          "section": 15
+        },
+        {
+          "id": "s3",
+          "question": "Quel autre risque court Sportéo ?",
+          "choix": [
+            "Devenir une association",
+            "Perdre son brevet",
+            "Changer de siège social",
+            "Perdre la confiance de ses clients"
+          ],
+          "bonne": 3,
+          "explication": "La réputation compte autant que l'amende.",
+          "section": 15
+        }
+      ],
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La copie de la poussette",
+      "contexte": "L'entreprise fictive Bambo a un brevet de 2018 sur un pliage de poussette, et la marque Bambo. En 2026, la société Ploum vend une poussette au pliage identique, sous le nom Ploum. Bambo a perdu 300 ventes, avec 45 € de marge chacune.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Le brevet est-il encore valable en 2026 ?",
+          "choix": [
+            "Non, il a pris fin en 2023",
+            "Non, il faut le renouveler chaque année civile auprès de la CNIL",
+            "Oui, jusqu'en 2038",
+            "Oui, sans limite"
+          ],
+          "bonne": 2,
+          "explication": "2018 + 20 = 2038, si les redevances annuelles sont payées à l'INPI.",
+          "section": 16
+        },
+        {
+          "id": "s2",
+          "question": "Quel droit Ploum a-t-elle violé ?",
+          "choix": [
+            "Le droit d'auteur",
+            "Le brevet",
+            "La marque",
+            "Le RGPD"
+          ],
+          "bonne": 1,
+          "explication": "Le nom est différent, mais le pliage est copié.",
+          "section": 16
+        },
+        {
+          "id": "s3",
+          "question": "Quelle marge Bambo a-t-elle perdue ?",
+          "choix": [
+            "6 667 €",
+            "1 350 €",
+            "13 500 €",
+            "345 €"
+          ],
+          "bonne": 2,
+          "explication": "300 × 45 = 13 500 €.",
+          "section": 16
+        },
+        {
+          "id": "s4",
+          "question": "Que peut demander Bambo ?",
+          "choix": [
+            "La propriété de Ploum",
+            "Un licenciement",
+            "Un brevet de 40 ans",
+            "L'arrêt des ventes et des dommages-intérêts"
+          ],
+          "bonne": 3,
+          "explication": "L'action en contrefaçon vise l'arrêt et la réparation.",
+          "section": 16
+        }
+      ],
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "k4",
+      "titre": "L'accord des écoles de conduite",
+      "contexte": "Quatre auto-écoles d'une ville se réunissent et décident de ne plus descendre sous 1 500 € le permis. Avant, les prix allaient de 1 150 € à 1 450 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment qualifier cette pratique ?",
+          "choix": [
+            "Une franchise",
+            "Un abus de position dominante",
+            "Un parasitisme",
+            "Une entente sur les prix"
+          ],
+          "bonne": 3,
+          "explication": "Plusieurs concurrents se mettent d'accord.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Qui en souffre d'abord ?",
+          "choix": [
+            "Les élèves conducteurs",
+            "Les banques",
+            "Les constructeurs de voitures",
+            "Les auto-écoles"
+          ],
+          "bonne": 0,
+          "explication": "Ils paient plus cher.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Combien paie en plus l'élève de l'école la moins chère, au minimum ?",
+          "choix": [
+            "350 €",
+            "1 150 €",
+            "300 €",
+            "50 €"
+          ],
+          "bonne": 0,
+          "explication": "1 500 − 1 150 = 350 €.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle autorité peut les sanctionner ?",
+          "choix": [
+            "L'INPI",
+            "L'Autorité de la concurrence",
+            "Le conseil de prud'hommes",
+            "La CNIL"
+          ],
+          "bonne": 1,
+          "explication": "Elle poursuit les pratiques anticoncurrentielles.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : le glacier et la rumeur",
+      "contexte": "Document : le glacier Polo publie dix faux avis : « J'ai été malade chez Givrine. » Une enquête prouve que les avis viennent de son ordinateur. Givrine passe de 9 000 € à 6 200 € de ventes par mois pendant deux mois.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le fait générateur ?",
+          "choix": [
+            "La baisse des ventes",
+            "Le succès de Givrine",
+            "Le dénigrement par de faux avis",
+            "L'enquête"
+          ],
+          "bonne": 2,
+          "explication": "C'est l'acte déloyal de Polo.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Combien de ventes Givrine a-t-elle perdues en tout ?",
+          "choix": [
+            "6 200 €",
+            "2 800 €",
+            "5 600 €",
+            "12 400 €"
+          ],
+          "bonne": 2,
+          "explication": "9 000 − 6 200 = 2 800 € ; 2 800 × 2 = 5 600 €.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Comment établir le lien de causalité ?",
+          "choix": [
+            "Polo vend aussi des glaces",
+            "La baisse commence juste après les faux avis",
+            "Givrine existe depuis dix ans",
+            "Les avis sont écrits en français"
+          ],
+          "bonne": 1,
+          "explication": "On rapproche les dates et on écarte les autres causes.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quel est le fondement de l'action ?",
+          "choix": [
+            "Le RGPD",
+            "La contrefaçon de brevet",
+            "Le droit du travail",
+            "La responsabilité civile pour faute"
+          ],
+          "bonne": 3,
+          "explication": "L'action en concurrence déloyale repose sur l'article 1240.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : l'application de révision",
+      "contexte": "Document : une application demande la position GPS permanente des élèves « pour améliorer l'expérience ». Le bouton « Refuser » est introuvable. Les données sont vendues à un annonceur.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "La finalité annoncée est-elle acceptable ?",
+          "choix": [
+            "Non, elle est trop vague",
+            "Oui, elle est complète",
+            "Non, car elle est écrite en français",
+            "Oui, car l'application est gratuite"
+          ],
+          "bonne": 0,
+          "explication": "Le but doit être précis et compréhensible.",
+          "section": 15
+        },
+        {
+          "id": "s2",
+          "question": "Quel principe la position permanente viole-t-elle ?",
+          "choix": [
+            "La nouveauté",
+            "La distinctivité",
+            "La force obligatoire",
+            "La minimisation"
+          ],
+          "bonne": 3,
+          "explication": "Réviser ne demande pas de suivre une position en continu.",
+          "section": 15
+        },
+        {
+          "id": "s3",
+          "question": "Le consentement est-il valable ?",
+          "choix": [
+            "Non, il faut pouvoir refuser aussi facilement qu'accepter",
+            "Non, car un élève ne peut rien accepter",
+            "Oui, car le bouton existe peut-être",
+            "Oui, car l'élève a installé l'application"
+          ],
+          "bonne": 0,
+          "explication": "Le consentement doit être libre.",
+          "section": 15
+        },
+        {
+          "id": "s4",
+          "question": "Que peut faire un élève ou sa famille ?",
+          "choix": [
+            "Faire grève",
+            "Saisir l'Autorité de la concurrence uniquement",
+            "Déposer un brevet",
+            "Demander l'effacement, puis saisir la CNIL si besoin"
+          ],
+          "bonne": 3,
+          "explication": "On exerce d'abord ses droits auprès de l'entreprise.",
+          "section": 15
+        }
+      ],
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Les deux food trucks",
+      "contexte": "Léonie vend des crêpes dans un camion rose nommé Crêpe Diem. Un mois plus tard, Max gare à côté un camion du même rose, nommé Crêpe Diem Express.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel acte déloyal reconnaît-on ?",
+          "choix": [
+            "L'abus de position dominante",
+            "Le dénigrement",
+            "L'entente",
+            "L'imitation"
+          ],
+          "bonne": 3,
+          "explication": "Même couleur, presque le même nom.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel risque existe pour les clients ?",
+          "choix": [
+            "Perdre leurs données",
+            "Signer un bail",
+            "Confondre les deux camions",
+            "Payer deux fois"
+          ],
+          "bonne": 2,
+          "explication": "La confusion détourne la clientèle.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quelle précaution aurait aidé Léonie ?",
+          "choix": [
+            "Signer un CDI",
+            "Créer une SCOP",
+            "Déposer sa marque à l'INPI",
+            "Prévenir la CNIL"
+          ],
+          "bonne": 2,
+          "explication": "Avec un dépôt, elle pourrait aussi agir en contrefaçon.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k8",
+      "titre": "Le fichier des candidats",
+      "contexte": "Une entreprise reçoit 400 CV. Elle les garde depuis six ans, dans un dossier ouvert à tous les salariés. Une candidate demande ce que l'on sait sur elle : aucune réponse depuis trois mois.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel droit la candidate a-t-elle utilisé ?",
+          "choix": [
+            "Le droit d'auteur",
+            "Le droit de grève",
+            "Le droit de retrait",
+            "Le droit d'accès"
+          ],
+          "bonne": 3,
+          "explication": "Elle veut connaître les données qui la concernent.",
+          "section": 15
+        },
+        {
+          "id": "s2",
+          "question": "Que reproche-t-on au dossier ouvert à tous ?",
+          "choix": [
+            "Un manque de publicité",
+            "Un manque de salariés",
+            "Un manque de sécurité",
+            "Un manque de nouveauté"
+          ],
+          "bonne": 2,
+          "explication": "L'accès doit être limité aux personnes concernées.",
+          "section": 15
+        },
+        {
+          "id": "s3",
+          "question": "Que penser des six ans de conservation ?",
+          "choix": [
+            "La durée est excessive",
+            "La durée est trop courte",
+            "La durée est libre",
+            "La durée doit atteindre dix ans"
+          ],
+          "bonne": 0,
+          "explication": "La CNIL recommande en général deux ans après le dernier contact, sauf accord.",
+          "section": 15
+        }
+      ],
+      "section": 15,
+      "niveau": 3
+    }
+  ]
+}
