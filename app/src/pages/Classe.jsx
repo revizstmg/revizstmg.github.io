@@ -20,7 +20,7 @@ import {
   fetchWall, postWall, answerWall, resolveWall, deleteWall, reactWall,
   createQuiz, fetchQuizzes, approveQuiz, assignQuiz, deleteQuiz, submitQuizResult, fetchQuizResults, validQuestion,
   fetchDuels, createDuel, acceptDuel, deleteDuel, fetchLeague,
-  createTeacherClass, fetchTeacherClasses, renameTeacherClass, fetchClassByCode, banStudent, isBanned,
+  createTeacherClass, fetchTeacherClasses, renameTeacherClass, fetchClassByCode, banStudent, isBanned, fetchBans, unbanStudent,
 } from '../classroom.js'
 import { getSession, upsertProfile } from '../auth.js'
 import ClassCodeForm from '../components/ClassCodeForm.jsx'
@@ -137,7 +137,7 @@ export default function Classe() {
   useEffect(() => {
     if (role === 'prof' || !classCode) return
     let alive = true
-    isBanned(classCode).then((banned) => { if (alive && banned) { setStudentClasses((list) => list.filter((c) => c.code !== classCode)); setClassCode(''); alert(t('removedFromClass')) } }).catch(() => {})
+    isBanned(classCode).then((banned) => { if (alive && banned) { setStudentClasses((list) => list.filter((c) => c.code !== classCode)); setClassCode(''); upsertProfile({ class_code: null }).catch(() => {}); alert(t('removedFromClass')) } }).catch(() => {})
     return () => { alive = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role, classCode])
@@ -220,9 +220,10 @@ export default function Classe() {
   useEffect(() => {
     if (!classCode) return
     let alive = true
-    const poll = () => fetchActiveLive(classCode).then((s) => { if (alive) setLive(s && s.phase !== 'ended' ? s : null) }).catch(() => {})
+    // Onglet masqué ou hors ligne : pas de requête (batterie, données, serveur).
+    const poll = () => (document.hidden || navigator.onLine === false ? Promise.resolve() : fetchActiveLive(classCode)).then((s) => { if (alive) setLive(s && s.phase !== 'ended' ? s : null) }).catch(() => {})
     poll()
-    const iv = setInterval(poll, 4000)
+    const iv = setInterval(poll, 6000)
     return () => { alive = false; clearInterval(iv) }
   }, [classCode])
 
@@ -1180,12 +1181,12 @@ function ProfTab({ sub, setSub, classCode, name, track, meta, reloadMeta, t }) {
 
 const heatColor = (v) => v >= 70 ? '#197456' : v >= 45 ? '#86631a' : v >= 20 ? '#994b1d' : '#a02c2c'
 function daysSinceDay(day) {
-  if (!day) return Infinity
+  if (!day) return 9999 // jamais actif : très ancien (évite Infinity − Infinity = NaN dans les tris)
   return Math.max(0, daysBetween(day, todayKey()))
 }
 function lastActiveLabel(day, t) {
   const d = daysSinceDay(day)
-  if (d === Infinity) return t('neverActive')
+  if (d === 9999) return t('neverActive')
   if (d === 0) return t('todayWord')
   if (d === 1) return t('yesterdayWord')
   return `${t('agoWord')} ${d} j`
@@ -1252,7 +1253,8 @@ function ProfDashboard({ classCode, track, t }) {
   if (q) list = list.filter((m) => String(m.name || '').toLowerCase().includes(q))
 
   const exportCsv = () => {
-    const csv = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`
+    // Un nom commençant par = + - @ deviendrait une formule dans Excel : on le neutralise.
+    const csv = (s) => `"${String(s ?? '').replace(/^([=+\-@\t\r])/, "'$1").replace(/"/g, '""')}"`
     const header = [t('nameCol'), 'XP', t('streakCol'), t('weekCol'), t('lastActiveCol'), t('avgCol') + ' %', ...trackSubjects.map((s) => s.name)]
     const lines = [header.map(csv).join(';')]
     for (const m of [...students].sort(sortFns[sort])) {
@@ -1508,6 +1510,31 @@ function ProfGroups({ classCode, t }) {
   )
 }
 
+// Élèves exclus de la classe : le prof peut en réintégrer un exclu par erreur.
+function ExclusList({ classCode, t }) {
+  const [ids, setIds] = useState([])
+  const [erreur, setErreur] = useState(false)
+  useEffect(() => { let vivant = true; fetchBans(classCode).then((l) => { if (vivant) setIds(l) }).catch(() => {}); return () => { vivant = false } }, [classCode])
+  if (!ids.length) return null
+  const reintegrer = async (id) => {
+    try { await unbanStudent({ classCode, deviceId: id }); setIds((l) => l.filter((x) => x !== id)); setErreur(false) } catch { setErreur(true) }
+  }
+  return (
+    <div className="card p-4">
+      <h3 className="font-display font-semibold">🚫 {t('bannedTitle')}</h3>
+      {erreur && <p role="alert" className="class-alert mt-2">{t("reinstateFailed")}</p>}
+      <ul className="mt-2 space-y-1.5">
+        {ids.map((id, i) => (
+          <li key={id} className="flex items-center justify-between gap-2 text-sm">
+            <span>{t('bannedStudent')} {i + 1}</span>
+            <button type="button" onClick={() => reintegrer(id)} className="btn-ghost !min-h-0 !py-1 text-xs">{t('reinstate')}</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function ProfSettings({ classCode, name, track, meta, reloadMeta, t }) {
   const [bname, setBname] = useState(meta?.blason_name || '')
   const [bemoji, setBemoji] = useState(meta?.blason_emoji || '🏫')
@@ -1553,6 +1580,8 @@ function ProfSettings({ classCode, name, track, meta, reloadMeta, t }) {
         <div className="mt-2 flex flex-wrap gap-1.5">{GROUP_COLORS.map((c) => <button key={c} onClick={() => setBcolor(c)} aria-pressed={bcolor===c} aria-label={c} className={`h-8 w-8 rounded-lg ${bcolor === c ? 'ring-2 ring-offset-2 ring-slate-400 dark:ring-offset-slate-900' : ''}`} style={{ backgroundColor: c }} />)}</div>
         <button onClick={saveBlason} className="btn-primary mt-3 w-full !min-h-0 !py-2 text-sm">{t('save')}</button>
       </details>
+
+      <ExclusList classCode={classCode} t={t} />
 
       {/* Objectif collectif */}
       <div className="card p-4">

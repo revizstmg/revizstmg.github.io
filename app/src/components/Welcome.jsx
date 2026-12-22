@@ -249,11 +249,12 @@ export default function Welcome() {
         const rl = prof?.role || 'eleve'
         if (rl === 'prof') {
           // On recharge les classes générées du prof.
-          let classes = []
+          // Hors ligne : on garde la liste déjà connue au lieu de l'écraser par une liste vide.
+          let classes = null
           try { classes = (await fetchTeacherClasses(uid)).map((c) => ({ code: c.code, label: c.label })) } catch { /* hors ligne */ }
           if (getSession()?.user?.id !== uid) return
-          setTeacherClasses(classes)
-          setClassCode(classes[0]?.code || prof?.class_code || '')
+          if (classes) { setTeacherClasses(classes); setClassCode(classes[0]?.code || prof?.class_code || '') }
+          else if (prof?.class_code) setClassCode(prof.class_code)
         } else {
           const joinCode = prof?.class_code || cc
           if (joinCode) setClassCode(joinCode)
@@ -322,11 +323,11 @@ export default function Welcome() {
     restoreAccount(prof, session)
     const rl = prof?.role || 'eleve'
     if (rl === 'prof') {
-      let classes = []
-      try { classes = (await fetchTeacherClasses(uid)).map((c) => ({ code: c.code, label: c.label })) } catch { /* hors ligne */ }
+      let classes = null
+      try { classes = (await fetchTeacherClasses(uid)).map((c) => ({ code: c.code, label: c.label })) } catch { /* hors ligne : on garde la liste connue */ }
       if (getSession()?.user?.id !== uid) return
-      setTeacherClasses(classes)
-      setClassCode(classes[0]?.code || prof?.class_code || '')
+      if (classes) { setTeacherClasses(classes); setClassCode(classes[0]?.code || prof?.class_code || '') }
+      else if (prof?.class_code) setClassCode(prof.class_code)
     } else if (prof?.class_code) setClassCode(prof.class_code)
     setPhase('hello') // reconnexion (récupération / OAuth existant) → « Bienvenue »
   }
