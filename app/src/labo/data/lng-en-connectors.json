@@ -392,10 +392,10 @@
    "id": "q13",
    "question": "\"Social media has advantages. ___, it has disadvantages.\"",
    "choix": [
-    "In addition",
+    "For example",
     "However",
     "Because",
-    "Moreover"
+    "Therefore"
    ],
    "bonne": 1,
    "indice": "Contraste entre deux idées.",

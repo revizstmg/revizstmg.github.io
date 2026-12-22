@@ -147,7 +147,7 @@
   },
   {
    "id": "q2",
-   "question": "\"If it rains tomorrow, we ___ at home.\"",
+   "question": "\"If it rains tomorrow, ___ at home.\"",
    "choix": [
     "we stayed",
     "we had stayed",
@@ -318,7 +318,7 @@
    "question": "\"By 2035, scientists ___ a cure.\"",
    "choix": [
     "are discovering",
-    "will discover",
+    "have discovered",
     "did discover",
     "will have discovered"
    ],

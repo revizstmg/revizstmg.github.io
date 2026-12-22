@@ -176,7 +176,7 @@
     "can"
    ],
    "bonne": 0,
-   "indice": "Recule can.",
+   "indice": "Pense au passé de can.",
    "explication": "Can devient could.",
    "notion": "Reported speech",
    "section": 0,
@@ -501,7 +501,7 @@
    "id": "v12",
    "texte": "\"Can\" becomes \"could\" in reported speech.",
    "vrai": true,
-   "explication": "Recule can.",
+   "explication": "Can devient could au discours indirect.",
    "section": 0
   },
   {

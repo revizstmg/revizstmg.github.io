@@ -394,7 +394,7 @@
    "choix": [
     "Give me the job now.",
     "See you tomorrow, mate!",
-    "Thank you for your clothes.",
+    "Thank you for the sandwich.",
     "Thank you for your time."
    ],
    "bonne": 3,
@@ -416,7 +416,7 @@
     "production",
     "position",
     "publicity",
-    "a promotion at work"
+    "promotion"
    ],
    "bonne": 3,
    "indice": "Moving up in the company.",
