@@ -59,14 +59,15 @@ function HostLauncher({ classCode, name, t, onCreated }) {
   const [quizzes, setQuizzes] = useState(null)
   const [status, setStatus] = useState('loading')
   const [busy, setBusy] = useState(false)
+  const [erreur, setErreur] = useState(false)
   const load = useCallback(async () => {
     setStatus('loading')
     try { const q = await fetchQuizzes(classCode); setQuizzes(q.filter((x) => x.status !== 'proposed' && x.questions?.length)); setStatus('ok') } catch { setStatus('error') }
   }, [classCode])
   useEffect(() => { load() }, [load])
   const launch = async (qz) => {
-    setBusy(true)
-    try { const s = await createLive({ classCode, title: qz.title, questions: qz.questions, hostName: name }); onCreated(s) } catch { setBusy(false) }
+    setBusy(true); setErreur(false)
+    try { const s = await createLive({ classCode, title: qz.title, questions: qz.questions, hostName: name }); if (!s?.id) throw new Error('direct_non_cree'); onCreated(s) } catch { setBusy(false); setErreur(true) }
   }
   return (
     <div className="space-y-3">
@@ -75,6 +76,7 @@ function HostLauncher({ classCode, name, t, onCreated }) {
         <h2 className="font-display text-xl font-semibold">{t('liveMode')}</h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('liveHostIntro')}</p>
       </div>
+      {erreur && <p role="alert" className="class-alert">{t('liveActionFailed')}</p>}
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('pickQuizForLive')}</p>
       {status === 'loading' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">…</div>}
       {status === 'error' && <div className="card p-6 text-center"><p className="text-sm text-slate-500 dark:text-slate-400">{t('rankOffline')}</p><button onClick={load} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button></div>}
@@ -95,6 +97,7 @@ function HostView({ session: initial, t, onExit }) {
   const [session, setSession] = useState(initial)
   const [players, setPlayers] = useState([])
   const [busy, setBusy] = useState(false)
+  const [erreur, setErreur] = useState(false)
   const id = initial.id
   const refresh = useCallback(async () => {
     try { const [s, p] = await Promise.all([fetchLive(id), fetchPlayers(id)]); if (s) setSession(s); setPlayers(p) } catch { /* */ }
@@ -105,17 +108,21 @@ function HostView({ session: initial, t, onExit }) {
   const idx = session.current_index || 0
   const q = qs[idx]
   const answeredCount = players.filter((p) => p.answers && p.answers[idx] !== undefined).length
-  const set = async (patch) => { setBusy(true); setSession((s) => ({ ...s, ...patch })); try { await updateLive(id, patch) } catch { /* */ } finally { setBusy(false) } }
+  // Le changement n'est affiché qu'une fois enregistré : sinon le professeur avance seul, les élèves restent à la question d'avant.
+  const set = async (patch) => { setBusy(true); setErreur(false); try { await updateLive(id, patch); setSession((s) => ({ ...s, ...patch })) } catch { setErreur(true) } finally { setBusy(false) } }
   const start = () => set({ phase: 'question', current_index: 0, q_started_at: new Date().toISOString() })
   const reveal = () => set({ phase: 'reveal' })
   const next = () => idx + 1 < qs.length ? set({ phase: 'question', current_index: idx + 1, q_started_at: new Date().toISOString() }) : set({ phase: 'ended' })
-  const close = async () => { try { await endLive(id) } catch { /* */ } onExit() }
+  const close = async () => { setErreur(false); try { await endLive(id) } catch { setErreur(true); return } onExit() }
 
   const Header = (
-    <div className="flex items-center justify-between gap-2">
-      <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ backgroundColor: '#e21b3c' }}>🔴 {t('liveMode')}</span>
-      <button onClick={close} className="text-xs font-semibold text-rose-600 hover:underline">{t('endLive')}</button>
-    </div>
+    <>
+      <div className="flex items-center justify-between gap-2">
+        <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ backgroundColor: '#e21b3c' }}>🔴 {t('liveMode')}</span>
+        <button onClick={close} className="text-xs font-semibold text-rose-600 hover:underline">{t('endLive')}</button>
+      </div>
+      {erreur && <p role="alert" className="class-alert">{t('liveActionFailed')}</p>}
+    </>
   )
 
   if (session.phase === 'lobby') {
@@ -346,7 +353,7 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
         </div>
         {answered ? (
           <div className="card p-6 text-center">
-            <div className="text-3xl">{answered.correct ? '✅' : '⌛'}</div>
+            <div className="text-3xl">📨</div>
             <p className="mt-2 font-semibold">{t(answered.saved ? 'answerRecorded' : sending ? 'liveSending' : 'livePending')}</p>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('waitOthers')}</p>
           </div>

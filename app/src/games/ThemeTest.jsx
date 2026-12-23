@@ -4,7 +4,7 @@
 // - des CAS PRATIQUES à analyser (dérivés des exemples travaillés du cours ;
 //   en mathématiques, des calculs du thème avec de nouveaux nombres à chaque test).
 // Les parties rédigées se corrigent en auto-évaluation (corrigé révélé).
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { buildThemeTest, gensCalculDuTheme, ALL_CHAPTERS } from '../data/index.js'
 import { makeCalcMix } from '../calc.js'
 import { useStore, starsFromScore } from '../store.jsx'
@@ -12,11 +12,18 @@ import { Stars, Confetti, Rich } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
 import Qcm from './Qcm.jsx'
 
+// Un rechargement ne fait plus perdre le test en cours : même tirage, partie déjà faite conservée (cet onglet seulement).
+const cleReprise = (id) => `stmg_test_theme_v1:${id}`
+const lireReprise = (id) => { try { const v = JSON.parse(sessionStorage.getItem(cleReprise(id))); return v?.test && v.step ? v : null } catch { return null } }
+const ecrireReprise = (id, v) => { try { if (v) sessionStorage.setItem(cleReprise(id), JSON.stringify(v)); else sessionStorage.removeItem(cleReprise(id)) } catch { /* stockage indisponible */ } }
+
 export default function ThemeTest({ theme, color, onExit }) {
   const { recordResult, noterReponses } = useStore()
   const t = useT()
   const [tirage, setTirage] = useState(0) // « Refaire le test » : nouveau tirage
+  const [reprise] = useState(() => lireReprise(theme.id))
   const test = useMemo(() => {
+    if (reprise && tirage === 0) return reprise.test
     const base = buildThemeTest(theme.id)
     const gens = gensCalculDuTheme(ALL_CHAPTERS[theme.id] || theme)
     if (!gens.length) return base
@@ -39,8 +46,8 @@ export default function ThemeTest({ theme, color, onExit }) {
     [test],
   )
 
-  const [step, setStep] = useState('intro') // intro | qcm | written | result
-  const [qcmScore, setQcmScore] = useState({ correct: 0, total: 0 })
+  const [step, setStep] = useState(reprise?.step || 'intro') // intro | qcm | written | result
+  const [qcmScore, setQcmScore] = useState(reprise?.qcmScore || { correct: 0, total: 0 })
   const [writtenOk, setWrittenOk] = useState(0)
   const [result, setResult] = useState(null)
 
@@ -48,6 +55,9 @@ export default function ThemeTest({ theme, color, onExit }) {
   const hasWritten = written.length > 0
 
   const qcmGame = useMemo(() => ({ type: 'qcm', title: 'Test — QCM', questions: test.qcm }), [test])
+
+  // Le QCM se mélange à chaque montage : il repart du début s'il est interrompu, la partie rédigée garde son avancée.
+  useEffect(() => { ecrireReprise(theme.id, step === 'written' ? { test, step, qcmScore } : null) }, [step, test, qcmScore, theme.id])
 
   const finish = (qc, wOk) => {
     const total = qc.total + written.length

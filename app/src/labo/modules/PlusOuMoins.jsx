@@ -59,7 +59,7 @@ function Formule({ formule, total, reussies, onReussie, suivante, recommencer })
       <div className="card p-4">
         <p className="font-semibold">{formule.resultat} = …</p>
         <ElementsFormule formule={formule} elements={elements} choix={choix} setChoix={setChoix} verifie={verifie} />
-        {!verifie && <button type="button" className="btn-primary mt-4 w-full" data-verifier onClick={verifier}>Vérifier</button>}
+        {!verifie && <button type="button" className="btn-primary mt-4 w-full" data-verifier disabled={!Object.values(choix).some(Boolean)} onClick={verifier}>Vérifier</button>}
       </div>
 
       {verifie && (

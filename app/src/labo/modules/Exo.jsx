@@ -6,6 +6,7 @@ import { fmtNombre, lireNombre, melanger } from '../saisie.js'
 import { ordreDesChoix } from '../tirage.js'
 import { SEUIL_EXO, corrigerSaisie, estNumerique } from '../exercices.js'
 import { BarreAction, Question, Retour, Touche } from './commun.jsx'
+import { BoutonMoins } from '../../games/common.jsx'
 import { CarteVF } from './VraiFaux.jsx'
 import { Exercice } from './Classer.jsx'
 import { ElementsFormule, corrigeFormule } from './PlusOuMoins.jsx'
@@ -105,7 +106,7 @@ function Saisie({ item, xp, onFini, onSuite, libelleSuite }) {
     if (!valeur.trim()) { setMessage('Écris ta réponse avant de vérifier.'); return }
     const n = chiffre ? lireNombre(valeur, { entier: Number.isInteger(item.reponse) }) : null
     if (chiffre && n === null) { setMessage('Écris seulement un nombre, par exemple 1 250 ou 12,5.'); return }
-    const s = corrigerSaisie(item, valeur, n)
+    const s = corrigerSaisie(item, valeur, n, { langue: /^(p1-)?lng-/.test(labo?.id || '') })
     setMessage(''); setStatut(s); xp(s !== 'faux', indice ? 0.5 : 1); onFini(s !== 'faux')
   }
   const attendu = chiffre ? `${fmtNombre(item.reponse, Number.isInteger(item.reponse) ? 0 : (String(item.reponse).split('.')[1] || '').length)}${item.unite ? ` ${item.unite}` : ''}` : item.accepte[0]
@@ -115,6 +116,7 @@ function Saisie({ item, xp, onFini, onSuite, libelleSuite }) {
       <div className="card p-4 space-y-3">
         <label htmlFor={id} className="block font-semibold leading-snug whitespace-pre-line" data-saisie-question><Txt>{item.question}</Txt></label>
         <div className={`labo-saisie ${statut ? (statut === 'faux' ? 'labo-faux' : 'labo-juste') : ''}`}>
+          {chiffre && <BoutonMoins val={valeur} setVal={setValeur} disabled={!!statut} />}
           <input id={id} data-saisie value={valeur} onChange={(e) => setValeur(e.target.value)} readOnly={!!statut} inputMode={chiffre ? 'decimal' : 'text'} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-describedby={`${id}-msg`} />
           {chiffre && item.unite && <span>{item.unite}</span>}
         </div>

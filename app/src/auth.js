@@ -199,7 +199,11 @@ function oauthRedirectTarget() {
   // On revient sur la même page, sans hash de routage (HashRouter reprend après).
   return window.location.origin + window.location.pathname
 }
+const CLE_RETOUR = 'stmg_oauth_demande'
+const retourAttendu = () => { try { return Date.now() - Number(localStorage.getItem(CLE_RETOUR) || 0) < 15 * 60000 } catch { return true } }
+const oublierRetour = () => { try { localStorage.removeItem(CLE_RETOUR) } catch { /* stockage indisponible */ } }
 export function signInWithOAuth(provider) {
+  try { localStorage.setItem(CLE_RETOUR, String(Date.now())) } catch { /* stockage indisponible */ }
   const params = new URLSearchParams({ provider, redirect_to: oauthRedirectTarget() })
   // Google : forcer le SÉLECTEUR de compte (« Choisissez un compte ») pour que
   // l'utilisateur choisisse directement parmi ses comptes déjà connectés, sans
@@ -248,6 +252,10 @@ export async function consumeOAuthRedirect() {
   try {
     const user = await getUser(access_token)
     if (getSession()?.token !== previous) throw new Error('La session a changé. Reconnecte-toi.')
+    // Un lien piégé ne doit pas remplacer en silence le compte ouvert par un autre : seul un retour demandé ici le peut.
+    const ouvert = getSession()?.user?.id
+    if (ouvert && ouvert !== user.id && !retourAttendu()) throw new Error('Tu es déjà connecté à un autre compte. Déconnecte-toi d’abord.')
+    oublierRetour()
     saveSession({ access_token, refresh_token: params.get('refresh_token'), expires_in: params.get('expires_in'), user })
     return { ok: true, user }
   } catch (error) { return { error: error.message || 'La connexion a échoué. Réessaie de te connecter.' } }

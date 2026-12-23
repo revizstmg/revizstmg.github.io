@@ -41,7 +41,7 @@ test('Première : uniquement les formules accessibles et anciens liens redirigé
  for(const path of ['express','formules']){
   await page.goto(`./#/${path}`)
   await expect(page).toHaveURL(/atelier-formules/)
-  await page.getByLabel('Programme affiché').selectOption('track')
+  await page.locator('[data-filtres] summary').click();await page.getByLabel('Programme affiché').selectOption('track')
   await expect(page.getByRole('checkbox',{name:/Montant de la TVA/})).toHaveCount(0)
   await expect(page.getByRole('checkbox',{name:/Probabilité conditionnelle/})).toBeVisible()
   await expect(page.getByRole('checkbox',{name:/Loi binomiale B/})).toHaveCount(0)
@@ -54,7 +54,7 @@ test('catalogue étendu : filtrer, sélectionner et reprendre une séance longue
  const errors=await preparer(page,etatEleve({track:{level:'premiere-stmg'}}))
  await page.goto('./#/atelier-formules')
  await expect(page.getByLabel('Programme affiché')).toHaveValue('track')
- await page.getByLabel('Programme affiché').selectOption('all')
+ await page.locator('[data-filtres] summary').click();await page.getByLabel('Programme affiché').selectOption('all')
  await expect(page.getByRole('checkbox')).toHaveCount(161)
  await page.getByRole('combobox',{name:/^Matière/}).selectOption('Gestion & Finance')
  await page.getByLabel('Domaine de calcul').selectOption('Rentabilité et ratios')

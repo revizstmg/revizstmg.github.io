@@ -5,7 +5,8 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import { ProgressBar } from '../components/ui.jsx'
 import { fmtDuration } from '../components/StatsCharts.jsx'
 import { useT, useLang, usePublicText } from '../i18n.js'
-import { daysUntil } from '../data/srs.js'
+import { daysUntil, dayKey, todayKey, daysBetween } from '../data/srs.js'
+import { isoWeekKey } from '../leaderboard.js'
 import { PARENT_READY, fetchChildByCode, getLinkedChild, setLinkedChild, normParentCode } from '../parent.js'
 
 // Temps relatif localisé (« il y a 5 min ») sans clé i18n dédiée.
@@ -23,6 +24,19 @@ function relativeTime(iso, lang) {
 }
 
 const pluriel = (n, un, plusieurs) => `${n} ${n > 1 ? plusieurs : un}`
+
+// L'appareil de l'enfant envoie ses chiffres quand il travaille : une série rompue ou une semaine passée
+// restaient donc affichées telles quelles au parent.
+export function aJour(row) {
+  if (!row?.last_active) return row
+  const vu = new Date(row.last_active)
+  if (isNaN(vu)) return row
+  return {
+    ...row,
+    streak: daysBetween(dayKey(vu), todayKey()) <= 1 ? row.streak : 0,
+    courses_week: isoWeekKey(vu) === isoWeekKey() ? row.courses_week : 0,
+  }
+}
 
 // Synthèse automatique pour le parent : lecture de l'engagement + points forts
 // et points à renforcer, dérivés des données de l'enfant.
@@ -72,7 +86,7 @@ export default function Parent() {
     try {
       const row = await fetchChildByCode(c)
       if (id !== generation.current) return
-      setChild(row || null)
+      setChild(aJour(row) || null)
       if (!row) setError(t('parentNotFound'))
     } catch { if (id === generation.current) setError(t('parentOffline')) }
     finally { if (id === generation.current) setLoading(false) }
@@ -91,7 +105,7 @@ export default function Parent() {
     try {
       const row = await fetchChildByCode(c)
       if (id !== generation.current) return
-      if (row) { setLinkedChild(c); setLinked(c); setChild(row); setCode('') }
+      if (row) { setLinkedChild(c); setLinked(c); setChild(aJour(row)); setCode('') }
       else setError(t('parentNotFound'))
     } catch { if (id === generation.current) setError(t('parentOffline')) }
     finally { if (id === generation.current) setLoading(false) }

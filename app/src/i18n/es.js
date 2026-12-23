@@ -320,6 +320,7 @@ export default {
   notifDenied: 'Notificaciones bloqueadas — permítelas en los ajustes del navegador.', notifSent: 'Notificación enviada ✓', notifUnsupported: 'Las notificaciones no están disponibles en este dispositivo.',
   reminderLimit: 'Con una cuenta, el recordatorio llega incluso con el teléfono bloqueado, solo si aún no has repasado ese día. En iPhone, instala antes la app en la pantalla de inicio (iOS 16.4 o posterior).',
   dropoutAlert: 'Alumnos que se descuelgan', dropoutHint: 'Contáctalos primero.', noWorkWeek: 'Inactivo esta semana',
+  bulkTooMany: 'Treinta preguntas como máximo: {n} de más no se han añadido.', liveActionFailed: 'La acción no se ha guardado. Compruebe la conexión e inténtelo de nuevo.', duelTaken: 'Otro alumno aceptó este duelo antes que tú. Tu puntuación no se ha contado.', duelTie: 'Empate', deletePostConfirm: '¿Eliminar este mensaje?',
   bulkImport: 'Importación rápida (pega varias preguntas)', bulkAdd: 'Añadir las preguntas', bulkNone: 'Ninguna pregunta detectada — revisa el formato.',
   bulkHelp: '1 bloque = 1 pregunta (línea vacía entre bloques).\nLínea 1: la pregunta · líneas siguientes: las opciones (pon * antes de la correcta) · línea «= …»: explicación.',
   bulkPlaceholder: '¿Cuál es la capital de Francia?\n* París\nLyon\nMarsella\n= París es la capital.',

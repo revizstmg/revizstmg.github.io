@@ -16,6 +16,7 @@ import { ALL_TABS, resolveTabs } from '../navTabs.js'
 import { badgeById } from '../badges.js'
 import { Confetti, Icon } from './ui.jsx'
 import Welcome from './Welcome.jsx'
+import { updateMemberships } from '../classroom.js'
 import Dictionary from './Dictionary.jsx'
 // Le personnaliseur ne s'ouvre qu'à la demande : chargé à ce moment-là.
 const Customizer = lazy(() => import('./Customizer.jsx'))
@@ -149,7 +150,7 @@ export default function Layout({ children }) {
             </button>
           )}
           <Link to={parentSeul ? '/parent' : '/accueil'} className={'mr-auto flex items-center gap-2 font-display text-2xl font-semibold tracking-tight'+(sessionMotion?' session-intro':'')}>
-            <span aria-hidden style={{ color: 'var(--c-accent)' }}><Icon.Diamond size={15} /></span>
+            <span aria-hidden className="max-[400px]:hidden" style={{ color: 'var(--c-accent)' }}><Icon.Diamond size={15} /></span>
             <span>
               Réviz<span style={{ color: 'var(--c-accent-texte)' }}>STMG</span>
             </span>
@@ -316,7 +317,7 @@ export default function Layout({ children }) {
       </header>
 
       <BandeauEssai />
-      <EtatSauvegarde /><QuizOutboxStatus />
+      <SuiviClasses /><EtatSauvegarde /><QuizOutboxStatus />
       <TranslationStatus />
       <main id="contenu-principal" tabIndex={-1} className="site-main mx-auto max-w-4xl px-4 pb-16 pt-4 outline-none">
         <div key={pathname} className="page-enter">{children}</div>
@@ -337,7 +338,7 @@ export default function Layout({ children }) {
               <Link to="/offres" className="hover:underline">Les offres</Link>
               <Link to="/exemple-bilan" className="hover:underline">Exemple de bilan</Link>
               <Link to="/faq" className="hover:text-[color:var(--c-accent)] hover:underline">{t('faq')}</Link>
-              <button onClick={() => window.dispatchEvent(new CustomEvent('stmg-open-a11y'))} className="hover:text-[color:var(--c-accent)] hover:underline">♿ {t('accessibility')}</button>
+              <button onClick={() => window.dispatchEvent(new CustomEvent('stmg-open-a11y'))} className="min-h-11 hover:text-[color:var(--c-accent)] hover:underline">♿ {t('accessibility')}</button>
               <a href="mailto:revizstmg@gmail.com" className="hover:text-[color:var(--c-accent)] hover:underline">{t('contactUs')} · revizstmg@gmail.com</a>
             </nav>
             <p className="text-xs text-slate-400">{t('createdBy')} <span className="font-semibold text-slate-500 dark:text-slate-300">Gabriel MERLIN</span></p>
@@ -610,12 +611,37 @@ function BottomNav() {
   )
 }
 
+// Le professeur voit l'activité de l'élève même s'il n'ouvre jamais la page « Classe » : l'instantané part
+// quelques secondes après un changement, vers toutes ses classes.
+function SuiviClasses() {
+  const { state, derived } = useStore()
+  const compte = state.account?.role !== 'prof' && state.classCode ? state.account?.id : null
+  const instantane = compte ? JSON.stringify([state.xp, state.streak?.count, derived.weeklyCourses, derived.bySubject]) : ''
+  useEffect(() => {
+    if (!compte) return undefined
+    const envoi = setTimeout(() => {
+      if (navigator.onLine === false) return
+      const [xp, streak, coursesWeek, subjects] = JSON.parse(instantane)
+      updateMemberships({ accountId: compte, xp, streak, coursesWeek, subjects }).catch(() => { /* renvoyé au prochain changement */ })
+    }, 8000)
+    return () => clearTimeout(envoi)
+  }, [compte, instantane])
+  return null
+}
+
 // Récompense de connexion : au premier lancement de la journée, on valide le
 // jour d'affilée et on offre l'XP (célébration + gros bonus aux paliers).
 function DailyRewardModal() {
   const { state, dailyReward, checkIn, clearDailyReward } = useStore()
   const t = useT()
-  useEffect(() => { if (state.track) checkIn() }, [state.track, checkIn])
+  // Application laissée ouverte la nuit : le jour se valide au retour, avec les gels de série, sans attendre un rechargement.
+  useEffect(() => {
+    if (!state.track) return undefined
+    checkIn()
+    const retour = () => { if (!document.hidden) checkIn() }
+    document.addEventListener('visibilitychange', retour)
+    return () => document.removeEventListener('visibilitychange', retour)
+  }, [state.track, checkIn])
   // La récompense est créditée dans tous les cas ; sa fenêtre ne s'ouvre que si
   // aucune autre ne s'est ouverte pendant la visite.
   const montree = useFenetreAutomatique('recompense', !!dailyReward)

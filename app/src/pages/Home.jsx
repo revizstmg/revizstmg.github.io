@@ -71,7 +71,7 @@ export default function Home() {
             <h2 className="font-display">{last ? t('resumeTitle') : t('startTitle')}</h2>
             <p>{last ? <CourseText text={recent ? position.chapterTitle || last.short || last.name : last.short || last.name} /> : (state.xp > 0 || state.dailyChallenge?.last) ? <span lang="fr" data-no-translate>Bien joué, tes premiers XP sont là. Choisis une matière et ouvre ta première leçon.</span> : t('startSub')}</p>
           </div>
-          <Link to={last ? resumeUrl : '/cours'} className="home-main-action">{last ? t('resume') : t('startCourseBtn')} <span aria-hidden>→</span></Link>
+          <Link to={last ? resumeUrl : '/cours'} className="home-main-action">{last ? t('resume') : t('startCourseBtn')} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span></Link>
         </div>
       </section>
 
@@ -79,31 +79,31 @@ export default function Home() {
         <Link to="/cours" className="home-destination">
           <span className="home-destination-icon" aria-hidden>📚</span>
           <div><h2>{t('coursTab')}</h2><p>Voir tous les cours</p></div>
-          <span className="home-destination-arrow" aria-hidden>→</span>
+          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
         </Link>
         <Link to="/defi" className="home-destination">
           <span className="home-destination-icon" aria-hidden>🔥</span>
           <div><h2>{t('dailyChallenge')}</h2><p>Quelques questions rapides, une série à garder.</p></div>
-          <span className="home-destination-arrow" aria-hidden>→</span>
+          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
         </Link>
         <Link to={state.track.level === 'premiere-stmg' ? '/subject/p1-langues' : '/subject/langues'} className="home-destination">
           <span className="home-destination-icon" aria-hidden>🗣️</span>
           <div><h2>Réviser une langue</h2><p>Dix modes ludiques, sans cours à lire.</p></div>
-          <span className="home-destination-arrow" aria-hidden>→</span>
+          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
         </Link>
         <Link to="/revision" className="home-destination">
           <span className="home-destination-icon" aria-hidden>🧠</span>
           <div><h2>{t('training')}<PastillePremium to="/revision" /></h2><p>{t('trainingDesc')}</p></div>
-          <span className="home-destination-arrow" aria-hidden>→</span>
+          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
         </Link>
         <Link to="/classe" className="home-destination">
           <span className="home-destination-icon" aria-hidden>🏫</span>
           <div><h2>{t('myClass')}</h2><p>Retrouve ta classe et ses activités.</p></div>
-          <span className="home-destination-arrow" aria-hidden>→</span>
+          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
         </Link>
       </section>
 
-      {state.account?.role !== 'prof' && <Link to="/labo" className="home-labo-lien"><span aria-hidden>🧪</span><span><strong>{t('laboTab')}<PastillePremium to="/labo" /></strong> <small>{tr('Exercices à part, chapitre par chapitre.')}</small></span><span aria-hidden>→</span></Link>}
+      {state.account?.role !== 'prof' && <Link to="/labo" className="home-labo-lien"><span aria-hidden>🧪</span><span><strong>{t('laboTab')}<PastillePremium to="/labo" /></strong> <small>{tr('Exercices à part, chapitre par chapitre.')}</small></span><span aria-hidden className="rtl:-scale-x-100">→</span></Link>}
 
       <section className="home-progress-card" aria-labelledby="home-progress-title">
         <div className="home-progress-heading"><div><p className="home-eyebrow">Tes efforts prennent forme</p><h2 id="home-progress-title">Chaque séance compte.</h2></div><Link to="/moi">Mes progrès <span aria-hidden>→</span></Link></div>

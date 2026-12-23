@@ -34,6 +34,19 @@ const TAUGHT = [
 function shouldWelcome(state){
  try{const key='revizstmg-welcome:'+ (state.account?.id||'trial');return !sessionStorage.getItem(key)}catch{return true}
 }
+// Cadre de l'accueil : au clavier, on arrive directement dedans ; la page cachée derrière est inerte.
+function FenetreAccueil({ children, ...props }) {
+  const racine = useRef(null)
+  useEffect(() => {
+    const el = racine.current
+    const voisins = [...(el?.parentElement?.children || [])].filter((v) => v !== el && !v.inert && !v.classList.contains('mobile-cookie-notice'))
+    voisins.forEach((v) => { v.inert = true })
+    if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true })
+    return () => voisins.forEach((v) => { v.inert = false })
+  }, [])
+  return <div ref={racine} tabIndex={-1} className="welcome-root no-print outline-none" role="dialog" aria-modal="true" {...props}>{children}</div>
+}
+
 export default function Welcome() {
   const { state, applyOnboarding, setAccount, setClassCode, setPhoto, setTeacherClasses, restoreAccount } = useStore()
   const t = useT()
@@ -381,7 +394,7 @@ export default function Welcome() {
   // ----- Étape « Que veux-tu travailler ? » -----
   if (phase === 'plan') {
     return (
-      <div className="welcome-root no-print" role="dialog" aria-label={t('planTitle')}>
+      <FenetreAccueil aria-label={t('planTitle')}>
         <div className="welcome-card is-plan">
           <p className="welcome-brand">RévizSTMG</p>
           <h1 className="welcome-h">{t('planTitle')}</h1>
@@ -409,12 +422,12 @@ export default function Welcome() {
           <button type="button" className="welcome-cta" onClick={() => commit(true)}>{t('enter')}</button>
           <button type="button" className="welcome-skip" onClick={() => commit(false)}>{t('skipStep')}</button>
         </div>
-      </div>
+      </FenetreAccueil>
     )
   }
 
   // ----- Inscription / connexion -----
-  const seg = (active) => `welcome-pill ${active ? 'is-active' : ''}`
+  const seg = (active) => `min-h-11 welcome-pill ${active ? 'is-active' : ''}`
 
   // Boutons « Continuer avec … » (uniquement les fournisseurs activés).
   const oauthButtons = (!isParent && (providers.google || providers.apple)) ? (
@@ -452,6 +465,12 @@ export default function Welcome() {
   const step1Ok = emailOk && passOk
   const step2Ok = prenomOk && nomOk
   const step3Ok = consent && (isProf ? (!!chosenLevel?.available && taught.length > 0 && nClasses >= 1) : (!!chosenLevel?.available && specialtyOk))
+  // Dit ce qui bloque encore, dans l'ordre de l'écran.
+  const manqueInscription = !chosenLevel?.available ? 'Choisis ton niveau pour créer ton compte.'
+    : !isProf && !specialtyOk ? 'Choisis ta spécialité pour créer ton compte.'
+      : isProf && !taught.length ? 'Choisissez au moins une matière enseignée.'
+        : isProf && !(nClasses >= 1) ? 'Indiquez votre nombre de classes.'
+          : 'Accepte les conditions pour créer ton compte.'
   const goLogin = () => { setAuthMode('login'); setOauthNew(false); setSignupStep(1); setErr(''); setInfo(''); setRecoverStep(null) }
   const goCreate = () => { setAuthMode('create'); setSignupStep(1); setErr(''); setInfo(''); setRecoverStep(null); debutInscription.current = Date.now() }
   // Un enseignant arrive directement sur l'inscription « Professeur » (classes, suivi des élèves), sans chercher le choix à l'étape 1.
@@ -466,7 +485,7 @@ export default function Welcome() {
   )
 
   return (
-    <div className="welcome-root no-print" role="dialog" aria-label={authMode === 'login' ? t('loginTab') : t('letsMeet')}>
+    <FenetreAccueil aria-label={authMode === 'login' ? t('loginTab') : t('letsMeet')}>
       <div className="welcome-card">
         <p className="welcome-brand">RévizSTMG</p>
         <p className="mb-4 text-center text-sm"><a href="/cours/" className="underline">Lire les cours sans inscription</a></p>
@@ -638,7 +657,7 @@ export default function Welcome() {
                     <input id="w-cc" className="welcome-input" value={classCodeInput} onChange={(e) => setClassCodeInput(e.target.value)} placeholder="ex : stmg-a3k9p" maxLength={24} />
                   </>
                 )}
-                <span className="welcome-label" id="w-source">{t('heardTitle')} <span className="font-normal opacity-70">({t('optional')})</span></span>
+                <span className="welcome-label" id="w-source">{t('heardTitle')} <span className="font-normal">({t('optional')})</span></span>
                 <div className="flex flex-wrap gap-2" role="group" aria-labelledby="w-source" data-source-inscription>
                   {SOURCES.map(([id, ico]) => (
                     <button key={id} type="button" aria-pressed={source === id} onClick={() => setSource((v) => (v === id ? '' : id))} className={seg(source === id)}>{ico} {t('heard_' + id)}</button>
@@ -662,7 +681,7 @@ export default function Welcome() {
                 </div>
                 {err && <p role="alert" className="mt-3 text-sm font-semibold text-rose-600">{err}</p>}
                 {info && <p className="mt-3 text-sm font-semibold text-emerald-700">{info}</p>}
-                {!step3Ok && !busy && <p className="welcome-aide mt-3" role="status">Choisis ton niveau et accepte les conditions pour créer ton compte.</p>}
+                {!step3Ok && !busy && <p className="welcome-aide mt-3" role="status">{manqueInscription}</p>}
                 <div className="mt-3 flex gap-2">
                   <button type="button" className={backBtn} disabled={busy} onClick={() => setSignupStep(2)}>{t('back')}</button>
                   <button type="button" className="welcome-cta !mt-0 flex-1" disabled={!step3Ok || busy} onClick={() => submitForm()}>{busy ? t('pleaseWait') : oauthNew ? t('finishSignup') : t('createMyAccount')}</button>
@@ -674,6 +693,6 @@ export default function Welcome() {
           </>
         )}
       </div>
-    </div>
+    </FenetreAccueil>
   )
 }

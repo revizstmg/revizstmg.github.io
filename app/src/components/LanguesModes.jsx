@@ -343,7 +343,9 @@ export default function LanguesModes({ langue, nomLangue, defiTexte = '' }) {
   // « Jouer maintenant » : un mode au hasard parmi ceux qui sont prêts (hors classement et défi à envoyer, qui ne sont pas un jeu immédiat).
   const jouables = MODES.filter((m) => m.id !== 'classement' && m.id !== 'pote' && dispo(m))
   const jouerMaintenant = () => { if (jouables.length) setMode(jouables[Math.floor(Math.random() * jouables.length)].id) }
-  const titreModes = !sc.pret || !manuel ? `Des modes pour ${nomLangue}.` : nbPrets === MODES.length ? `Dix modes pour ${nomLangue}.` : `${nbPrets} modes prêts pour ${nomLangue}, les autres arrivent.`
+  // « pour l’anglais », « pour le français »… : les langues étudiées commencent toutes par une voyelle, sauf exception.
+  const laLangue = /^[aeiouéè]/i.test(nomLangue) ? `l’${nomLangue.toLowerCase()}` : `le ${nomLangue.toLowerCase()}`
+  const titreModes = !sc.pret || !manuel ? `Des modes pour ${laLangue}.` : nbPrets === MODES.length ? `Dix modes pour ${laLangue}.` : `${nbPrets} modes prêts pour ${laLangue}, les autres arrivent.`
   const rendu = () => {
     if (!actif) return null
     if (actif.source === 'manuel' && !manuel) return erreur ? <p lang="fr" data-no-translate role="alert">Le manuel de {nomLangue} n’a pas pu se charger. <button type="button" className="underline" onClick={recharger}>Réessayer</button></p> : <p lang="fr" data-no-translate aria-busy="true">Chargement…</p>

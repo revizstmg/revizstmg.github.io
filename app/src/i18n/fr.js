@@ -303,6 +303,7 @@ export default {
   notifDenied: 'Notifications refusées — autorise-les dans les réglages de ton navigateur.', notifSent: 'Notification envoyée ✓', notifUnsupported: 'Notifications non disponibles sur cet appareil.',
   reminderLimit: 'Avec un compte, le rappel arrive même téléphone fermé, seulement si tu n’as pas encore révisé ce jour-là. Sur iPhone, installe d’abord l’app sur l’écran d’accueil (iOS 16.4 ou plus).',
   dropoutAlert: 'Élèves en décrochage', dropoutHint: 'À relancer en priorité.', noWorkWeek: 'Inactif cette semaine',
+  bulkTooMany: 'Trente questions au maximum : {n} en trop n’ont pas été ajoutées.', liveActionFailed: 'L’action n’a pas été enregistrée. Vérifiez la connexion et réessayez.', duelTaken: 'Un camarade a relevé ce duel avant toi. Ton score n’a pas été compté.', duelTie: 'Égalité', deletePostConfirm: 'Supprimer ce message ?',
   bulkImport: 'Import rapide (coller plusieurs questions)', bulkAdd: 'Ajouter les questions', bulkNone: 'Aucune question détectée — vérifie le format.',
   bulkHelp: '1 bloc = 1 question (ligne vide entre les blocs).\nLigne 1 : la question · lignes suivantes : les choix (mets * devant la bonne) · ligne « = … » : explication.',
   bulkPlaceholder: 'Quelle est la capitale de la France ?\n* Paris\nLyon\nMarseille\n= Paris est la capitale.',

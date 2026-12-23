@@ -77,9 +77,12 @@ const aplatir = (t) => String(t ?? '').normalize('NFC').toLowerCase().replace(/[
 const sansAccent = (t) => aplatir(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 export const estNumerique = (item) => typeof item?.reponse === 'number'
 // 'juste', 'accent' (juste à un accent près), 'faux'. `nombre` : la saisie déjà lue (lireNombre) pour une réponse chiffrée.
-export function corrigerSaisie(item, saisie, nombre) {
+// `langue` : en langues, l'article fait partie de la réponse ; ailleurs « le bilan » vaut « bilan ».
+export function corrigerSaisie(item, saisie, nombre, { langue = false } = {}) {
   if (estNumerique(item)) return Number.isFinite(nombre) && Math.abs(nombre - item.reponse) <= (item.tolerance ?? 0.01) + 1e-9 ? 'juste' : 'faux'
   const s = aplatir(saisie)
   if ((item.accepte || []).some((a) => aplatir(a) === s)) return 'juste'
-  return (item.accepte || []).some((a) => sansAccent(a) === sansAccent(s)) ? 'accent' : 'faux'
+  const sansArticle = (t) => aplatir(t).replace(/^(l'|d'|le |la |les |un |une |des |du |de la |de l')/, '')
+  if (!langue && sansArticle(s) && (item.accepte || []).some((a) => sansArticle(a) === sansArticle(s))) return 'juste'
+  return (item.accepte || []).some((a) => sansAccent(a) === sansAccent(s) || (!langue && sansAccent(sansArticle(a)) === sansAccent(sansArticle(s)))) ? 'accent' : 'faux'
 }

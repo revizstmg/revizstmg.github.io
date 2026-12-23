@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
 import { ordreDesChoix, ordreValide, tirer } from '../tirage.js'
-import { Astuce, ChoixNombre, Question, Suite } from './commun.jsx'
+import { AVEC_CLAVIER, Astuce, ChoixNombre, Question, Suite } from './commun.jsx'
 
 const XP_SANS_INDICE = 10
 const XP_AVEC_INDICE = 5
@@ -39,7 +39,7 @@ export default function Qcm() {
   return (
     <section className="card p-4 space-y-4" aria-labelledby="qcm-titre" data-no-translate lang="fr" data-qcm-debut>
       <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
-      <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>
+      {AVEC_CLAVIER && <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
       {r && (
         <div className="space-y-2">
           <button type="button" className="btn-primary w-full" data-reprendre onClick={() => setPartie({ phase: 'jeu', p: r })}>Reprendre à la question {r.i + 1}/{r.questions.length}</button>
@@ -106,7 +106,7 @@ function Partie({ liste, depart, rejouer }) {
 
   return (
     <>
-    {p.i === 0 && p.reponse === null && <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
+    {p.i === 0 && p.reponse === null && AVEC_CLAVIER && <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
     <Question
       key={`${p.i}-${q.id}`}
       q={q}

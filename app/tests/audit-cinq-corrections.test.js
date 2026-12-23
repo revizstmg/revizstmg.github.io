@@ -13,7 +13,7 @@ const silencieux=status=>new Response(new ReadableStream({start(c){c.enqueue(new
 test('OAuth : nettoyage immédiat, erreur bornée et nouvelle tentative possible',async()=>{
  vi.stubGlobal('fetch',vi.fn(()=>new Promise(()=>{})));const pending=consumeOAuthRedirect();expect(history.replaceState).toHaveBeenCalledWith(null,'','/')
  await vi.advanceTimersByTimeAsync(15001);expect(await pending).toMatchObject({error:expect.stringContaining('Le serveur ne répond pas')});expect(getSession()).toEqual(session)
- vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify({id:'oauth-user'}))));expect(await consumeOAuthRedirect()).toMatchObject({ok:true,user:{id:'oauth-user'}})
+ localStorage.setItem('stmg_oauth_demande',String(Date.now()));vi.stubGlobal('fetch',vi.fn(async()=>new Response(JSON.stringify({id:'oauth-user'}))));expect(await consumeOAuthRedirect()).toMatchObject({ok:true,user:{id:'oauth-user'}})
 })
 test('OAuth : une réponse tardive ne remplace pas le nouveau compte',async()=>{
  let resolve;vi.stubGlobal('fetch',vi.fn(()=>new Promise(r=>{resolve=r})));const p=consumeOAuthRedirect();await vi.advanceTimersByTimeAsync(0)

@@ -1,4 +1,5 @@
 import './ModeScroll.css'
+import { todayKey } from '../data/srs.js'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
@@ -21,6 +22,19 @@ const XP_BONNE_REPONSE = 3
 const XP_PAR_TYPE = { qcm: 3, trou: 3, tri: 3, mot: 4, ordre: 5, paires: 5, calcul: 5 }
 const melange = (a) => { const t = [...a]; for (let i = t.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]] } return t }
 const vibrer = (ok) => { try { navigator.vibrate?.(ok ? 12 : [30, 40, 30]) } catch { /* pas de vibreur */ } }
+
+// XP d'une carte : une fois par jour et par compte, même en recommençant le chapitre ou en rechargeant la page.
+const CLE_XP = 'stmg_scroll_xp_v1'
+function premiereFois(compte, carte) {
+  try {
+    const jour = todayKey()
+    const v = JSON.parse(localStorage.getItem(CLE_XP) || 'null')
+    const cartes = v?.jour === jour && v.compte === compte && Array.isArray(v.cartes) ? v.cartes : []
+    if (cartes.includes(carte)) return false
+    localStorage.setItem(CLE_XP, JSON.stringify({ jour, compte, cartes: [...cartes, carte] }))
+  } catch { /* stockage indisponible : la carte compte pour cette visite */ }
+  return true
+}
 
 // Choix du thème à parcourir.
 export default function ModeScroll() {
@@ -343,7 +357,7 @@ export function FluxScroll() {
     if (faits.current.has(i)) return
     faits.current.add(i)
     vibrer(ok)
-    if (ok) addXp(XP_PAR_TYPE[type] || XP_BONNE_REPONSE)
+    if (ok && premiereFois(state.account?.id || 'essai', `${tid}/${cidx}/${i}`)) addXp(XP_PAR_TYPE[type] || XP_BONNE_REPONSE)
     setJeu((j) => { const serie = ok ? j.serie + 1 : 0; return { bonnes: j.bonnes + (ok ? 1 : 0), essais: j.essais + 1, serie, meilleure: Math.max(j.meilleure, serie) } })
     // Passage automatique à la carte suivante, sauf si l'élève a déjà fait défiler lui-même entre-temps.
     if (ok) setTimeout(() => { const l = liste.current; if (l && Math.round(l.scrollTop / (l.clientHeight || 1)) === i) l.scrollBy({ top: l.clientHeight, behavior: 'smooth' }) }, 1300)

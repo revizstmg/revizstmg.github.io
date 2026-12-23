@@ -256,14 +256,18 @@ test('fin de partie : la prochaine étape est proposée, jamais de cul-de-sac', 
 
 test('première visite : une astuce courte, fermable, qui ne revient pas', async ({ page }) => {
   const erreurs = await preparer(page)
+  // Au téléphone, pas d'astuce sur les touches du clavier.
   await aller(page, `${LABO_TEST}/qcm`)
-  const astuce = page.locator('[data-labo-astuce="qcm"]')
+  await expect(page.locator('[data-choix]').first()).toBeVisible()
+  await expect(page.locator('[data-labo-astuce="qcm"]')).toHaveCount(0)
+  await onglet(page, 'classer')
+  const astuce = page.locator('[data-labo-astuce="classer"]')
   await expect(astuce).toBeVisible()
   expect((await astuce.innerText()).length).toBeLessThan(90)
   await astuce.getByRole('button', { name: 'Compris' }).click()
   await expect(astuce).toHaveCount(0)
   await page.reload(); await attendreAccueil(page)
-  await expect(page.locator('[data-labo-astuce="qcm"]')).toHaveCount(0)
+  await expect(page.locator('[data-labo-astuce="classer"]')).toHaveCount(0)
   await onglet(page, 'flashcards')
   await expect(page.locator('[data-labo-astuce="flashcards"]')).toBeVisible() // chaque module a la sienne
   expect(erreurs).toEqual([])
@@ -360,7 +364,7 @@ for (const theme of ['light', 'dark']) {
     }
     await aller(page)
     await verifier('parcours')
-    await onglet(page, 'qcm'); await expect(page.locator('[data-labo-astuce="qcm"]')).toBeVisible(); await verifier('qcm (astuce)')
+    await onglet(page, 'qcm'); await expect(page.locator('[data-choix]').first()).toBeVisible(); await verifier('qcm')
     await page.locator('[data-choix="mauvaise"]').first().click(); await verifier('qcm répondu')
     await page.locator('[data-suite]').click()
     await onglet(page, 'qcm'); await verifier('qcm reprise')

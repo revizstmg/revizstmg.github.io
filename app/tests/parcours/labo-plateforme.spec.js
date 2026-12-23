@@ -241,7 +241,7 @@ test.describe('Labo riche de test : modules génériques', () => {
     await expect(page.locator('[data-ligne="tva"] [data-message]')).toContainText('Tu as recopié le prix HT.')
     await page.locator('[data-ligne="tva"] [data-indice]').click()
     await expect(page.locator('[data-ligne="tva"] [data-indice-texte]')).toContainText(`${ht} × 20 % = ${tva} €`)
-    await saisir('tva', tva + 1) // ±1 €
+    await saisir('tva', tva >= 100 ? tva + 1 : tva) // ±1 € à partir de 100 €
     await expect(page.locator('[data-ligne="tva"] [data-message]')).toContainText('Juste')
     await saisir('ttc', ht + tva)
     await expect(page.locator('[data-ligne="ttc"] [data-message]')).toContainText('Juste')
