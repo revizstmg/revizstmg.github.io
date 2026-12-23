@@ -1,0 +1,2081 @@
+{
+  "id": "eco-croissance",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Croissance économique",
+      "verso": "Augmentation durable de la production, mesurée par la variation du PIB en volume.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "PIB",
+      "verso": "Somme des valeurs ajoutées, plus les impôts sur les produits, moins les subventions sur les produits.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "PIB en volume",
+      "verso": "PIB corrigé de l'effet des prix.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "IDH",
+      "verso": "Indice entre 0 et 1 qui combine santé, éducation et niveau de vie.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Développement durable",
+      "verso": "Répondre aux besoins du présent sans compromettre ceux des générations futures (Brundtland, 1987).",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Trois piliers",
+      "verso": "Économique, social et environnemental.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Soutenabilité faible",
+      "verso": "Le capital naturel détruit peut être compensé par d'autres capitaux.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Soutenabilité forte",
+      "verso": "Certaines ressources naturelles sont irremplaçables.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Croissance extensive",
+      "verso": "Produire plus en utilisant plus de travail et de capital.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Croissance intensive",
+      "verso": "Produire plus grâce à des gains de productivité.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Indice de Gini",
+      "verso": "Mesure les inégalités : 0 = égalité parfaite, 1 = inégalité maximale.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Principe pollueur-payeur",
+      "verso": "Celui qui pollue paie le coût de sa pollution.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f13",
+      "recto": "Découplage",
+      "verso": "Le PIB augmente plus vite que la pression sur l'environnement, qui peut même baisser.",
+      "section": 9,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Que mesure la croissance économique ?",
+      "choix": [
+        "L'augmentation de la production",
+        "Le bonheur des habitants",
+        "La hausse de la population",
+        "La baisse des prix"
+      ],
+      "bonne": 0,
+      "indice": "On l'observe avec le PIB.",
+      "explication": "C'est la hausse durable de la production, mesurée par le PIB en volume.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Quelles sont les trois dimensions de l'IDH ?",
+      "choix": [
+        "Eau, air, sol",
+        "Santé, éducation, niveau de vie",
+        "Emploi, prix, dette",
+        "Travail, capital, terre"
+      ],
+      "bonne": 1,
+      "indice": "Vivre longtemps, apprendre, avoir un revenu.",
+      "explication": "L'IDH combine l'espérance de vie, la scolarisation et le revenu.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Quels sont les trois piliers du développement durable ?",
+      "choix": [
+        "Passé, présent, futur",
+        "Local, national, mondial",
+        "Politique, militaire, sportif",
+        "Économique, social, environnemental"
+      ],
+      "bonne": 3,
+      "indice": "Richesse, humains, nature.",
+      "explication": "Un projet durable concilie ces trois piliers.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Quel rapport a popularisé la définition du développement durable en 1987 ?",
+      "choix": [
+        "Le rapport Beveridge",
+        "Le rapport Brundtland",
+        "Le rapport Keynes",
+        "Le rapport Schumpeter"
+      ],
+      "bonne": 1,
+      "indice": "Il porte le nom d'une femme politique norvégienne.",
+      "explication": "Gro Harlem Brundtland a présidé la commission de l'ONU à l'origine du rapport.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Que veut dire un indice de Gini égal à 0 ?",
+      "choix": [
+        "Tout le monde a le même revenu",
+        "Une personne possède tout",
+        "Le pays est en récession",
+        "Le pays n'a aucun revenu"
+      ],
+      "bonne": 0,
+      "indice": "Zéro écart.",
+      "explication": "0 correspond à l'égalité parfaite.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Quel instrument fait payer celui qui pollue ?",
+      "choix": [
+        "Le droit de vote",
+        "La taxe carbone",
+        "Le salaire minimum",
+        "La publicité"
+      ],
+      "bonne": 1,
+      "indice": "C'est un prélèvement.",
+      "explication": "La taxe donne un prix à la pollution : c'est le principe pollueur-payeur.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Qu'est-ce qu'une externalité négative ?",
+      "choix": [
+        "Un coût subi par d'autres sans compensation",
+        "Une perte de l'entreprise elle-même",
+        "Une baisse des exportations",
+        "Un impôt payé en retard"
+      ],
+      "bonne": 0,
+      "indice": "Pense à la pollution d'une rivière.",
+      "explication": "Le coût est supporté par d'autres et le prix n'en tient pas compte.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Comment calcule-t-on le PIB par habitant ?",
+      "choix": [
+        "PIB ÷ population",
+        "PIB − population",
+        "PIB × population",
+        "Population ÷ PIB"
+      ],
+      "bonne": 0,
+      "indice": "On partage le PIB entre les habitants.",
+      "explication": "On divise le PIB par le nombre d'habitants.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Quel économiste parle de « destruction créatrice » ?",
+      "choix": [
+        "Adam Smith",
+        "Joseph Schumpeter",
+        "David Ricardo",
+        "John Maynard Keynes"
+      ],
+      "bonne": 1,
+      "indice": "Il étudie l'innovation.",
+      "explication": "Pour Schumpeter, l'innovation remplace d'anciennes activités par de nouvelles.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Quels sont les deux facteurs de production classiques ?",
+      "choix": [
+        "Les prix et les impôts",
+        "L'offre et la demande",
+        "Le PIB et l'IDH",
+        "Le travail et le capital"
+      ],
+      "bonne": 3,
+      "indice": "Des personnes et des machines.",
+      "explication": "On produit en combinant du travail et du capital.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quelle activité n'est pas comptée dans le PIB ?",
+      "choix": [
+        "Enseigner dans un lycée public",
+        "Préparer le repas de sa famille",
+        "Réparer une voiture au garage",
+        "Vendre un repas au restaurant"
+      ],
+      "bonne": 1,
+      "indice": "Cherche le travail domestique non payé.",
+      "explication": "Le travail domestique non rémunéré n'est pas compté. Les services publics, eux, le sont.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Que cherche la transition écologique ?",
+      "choix": [
+        "Augmenter la consommation de pétrole",
+        "Réduire la pression sur l'environnement",
+        "Privatiser les écoles",
+        "Supprimer toute production"
+      ],
+      "bonne": 1,
+      "indice": "Pense aux émissions et aux ressources.",
+      "explication": "Elle transforme la production et la consommation pour limiter les dégâts sur la nature.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Pourquoi mesure-t-on la croissance avec le PIB en volume ?",
+      "choix": [
+        "Pour compter le travail bénévole",
+        "Pour mesurer les inégalités",
+        "Pour retirer l'effet de la hausse des prix",
+        "Pour obtenir un chiffre plus élevé chaque année"
+      ],
+      "bonne": 2,
+      "indice": "Si seuls les prix montent, produit-on plus ?",
+      "explication": "Le PIB en valeur peut monter à cause des prix, sans production supplémentaire.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Le PIB passe de 400 à 412 milliards d'euros en volume. Quel est le taux de croissance ?",
+      "choix": [
+        "1,03 %",
+        "97 %",
+        "3 %",
+        "12 %"
+      ],
+      "bonne": 2,
+      "indice": "Écart ÷ valeur de départ × 100.",
+      "explication": "(412 − 400) ÷ 400 × 100 = 3 %.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Le PIB augmente de 2 % et la population de 4 %. Que devient le PIB par habitant ?",
+      "choix": [
+        "Il augmente",
+        "Il double",
+        "Il baisse",
+        "Il reste stable"
+      ],
+      "bonne": 2,
+      "indice": "Il faut partager entre plus de personnes.",
+      "explication": "La population augmente plus vite que la production, donc la part de chacun baisse.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Après une inondation, les travaux de réparation augmentent le PIB. Que montre cet exemple ?",
+      "choix": [
+        "Le PIB ne compte pas les travaux",
+        "L'IDH mesure les réparations",
+        "Le PIB peut monter sans que le bien-être progresse",
+        "Les catastrophes enrichissent toujours les habitants"
+      ],
+      "bonne": 2,
+      "indice": "Les habitants vivent-ils mieux qu'avant ?",
+      "explication": "Le PIB compte la production, même lorsqu'elle répare un dégât.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Deux pays ont le même PIB par habitant, mais un IDH différent. Quelle explication est possible ?",
+      "choix": [
+        "L'un utilise une autre langue",
+        "L'un investit davantage dans la santé et l'éducation",
+        "L'un a une population plus grande",
+        "L'un exporte davantage de pétrole et de gaz vers ses voisins"
+      ],
+      "bonne": 1,
+      "indice": "Pense aux dimensions de l'IDH.",
+      "explication": "À revenu égal, l'écart vient de l'espérance de vie ou de la scolarisation.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Comment fonctionne un marché de quotas d'émission ?",
+      "choix": [
+        "Les ménages votent chaque année le prix du carbone",
+        "L'État paie toute la pollution",
+        "Un plafond est fixé, puis les droits s'échangent",
+        "Chaque usine pollue sans limite"
+      ],
+      "bonne": 2,
+      "indice": "Un total maximum, puis des échanges.",
+      "explication": "Les entreprises qui réduisent beaucoup peuvent vendre leurs droits aux autres.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Une loi interdit un produit toxique. Quel instrument est utilisé ?",
+      "choix": [
+        "Le marché de quotas",
+        "La taxe",
+        "La réglementation",
+        "La subvention"
+      ],
+      "bonne": 2,
+      "indice": "On interdit, on ne fait pas payer.",
+      "explication": "Une interdiction ou une norme relève de la réglementation.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Une usine double ses machines et ses salariés, et sa production double. De quel type de croissance s'agit-il ?",
+      "choix": [
+        "Intensive",
+        "Durable",
+        "Extensive",
+        "Négative"
+      ],
+      "bonne": 2,
+      "indice": "Elle utilise plus de facteurs.",
+      "explication": "La production augmente car les quantités de facteurs augmentent.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Avec les mêmes salariés et les mêmes machines, une usine produit 10 % de plus. Que constate-t-on ?",
+      "choix": [
+        "Une baisse du PIB",
+        "Une externalité négative",
+        "Un gain de productivité",
+        "Une hausse des facteurs"
+      ],
+      "bonne": 2,
+      "indice": "On fait plus avec autant.",
+      "explication": "C'est une croissance intensive, fondée sur les gains de productivité.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Le rapport interdécile D9/D1 vaut 3,4. Que peut-on dire ?",
+      "choix": [
+        "3,4 % de la population est pauvre",
+        "Les 10 % les plus aisés possèdent ensemble 3,4 % de tous les revenus du pays, avant impôts",
+        "Le plancher des 10 % les plus aisés vaut 3,4 fois le plafond des 10 % les plus modestes",
+        "Le revenu moyen a augmenté de 3,4 %"
+      ],
+      "bonne": 2,
+      "indice": "C'est un rapport entre deux seuils.",
+      "explication": "D9 et D1 sont des seuils. On divise le premier par le second.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Un débat oppose « croissance verte » et « décroissance ». Que défend la croissance verte ?",
+      "choix": [
+        "Supprimer les normes environnementales pour produire plus",
+        "Arrêter toute innovation",
+        "Réduire volontairement la production",
+        "Produire plus en réduisant la pression sur la nature"
+      ],
+      "bonne": 3,
+      "indice": "Elle croit au découplage.",
+      "explication": "Elle compte sur l'innovation et les énergies propres pour séparer croissance et pollution.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Pourquoi le marché seul corrige-t-il mal la pollution ?",
+      "choix": [
+        "Les entreprises ne fixent jamais elles-mêmes leurs prix",
+        "Les clients refusent d'acheter",
+        "Le prix ne contient pas son coût pour la société",
+        "La pollution est toujours interdite"
+      ],
+      "bonne": 2,
+      "indice": "Qui paie le coût caché ?",
+      "explication": "Ni le vendeur ni l'acheteur ne paie le dégât : l'État peut intervenir.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Le PIB en volume progresse de 4 %, mais l'empreinte écologique et les inégalités augmentent. Quel jugement est le plus juste ?",
+      "choix": [
+        "Le pays se développe durablement, car le PIB augmente",
+        "La croissance est forte, mais elle n'est pas soutenable",
+        "Le pays est en récession, car les inégalités montent",
+        "La croissance est nulle, car la pollution progresse"
+      ],
+      "bonne": 1,
+      "indice": "Distingue quantité et qualité.",
+      "explication": "Le pilier économique progresse, pas les deux autres.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q26",
+      "question": "Une usine ferme pour protéger une rivière, sans aide pour les salariés. Quel pilier est négligé ?",
+      "choix": [
+        "Le pilier social",
+        "Aucun, car la nature est protégée",
+        "Le pilier environnemental",
+        "Le pilier international"
+      ],
+      "bonne": 0,
+      "indice": "Que deviennent les salariés ?",
+      "explication": "Le pilier environnemental est respecté, mais des emplois disparaissent sans accompagnement.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Une entreprise détruit une forêt ancienne et finance un laboratoire pour compenser. Quelle vision l'accepte ?",
+      "choix": [
+        "La soutenabilité forte",
+        "Le protectionnisme",
+        "La soutenabilité faible",
+        "La décroissance"
+      ],
+      "bonne": 2,
+      "indice": "On remplace un capital par un autre.",
+      "explication": "La soutenabilité faible admet qu'un capital technique remplace un capital naturel.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "L'indice de Gini passe de 0,29 à 0,32. Quelle lecture est correcte ?",
+      "choix": [
+        "Le revenu moyen augmente de 3 %",
+        "La pauvreté a disparu",
+        "Les inégalités augmentent",
+        "Les inégalités diminuent"
+      ],
+      "bonne": 2,
+      "indice": "Vers quelle valeur se dirige-t-on ?",
+      "explication": "L'indice s'éloigne de 0, donc de l'égalité.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Pourquoi une croissance uniquement extensive finit-elle par ralentir ?",
+      "choix": [
+        "Les prix deviennent nuls",
+        "Les machines remplacent toujours les clients",
+        "Les facteurs disponibles ne sont pas illimités",
+        "L'innovation est interdite"
+      ],
+      "bonne": 2,
+      "indice": "Peut-on ajouter sans fin des travailleurs ?",
+      "explication": "Sans gains de productivité, la production dépend de facteurs qui s'épuisent ou coûtent plus cher.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Pourquoi un quota échangeable peut-il réduire la pollution à moindre coût ?",
+      "choix": [
+        "Toutes les entreprises font exactement le même effort",
+        "L'État rembourse chaque tonne émise",
+        "Les entreprises peuvent dépasser le plafond librement",
+        "L'effort se fait là où il est le moins cher"
+      ],
+      "bonne": 3,
+      "indice": "Qui a intérêt à réduire le plus ?",
+      "explication": "Une entreprise qui réduit facilement vend ses droits à celle pour qui c'est coûteux.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Pourquoi croiser plusieurs indicateurs ?",
+      "choix": [
+        "Cela donne toujours exactement la même conclusion",
+        "Chacun ne montre qu'une partie de la réalité",
+        "Cela évite de citer une source",
+        "Un seul indicateur est toujours faux"
+      ],
+      "bonne": 1,
+      "indice": "Que cache le PIB ?",
+      "explication": "PIB, IDH, Gini et empreinte écologique répondent à des questions différentes.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Le PIB en valeur augmente de 5 % alors que les prix montent de 5 %. Que dire de la production ?",
+      "choix": [
+        "Elle a doublé",
+        "Elle a augmenté de 10 %",
+        "Elle est à peu près stable",
+        "Elle a augmenté de 5 %"
+      ],
+      "bonne": 2,
+      "indice": "Retire l'effet des prix.",
+      "explication": "La hausse vient des prix : le volume produit n'a presque pas changé.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Le PIB augmente de 3 % et les émissions de 1 %. De quoi s'agit-il ?",
+      "choix": [
+        "D'un découplage relatif",
+        "D'une récession",
+        "D'une décroissance",
+        "D'un découplage absolu"
+      ],
+      "bonne": 0,
+      "indice": "Les émissions augmentent encore.",
+      "explication": "La pollution progresse moins vite que le PIB. Le découplage serait absolu si elle baissait.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Document fictif : « Pays A : PIB par habitant 30 000 €, espérance de vie 74 ans. Pays B : 24 000 €, espérance de vie 82 ans. » Quelle conclusion est solide ?",
+      "choix": [
+        "Le pays B a un IDH plus faible, car son revenu est plus bas",
+        "Le pays le plus riche par habitant n'a pas la meilleure santé",
+        "La richesse fait toujours baisser l'espérance de vie",
+        "Le pays A est plus développé, car son revenu est plus élevé"
+      ],
+      "bonne": 1,
+      "indice": "Compare les deux critères séparément.",
+      "explication": "Le document ne donne pas l'éducation : on ne peut pas conclure sur l'IDH.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q35",
+      "question": "Quelle problématique convient à une réponse sur croissance et environnement ?",
+      "choix": [
+        "La croissance peut-elle être compatible avec la protection de l'environnement ?",
+        "Quelle est la date du rapport Brundtland, et quelle personne en a dirigé la rédaction ?",
+        "Pourquoi faut-il arrêter de produire dès maintenant ?",
+        "Quels sont tous les pays qui publient leur PIB ?"
+      ],
+      "bonne": 0,
+      "indice": "Elle doit ouvrir un débat.",
+      "explication": "Une bonne problématique permet des arguments dans les deux sens.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Une taxe carbone touche surtout les ménages modestes des zones rurales. Quelle proposition concilie les piliers ?",
+      "choix": [
+        "Remplacer la taxe par une prime pour ceux qui consomment le plus d'essence",
+        "Garder la taxe et aider ces ménages à changer de véhicule ou de chauffage",
+        "Supprimer toute politique climatique et augmenter la taxe sur les revenus modestes",
+        "Garder la taxe sans rien changer, car le pilier social n'est pas concerné"
+      ],
+      "bonne": 1,
+      "indice": "Cherche l'environnement et le social à la fois.",
+      "explication": "La recette de la taxe peut financer l'aide : l'incitation reste, l'effort devient plus juste.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Les 10 % les plus modestes ont gagné 1 %, les 10 % les plus aisés 6 %. Le PIB a augmenté de 3 %. » Que peut-on affirmer ?",
+      "choix": [
+        "La croissance a profité inégalement aux ménages",
+        "Les plus modestes se sont appauvris en euros courants",
+        "Les inégalités ont diminué grâce à la croissance",
+        "La croissance a profité de la même façon à tous"
+      ],
+      "bonne": 0,
+      "indice": "Compare 1 % et 6 %.",
+      "explication": "Tous progressent, mais l'écart entre les deux groupes se creuse.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Quel paragraphe explique le mieux le rôle de l'innovation ?",
+      "choix": [
+        "Elle améliore la productivité, crée des activités nouvelles et en fait disparaître d'autres",
+        "Elle n'agit pas sur la croissance, qui dépend uniquement de la population",
+        "Elle crée toujours des emplois et n'en supprime jamais, quel que soit le secteur ou le pays étudié",
+        "Elle augmente seulement le nombre d'heures travaillées dans les anciennes usines"
+      ],
+      "bonne": 0,
+      "indice": "Pense à la destruction créatrice.",
+      "explication": "Schumpeter montre les deux faces : création et destruction.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle phrase relie correctement externalité et intervention de l'État ?",
+      "choix": [
+        "L'usine paie déjà le dégât : une taxe sert seulement à remplir le budget",
+        "L'usine crée des emplois : la pollution devient donc une externalité positive",
+        "L'usine ne paie pas le dégât : une taxe peut intégrer ce coût dans son prix",
+        "L'usine vend moins cher : le marché a donc corrigé la pollution tout seul"
+      ],
+      "bonne": 2,
+      "indice": "On dit « internaliser » l'externalité.",
+      "explication": "La taxe fait entrer le coût social dans le calcul de l'entreprise.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Quel plan traite le mieux « La croissance suffit-elle au développement ? »",
+      "choix": [
+        "Elle est mauvaise pour l'emploi, puis elle est aussi mauvaise pour les revenus des ménages",
+        "Elle se calcule avec le PIB, puis elle s'exprime toujours en pourcentage",
+        "Elle y contribue par les revenus, mais ne garantit ni l'égalité ni la soutenabilité",
+        "Elle existe dans tous les pays, puis elle existe depuis longtemps"
+      ],
+      "bonne": 2,
+      "indice": "Un apport, puis des limites.",
+      "explication": "Le plan répond à la question et nuance.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Un taux de croissance est positif. Que fait la production ?",
+      "choix": [
+        "Elle augmente",
+        "Elle diminue",
+        "Elle reste identique",
+        "Elle disparaît"
+      ],
+      "bonne": 0,
+      "indice": "Regarde le signe du taux.",
+      "explication": "Un taux positif indique une hausse de la production.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q42",
+      "question": "Quel exemple va dans le sens de la sobriété ?",
+      "choix": [
+        "Chauffer une pièce vide",
+        "Changer de téléphone tous les six mois",
+        "Garder son téléphone plus longtemps",
+        "Prendre l'avion pour 100 km"
+      ],
+      "bonne": 2,
+      "indice": "Consommer moins de ressources.",
+      "explication": "La sobriété consiste à réduire les consommations inutiles.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q43",
+      "question": "Un projet rapporte de l'argent et protège la nature, mais paie des salaires indignes. Est-il durable ?",
+      "choix": [
+        "Non, car il est rentable",
+        "Non, le pilier social manque",
+        "Oui, car il est rentable",
+        "Oui, deux piliers suffisent"
+      ],
+      "bonne": 1,
+      "indice": "Compte les piliers respectés.",
+      "explication": "Un projet durable respecte les trois piliers à la fois.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q44",
+      "question": "Que veut dire « internaliser » un coût environnemental ?",
+      "choix": [
+        "Le cacher aux clients",
+        "Le faire payer par celui qui le cause",
+        "Le supprimer des comptes publics",
+        "Le faire payer à un autre pays"
+      ],
+      "bonne": 1,
+      "indice": "Le coût entre dans le calcul de l'entreprise.",
+      "explication": "Une taxe ou un quota donne un prix au dégât causé.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Un parent arrête de travailler pour garder ses enfants, auparavant gardés par une salariée. Quel effet sur le PIB ?",
+      "choix": [
+        "Il baisse, alors que le service rendu existe encore",
+        "Il augmente, car les enfants sont toujours gardés",
+        "Il double, car deux personnes sont concernées",
+        "Il ne change pas, car le service est le même"
+      ],
+      "bonne": 0,
+      "indice": "Quel travail est payé ?",
+      "explication": "La garde payée comptait dans le PIB. La garde par le parent n'est pas comptée.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "Le PIB par habitant d'un pays est de 40 000 €. Pourquoi un habitant ne gagne-t-il pas forcément 40 000 € ?",
+      "choix": [
+        "C'est un minimum, garanti par la loi",
+        "C'est une moyenne, qui ne montre pas la répartition",
+        "C'est un maximum, que personne ne peut dépasser",
+        "C'est un montant avant l'effet des prix seulement"
+      ],
+      "bonne": 1,
+      "indice": "Une moyenne cache des écarts.",
+      "explication": "Le PIB par habitant divise la production, sans dire qui la reçoit.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q47",
+      "question": "Une classe débat : « Faut-il renoncer à la croissance pour sauver le climat ? » Quelle réponse est la mieux argumentée ?",
+      "choix": [
+        "La question n'a pas de sens, car le climat n'a aucun lien avec l'activité économique",
+        "Oui, car toute hausse du PIB augmente les émissions dans la même proportion",
+        "Non, car le progrès technique réglera seul le problème sans aucune politique publique",
+        "Le découplage reste possible, mais il doit être assez rapide et passer aussi par la sobriété"
+      ],
+      "bonne": 3,
+      "indice": "Cherche la réponse qui donne une condition.",
+      "explication": "Elle reconnaît un moyen, puis fixe ses limites.",
+      "section": 9,
+      "niveau": 4
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La croissance se mesure avec le PIB en volume.",
+      "vrai": true,
+      "explication": "On retire ainsi l'effet des prix.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "L'IDH varie entre 0 et 100.",
+      "vrai": false,
+      "explication": "Il varie entre 0 et 1.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Plus l'indice de Gini est proche de 1, plus les inégalités sont fortes.",
+      "vrai": true,
+      "explication": "1 correspond à l'inégalité maximale.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Le développement durable ne concerne que l'environnement.",
+      "vrai": false,
+      "explication": "Il a aussi un pilier économique et un pilier social.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Une aide à la rénovation des logements est une subvention.",
+      "vrai": true,
+      "explication": "L'État encourage un comportement utile en donnant de l'argent.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le PIB mesure le bonheur des habitants.",
+      "vrai": false,
+      "explication": "Il mesure la production.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "L'éducation peut soutenir la croissance à long terme.",
+      "vrai": true,
+      "explication": "Elle augmente le capital humain et facilite l'innovation.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v8",
+      "texte": "Les services des hôpitaux publics sont comptés dans le PIB.",
+      "vrai": true,
+      "explication": "La production non marchande des administrations fait partie du PIB.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Un PIB total élevé veut toujours dire un niveau de vie élevé.",
+      "vrai": false,
+      "explication": "Il faut le rapporter au nombre d'habitants.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "La courbe de Lorenz représente la répartition des revenus.",
+      "vrai": true,
+      "explication": "Plus elle s'éloigne de la diagonale, plus les inégalités sont fortes.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "La soutenabilité forte accepte de remplacer toute ressource naturelle par des machines.",
+      "vrai": false,
+      "explication": "Pour elle, certaines ressources sont irremplaçables.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Si la croissance passe de 3 % à 1 %, la production baisse.",
+      "vrai": false,
+      "explication": "Elle augmente encore, mais moins vite.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v13",
+      "texte": "Les émissions peuvent baisser alors que le PIB augmente.",
+      "vrai": true,
+      "explication": "C'est un découplage absolu.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v14",
+      "texte": "Le PIB peut augmenter tandis que le PIB par habitant diminue.",
+      "vrai": true,
+      "explication": "Il suffit que la population augmente plus vite.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "L'IDH est la simple addition du revenu, de l'âge et des années d'école.",
+      "vrai": false,
+      "explication": "Chaque dimension est transformée en indice, puis les trois sont combinés.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Une taxe carbone élevée réduit toujours la pollution, même si aucun produit de remplacement n'existe.",
+      "vrai": false,
+      "explication": "Sans solution de remplacement, beaucoup continuent à consommer et paient plus.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v17",
+      "texte": "Un indice de Gini stable peut cacher une hausse du revenu de tous les ménages.",
+      "vrai": true,
+      "explication": "Gini mesure la répartition, pas le niveau des revenus.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v18",
+      "texte": "Le progrès technique ne concerne que les machines.",
+      "vrai": false,
+      "explication": "Il concerne aussi les méthodes, les produits et l'organisation.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v19",
+      "texte": "Un jardin fleuri qui plaît aux voisins est une externalité positive.",
+      "vrai": true,
+      "explication": "Les voisins en profitent sans payer.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v20",
+      "texte": "Un pays peut avoir une forte croissance et un développement durable qui recule.",
+      "vrai": true,
+      "explication": "La hausse du PIB peut s'accompagner de pollution et d'inégalités.",
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "PIB : 200 milliards d'euros. Population : 10 millions d'habitants. Calcule le PIB par habitant, en euros.",
+      "reponse": 20000,
+      "unite": "€",
+      "indice": "200 milliards ÷ 10 millions.",
+      "explication": "200 000 000 000 ÷ 10 000 000 = 20 000 € par habitant.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Le PIB en volume passe de 100 à 102 milliards d'euros. Calcule le taux de croissance, en %.",
+      "reponse": 2,
+      "unite": "%",
+      "indice": "Écart ÷ valeur de départ × 100.",
+      "explication": "(102 − 100) ÷ 100 × 100 = 2 %.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Le PIB en volume passe de 800 à 820 milliards d'euros. Calcule le taux de croissance, en %.",
+      "reponse": 2.5,
+      "unite": "%",
+      "tolerance": 0.01,
+      "indice": "Divise l'écart par le PIB de départ.",
+      "explication": "(820 − 800) ÷ 800 × 100 = 2,5 %.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "D9 = 42 000 € et D1 = 12 000 €. Calcule le rapport interdécile D9/D1.",
+      "reponse": 3.5,
+      "tolerance": 0.01,
+      "indice": "Divise D9 par D1.",
+      "explication": "42 000 ÷ 12 000 = 3,5.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Une usine émet 500 tonnes de CO2. La taxe est de 40 € par tonne. Calcule la taxe totale, en euros.",
+      "reponse": 20000,
+      "unite": "€",
+      "indice": "Tonnes × taxe par tonne.",
+      "explication": "500 × 40 = 20 000 €.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Le PIB est de 600 milliards d'euros et augmente de 3 % en volume. Calcule le nouveau PIB, en milliards d'euros.",
+      "reponse": 618,
+      "indice": "Ajoute 3 % au PIB de départ.",
+      "explication": "600 × 1,03 = 618 milliards d'euros.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Réduire une tonne de CO2 coûte 30 € à une usine. La taxe est de 45 € par tonne. Elle réduit 200 tonnes. Combien économise-t-elle, en euros ?",
+      "reponse": 3000,
+      "unite": "€",
+      "indice": "Calcule le gain sur une tonne.",
+      "explication": "45 − 30 = 15 € par tonne ; 15 × 200 = 3 000 €.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Le PIB passe de 500 à 520 milliards d'euros et la population de 20 à 20,8 millions. Calcule le PIB par habitant à l'arrivée, en euros.",
+      "reponse": 25000,
+      "unite": "€",
+      "indice": "Utilise les deux valeurs d'arrivée.",
+      "explication": "520 milliards ÷ 20,8 millions = 25 000 €, comme au départ (500 ÷ 20).",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Un PIB en volume de 1 000 milliards d'euros augmente de 2 %, puis encore de 5 %. Calcule le PIB final, en milliards d'euros.",
+      "reponse": 1071,
+      "indice": "Applique les deux hausses l'une après l'autre.",
+      "explication": "1 000 × 1,02 = 1 020 ; 1 020 × 1,05 = 1 071.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "En dix ans, un PIB passe de 400 à 480 milliards d'euros et les émissions de 80 à 72 millions de tonnes. De combien de % les émissions ont-elles baissé ?",
+      "reponse": 10,
+      "unite": "%",
+      "indice": "Ne t'occupe que des émissions.",
+      "explication": "(80 − 72) ÷ 80 × 100 = 10 % : le découplage est absolu.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Une population a une espérance de vie de 71 ans, puis de 74 ans. De combien d'années a-t-elle augmenté ?",
+      "reponse": 3,
+      "indice": "Fais une soustraction.",
+      "explication": "74 − 71 = 3 ans : la dimension santé de l'IDH progresse.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "s12",
+      "question": "Une équipe de 8 salariés produit 240 pièces par jour. Calcule la productivité par salarié, en pièces par jour.",
+      "reponse": 30,
+      "indice": "Production ÷ nombre de salariés.",
+      "explication": "240 ÷ 8 = 30 pièces par salarié.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s13",
+      "question": "La production passe de 240 à 300 pièces avec les mêmes 8 salariés. De combien de % la productivité augmente-t-elle ?",
+      "reponse": 25,
+      "unite": "%",
+      "indice": "L'effectif ne change pas : compare les productions.",
+      "explication": "(300 − 240) ÷ 240 × 100 = 25 %.",
+      "section": 7,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quel pilier ?",
+      "consigne": "Range chaque action dans le pilier principal.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Social"
+        },
+        {
+          "id": "c3",
+          "libelle": "Environnemental"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Réduire les écarts de salaire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Améliorer les conditions de travail",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Protéger une forêt",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Assurer la rentabilité de l'entreprise",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Limiter les déchets",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Investir pour produire",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Quelle dimension de l'IDH ?",
+      "consigne": "Associe chaque donnée à une dimension.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Santé"
+        },
+        {
+          "id": "c2",
+          "libelle": "Éducation"
+        },
+        {
+          "id": "c3",
+          "libelle": "Niveau de vie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Revenu par habitant",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Espérance de vie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Nombre d'années d'école attendu",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Durée de scolarisation",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Compté dans le PIB ou non ?",
+      "consigne": "Classe chaque activité.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Compté"
+        },
+        {
+          "id": "c2",
+          "libelle": "Non compté"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ménage chez soi",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Vente d'un livre",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Cours dans un lycée public",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Aide bénévole à un voisin",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quel instrument ?",
+      "consigne": "Reconnais l'outil utilisé contre la pollution.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Réglementation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Taxe"
+        },
+        {
+          "id": "c3",
+          "libelle": "Subvention"
+        },
+        {
+          "id": "c4",
+          "libelle": "Quotas"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Aider à l'achat d'un vélo",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Plafonner les émissions et échanger des droits",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Faire payer chaque tonne de CO2",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Interdire un pesticide",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Fixer une norme pour les moteurs",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Extensive ou intensive ?",
+      "consigne": "D'où vient la hausse de la production ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Extensive"
+        },
+        {
+          "id": "c2",
+          "libelle": "Intensive"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ouvrir une deuxième usine identique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Embaucher dix personnes de plus",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Mieux organiser l'atelier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Utiliser un logiciel qui fait gagner du temps",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Quel outil de mesure ?",
+      "consigne": "Associe chaque phrase au bon outil.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Rapport interdécile"
+        },
+        {
+          "id": "c2",
+          "libelle": "Indice de Gini"
+        },
+        {
+          "id": "c3",
+          "libelle": "Courbe de Lorenz"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Compare D9 et D1",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Va de 0 à 1",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Représente la répartition sur un graphique",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Vaut 0 en cas d'égalité parfaite",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Soutenabilité faible ou forte ?",
+      "consigne": "Quelle vision se cache derrière chaque phrase ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Faible"
+        },
+        {
+          "id": "c2",
+          "libelle": "Forte"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Une technologie pourra remplacer cette ressource »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Cette espèce disparue ne reviendra pas »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« On peut compenser cette perte par un investissement »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Ce glacier ne se remplace pas »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "c8",
+      "titre": "Externalité positive ou négative ?",
+      "consigne": "Quel effet sur les autres ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Positive"
+        },
+        {
+          "id": "c2",
+          "libelle": "Négative"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un apiculteur dont les abeilles pollinisent les vergers",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Des déchets rejetés dans une rivière",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une vaccination qui protège l'entourage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le bruit d'un aéroport",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Que peut-on conclure ?",
+      "consigne": "Le PIB en volume augmente de 2 % cette année.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "On peut l'affirmer"
+        },
+        {
+          "id": "c2",
+          "libelle": "On ne peut pas l'affirmer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La production a augmenté",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Les inégalités ont baissé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La pollution a baissé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Chaque ménage est plus riche",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Argument ou limite ?",
+      "consigne": "Trie les idées d'une réponse à « La croissance améliore-t-elle le bien-être ? »",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Elle l'améliore"
+        },
+        {
+          "id": "c2",
+          "libelle": "Elle ne suffit pas"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Elle peut profiter à une minorité",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Elle crée des emplois",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Elle finance des hôpitaux et des écoles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Elle peut épuiser des ressources",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Croissance ou développement ?",
+      "consigne": "Aide-toi de la différence entre quantité et qualité de vie.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Croissance"
+        },
+        {
+          "id": "c2",
+          "libelle": "Développement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Hausse du PIB en volume",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Hausse de l'espérance de vie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Usines qui produisent plus",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Meilleur accès à l'école",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c12",
+      "titre": "Hausse ou baisse du PIB par habitant ?",
+      "consigne": "Compare la croissance du PIB et celle de la population.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Hausse"
+        },
+        {
+          "id": "c2",
+          "libelle": "Baisse"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "PIB +3 % et population +1 %",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "PIB +1 % et population +2 %",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "PIB en baisse de 1 % et population stable",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "PIB +1 % et population stable",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le pays de Lunel",
+      "contexte": "Lunel, pays fictif, a un PIB en volume de 50 milliards d'euros et 2 millions d'habitants. L'année suivante, son PIB atteint 51 milliards.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le PIB par habitant la première année ?",
+          "choix": [
+            "2 500 €",
+            "25 000 €",
+            "50 000 €",
+            "100 000 €"
+          ],
+          "bonne": 1,
+          "explication": "50 milliards ÷ 2 millions = 25 000 €.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le taux de croissance ?",
+          "choix": [
+            "2 %",
+            "51 %",
+            "1 %",
+            "0,2 %"
+          ],
+          "bonne": 0,
+          "explication": "(51 − 50) ÷ 50 × 100 = 2 %.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "k2",
+      "titre": "L'usine et la rivière",
+      "contexte": "Une usine rejette ses eaux sales dans une rivière. Les pêcheurs en aval perdent une partie de leurs revenus. Le prix des produits de l'usine ne change pas.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment nomme-t-on ce phénomène ?",
+          "choix": [
+            "Un bien collectif",
+            "Un gain de productivité",
+            "Une externalité positive",
+            "Une externalité négative"
+          ],
+          "bonne": 3,
+          "explication": "Les pêcheurs subissent un coût sans compensation.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quelle mesure applique le principe pollueur-payeur ?",
+          "choix": [
+            "Une taxe sur les rejets",
+            "Une campagne de publicité pour l'usine",
+            "Une aide aux pêcheurs payée par tous",
+            "Une baisse des impôts de l'usine"
+          ],
+          "bonne": 0,
+          "explication": "C'est l'usine qui paie, pas la collectivité.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel effet attend-on de cette mesure ?",
+          "choix": [
+            "Les pêcheurs polluent à sa place",
+            "L'usine augmente ses rejets",
+            "Le prix des produits devient nul",
+            "L'usine a intérêt à moins polluer"
+          ],
+          "bonne": 3,
+          "explication": "Moins de rejets, moins de taxe.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Deux voisins",
+      "contexte": "Deux pays fictifs ont 20 000 € de PIB par habitant. Dans le premier, on vit 79 ans et on étudie 13 ans en moyenne. Dans le second, on vit 68 ans et on étudie 7 ans.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel indicateur montre le mieux leur différence ?",
+          "choix": [
+            "Le taux de change",
+            "L'IDH",
+            "Le solde commercial",
+            "Le PIB par habitant"
+          ],
+          "bonne": 1,
+          "explication": "L'IDH prend en compte la santé et l'éducation.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel pays a l'IDH le plus élevé ?",
+          "choix": [
+            "Ils sont égaux",
+            "Impossible à dire",
+            "Le premier",
+            "Le second"
+          ],
+          "bonne": 2,
+          "explication": "À revenu égal, il fait mieux dans les deux autres dimensions.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Que peut faire le second pays ?",
+          "choix": [
+            "Investir dans la santé et l'école",
+            "Changer de monnaie",
+            "Supprimer ses hôpitaux",
+            "Réduire la durée des études"
+          ],
+          "bonne": 0,
+          "explication": "Ce sont ses deux points faibles.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "La croissance de Solvia",
+      "contexte": "En dix ans, le PIB en volume de Solvia, pays fictif, passe de 200 à 250 milliards d'euros. Ses émissions passent de 50 à 55 millions de tonnes.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De combien le PIB a-t-il augmenté ?",
+          "choix": [
+            "12,5 %",
+            "25 %",
+            "20 %",
+            "50 %"
+          ],
+          "bonne": 1,
+          "explication": "50 ÷ 200 × 100 = 25 %.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Et les émissions ?",
+          "choix": [
+            "55 %",
+            "10 %",
+            "5 %",
+            "9 %"
+          ],
+          "bonne": 1,
+          "explication": "5 ÷ 50 × 100 = 10 %.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "De quel découplage s'agit-il ?",
+          "choix": [
+            "Absolu",
+            "Négatif",
+            "Relatif",
+            "Aucun découplage"
+          ],
+          "bonne": 2,
+          "explication": "Les émissions montent, mais moins vite que le PIB.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Que faudrait-il pour un découplage absolu ?",
+          "choix": [
+            "Que le PIB baisse",
+            "Que la population double",
+            "Que les émissions baissent",
+            "Que les émissions augmentent de 25 %"
+          ],
+          "bonne": 2,
+          "explication": "Le PIB progresse et la pollution recule.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Trois ménages, un partage",
+      "contexte": "Une île fictive de trois ménages gagne 90 000 € : 60 000 €, 20 000 € et 10 000 €. L'année suivante, le total est de 99 000 € : 68 000 €, 21 000 € et 10 000 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De combien le revenu total augmente-t-il ?",
+          "choix": [
+            "10 %",
+            "1 %",
+            "11 %",
+            "9 %"
+          ],
+          "bonne": 0,
+          "explication": "9 000 ÷ 90 000 × 100 = 10 %.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Qui n'a rien gagné ?",
+          "choix": [
+            "Le ménage le plus modeste",
+            "Tous ont gagné",
+            "Le ménage le plus aisé",
+            "Le ménage du milieu"
+          ],
+          "bonne": 0,
+          "explication": "Il reste à 10 000 €.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que montre ce cas ?",
+          "choix": [
+            "Les inégalités ont disparu",
+            "Le revenu total a baissé",
+            "Une hausse globale peut être mal partagée",
+            "Une hausse globale profite toujours à tous"
+          ],
+          "bonne": 2,
+          "explication": "Le ménage le plus aisé reçoit 8 000 € sur 9 000 €.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Le bilan d'Orsenne",
+      "contexte": "Orsenne, pays fictif : PIB en volume +3 %, population +1 %, indice de Gini de 0,30 à 0,34, énergies renouvelables de 20 % à 28 % de la consommation, émissions stables.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel pilier s'est dégradé d'après ces données ?",
+          "choix": [
+            "Aucun, car le PIB progresse de 3 %",
+            "Le pilier économique, car le PIB par habitant diminue",
+            "Le pilier environnemental, car les émissions augmentent",
+            "Le pilier social, car les inégalités augmentent"
+          ],
+          "bonne": 3,
+          "explication": "L'indice de Gini s'éloigne de 0.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Que peut-on dire de l'environnement ?",
+          "choix": [
+            "La pression se stabilise, sans baisse des émissions",
+            "La pression disparaît, car les renouvelables progressent",
+            "La pression augmente autant que le PIB du pays",
+            "On ne peut rien dire, faute de chiffre sur l'énergie"
+          ],
+          "bonne": 0,
+          "explication": "Les émissions sont stables malgré la croissance.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Quelle recommandation est cohérente avec le diagnostic ?",
+          "choix": [
+            "Abandonner l'indice de Gini, qui donne une mauvaise image",
+            "Renforcer la redistribution et poursuivre l'effort sur l'énergie",
+            "Réduire l'impôt des plus aisés et arrêter les renouvelables",
+            "Viser une croissance plus forte sans autre changement"
+          ],
+          "bonne": 1,
+          "explication": "Elle répond au point faible et consolide le point fort.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "D'où vient la croissance ?",
+      "contexte": "Dans un pays fictif, la production augmente de 4 %. Le travail explique 1 point et le capital 1,2 point. Le reste vient de la productivité globale des facteurs.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien de points viennent de la productivité globale des facteurs ?",
+          "choix": [
+            "2,2",
+            "0,2",
+            "1,8",
+            "4"
+          ],
+          "bonne": 2,
+          "explication": "4 − 1 − 1,2 = 1,8.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quelle part de la croissance cela représente-t-il ?",
+          "choix": [
+            "45 %",
+            "55 %",
+            "30 %",
+            "18 %"
+          ],
+          "bonne": 0,
+          "explication": "1,8 ÷ 4 × 100 = 45 %.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Quelle politique soutient cette source de croissance ?",
+          "choix": [
+            "Augmenter les droits de douane",
+            "Financer la recherche et la formation",
+            "Allonger seulement la durée du travail",
+            "Acheter davantage de machines identiques"
+          ],
+          "bonne": 1,
+          "explication": "Elle favorise le progrès technique et l'innovation.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Le vélo du quartier",
+      "contexte": "Une ville réduit la place des voitures et crée des pistes cyclables. La pollution de l'air baisse. Des commerçants craignent de perdre des clients.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel pilier progresse clairement ?",
+          "choix": [
+            "Monétaire",
+            "Militaire",
+            "Environnemental",
+            "Aucun pilier"
+          ],
+          "bonne": 2,
+          "explication": "La pollution de l'air baisse.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quelle inquiétude relève du pilier économique ?",
+          "choix": [
+            "Le bruit des voitures",
+            "La santé des enfants",
+            "La baisse possible des ventes",
+            "La qualité de l'air"
+          ],
+          "bonne": 2,
+          "explication": "Elle touche l'activité des commerces.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Que peut faire la ville pour concilier les piliers ?",
+          "choix": [
+            "Supprimer les pistes sans mesurer",
+            "Interdire les commerces",
+            "Suivre les ventes et faciliter les livraisons",
+            "Ignorer les commerçants"
+          ],
+          "bonne": 2,
+          "explication": "Elle garde le gain écologique et traite le risque économique.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "k9",
+      "titre": "Croissance et population",
+      "contexte": "Pays fictif : PIB en volume de 300 à 315 milliards d'euros, population de 10 à 10,5 millions d'habitants.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le taux de croissance du PIB ?",
+          "choix": [
+            "1,05 %",
+            "5 %",
+            "15 %",
+            "10 %"
+          ],
+          "bonne": 1,
+          "explication": "15 ÷ 300 × 100 = 5 %.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le PIB par habitant à l'arrivée ?",
+          "choix": [
+            "31 500 €",
+            "28 571 €",
+            "33 000 €",
+            "30 000 €"
+          ],
+          "bonne": 3,
+          "explication": "315 milliards ÷ 10,5 millions = 30 000 €.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Que peut-on conclure sur le niveau de vie moyen ?",
+          "choix": [
+            "Il a augmenté de 5 %",
+            "Il n'a pas changé",
+            "Il a doublé",
+            "Il a baissé de 5 %"
+          ],
+          "bonne": 1,
+          "explication": "300 ÷ 10 donnait déjà 30 000 €.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "k10",
+      "titre": "Taxe ou norme ?",
+      "contexte": "Pour réduire les emballages, un pays fictif hésite. La norme interdit les emballages non recyclables dans deux ans. La taxe ajoute 0,10 € par emballage dès demain. Il s'en vend 500 millions par an.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien la taxe rapporterait-elle la première année si rien ne changeait ?",
+          "choix": [
+            "50 millions d'euros",
+            "500 millions d'euros",
+            "5 millions d'euros",
+            "5 milliards d'euros"
+          ],
+          "bonne": 0,
+          "explication": "500 millions × 0,10 = 50 millions d'euros.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi la recette devrait-elle baisser ensuite ?",
+          "choix": [
+            "La taxe oblige les clients à acheter davantage",
+            "La taxe disparaît dès qu'elle est votée",
+            "La taxe rend les emballages gratuits pour les magasins",
+            "La taxe incite à réduire les emballages taxés"
+          ],
+          "bonne": 3,
+          "explication": "Si l'incitation marche, la quantité taxée diminue.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel est l'avantage propre à la norme ?",
+          "choix": [
+            "Elle rapporte plus d'argent que la taxe chaque année",
+            "Elle fixe un résultat certain à une date connue",
+            "Elle laisse chaque entreprise libre de continuer comme avant",
+            "Elle s'applique plus tôt que la taxe dans cet exemple"
+          ],
+          "bonne": 1,
+          "explication": "Elle interdit, alors que la taxe incite.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    }
+  ]
+}
