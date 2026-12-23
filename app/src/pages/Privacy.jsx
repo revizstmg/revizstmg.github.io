@@ -32,6 +32,7 @@ export default function Privacy() {
           <li><TexteRiche texte={"**Connexion avec Google ou Apple** (facultative) : si tu choisis « Continuer avec Google » ou « Continuer avec Apple », nous recevons de ce fournisseur ton adresse e-mail et ton nom ; nous n’enregistrons pas de mot de passe pour ce compte."} /></li>
           <li><TexteRiche texte={"**Photo de profil** : facultative, réduite localement avant envoi."} /></li>
           <li><TexteRiche texte={"**Scolarité** : niveau, spécialité, éventuel code de classe."} /></li>
+          <li><TexteRiche texte={"**Comment tu nous as connus** : facultatif, une réponse parmi une liste (ami, professeur, réseau social…), pour savoir d'où viennent les inscriptions."} /></li>
           <li><TexteRiche texte={"**Progression pédagogique** : XP, scores, badges, favoris, séries, temps de révision, historique."} /></li>
           <li><TexteRiche texte={"**Notes de classe** que tu saisis dans « Mes notes de classe » (note, matière, chapitre, date) : sauvegardées avec ta progression, visibles par toi seul (ni ta classe, ni ton professeur, ni l'espace parent)."} /></li>
           <li><TexteRiche texte={"**Contributions** : QCM créés, messages de classe, réponses partagées avec ta classe."} /></li>
@@ -89,7 +90,7 @@ export default function Privacy() {
       </Section>
 
       <Section title="8. Sécurité">
-        <p><TexteRiche texte={"Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : tu es **le seul** à y avoir accès. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6."} /></p>
+        <p><TexteRiche texte={"Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6."} /></p>
       </Section>
 
       <Section title="9. Tes droits">

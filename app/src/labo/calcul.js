@@ -8,7 +8,15 @@
 import { estJuste } from './saisie.js'
 
 // Tolérance par défaut : ±1 pour un montant en euros, ±0,05 pour un pourcentage, ±0,01 sinon.
-export const toleranceParDefaut = (unite) => (unite === '€' ? 1 : unite === '%' ? 0.05 : 0.01)
+// Un petit montant (marge unitaire de 2 €, coût de 14,35 €) est corrigé plus finement : à un euro près, « 1 € »
+// passerait pour « 2 € ». Au-dessus de 10 €, l'arrondi à l'euro d'un montant à décimales reste accepté.
+export function toleranceParDefaut(unite, reponse) {
+  if (unite === '%') return 0.05
+  if (unite !== '€') return 0.01
+  const r = Math.abs(reponse ?? 100)
+  if (r >= 100) return 1
+  return r >= 10 && !Number.isInteger(r) ? 0.5 : 0.01
+}
 
 export function normaliserLigne(l) {
   const unite = l.unite ?? ''
@@ -23,7 +31,7 @@ export function normaliserLigne(l) {
     reponse,
     unite,
     entier: l.entier ?? unite === '€',
-    tolerance: l.tolerance ?? toleranceParDefaut(unite),
+    tolerance: l.tolerance ?? toleranceParDefaut(unite, reponse),
     erreursClassiques: erreurs,
   }
 }

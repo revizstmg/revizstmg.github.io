@@ -20,7 +20,10 @@ export function themeEffectif(choix, onglet) {
   return onglet === 'epreuve' ? 'sujet' : 'carte'
 }
 
+// Stockage bloqué (navigation privée) : le choix vaut pour la visite.
+const choixVisite = {}
 export function lireTheme(compte) {
+  if (choixVisite[compte]) return choixVisite[compte]
   try {
     const v = JSON.parse(localStorage.getItem(CLE) || 'null')
     const t = v && typeof v === 'object' ? v[compte] : null
@@ -33,6 +36,7 @@ export function ecrireTheme(compte, id) {
   try {
     const v = JSON.parse(localStorage.getItem(CLE) || 'null')
     localStorage.setItem(CLE, JSON.stringify({ ...(v && typeof v === 'object' ? v : {}), [compte]: id }))
-  } catch { /* stockage indisponible : le choix vaut pour cette visite */ }
+    delete choixVisite[compte]
+  } catch { choixVisite[compte] = id }
   try { window.dispatchEvent(new Event('labo-univers')) } catch { /* pas de fenêtre */ }
 }

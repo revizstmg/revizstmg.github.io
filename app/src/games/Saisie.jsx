@@ -23,7 +23,7 @@ export default function Saisie({ game, mode, color, onDone }) {
   const ok = checked && answerMatches(val, q.answer, q.alt || [])
 
   const check = () => {
-    if (checked || val.trim() === '') return
+    if (checked || revealed || val.trim() === '') return
     setChecked(true)
     if (answerMatches(val, q.answer, q.alt || [])) setCorrect((c) => c + 1)
   }
@@ -63,7 +63,7 @@ export default function Saisie({ game, mode, color, onDone }) {
           value={val}
           onChange={(e) => setVal(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && (checked ? next() : check())}
-          disabled={checked}
+          disabled={checked || revealed}
           autoFocus
           autoComplete="off"
           autoCapitalize="off"
@@ -75,7 +75,7 @@ export default function Saisie({ game, mode, color, onDone }) {
           }`}
           aria-label={t('yourAnswer')}
         />
-        {!checked && <MicButton onResult={(txt) => setVal(txt)} />}
+        {!checked && !revealed && <MicButton onResult={(txt) => setVal(txt)} />}
       </div>
       {!checked ? (
         <><div className="mt-4 flex gap-2">

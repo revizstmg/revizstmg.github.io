@@ -78,6 +78,8 @@ function AbonnementCompte() {
 
   const ab = etat.abonnement
   const actif = estActif(ab)
+  // Offre donnée par l'équipe : rien n'est prélevé, rien ne se renouvelle, et il n'y a pas de page Stripe à ouvrir.
+  const offert = actif && (ab.offert ?? (ab.mode_test === false && etat.mode === 'test'))
   const fin = ab?.periode_fin ? new Date(ab.periode_fin).toLocaleDateString(lang, { calendar: 'gregory', numberingSystem: 'latn', day: 'numeric', month: 'long', year: 'numeric' }) : ''
   return (
     <section className="card space-y-4 p-5" aria-labelledby="abo-titre">
@@ -88,9 +90,10 @@ function AbonnementCompte() {
       {retour === 'annule' && <p role="status" className="text-sm">{tr('Paiement annulé : rien n’a été débité.')}</p>}
       {actif ? (
         <div className="space-y-2 text-sm">
-          <p><b>{tr('Offre active')}</b> : {OFFRES[ab.offre]?.nom} ({tr(ab.periode === 'annuel' ? 'annuel' : 'mensuel')})</p>
+          <p><b>{tr('Offre active')}</b> : {OFFRES[ab.offre]?.nom}{offert ? '' : ` (${tr(ab.periode === 'annuel' ? 'annuel' : 'mensuel')})`}</p>
+          {offert ? <p>{fin ? tr('Offre donnée par RévizSTMG jusqu’au {date}. Rien ne te sera prélevé.', { date: fin }) : tr('Offre donnée par RévizSTMG. Rien ne te sera prélevé.')}</p> : <>
           <p>{ab.annulation_prevue ? tr('Fin de l’abonnement le {date}.', { date: fin }) : tr('Prochain renouvellement le {date}.', { date: fin })}</p>
-          <button type="button" className="btn-primary" disabled={occupe} onClick={gerer}>{tr('Gérer mon abonnement')}</button>
+          <button type="button" className="btn-primary" disabled={occupe} onClick={gerer}>{tr('Gérer mon abonnement')}</button></>}
         </div>
       ) : (
         <>

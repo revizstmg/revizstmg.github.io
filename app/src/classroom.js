@@ -33,6 +33,20 @@ export async function upsertMember({ classCode, name, photo, role, xp, streak, c
     'resolution=merge-duplicates,return=minimal')
 }
 
+// Même instantané, envoyé à toutes les classes de l'élève en une requête. Un PATCH ne réinscrit jamais
+// un élève sorti ou exclu d'une classe.
+export async function updateMemberships({ accountId, xp, streak, coursesWeek, subjects }) {
+  if (!accountId) return
+  await send('PATCH', `class_member?device_id=eq.${enc(accountId)}&role=eq.eleve`, {
+    xp: Math.max(0, Math.min(100000000, Math.round(xp || 0))),
+    streak: Math.max(0, Math.min(100000, Math.round(streak || 0))),
+    courses_week: Math.max(0, Math.min(1000, Math.round(coursesWeek || 0))),
+    week: isoWeekKey(), active_day: todayKey(),
+    subjects: subjects && typeof subjects === 'object' ? subjects : {},
+    updated_at: new Date().toISOString(),
+  }, 'return=minimal')
+}
+
 // Inscrit l'élève comme membre sans toucher à une ligne existante (la lecture du
 // classement exige d'être membre de la classe).
 export async function ensureMember({ classCode, name, photo }) {
@@ -139,9 +153,11 @@ export async function reactWall(id, emoji) {
 // --- QCM de classe (+ propositions d'élèves + devoirs) ---------------------
 function sanitizeQuestion(qz) {
   const q = String(qz?.q || '').trim().slice(0, 300)
-  const choices = (Array.isArray(qz?.choices) ? qz.choices : []).map((c) => String(c || '').trim().slice(0, 160)).filter(Boolean).slice(0, 6)
-  let answer = Number.isInteger(qz?.answer) ? qz.answer : 0
-  if (answer < 0 || answer >= choices.length) answer = 0
+  // Un choix laissé vide disparaît : la bonne réponse suit son texte, pas sa position.
+  const gardes = (Array.isArray(qz?.choices) ? qz.choices : []).map((c, i) => ({ i, texte: String(c ?? '').trim().slice(0, 160) })).filter((c) => c.texte).slice(0, 6)
+  const choices = gardes.map((c) => c.texte)
+  // -1 : la bonne réponse désigne un choix vide, la question n'est pas valide.
+  const answer = gardes.findIndex((c) => c.i === (Number.isInteger(qz?.answer) ? qz.answer : 0))
   const explain = String(qz?.explain || '').trim().slice(0, 300)
   return { q, choices, answer, explain }
 }
@@ -154,7 +170,7 @@ export async function createQuiz({ classCode, authorId, authorName, title, quest
   const row = {
     class_code: normalizeCode(classCode), author_id: authorId || null, author_name: String(authorName || '').slice(0, 60),
     title: String(title || '').slice(0, 120),
-    questions: (Array.isArray(questions) ? questions : []).map(sanitizeQuestion).filter((q) => q.q && q.choices.length >= 2).slice(0, 30),
+    questions: (Array.isArray(questions) ? questions : []).map(sanitizeQuestion).filter((q) => q.q && q.choices.length >= 2 && q.answer >= 0).slice(0, 30),
     status, proposed_by: String(proposedBy || '').slice(0, 60),
   }
   const res = await send('POST', 'class_quiz', [row], 'return=representation')
@@ -212,17 +228,26 @@ export async function createDuel({ requestId, classCode, quizId, quizTitle, name
   }
 }
 export async function acceptDuel({ id, name, score, total }) {
-  await send('PATCH', `class_duel?id=eq.${enc(id)}&status=eq.open`, {
-    opponent_device: deviceId(), opponent_name: String(name || '').slice(0, 40),
+  const moi = deviceId()
+  const res = await send('PATCH', `class_duel?id=eq.${enc(id)}&status=eq.open`, {
+    opponent_device: moi, opponent_name: String(name || '').slice(0, 40),
     opponent_score: Math.round(score || 0), opponent_total: Math.round(total || 0), status: 'done',
-  }, 'return=minimal')
+  }, 'return=representation')
+  const rows = await res.json()
+  if (rows?.length) return
+  // Aucune ligne modifiée : soit ma réponse était déjà enregistrée (réessai), soit un camarade a relevé le duel avant moi.
+  const [duel] = await getJSON(rest(`class_duel?select=opponent_device&id=eq.${enc(id)}&limit=1`))
+  if (duel?.opponent_device !== moi) throw new Error('duel_pris')
 }
 export async function deleteDuel(id) { await send('DELETE', `class_duel?id=eq.${enc(id)}`) }
 
 // --- Mode Direct (session animée par le prof, suivie en temps réel) --------
 // Session active la plus récente d'une classe (non terminée).
+// Une partie oubliée ouverte ne s'affiche plus au bout de quatre heures.
+const DUREE_DIRECT = 4 * 3600 * 1000
 export async function fetchActiveLive(classCode) {
-  const rows = await getJSON(rest(`live_session?select=*&class_code=eq.${enc(normalizeCode(classCode))}&phase=neq.ended&order=created_at.desc&limit=1`))
+  const depuis = new Date(Date.now() - DUREE_DIRECT).toISOString()
+  const rows = await getJSON(rest(`live_session?select=*&class_code=eq.${enc(normalizeCode(classCode))}&phase=neq.ended&created_at=gte.${enc(depuis)}&order=created_at.desc&limit=1`))
   return rows[0] || null
 }
 export async function fetchLive(id) {
@@ -336,9 +361,10 @@ export async function banStudent({ classCode, deviceId: dev }) {
 export async function unbanStudent({ classCode, deviceId: dev }) {
   await send('DELETE', `class_ban?class_code=eq.${enc(normalizeCode(classCode))}&device_id=eq.${enc(dev)}`)
 }
+// `select=*` : le nom arrive avec la migration 20261223120000 ; avant elle, seul l’identifiant est présent.
 export async function fetchBans(classCode) {
-  const rows = await getJSON(rest(`class_ban?select=device_id&class_code=eq.${enc(normalizeCode(classCode))}&limit=200`))
-  return rows.map((r) => r.device_id)
+  const rows = await getJSON(rest(`class_ban?select=*&class_code=eq.${enc(normalizeCode(classCode))}&limit=200`))
+  return rows.map((r) => ({ id: r.device_id, nom: r.name || '' }))
 }
 export async function isBanned(classCode, dev) {
   const rows = await getJSON(rest(`class_ban?select=device_id&class_code=eq.${enc(normalizeCode(classCode))}&device_id=eq.${enc(dev || deviceId())}&limit=1`))

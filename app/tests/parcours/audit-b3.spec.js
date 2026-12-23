@@ -30,7 +30,7 @@ test('atelier : filtre explicite du niveau et programme de la filière par défa
  const errors=await preparer(page,etatEleve({track:{level:'premiere-stmg'}}))
  await page.goto('./#/atelier-formules');await attendreAccueil(page)
  await expect(page.getByLabel('Programme affiché')).toHaveValue('track')
- await page.getByLabel('Niveau',{exact:true}).selectOption('terminale')
+ await page.locator('[data-filtres] summary').click();await page.getByLabel('Niveau',{exact:true}).selectOption('terminale')
  await expect(page.getByText(/0 \/ 0 formules disponibles/)).toBeVisible()
  await page.getByLabel('Programme affiché').selectOption('all')
  await expect(page.getByText(/0 \/ 0 formules disponibles/)).toHaveCount(0)

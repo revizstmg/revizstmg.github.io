@@ -320,6 +320,7 @@ export default {
   notifDenied: 'Notifications blocked — allow them in your browser settings.', notifSent: 'Notification sent ✓', notifUnsupported: 'Notifications aren’t available on this device.',
   reminderLimit: 'With an account, the reminder arrives even when your phone is locked, only if you haven’t revised yet that day. On iPhone, first add the app to your home screen (iOS 16.4 or later).',
   dropoutAlert: 'Students dropping off', dropoutHint: 'Reach out first.', noWorkWeek: 'Inactive this week',
+  bulkTooMany: 'Thirty questions at most: {n} extra were not added.', liveActionFailed: 'The action was not saved. Check the connection and try again.', duelTaken: 'A classmate took this duel before you. Your score was not counted.', duelTie: 'Tie', deletePostConfirm: 'Delete this message?',
   bulkImport: 'Quick import (paste several questions)', bulkAdd: 'Add the questions', bulkNone: 'No question detected — check the format.',
   bulkHelp: '1 block = 1 question (blank line between blocks).\nLine 1: the question · next lines: the choices (put * before the correct one) · line “= …”: explanation.',
   bulkPlaceholder: 'What is the capital of France?\n* Paris\nLyon\nMarseille\n= Paris is the capital.',

@@ -24,7 +24,7 @@ Les sections datées ci-dessous documentent aussi le fonctionnement historique.
 - **Parcours** : l'élève coche « j'ai 18 ans ou l'accord de mon représentant légal » → la fonction crée une session Stripe Checkout
   → paiement chez Stripe → retour sur `#/offres?paiement=ok` → le webhook écrit l'abonnement → la page l'affiche.
 - Si la fonction n'est pas déployée, la page dit « Les paiements ne sont pas encore ouverts » et n'affiche aucun bouton.
-- **Aucune fonctionnalité n'est verrouillée** par l'abonnement : le contenu de chaque offre n'est pas encore décidé.
+- **Contenu des offres** : `PLANS` dans `src/data/studyJourney.js`. Les pages payantes sont verrouillées par `components/Reserve.jsx`.
 
 ## Mise en route (à faire par le propriétaire du projet)
 1. Appliquer la migration `20261028090000_revizstmg_abonnements.sql` (nouvelle table, aucune table existante modifiée).

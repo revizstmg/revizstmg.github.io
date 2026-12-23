@@ -195,7 +195,8 @@ export function restoreAccountState(previous, profile, session) {
     profile: { firstName: parts[0], lastName: parts.slice(1).join(' '), photo: profile.photo || undefined },
     track: profile.level ? { level: profile.level, specialty: profile.specialty || null } : base.track,
     onboarded: true,
-    classCode: profile.class_code || '',
+    // Professeur : la classe ouverte en dernier sur cet appareil reste choisie.
+    classCode: (role === 'prof' && base.classCode) || profile.class_code || '',
     teacherClasses: role === 'prof' ? base.teacherClasses : [],
   }
 }
@@ -270,9 +271,26 @@ export function StoreProvider({ children }) {
   // Persistance à chaque changement. Si l'appareil refuse (stockage plein), un
   // bandeau prévient l'élève (EtatSauvegarde.jsx) au lieu de perdre en silence.
   const [stockagePlein, setStockagePlein] = useState(false)
+  const recu = useRef(null)
   useEffect(() => {
+    if (recu.current === state) return // déjà écrit par l'autre onglet
     setStockagePlein(!ecrireProgression(state))
   }, [state])
+  // Deux onglets ouverts : celui qui est caché reprend ce que l'autre vient d'enregistrer, au lieu de
+  // l'écraser avec sa vieille copie quand l'élève y revient.
+  useEffect(() => {
+    const adopter = (e) => {
+      if (e.key !== KEY || !e.newValue || !document.hidden) return
+      setRaw((prev) => {
+        const suivant = load()
+        if ((suivant.account?.id || null) !== (prev.account?.id || null)) return prev
+        recu.current = suivant
+        return suivant
+      })
+    }
+    window.addEventListener('storage', adopter)
+    return () => window.removeEventListener('storage', adopter)
+  }, [])
 
   // Application du thème sur <html>.
   useEffect(() => {
@@ -803,7 +821,14 @@ export function StoreProvider({ children }) {
     })
   }, [evaluateBadges])
 
-  const resetAll = useCallback(() => setRaw(emptyState()), [])
+  // Remise à zéro de la progression : le compte, le profil, la classe et les réglages restent.
+  const resetAll = useCallback(() => setRaw((p) => {
+    if (!p.account?.id) return emptyState()
+    const vide = emptyState()
+    const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'reminder', 'parentShare', 'bacDate']
+    for (const k of garde) if (p[k] !== undefined) vide[k] = p[k]
+    return noter(p, vide)
+  }), [])
 
   const dismissBadge = useCallback(
     (id) => setNewBadges((q) => q.filter((b) => b !== id)),

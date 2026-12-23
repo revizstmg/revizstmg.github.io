@@ -53,11 +53,14 @@ const strip = (s) => String(s || '').replace(/\*\*/g, '').replace(/\*/g, '')
 
 // Texte de cours : rendu markdown en français ; traduit automatiquement (sans
 // gras) quand l'interface est en anglais ou en espagnol.
+// Typographie française : pas de « : », « ? » ou « » » seul au début d'une ligne sur petit écran.
+const insecables = (t) => t.replace(/ (?=[;?!»]|:(?!-))/g, '\u00a0').replace(/« /g, '«\u00a0')
+
 export function CourseText({ text, className = '' }) {
   const lang = useLang()
   const shown = useAutoTranslate(lang === 'fr' ? text : strip(text))
   const termes = useTermes()
-  if (lang === 'fr') return <Rich text={canonicalPublicText(text)} className={className} termes={termes} />
+  if (lang === 'fr') return <Rich text={insecables(canonicalPublicText(text))} className={className} termes={termes} />
   return <span className={className} dir="auto" style={{unicodeBidi:"isolate"}}>{shown}</span>
 }
 
@@ -202,6 +205,19 @@ export function PaginatedCourse({ sec, color, prevLabel, onPrev, themeId, subjec
   // La dernière fiche revient au début du même cours, y compris en plein écran.
   const goNext = () => { setPage(page < last ? page + 1 : 0); toTop(full ? fullRef : null) }
   const atStart = page === 0 && !onPrev
+
+  // Le bouton Retour du téléphone ferme la feuille au lieu de quitter le chapitre.
+  useEffect(() => {
+    if (!full) return undefined
+    let parRetour = false
+    window.history.pushState({ ...(window.history.state || {}), lecture: true }, '')
+    const retour = () => { parRetour = true; setFull(false) }
+    window.addEventListener('popstate', retour)
+    return () => {
+      window.removeEventListener('popstate', retour)
+      if (!parRetour && window.history.state?.lecture) window.history.back()
+    }
+  }, [full])
 
   // Verrou du défilement de l'app quand la feuille est en plein écran.
   useEffect(() => {

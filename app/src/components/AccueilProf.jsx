@@ -15,7 +15,7 @@ function resumeClasse(membres, jour) {
   return {
     eleves: eleves.length,
     actifs: eleves.filter((m) => depuis(m) < INACTIF).length,
-    aRelancer: eleves.filter((m) => depuis(m) >= INACTIF || m.courses_week === 0).length,
+    aRelancer: eleves.filter((m) => depuis(m) >= INACTIF).length,
   }
 }
 

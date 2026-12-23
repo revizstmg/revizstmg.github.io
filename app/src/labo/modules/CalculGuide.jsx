@@ -59,7 +59,9 @@ function Calcul({ stock }) {
     if (!tout || stock.bouclee) return
     stock.bouclee = true
     resultat('calcul', (lignes.filter((l) => etats[l.id]?.fini === 'juste').length / lignes.length) * 100)
-    gagner(XP_ENTREPRISE, 'entreprise bouclée')
+    // Tout afficher sans rien calculer ne rapporte rien ; sinon le bonus suit la part de lignes trouvées.
+    const trouvees = lignes.filter((l) => etats[l.id]?.fini === 'juste').length
+    if (trouvees) gagner(Math.max(1, Math.round((XP_ENTREPRISE * trouvees) / lignes.length)), 'entreprise bouclée')
     if (lignes.every((l) => etats[l.id]?.fini === 'juste' && !etats[l.id]?.indice)) badge('entreprise-sans-indice')
   }, [tout]) // eslint-disable-line react-hooks/exhaustive-deps
 

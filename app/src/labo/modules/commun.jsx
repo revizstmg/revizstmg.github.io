@@ -40,6 +40,9 @@ export function BarreAction({ children }) {
 // Touche de raccourci affichée près d'un bouton (visible seulement avec un clavier).
 export const Touche = ({ children }) => <kbd className="labo-touche" aria-hidden>{children}</kbd>
 
+// Vrai sur un appareil avec souris (donc clavier) : les astuces de touches n'ont pas de sens au téléphone.
+export const AVEC_CLAVIER = typeof window !== 'undefined' && !!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches
+
 // Astuce de première visite : une phrase courte, fermable, mémorisée par compte.
 export function Astuce({ cle, children }) {
   const { astuces } = useLabo()

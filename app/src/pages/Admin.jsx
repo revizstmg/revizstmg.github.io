@@ -113,7 +113,7 @@ function Apercu({ donnees, aller }) {
   )
 }
 
-function ChangerOffre({ id, nom, abonnement }) {
+function ChangerOffre({ id, nom, abonnement, onChange }) {
   const [offre, setOffre] = useState('premium')
   const [jours, setJours] = useState('30')
   const [etat, setEtat] = useState(null)
@@ -125,7 +125,7 @@ function ChangerOffre({ id, nom, abonnement }) {
     if (!window.confirm(msg)) return
     setEtat({ attente: true })
     const r = await appelAdmin('revizstmg_admin_abonnement', { p_id: id, p_offre: offre, p_jours: offre === 'gratuit' || !jours ? null : Number(jours) })
-    if (r.ok) { setCourant(r.data); setEtat({ ok: `Offre ${nomOffre(offre)} enregistrée.` }) }
+    if (r.ok) { setCourant(r.data); onChange?.(r.data); setEtat({ ok: `Offre ${nomOffre(offre)} enregistrée.` }) }
     else setEtat({ erreur: /abonnement_stripe_actif/.test(r.erreur || '') ? 'Ce compte a un vrai abonnement Stripe actif : résilie-le d’abord dans Stripe.' : r.refuse ? 'Accès refusé.' : `Échec : ${r.erreur || 'erreur inconnue'}` })
   }
   return (
@@ -152,7 +152,13 @@ function ChangerOffre({ id, nom, abonnement }) {
 
 const Ligne = ({ nom, valeur }) => <div><dt>{nom}</dt><dd>{valeur}</dd></div>
 
-function Detail({ id, onRetour }) {
+// « history » garde l'XP total en fin de journée : l'XP gagné un jour est l'écart avec le jour noté juste avant.
+export function xpParJour(history) {
+  const jours = Object.entries(history || {}).sort((a, b) => (a[0] < b[0] ? -1 : 1))
+  return jours.map(([jour, total], i) => ({ jour, total, gagne: i ? Math.max(0, total - jours[i - 1][1]) : null })).reverse()
+}
+
+function Detail({ id, onRetour, onOffre }) {
   const [etat, setEtat] = useState({ charge: false })
   useEffect(() => {
     let vivant = true
@@ -164,7 +170,7 @@ function Detail({ id, onRetour }) {
   const d = etat.data
   const p = d.progression || {}
   const temps = Object.entries(p.themeTime || {}).sort((a, b) => b[1] - a[1])
-  const jours = Object.entries(p.history || {}).sort((a, b) => (a[0] < b[0] ? 1 : -1))
+  const jours = xpParJour(p.history)
   const chapitres = Object.entries(p.chapters || {})
   return (
     <div lang="fr" data-no-translate>
@@ -188,14 +194,14 @@ function Detail({ id, onRetour }) {
           {d.abonnement && <Ligne nom="Abonnement" valeur={`${d.abonnement.offre || '—'} / ${d.abonnement.periode || '—'} / ${d.abonnement.statut}${d.abonnement.mode_test ? ' (test)' : ''}`} />}
         </dl>
       </section>
-      <ChangerOffre id={d.id} nom={d.nom} abonnement={d.abonnement} />
+      <ChangerOffre id={d.id} nom={d.nom} abonnement={d.abonnement} onChange={onOffre} />
       <section className="adm-bloc">
         <h3>Temps passé par thème</h3>
         {temps.length ? <table><tbody>{temps.map(([k, v]) => <tr key={k}><td>{k}</td><td><b>{duree(v)}</b></td></tr>)}</tbody></table> : <p>Aucun.</p>}
       </section>
       <section className="adm-bloc">
         <h3>XP par jour</h3>
-        {jours.length ? <table><tbody>{jours.map(([k, v]) => <tr key={k}><td>{k}</td><td><b>{v}</b></td></tr>)}</tbody></table> : <p>Aucun.</p>}
+        {jours.length ? <table><tbody>{jours.map((j) => <tr key={j.jour}><td>{j.jour}</td><td><b>{j.gagne === null ? '—' : `+${j.gagne}`}</b></td><td>{j.total} au total</td></tr>)}</tbody></table> : <p>Aucun.</p>}
       </section>
       <section className="adm-bloc">
         <h3>Chapitres et exercices</h3>
@@ -232,7 +238,7 @@ function Comptes({ filtreInitial = {}, onFiltre }) {
         && (!f.periode || (f.periode === 'cree1' ? dansLes(c.cree, 1) : f.periode === 'cree7' ? dansLes(c.cree, 7) : f.periode === 'maj1' ? dansLes(c.maj, 1) : dansLes(c.maj, 7))))
       .sort(tris[tri])
   }, [etat.data, recherche, f, tri])
-  if (voir) return <Detail id={voir} onRetour={() => setVoir(null)} />
+  if (voir) return <Detail id={voir} onRetour={() => setVoir(null)} onOffre={(a) => setEtat((e) => ({ ...e, data: (e.data || []).map((c) => (c.id === voir ? { ...c, offre: a?.statut === 'active' ? a.offre : null, offre_offerte: a?.statut === 'active' } : c)) }))} />
   if (!etat.charge) return <p role="status" lang="fr" data-no-translate>Chargement…</p>
   if (!etat.ok) return <p role="alert" className="adm-erreur" lang="fr" data-no-translate>Erreur : {etat.erreur}</p>
   const actifs = Object.entries(f).filter(([, v]) => v)

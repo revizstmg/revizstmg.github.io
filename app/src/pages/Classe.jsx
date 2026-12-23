@@ -11,6 +11,7 @@ import { useStore } from '../store.jsx'
 import { useT } from '../i18n.js'
 import { subjectsForTrack, subjectsForProf } from '../data/tracks.js'
 import Qcm from '../games/Qcm.jsx'
+import { dayKey } from '../data/srs.js'
 import LiveSection from '../components/LiveMode.jsx'
 import {
   CLASSROOM_READY, deviceId, normalizeCode, todayKey, daysBetween, fetchActiveLive,
@@ -89,7 +90,8 @@ export default function Classe() {
     setStudentClasses((list) => list.some((c) => c.code === code) ? list : [...list, { code, label: code }])
     setClassCode(code); setJoining(false); setTab('overview')
   }
-  const switchClass = (code) => { setClassCode(code); setTab('overview'); setJoining(false) }
+  // Le code actif de l'élève suit son compte : sans cela, un rechargement ramenait l'ancienne classe.
+  const switchClass = (code) => { setClassCode(code); setTab('overview'); setJoining(false); if (role !== 'prof') upsertProfile({ class_code: code }).catch(() => {}) }
   const leave = async () => {
     if (leaving) return
     setLeaving(true); setClassError('')
@@ -206,10 +208,10 @@ export default function Classe() {
   useEffect(() => {
     let alive = true
     setMeta(null); setLive(null);setMetaError(false)
-    loadMeta()?.then((data) => { if (alive) setMeta(data) }).catch(() => {if(alive)setMetaError(true)})
+    loadMeta()?.then((data) => { if (alive) setMeta(data || {}) }).catch(() => {if(alive)setMetaError(true)})
     return () => { alive = false }
   }, [loadMeta])
-  const reloadMeta = () => {const code=classCode;setMetaError(false);return loadMeta()?.then(data=>{if(activeClass.current===code&&activeAccount.current===accountId)setMeta(data)}).catch(()=>{if(activeClass.current===code&&activeAccount.current===accountId)setMetaError(true)})}
+  const reloadMeta = () => {const code=classCode;setMetaError(false);return loadMeta()?.then(data=>{if(activeClass.current===code&&activeAccount.current===accountId)setMeta(data || {})}).catch(()=>{if(activeClass.current===code&&activeAccount.current===accountId)setMetaError(true)})}
 
   const refreshClass=()=>{
     const code=classCode;reloadMeta();setOverviewVersion(n=>n+1)
@@ -682,6 +684,7 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
 
 function QuizCard({ qz, role, accountId, t, onPlay, onResults, reload }) {
   const [assigning, setAssigning] = useState(false)
+  const [jour, setJour] = useState(qz.due_at ? dayKey(new Date(qz.due_at)) : '')
   const due = qz.due_at ? new Date(qz.due_at) : null
   const overdue = due && due < new Date()
   return (
@@ -701,9 +704,10 @@ function QuizCard({ qz, role, accountId, t, onPlay, onResults, reload }) {
         {role === 'prof' && <button onClick={async () => { if (confirm(t('deleteQuizConfirm'))) { try { await deleteQuiz(qz.id) } catch { alert(t('rankOffline')); return } reload() } }} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">{t('delete')}</button>}
       </div>
       {assigning && role === 'prof' && (
-        <div className="mt-2 flex items-center gap-2">
-          <input aria-label={t('dueBy')} type="date" defaultValue={qz.due_at ? qz.due_at.slice(0, 10) : ''} onChange={async (e) => { try { await assignQuiz(qz.id, e.target.value ? new Date(e.target.value + 'T23:59:00').toISOString() : null) } catch { alert(t('rankOffline')); return } reload() }}
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <input aria-label={t('dueBy')} type="date" min={todayKey()} value={jour} onChange={(e) => setJour(e.target.value)}
             className="rounded-lg border border-slate-200 bg-transparent px-2 py-1.5 text-sm dark:border-slate-700" />
+          <button disabled={!jour || jour < todayKey()} onClick={async () => { try { await assignQuiz(qz.id, new Date(jour + 'T23:59:00').toISOString()) } catch { alert(t('rankOffline')); return } reload() }} className="btn-primary !min-h-0 !py-2 text-xs">{t('save')}</button>
           <button onClick={async () => { try { await assignQuiz(qz.id, null) } catch { alert(t('rankOffline')); return } reload() }} className="text-xs font-semibold text-slate-400 hover:underline">{t('removeDeadline')}</button>
         </div>
       )}
@@ -780,7 +784,7 @@ function QuizBuilder({ classCode, authorName, accountId, propose, t, onCancel, o
   const [bulk, setBulk] = useState('')
   const [bulkMsg, setBulkMsg] = useState('')
   // Import rapide : un bloc par question (ligne vide entre blocs). 1re ligne =
-  // question ; lignes suivantes = choix (préfixe * ou + = bonne réponse) ;
+  // question ; lignes suivantes = choix (préfixe * = bonne réponse) ;
   // ligne « = … » = explication (optionnelle).
   const parseBulk = () => {
     const out = []
@@ -791,14 +795,16 @@ function QuizBuilder({ classCode, authorName, accountId, propose, t, onCancel, o
       for (let i = 1; i < lines.length; i++) {
         let l = lines[i]
         if (l.startsWith('=')) { explain = l.slice(1).trim(); continue }
-        if (/^[*+]/.test(l)) { l = l.replace(/^[*+]\s*/, ''); answer = choices.length }
+        if (l.startsWith('*')) { l = l.slice(1).trim(); answer = choices.length }
         if (choices.length < 6) choices.push(l)
       }
       if (choices.length >= 2) out.push({ q, choices, answer: Math.min(answer, choices.length - 1), explain })
     }
     if (!out.length) { setBulkMsg(t('bulkNone')); return }
-    setQuestions((qs) => { const kept = qs.filter(validQuestion); return [...kept, ...out] })
-    setBulk(''); setShowBulk(false); setBulkMsg('')
+    const gardees = questions.filter(validQuestion)
+    const enTrop = gardees.length + out.length - 30
+    setQuestions([...gardees, ...out].slice(0, 30))
+    setBulk(''); setShowBulk(false); setBulkMsg(enTrop > 0 ? t('bulkTooMany').replace('{n}', enTrop) : '')
   }
   const setQ = (i, patch) => setQuestions((qs) => qs.map((q, j) => (j === i ? { ...q, ...patch } : q)))
   const setChoice = (i, k, val) => setQuestions((qs) => qs.map((q, j) => (j === i ? { ...q, choices: q.choices.map((c, m) => (m === k ? val : c)) } : q)))
@@ -835,6 +841,7 @@ function QuizBuilder({ classCode, authorName, accountId, propose, t, onCancel, o
         {!propose && (
           <button type="button" onClick={() => setShowBulk((v) => !v)} className="mt-3 text-xs font-semibold text-[var(--c-accent-texte)] hover:underline">⚡ {t('bulkImport')}</button>
         )}
+        {!showBulk && bulkMsg && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{bulkMsg}</p>}
         {showBulk && !propose && (
           <div className="mt-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
             <p className="mb-1.5 whitespace-pre-line text-xs text-slate-500 dark:text-slate-400">{t('bulkHelp')}</p>
@@ -928,7 +935,7 @@ function DuelList({ classCode, name, t }) {
       try {
         if (ctx.duelId) await acceptDuel({ id: ctx.duelId, name, score: correct, total })
         else await createDuel({ requestId: ctx.requestId, classCode, quizId: ctx.quiz.id, quizTitle: ctx.quiz.title, name, score: correct, total })
-      } catch { setTransmission({ correct, total, status: 'error' }); return }
+      } catch (e) { setTransmission({ correct, total, status: e?.message === 'duel_pris' ? 'pris' : 'error' }); return }
       finally { sending.current = false }
       setTransmission(null); setCtx(null); setView('list')
     }
@@ -938,7 +945,7 @@ function DuelList({ classCode, name, t }) {
         <h2 className="font-display text-xl font-semibold">⚔️ {ctx.quiz.title || t('quizUntitled')}</h2>
         {transmission ? <section className="card space-y-3 p-5" aria-live="polite">
           <p>{transmission.correct} / {transmission.total}</p>
-          {transmission.status === 'sending' ? <p>{t('duelSending')}</p> : <><p role="alert">{t('duelSendError')}</p><button className="btn-primary" onClick={() => onDone(transmission)}>{t('retry')}</button></>}
+          {transmission.status === 'sending' ? <p>{t('duelSending')}</p> : transmission.status === 'pris' ? <p role="alert">{t('duelTaken')}</p> : <><p role="alert">{t('duelSendError')}</p><button className="btn-primary" onClick={() => onDone(transmission)}>{t('retry')}</button></>}
         </section> : <Qcm game={game} mode="training" color="var(--c-accent)" onDone={onDone} />}
       </div>
     )
@@ -979,14 +986,16 @@ function DuelList({ classCode, name, t }) {
 
       {done.length > 0 && <p className="pt-1 text-xs font-semibold uppercase tracking-wide text-slate-400">{t('finishedDuels')}</p>}
       {done.map((d) => {
-        const aWin = d.challenger_score >= (d.opponent_score ?? -1)
+        const egalite = d.challenger_score === d.opponent_score
+        const aWin = !egalite && d.challenger_score > (d.opponent_score ?? -1)
+        const bWin = !egalite && !aWin
         return (
           <div key={d.id} className="card p-3.5">
             <p className="mb-1 text-xs text-slate-400">{d.quiz_title}</p>
             <div className="flex items-center gap-2 text-sm">
-              <span className={`flex-1 font-semibold ${aWin ? '' : 'opacity-60'}`}>{aWin && '👑 '}{d.challenger_name} <span className="text-slate-400">{d.challenger_score}/{d.challenger_total}</span></span>
-              <span className="text-slate-300">vs</span>
-              <span className={`flex-1 text-right font-semibold ${!aWin ? '' : 'opacity-60'}`}>{!aWin && '👑 '}{d.opponent_name} <span className="text-slate-400">{d.opponent_score}/{d.opponent_total}</span></span>
+              <span className={`flex-1 font-semibold ${bWin ? 'opacity-60' : ''}`}>{aWin && '👑 '}{d.challenger_name} <span className="text-slate-400">{d.challenger_score}/{d.challenger_total}</span></span>
+              <span className="text-slate-500 dark:text-slate-300">{egalite ? `🤝 ${t('duelTie')}` : 'vs'}</span>
+              <span className={`flex-1 text-right font-semibold ${aWin ? 'opacity-60' : ''}`}>{bWin && '👑 '}{d.opponent_name} <span className="text-slate-400">{d.opponent_score}/{d.opponent_total}</span></span>
             </div>
           </div>
         )
@@ -1067,7 +1076,7 @@ function WallTab({ classCode, role, name, track, t }) {
           <div key={it.id} className={`card p-4 ${it.kind === 'announce' ? 'border-l-4' : ''}`} style={it.kind === 'announce' ? { borderColor: 'var(--c-accent)' } : undefined}>
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--c-accent-texte)' }}>{badge}</p>
-              {canManage && <button onClick={async () => { try { await deleteWall(it.id) } catch { alert(t('rankOffline')); return } load() }} className="text-xs text-slate-400 hover:text-rose-500">✕</button>}
+              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id) } catch { alert(t('rankOffline')); return } load() }} className="text-xs text-slate-400 hover:text-rose-500">✕</button>}
             </div>
             {it.kind === 'sos' && it.chapter_label && <p className="mt-1 text-sm font-semibold">📚 {it.chapter_label}</p>}
             <p className="mt-1 whitespace-pre-wrap text-sm">{it.text}</p>
@@ -1174,7 +1183,8 @@ function ProfTab({ sub, setSub, classCode, name, track, meta, reloadMeta, t }) {
       </div>
       {sub === 'board' && <ProfDashboard classCode={classCode} track={track} t={t} />}
       {sub === 'groups' && <ProfGroups classCode={classCode} t={t} />}
-      {sub === 'settings' && <ProfSettings classCode={classCode} name={name} track={track} meta={meta} reloadMeta={reloadMeta} t={t} />}
+      {sub === 'settings' && !meta && <Loading />}
+      {sub === 'settings' && meta && <ProfSettings key={classCode} classCode={classCode} name={name} track={track} meta={meta} reloadMeta={reloadMeta} t={t} />}
     </div>
   )
 }
@@ -1213,12 +1223,12 @@ function ProfDashboard({ classCode, track, t }) {
   const trackSubjects = matieresTravaillees.length ? matieresTravaillees : toutesMatieres
   const subjAvg = (sid) => students.length ? Math.round(students.reduce((a, m) => a + Number(m.subjects?.[sid] || 0), 0) / students.length) : 0
   const memberAvg = (m) => trackSubjects.length ? Math.round(trackSubjects.reduce((a, s) => a + Number(m.subjects?.[s.id] || 0), 0) / trackSubjects.length) : 0
-  const isAtRisk = (m) => daysSinceDay(m.active_day) > 7 || m.courses_week === 0 || memberAvg(m) < 25
-  const statusTag = (m) => daysSinceDay(m.active_day) > 7 ? { label: t('inactiveTag'), color: '#9f362e' } : (memberAvg(m) < 30 ? { label: t('strugglingTag'), color: '#8f501b' } : { label: t('okTag'), color: '#217451' })
+  const isAtRisk = (m) => daysSinceDay(m.active_day) >= 7 || memberAvg(m) < 25
+  const statusTag = (m) => daysSinceDay(m.active_day) >= 7 ? { label: t('inactiveTag'), color: '#9f362e' } : (memberAvg(m) < 30 ? { label: t('strugglingTag'), color: '#8f501b' } : { label: t('okTag'), color: '#217451' })
 
   const lacunes = students.length ? trackSubjects.map((s) => ({ s, v: subjAvg(s.id) })).sort((a, b) => a.v - b.v) : []
   const classAvg = students.length ? Math.round(students.reduce((a, m) => a + memberAvg(m), 0) / students.length) : 0
-  const activeWk = students.filter((m) => m.courses_week > 0).length
+  const activeWk = students.filter((m) => daysSinceDay(m.active_day) < 7).length
   const atRiskCount = students.filter(isAtRisk).length
 
   // Statistiques avancées : médiane (plus robuste que la moyenne), participation,
@@ -1517,16 +1527,16 @@ function ExclusList({ classCode, t }) {
   useEffect(() => { let vivant = true; fetchBans(classCode).then((l) => { if (vivant) setIds(l) }).catch(() => {}); return () => { vivant = false } }, [classCode])
   if (!ids.length) return null
   const reintegrer = async (id) => {
-    try { await unbanStudent({ classCode, deviceId: id }); setIds((l) => l.filter((x) => x !== id)); setErreur(false) } catch { setErreur(true) }
+    try { await unbanStudent({ classCode, deviceId: id }); setIds((l) => l.filter((x) => x.id !== id)); setErreur(false) } catch { setErreur(true) }
   }
   return (
     <div className="card p-4">
       <h3 className="font-display font-semibold">🚫 {t('bannedTitle')}</h3>
       {erreur && <p role="alert" className="class-alert mt-2">{t("reinstateFailed")}</p>}
       <ul className="mt-2 space-y-1.5">
-        {ids.map((id, i) => (
+        {ids.map(({ id, nom }, i) => (
           <li key={id} className="flex items-center justify-between gap-2 text-sm">
-            <span>{t('bannedStudent')} {i + 1}</span>
+            <span>{nom || `${t('bannedStudent')} ${i + 1}`}</span>
             <button type="button" onClick={() => reintegrer(id)} className="btn-ghost !min-h-0 !py-1 text-xs">{t('reinstate')}</button>
           </li>
         ))}
@@ -1536,7 +1546,6 @@ function ExclusList({ classCode, t }) {
 }
 
 function ProfSettings({ classCode, name, track, meta, reloadMeta, t }) {
-  const [bname, setBname] = useState(meta?.blason_name || '')
   const [bemoji, setBemoji] = useState(meta?.blason_emoji || '🏫')
   const [bcolor, setBcolor] = useState(meta?.blason_color || GROUP_COLORS[0])
   const [goal, setGoal] = useState(meta?.goal_target || 0)
@@ -1549,7 +1558,7 @@ function ProfSettings({ classCode, name, track, meta, reloadMeta, t }) {
   const chosenSubj = trackSubjects.find((s) => s.id === csid)
 
   const flash = (msg,error=false) => { setSaveError(error);setSaved(msg); setTimeout(() => setSaved(''), 2500) }
-  const saveBlason = async () => { try { await upsertMeta(classCode, { blason_name: bname.trim(), blason_emoji: bemoji, blason_color: bcolor }) ; flash(t('saved')); reloadMeta() } catch { flash(t('postFailed'),true) } }
+  const saveBlason = async () => { try { await upsertMeta(classCode, { blason_emoji: bemoji, blason_color: bcolor }) ; flash(t('saved')); reloadMeta() } catch { flash(t('postFailed'),true) } }
   const saveGoal = async () => { try { await upsertMeta(classCode, { goal_target: Math.max(0, Math.min(100000, Math.round(Number(goal) || 0))) }); flash(t('saved')); reloadMeta() } catch { flash(t('postFailed'),true) } }
   const saveAnnounce = async () => {
     const espace = `annonce:${classCode}`
@@ -1574,8 +1583,6 @@ function ProfSettings({ classCode, name, track, meta, reloadMeta, t }) {
       {/* Blason */}
       <details className="card p-4">
         <summary className="font-display font-semibold">🛡️ {t('classCrest')}</summary>
-        <input aria-label={t('crestNamePlaceholder')} value={bname} onChange={(e) => setBname(e.target.value)} maxLength={40} placeholder={t('crestNamePlaceholder')}
-          className="mt-2 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:border-[var(--c-accent)] dark:border-slate-700" />
         <div className="mt-2 flex flex-wrap gap-1.5">{GROUP_EMOJIS.concat(['🏫', '🎓', '📚']).map((e) => <button key={e} onClick={() => setBemoji(e)} aria-pressed={bemoji===e} className={`grid h-8 w-8 place-items-center rounded-lg text-base ${bemoji === e ? 'ring-2' : 'ring-1 ring-slate-200 dark:ring-slate-700'}`} style={bemoji === e ? { boxShadow: 'inset 0 0 0 2px var(--c-accent)' } : undefined}>{e}</button>)}</div>
         <div className="mt-2 flex flex-wrap gap-1.5">{GROUP_COLORS.map((c) => <button key={c} onClick={() => setBcolor(c)} aria-pressed={bcolor===c} aria-label={c} className={`h-8 w-8 rounded-lg ${bcolor === c ? 'ring-2 ring-offset-2 ring-slate-400 dark:ring-offset-slate-900' : ''}`} style={{ backgroundColor: c }} />)}</div>
         <button onClick={saveBlason} className="btn-primary mt-3 w-full !min-h-0 !py-2 text-sm">{t('save')}</button>

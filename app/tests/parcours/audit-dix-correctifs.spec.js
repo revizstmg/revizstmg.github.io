@@ -75,7 +75,7 @@ test('formules : reprise hors filtre, erreurs et redémarrage conservent les for
  const errors=await preparer(page,etatEleve({track:{level:'premiere-stmg'}}))
  await page.goto('./#/atelier-formules');await attendreAccueil(page)
  await page.getByRole('button',{name:'OK',exact:true}).click()
- await page.getByLabel('Programme affiché').selectOption('all')
+ await page.locator('[data-filtres] summary').click();await page.getByLabel('Programme affiché').selectOption('all')
  await page.getByRole('checkbox',{name:/^Montant de la TVA /}).check()
  await page.getByLabel('Exercices par formule').selectOption('1')
  await page.getByRole('button',{name:'Générer mes exercices',exact:true}).click()

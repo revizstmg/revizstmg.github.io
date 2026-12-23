@@ -152,7 +152,7 @@ function ChapitreCours() {
 
       <header className="page-hero page-hero-compact flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="chapter-kicker text-[0.7rem] font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--editorial-gold)' }}><CourseText text={theme.name} /> · {numerotation}</p>
+          <p className="chapter-kicker text-[0.7rem] font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--editorial-gold)' }}>{numerotation} · <CourseText text={theme.name} /></p>
           <h1 className="font-display text-2xl font-medium leading-tight"><CourseText text={chapter.title} /></h1>
         </div>
         <div className="chapter-hero-actions no-print flex shrink-0 items-center gap-1.5">

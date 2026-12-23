@@ -297,7 +297,7 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   }
   await expect(page.locator('[data-calcul-avancement]')).toContainText('15 calculs terminés sur 15')
   // 14 lignes justes à 5 XP (une avec indice ? non : l'indice a été ouvert sur la ligne 1, vue par la solution) + bonus d'entreprise
-  expect(await xpAffiche(page)).toBe(14 * 5 + 25)
+  expect(await xpAffiche(page)).toBe(14 * 5 + Math.round((25 * 14) / 15)) // bonus réduit : une ligne vue par la solution
 
   // analyse : les trois phrases justes
   const analyse = page.locator('[data-analyse]')
@@ -312,7 +312,7 @@ test('calcul guidé : saisie tolérante, indice, erreur ciblée, solution, entre
   await page.locator('[data-valider-analyse]').click()
   await expect(analyse).toContainText('3 sur 3 phrases justes')
   await expect(analyse.locator('[data-analyse-modele]')).toContainText('Conclusion')
-  expect(await xpAffiche(page)).toBe(14 * 5 + 25 + 10)
+  expect(await xpAffiche(page)).toBe(14 * 5 + Math.round((25 * 14) / 15) + 10)
   await expect((await badges(page)).locator('summary')).toContainText('0 sur 5') // la solution a servi : pas de badge
   await allerOnglet(page, 'calcul')
 

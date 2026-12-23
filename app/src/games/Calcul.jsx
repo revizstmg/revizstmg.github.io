@@ -44,6 +44,7 @@ export default function Calcul({ game, mode, color, onDone }) {
   const [correct, setCorrect] = useState(0)
   const [val, setVal] = useState('')
   const [checked, setChecked] = useState(false)
+  const [illisible, setIllisible] = useState(false)
   const elapsed = useStopwatch(mode === 'defi')
   const q = set[i]
 
@@ -52,8 +53,10 @@ export default function Calcul({ game, mode, color, onDone }) {
 
   const check = () => {
     if (checked || val.trim() === '') return
-    setChecked(true)
-    if (num !== null && Math.abs(num - q.answer) <= (q.tolerance ?? 0.01)) setCorrect((c) => c + 1)
+    // Une saisie qui n'est pas un nombre n'est pas une erreur de calcul : on demande de la corriger.
+    if (num === null) { setIllisible(true); return }
+    setIllisible(false); setChecked(true)
+    if ( Math.abs(num - q.answer) <= (q.tolerance ?? 0.01)) setCorrect((c) => c + 1)
   }
   const next = () => {
     bilan.current[ok ? 'reussies' : 'ratees'].push(q)
@@ -76,7 +79,7 @@ export default function Calcul({ game, mode, color, onDone }) {
         <BoutonMoins val={val} setVal={setVal} disabled={checked} />
         <input
           value={val}
-          onChange={(e) => setVal(e.target.value)}
+          onChange={(e) => { setVal(e.target.value); setIllisible(false) }}
           onKeyDown={(e) => e.key === 'Enter' && (checked ? next() : check())}
           disabled={checked}
           inputMode="decimal"
@@ -90,6 +93,7 @@ export default function Calcul({ game, mode, color, onDone }) {
         {q.unit && <span className="grid place-items-center rounded-xl bg-slate-100 px-4 text-lg font-bold text-slate-500 dark:text-slate-400 dark:bg-slate-800">{q.unit}</span>}
       </div>
 
+      {illisible && !checked && <p role="alert" lang="fr" data-no-translate className="mt-2 text-sm font-semibold text-rose-700 dark:text-rose-300">Écris seulement un nombre, par exemple 1 250 ou 12,5.</p>}
       {!checked ? (
         <button onClick={check} disabled={val.trim() === ''} className="btn-primary mt-4 w-full" style={{ backgroundColor: color }}>{t('check')}</button>
       ) : (

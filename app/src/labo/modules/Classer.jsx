@@ -80,7 +80,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
         <p className={sansTete ? 'font-semibold leading-snug' : 'mt-2 text-sm'} data-classer-consigne><Txt>{exercice.consigne}</Txt></p>
         <p className="mt-2 text-sm labo-doux">{!sansTete && 'Touche la catégorie de chaque élément. '}{places} sur {elements.length} rangés.</p>
       </div>
-      {!sansTete && <Astuce cle="classer">Un élément, une catégorie. Entrée pour vérifier.</Astuce>}
+      {!sansTete && <Astuce cle="classer">Un élément, une catégorie.</Astuce>}
 
       <ul className="labo-classer" data-classer-liste>
         {elements.map((e) => {

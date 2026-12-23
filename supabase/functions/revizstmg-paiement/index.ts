@@ -12,7 +12,7 @@
 //   STRIPE_SECRET_KEY (sk_test_… puis sk_live_…), STRIPE_WEBHOOK_SECRET (whsec_…),
 //   SITE_URL (facultatif, défaut https://revizstmg.github.io).
 // Sans STRIPE_SECRET_KEY, la fonction répond « not_configured » et le site cache les boutons.
-import { OFFRES, OFFRE_GO, PERIODES, TARIFS_VERSION, STATUTS_ACTIFS, cleDePrix, ligneDepuisAbonnement, parametresCheckout, verifierSignature, ligneDuMode } from './logique.js'
+import { OFFRES, OFFRE_GO, PERIODES, TARIFS_VERSION, STATUTS_ACTIFS, estActif, cleDePrix, ligneDepuisAbonnement, parametresCheckout, verifierSignature, ligneDuMode } from './logique.js'
 import { obtenirPrixStripe } from './prix.js'
 
 const env = (k: string) => Deno.env.get(k) || ''
@@ -175,7 +175,7 @@ async function action(req: Request) {
     // Compteurs d'utilisation de l'IA du compte (export RGPD « Télécharger mes données »).
     let usage: unknown[] = []
     try { usage = (await base(`revizstmg_ia_usage?user_id=eq.${encodeURIComponent(u.id)}&select=fonction,periode,n&order=periode.desc&limit=200`)) || [] } catch { usage = [] }
-    return json({ mode: MODE_TEST ? 'test' : 'reel', abonnement: ligne ? { offre, periode, statut, periode_fin, annulation_prevue, mode_test } : null, usage })
+    return json({ mode: MODE_TEST ? 'test' : 'reel', abonnement: ligne ? { offre, periode, statut, periode_fin, annulation_prevue, mode_test, offert: !ligne.stripe_subscription_id } : null, usage })
   }
 
   // Client Stripe : créé une fois par compte, retenu en base.
@@ -220,7 +220,8 @@ async function action(req: Request) {
     if (corps.majeur !== true) return json({ error: 'majeur_requis' }, 400)
     const cle = cleDePrix(corps.offre, corps.periode)
     if (!cle) return json({ error: 'offre_inconnue' }, 400)
-    if (ligne && STATUTS_ACTIFS.includes(ligne.statut)) return json({ error: 'deja_abonne' }, 409)
+    // estActif tient compte de la date de fin : une offre donnée et terminée n'empêche plus de s'abonner.
+    if (estActif(ligne)) return json({ error: 'deja_abonne' }, 409)
     // Contrôle chez Stripe aussi : deux onglets ou un webhook en retard ne doivent pas doubler l'abonnement.
     if (ligne?.stripe_customer_id) {
       const existants = await stripe(`/v1/subscriptions?customer=${encodeURIComponent(ligne.stripe_customer_id)}&status=all&limit=10`)

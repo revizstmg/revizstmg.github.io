@@ -95,7 +95,8 @@ totaux, pas lire ni modifier autre chose.
 
 ## Les migrations
 
-Les 14 fichiers de `migrations/` sont la copie exacte des migrations appliquées sur
+Les fichiers de `migrations/` sont la copie des migrations, sauf `20261223120000_revizstmg_corrections_relecture.sql` : **proposée,
+pas encore appliquée**. Les 14 premiers sont la copie exacte des migrations appliquées sur
 Supabase (table `supabase_migrations.schema_migrations`). Chaque fichier a été
 comparé au serveur par empreinte md5 le 5 octobre 2026 : ils sont identiques.
 

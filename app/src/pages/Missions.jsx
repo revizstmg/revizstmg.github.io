@@ -10,10 +10,12 @@ import GameHost from '../games/GameHost.jsx'
 import Introuvable from './Introuvable.jsx'
 import './Missions.css'
 
+const cours = { fr: 'Cours', en: 'Lessons', es: 'Cursos', it: 'Lezioni', de: 'Kurse', ar: 'الدروس' }
+
 export default function Missions() {
  const {state}=useStore(),{sid,tid,cidx}=useParams()
  if(!state.track)return <Navigate to="/" replace/>
- if(!missionSubjects(state.track).some(s=>s.id===sid&&s.chapters.some(t=>t.id===tid)))return <Introuvable retour={{to:'/cours',label:missionMessages[state.lang]?.course || missionMessages.fr.course}}/>
+ if(!missionSubjects(state.track).some(s=>s.id===sid&&s.chapters.some(t=>t.id===tid)))return <Introuvable retour={{to:'/cours',label:cours[state.lang] || cours.fr}}/>
  return <MissionPage key={(state.account?.id || 'trial')+':'+sid+':'+tid+':'+cidx} sid={sid} tid={tid} index={Number(cidx)}/>
 }
 function MissionPage({sid,tid,index}) {
@@ -34,7 +36,7 @@ function MissionPage({sid,tid,index}) {
   const title=m[run]+(run==='boss'?' · '+fmt(m.round,{n:round+1}):'')
   return {...game,title}
  },[mission,run,round,m])
- if(!mission)return <Introuvable retour={{to:'/cours',label:m.course}}/>
+ if(!mission)return <Introuvable retour={{to:'/cours',label:cours[state.lang] || cours.fr}}/>
  const status=missionStatus(state.missions,tid,index)
  const courseUrl='/subject/'+sid+'/theme/'+tid+'/chapter/'+index
  const target=nextMissionTarget(state,{themeId:tid,chapterIndex:index})

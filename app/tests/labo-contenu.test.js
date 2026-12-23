@@ -95,6 +95,9 @@ describe('Labo de test (fixture) : sert de modèle et de banc d’essai du valid
   })
   it('le contrat de calcul : tolérances, erreurs classiques, anciens noms', () => {
     expect(toleranceParDefaut('€')).toBe(1)
+    expect(toleranceParDefaut('€', 2)).toBe(0.01) // « 1 € » n'est pas « 2 € »
+    expect(toleranceParDefaut('€', 22.4)).toBe(0.5) // arrondi à l'euro accepté
+    expect(toleranceParDefaut('€', 1234.5)).toBe(1)
     expect(toleranceParDefaut('%')).toBe(0.05)
     expect(toleranceParDefaut('')).toBe(0.01)
     const e = normaliserCalcul(genererTva(creerRng(3)))

@@ -29,6 +29,15 @@ async function telechargerMesDonnees(state) {
   if (state.account?.id) {
     try { const etat = await lireEtatPaiement(); donnees.abonnement = etat.abonnement || null; donnees.utilisation_ia = etat.usage || [] } catch { donnees.abonnement_indisponible = true /* paiements fermés ou hors ligne : le fichier le dit */ }
   }
+  // Le reste de ce que l'application garde sur l'appareil (Labo, copies, notes, réglages), sauf les jetons de connexion.
+  donnees.appareil = {}
+  try {
+    for (const cle of Object.keys(localStorage)) {
+      if (!/^(stmg|revizstmg)[_-]/.test(cle) || /session|oauth|^stmg_progress_v2/.test(cle)) continue
+      const brut = localStorage.getItem(cle)
+      try { donnees.appareil[cle] = JSON.parse(brut) } catch { donnees.appareil[cle] = brut }
+    }
+  } catch { /* stockage indisponible */ }
   const url = URL.createObjectURL(new Blob([JSON.stringify(donnees, null, 2)], { type: 'application/json' }))
   const a = document.createElement('a')
   a.href = url
@@ -135,7 +144,6 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
       {/* En-tête identité */}
       <section className="identity-hero card-lux relative overflow-hidden rounded-[1.6rem] p-6 text-[#f4ecd8] sm:p-8"
         style={{ background: 'linear-gradient(135deg, #172d30 0%, #24423f 100%)', border: '1px solid color-mix(in srgb, var(--c-accent) 30%, transparent)' }}>
-        <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full" style={{ background: 'radial-gradient(circle, color-mix(in srgb, var(--c-accent) 32%, transparent), transparent 70%)' }} />
         <div className="relative flex items-center gap-4 sm:gap-5">
           <span className="monogram h-20 w-20 shrink-0 overflow-hidden text-3xl" aria-hidden>
             {photo ? <img src={photo} alt="" className="h-full w-full rounded-full object-cover" /> : mono}
@@ -162,7 +170,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
         </div>
       </section>
 
-      <nav aria-label="Mon espace" className="flex gap-2"><button style={{ transitionProperty: 'transform' }} aria-pressed={!settings} className={!settings ? "btn-primary" : "btn-ghost"} onClick={() => setParams({})}>Mes progrès</button><Link className="btn-ghost" to="/parametres">Réglages</Link></nav>
+      <nav aria-label="Mon espace" className="mt-4 flex gap-2"><button style={{ transitionProperty: 'transform' }} aria-pressed={!settings} className={!settings ? "btn-primary" : "btn-ghost"} onClick={() => setParams({})}>Mes progrès</button><Link className="btn-ghost" to="/parametres">Réglages</Link></nav>
       </div><div hidden={settings} className="space-y-5">
       {/* Statistiques */}
       <section hidden={role==='prof'}>

@@ -25,6 +25,7 @@ async function rpc(nom: string, args: Record<string, unknown> = {}) {
     method: 'POST',
     headers: { apikey: CLE_SERVICE, Authorization: `Bearer ${CLE_SERVICE}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(args),
+    signal: AbortSignal.timeout(15000),
   })
   if (!r.ok) throw new Error(`${nom} : ${r.status} ${await r.text()}`)
   const t = await r.text()
@@ -66,6 +67,7 @@ async function envoyer(endpoint: string, k: Cles) {
   try {
     const r = await fetch(endpoint, {
       method: 'POST',
+      signal: AbortSignal.timeout(10000), // un service muet ne bloque pas les autres rappels
       headers: { TTL: '14400', Urgency: 'normal', Authorization: `vapid t=${jeton}, k=${k.publique}`, 'Content-Length': '0' },
     })
     await r.body?.cancel()
