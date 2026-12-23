@@ -147,9 +147,9 @@ describe('Labo : plan d’une matière', () => {
       expect(etatLabo(p, l.cle, mods).etat, l.cle).toBe('maitrise')
     }
   })
-  it('une matière sans programme déclaré (droit) range les Labos légers par thème', async () => {
-    await chargerMatiere('droit')
-    const themes = plan('droit')
+  it('une matière sans programme déclaré (philosophie) range les Labos légers par thème', async () => {
+    await chargerMatiere('philosophie')
+    const themes = plan('philosophie')
     expect(themes.length).toBeGreaterThan(0)
     for (const t of themes) { expect(t.groupes).toHaveLength(1); expect(t.groupes[0].titre).toBeNull() }
     expect(lignesDuPlan(themes).every((l) => l.labo.auto && !l.riche)).toBe(true)
