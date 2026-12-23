@@ -548,7 +548,7 @@
     "terminale": true,
     "formula": "E(X) = n × p",
     "note": "",
-    "group": "Loi binomiale, loi normale et estimation",
+    "group": "Loi binomiale",
     "course": "math-c6",
     "coursePremiere": "math-c6",
     "decimals": 4
@@ -2464,7 +2464,7 @@
     "terminale": true,
     "formula": "P(X = k) = C(n, k) × pᵏ × (1 − p)ⁿ⁻ᵏ",
     "note": "à la calculatrice",
-    "group": "Loi binomiale, loi normale et estimation",
+    "group": "Loi binomiale",
     "course": "math-c6",
     "target": "Calculer P(X = k).",
     "coursePremiere": "math-c6",
@@ -2507,7 +2507,7 @@
     "terminale": true,
     "formula": "P(X ≥ k) = 1 − P(X ≤ k − 1)",
     "note": "",
-    "group": "Loi binomiale, loi normale et estimation",
+    "group": "Loi binomiale",
     "course": "math-c6",
     "target": "Calculer P(X ≥ k).",
     "coursePremiere": "math-c6",
@@ -2550,7 +2550,7 @@
     "terminale": true,
     "formula": "V(X) = n × p × (1 − p)",
     "note": "",
-    "group": "Loi binomiale, loi normale et estimation",
+    "group": "Loi binomiale",
     "course": "math-c6",
     "coursePremiere": "math-c6",
     "decimals": 4
@@ -2595,7 +2595,7 @@
     "terminale": true,
     "formula": "σ(X) = √(n × p × (1 − p))",
     "note": "",
-    "group": "Loi binomiale, loi normale et estimation",
+    "group": "Loi binomiale",
     "course": "math-c6",
     "coursePremiere": "math-c6",
     "decimals": 4
@@ -2696,16 +2696,16 @@
       {
         "symbol": "a",
         "label": "Net financier",
-        "min": 100,
+        "min": 400,
         "max": 1000,
-        "step": 20
+        "step": 100
       },
       {
         "symbol": "b",
         "label": "TVA",
-        "min": 100,
-        "max": 1000,
-        "step": 20
+        "min": 40,
+        "max": 80,
+        "step": 10
       }
     ],
     "expression": [
@@ -3080,29 +3080,29 @@
       {
         "symbol": "a",
         "label": "Valeur ajoutée",
-        "min": 100,
-        "max": 1000,
-        "step": 20
+        "min": 1000,
+        "max": 3000,
+        "step": 100
       },
       {
         "symbol": "b",
         "label": "Subventions d’exploitation",
-        "min": 100,
-        "max": 1000,
+        "min": 20,
+        "max": 100,
         "step": 20
       },
       {
         "symbol": "c",
         "label": "Impôts et taxes",
-        "min": 100,
-        "max": 1000,
+        "min": 20,
+        "max": 100,
         "step": 20
       },
       {
         "symbol": "d",
         "label": "Charges de personnel",
-        "min": 100,
-        "max": 1000,
+        "min": 300,
+        "max": 800,
         "step": 20
       }
     ],
@@ -3135,29 +3135,29 @@
       {
         "symbol": "a",
         "label": "EBE",
-        "min": 100,
+        "min": 400,
         "max": 1000,
         "step": 20
       },
       {
         "symbol": "b",
         "label": "Autres produits",
-        "min": 100,
-        "max": 1000,
+        "min": 20,
+        "max": 100,
         "step": 20
       },
       {
         "symbol": "c",
         "label": "Dotations",
-        "min": 100,
-        "max": 1000,
+        "min": 40,
+        "max": 200,
         "step": 20
       },
       {
         "symbol": "d",
         "label": "Autres charges",
-        "min": 100,
-        "max": 1000,
+        "min": 20,
+        "max": 100,
         "step": 20
       }
     ],
@@ -3223,29 +3223,29 @@
       {
         "symbol": "a",
         "label": "RCAI",
-        "min": 100,
+        "min": 500,
         "max": 1000,
         "step": 20
       },
       {
         "symbol": "b",
         "label": "Résultat exceptionnel",
-        "min": 100,
-        "max": 1000,
+        "min": 20,
+        "max": 100,
         "step": 20
       },
       {
         "symbol": "c",
         "label": "Participation",
-        "min": 100,
-        "max": 1000,
+        "min": 20,
+        "max": 60,
         "step": 20
       },
       {
         "symbol": "d",
         "label": "Impôt sur les bénéfices",
         "min": 100,
-        "max": 1000,
+        "max": 240,
         "step": 20
       }
     ],

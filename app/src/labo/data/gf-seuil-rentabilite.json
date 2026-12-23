@@ -779,7 +779,7 @@
         "Augmenter le coût variable"
       ],
       "bonne": 0,
-      "indice": "Le seuil = charges fixes ÷ MCV.",
+      "indice": "Seuil en euros = charges fixes ÷ taux de MCV. Seuil en quantité = charges fixes ÷ MCV unitaire.",
       "explication": "Moins de charges fixes ou plus de MCV font baisser le seuil.",
       "notion": "Leviers",
       "section": 7,
@@ -1191,7 +1191,7 @@
       "id": "v35",
       "texte": "Si les ventes augmentent de 10 %, le seuil de rentabilité augmente de 10 %.",
       "vrai": false,
-      "explication": "Le seuil dépend des charges fixes et du taux de marge, pas du niveau des ventes.",
+      "explication": "Le seuil dépend des charges fixes et du taux de marge sur coût variable, pas du niveau des ventes.",
       "section": 7,
       "niveau": 3
     },

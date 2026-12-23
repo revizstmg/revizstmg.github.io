@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Ero » est l’imperfetto de essere à io.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : io ero, tu eri, lui era : essere est irrégulier.",
    "section": 0,
    "niveau": 2
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "L’imperfetto décrit une habitude du passé.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : da piccolo giocavo = quand j’étais petit, je jouais.",
    "section": 0,
    "niveau": 1
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "« Mentre » peut introduire une action en cours.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : mentre = pendant que : mentre mangiavo.",
    "section": 0,
    "niveau": 3
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "« Facevo » est l’imperfetto de fare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : fare reprend le radical fac- : facevo, facevi, faceva.",
    "section": 0,
    "niveau": 1
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "« Bevevo » vient de bere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : bere reprend le radical bev- : bevevo, bevevi, beveva.",
    "section": 0,
    "niveau": 3
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "Pour décrire la météo passée, on emploie souvent l’imperfetto.",
    "vrai": true,
-   "explication": "Vrai : faceva freddo. Cet énoncé est exact.",
+   "explication": "Vrai : faceva freddo.",
    "section": 0,
    "niveau": 1
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "L’imperfetto peut exprimer l’âge dans le passé : avevo dieci anni.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : avevo dieci anni = j’avais dix ans : c’est une description.",
    "section": 0,
    "niveau": 2
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Una volta » peut introduire un fait ponctuel.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : una volta sono caduto = une fois, je suis tombé.",
    "section": 0,
    "niveau": 3
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "Dire « Ogni giorno giocavo » exprime une répétition.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : ogni giorno = chaque jour : l’action se répète.",
    "section": 0,
    "niveau": 2
   }

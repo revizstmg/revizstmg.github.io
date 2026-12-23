@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "La cena è il pasto della sera.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la cena est le dîner ; la sera = le soir.",
    "section": 0,
    "niveau": 2
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "Il conto è la somma da pagare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il conto est l’addition : on dit « Il conto, per favore ».",
    "section": 0,
    "niveau": 2
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "Il secondo è spesso carne o pesce.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il secondo vient après il primo, souvent des pâtes ou du riz.",
    "section": 0,
    "niveau": 1
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "Il parmigiano è un formaggio.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il formaggio = le fromage ; il parmigiano vient de la région de Parme.",
    "section": 0,
    "niveau": 2
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "Una ricetta spiega come cucinare un piatto.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : una ricetta est une recette ; cucinare = cuisiner.",
    "section": 0,
    "niveau": 3
   },
@@ -514,7 +514,7 @@
    "id": "v12",
    "texte": "« Buon appetito ! » si dice prima di mangiare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la formule se dit avant de manger, comme « bon appétit ».",
    "section": 0,
    "niveau": 1
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "Il dolce è l’ultima portata di un pasto classico.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il dolce est le dessert ; una portata = un plat du repas.",
    "section": 0,
    "niveau": 2
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "Al mercato si possono comprare frutta e verdura.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la frutta = les fruits ; la verdura = les légumes.",
    "section": 0,
    "niveau": 1
   },

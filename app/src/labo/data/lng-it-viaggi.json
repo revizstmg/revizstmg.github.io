@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "La stazione è il luogo dove arrivano i treni.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la stazione = la gare ; i treni = les trains.",
    "section": 0,
    "niveau": 2
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "« Sempre dritto » significa « tout droit ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : sempre renforce ici dritto : continuer tout droit.",
    "section": 0,
    "niveau": 3
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "La valigia serve a mettere i vestiti per il viaggio.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la valigia = la valise ; i vestiti = les vêtements.",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "La fermata dell’autobus è il luogo dove il bus si ferma.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la fermata = l’arrêt ; fermarsi = s’arrêter.",
    "section": 0,
    "niveau": 2
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "Una camera doppia è pensata per due persone.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : una camera doppia = une chambre double ; singola = simple.",
    "section": 0,
    "niveau": 1
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "Per viaggiare all’estero può servire il passaporto.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : all’estero = à l’étranger ; il passaporto = le passeport.",
    "section": 0,
    "niveau": 3
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "« Scusi » è una formula adatta per fermare un passante con gentilezza.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : scusi est la forme de politesse ; à un ami, on dit scusa.",
    "section": 0,
    "niveau": 2
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "Prenotare significa riservare in anticipo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : prenotare = réserver ; in anticipo = à l’avance.",
    "section": 0,
    "niveau": 2
   }

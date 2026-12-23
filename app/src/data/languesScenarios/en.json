@@ -224,25 +224,25 @@
   },
   {
    "intro": "Faux ami classique",
-   "prompt": "« library » veut dire…",
+   "prompt": "« currently » veut dire…",
    "options": [
-    "la bibliothèque",
-    "la librairie",
-    "le livre",
-    "la liberté"
+    "actuellement",
+    "couramment",
+    "rapidement",
+    "récemment"
    ],
-   "why": "« Library » = bibliothèque. Librairie se dit « bookshop »."
+   "why": "« Currently » = actuellement. Couramment, pour une langue, se dit « fluently »."
   },
   {
    "intro": "Faux ami classique",
-   "prompt": "« to attend » veut dire…",
+   "prompt": "« to achieve a goal » veut dire…",
    "options": [
-    "assister à",
-    "attendre",
-    "s'occuper de",
-    "s'attacher à"
+    "atteindre un objectif",
+    "achever un blessé",
+    "acheter un but",
+    "abandonner un objectif"
    ],
-   "why": "« To attend » = assister à. Attendre se dit « to wait »."
+   "why": "« To achieve » = atteindre, réussir. Achever un travail se dit « to finish » ou « to complete »."
   }
  ],
  "serie": [

@@ -685,7 +685,7 @@
                 "la publicité à la télévision et à la radio"
               ],
               "answer": 0,
-              "explain": "Le RGPD impose consentement, finalité précise et sécurité des données ; la CNIL veille au respect."
+              "explain": "Le RGPD impose une base légale (comme le consentement), une finalité précise et la sécurité des données ; la CNIL veille au respect."
             },
             {
               "q": "La pollution d’une usine subie par les riverains est un exemple d’…",
@@ -736,7 +736,7 @@
             },
             {
               "front": "RGPD",
-              "back": "Règlement encadrant les données personnelles : consentement, finalité, sécurité (CNIL)."
+              "back": "Règlement encadrant les données personnelles : base légale (consentement, contrat…), finalité, sécurité (CNIL)."
             },
             {
               "front": "Externalité",

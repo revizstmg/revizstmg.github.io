@@ -2392,7 +2392,7 @@
     },
     {
       "id": "s3",
-      "question": "Écris le nom du document qui certifie une opération et permet de l'enregistrer : la pièce…",
+      "question": "Écris le nom du document qui prouve une opération et permet de l'enregistrer : la pièce…",
       "accepte": [
         "justificative",
         "pièce justificative",

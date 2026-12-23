@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Penso che » est suivi du congiuntivo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : c’est une opinion : penso che lui abbia ragione.",
    "section": 0,
    "niveau": 2
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "« Che io sia » est le subjonctif présent de essere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : che io sia, che tu sia, che lui sia : la forme est la même.",
    "section": 0,
    "niveau": 1
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "« Affinché » est suivi du congiuntivo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : affinché exprime un but, comme « afin que ».",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "« Bisogna che » est suivi du congiuntivo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : c’est une nécessité, comme « il faut que » : bisogna che tu venga.",
    "section": 0,
    "niveau": 2
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "« Che io vada » est le subjonctif de andare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : andare est irrégulier : che io vada, che noi andiamo.",
    "section": 0,
    "niveau": 1
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "« Che io faccia » est le subjonctif de fare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : fare est irrégulier : che io faccia, che noi facciamo.",
    "section": 0,
    "niveau": 2
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "Quand le sujet est le même, on préfère l’infinitif : voglio partire.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : voglio partire (moi), mais voglio che tu parta (toi).",
    "section": 0,
    "niveau": 3
   },
@@ -514,7 +514,7 @@
    "id": "v12",
    "texte": "« Che noi siamo » est identique à l’indicatif.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : noi siamo sert à l’indicatif et au subjonctif présent.",
    "section": 0,
    "niveau": 1
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "« Che loro abbiano » est le subjonctif de avere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : avere est irrégulier : che io abbia, che loro abbiano.",
    "section": 0,
    "niveau": 1
   },

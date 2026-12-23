@@ -47,7 +47,7 @@
   {
    "id": "f8",
    "recto": "noioso",
-   "verso": "ennuyeux, rasoir (pas « noyeux »)",
+   "verso": "ennuyeux, pénible (pas « noix », qui se dit noce)",
    "section": 0
   },
   {
@@ -163,7 +163,7 @@
     "une caméra",
     "une chambre",
     "une salle de réunion",
-    "un chambre froide"
+    "une chambre froide"
    ],
    "bonne": 1,
    "retours": [
@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« I genitori » sont père et mère.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : i genitori = les parents. « Parenti », lui, désigne la famille au sens large.",
    "section": 0,
    "niveau": 2
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "« Burro » signifie « beurre ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : burro = beurre. L’âne se dit asino.",
    "section": 0,
    "niveau": 1
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "« Camera » signifie « chambre ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : camera = chambre. L’appareil photo se dit macchina fotografica.",
    "section": 0,
    "niveau": 3
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "« Annoiarsi » signifie « s’ennuyer ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : mi annoio = je m’ennuie.",
    "section": 0,
    "niveau": 3
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "« Pretendere » signifie « exiger ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : pretendere = exiger. Prétendre se dit sostenere.",
    "section": 0,
    "niveau": 1
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "« Mobile » peut signifier « meuble ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : un mobile est un meuble ; i mobili = les meubles.",
    "section": 0,
    "niveau": 3
   },
@@ -514,7 +514,7 @@
    "id": "v12",
    "texte": "« Fattoria » signifie « ferme ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : fattoria = ferme. L’usine se dit fabbrica.",
    "section": 0,
    "niveau": 1
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Stanza » signifie « pièce ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : una stanza est une pièce de la maison.",
    "section": 0,
    "niveau": 3
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "« Sporco » signifie « sale ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : sporco = sale. Son contraire est pulito, propre.",
    "section": 0,
    "niveau": 2
   }

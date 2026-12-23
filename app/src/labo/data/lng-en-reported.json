@@ -626,35 +626,35 @@
    "categories": [
     {
      "id": "ing",
-     "libelle": "Verbe + -ing"
+     "libelle": "… + -ing"
     },
     {
      "id": "to",
-     "libelle": "Verbe + to + base"
+     "libelle": "… + to + base"
     },
     {
      "id": "that",
-     "libelle": "Verbe + that"
+     "libelle": "… + that"
     }
    ],
    "elements": [
     {
-     "texte": "suggest",
+     "texte": "apologise for",
      "categorie": "ing",
      "id": "e1"
     },
     {
-     "texte": "admit",
+     "texte": "accuse someone of",
      "categorie": "ing",
      "id": "e2"
     },
     {
-     "texte": "deny",
+     "texte": "congratulate someone on",
      "categorie": "ing",
      "id": "e3"
     },
     {
-     "texte": "promise",
+     "texte": "encourage someone",
      "categorie": "to",
      "id": "e4"
     },
@@ -669,7 +669,7 @@
      "id": "e6"
     },
     {
-     "texte": "agree",
+     "texte": "invite someone",
      "categorie": "to",
      "id": "e7"
     },
@@ -679,7 +679,7 @@
      "id": "e8"
     },
     {
-     "texte": "say",
+     "texte": "reply",
      "categorie": "that",
      "id": "e9"
     },

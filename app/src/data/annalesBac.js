@@ -1,5 +1,5 @@
 export const ANNALES_SOURCE = 'https://www.education.gouv.fr/brevet-bac-et-cap-les-sujets-des-examens-2026-504911'
-export const BAC_BO = 'https://www.education.gouv.fr/bo/2026/Special4/MENE2622652N'
+export const BAC_BO = 'https://www.education.gouv.fr/bo/2026/Hebdo44/MENE2627404N'
 const base = 'https://www.education.gouv.fr/sites/default/files/document/baccalaureat-technologique-2026-sciences-et-technologies-du-management-et-de-la-gestion-'
 export const CENTRES_BAC = [
   { id: 'metropole', label: 'Métropole · La Réunion · Mayotte', suffix: '_1' },

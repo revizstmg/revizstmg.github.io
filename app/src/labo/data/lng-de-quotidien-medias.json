@@ -126,7 +126,7 @@
     },
     {
       "id": "q3",
-      "question": "Ich ___ jeden Tag um sieben Uhr auf.",
+      "question": "Ich ___ jeden Tag um sieben Uhr auf. (Präsens)",
       "choix": [
         "stehst",
         "steht",
@@ -251,7 +251,7 @@
         "dem",
         "einen",
         "des",
-        "die"
+        "der"
       ],
       "bonne": 1,
       "indice": "Objet direct d’un nom masculin.",
@@ -260,13 +260,13 @@
         "Dem est le datif, il faut l’accusatif.",
         "",
         "Des est le génitif, pas l’objet direct.",
-        "Die n’est pas la forme du masculin à l’accusatif."
+        "Der est le nominatif, la forme du sujet."
       ],
       "notion": "Vocabulaire du quotidien et des médias"
     },
     {
       "id": "q10",
-      "question": "Ich ___ am Samstag einkaufen.",
+      "question": "Ich ___ am Samstag einkaufen. (Präsens)",
       "choix": [
         "gehe",
         "gehst",

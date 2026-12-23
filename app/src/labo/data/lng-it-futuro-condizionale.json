@@ -180,7 +180,7 @@
   },
   {
    "id": "q4",
-   "question": "Completa : « Loro ___ presto. » (venire)",
+   "question": "Completa : « Domani loro ___ presto. » (venire, al futuro)",
    "choix": [
     "verrebbero",
     "verranno",
@@ -277,7 +277,7 @@
    ],
    "bonne": 2,
    "retours": [
-    "Non : un ordre se dit au impératif.",
+    "Non : un ordre se dit à l’impératif.",
     "Non : le conditionnel n’exprime pas la certitude.",
     "",
     "Non : l’habitude se dit à l’imperfetto."
@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Parlerò » est un futur.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la terminaison -erò marque le futur à io : je parlerai.",
    "section": 0,
    "niveau": 2
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "« Vorrei » est plus poli que « voglio ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : vorrei = je voudrais ; voglio = je veux.",
    "section": 0,
    "niveau": 1
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "Le futur de avere à io est « avrò ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : avere perd une voyelle : avrò, avrai, avrà.",
    "section": 0,
    "niveau": 2
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "Le futur de fare à io est « farerò ».",
    "vrai": false,
-   "explication": "Faux : farò. Cet énoncé est inexact.",
+   "explication": "Faux : farò.",
    "section": 0,
    "niveau": 3
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "Le futur de pagare à io est « pagherò ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : on ajoute un h pour garder le son [g] : pagherò.",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "« Dovrei » peut exprimer un conseil ou une obligation douce.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : dovrei studiare = je devrais étudier.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "Le futur peut exprimer une probabilité : saranno le tre.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : saranno le tre = il doit être trois heures.",
    "section": 0,
    "niveau": 3
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "« Potrebbe » est la forme de lui/lei au condizionale de potere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : potrei, potresti, potrebbe : je pourrais, tu pourrais, il pourrait.",
    "section": 0,
    "niveau": 2
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Verrò » est le futur de venire.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : venire double le r : verrò, verrai, verrà.",
    "section": 0,
    "niveau": 3
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "« Se piove, resto a casa » exprime une possibilité réelle.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : se + présent, puis présent : la condition peut se réaliser.",
    "section": 0,
    "niveau": 1
   },

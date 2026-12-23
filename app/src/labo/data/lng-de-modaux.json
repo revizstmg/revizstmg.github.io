@@ -86,7 +86,7 @@
   "qcm": [
     {
       "id": "q1",
-      "question": "Ich ___ gut Deutsch sprechen.",
+      "question": "Ich ___ gut Deutsch sprechen. (Präsens)",
       "choix": [
         "könnt",
         "kann",
@@ -206,7 +206,7 @@
     },
     {
       "id": "q7",
-      "question": "Wir ___ im Büro nicht rauchen.",
+      "question": "Wir ___ im Büro nicht rauchen. (Das ist verboten.)",
       "choix": [
         "müssen",
         "wollen",

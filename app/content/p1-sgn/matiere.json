@@ -2009,7 +2009,7 @@
             },
             {
               "t": "p",
-              "c": "Le **RGPD** (Règlement Général sur la Protection des Données, 2018) impose notamment : le **consentement** de la personne, le droit d’**accès**, de **rectification** et à l’**oubli**, la **minimisation** (ne collecter que le nécessaire). En France, la **CNIL** veille à son respect et peut sanctionner."
+              "c": "Le **RGPD** (Règlement Général sur la Protection des Données, 2018) impose notamment : une **base légale** pour utiliser les données (le **consentement**, un contrat ou une obligation légale, par exemple), le droit d’**accès**, de **rectification** et à l’**oubli**, la **minimisation** (ne collecter que le nécessaire). En France, la **CNIL** veille à son respect et peut sanctionner."
             },
             {
               "t": "warning",

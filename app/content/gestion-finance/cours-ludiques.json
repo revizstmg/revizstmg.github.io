@@ -221,7 +221,7 @@
        ],
        [
         "Dotation aux amortissements",
-        "Charge annuelle sans sortie d’argent qui constate la perte de valeur"
+        "Charge annuelle sans sortie d’argent qui répartit le coût d’une immobilisation"
        ],
        [
         "Valeur nette comptable",
@@ -717,7 +717,7 @@
      },
      {
       "t": "p",
-      "c": "**Étape 3 — Commentaire.** L’entreprise est **bénéficiaire** : son activité couvre largement ses coûts. Les salaires (120 000 €) représentent le premier poste après les achats : c’est cohérent pour une entreprise de main-d’œuvre. La dotation aux amortissements (20 000 €) est une charge **non décaissée** : le bénéfice réel en trésorerie est donc supérieur au résultat comptable."
+      "c": "**Étape 3 — Commentaire.** L’entreprise est **bénéficiaire** : son activité couvre largement ses coûts. Les salaires (120 000 €) représentent le premier poste après les achats : c’est cohérent pour une entreprise de main-d’œuvre. La dotation aux amortissements (20 000 €) est une charge **non décaissée** : la capacité d’autofinancement est donc supérieure au résultat comptable."
      },
      {
       "t": "tip",
@@ -727,7 +727,7 @@
      {
       "t": "warning",
       "h": "Erreurs qui coûtent des points",
-      "c": "Oublier l’unité (€, %), confondre HT et TTC, oublier une charge dans le total, ou donner un résultat sans le **commenter**. Un chiffre juste mais non interprété ne rapporte que la moitié des points."
+      "c": "Oublier l’unité (€, %), confondre HT et TTC, oublier une charge dans le total, ou donner un résultat sans le **commenter**. Un chiffre juste mais non interprété fait perdre des points."
      },
      {
       "t": "defi",
@@ -784,7 +784,7 @@
      {
       "t": "warning",
       "h": "Piège",
-      "c": "Les réductions **commerciales** ne se comptabilisent pas dans un compte à part : on enregistre directement le net commercial. Seul l’**escompte** (réduction financière) a son propre compte."
+      "c": "Les réductions **commerciales** qui figurent sur la facture ne se comptabilisent pas dans un compte à part : on enregistre directement le net commercial. Accordées plus tard, par une facture d’avoir, elles ont leurs comptes (609 et 709). Seul l’**escompte** (réduction financière) a son propre compte."
      },
      {
       "t": "table",
@@ -2864,7 +2864,7 @@
       "t": "accroche",
       "emoji": "🎤",
       "h": "Défi lancé",
-      "c": "Au bac, le correcteur lit : « Le délai clients vaut 45 jours. » Point. Il met la moitié des points. Qu’est-ce qui manque pour avoir la totalité ?"
+      "c": "Au bac, le correcteur lit : « Le délai clients vaut 45 jours. » Point. Il ne met pas tous les points. Qu’est-ce qui manque pour avoir la totalité ?"
      },
      {
       "t": "p",

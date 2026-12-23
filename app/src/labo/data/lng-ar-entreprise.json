@@ -29,8 +29,8 @@
     },
     {
       "id": "f6",
-      "recto": "Que signifie مُورِّد ?",
-      "verso": "« fournisseur » (mūrrid)"
+      "recto": "Que signifie مُوَرِّد ?",
+      "verso": "« fournisseur » (muwarrid)"
     },
     {
       "id": "f7",
@@ -149,13 +149,13 @@
       "question": "Quel mot désigne une personne qui livre les marchandises à l’entreprise ?",
       "choix": [
         "زَبُون",
-        "مُورِّد",
+        "مُوَرِّد",
         "مُدِير",
         "مُوَظَّف"
       ],
       "bonne": 1,
       "indice": "Cette personne fournit, elle ne consomme pas.",
-      "explication": "مُورِّد signifie « fournisseur », celui qui approvisionne l’entreprise.",
+      "explication": "مُوَرِّد signifie « fournisseur », celui qui approvisionne l’entreprise.",
       "retours": [
         "Non : زَبُون est le client, il achète.",
         "",
@@ -348,14 +348,14 @@
       "id": "q14",
       "question": "Comment dit-on « fournisseur » en arabe ?",
       "choix": [
-        "مُورِّد",
+        "مُوَرِّد",
         "تَغْلِيف",
         "قَرْض",
         "تَصْدِير"
       ],
       "bonne": 0,
       "indice": "Cherche le mot du bon domaine, puis compare les formes.",
-      "explication": "« fournisseur » se dit مُورِّد (mūrrid).",
+      "explication": "« fournisseur » se dit مُوَرِّد (muwarrid).",
       "retours": [
         "",
         "Non : تَغْلِيف (taghlīf) signifie « emballage ».",
@@ -386,9 +386,9 @@
     },
     {
       "id": "v4",
-      "texte": "مُورِّد (mūrrid) signifie « vendeur ».",
+      "texte": "مُوَرِّد (muwarrid) signifie « vendeur ».",
       "vrai": false,
-      "explication": "Faux : مُورِّد (mūrrid) signifie « fournisseur ». « vendeur » se dit بَائِع (bāʾiʿ)."
+      "explication": "Faux : مُوَرِّد (muwarrid) signifie « fournisseur ». « vendeur » se dit بَائِع (bāʾiʿ)."
     },
     {
       "id": "v5",

@@ -36,13 +36,13 @@
           {
             "t": "example",
             "h": "Situation",
-            "c": "Un livreur, en reculant son camion, brise la vitrine d’un magasin. Le commerçant peut-il être indemnisé ?"
+            "c": "Un livreur, en poussant un chariot chargé de colis, brise la vitrine d’un magasin. Le commerçant peut-il être indemnisé ?"
           },
           {
             "t": "list",
             "c": [
               "**Règle** : la responsabilité civile suppose trois éléments réunis : **fait générateur + dommage + lien de causalité**.",
-              "**Faits** : fait générateur = la manœuvre du camion ; dommage = la vitrine brisée ; lien = la manœuvre a causé le bris.",
+              "**Faits** : fait générateur = la manœuvre du chariot ; dommage = la vitrine brisée ; lien = la manœuvre a causé le bris.",
               "**Application** : les trois conditions sont réunies.",
               "**Conclusion** : la responsabilité est engagée → le commerçant a droit à **réparation** (indemnisation du préjudice)."
             ]
