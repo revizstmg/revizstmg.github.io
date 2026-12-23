@@ -5,7 +5,8 @@ import { allerOnglet, installerLaboTest, LABO_TEST, DONNEES_TEST, ouvrirTypes, t
 
 // Plateforme des Labos : Labo léger automatique de chaque chapitre, modules génériques « classer », « cas » et « calcul »
 // (sur un Labo de test, hors registre de production), onglets pilotés par les données, accès Premium, 360 px, clair/sombre, clavier.
-const CHAPITRE = './#/subject/droit/theme/droit-t5/chapter/0'
+// Chapitre sans Labo riche : sa page propose encore le Labo léger.
+const CHAPITRE = './#/subject/philosophie/theme/philo-art/chapter/0'
 const AUTO = './#/labo/auto/droit-t5/0'
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
 const lancerQcm = async (page) => { await page.locator('[data-qcm-debut], [data-qcm-compteur]').first().waitFor(); if (await page.locator('[data-choix-nombre]').count()) await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click() }
@@ -19,18 +20,18 @@ test.describe('Labo léger automatique', () => {
     await expect(carte).toBeVisible()
     await expect(carte).toContainText('Labo du chapitre')
     await carte.click()
-    await expect(page).toHaveURL(/#\/labo\/auto\/droit-t5\/0\/[a-z-]+$/)
+    await expect(page).toHaveURL(/#\/labo\/auto\/philo-art\/0\/[a-z-]+$/)
     await expect(page.locator('[data-labo]')).toHaveAttribute('data-labo-auto', '')
     await expect(page.getByRole('heading', { level: 1 })).not.toContainText('Labo du chapitre')
     const tous = await onglets(page)
     expect(tous.length).toBeGreaterThanOrEqual(1)
     expect(tous).not.toContain('escalier')
     expect(tous).not.toContain('calcul')
-    // titre générique (pas de métier de la comptabilité en droit)
+    // titre générique (pas de métier de la comptabilité en philosophie)
     await expect(page.locator('[data-labo-niveau]')).toContainText('Débutant')
     // la fiche de cours ramène au chapitre
     await page.locator('[data-labo-cours="principal"]').click()
-    await expect(page).toHaveURL(/#\/subject\/droit\/theme\/droit-t5\/chapter\/0$/)
+    await expect(page).toHaveURL(/#\/subject\/philosophie\/theme\/philo-art\/chapter\/0$/)
     expect(erreurs).toEqual([])
   })
 

@@ -51,16 +51,16 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
   // Gestion-Finance : les onze Labos riches couvrent tous les chapitres du programme, aucun Labo léger.
   expect(await page.locator('[data-labo-ligne-type="riche"]').count()).toBe(11)
   await expect(page.locator('[data-labo-ligne-type="auto"]')).toHaveCount(0)
-  await page.goto('./#/labo/m/droit'); await attendreAccueil(page); await ouvrirThemes(page)
+  await page.goto('./#/labo/m/philosophie'); await attendreAccueil(page); await ouvrirThemes(page)
   await ligneAuto(page).click()
-  await expect(page).toHaveURL(/#\/labo\/auto\/droit-t\d+\/\d+\/[a-z-]+$/)
+  await expect(page).toHaveURL(/#\/labo\/auto\/[a-z0-9-]+\/\d+\/[a-z-]+$/)
   await expect(page.locator('[data-labo]')).toHaveAttribute('data-labo-auto', '')
   // Fil d'Ariane : Labo > Matière > Chapitre, dans l'espace Labo.
   const fil = page.locator('[data-labo-fil]')
   await expect(fil.getByRole('link')).toHaveCount(2)
   await expect(fil.locator('[aria-current="page"]')).toHaveCount(1)
   await expect(fil.getByRole('link').nth(0)).toHaveAttribute('href', /#\/labo$/)
-  await expect(fil.getByRole('link').nth(1)).toHaveAttribute('href', /#\/labo\/m\/droit$/)
+  await expect(fil.getByRole('link').nth(1)).toHaveAttribute('href', /#\/labo\/m\/philosophie$/)
   await expect(page.locator('[data-labo-cours="principal"]')).toContainText('fiche de cours')
   await page.goto(MATIERE); await attendreAccueil(page); await ouvrirThemes(page)
   // On rejoue depuis l'espace, sans passer par un cours : le Labo riche s'ouvre aussi.
@@ -72,20 +72,22 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
 test('progression : un QCM fait passe le chapitre « en cours », la série et « Reprendre » apparaissent', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
-  await page.goto('./#/labo/m/droit'); await attendreAccueil(page); await ouvrirThemes(page)
+  await page.goto('./#/labo/m/philosophie'); await attendreAccueil(page); await ouvrirThemes(page)
   const ligne = ligneAuto(page)
   const id = await ligne.getAttribute('data-labo-ligne')
   const titre = (await ligne.locator('span').first().innerText()).trim()
   await ligne.click()
   await allerOnglet(page, 'qcm')
-  await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click()
+  // Un chapitre court commence tout de suite, sans choix du nombre de questions.
+  await page.locator('[data-qcm-debut], [data-qcm-compteur]').first().waitFor()
+  if (await page.locator('[data-choix-nombre]').count()) await page.locator('[data-nb="10"], [data-nb="toutes"]').first().click()
   for (let i = 0; i < 12; i++) {
     if (await page.locator('[data-qcm-fin]').count()) break
     await page.locator('[data-choix="bonne"]').first().click()
     await page.locator('[data-suite]').click()
   }
   await expect(page.locator('[data-qcm-fin]')).toBeVisible()
-  await page.goto('./#/labo/m/droit')
+  await page.goto('./#/labo/m/philosophie')
   const apres = page.locator(`[data-labo-ligne="${id}"]`)
   await expect(apres).toHaveAttribute('data-etat', /en-cours|maitrise/)
   await page.goto('./#/labo')
@@ -124,7 +126,7 @@ test('routes : /labo/m/… n’est pas un Labo, les anciennes adresses marchent 
   await page.goto('./#/labo/auto/droit-t5/0')
   await expect(page).toHaveURL(/#\/labo\/auto\/droit-t5\/0\/[a-z-]+$/)
   await expect(page.locator('[data-labo]')).toBeVisible()
-  await page.goto('./#/labo/m/droit')
+  await page.goto('./#/labo/m/philosophie')
   await expect(page.locator('[data-labo-matiere-page]')).toBeVisible()
   await expect(page.locator('[data-labo]')).toHaveCount(0)
   await page.goto('./#/labo/m/eps')
