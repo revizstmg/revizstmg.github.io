@@ -1,0 +1,2062 @@
+{
+  "id": "eco-actualite",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Inflation",
+      "verso": "Hausse générale et durable des prix.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Pouvoir d'achat",
+      "verso": "Ce que le revenu permet d'acheter.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Récession",
+      "verso": "Recul de l'activité, mesurée par le PIB, sur plusieurs trimestres.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Relance",
+      "verso": "Politique de soutien de l'activité par des dépenses publiques ou des baisses d'impôts.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Taux directeur",
+      "verso": "Taux fixé par la banque centrale, qui influence le coût du crédit.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Déficit public",
+      "verso": "Excès des dépenses publiques sur les recettes, sur une année.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Dette publique",
+      "verso": "Ensemble des dettes publiques restant à rembourser à une date donnée.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Utiliser une actualité au bac",
+      "verso": "Nommer le fait, le relier à une notion, puis l'analyser.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Commenter un chiffre",
+      "verso": "Le citer, le situer, l'expliquer, puis en tirer une conséquence ou une limite.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Lire un graphique",
+      "verso": "Titre, axes et unités, source, période, puis tendance et ruptures.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "INSEE",
+      "verso": "Institut qui publie les statistiques officielles françaises : PIB, chômage, prix.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Eurostat",
+      "verso": "Organisme qui publie les statistiques de l'Union européenne.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f13",
+      "recto": "Bouclier tarifaire",
+      "verso": "Mesure de l'État qui limite la hausse des prix de l'énergie.",
+      "section": 8,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle est la première étape pour utiliser une actualité au bac ?",
+      "choix": [
+        "Écrire la conclusion",
+        "Citer un proverbe",
+        "Donner son avis",
+        "Nommer le fait"
+      ],
+      "bonne": 3,
+      "indice": "De quoi parle-t-on ?",
+      "explication": "On nomme le fait, on le relie au cours, puis on l'analyse.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Après avoir nommé le fait, que faut-il faire ?",
+      "choix": [
+        "Trouver une autre date",
+        "Le recopier deux fois",
+        "Le relier à une notion du programme",
+        "Changer de sujet"
+      ],
+      "bonne": 2,
+      "indice": "Pense à ton cours.",
+      "explication": "Sans lien avec une notion, l'actualité devient hors-sujet.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Où trouver le chiffre officiel du chômage en France ?",
+      "choix": [
+        "ADEME",
+        "INSEE",
+        "Une publicité",
+        "OMC"
+      ],
+      "bonne": 1,
+      "indice": "C'est l'institut de statistique français.",
+      "explication": "L'INSEE publie le taux de chômage, l'inflation et le PIB.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Quel organisme informe sur l'énergie et la transition écologique ?",
+      "choix": [
+        "BCE",
+        "ADEME",
+        "OMC",
+        "FMI"
+      ],
+      "bonne": 1,
+      "indice": "Le E rappelle l'environnement.",
+      "explication": "L'ADEME est l'agence de la transition écologique.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Quel organisme publie les statistiques de l'Union européenne ?",
+      "choix": [
+        "ADEME",
+        "Eurostat",
+        "Banque de France",
+        "INSEE"
+      ],
+      "bonne": 1,
+      "indice": "Son nom contient « Euro ».",
+      "explication": "Eurostat rassemble les données des pays membres.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Comment appelle-t-on une hausse générale et durable des prix ?",
+      "choix": [
+        "Le déficit",
+        "L'inflation",
+        "La relance",
+        "La récession"
+      ],
+      "bonne": 1,
+      "indice": "Presque tous les prix montent.",
+      "explication": "C'est la définition de l'inflation.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Qu'est-ce qu'une récession ?",
+      "choix": [
+        "Une hausse des exportations",
+        "Un recul de l'activité économique",
+        "Une hausse des prix",
+        "Une baisse des impôts"
+      ],
+      "bonne": 1,
+      "indice": "Le PIB diminue.",
+      "explication": "L'activité recule sur plusieurs trimestres.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Que lit-on en premier sur un graphique ?",
+      "choix": [
+        "Le titre",
+        "La couleur",
+        "La dernière valeur",
+        "La plus petite barre"
+      ],
+      "bonne": 0,
+      "indice": "Il annonce le sujet.",
+      "explication": "Le titre indique ce que le graphique représente.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Pourquoi faut-il lire les axes ?",
+      "choix": [
+        "Pour trouver l'auteur",
+        "Pour compter les couleurs",
+        "Pour connaître les grandeurs et les unités",
+        "Pour connaître le prix du journal"
+      ],
+      "bonne": 2,
+      "indice": "Milliers, millions, pourcentages…",
+      "explication": "Sans l'unité, on ne peut pas citer une valeur correctement.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Quel élément rend un chiffre précis ?",
+      "choix": [
+        "Sa couleur",
+        "Sa police",
+        "Son unité et sa date",
+        "Sa place dans la page"
+      ],
+      "bonne": 2,
+      "indice": "« 5 », oui, mais 5 quoi, et quand ?",
+      "explication": "On cite la valeur, l'unité, la période et la source.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "À quoi sert un bouclier tarifaire ?",
+      "choix": [
+        "Protéger une frontière",
+        "Limiter la hausse d'une facture d'énergie",
+        "Fixer les taux d'intérêt des banques",
+        "Taxer les importations"
+      ],
+      "bonne": 1,
+      "indice": "Pense au gaz et à l'électricité.",
+      "explication": "L'État limite la hausse des prix payés par les ménages.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Un article parle de droits de douane. À quel thème le relier ?",
+      "choix": [
+        "Formes de chômage",
+        "Contrat de travail",
+        "Libre-échange et protectionnisme",
+        "Dissertation de philosophie"
+      ],
+      "bonne": 2,
+      "indice": "On parle d'échanges entre pays.",
+      "explication": "Le droit de douane est un outil du protectionnisme.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "« La BCE relève ses taux directeurs. » À quelle notion relier ce titre ?",
+      "choix": [
+        "La politique de l'emploi",
+        "La répartition des tâches",
+        "Le protectionnisme",
+        "La politique monétaire"
+      ],
+      "bonne": 3,
+      "indice": "Qui décide, et sur quoi ?",
+      "explication": "La banque centrale agit sur le coût du crédit : c'est la politique monétaire.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "« Le nombre d'apprentis atteint un record. » Quelle notion est la plus adaptée ?",
+      "choix": [
+        "L'inflation importée",
+        "La balance commerciale et les douanes",
+        "Le capital humain et la formation",
+        "La dette publique"
+      ],
+      "bonne": 2,
+      "indice": "Que gagnent les apprentis ?",
+      "explication": "L'apprentissage développe des compétences et facilite l'accès à l'emploi.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Tu cherches le montant du déficit public français. Quelle source choisir ?",
+      "choix": [
+        "Un forum de jeux vidéo",
+        "Le site d'un magasin",
+        "INSEE ou economie.gouv.fr",
+        "Le compte d'un inconnu sur un réseau social"
+      ],
+      "bonne": 2,
+      "indice": "Cherche une source officielle.",
+      "explication": "L'INSEE et le ministère de l'Économie publient ces données.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Tu veux comparer la croissance de la France et du Japon. Quelle source est la plus adaptée ?",
+      "choix": [
+        "L'INSEE seulement",
+        "OCDE",
+        "ADEME",
+        "Une mairie"
+      ],
+      "bonne": 1,
+      "indice": "Le Japon n'est pas dans l'Union européenne.",
+      "explication": "L'OCDE publie des comparaisons entre pays développés du monde entier.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Les salaires augmentent de 2 % et les prix de 4 %. Que devient le pouvoir d'achat ?",
+      "choix": [
+        "Il baisse",
+        "Il augmente",
+        "Il reste identique",
+        "Il double"
+      ],
+      "bonne": 0,
+      "indice": "Compare les deux hausses.",
+      "explication": "Les prix montent plus vite que les salaires : on peut acheter moins.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Quelle différence existe entre déficit et dette ?",
+      "choix": [
+        "Aucune, ce sont deux synonymes",
+        "Le déficit porte sur une année, la dette est un total accumulé",
+        "Le déficit concerne les ménages, la dette les entreprises",
+        "La dette porte sur une année, le déficit est un total accumulé"
+      ],
+      "bonne": 1,
+      "indice": "Un flux et un stock.",
+      "explication": "Chaque déficit financé par emprunt s'ajoute à la dette.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Un axe vertical commence à 95 au lieu de 0. Quel est le risque ?",
+      "choix": [
+        "La période disparaît",
+        "Une petite variation paraît très grande",
+        "Le graphique n'a plus d'unité",
+        "Les valeurs du graphique deviennent fausses"
+      ],
+      "bonne": 1,
+      "indice": "Regarde l'effet visuel.",
+      "explication": "Les valeurs restent justes, mais l'écart semble plus important.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Sur un graphique, l'inflation passe de 5 % à 3 %. Que font les prix ?",
+      "choix": [
+        "Ils baissent de 3 %",
+        "Ils augmentent moins vite",
+        "Ils sont stables",
+        "Ils baissent de 2 %"
+      ],
+      "bonne": 1,
+      "indice": "Le taux reste positif.",
+      "explication": "Une inflation de 3 % signifie que les prix montent encore.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "« Le chômage est de 7,5 %. » Que faut-il ajouter en priorité ?",
+      "choix": [
+        "La date, la source et un point de comparaison",
+        "La liste des métiers",
+        "Un avis personnel",
+        "Le nom du journaliste et celui de son journal"
+      ],
+      "bonne": 0,
+      "indice": "Un chiffre seul ne parle pas.",
+      "explication": "On le situe dans le temps, par rapport à un objectif ou à un autre pays.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "« L'inflation ralentit à 2 %. » Quelle notion citer ?",
+      "choix": [
+        "Le chômage frictionnel",
+        "La baisse générale des prix",
+        "L'avantage comparatif",
+        "La hausse générale des prix"
+      ],
+      "bonne": 3,
+      "indice": "« Ralentit » ne veut pas dire « devient négative ».",
+      "explication": "Les prix augmentent encore, mais moins vite.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Quelle fonction de l'État le bouclier tarifaire illustre-t-il ?",
+      "choix": [
+        "La stabilisation et la répartition",
+        "La formation des enseignants",
+        "La justice et la défense",
+        "La création monétaire"
+      ],
+      "bonne": 0,
+      "indice": "Il limite un choc et aide les ménages.",
+      "explication": "L'État amortit le choc sur l'économie et soutient le revenu des ménages.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Quelle est la principale limite budgétaire d'un bouclier tarifaire ?",
+      "choix": [
+        "Il fait baisser les recettes des exportateurs d'énergie",
+        "Il creuse le déficit public",
+        "Il supprime la dette",
+        "Il augmente les impôts dès le premier jour"
+      ],
+      "bonne": 1,
+      "indice": "Qui paie la différence ?",
+      "explication": "L'État prend en charge une partie du prix, donc ses dépenses augmentent.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q25",
+      "question": "Pourquoi un prix de l'énergie plafonné peut-il freiner la transition écologique ?",
+      "choix": [
+        "Il interdit aux ménages les énergies renouvelables",
+        "Il oblige les ménages à consommer plus",
+        "Il augmente le prix des vélos",
+        "Il réduit l'incitation à économiser l'énergie"
+      ],
+      "bonne": 3,
+      "indice": "Pense au rôle du prix.",
+      "explication": "Un prix élevé pousse à économiser. S'il est plafonné, ce signal est plus faible.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q26",
+      "question": "L'inflation revient près de 2 % et l'activité ralentit. Quelle décision de la banque centrale serait cohérente ?",
+      "choix": [
+        "Supprimer les impôts",
+        "Relever fortement ses taux",
+        "Fermer les frontières",
+        "Baisser ou maintenir ses taux"
+      ],
+      "bonne": 3,
+      "indice": "Le risque d'inflation diminue.",
+      "explication": "Elle peut soutenir l'activité sans relancer fortement les prix.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Le PIB passe de l'indice 100 en 2015 à l'indice 112 en 2025. Que peut-on dire ?",
+      "choix": [
+        "Il a augmenté de 12 % en dix ans",
+        "Il vaut 112 milliards d'euros",
+        "Il a augmenté de 12 % par an",
+        "Il a augmenté de 112 %"
+      ],
+      "bonne": 0,
+      "indice": "L'indice de départ est 100.",
+      "explication": "Un indice de 112 correspond à une hausse de 12 % depuis l'année de base.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quel commentaire de chiffre est le plus complet ?",
+      "choix": [
+        "« 3 % est un chiffre, et 5 % est un autre chiffre plus grand. »",
+        "« Selon moi, les prix montent beaucoup trop depuis quelques années. »",
+        "« L'inflation est de 3 %, ce qui est un chiffre très important à connaître pour tout le monde. »",
+        "« 3 % d'inflation sur un an, contre 5 % l'an dernier : les prix ralentissent (INSEE). »"
+      ],
+      "bonne": 3,
+      "indice": "Cherche valeur, période, comparaison et source.",
+      "explication": "Il cite, situe et explique la tendance.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un graphique partagé sur un réseau social n'a ni source ni date. Que faire ?",
+      "choix": [
+        "Inventer une date probable",
+        "L'utiliser sans dire qu'il n'a pas de source",
+        "L'utiliser, car il a été partagé souvent",
+        "Chercher la donnée d'origine avant de l'utiliser"
+      ],
+      "bonne": 3,
+      "indice": "La popularité n'est pas une preuve.",
+      "explication": "Une donnée sans source ni date n'est pas vérifiable.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "« Des usines de médicaments reviennent en France. » Quel couple de notions permet l'analyse ?",
+      "choix": [
+        "Impôt progressif et TVA",
+        "Relocalisation et dépendance",
+        "Inflation et pouvoir d'achat",
+        "Chômage frictionnel et retraite"
+      ],
+      "bonne": 1,
+      "indice": "Pourquoi rapatrier une production ?",
+      "explication": "Relocaliser peut réduire la dépendance à l'égard de fournisseurs étrangers.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Le salaire net passe de 2 000 € à 2 060 € et les prix montent de 3 %. Que devient le pouvoir d'achat ?",
+      "choix": [
+        "Il augmente de 6 %",
+        "Il baisse de 3 %",
+        "Il reste à peu près stable",
+        "Il augmente de 60 €"
+      ],
+      "bonne": 2,
+      "indice": "Calcule la hausse du salaire en %.",
+      "explication": "60 ÷ 2 000 × 100 = 3 % : salaire et prix augmentent au même rythme.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Document fictif : « Chômage, axe de 7,0 % à 7,6 %. Janvier : 7,5 %. Décembre : 7,1 %. » Un titre annonce « Le chômage s'effondre ». Quelle critique est juste ?",
+      "choix": [
+        "Le chômage augmente, car l'axe ne commence pas à zéro",
+        "Le chômage baisse de 0,4 point, mais l'axe resserré exagère la chute",
+        "Le chômage est en réalité stable, car un axe resserré fausse toutes les valeurs",
+        "Le chômage baisse de 0,4 %, donc il va disparaître l'an prochain"
+      ],
+      "bonne": 1,
+      "indice": "Distingue valeur et effet visuel.",
+      "explication": "7,5 − 7,1 = 0,4 point. La baisse existe, mais elle est modeste.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q33",
+      "question": "Quel paragraphe utilise le mieux une actualité ?",
+      "choix": [
+        "« Quand les prix de l'énergie ont flambé, l'État a plafonné les tarifs : il a stabilisé l'économie, au prix d'un déficit plus élevé. »",
+        "« Le bouclier tarifaire est une actualité. Une actualité est un fait récent. Il faut donc suivre les informations. »",
+        "« Aux informations, on a beaucoup parlé des prix de l'énergie. Beaucoup de gens étaient inquiets et cela a duré longtemps. »",
+        "« L'État doit intervenir, car c'est son rôle. Tout le monde sait bien que les prix sont trop hauts depuis des années. »"
+      ],
+      "bonne": 0,
+      "indice": "Cherche fait, notion et limite.",
+      "explication": "Il nomme le fait, le relie au rôle de l'État et ajoute une limite.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q34",
+      "question": "Un article dit : « Grâce à la hausse des taux, l'inflation a disparu. » Quelle remarque montre un esprit critique ?",
+      "choix": [
+        "Les taux d'intérêt n'ont jamais aucun effet sur les prix",
+        "D'autres causes ont pu jouer, comme la baisse du prix de l'énergie",
+        "L'inflation ne peut pas baisser sans une hausse des salaires",
+        "La banque centrale fixe directement le prix de chaque produit"
+      ],
+      "bonne": 1,
+      "indice": "Une seule cause est-elle certaine ?",
+      "explication": "Deux évolutions simultanées ne prouvent pas une cause unique.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q35",
+      "question": "« Pays A : dette de 3 000 milliards d'euros, PIB de 3 000. Pays B : dette de 600, PIB de 400. » Quel commentaire est pertinent ?",
+      "choix": [
+        "La dette de A pèse plus lourd, car son montant est plus élevé",
+        "La dette de B pèse plus lourd par rapport à sa richesse",
+        "On ne peut rien comparer, car les montants sont différents",
+        "Les deux pays sont dans la même situation, car ils ont une dette"
+      ],
+      "bonne": 1,
+      "indice": "Rapporte chaque dette au PIB.",
+      "explication": "A : 3 000 ÷ 3 000 = 100 %. B : 600 ÷ 400 = 150 %.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Quelle problématique peut-on tirer de « La hausse du SMIC inquiète des petites entreprises » ?",
+      "choix": [
+        "Pourquoi les petites entreprises ont-elles toujours raison ?",
+        "Une hausse du salaire minimum soutient-elle toujours l'emploi ?",
+        "Quel est le montant exact du SMIC horaire cette année ?",
+        "Combien de petites entreprises existe-t-il en France ?"
+      ],
+      "bonne": 1,
+      "indice": "Elle doit pouvoir se discuter.",
+      "explication": "Le revenu des salariés augmente, mais aussi le coût du travail : il y a un débat.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Quel bilan du bouclier tarifaire est le plus équilibré ?",
+      "choix": [
+        "Il a protégé le revenu des ménages, mais son coût et son manque de ciblage se discutent",
+        "Il a été injuste, car seuls les ménages les plus modestes y avaient droit",
+        "Il a été parfait, car les ménages ont tous payé moins cher sans aucun coût pour personne",
+        "Il a été inutile, car les prix de l'énergie ont tout de même un peu augmenté"
+      ],
+      "bonne": 0,
+      "indice": "Un avantage et une limite.",
+      "explication": "Tous les ménages en profitaient, même les plus aisés, et l'État en payait le coût.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Deux sources donnent un chômage différent : enquête de l'INSEE et inscriptions à France Travail. Que répondre ?",
+      "choix": [
+        "Il faut faire la moyenne des deux nombres pour obtenir le vrai chiffre",
+        "Elles ne mesurent pas la même chose, il faut préciser laquelle on utilise",
+        "Il faut choisir le chiffre le plus élevé, car il est plus prudent",
+        "L'une des deux ment forcément, il faut donc n'en citer aucune"
+      ],
+      "bonne": 1,
+      "indice": "Compare les définitions.",
+      "explication": "L'INSEE applique les critères du BIT, France Travail compte des inscrits.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle institution ajuste les taux d'intérêt directeurs dans la zone euro ?",
+      "choix": [
+        "L'INSEE",
+        "L'ADEME",
+        "Le Parlement français",
+        "La Banque centrale européenne"
+      ],
+      "bonne": 3,
+      "indice": "C'est la banque des banques.",
+      "explication": "La BCE fixe les taux directeurs de la zone euro.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q40",
+      "question": "Quel détail rend une donnée plus crédible ?",
+      "choix": [
+        "Une image colorée",
+        "Une source officielle et une date",
+        "Un grand nombre de partages",
+        "Un titre en majuscules"
+      ],
+      "bonne": 1,
+      "indice": "On doit pouvoir la vérifier.",
+      "explication": "La source et la date permettent de retrouver et de vérifier la donnée.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q41",
+      "question": "Que veut dire « situer » un chiffre ?",
+      "choix": [
+        "Le comparer à un autre repère",
+        "Le mettre en gras",
+        "Le garder secret",
+        "L'écrire en toutes lettres"
+      ],
+      "bonne": 0,
+      "indice": "Par rapport à quoi ?",
+      "explication": "On le compare à une autre période, à un objectif ou à un autre pays.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q42",
+      "question": "Un élève oublie la date exacte d'un fait d'actualité. Que peut-il faire ?",
+      "choix": [
+        "Citer le fait sans date précise et bien l'analyser",
+        "Renoncer à toute analyse",
+        "Écrire plusieurs dates au hasard dans l'introduction",
+        "Inventer une date"
+      ],
+      "bonne": 0,
+      "indice": "L'important est le lien avec le cours.",
+      "explication": "Une date inventée fait perdre en crédibilité. L'analyse compte davantage.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q43",
+      "question": "Pourquoi l'État agit-il quand le prix du gaz flambe ?",
+      "choix": [
+        "Pour éviter une forte chute du pouvoir d'achat",
+        "Pour augmenter les bénéfices des ménages étrangers",
+        "Pour réduire la quantité de monnaie",
+        "Pour créer un droit de douane"
+      ],
+      "bonne": 0,
+      "indice": "Pense aux factures des ménages.",
+      "explication": "Une facture trop lourde oblige les ménages à réduire leurs autres dépenses.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q44",
+      "question": "Tu prépares un exemple sur la dette publique. Quel duo de sources est le plus solide ?",
+      "choix": [
+        "Une publicité et un sondage entre amis",
+        "OMC et ADEME",
+        "INSEE et vie-publique.fr",
+        "Un blog anonyme et une vidéo sans source"
+      ],
+      "bonne": 2,
+      "indice": "Une source de chiffres et une source d'explication.",
+      "explication": "L'INSEE donne le montant, vie-publique.fr explique les politiques.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q45",
+      "question": "Pour un exposé sur le climat, quel choix de documents est le mieux construit ?",
+      "choix": [
+        "Une photo impressionnante, un slogan de campagne et une opinion trouvée sur un réseau social",
+        "Un chiffre sans date, un chiffre sans unité et un chiffre sans source",
+        "Trois articles du même journal qui répètent exactement la même information",
+        "Un chiffre de l'ADEME daté, un exemple d'entreprise et une limite de la mesure étudiée"
+      ],
+      "bonne": 3,
+      "indice": "Cherche la variété et la fiabilité.",
+      "explication": "Il apporte une donnée, une illustration et un regard critique.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q46",
+      "question": "Un graphique montre deux courbes qui montent ensemble : ventes de glaces et consommation d'électricité. Que peut-on conclure ?",
+      "choix": [
+        "Le graphique est forcément faux",
+        "Elles évoluent ensemble, sans que l'une cause forcément l'autre",
+        "Les ventes de glaces font monter la consommation d'électricité",
+        "L'électricité fait vendre des glaces"
+      ],
+      "bonne": 1,
+      "indice": "Pense à la chaleur de l'été.",
+      "explication": "Une troisième cause, ici la chaleur, peut expliquer les deux hausses.",
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le taux directeur est fixé par la banque centrale.",
+      "vrai": true,
+      "explication": "Dans la zone euro, c'est la BCE.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Au bac, une actualité suffit, même sans lien avec le cours.",
+      "vrai": false,
+      "explication": "Il faut la rattacher à une notion.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "L'INSEE est une source officielle.",
+      "vrai": true,
+      "explication": "C'est l'institut national de statistique français.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "L'unité d'un axe n'a pas d'importance.",
+      "vrai": false,
+      "explication": "Elle change le sens de la valeur : milliers, millions, pourcentage.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Un bouclier tarifaire protège le pouvoir d'achat.",
+      "vrai": true,
+      "explication": "Il limite la hausse des factures d'énergie.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Rembourser la dette et réduire le déficit, c'est la même chose.",
+      "vrai": false,
+      "explication": "Réduire le déficit ralentit la hausse de la dette. Elle peut continuer d'augmenter.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v7",
+      "texte": "Comparer un chiffre à celui de l'an dernier aide à le situer.",
+      "vrai": true,
+      "explication": "On voit s'il monte, baisse ou reste stable.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v8",
+      "texte": "Quand l'inflation ralentit, les prix baissent forcément.",
+      "vrai": false,
+      "explication": "Ils augmentent encore, mais moins vite.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "La Banque de France donne des informations sur le crédit et la monnaie.",
+      "vrai": true,
+      "explication": "Ce sont ses domaines, avec la stabilité financière.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Une courbe peut monter alors que le taux de croissance diminue.",
+      "vrai": true,
+      "explication": "La grandeur augmente encore, mais moins vite.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Passer de 4 % à 6 % est une hausse de 2 %.",
+      "vrai": false,
+      "explication": "C'est une hausse de 2 points, soit 50 % en proportion.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v12",
+      "texte": "Une même actualité peut être reliée à plusieurs chapitres.",
+      "vrai": true,
+      "explication": "Le prix de l'énergie touche l'inflation, l'État, le commerce et l'environnement.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v13",
+      "texte": "Un chiffre officiel n'a pas besoin de date.",
+      "vrai": false,
+      "explication": "Les données changent : sans date, on ne sait pas de quelle période on parle.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v14",
+      "texte": "Un chiffre exact peut servir une conclusion fausse.",
+      "vrai": true,
+      "explication": "L'interprétation peut oublier une comparaison ou une autre cause.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Aider tous les ménages de la même façon est toujours plus efficace que cibler l'aide.",
+      "vrai": false,
+      "explication": "Une aide pour tous coûte plus cher et profite aussi à ceux qui n'en ont pas besoin.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v16",
+      "texte": "Deux graphiques justes peuvent donner des impressions opposées des mêmes données.",
+      "vrai": true,
+      "explication": "Le choix de l'échelle ou de la période change l'effet visuel.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v17",
+      "texte": "Quand la banque centrale baisse ses taux, le crédit peut devenir moins cher.",
+      "vrai": true,
+      "explication": "Les banques peuvent proposer des taux plus bas.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v18",
+      "texte": "L'actualité sur le climat n'a pas de lien avec le programme d'économie.",
+      "vrai": false,
+      "explication": "Elle se relie aux externalités et au développement durable.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v19",
+      "texte": "Un site officiel donne toujours un chiffre à jour, même sur une page ancienne.",
+      "vrai": false,
+      "explication": "Il faut vérifier la date de publication de la page.",
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Le chômage passe de 8 % à 7 %. De combien de points a-t-il baissé ?",
+      "reponse": 1,
+      "indice": "Soustrais les deux taux.",
+      "explication": "8 − 7 = 1 point.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Un panier coûte 100 €. Les prix augmentent de 5 %. Combien coûte-t-il maintenant, en euros ?",
+      "reponse": 105,
+      "unite": "€",
+      "indice": "Ajoute 5 % de 100.",
+      "explication": "100 × 1,05 = 105 €.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Des recettes publiques sont de 270 milliards d'euros et les dépenses de 300 milliards. Calcule le déficit, en milliards d'euros (sans signe).",
+      "reponse": 30,
+      "indice": "Dépenses − recettes.",
+      "explication": "300 − 270 = 30 milliards d'euros.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Les ventes passent de 250 à 300 unités. Calcule le taux d'évolution, en %.",
+      "reponse": 20,
+      "unite": "%",
+      "indice": "Écart ÷ valeur de départ × 100.",
+      "explication": "(300 − 250) ÷ 250 × 100 = 20 %.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Sans aide, une facture passerait de 1 000 € à 1 400 €. Le bouclier limite la hausse à 15 %. Quelle est la facture payée, en euros ?",
+      "reponse": 1150,
+      "unite": "€",
+      "indice": "Applique 15 % à la facture de départ.",
+      "explication": "1 000 × 1,15 = 1 150 €.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Sans aide, une facture serait de 1 800 €. Avec le plafond, le ménage paie 1 380 €. L'État prend en charge la différence pour 2 000 ménages. Calcule le coût total, en euros.",
+      "reponse": 840000,
+      "unite": "€",
+      "indice": "Calcule d'abord l'aide pour un ménage.",
+      "explication": "1 800 − 1 380 = 420 € ; 420 × 2 000 = 840 000 €.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Un indice vaut 125 en 2025 (base 100 en 2020). La valeur de 2020 était de 480 €. Calcule la valeur de 2025, en euros.",
+      "reponse": 600,
+      "unite": "€",
+      "indice": "Multiplie par 125, puis divise par 100.",
+      "explication": "480 × 125 ÷ 100 = 600 €.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "La dette d'un pays est de 900 milliards d'euros et son PIB de 1 200 milliards. Calcule la dette en % du PIB.",
+      "reponse": 75,
+      "unite": "%",
+      "indice": "Dette ÷ PIB × 100.",
+      "explication": "900 ÷ 1 200 × 100 = 75 %.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Un salaire de 2 000 € augmente de 5 %. Un loyer de 700 € augmente de 10 %. Combien reste-t-il une fois le loyer payé, en euros ?",
+      "reponse": 1330,
+      "unite": "€",
+      "indice": "Calcule les deux nouveaux montants.",
+      "explication": "2 000 × 1,05 = 2 100 ; 700 × 1,10 = 770 ; 2 100 − 770 = 1 330 €.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Un taux de chômage passe de 8 % à 10 %. Calcule la hausse en proportion, en %.",
+      "reponse": 25,
+      "unite": "%",
+      "indice": "Ici, on ne demande pas des points.",
+      "explication": "(10 − 8) ÷ 8 × 100 = 25 %.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "L'inflation était de 5 %. Elle est maintenant de 2 %. De combien de points a-t-elle baissé ?",
+      "reponse": 3,
+      "indice": "Fais une soustraction.",
+      "explication": "5 − 2 = 3 points.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "s12",
+      "question": "Dans un sondage, 600 personnes sur 1 000 suivent l'actualité économique. Calcule cette part, en %.",
+      "reponse": 60,
+      "unite": "%",
+      "indice": "Partie ÷ total × 100.",
+      "explication": "600 ÷ 1 000 × 100 = 60 %.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s13",
+      "question": "Un crédit de 10 000 € sur un an coûte 2 % d'intérêts, puis 5 % après la hausse des taux. Combien d'intérêts paie-t-on en plus, en euros ?",
+      "reponse": 300,
+      "unite": "€",
+      "indice": "Calcule la différence de taux.",
+      "explication": "5 − 2 = 3 points ; 10 000 × 3 % = 300 €.",
+      "section": 3,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quelle source pour quelle information ?",
+      "consigne": "Associe chaque recherche au bon organisme.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "INSEE"
+        },
+        {
+          "id": "c2",
+          "libelle": "ADEME"
+        },
+        {
+          "id": "c3",
+          "libelle": "OMC"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Inflation en France",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Conseils sur la transition écologique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Règles du commerce mondial",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Taux de chômage en France",
+          "categorie": "c1"
+        }
+      ],
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Prix, emploi ou budget de l'État ?",
+      "consigne": "De quoi parle chaque mot ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Prix"
+        },
+        {
+          "id": "c2",
+          "libelle": "Emploi"
+        },
+        {
+          "id": "c3",
+          "libelle": "Budget de l'État"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Pouvoir d'achat",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Déficit",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Inflation",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Chômage",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Dette",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Embauche",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Décrire, chiffrer ou expliquer ?",
+      "consigne": "Reconnais l'étape du commentaire de graphique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Décrire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Chiffrer"
+        },
+        {
+          "id": "c3",
+          "libelle": "Expliquer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Le prix de l'énergie a augmenté »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "« La demande a repris »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "« Elle passe de 2 % à 5 % »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« La courbe monte jusqu'en 2022 »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quel chapitre du programme ?",
+      "consigne": "Relie chaque titre de presse à un thème.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Rôle de l'État"
+        },
+        {
+          "id": "c2",
+          "libelle": "Marché du travail"
+        },
+        {
+          "id": "c3",
+          "libelle": "Commerce mondial"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Un accord de libre-échange est signé »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "« Un nouveau plan de relance »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Les offres d'emploi manquent de candidats »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Le déficit public se réduit »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Fiable ou à vérifier ?",
+      "consigne": "Peux-tu citer cette source telle quelle ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Fiable"
+        },
+        {
+          "id": "c2",
+          "libelle": "À vérifier"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Image sans source sur un réseau social",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Message transféré par un ami",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Rapport de la Banque de France",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Publication datée d'Eurostat",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Citer, situer, expliquer",
+      "consigne": "Retrouve l'étape de chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Citer"
+        },
+        {
+          "id": "c2",
+          "libelle": "Situer"
+        },
+        {
+          "id": "c3",
+          "libelle": "Expliquer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Au-dessus de l'objectif de 2 % »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Deux fois plus que l'an dernier »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« 4 % sur un an, selon l'INSEE »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Les entreprises répercutent le coût de l'énergie »",
+          "categorie": "c3"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Cause, conséquence ou réponse ?",
+      "consigne": "Reconstruis l'analyse d'une poussée d'inflation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cause"
+        },
+        {
+          "id": "c2",
+          "libelle": "Conséquence"
+        },
+        {
+          "id": "c3",
+          "libelle": "Réponse"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La BCE relève ses taux",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Pouvoir d'achat en baisse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Demande qui repart fortement",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "L'État verse une aide",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Hausse du prix du gaz",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c8",
+      "titre": "Point ou pourcentage ?",
+      "consigne": "Quelle expression utiliser ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Points"
+        },
+        {
+          "id": "c2",
+          "libelle": "Pourcentage"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un taux passe de 6 % à 7 %",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un prix passe de 50 € à 55 €",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un nombre de clients passe de 200 à 260",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Une part passe de 20 % à 25 %",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Utilisable telle quelle ou à compléter ?",
+      "consigne": "Regarde si le fait est relié à une notion.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Utilisable"
+        },
+        {
+          "id": "c2",
+          "libelle": "À compléter"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« La hausse des taux rend le crédit plus cher et freine la demande »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Il y a eu un sommet des chefs d'État »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« On parle beaucoup des prix en ce moment »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Le chèque énergie est une aide ciblée de l'État »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Pour ou contre un bouclier tarifaire ?",
+      "consigne": "Trie les arguments.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pour"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Il aide aussi les ménages aisés",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Il évite une chute brutale de la consommation",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Il protège les ménages fragiles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Il réduit l'incitation à économiser",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Qui gagne quoi avec un bouclier tarifaire ?",
+      "consigne": "Associe chaque effet à l'acteur concerné.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Ménages"
+        },
+        {
+          "id": "c2",
+          "libelle": "État"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Pouvoir d'achat protégé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Dépense supplémentaire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Facture moins élevée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Déficit plus élevé",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "c12",
+      "titre": "Hausse ou baisse du pouvoir d'achat ?",
+      "consigne": "Compare le revenu et les prix.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Hausse"
+        },
+        {
+          "id": "c2",
+          "libelle": "Baisse"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Salaire stable et prix en baisse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Salaire +1 % et prix +3 %",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Salaire +4 % et prix +2 %",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Salaire stable et prix en hausse",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le chiffre du matin",
+      "contexte": "À la radio : « Selon l'INSEE, les prix ont augmenté de 2 % sur un an. L'an dernier, c'était 5 %. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la source ?",
+          "choix": [
+            "La radio",
+            "L'INSEE",
+            "Eurostat",
+            "La BCE"
+          ],
+          "bonne": 1,
+          "explication": "La radio transmet un chiffre de l'INSEE.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Que font les prix cette année ?",
+          "choix": [
+            "Ils augmentent plus vite",
+            "Ils sont stables",
+            "Ils augmentent moins vite",
+            "Ils baissent"
+          ],
+          "bonne": 2,
+          "explication": "2 % est positif, mais inférieur à 5 %.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "k2",
+      "titre": "Le crédit de Sami",
+      "contexte": "La BCE a relevé ses taux. Sami veut acheter un logement. Sa banque lui propose un crédit à 4 % au lieu de 1,5 % deux ans plus tôt.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle politique est à l'origine de cette hausse ?",
+          "choix": [
+            "La politique de l'emploi",
+            "La politique douanière",
+            "La politique monétaire",
+            "La politique familiale"
+          ],
+          "bonne": 2,
+          "explication": "La banque centrale agit sur les taux.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Que risque de faire Sami ?",
+          "choix": [
+            "Demander un droit de douane",
+            "Emprunter deux fois plus",
+            "Payer moins d'intérêts",
+            "Reporter ou réduire son achat"
+          ],
+          "bonne": 3,
+          "explication": "Le crédit coûte plus cher.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le but de la BCE ?",
+          "choix": [
+            "Réduire le nombre de banques",
+            "Freiner la hausse des prix",
+            "Augmenter le prix des logements",
+            "Aider les importateurs"
+          ],
+          "bonne": 1,
+          "explication": "Moins de crédit et de demande peut ralentir l'inflation.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Trois chiffres, trois sources",
+      "contexte": "Nora prépare un exposé. Elle trouve un chiffre d'Eurostat daté du mois dernier, un graphique sans date et un article qui cite l'OCDE.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel document utiliser d'abord ?",
+          "choix": [
+            "Aucun des trois",
+            "Le plus joli",
+            "Le chiffre d'Eurostat",
+            "Le graphique sans date"
+          ],
+          "bonne": 2,
+          "explication": "Il a une source officielle et une date.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Que faire de l'article qui cite l'OCDE ?",
+          "choix": [
+            "Le recopier sans vérifier",
+            "Remonter à la publication de l'OCDE",
+            "Changer le chiffre",
+            "Le jeter sans le lire"
+          ],
+          "bonne": 1,
+          "explication": "On vérifie la donnée d'origine.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Que manque-t-il au graphique ?",
+          "choix": [
+            "Un proverbe",
+            "Une couleur",
+            "La période étudiée",
+            "Un avis"
+          ],
+          "bonne": 2,
+          "explication": "Sans date, on ne peut pas situer l'information.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le graphique des loyers",
+      "contexte": "Données fictives, indice des loyers, base 100 en 2020 : 102 en 2021, 105 en 2022, 109 en 2023, 111 en 2024.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De combien les loyers ont-ils augmenté entre 2020 et 2024 ?",
+          "choix": [
+            "111 %",
+            "11 %",
+            "2 %",
+            "1,1 %"
+          ],
+          "bonne": 1,
+          "explication": "L'indice passe de 100 à 111.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "En quelle année la hausse en points d'indice est-elle la plus forte ?",
+          "choix": [
+            "2021",
+            "2023",
+            "2024",
+            "2022"
+          ],
+          "bonne": 1,
+          "explication": "109 − 105 = 4 points.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Que se passe-t-il en 2024 ?",
+          "choix": [
+            "Les loyers doublent",
+            "Les loyers baissent",
+            "Les loyers sont stables",
+            "Les loyers augmentent moins vite"
+          ],
+          "bonne": 3,
+          "explication": "+2 points après +4 points.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le budget de Maëlle",
+      "contexte": "Maëlle gagne 1 800 € par mois. Son salaire augmente de 2 %. Ses dépenses, de 1 500 €, augmentent de 6 %.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est son nouveau salaire ?",
+          "choix": [
+            "1 802 €",
+            "1 836 €",
+            "1 908 €",
+            "1 980 €"
+          ],
+          "bonne": 1,
+          "explication": "1 800 × 1,02 = 1 836 €.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quelles sont ses nouvelles dépenses ?",
+          "choix": [
+            "1 506 €",
+            "1 530 €",
+            "1 590 €",
+            "1 560 €"
+          ],
+          "bonne": 2,
+          "explication": "1 500 × 1,06 = 1 590 €.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Que devient ce qu'elle peut épargner ?",
+          "choix": [
+            "Il reste à 300 €",
+            "Il passe de 300 € à 336 €",
+            "Il passe de 300 € à 390 €",
+            "Il passe de 300 € à 246 €"
+          ],
+          "bonne": 3,
+          "explication": "1 836 − 1 590 = 246 €.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Aider tout le monde ou cibler ?",
+      "contexte": "Pays fictif de 10 millions de ménages. Plan A : 200 € pour tous. Plan B : 400 € pour les 3 millions de ménages les plus modestes.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien coûte le plan A ?",
+          "choix": [
+            "20 milliards d'euros",
+            "2 milliards d'euros",
+            "1,2 milliard d'euros",
+            "200 millions d'euros"
+          ],
+          "bonne": 1,
+          "explication": "10 millions × 200 = 2 milliards d'euros.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Combien coûte le plan B ?",
+          "choix": [
+            "2 milliards d'euros",
+            "120 millions d'euros",
+            "12 milliards d'euros",
+            "1,2 milliard d'euros"
+          ],
+          "bonne": 3,
+          "explication": "3 millions × 400 = 1,2 milliard d'euros.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel argument soutient le plan B ?",
+          "choix": [
+            "Il aide davantage de ménages pour un coût plus élevé",
+            "Il n'a aucune limite, car il ne concerne que les plus modestes",
+            "Il évite de devoir vérifier les revenus des ménages aidés",
+            "Il aide davantage les plus modestes pour un coût plus faible"
+          ],
+          "bonne": 3,
+          "explication": "400 € au lieu de 200 €, et 0,8 milliard de moins.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite du plan B faut-il citer ?",
+          "choix": [
+            "Le déficit augmente plus qu'avec le plan A",
+            "Les ménages les plus aisés reçoivent plus que les autres",
+            "Les ménages juste au-dessus du seuil ne reçoivent rien",
+            "L'aide versée à chacun est plus faible qu'avec le plan A"
+          ],
+          "bonne": 2,
+          "explication": "C'est l'effet de seuil.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Deux articles, une inflation",
+      "contexte": "Article 1 : « Victoire de la banque centrale : l'inflation tombe de 6 % à 2 %. » Article 2 : « Le prix du pétrole a chuté de 40 % sur la même période. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De combien de points l'inflation a-t-elle baissé ?",
+          "choix": [
+            "40",
+            "2",
+            "8",
+            "4"
+          ],
+          "bonne": 3,
+          "explication": "6 − 2 = 4 points.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Qu'apporte le second article ?",
+          "choix": [
+            "La preuve que la banque centrale n'a eu aucun effet",
+            "La preuve que les prix ont baissé de 40 % en moyenne",
+            "Une autre cause possible du ralentissement des prix",
+            "Une définition différente du mot inflation"
+          ],
+          "bonne": 2,
+          "explication": "L'énergie moins chère freine aussi les prix.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle conclusion écrire ?",
+          "choix": [
+            "Aucune conclusion n'est possible avec deux articles",
+            "La banque centrale a tout fait, puisque les dates correspondent",
+            "Le pétrole a tout fait, puisque sa baisse est plus forte",
+            "La hausse des taux a pu contribuer, avec la baisse du prix de l'énergie"
+          ],
+          "bonne": 3,
+          "explication": "On évite d'attribuer le résultat à une seule cause.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Relier un titre au cours",
+      "contexte": "Titre de presse fictif : « Sorel ferme son usine de Lens et ouvre un site au Maroc. 200 salariés sont concernés. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle notion nomme ce fait ?",
+          "choix": [
+            "La dette publique",
+            "La délocalisation",
+            "La relance",
+            "L'inflation"
+          ],
+          "bonne": 1,
+          "explication": "L'activité est transférée dans un autre pays.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel thème du programme choisir ?",
+          "choix": [
+            "La mondialisation",
+            "Les impôts locaux",
+            "La monnaie",
+            "L'épargne"
+          ],
+          "bonne": 0,
+          "explication": "La production est répartie entre pays.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réponse publique peut aider les 200 salariés ?",
+          "choix": [
+            "Une formation pour changer de métier",
+            "Une hausse des taux directeurs",
+            "Un quota de naissances",
+            "Une baisse de l'indemnisation"
+          ],
+          "bonne": 0,
+          "explication": "C'est l'accompagnement des perdants de l'ouverture.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k9",
+      "titre": "Corriger une copie",
+      "contexte": "Une copie dit : « Le chômage est de 7. C'est beaucoup. L'État doit agir. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que manque-t-il au chiffre 7 ?",
+          "choix": [
+            "Le nom de l'élève",
+            "Un deuxième chiffre après la virgule",
+            "L'unité, la date et la source",
+            "La liste des chômeurs"
+          ],
+          "bonne": 2,
+          "explication": "7 % ou 7 millions ? En quelle année ?",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Comment améliorer « C'est beaucoup » ?",
+          "choix": [
+            "Supprimer le chiffre",
+            "Comparer avec un autre pays ou une autre année",
+            "Ajouter un point d'exclamation",
+            "Écrire « c'est vraiment beaucoup »"
+          ],
+          "bonne": 1,
+          "explication": "Situer un chiffre, c'est le comparer.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Comment améliorer « L'État doit agir » ?",
+          "choix": [
+            "Répéter la phrase en conclusion",
+            "Donner son opinion politique",
+            "Parler d'un autre sujet",
+            "Citer une politique de l'emploi et sa limite"
+          ],
+          "bonne": 3,
+          "explication": "On relie le constat à une notion précise du cours.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "k10",
+      "titre": "Construire un argument",
+      "contexte": "Consigne : montrer que l'État peut soutenir l'activité. Fait disponible : pendant une crise, un pays fictif a financé 80 % du salaire de 2 millions de personnes empêchées de travailler. Coût moyen : 1 500 € par personne et par mois, pendant 4 mois.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien cette mesure a-t-elle coûté ?",
+          "choix": [
+            "9,6 milliards d'euros",
+            "12 milliards d'euros",
+            "3 milliards d'euros",
+            "1,2 milliard d'euros"
+          ],
+          "bonne": 1,
+          "explication": "2 millions × 1 500 × 4 = 12 milliards d'euros.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quelle notion du cours ce fait illustre-t-il ?",
+          "choix": [
+            "La fonction d'allocation, car l'État vend des emplois",
+            "L'avantage comparatif, car le pays se spécialise",
+            "La politique monétaire, car l'État verse un salaire",
+            "La fonction de stabilisation, car l'État amortit un choc"
+          ],
+          "bonne": 3,
+          "explication": "Les revenus sont maintenus, donc la demande aussi.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quelle phrase termine le mieux l'argument ?",
+          "choix": [
+            "La mesure a coûté cher, donc elle n'a servi à rien",
+            "La mesure est une actualité, donc elle prouve le cours",
+            "La mesure a protégé l'emploi, mais elle a creusé le déficit",
+            "La mesure a protégé l'emploi, donc elle doit durer toujours"
+          ],
+          "bonne": 2,
+          "explication": "Un effet, puis une limite.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 4
+    }
+  ]
+}
