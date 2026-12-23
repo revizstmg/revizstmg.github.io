@@ -290,7 +290,7 @@
   },
   {
    "id": "q9",
-   "question": "« Il mio cugino ha quindici anni » : de qui parle-t-on ?",
+   "question": "« Mio cugino ha quindici anni » : de qui parle-t-on ?",
    "choix": [
     "d’un neveu",
     "d’un cousin",
@@ -304,8 +304,8 @@
     "Non : oncle se dit zio.",
     "Non : frère se dit fratello."
    ],
-   "indice": "Attention : cugino n’est pas cousin au sens de « cousin éloigné » seulement.",
-   "explication": "Il cugino est le cousin.",
+   "indice": "C’est l’enfant de l’oncle ou de la tante.",
+   "explication": "Il cugino est le cousin. Pas d’article devant mio + un nom de parenté au singulier : mio cugino.",
    "notion": "Famille",
    "section": 0,
    "niveau": 1
@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "La zia è la sorella della madre o del padre.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la zia = la tante ; la sorella = la sœur.",
    "section": 0,
    "niveau": 2
   },
@@ -434,7 +434,7 @@
    "id": "v2",
    "texte": "Il nonno è il padre dei genitori.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il nonno = le grand-père ; i genitori = les parents.",
    "section": 0,
    "niveau": 3
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "« Mi alzo » significa « je me lève ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : alzarsi = se lever : mi alzo, ti alzi, si alza.",
    "section": 0,
    "niveau": 3
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "Le scarpe si indossano ai piedi.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : le scarpe = les chaussures ; indossare = porter un vêtement.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "Il fine settimana comprende il sabato e la domenica.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il fine settimana = le week-end : samedi et dimanche.",
    "section": 0,
    "niveau": 3
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "Una cugina è la figlia di una zia.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la cugina est la cousine, fille d’une tante ou d’un oncle.",
    "section": 0,
    "niveau": 2
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "« Fare shopping » vuol dire fare acquisti.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : fare acquisti = faire des achats.",
    "section": 0,
    "niveau": 3
   },
@@ -514,7 +514,7 @@
    "id": "v12",
    "texte": "Il soggiorno è una stanza della casa.",
    "vrai": true,
-   "explication": "Vrai : c’est le salon. Cet énoncé est exact.",
+   "explication": "Vrai : c’est le salon.",
    "section": 0,
    "niveau": 1
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Mi piace la musica » si può dire per un gusto personale.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : mi piace = j’aime, me plaît.",
    "section": 0,
    "niveau": 3
   },

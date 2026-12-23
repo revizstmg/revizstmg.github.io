@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Più… di » exprime la supériorité.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : più alto di Marco = plus grand que Marco.",
    "section": 0,
    "niveau": 2
   },
@@ -434,7 +434,7 @@
    "id": "v2",
    "texte": "« Meno… di » exprime la supériorité.",
    "vrai": false,
-   "explication": "Faux : l’infériorité. Cet énoncé est inexact.",
+   "explication": "Faux : l’infériorité.",
    "section": 0,
    "niveau": 3
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "« Tanto… quanto » exprime l’égalité.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : tanto bello quanto utile = aussi beau qu’utile.",
    "section": 0,
    "niveau": 1
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "« Migliore » est le comparatif de buono.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : buono devient migliore, cattivo devient peggiore.",
    "section": 0,
    "niveau": 3
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "« Peggio » est un adverbe.",
    "vrai": true,
-   "explication": "Vrai : male → peggio. Cet énoncé est exact.",
+   "explication": "Vrai : male → peggio.",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "« Però » exprime la cause.",
    "vrai": false,
-   "explication": "Faux : però = mais. Cet énoncé est inexact.",
+   "explication": "Faux : però = mais.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "« Quindi » signifie « donc ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : quindi introduit une conséquence.",
    "section": 0,
    "niveau": 3
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "« Siccome » introduit une cause.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : siccome = comme, puisque ; il se place en général en début de phrase.",
    "section": 0,
    "niveau": 1
   },
@@ -514,7 +514,7 @@
    "id": "v12",
    "texte": "« Infine » peut introduire le dernier point d’une énumération.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : infine = enfin, après prima et poi.",
    "section": 0,
    "niveau": 1
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "« Bellissimo » est un superlatif absolu.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : -issimo renforce l’adjectif sans comparer : très beau.",
    "section": 0,
    "niveau": 2
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Invece » peut exprimer un contraste.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : invece = en revanche, au contraire.",
    "section": 0,
    "niveau": 3
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "« Più bene » est correct pour « mieux ».",
    "vrai": false,
-   "explication": "Faux : on dit meglio. Cet énoncé est inexact.",
+   "explication": "Faux : on dit meglio.",
    "section": 0,
    "niveau": 2
   }

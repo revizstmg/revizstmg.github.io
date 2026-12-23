@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "La raccolta differenziata serve a separare i rifiuti.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la raccolta differenziata est le tri des déchets (i rifiuti).",
    "section": 0,
    "niveau": 1
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "Un pannello solare produce energia dalla luce del sole.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la luce del sole = la lumière du soleil, que le panneau change en électricité.",
    "section": 0,
    "niveau": 3
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "Le emissioni di CO2 contribuiscono al riscaldamento globale.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : contribuire a = contribuer à ; il riscaldamento = le réchauffement.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "L’energia eolica sfrutta il vento.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : eolica vient du vent ; sfruttare = exploiter, utiliser.",
    "section": 0,
    "niveau": 3
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "Risparmiare l’acqua è utile in periodo di siccità.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : risparmiare = économiser ; la siccità = la sécheresse.",
    "section": 0,
    "niveau": 2
   }

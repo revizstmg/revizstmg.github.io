@@ -419,10 +419,10 @@
    "id": "q14",
    "question": "Which sentence is correct?",
    "choix": [
-    "If we cut emissions, the planet would be cool.",
-    "If we cut emissions, the planet will be cooler.",
-    "If we will cut emissions, the planet will be cooler.",
-    "If we cutting emissions, the planet is cooler."
+    "If we reduce emissions, the planet would be cooler.",
+    "If we reduce emissions, the planet will be cooler.",
+    "If we will reduce emissions, the planet will be cooler.",
+    "If we reducing emissions, the planet is cooler."
    ],
    "bonne": 1,
    "indice": "Type 1 : present simple + will.",

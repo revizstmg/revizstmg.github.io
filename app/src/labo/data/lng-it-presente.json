@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Noi siamo » est le présent de essere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : io sono, tu sei, lui è, noi siamo.",
    "section": 0,
    "niveau": 2
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "« Io vado » est une forme du verbe andare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : andare est irrégulier : vado, vai, va, andiamo.",
    "section": 0,
    "niveau": 1
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "« Loro fanno » vient de fare.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : fare est irrégulier : faccio, fai, fa, facciamo, fate, fanno.",
    "section": 0,
    "niveau": 2
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "« Mi chiamo Luca » veut dire « je m’appelle Luca ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : chiamarsi = s’appeler.",
    "section": 0,
    "niveau": 1
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "« Noi usciamo » est la forme de uscire à noi.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : uscire garde usc- à noi et à voi : usciamo, uscite.",
    "section": 0,
    "niveau": 1
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "« Voi dite » est la forme de dire à voi.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : dire est irrégulier : dico, dici, dice, diciamo, dite, dicono.",
    "section": 0,
    "niveau": 2
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "« Lui sa » est la forme de sapere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : sapere est irrégulier : so, sai, sa.",
    "section": 0,
    "niveau": 2
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "« Sto mangiando » indique une action en cours.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : stare + gérondif = être en train de.",
    "section": 0,
    "niveau": 1
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "« Tu parlo » est correct.",
    "vrai": false,
-   "explication": "Faux : tu parli. Cet énoncé est inexact.",
+   "explication": "Faux : tu parli.",
    "section": 0,
    "niveau": 2
   }

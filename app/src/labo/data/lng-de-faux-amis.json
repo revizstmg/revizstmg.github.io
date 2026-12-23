@@ -226,7 +226,7 @@
     },
     {
       "id": "q8",
-      "question": "Der Rock est :",
+      "question": "Quel est le sens le plus courant de « der Rock », dans une penderie ?",
       "choix": [
         "un style de musique",
         "un rocher",
@@ -235,9 +235,9 @@
       ],
       "bonne": 2,
       "indice": "Pense à ce qu’on porte.",
-      "explication": "Der Rock = la jupe.",
+      "explication": "Der Rock = la jupe. (Le mot désigne aussi le rock, la musique.)",
       "retours": [
-        "Musique rock : die Rockmusik.",
+        "Le mot existe aussi pour la musique, mais pas dans une penderie.",
         "Rocher se dit der Felsen.",
         "",
         "Roche se dit das Gestein."

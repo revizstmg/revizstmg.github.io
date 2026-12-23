@@ -29,7 +29,7 @@
   {
    "id": "f5",
    "recto": "Accord du participe avec lo, la, li, le",
-   "verso": "Li ho visti ; Le ho viste ; Lo ho visto",
+   "verso": "L’ho visto ; L’ho vista ; Li ho visti ; Le ho viste",
    "section": 0
   },
   {
@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Lo » est un pronom COD masculin singulier.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : lo vedo = je le vois.",
    "section": 0,
    "niveau": 2
   },
@@ -434,7 +434,7 @@
    "id": "v2",
    "texte": "« Gli » peut être un COI masculin singulier.",
    "vrai": true,
-   "explication": "Vrai : gli = à lui. Cet énoncé est exact.",
+   "explication": "Vrai : gli = à lui.",
    "section": 0,
    "niveau": 3
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "« Glielo » est la combinaison de gli + lo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : glielo do = je le lui donne : les deux pronoms se soudent.",
    "section": 0,
    "niveau": 2
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "On dit « mi lo » et non « me lo ».",
    "vrai": false,
-   "explication": "Faux : on dit me lo. Cet énoncé est inexact.",
+   "explication": "Faux : on dit me lo.",
    "section": 0,
    "niveau": 3
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "« Ne » peut remplacer une quantité.",
    "vrai": true,
-   "explication": "Vrai : ne ho due. Cet énoncé est exact.",
+   "explication": "Vrai : ne ho due.",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "« Ci » peut remplacer un lieu.",
    "vrai": true,
-   "explication": "Vrai : ci vado. Cet énoncé est exact.",
+   "explication": "Vrai : ci vado.",
    "section": 0,
    "niveau": 2
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "« L’ho visto » est correct.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : lo s’élide devant ho : l’ho visto = je l’ai vu.",
    "section": 0,
    "niveau": 1
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "« Voglio comprarlo » est correct.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : le pronom se colle à l’infinitif, qui perd son e final.",
    "section": 0,
    "niveau": 2
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "« Ci penso » signifie « j’y pense ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : pensare a : ci remplace « à cela ».",
    "section": 0,
    "niveau": 3
   },
@@ -514,7 +514,7 @@
    "id": "v12",
    "texte": "« Gliela do » veut dire « je la lui donne ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : gliela réunit gli (à lui, à elle) et la.",
    "section": 0,
    "niveau": 1
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "« Telefono a Marco » : le pronom COI est « lo ».",
    "vrai": false,
-   "explication": "Faux : c’est gli. Cet énoncé est inexact.",
+   "explication": "Faux : c’est gli.",
    "section": 0,
    "niveau": 2
   }

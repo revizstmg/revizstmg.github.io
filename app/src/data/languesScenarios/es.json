@@ -161,25 +161,25 @@
   },
   {
    "intro": "Faux ami classique",
-   "prompt": "« embarazada » veut dire…",
+   "prompt": "« quitar » veut dire…",
    "options": [
-    "enceinte",
-    "embarrassée",
-    "épuisée",
-    "fiancée"
+    "enlever",
+    "quitter",
+    "quitte à",
+    "acquitter"
    ],
-   "why": "« Embarazada » = enceinte. Embarrassée se dit « avergonzada »."
+   "why": "« Quitar » = enlever. Quitter un lieu se dit « salir de » ou « dejar »."
   },
   {
    "intro": "Faux ami classique",
-   "prompt": "« el éxito » veut dire…",
+   "prompt": "« subir » veut dire…",
    "options": [
-    "le succès",
-    "la sortie",
-    "l'exil",
-    "l'excès"
+    "monter",
+    "subir",
+    "descendre",
+    "salir"
    ],
-   "why": "« Éxito » = succès. La sortie se dit « la salida »."
+   "why": "« Subir » = monter. Subir se dit « sufrir »."
   }
  ],
  "serie": [

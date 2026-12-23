@@ -40,7 +40,7 @@
     {
       "id": "f6",
       "recto": "Comment enregistre-t-on les réductions commerciales ?",
-      "verso": "Pas dans un compte à part : on enregistre directement le net commercial. Seul l'escompte a son compte (665 accordé, 765 obtenu).",
+      "verso": "Sur la facture : directement au net commercial. Accordées plus tard, par un avoir : comptes 609 et 709. L'escompte a son compte (665 accordé, 765 obtenu).",
       "section": 10,
       "niveau": 2
     },
@@ -529,7 +529,7 @@
       ],
       "bonne": 1,
       "indice": "Pas de compte spécial pour elles.",
-      "explication": "On enregistre le net commercial. Seul l’escompte a son propre compte.",
+      "explication": "Sur la facture, on enregistre directement le net commercial. L’escompte, lui, a son propre compte.",
       "notion": "Réductions commerciales",
       "section": 10,
       "niveau": 1
@@ -943,9 +943,9 @@
     },
     {
       "id": "v3",
-      "texte": "Les réductions commerciales s'enregistrent dans un compte à part.",
+      "texte": "Les réductions commerciales figurant sur la facture de vente s'enregistrent dans un compte à part.",
       "vrai": false,
-      "explication": "On enregistre directement le net commercial. Seul l'escompte a son propre compte.",
+      "explication": "On enregistre directement le net commercial. Une réduction accordée plus tard, par un avoir, a en revanche son compte.",
       "section": 10,
       "niveau": 3
     },

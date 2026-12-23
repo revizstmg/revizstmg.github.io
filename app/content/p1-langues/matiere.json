@@ -5,7 +5,7 @@
   "icon": "🗣️",
   "color": "#db2777",
   "niveau": "premiere",
-  "tagline": "Grammaire, vocabulaire, compréhension et cultures en quatre langues. Des applications STMG et ETLV.",
+  "tagline": "Grammaire, vocabulaire, compréhension et cultures en cinq langues. Des applications STMG et ETLV.",
   "chapters": [
     {
       "id": "p1-lng-en",
@@ -95,7 +95,12 @@
             {
               "text": "She ____ (work) here since 2020.",
               "answer": "has worked",
-              "explain": "Present perfect + since : « has worked »."
+              "explain": "Present perfect + since : « has worked ».",
+              "alt": [
+                "has been working",
+                "'s worked",
+                "'s been working"
+              ]
             },
             {
               "text": "They ____ (watch) TV when I arrived.",
@@ -299,9 +304,6 @@
             {
               "text": "Ayer nosotros ____ (ir) al cine.",
               "answer": "fuimos",
-              "alt": [
-                "fuímos"
-              ],
               "explain": "Indefinido (action datée) : « fuimos »."
             },
             {

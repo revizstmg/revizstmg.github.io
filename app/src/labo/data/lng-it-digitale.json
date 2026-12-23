@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "Il telegiornale è un programma televisivo di notizie.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : il telegiornale est le journal télévisé ; le notizie = les nouvelles.",
    "section": 0,
    "niveau": 2
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "I social network permettono di condividere post e foto.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : condividere = partager.",
    "section": 0,
    "niveau": 2
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "Un link porta a un’altra pagina web.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : portare a = mener à ; una pagina = une page.",
    "section": 0,
    "niveau": 2
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "Pubblicare un post significa scriverlo su un social.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : pubblicare = publier ; un social est un réseau social.",
    "section": 0,
    "niveau": 2
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "Una connessione veloce rende le pagine più rapide.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : veloce = rapide ; una connessione = une connexion.",
    "section": 0,
    "niveau": 3
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "L’app è l’abbreviazione di « applicazione ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : applicazione donne app, un nom féminin : l’app, le app.",
    "section": 0,
    "niveau": 1
   },

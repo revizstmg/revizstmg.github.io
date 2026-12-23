@@ -434,7 +434,7 @@
    "id": "v2",
    "texte": "Le pluriel de « l’amico » est « gli amici ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : devant une voyelle, l’ devient gli au masculin pluriel.",
    "section": 0,
    "niveau": 3
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "« a + il » devient « al ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la préposition a se contracte avec il : vado al mercato.",
    "section": 0,
    "niveau": 2
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "On dit « a Roma » pour dire « à Rome ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : devant un nom de ville, on emploie a : vivo a Roma.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "« in + il » devient « nel ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la préposition in se contracte avec il : nel parco.",
    "section": 0,
    "niveau": 3
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "L’article défini féminin pluriel est « le ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : la casa devient le case, l’amica devient le amiche.",
    "section": 0,
    "niveau": 1
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "On dit « gli zio » pour « les oncles ».",
    "vrai": false,
-   "explication": "Faux : lo zio → gli zii. Cet énoncé est inexact.",
+   "explication": "Faux : lo zio → gli zii.",
    "section": 0,
    "niveau": 2
   },
@@ -522,7 +522,7 @@
    "id": "v13",
    "texte": "« Alle otto » signifie « à huit heures ».",
    "vrai": true,
-   "explication": "Vrai : a + le. Cet énoncé est exact.",
+   "explication": "Vrai : a + le.",
    "section": 0,
    "niveau": 2
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Il lunedì » exprime l’habitude.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : avec l’article, le jour prend le sens de « chaque lundi ».",
    "section": 0,
    "niveau": 3
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "« Da » peut indiquer l’origine : vengo da Milano.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : venire da + une ville indique d’où l’on vient.",
    "section": 0,
    "niveau": 1
   },

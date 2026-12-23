@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Andare » se conjugue avec essere au passato prossimo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : c’est un verbe de déplacement : sono andato, sono andata.",
    "section": 0,
    "niveau": 2
   },
@@ -434,7 +434,7 @@
    "id": "v2",
    "texte": "« Ho andato » est correct.",
    "vrai": false,
-   "explication": "Faux : sono andato. Cet énoncé est inexact.",
+   "explication": "Faux : sono andato.",
    "section": 0,
    "niveau": 3
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "Le participe de « finire » est « finito ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : les verbes en -ire font leur participe en -ito.",
    "section": 0,
    "niveau": 1
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "« Dire » a pour participe « dicuto ».",
    "vrai": false,
-   "explication": "Faux : detto. Cet énoncé est inexact.",
+   "explication": "Faux : detto.",
    "section": 0,
    "niveau": 2
   },
@@ -458,7 +458,7 @@
    "id": "v5",
    "texte": "Les verbes réfléchis prennent essere.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : mi sono alzato = je me suis levé.",
    "section": 0,
    "niveau": 3
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "Avec essere, le participe s’accorde avec le sujet.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : le ragazze sono partite : féminin pluriel.",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "« Maria è arrivato » est correct.",
    "vrai": false,
-   "explication": "Faux : Maria è arrivata. Cet énoncé est inexact.",
+   "explication": "Faux : Maria è arrivata.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "« Loro hanno mangiato » est correct.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : avec avere, le participe ne s’accorde pas avec le sujet.",
    "section": 0,
    "niveau": 3
   },
@@ -490,7 +490,7 @@
    "id": "v9",
    "texte": "« Abbiamo dormito » est le passato prossimo de dormire.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : dormire se conjugue avec avere : abbiamo dormito.",
    "section": 0,
    "niveau": 1
   },
@@ -520,9 +520,9 @@
   },
   {
    "id": "v13",
-   "texte": "« Le ho comprate » signifie « je les ai comprises » (les pommes).",
+   "texte": "« Le ho comprate » signifie « je les ai achetées » (les pommes).",
    "vrai": true,
-   "explication": "Vrai : le COD féminin pluriel exige comprate.",
+   "explication": "Vrai : comprare = acheter. Le participe s’accorde avec le (féminin pluriel) : comprate.",
    "section": 0,
    "niveau": 2
   },
@@ -530,7 +530,7 @@
    "id": "v14",
    "texte": "« Mettere » a pour participe « messo ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : mettere est irrégulier : ho messo = j’ai mis.",
    "section": 0,
    "niveau": 3
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "« Ieri » est un marqueur de passato prossimo.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : ieri = hier : ieri ho lavorato.",
    "section": 0,
    "niveau": 1
   },

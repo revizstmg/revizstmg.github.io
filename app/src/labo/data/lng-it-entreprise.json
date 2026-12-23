@@ -526,9 +526,9 @@
   },
   {
    "id": "v11",
-   "texte": "La consegna è l’arrivo della merce dal cliente.",
+   "texte": "La consegna è l’ordine della merce al fornitore.",
    "vrai": false,
-   "explication": "Faux : la consegna est la livraison de la marchandise au client.",
+   "explication": "Faux : la consegna est la livraison de la marchandise. La commande se dit l’ordine.",
    "section": 0,
    "niveau": 3
   },

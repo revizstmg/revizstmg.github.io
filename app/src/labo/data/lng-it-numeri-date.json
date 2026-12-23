@@ -426,7 +426,7 @@
    "id": "v1",
    "texte": "« Undici » est le nombre 11.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : undici, dodici, tredici : 11, 12, 13.",
    "section": 0,
    "niveau": 2
   },
@@ -442,7 +442,7 @@
    "id": "v3",
    "texte": "« Ventuno » s’écrit avec un seul mot.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : venti perd sa voyelle devant uno : ventuno.",
    "section": 0,
    "niveau": 1
   },
@@ -450,7 +450,7 @@
    "id": "v4",
    "texte": "« Mille » devient « mila » au pluriel.",
    "vrai": true,
-   "explication": "Vrai : duemila. Cet énoncé est exact.",
+   "explication": "Vrai : duemila.",
    "section": 0,
    "niveau": 2
   },
@@ -466,7 +466,7 @@
    "id": "v6",
    "texte": "« Sono le tre » est la formule pour 3h.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : l’heure est au pluriel à partir de deux : sono le tre.",
    "section": 0,
    "niveau": 1
   },
@@ -474,7 +474,7 @@
    "id": "v7",
    "texte": "On dit « Sono l’una » pour 1h.",
    "vrai": false,
-   "explication": "Faux : È l’una. Cet énoncé est inexact.",
+   "explication": "Faux : È l’una.",
    "section": 0,
    "niveau": 2
   },
@@ -482,7 +482,7 @@
    "id": "v8",
    "texte": "« Il primo gennaio » est le 1er janvier.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : on dit il primo pour le 1er, puis il due, il tre.",
    "section": 0,
    "niveau": 3
   },
@@ -498,7 +498,7 @@
    "id": "v10",
    "texte": "« Mezzogiorno » signifie « midi ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : mezzo = demi, giorno = jour : le milieu du jour.",
    "section": 0,
    "niveau": 2
   },
@@ -506,7 +506,7 @@
    "id": "v11",
    "texte": "« Dieci euro » indique un prix de 10 euros.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : euro est invariable en italien : un euro, dieci euro.",
    "section": 0,
    "niveau": 3
   },
@@ -538,7 +538,7 @@
    "id": "v15",
    "texte": "« Per cento » signifie « pour cent ».",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : on dit il dieci per cento, avec l’article.",
    "section": 0,
    "niveau": 1
   },
@@ -546,7 +546,7 @@
    "id": "v16",
    "texte": "« Dicembre » est le dernier mois de l’année.",
    "vrai": true,
-   "explication": "Vrai. Cet énoncé est exact.",
+   "explication": "Vrai : novembre, puis dicembre : les mois s’écrivent sans majuscule.",
    "section": 0,
    "niveau": 2
   }

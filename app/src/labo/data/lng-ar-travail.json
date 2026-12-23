@@ -463,7 +463,7 @@
         },
         {
           "id": "emploi",
-          "libelle": "Chercher un emploi"
+          "libelle": "Emploi et recherche d’emploi"
         },
         {
           "id": "paie",
@@ -491,9 +491,9 @@
         },
         {
           "id": "e4",
-          "texte": "اِسْتِقَالَة (istiqāla)",
+          "texte": "بِطَالَة (biṭāla)",
           "categorie": "emploi",
-          "explication": "اِسْتِقَالَة : « démission »."
+          "explication": "بِطَالَة : « chômage »."
         },
         {
           "id": "e5",
@@ -608,9 +608,9 @@
         },
         {
           "id": "e8",
-          "texte": "بِطَالَة (biṭāla)",
+          "texte": "اِسْتِقَالَة (istiqāla)",
           "categorie": "droit",
-          "explication": "بِطَالَة : « chômage »."
+          "explication": "اِسْتِقَالَة : « démission »."
         },
         {
           "id": "e9",

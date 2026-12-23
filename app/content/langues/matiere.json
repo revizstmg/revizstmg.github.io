@@ -4,7 +4,7 @@
   "short": "Langues",
   "icon": "🗣️",
   "color": "#db2777",
-  "tagline": "Grammaire, vocabulaire, compréhension et cultures en quatre langues. Des applications STMG et ETLV.",
+  "tagline": "Grammaire, vocabulaire, compréhension et cultures en cinq langues. Des applications STMG et ETLV.",
   "chapters": [
     {
       "id": "lng-en-gram",
@@ -576,7 +576,10 @@
             {
               "text": "Look! They ____ (play) football right now.",
               "answer": "are playing",
-              "explain": "Action en cours → present continuous : be + V-ing."
+              "explain": "Action en cours → present continuous : be + V-ing.",
+              "alt": [
+                "'re playing"
+              ]
             },
             {
               "text": "I ____ (not like) coffee.",
@@ -670,22 +673,34 @@
             {
               "text": "I think it ____ (rain) tomorrow.",
               "answer": "will rain",
-              "explain": "Prévision → will + base."
+              "explain": "Prévision → will + base.",
+              "alt": [
+                "'ll rain"
+              ]
             },
             {
               "text": "Look at those clouds, it ____ (rain).",
               "answer": "is going to rain",
-              "explain": "Indice présent → be going to."
+              "explain": "Indice présent → be going to.",
+              "alt": [
+                "'s going to rain"
+              ]
             },
             {
               "text": "By 2030, she ____ (finish) her studies.",
               "answer": "will have finished",
-              "explain": "Future perfect : will have + PP."
+              "explain": "Future perfect : will have + PP.",
+              "alt": [
+                "'ll have finished"
+              ]
             },
             {
               "text": "Before he arrived, they ____ (already / leave).",
               "answer": "had already left",
-              "explain": "Plus-que-parfait : had + PP."
+              "explain": "Plus-que-parfait : had + PP.",
+              "alt": [
+                "'d already left"
+              ]
             }
           ]
         },
@@ -761,7 +776,10 @@
             {
               "text": "If it rains, we ____ (stay) home.",
               "answer": "will stay",
-              "explain": "Type 1 : if + present, will + base."
+              "explain": "Type 1 : if + present, will + base.",
+              "alt": [
+                "'ll stay"
+              ]
             },
             {
               "text": "If I ____ (be) you, I would apologize.",
@@ -774,7 +792,10 @@
             {
               "text": "If I had studied, I ____ (pass) the exam.",
               "answer": "would have passed",
-              "explain": "Type 3 : would have + PP."
+              "explain": "Type 3 : would have + PP.",
+              "alt": [
+                "'d have passed"
+              ]
             },
             {
               "text": "The letter ____ (write) yesterday. [passif]",
@@ -2203,7 +2224,7 @@
       "name": "Anglais — Grammaire (exercices)",
       "short": "Anglais · grammaire",
       "keywords": "grammaire anglaise exercices a an some any much many comparatif superlatif présent simple",
-      "intro": "🇬🇧 Les règles de grammaire en exercices générés : articles, présent, comparatifs, some/any, temps du passé… De nouveaux items à chaque fois.",
+      "intro": "🇬🇧 Les règles de grammaire en exercices générés : articles, présent, comparatifs, some/any, temps du passé… Une série à refaire jusqu’au sans-faute.",
       "cours": [
         {
           "h": "Règles clés : a / an, 3ᵉ personne en -s, comparatif, some / any, much / many",
@@ -4769,7 +4790,7 @@
       "name": "Espagnol — Grammaire (exercices)",
       "short": "Espagnol · grammaire",
       "keywords": "grammaire espagnole exercices ser estar por para el la muy mucho gustar présent",
-      "intro": "🇪🇸 Les règles de grammaire en exercices générés : ser/estar, por/para, articles, gustar, muy/mucho… De nouveaux items à chaque fois.",
+      "intro": "🇪🇸 Les règles de grammaire en exercices générés : ser/estar, por/para, articles, gustar, muy/mucho… Une série à refaire jusqu’au sans-faute.",
       "cours": [
         {
           "h": "Règles clés : ser / estar, por / para, articles el / la, gustar",

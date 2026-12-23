@@ -361,10 +361,10 @@
               "explain": "David Ricardo : chaque pays se spécialise selon son avantage comparatif."
             },
             {
-              "q": "Instaurer des droits de douane relève du…",
+              "q": "Instaurer des droits de douane relève…",
               "choices": [
-                "protectionnisme",
-                "libre-échange",
+                "du protectionnisme",
+                "du libre-échange",
                 "de la redistribution",
                 "du crédit de TVA"
               ],
@@ -605,7 +605,7 @@
             {
               "statement": "Le thème 9 peut être mobilisé à l’écrit du bac dès la session 2027.",
               "answer": true,
-              "explain": "Vrai : la note de service du 11 septembre 2026, applicable à la session 2027, prévoit le programme de Terminale en vigueur pour l’épreuve de droit et économie."
+              "explain": "Vrai : la note de service en vigueur pour la session 2027 prévoit le programme de Terminale en vigueur pour l’épreuve de droit et économie."
             }
           ]
         }

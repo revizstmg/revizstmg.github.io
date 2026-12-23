@@ -358,7 +358,7 @@
         },
         {
           "t": "p",
-          "c": "**Étape 3 — Commentaire.** L’entreprise est **bénéficiaire** : son activité couvre largement ses coûts. Les salaires (120 000 €) représentent le premier poste après les achats : c’est cohérent pour une entreprise de main-d’œuvre. La dotation aux amortissements (20 000 €) est une charge **non décaissée** : le bénéfice réel en trésorerie est donc supérieur au résultat comptable."
+          "c": "**Étape 3 — Commentaire.** L’entreprise est **bénéficiaire** : son activité couvre largement ses coûts. Les salaires (120 000 €) représentent le premier poste après les achats : c’est cohérent pour une entreprise de main-d’œuvre. La dotation aux amortissements (20 000 €) est une charge **non décaissée** : la capacité d’autofinancement est donc supérieure au résultat comptable."
         },
         {
           "t": "tip",
@@ -368,7 +368,7 @@
         {
           "t": "warning",
           "h": "Erreurs qui coûtent des points",
-          "c": "Oublier l’unité (€, %), confondre HT et TTC, oublier une charge dans le total, ou donner un résultat sans le **commenter**. Un chiffre juste mais non interprété ne rapporte que la moitié des points."
+          "c": "Oublier l’unité (€, %), confondre HT et TTC, oublier une charge dans le total, ou donner un résultat sans le **commenter**. Un chiffre juste mais non interprété fait perdre des points."
         }
       ]
     },
@@ -408,7 +408,7 @@
         {
           "t": "warning",
           "h": "Piège",
-          "c": "Les réductions **commerciales** ne se comptabilisent pas dans un compte à part : on enregistre directement le **net commercial**. Seul l’**escompte** (réduction financière) a son propre compte."
+          "c": "Les réductions **commerciales** qui figurent sur la facture ne se comptabilisent pas dans un compte à part : on enregistre directement le **net commercial**. Accordées plus tard, par une facture d’avoir, elles ont leurs comptes (609 et 709). Seul l’**escompte** (réduction financière) a son propre compte."
         },
         {
           "t": "table",
@@ -1736,7 +1736,7 @@
         {
           "t": "tip",
           "h": "À retenir",
-          "c": "Toujours 3 temps : **formule → calcul (avec unité) → interprétation**. Un ratio calculé mais non commenté ne rapporte que la moitié des points."
+          "c": "Toujours 3 temps : **formule → calcul (avec unité) → interprétation**. Un ratio calculé mais non commenté fait perdre des points."
         },
         {
           "t": "tip",

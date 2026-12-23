@@ -159,7 +159,7 @@
    "retours": [
     "",
     "On évoque une surface, pas un point précis de la route.",
-    "By the traffic lights = près de ; on dit at pour un point.",
+    "To indique une direction, pas l’endroit où l’on tourne.",
     "In ne convient pas pour un lieu de croisement."
    ]
   },
@@ -349,14 +349,14 @@
     "",
     "Order = commander.",
     "Keep = garder.",
-    "Reserve existe, mais book est le mot courant pour une chambre."
+    "Rent = louer."
    ]
   },
   {
    "id": "q11",
    "question": "A \"souvenir\" is...",
    "choix": [
-    "a travel insurance",
+    "travel insurance",
     "a kind of ticket",
     "an object that reminds you of a trip",
     "a guidebook"

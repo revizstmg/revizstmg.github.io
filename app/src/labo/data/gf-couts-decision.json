@@ -425,7 +425,7 @@
     },
     {
       "id": "q12",
-      "question": "Une commande ponctuelle est proposée à 25 € l’unité. Coût complet 30 €, coût variable 18 €, capacité disponible. Quelle marge à la marge ?",
+      "question": "Une commande ponctuelle est proposée à 25 € l’unité. Coût complet 30 €, coût variable 18 €, capacité disponible. Quelle marge sur coût variable rapporte chaque unité ?",
       "choix": [
         "7 €",
         "−5 €",
