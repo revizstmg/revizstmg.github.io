@@ -151,7 +151,7 @@
       ],
       "bonne": 0,
       "indice": "Un nom permet de distinguer un produit.",
-      "explication": "Un nom commercialisé est protégé par une marque déposée.",
+      "explication": "Le nom d'un produit se protège en le déposant comme marque.",
       "section": 2,
       "niveau": 1
     },
@@ -511,7 +511,7 @@
       ],
       "bonne": 3,
       "indice": "Le consentement n'est qu'une des bases légales.",
-      "explication": "L'exécution du contrat est une autre base légale. Pour de la publicité, il faudrait en revanche un accord.",
+      "explication": "L'exécution du contrat est une autre base légale. Pour de la publicité par courriel, il faudrait en principe un accord.",
       "section": 15,
       "niveau": 3
     },
@@ -1585,7 +1585,7 @@
         },
         {
           "id": "e6",
-          "texte": "Le petit oiseau stylisé",
+          "texte": "Le logo en forme d'oiseau, déposé à l'INPI",
           "categorie": "c2"
         }
       ],

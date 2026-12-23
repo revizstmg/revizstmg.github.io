@@ -2014,7 +2014,7 @@
       "etapes": [
         {
           "id": "s1",
-          "question": "Combien d'années de bail reste-t-il au minimum, si le bail est de 9 ans ?",
+          "question": "Le bail est conclu pour 9 ans. Combien d'années reste-t-il jusqu'à son terme ?",
           "choix": [
             "5 ans",
             "13 ans",

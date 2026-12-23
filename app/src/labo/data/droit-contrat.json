@@ -1013,7 +1013,7 @@
     },
     {
       "id": "s5",
-      "question": "Camille reçoit un colis le 3 mai. Le délai de 14 jours commence le lendemain. Quel jour de mai est le dernier jour pour se rétracter ?",
+      "question": "Camille reçoit un colis le 3 mai. Le délai de 14 jours commence le lendemain. Sans tenir compte des week-ends et jours fériés, quel jour de mai est le dernier pour se rétracter ?",
       "reponse": 17,
       "indice": "Compte 14 jours à partir du 4.",
       "explication": "Du 4 au 17 mai inclus : 14 jours. Le délai finit donc le 17 mai.",
