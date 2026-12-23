@@ -1,0 +1,2180 @@
+{
+  "id": "eco-etat",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Quelles sont les trois fonctions de l'État selon Musgrave ?",
+      "verso": "Allocation, répartition, stabilisation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "À quoi sert la fonction de répartition ?",
+      "verso": "À réduire les inégalités, grâce aux impôts et aux prestations sociales.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "À quoi sert la fonction de stabilisation ?",
+      "verso": "À lisser les crises : soutenir l'emploi et contenir la hausse des prix.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Qu'est-ce qu'un bien public ?",
+      "verso": "Un bien non rival et non excluable, comme l'éclairage public.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "f5",
+      "recto": "Qu'est-ce qu'une externalité ?",
+      "verso": "L'effet d'une activité sur d'autres personnes, que le prix ne prend pas en compte.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "f6",
+      "recto": "Cite quatre défaillances du marché.",
+      "verso": "Biens publics, externalités, asymétries d'information, monopoles.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "f7",
+      "recto": "Comment calcule-t-on le déficit public ?",
+      "verso": "Dépenses publiques − recettes publiques, sur une année.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Déficit ou dette ?",
+      "verso": "Le déficit est un flux annuel. La dette est un stock restant à rembourser.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "f9",
+      "recto": "Politique budgétaire ou monétaire ?",
+      "verso": "Budgétaire : l'État agit sur les dépenses et les impôts. Monétaire : la BCE agit surtout sur les taux d'intérêt.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "f10",
+      "recto": "Qu'est-ce que l'effet d'éviction ?",
+      "verso": "L'État emprunte beaucoup, les taux montent, et l'investissement privé recule.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "f11",
+      "recto": "Qu'est-ce que l'inflation ?",
+      "verso": "La hausse générale et durable des prix.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "f12",
+      "recto": "Quel est l'objectif d'inflation de la BCE ?",
+      "verso": "2 % à moyen terme.",
+      "section": 9,
+      "niveau": 2
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Construire une route avec de l'argent public relève de quelle fonction ?",
+      "choix": [
+        "La répartition",
+        "La spéculation",
+        "La stabilisation",
+        "L'allocation"
+      ],
+      "bonne": 3,
+      "indice": "L'État fournit un équipement utile à tous.",
+      "explication": "L'allocation consiste à fournir ce que le marché produit mal ou pas du tout.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Verser une allocation à une famille modeste relève de quelle fonction ?",
+      "choix": [
+        "La répartition",
+        "La politique monétaire",
+        "L'allocation des biens publics",
+        "La stabilisation"
+      ],
+      "bonne": 0,
+      "indice": "On réduit les inégalités.",
+      "explication": "La répartition corrige les écarts de revenus.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Soutenir l'emploi pendant une crise relève de quelle fonction ?",
+      "choix": [
+        "La concurrence",
+        "La privatisation",
+        "La stabilisation",
+        "La répartition"
+      ],
+      "bonne": 2,
+      "indice": "Il s'agit d'amortir un choc.",
+      "explication": "La stabilisation lisse les crises.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "L'État dépense plus qu'il ne reçoit pendant une année. Il est en…",
+      "choix": [
+        "inflation",
+        "déficit",
+        "excédent",
+        "équilibre"
+      ],
+      "bonne": 1,
+      "indice": "Il manque de l'argent.",
+      "explication": "Le déficit apparaît quand les dépenses dépassent les recettes.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Comment appelle-t-on tout ce que les administrations publiques doivent encore rembourser ?",
+      "choix": [
+        "La dette publique",
+        "La TVA",
+        "Le PIB",
+        "Le déficit annuel"
+      ],
+      "bonne": 0,
+      "indice": "C'est un stock.",
+      "explication": "La dette est l'ensemble des emprunts restant à rembourser.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Comment appelle-t-on une hausse générale et durable des prix ?",
+      "choix": [
+        "L'éviction",
+        "L'inflation",
+        "La récession",
+        "La déflation"
+      ],
+      "bonne": 1,
+      "indice": "Le contraire est la déflation.",
+      "explication": "L'inflation fait monter l'ensemble des prix.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Quelle institution conduit la politique monétaire de la zone euro ?",
+      "choix": [
+        "La Bourse de Paris",
+        "La BCE, avec les banques centrales nationales",
+        "Le Trésor public",
+        "Le Parlement français, avec l'accord de chaque préfet"
+      ],
+      "bonne": 1,
+      "indice": "Banque centrale…",
+      "explication": "La Banque centrale européenne fixe les taux directeurs.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel est l'objectif principal de la BCE ?",
+      "choix": [
+        "La hausse des salaires",
+        "Le plein remplissage des banques",
+        "La stabilité des prix",
+        "La baisse des impôts"
+      ],
+      "bonne": 2,
+      "indice": "Elle vise 2 % d'inflation à moyen terme.",
+      "explication": "Son mandat principal est de maintenir la stabilité des prix.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Une usine pollue la rivière du village. Pour les habitants, c'est…",
+      "choix": [
+        "une externalité positive",
+        "une externalité négative",
+        "un bien privé",
+        "une subvention"
+      ],
+      "bonne": 1,
+      "indice": "Ils subissent un effet qu'ils n'ont pas choisi.",
+      "explication": "L'usine crée un coût pour d'autres, sans le payer.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Lequel est un bien public ?",
+      "choix": [
+        "Une pizza",
+        "Un billet de cinéma",
+        "Un téléphone",
+        "L'éclairage de la rue"
+      ],
+      "bonne": 3,
+      "indice": "Tout le monde en profite en même temps.",
+      "explication": "Il est non rival et non excluable.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quels sont les deux outils de la politique budgétaire ?",
+      "choix": [
+        "Les taux directeurs et la monnaie",
+        "Les dépenses publiques et les impôts",
+        "Les brevets et les marques",
+        "Les exportations et les importations"
+      ],
+      "bonne": 1,
+      "indice": "Pense au budget de l'État.",
+      "explication": "L'État peut dépenser plus ou moins, prélever plus ou moins.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Pourquoi l'État a-t-il payé une partie des salaires pendant la crise du Covid ?",
+      "choix": [
+        "Pour augmenter les prix",
+        "Pour éviter des licenciements massifs",
+        "Pour remplacer toutes les entreprises",
+        "Pour réduire sa dette"
+      ],
+      "bonne": 1,
+      "indice": "Il fallait amortir le choc.",
+      "explication": "Le chômage partiel a protégé les emplois et les revenus.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Que veut dire « non rival » ?",
+      "choix": [
+        "Aucun concurrent ne le vend",
+        "Personne ne peut être empêché de l'utiliser, même sans payer",
+        "Son prix est identique partout",
+        "L'usage par l'un ne réduit pas l'usage par l'autre"
+      ],
+      "bonne": 3,
+      "indice": "Pense à la lumière d'un lampadaire.",
+      "explication": "Dix passants profitent autant qu'un seul du même lampadaire.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q14",
+      "question": "Que veut dire « non excluable » ?",
+      "choix": [
+        "On ne peut pas empêcher quelqu'un d'en profiter",
+        "Le bien est réservé aux abonnés",
+        "Le bien est interdit aux entreprises",
+        "L'usage par l'un réduit l'usage par l'autre"
+      ],
+      "bonne": 0,
+      "indice": "Peut-on faire payer l'entrée ?",
+      "explication": "Un feu d'artifice se voit de loin, même sans payer.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Un vendeur connaît les défauts d'une voiture, mais pas l'acheteuse. De quelle défaillance s'agit-il ?",
+      "choix": [
+        "Un monopole",
+        "Une asymétrie d'information",
+        "Un bien public",
+        "Une externalité positive"
+      ],
+      "bonne": 1,
+      "indice": "L'un en sait plus que l'autre.",
+      "explication": "L'État impose par exemple un contrôle technique et des informations obligatoires.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Quel outil fait payer au pollueur le coût qu'il impose aux autres ?",
+      "choix": [
+        "Une hausse du salaire minimum",
+        "Une taxe sur la pollution",
+        "Une subvention au pollueur",
+        "Une baisse des taux directeurs"
+      ],
+      "bonne": 1,
+      "indice": "Principe pollueur-payeur.",
+      "explication": "La taxe intègre le coût de la pollution dans le prix.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pourquoi l'État subventionne-t-il parfois la rénovation des logements ?",
+      "choix": [
+        "Elle profite aussi à d'autres personnes, par exemple au climat",
+        "Elle supprime la dette publique",
+        "Elle remplace la politique monétaire",
+        "Elle fait baisser la population active et le nombre de propriétaires"
+      ],
+      "bonne": 0,
+      "indice": "Externalité positive.",
+      "explication": "Sans aide, les particuliers en feraient moins que ce qui est utile à tous.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Le gouvernement augmente les dépenses publiques et baisse des impôts pendant une récession. Quelle politique mène-t-il ?",
+      "choix": [
+        "Une politique budgétaire de rigueur",
+        "Une politique monétaire restrictive",
+        "Une politique structurelle uniquement",
+        "Une politique budgétaire de relance"
+      ],
+      "bonne": 3,
+      "indice": "Il soutient la demande.",
+      "explication": "Dépenser plus et prélever moins soutient l'activité, au prix d'un déficit plus élevé.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "La BCE relève ses taux directeurs. Quel enchaînement est correct ?",
+      "choix": [
+        "Crédit plus cher, demande plus forte, inflation relancée",
+        "Crédit moins cher, demande plus forte, inflation freinée",
+        "Crédit moins cher, demande plus faible, inflation relancée",
+        "Crédit plus cher, demande plus faible, inflation freinée"
+      ],
+      "bonne": 3,
+      "indice": "Emprunter coûte plus.",
+      "explication": "Les ménages et les entreprises empruntent moins, donc achètent et investissent moins.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Laquelle de ces mesures est structurelle ?",
+      "choix": [
+        "Verser une prime exceptionnelle de 100 € ce mois-ci",
+        "Reporter un impôt de trois semaines",
+        "Geler un tarif pendant l'hiver",
+        "Réformer la formation professionnelle sur dix ans"
+      ],
+      "bonne": 3,
+      "indice": "Cherche l'effet à long terme.",
+      "explication": "Une politique structurelle transforme durablement l'économie.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Le prix du gaz double et les boulangers augmentent le prix du pain. De quelle inflation s'agit-il ?",
+      "choix": [
+        "Une inflation par les coûts",
+        "Une inflation par les impôts",
+        "Une déflation",
+        "Une inflation par la demande"
+      ],
+      "bonne": 0,
+      "indice": "Qu'est-ce qui augmente en premier ?",
+      "explication": "Les entreprises répercutent la hausse de leurs coûts sur leurs prix.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Après une crise, tout le monde veut acheter des vélos et les fabricants ne suivent pas. De quelle inflation s'agit-il ?",
+      "choix": [
+        "Une inflation importée uniquement",
+        "Une désinflation",
+        "Une inflation par les coûts",
+        "Une inflation par la demande"
+      ],
+      "bonne": 3,
+      "indice": "La demande dépasse l'offre.",
+      "explication": "Trop d'acheteurs pour trop peu de produits : les prix montent.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Avec quel indice mesure-t-on l'inflation ?",
+      "choix": [
+        "Le produit intérieur brut",
+        "Le taux d'activité",
+        "L'indice de développement humain",
+        "L'indice des prix à la consommation"
+      ],
+      "bonne": 3,
+      "indice": "Son sigle est IPC.",
+      "explication": "L'IPC suit le prix d'un panier de biens et de services.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Pourquoi exprime-t-on la dette en pourcentage du PIB ?",
+      "choix": [
+        "Pour cacher son vrai montant",
+        "Pour connaître le nombre d'habitants",
+        "Pour calculer les taux directeurs",
+        "Pour comparer des pays de tailles différentes"
+      ],
+      "bonne": 3,
+      "indice": "100 milliards ne pèsent pas pareil partout.",
+      "explication": "On rapporte la dette à la richesse produite en un an.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Qu'appelle-t-on la « charge de la dette » ?",
+      "choix": [
+        "Les intérêts payés chaque année",
+        "Le montant total de la dette",
+        "Le salaire des fonctionnaires",
+        "Le déficit de la Sécurité sociale"
+      ],
+      "bonne": 0,
+      "indice": "Emprunter a un prix.",
+      "explication": "L'État doit payer des intérêts, ce qui réduit l'argent disponible pour le reste.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Quel enchaînement décrit l'effet d'éviction ?",
+      "choix": [
+        "L'État emprunte beaucoup, les impôts disparaissent, les prix baissent",
+        "L'État emprunte peu, les taux montent, les ménages épargnent moins",
+        "L'État emprunte beaucoup, les taux montent, les entreprises investissent moins",
+        "L'État rembourse, les taux montent, les entreprises investissent plus"
+      ],
+      "bonne": 2,
+      "indice": "Qui est « évincé » ?",
+      "explication": "L'emprunt public prend la place d'une partie de l'investissement privé.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Un phare guide les bateaux. Pourquoi une entreprise privée aurait-elle du mal à le financer par la vente ?",
+      "choix": [
+        "Chaque bateau peut en profiter sans payer",
+        "Un phare coûte moins cher qu'un bateau",
+        "Les bateaux ne se croisent jamais",
+        "La lumière est un bien rival"
+      ],
+      "bonne": 0,
+      "indice": "Pense au passager clandestin.",
+      "explication": "Le bien est non excluable : beaucoup attendront que d'autres paient.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "L'inflation est de 7 % et l'activité ralentit déjà. Quel dilemme la BCE rencontre-t-elle ?",
+      "choix": [
+        "Freiner les prix peut aggraver le ralentissement",
+        "Relever les taux relance toujours l'investissement",
+        "Baisser les taux réduit toujours l'inflation",
+        "Freiner les prix augmente forcément l'emploi"
+      ],
+      "bonne": 0,
+      "indice": "C'est un arbitrage.",
+      "explication": "Des taux plus hauts calment les prix, mais pénalisent le crédit et l'activité.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un pays a un déficit de 2 % du PIB et une dette de 50 % du PIB. Son PIB augmente de 5 %, inflation comprise. Pourquoi sa dette peut-elle baisser en % du PIB ?",
+      "choix": [
+        "Le déficit augmente la croissance de moitié",
+        "Le PIB grandit plus vite que la dette",
+        "La dette est effacée chaque année",
+        "Le déficit rembourse la dette"
+      ],
+      "bonne": 1,
+      "indice": "Regarde le numérateur et le dénominateur.",
+      "explication": "Pour un PIB de 100, la dette passe de 50 à 52 et le PIB de 100 à 105 : 52 ÷ 105, soit environ 49,5 %. Le ratio baisse.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Pourquoi la déflation inquiète-t-elle les économistes ?",
+      "choix": [
+        "Les ménages achètent tout de suite et les stocks des magasins s'épuisent",
+        "Les achats sont reportés, l'activité baisse et les dettes pèsent plus",
+        "Les prix montent trop vite et les salaires suivent",
+        "Les banques refusent la monnaie"
+      ],
+      "bonne": 1,
+      "indice": "« J'attends, ce sera moins cher demain. »",
+      "explication": "Moins d'achats, moins de production, moins d'emplois : un cercle vicieux peut s'installer.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un bouclier tarifaire plafonne le prix de l'électricité pour tous. Quel effet pervers peut-il avoir ?",
+      "choix": [
+        "Il supprime le déficit public",
+        "Il fait disparaître la demande",
+        "Il incite moins à économiser l'énergie",
+        "Il augmente la facture des ménages aidés"
+      ],
+      "bonne": 2,
+      "indice": "À quoi sert un prix élevé ?",
+      "explication": "Le prix joue moins son rôle de signal. De plus, les ménages aisés en profitent aussi.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Pourquoi une relance dans un seul pays peut-elle décevoir ?",
+      "choix": [
+        "Une relance fait toujours baisser la consommation",
+        "La BCE annule les dépenses publiques",
+        "Une partie de la demande part vers des produits importés",
+        "Les ménages n'ont pas le droit de dépenser une aide"
+      ],
+      "bonne": 2,
+      "indice": "Où sont fabriqués les produits achetés ?",
+      "explication": "Si les ménages achètent des produits étrangers, l'activité nationale augmente moins que prévu.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Quel argument un économiste keynésien avance-t-il pour un déficit pendant une crise ?",
+      "choix": [
+        "Une crise se règle toujours seule et vite",
+        "Soutenir la demande évite une chute plus grave de l'activité",
+        "Le déficit est bon en toute circonstance",
+        "L'État doit toujours dépenser moins que les ménages"
+      ],
+      "bonne": 1,
+      "indice": "La demande manque.",
+      "explication": "Pour Keynes, l'État doit compenser la baisse de la demande privée, puis rétablir ses comptes en période favorable.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Document, pays fictif : « Déficit : 5,5 % du PIB en 2024, 5 % en 2025. Dette : 112 % puis 115 % du PIB. » Quelle lecture est exacte ?",
+      "choix": [
+        "Le déficit recule, mais la dette continue d'augmenter",
+        "Le déficit augmente et la dette recule",
+        "Le déficit et la dette reculent ensemble sur les deux années",
+        "L'État rembourse plus qu'il n'emprunte"
+      ],
+      "bonne": 0,
+      "indice": "Un flux plus faible reste un flux positif.",
+      "explication": "Tant que le déficit reste élevé, il continue d'alimenter la dette.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q35",
+      "question": "Question : « Montrez que le marché peut être défaillant. » Quelle réponse serait la mieux notée ?",
+      "choix": [
+        "Le marché est défaillant, car les prix sont parfois trop hauts et les clients ne sont pas contents",
+        "Une usine pollue sans payer le coût subi par les riverains : c'est une externalité négative",
+        "Une usine pollue, ce qui est vraiment dommage pour la nature et les animaux",
+        "L'État est utile à tous, car il construit des routes et des hôpitaux partout"
+      ],
+      "bonne": 1,
+      "indice": "Affirmation, exemple, notion.",
+      "explication": "Elle explique le mécanisme, donne un exemple et nomme la notion du cours.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q36",
+      "question": "Document : « Prix à la consommation en France : +5,2 % en 2022, +4,9 % en 2023, +2 % en 2024. » Que peut-on conclure ?",
+      "choix": [
+        "Les prix ont augmenté chaque année, de moins en moins vite",
+        "Les prix sont revenus en 2024 au niveau qu'ils avaient en 2021",
+        "Le pouvoir d'achat a forcément augmenté en 2024",
+        "Les prix ont baissé en 2023 et en 2024"
+      ],
+      "bonne": 0,
+      "indice": "Lis bien le signe +.",
+      "explication": "C'est une désinflation : le rythme ralentit, mais le niveau des prix continue de monter.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : le gouvernement verse 100 € à chaque automobiliste, riche ou pauvre. Quelle critique économique est la plus pertinente ?",
+      "choix": [
+        "L'aide est interdite, car seul le marché peut fixer un revenu",
+        "L'aide relève de la BCE, et non du gouvernement",
+        "L'aide n'est pas ciblée : elle coûte cher et réduit peu les inégalités",
+        "L'aide est inutile, car personne ne conduit"
+      ],
+      "bonne": 2,
+      "indice": "Pense à la fonction de répartition.",
+      "explication": "Une aide ciblée sur les plus modestes coûterait moins et réduirait davantage les écarts.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Quelle phrase contient une erreur de raisonnement ?",
+      "choix": [
+        "« Un déficit répété contribue à augmenter la dette. »",
+        "« L'État emprunte 90 milliards, donc son déficit diminue de 90 milliards. »",
+        "« Des taux d'intérêt plus élevés alourdissent peu à peu la charge de la dette publique. »",
+        "« La croissance peut faire baisser la dette en % du PIB. »"
+      ],
+      "bonne": 1,
+      "indice": "L'emprunt est-il une recette ?",
+      "explication": "L'emprunt finance le déficit, il ne le réduit pas.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « La BCE relève ses taux, tandis que l'État verse des aides aux ménages. » Pourquoi ces deux décisions peuvent-elles se contredire ?",
+      "choix": [
+        "L'une concerne l'emploi, l'autre l'école",
+        "L'une freine la demande, l'autre la soutient",
+        "L'une augmente les impôts, l'autre les baisse",
+        "L'une est privée, l'autre est publique"
+      ],
+      "bonne": 1,
+      "indice": "Compare les effets sur la demande.",
+      "explication": "La politique monétaire est restrictive, la politique budgétaire est expansive.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Question : « L'État peut-il agir sans limites pour stabiliser l'économie ? » Quel plan répond le mieux ?",
+      "choix": [
+        "Il a toujours raison d'agir pour l'emploi, puis il a toujours tort d'agir contre l'inflation",
+        "Il prélève la TVA, puis il prélève l'impôt sur le revenu",
+        "Il dispose d'outils efficaces, mais la dette et les règles européennes le limitent",
+        "Il existe depuis longtemps, puis il a beaucoup changé"
+      ],
+      "bonne": 2,
+      "indice": "Il faut répondre à la question avec deux idées.",
+      "explication": "Les outils d'abord, les limites ensuite : le plan traite toute la question.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Quel économiste a distingué les trois fonctions de l'État ?",
+      "choix": [
+        "Karl Marx",
+        "Richard Musgrave",
+        "Gary Becker",
+        "Milton Friedman"
+      ],
+      "bonne": 1,
+      "indice": "Son nom commence par M et finit par « grave ».",
+      "explication": "Musgrave a distingué allocation, répartition et stabilisation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q42",
+      "question": "Que doit faire un État qui a emprunté de l'argent ?",
+      "choix": [
+        "Rembourser et payer des intérêts",
+        "Imprimer un nouveau drapeau",
+        "Baisser les prix des magasins",
+        "Fermer sa banque centrale"
+      ],
+      "bonne": 0,
+      "indice": "Comme pour tout emprunt.",
+      "explication": "L'emprunt se rembourse, et il a un coût : les intérêts.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q43",
+      "question": "Un « chèque énergie » versé seulement aux ménages modestes relève surtout de quelle fonction ?",
+      "choix": [
+        "La politique monétaire",
+        "La régulation des monopoles",
+        "L'allocation d'un bien public",
+        "La répartition"
+      ],
+      "bonne": 3,
+      "indice": "À qui l'aide est-elle destinée ?",
+      "explication": "Une aide ciblée sur les revenus modestes réduit les inégalités.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q44",
+      "question": "Une même mesure peut-elle remplir plusieurs fonctions de l'État ?",
+      "choix": [
+        "Non : seule la BCE peut remplir plusieurs fonctions",
+        "Oui : une allocation chômage protège les revenus et soutient la demande",
+        "Non : chaque mesure correspond à une seule fonction",
+        "Oui : une taxe sur la pollution finance toujours l'armée et la police nationale"
+      ],
+      "bonne": 1,
+      "indice": "Pense aux allocations versées en période de crise.",
+      "explication": "Elle touche à la fois à la répartition et à la stabilisation.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q45",
+      "question": "Document : « Principal taux directeur de la BCE : 0 % en juin 2022, 4,5 % en septembre 2023. Inflation : 8,6 % puis 4,3 %. » Quelle phrase est la plus rigoureuse ?",
+      "choix": [
+        "La baisse de l'inflation prouve que les prix ont diminué de moitié",
+        "La hausse des taux accompagne la baisse de l'inflation, à laquelle elle a pu contribuer",
+        "La hausse des taux est la seule cause possible de la baisse de l'inflation",
+        "La hausse des taux a fait augmenter l'inflation dans toute la zone euro"
+      ],
+      "bonne": 1,
+      "indice": "Deux faits qui se suivent prouvent-ils une cause unique ?",
+      "explication": "D'autres causes existent, comme la baisse du prix de l'énergie : on évite de conclure trop vite.",
+      "section": 9,
+      "niveau": 4
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le déficit et la dette sont la même chose.",
+      "vrai": false,
+      "explication": "Le déficit se mesure sur une année, la dette est ce qui reste à rembourser.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "L'école publique illustre l'intervention de l'État.",
+      "vrai": true,
+      "explication": "Elle est financée par l'impôt et ouverte à tous.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Avec un salaire inchangé, l'inflation fait baisser le pouvoir d'achat.",
+      "vrai": true,
+      "explication": "On achète moins de choses avec la même somme.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Chaque pays de la zone euro fixe librement ses propres taux directeurs.",
+      "vrai": false,
+      "explication": "La politique monétaire est commune à toute la zone euro.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Un impôt progressif a un taux qui augmente avec le revenu.",
+      "vrai": true,
+      "explication": "Les plus hauts revenus paient une part plus grande.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le marché fonctionne toujours parfaitement sans l'État.",
+      "vrai": false,
+      "explication": "Il connaît des défaillances : pollution, monopoles, biens publics.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Si l'inflation passe de 5 % à 2 %, les prix baissent.",
+      "vrai": false,
+      "explication": "Les prix augmentent moins vite. C'est une désinflation.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v8",
+      "texte": "Un salaire qui augmente de 4 % quand les prix augmentent de 2 % fait gagner du pouvoir d'achat.",
+      "vrai": true,
+      "explication": "Le revenu progresse plus vite que les prix.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Un pays peut réduire son déficit et voir sa dette augmenter encore.",
+      "vrai": true,
+      "explication": "Tant qu'il reste un déficit, l'État continue en général à emprunter.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Quand la BCE baisse ses taux, elle cherche à freiner le crédit.",
+      "vrai": false,
+      "explication": "Elle le rend moins cher, pour soutenir l'activité.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "L'école gratuite touche à la fois à l'allocation et à la répartition.",
+      "vrai": true,
+      "explication": "C'est un service utile à tous, et il réduit les inégalités.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Un monopole favorise toujours des prix bas pour les clients.",
+      "vrai": false,
+      "explication": "Sans concurrent, l'entreprise peut augmenter ses prix.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Une baisse d'impôt réduit toujours le déficit.",
+      "vrai": false,
+      "explication": "Elle diminue les recettes : le déficit augmente, sauf si l'activité progresse assez pour compenser.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v14",
+      "texte": "L'emprunt finance le déficit, il ne le crée pas.",
+      "vrai": true,
+      "explication": "Le déficit vient de l'écart entre les dépenses et les recettes. L'emprunt n'est pas une recette.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v15",
+      "texte": "Les effets d'une hausse des taux sur les prix prennent souvent plusieurs mois.",
+      "vrai": true,
+      "explication": "Il faut du temps pour que le crédit, puis la demande, ralentissent.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Une autoroute à péage est un bien public pur.",
+      "vrai": false,
+      "explication": "On peut exclure ceux qui ne paient pas, et elle peut être encombrée.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Un déficit de 60 milliards d'euros peut peser moins qu'un déficit de 20 milliards dans un autre pays.",
+      "vrai": true,
+      "explication": "Tout dépend du PIB : on compare des ratios, pas des montants.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "v18",
+      "texte": "Si l'inflation est inférieure à 2 %, la BCE est toujours satisfaite.",
+      "vrai": false,
+      "explication": "La cible est symétrique : une inflation trop basse est aussi un problème.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v19",
+      "texte": "Un pays qui a des déficits chaque année voit en général sa dette augmenter.",
+      "vrai": true,
+      "explication": "Il emprunte pour financer ces déficits.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v20",
+      "texte": "Les États de l'Union européenne peuvent avoir n'importe quel déficit sans aucune règle.",
+      "vrai": false,
+      "explication": "Les traités fixent des repères : 3 % du PIB pour le déficit, 60 % pour la dette.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v21",
+      "texte": "L'aide de l'État aux entreprises pendant une crise peut limiter le chômage.",
+      "vrai": true,
+      "explication": "Elle évite des faillites et des licenciements.",
+      "section": 0,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien de fonctions économiques Musgrave attribue-t-il à l'État ?",
+      "reponse": 3,
+      "indice": "Allocation, répartition…",
+      "explication": "Allocation, répartition, stabilisation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Dépenses publiques : 520 milliards d'euros. Recettes : 480 milliards. Calcule le déficit, en milliards d'euros.",
+      "reponse": 40,
+      "indice": "Dépenses − recettes.",
+      "explication": "520 − 480 = 40 milliards d'euros.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Un pays a un PIB de 800 milliards d'euros et un déficit de 24 milliards. Calcule le déficit en % du PIB.",
+      "reponse": 3,
+      "unite": "%",
+      "indice": "Déficit ÷ PIB × 100.",
+      "explication": "24 ÷ 800 × 100 = 3 %.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "PIB : 1 200 milliards d'euros. Dette : 1 080 milliards. Calcule la dette en % du PIB.",
+      "reponse": 90,
+      "unite": "%",
+      "indice": "Dette ÷ PIB × 100.",
+      "explication": "1 080 ÷ 1 200 × 100 = 90 %.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Un panier de courses coûte 150 €. Les prix augmentent de 6 %. Calcule son nouveau prix, en euros.",
+      "reponse": 159,
+      "unite": "€",
+      "indice": "Ajoute 6 %.",
+      "explication": "150 × 1,06 = 159 €.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Le salaire de Maya passe de 2 000 € à 2 060 €. Les prix augmentent de 5 %. Quel salaire lui faudrait-il pour garder exactement son pouvoir d'achat, en euros ?",
+      "reponse": 2100,
+      "unite": "€",
+      "indice": "Applique la hausse des prix à l'ancien salaire.",
+      "explication": "2 000 × 1,05 = 2 100 €. Avec 2 060 €, elle perd du pouvoir d'achat.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Dette : 1 500 milliards d'euros. Taux d'intérêt moyen : 2 %. Il passe à 3 % sur toute la dette. De combien la charge d'intérêts augmente-t-elle, en milliards d'euros ?",
+      "reponse": 15,
+      "indice": "Calcule 1 % de la dette.",
+      "explication": "1 500 × 3 % = 45 ; 1 500 × 2 % = 30 ; 45 − 30 = 15 milliards d'euros.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Document : PIB 2 800 milliards d'euros, dépenses publiques 1 596 milliards, recettes 1 442 milliards. Calcule le déficit en % du PIB.",
+      "reponse": 5.5,
+      "unite": "%",
+      "tolerance": 0.05,
+      "indice": "D'abord le déficit, puis le ratio.",
+      "explication": "1 596 − 1 442 = 154 ; 154 ÷ 2 800 × 100 = 5,5 %.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Document : PIB de 2 000 milliards d'euros. Dette : 98 % du PIB. Le pays veut revenir à 60 % du PIB, avec un PIB inchangé. De combien doit-il réduire sa dette, en milliards d'euros ?",
+      "reponse": 760,
+      "indice": "Calcule l'écart en points, puis applique-le au PIB.",
+      "explication": "98 − 60 = 38 points ; 2 000 × 38 % = 760 milliards d'euros.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Quel taux d'inflation la BCE vise-t-elle à moyen terme, en % ?",
+      "reponse": 2,
+      "unite": "%",
+      "indice": "Un chiffre très faible, mais pas zéro.",
+      "explication": "La cible de la BCE est de 2 % à moyen terme.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s11",
+      "question": "Un État doit 400 milliards d'euros, au taux moyen de 2,5 %. Calcule les intérêts d'une année, en milliards d'euros.",
+      "reponse": 10,
+      "indice": "Dette × taux.",
+      "explication": "400 × 2,5 % = 10 milliards d'euros.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s12",
+      "question": "Un impôt progressif prélève 0 % jusqu'à 10 000 €, puis 20 % sur la partie au-dessus. Calcule l'impôt d'une personne qui gagne 25 000 €, en euros.",
+      "reponse": 3000,
+      "unite": "€",
+      "indice": "Seule la partie au-dessus de 10 000 € est taxée.",
+      "explication": "25 000 − 10 000 = 15 000 € ; 15 000 × 20 % = 3 000 €.",
+      "section": 4,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quelle fonction de l'État ?",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Allocation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Répartition"
+        },
+        {
+          "id": "c3",
+          "libelle": "Stabilisation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Financer l'éclairage public",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Prélever un impôt progressif",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Lancer un plan de relance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Verser une aide au logement",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Construire un lycée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Financer le chômage partiel en crise",
+          "categorie": "c3"
+        }
+      ],
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Déficit ou dette ?",
+      "consigne": "Flux d'une année ou stock accumulé ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Déficit"
+        },
+        {
+          "id": "c2",
+          "libelle": "Dette"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ce qui a manqué pendant l'année 2024",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Le total des emprunts en cours",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "L'écart entre dépenses et recettes de l'année",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Tout ce qui reste à rembourser",
+          "categorie": "c2"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Qui agit ?",
+      "consigne": "L'État ou la BCE ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "L'État (budgétaire)"
+        },
+        {
+          "id": "c2",
+          "libelle": "La BCE (monétaire)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Baisser les taux directeurs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Baisser un impôt",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Relever les taux directeurs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Augmenter les dépenses de santé",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Effet positif ou négatif sur les autres ?",
+      "consigne": "Classe chaque externalité.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Positive"
+        },
+        {
+          "id": "c2",
+          "libelle": "Négative"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Planter des arbres dans sa rue",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Rejeter des fumées toxiques",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Se faire vacciner",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Faire du bruit la nuit",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "c5",
+      "titre": "Relance ou rigueur ?",
+      "consigne": "Quel est l'effet voulu sur l'activité ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Relance"
+        },
+        {
+          "id": "c2",
+          "libelle": "Rigueur"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Baisser la TVA",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Augmenter les aides aux ménages",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Lancer de grands travaux",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Augmenter les impôts pour limiter le déficit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Réduire les dépenses publiques",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Quelle défaillance du marché ?",
+      "consigne": "Associe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bien public"
+        },
+        {
+          "id": "c2",
+          "libelle": "Externalité"
+        },
+        {
+          "id": "c3",
+          "libelle": "Asymétrie d'information"
+        },
+        {
+          "id": "c4",
+          "libelle": "Monopole"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une seule entreprise vend l'eau et fixe un prix très élevé",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Personne ne veut payer seul la digue du village",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un aéroport gêne les riverains",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un assureur ignore l'état de santé réel d'un client",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "La BCE baisse ses taux : quels effets ?",
+      "consigne": "Classe chaque conséquence attendue.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Effet recherché"
+        },
+        {
+          "id": "c2",
+          "libelle": "Risque"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les entreprises investissent davantage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Les prix montent plus vite",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Les crédits deviennent moins chers",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Certains s'endettent trop",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Origine de l'inflation",
+      "consigne": "Associe chaque cause.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Par la demande"
+        },
+        {
+          "id": "c2",
+          "libelle": "Par les coûts"
+        },
+        {
+          "id": "c3",
+          "libelle": "Monétaire"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les matières premières deviennent rares",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le prix du pétrole double",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Les ménages dépensent d'un coup leur épargne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La demande de billets dépasse les places",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "La quantité de monnaie augmente bien plus vite que la production",
+          "categorie": "c3"
+        }
+      ],
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "c9",
+      "titre": "Keynésien ou libéral ?",
+      "consigne": "Associe chaque argument au courant le plus proche.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Keynésien"
+        },
+        {
+          "id": "c2",
+          "libelle": "Libéral"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« L'État doit relancer la demande »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Un déficit temporaire est utile en crise »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Trop d'impôts découragent l'activité »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« La dette pèsera sur l'avenir »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "« Le marché s'ajuste mieux que l'État »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Rival, excluable ?",
+      "consigne": "Classe chaque bien.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bien public (ni rival, ni excluable)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Bien privé (rival et excluable)"
+        },
+        {
+          "id": "c3",
+          "libelle": "Payant mais partagé (excluable, peu rival)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un sandwich",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un film au cinéma, salle à moitié vide",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Une chaîne de télévision payante",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Une paire de chaussures",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "La défense nationale",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Un feu d'artifice",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Avantage ou limite du bouclier tarifaire ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avantage"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les ménages gardent du pouvoir d'achat",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Le déficit se creuse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Les petites entreprises évitent la fermeture",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "On économise moins l'énergie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Les plus aisés sont aidés aussi",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "c12",
+      "titre": "Construis l'argumentation",
+      "consigne": "Thème : l'aide de l'État face à la hausse du prix de l'énergie.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Justification"
+        },
+        {
+          "id": "c2",
+          "libelle": "Outil"
+        },
+        {
+          "id": "c3",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un choc extérieur menace le pouvoir d'achat",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un chèque énergie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une moindre incitation à économiser",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Un coût de plusieurs milliards",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Les plus modestes sont les plus touchés",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Un plafonnement des tarifs",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "c13",
+      "titre": "Que devient le déficit ?",
+      "consigne": "Toutes choses égales par ailleurs, quel est l'effet direct ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Il augmente"
+        },
+        {
+          "id": "c2",
+          "libelle": "Il diminue"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un impôt rapporte davantage",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Les recettes de TVA diminuent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "L'État supprime une dépense",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "L'État construit un hôpital de plus",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c14",
+      "titre": "Lire une série de prix",
+      "consigne": "Inflation d'un pays : 1 % puis 6 % puis 3 %.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Affirmation exacte"
+        },
+        {
+          "id": "c2",
+          "libelle": "Affirmation fausse"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les prix ont augmenté les trois années",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "La troisième année, les prix montent moins vite",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La hausse la plus forte est celle de la deuxième année",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les prix ont été divisés par deux la troisième année",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Les prix ont baissé la troisième année",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les comptes d'un pays",
+      "contexte": "Pays fictif : dépenses publiques 640 milliards d'euros, recettes 600 milliards, PIB 1 000 milliards, dette de départ 700 milliards. On suppose que la dette augmente seulement du déficit.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le déficit ?",
+          "choix": [
+            "1 240 milliards",
+            "100 milliards",
+            "40 milliards",
+            "60 milliards"
+          ],
+          "bonne": 2,
+          "explication": "640 − 600 = 40.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "Combien représente-t-il en % du PIB ?",
+          "choix": [
+            "4 %",
+            "0,4 %",
+            "6,7 %",
+            "40 %"
+          ],
+          "bonne": 0,
+          "explication": "40 ÷ 1 000 × 100 = 4 %.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est la dette à la fin de l'année ?",
+          "choix": [
+            "1 700 milliards",
+            "740 milliards",
+            "700 milliards",
+            "660 milliards"
+          ],
+          "bonne": 1,
+          "explication": "700 + 40 = 740.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La ruche et le verger",
+      "contexte": "Un apiculteur installe des ruches. Les abeilles améliorent les récoltes du verger voisin, sans que son propriétaire paie quoi que ce soit.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel effet reconnaît-on ?",
+          "choix": [
+            "Un bien public pur",
+            "Une externalité négative",
+            "Une externalité positive",
+            "Un monopole"
+          ],
+          "bonne": 2,
+          "explication": "Le voisin profite d'un effet qu'il ne paie pas.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi y aura-t-il peut-être trop peu de ruches ?",
+          "choix": [
+            "Le verger refuse les abeilles",
+            "Les abeilles coûtent trop cher à l'État",
+            "Les ruches sont non rivales",
+            "L'apiculteur n'est pas payé pour tout ce qu'il apporte"
+          ],
+          "bonne": 3,
+          "explication": "Il décide selon ses seuls gains.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Que peut faire l'État ?",
+          "choix": [
+            "Interdire les vergers",
+            "Verser une aide aux apiculteurs",
+            "Relever les taux directeurs",
+            "Taxer les ruches"
+          ],
+          "bonne": 1,
+          "explication": "Une subvention encourage une activité utile à d'autres.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La boulangère et la BCE",
+      "contexte": "Une boulangère veut emprunter 50 000 € sur un an pour un four. La banque demandait 2 %. Après une hausse des taux directeurs, elle demande 5 %.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien d'intérêts paie-t-elle au taux de 2 % ?",
+          "choix": [
+            "10 000 €",
+            "2 000 €",
+            "100 €",
+            "1 000 €"
+          ],
+          "bonne": 3,
+          "explication": "50 000 × 2 % = 1 000 €.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Combien paie-t-elle de plus à 5 % ?",
+          "choix": [
+            "1 500 €",
+            "2 500 €",
+            "500 €",
+            "3 000 €"
+          ],
+          "bonne": 0,
+          "explication": "50 000 × 5 % = 2 500 € ; 2 500 − 1 000 = 1 500 €.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quelle décision est probable ?",
+          "choix": [
+            "Vendre des obligations d'État",
+            "Baisser tous ses salaires",
+            "Reporter l'achat du four",
+            "Acheter deux fours"
+          ],
+          "bonne": 2,
+          "explication": "L'emprunt coûte plus cher.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Pourquoi la BCE accepte-t-elle cet effet ?",
+          "choix": [
+            "Elle veut augmenter la dette publique",
+            "Une demande plus faible ralentit la hausse des prix",
+            "Les boulangeries sont trop nombreuses",
+            "Les fours polluent"
+          ],
+          "bonne": 1,
+          "explication": "C'est le mécanisme recherché.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k4",
+      "titre": "Trois mesures, trois fonctions",
+      "contexte": "Le gouvernement fictif du Valtan crée un impôt progressif, construit des digues contre les crues et verse une aide d'urgence aux usines arrêtées par une crise.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle mesure relève de l'allocation ?",
+          "choix": [
+            "Aucune",
+            "L'aide d'urgence",
+            "Les digues",
+            "L'impôt progressif"
+          ],
+          "bonne": 2,
+          "explication": "C'est un bien public.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quelle fonction l'impôt progressif sert-il ?",
+          "choix": [
+            "L'allocation",
+            "La politique monétaire",
+            "La répartition",
+            "La stabilisation"
+          ],
+          "bonne": 2,
+          "explication": "Il réduit les écarts de revenus.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "L'aide d'urgence coûte 6 milliards d'euros et rien n'est économisé ailleurs. Quel effet direct a-t-elle ?",
+          "choix": [
+            "Le PIB baisse de 6 milliards",
+            "Le déficit augmente de 6 milliards",
+            "La dette baisse de 6 milliards",
+            "Les recettes augmentent de 6 milliards"
+          ],
+          "bonne": 1,
+          "explication": "C'est une dépense de plus.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Sujet type : la relance du Norland",
+      "contexte": "Document : pays fictif, le Norland. PIB 500 milliards d'euros, en recul de 2 %. Dette : 300 milliards. L'État lance 10 milliards de grands travaux, financés par l'emprunt. Un économiste prévoit : « Chaque euro dépensé créera 1,20 € d'activité. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle politique est décrite ?",
+          "choix": [
+            "Une politique budgétaire de relance",
+            "Une politique monétaire expansive",
+            "Une politique de rigueur",
+            "Une politique de répartition uniquement"
+          ],
+          "bonne": 0,
+          "explication": "L'État augmente ses dépenses en récession.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quelle activité supplémentaire l'économiste prévoit-il ?",
+          "choix": [
+            "1,2 milliard",
+            "8,3 milliards",
+            "10 milliards",
+            "12 milliards"
+          ],
+          "bonne": 3,
+          "explication": "10 × 1,20 = 12 milliards d'euros.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est la dette en % du PIB au départ ?",
+          "choix": [
+            "6 %",
+            "30 %",
+            "166,7 %",
+            "60 %"
+          ],
+          "bonne": 3,
+          "explication": "300 ÷ 500 × 100 = 60 %.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quel risque faut-il citer ?",
+          "choix": [
+            "La fin du commerce extérieur",
+            "L'augmentation de la dette et des intérêts",
+            "La disparition de la monnaie",
+            "La baisse automatique des prix"
+          ],
+          "bonne": 1,
+          "explication": "Les travaux sont financés par l'emprunt.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : le pouvoir d'achat de Rayan",
+      "contexte": "Document : entre deux années, le salaire de Rayan passe de 1 800 € à 1 872 €. L'indice des prix passe de 100 à 106.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De combien son salaire a-t-il augmenté ?",
+          "choix": [
+            "4 %",
+            "7,2 %",
+            "3,8 %",
+            "72 %"
+          ],
+          "bonne": 0,
+          "explication": "1 872 − 1 800 = 72 € ; 72 ÷ 1 800 × 100 = 4 %.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est l'inflation ?",
+          "choix": [
+            "6 %",
+            "106 %",
+            "4 %",
+            "0,6 %"
+          ],
+          "bonne": 0,
+          "explication": "L'indice passe de 100 à 106.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Que devient son pouvoir d'achat ?",
+          "choix": [
+            "On ne peut rien dire",
+            "Il augmente",
+            "Il baisse",
+            "Il reste identique"
+          ],
+          "bonne": 2,
+          "explication": "Les prix augmentent plus vite que son salaire.",
+          "section": 10
+        },
+        {
+          "id": "s4",
+          "question": "Quel salaire lui aurait permis de ne rien perdre ?",
+          "choix": [
+            "1 908 €",
+            "1 872 €",
+            "1 906 €",
+            "1 980 €"
+          ],
+          "bonne": 0,
+          "explication": "1 800 × 1,06 = 1 908 €.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : l'usine et le lac",
+      "contexte": "Document : une usine gagne 2 millions d'euros par an et rejette ses déchets dans un lac. Les pêcheurs perdent 700 000 € par an et la commune dépense 400 000 € par an pour nettoyer. Un filtre coûterait 600 000 € par an.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le coût annuel supporté par les autres ?",
+          "choix": [
+            "2 000 000 €",
+            "600 000 €",
+            "1 100 000 €",
+            "700 000 €"
+          ],
+          "bonne": 2,
+          "explication": "700 000 + 400 000 = 1 100 000 €.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi l'usine n'installe-t-elle pas le filtre d'elle-même ?",
+          "choix": [
+            "Elle ne paie pas le coût de sa pollution",
+            "Elle ignore le prix du poisson",
+            "Le filtre est interdit",
+            "Le lac lui appartient"
+          ],
+          "bonne": 0,
+          "explication": "Le prix du marché n'intègre pas ce coût.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Une taxe de 900 000 € par an s'applique à celui qui pollue. Que fait l'usine, si elle cherche le moindre coût ?",
+          "choix": [
+            "Elle paie les deux",
+            "Elle paie la taxe",
+            "Elle installe le filtre",
+            "Elle double sa pollution"
+          ],
+          "bonne": 2,
+          "explication": "Le filtre coûte 600 000 €, moins que la taxe.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Installer le filtre est-il utile à la société ?",
+          "choix": [
+            "Non, car les pêcheurs doivent partir",
+            "Oui, il coûte moins que les dégâts évités",
+            "Non, car l'usine gagne moins",
+            "Oui, car il est gratuit"
+          ],
+          "bonne": 1,
+          "explication": "600 000 € de coût contre 1 100 000 € de dégâts.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Deux décisions le même mois",
+      "contexte": "La BCE baisse ses taux directeurs. Le même mois, un gouvernement supprime une taxe pour les entreprises qui investissent.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle décision est monétaire ?",
+          "choix": [
+            "Les deux",
+            "La baisse des taux directeurs",
+            "Aucune",
+            "La suppression de la taxe"
+          ],
+          "bonne": 1,
+          "explication": "Elle agit sur le prix du crédit.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel est l'effet attendu des deux décisions sur l'investissement ?",
+          "choix": [
+            "Il diminue",
+            "Il augmente",
+            "Il disparaît",
+            "Il ne change jamais"
+          ],
+          "bonne": 1,
+          "explication": "Emprunter et investir coûtent moins cher.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quel effet la suppression de la taxe a-t-elle sur les recettes de l'État, au départ ?",
+          "choix": [
+            "Elles deviennent une dette privée",
+            "Elles augmentent",
+            "Elles baissent",
+            "Elles doublent"
+          ],
+          "bonne": 2,
+          "explication": "Une taxe en moins, c'est une recette en moins.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k9",
+      "titre": "Deux pays, deux dettes",
+      "contexte": "Pays A : dette 600 milliards d'euros, PIB 1 500 milliards. Pays B : dette 200 milliards, PIB 250 milliards. Les deux empruntent à 3 %.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel pays a la dette la plus élevée en milliards ?",
+          "choix": [
+            "Les deux sont égaux",
+            "Le pays A",
+            "Le pays B",
+            "On ne peut pas savoir"
+          ],
+          "bonne": 1,
+          "explication": "600 est supérieur à 200.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la dette de B en % de son PIB ?",
+          "choix": [
+            "40 %",
+            "125 %",
+            "80 %",
+            "20 %"
+          ],
+          "bonne": 2,
+          "explication": "200 ÷ 250 × 100 = 80 %.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Quel pays porte la dette la plus lourde par rapport à sa richesse ?",
+          "choix": [
+            "Le pays B",
+            "Le pays A",
+            "Les deux sont égaux",
+            "Celui qui a le plus d'habitants"
+          ],
+          "bonne": 0,
+          "explication": "A : 600 ÷ 1 500 = 40 %. B : 80 %.",
+          "section": 2
+        },
+        {
+          "id": "s4",
+          "question": "Combien d'intérêts paie A en un an ?",
+          "choix": [
+            "18 milliards",
+            "6 milliards",
+            "180 milliards",
+            "45 milliards"
+          ],
+          "bonne": 0,
+          "explication": "600 × 3 % = 18 milliards d'euros.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    }
+  ]
+}
