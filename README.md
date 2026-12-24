@@ -6,7 +6,7 @@ Application de révision pour les élèves de Première et Terminale STMG, déve
 - **Cours publics sans JavaScript :** https://revizstmg.github.io/cours/
 - **Offres :** https://revizstmg.github.io/#/offres
 - **Source :** [`app/`](app/) ; **version publiée :** fichiers générés à la racine.
-- **État de cette documentation :** 17 novembre 2026. Les prix et droits ci-dessous décrivent le code versionné, pas une vérification en temps réel des secrets, de la facturation ou de tous les services distants.
+- **État de cette documentation :** 24 décembre 2026. Les prix et droits ci-dessous décrivent le code versionné, pas une vérification en temps réel des secrets, de la facturation ou de tous les services distants.
 
 ## Sommaire
 
@@ -36,6 +36,7 @@ Application de révision pour les élèves de Première et Terminale STMG, déve
 | Flashcards | Pile à retourner, glisser ou valider au clavier ; reprise des cartes ratées, paquets enregistrés, écoute, partage et import. | `app/src/components/PileCartes.jsx`, `app/src/pages/FlashcardsPage.jsx` |
 | Séance | Jusqu’à trois étapes enchaînées à partir des erreurs, révisions dues et prochain exercice. | `app/src/pages/Seance.jsx`, `app/src/data/seance.js` |
 | Atelier de formules | Filtres, sélection de formules, exercices chiffrés renouvelés et correction ; bilan distinct de la maîtrise des chapitres. | `app/src/pages/FormulaWorkshop.jsx`, [inventaire](docs/ATELIER-FORMULES.md) |
+| Labo | Espace d’exercices à part (`/labo`), réservé aux abonnés, sans IA : l’élève choisit un chapitre, un niveau (Facile, Moyen, Difficile, Bac) et une série de 5, 10 ou 20. Reprise, « À revoir », épreuves notées sur 20 et six ambiances au choix. | `app/src/labo/`, [référence](docs/LABO.md) |
 | Notes de classe | Notes, matière/chapitre, questions manquées ; bilan et entraînement selon les droits de l’offre. Données privées. | `app/src/pages/MesNotes.jsx`, `app/src/notesClasse.js` |
 | Parcours personnalisé | Objectifs de note, temps disponible et programme de révision ; préparation des vacances. | `app/src/pages/{Parcours,Vacances}.jsx` |
 | Parcours Avenir | Questionnaire d’intérêts et de contexte, notes facultatives, bilan explicable et formations/métiers à explorer. | `app/src/pages/Avenir.jsx`, [documentation](docs/PARCOURS-AVENIR.md) |
@@ -102,13 +103,13 @@ Références : [`app/src/data/acces.js`](app/src/data/acces.js), [`app/src/compo
 
 ### Quotas IA et période de grâce
 
-La règle serveur est [`supabase/functions/examen-blanc/acces.js`](supabase/functions/examen-blanc/acces.js), dupliquée à l’identique dans `fiche-vision` et vérifiée par les tests. **Attention :** ce sont les fichiers du dépôt. Au 17 novembre 2026, la fonction `fiche-vision` déployée sur Supabase est encore en version 1 (ancien `acces.js`) ; elle n’a pas été redéployée avec la règle actuelle, et sa mise à jour demande l’accord du propriétaire.
+La règle serveur est [`supabase/functions/examen-blanc/acces.js`](supabase/functions/examen-blanc/acces.js), dupliquée à l’identique dans `fiche-vision` et vérifiée par les tests. `fiche-vision` a été redéployée avec cette règle (version 2, novembre 2026).
 
 - Gratuit : quota IA nul hors exception de grâce.
 - Premium : une utilisation initiale par fonction et par mois ; suites distinctes, sous conditions de preuve de l’étape initiale : tuteur 20, contrôle 3, examen 6 ; valeur de secours 5 pour les autres suites. Plans d’examen : plafond séparé de 12/mois.
 - Ultimate : pas de quota mensuel, **sans promesse d’usage illimité**. Garde-fou commun 60 demandes/jour et plafonds journaliers par fonction coûteuse : examen 20, excellence 10, étude 15, photo 15, série 20, contrôle 20.
 - Les plafonds horaires en mémoire de certaines actions restent distincts des compteurs durables de facturation. Un quota serveur n’écarte pas les limites ou pannes du fournisseur.
-- Grâce : comptes créés **avant le 30 octobre 2026 à 00h00 UTC**, accès Ultimate jusqu’au **30 novembre 2026 à 23h59 UTC**. Ce n’est pas une gratuité permanente pour tous les comptes.
+- Grâce : comptes créés **avant le 30 octobre 2026 à 00h00 UTC**, accès Ultimate jusqu’au **30 novembre 2026 à 23h59 UTC**. Elle est terminée.
 - `ACCES_REFUSE_TEST=1` permet au serveur de refuser les abonnements de test à l’ouverture commerciale ; son état distant doit être vérifié lors du lancement.
 
 ## Installer et développer
@@ -173,7 +174,7 @@ assets/, index.html…   compilation publiée automatiquement, ne pas éditer à
 
 L’ordre source comporte 19 entrées : 11 de Terminale et 8 de Première, dans [`app/content/ordre.json`](app/content/ordre.json). Les langues sont proposées par la bibliothèque de manuels ; leurs anciennes données peuvent subsister dans le catalogue pour préserver les résultats historiques.
 
-Le relevé du **16 novembre 2026** dans [`statistiques/dernier.json`](statistiques/dernier.json) dénombre 110 thèmes, 861 chapitres, 3 890 séries, 18 848 questions et 2 256 flashcards. Ce sont des **comptages techniques datés**, pas des utilisateurs actifs, des contenus tous visibles pour une filière ni des exercices tous différents. Les archives peuvent contribuer à l’inventaire. Pour les chiffres à jour et leurs erreurs éventuelles : [statistiques/STATISTIQUES.md](statistiques/STATISTIQUES.md).
+Le relevé du **23 décembre 2026** dans [`statistiques/dernier.json`](statistiques/dernier.json) dénombre 110 thèmes, 862 chapitres, 5 337 séries, 25 347 questions et 2 421 flashcards (Labo non compris). Ce sont des **comptages techniques datés**, pas des utilisateurs actifs, des contenus tous visibles pour une filière ni des exercices tous différents. Les archives peuvent contribuer à l’inventaire. Pour les chiffres à jour et leurs erreurs éventuelles : [statistiques/STATISTIQUES.md](statistiques/STATISTIQUES.md).
 
 ### Modifier un cours
 
@@ -202,11 +203,25 @@ npm run test:parcours
 
 Une empreinte différente après un changement censé être purement technique exige une investigation. Les tests ne remplacent pas une relecture par un enseignant.
 
+### Labo
+
+Un Labo riche est un fichier `app/src/labo/data/<id>.json` déclaré dans `app/src/labo/registre/<matière>.js` ; les autres chapitres ont un Labo léger, construit à la volée. Format, niveaux et tests : [docs/LABO.md](docs/LABO.md).
+
+| Matière | Labos riches | Exercices par chapitre |
+|---|---:|---|
+| Gestion et finance (Terminale) | 11 | au moins 100 |
+| Management (Terminale) | 6, plus une épreuve sur les coûts | au moins 100 |
+| Droit (Terminale) | 5 | au moins 100 |
+| Économie (Terminale) | 5 | au moins 100 |
+| Langues | 97 (anglais 21, espagnol 21, allemand 20, italien 18, arabe 17) | une trentaine, à compléter |
+
+Les flashcards ne comptent pas dans ces totaux. Reste à faire : la Première, puis les langues. La progression du Labo est gardée sur l’appareil.
+
 ### Langues
 
 Anglais, espagnol, italien, arabe standard et allemand : sélection à l’inscription et dans les réglages, indépendante de la langue de l’interface. Sources : `app/resources/langues/{en,es,it,ar,de}.json`.
 
-Dix modes de révision sans cours à lire, sous la page de chaque langue (`app/src/components/LanguesModes.jsx`, logique dans `app/src/data/languesModes.js`) : test du pote (défi de 5 questions par code ou lien), réponds comme sur Snap, piège du faux ami, sous-titres de série, « j’ai 3 minutes », survie à l’étranger, mise en jeu, classement de la semaine, traduis ce texto, entretien vexant. Les questions viennent des QCM du manuel de la langue ou de scénarios écrits dans `app/src/data/languesScenarios/<langue>.json` (anglais, espagnol, italien, allemand ; pas encore l’arabe, faute de relecture par un arabophone). Les points de la semaine et la banque de la mise restent sur l’appareil ; chaque bonne réponse donne aussi de l’XP. Tests : `tests/langues-modes.test.js` et `tests/parcours/langues-modes.spec.js`.
+Dix modes de révision sans cours à lire, sous la page de chaque langue (`app/src/components/LanguesModes.jsx`, logique dans `app/src/data/languesModes.js`) : test du pote (défi de 5 questions par code ou lien), réponds comme sur Snap, piège du faux ami, sous-titres de série, « j’ai 3 minutes », survie à l’étranger, mise en jeu, classement de la semaine, traduis ce texto, entretien vexant. Les questions viennent des QCM du manuel de la langue ou de scénarios écrits dans `app/src/data/languesScenarios/<langue>.json` (les cinq langues ; l’arabe n’a pas été relu par un arabophone). Les points de la semaine et la banque de la mise restent sur l’appareil ; chaque bonne réponse donne aussi de l’XP. Tests : `tests/langues-modes.test.js` et `tests/parcours/langues-modes.spec.js`.
 
 Les cinq guides PDF réunissent cours, vocabulaire, exemples, mini-exercices corrigés, signets, liens de correction et vidéos externes. Ils comportent des champs de réponse et de suivi remplissables ; l’enregistrement dépend d’un lecteur PDF compatible. Les vidéos nécessitent Internet et restent hébergées par leurs éditeurs. Les anciens cours de langues sont archivés, pas supprimés de l’historique des élèves.
 
@@ -238,7 +253,7 @@ La clé publique/anon est publique par conception ; la sécurité repose sur Aut
 
 Les 21 tables ciblées par l’audit du 15 novembre 2026 : `profiles`, `leaderboard`, `friend_user`, `friend_request`, `friend_duel`, `class_member`, `class_meta`, `class_wall`, `class_quiz`, `class_quiz_result`, `class_duel`, `class_group`, `class_ban`, `teacher_class`, `live_session`, `live_player`, `child_stats`, `revizstmg_abonnements`, `revizstmg_ia_usage`, `revizstmg_signalements`, `revizstmg_visites`. Ce relevé n’est pas un audit exhaustif de toutes les tables du projet.
 
-Les migrations versionnées ne suffisent pas à prouver l’état distant : certaines ont été appliquées manuellement. **Écart constaté le 17 novembre 2026 :** `20261102120000_revizstmg_securite_4_classe_mur_duels.sql` (mur, classement, duels, fonction `revizstmg_mur`) n’apparaît pas parmi les migrations appliquées en production, alors que la suivante, `20261116065015`, l’est. Le client retombe sur la lecture directe du mur tant que la fonction est absente. L’application de la première demande l’accord explicite du propriétaire. La garde professeur du mur a été corrigée par `20261116065015_revizstmg_mur_annonces_professeur.sql` ; validation sur table temporaire puis rollback, sans données métier modifiées.
+Les migrations versionnées ne suffisent pas à prouver l’état distant : certaines ont été appliquées manuellement. **Écart connu :** `20261102120000_revizstmg_securite_4_classe_mur_duels.sql` n’est appliquée qu’en partie. Au 24 décembre 2026, la fonction `revizstmg_mur` existe, mais pas les déclencheurs qui retirent du classement un élève exclu ou parti. Les ajouter demande l’accord explicite du propriétaire. La garde professeur du mur a été corrigée par `20261116065015_revizstmg_mur_annonces_professeur.sql` ; validation sur table temporaire puis rollback, sans données métier modifiées.
 
 ### Export, suppression et partage
 
@@ -316,7 +331,7 @@ npm test -- --run tests/push-intention.test.js tests/push-deadline.test.js
 
 Les parcours utilisent [`app/tests/parcours/eleve.js`](app/tests/parcours/eleve.js) pour installer des profils fictifs et **bloquer les services extérieurs**. Aucun essai automatisé ne doit modifier la vraie base, envoyer un mail/notification, déclencher un paiement réel ou consommer une génération facturée. Les sondes publiques doivent conserver ces protections.
 
-Dernière validation générale livrée : [CI 44126280705](https://github.com/revizstmg/revizstmg.github.io/actions/runs/44126280705), le **17 novembre 2026** : **897 tests unitaires en UTC**, **897 à Paris** et **457 parcours navigateur**, compilation et Pages réussis. Les huit parcours ciblés des fiches photo ont ensuite été rejoués avec succès sur le site public, avec images, profils et services simulés ; les dix-sept fichiers publics contrôlés correspondent à la compilation. [Bilan et preuves](docs/audits/2026-11-17/fiches-photo-corrigees/README.md). Ces nombres sont datés ; consulter Actions et le journal de coordination pour les validations plus récentes. Aucun total de tests n’est une garantie d’absence de bug ou une validation pédagogique exhaustive.
+Dernière validation : version publiée le **23 décembre 2026** (PR #332), avec environ 1 990 tests unitaires et 664 parcours navigateur ; trois parcours échouent de temps en temps à cause du test lui-même (`defis-interactifs`, `oauth`, `labo-espace`). Validation détaillée plus ancienne : [CI 44126280705](https://github.com/revizstmg/revizstmg.github.io/actions/runs/44126280705), le **17 novembre 2026** : **897 tests unitaires en UTC**, **897 à Paris** et **457 parcours navigateur**, compilation et Pages réussis. Les huit parcours ciblés des fiches photo ont ensuite été rejoués avec succès sur le site public, avec images, profils et services simulés ; les dix-sept fichiers publics contrôlés correspondent à la compilation. [Bilan et preuves](docs/audits/2026-11-17/fiches-photo-corrigees/README.md). Ces nombres sont datés ; consulter Actions et le journal de coordination pour les validations plus récentes. Aucun total de tests n’est une garantie d’absence de bug ou une validation pédagogique exhaustive.
 
 ## Publication et référencement
 
@@ -345,7 +360,7 @@ Références : [référencement](docs/REFERENCEMENT-COURS-PUBLICS.md), [diffusio
 - Les comptages d’utilisation proviennent de `revizstmg_statistiques()` ; les données agrégées ne sont pas un accès aux profils individuels.
 - Les écrans affichés sont mesurés par `app/src/mesure.js`, sans cookie ni identifiant dans ce compteur d’audience.
 - Le mail de rapport est généré par `app/scripts/rapport-mail.mjs` et `rapport.js`. La routine externe Claude et ses autorisations ne sont pas garanties par un workflow GitHub réussi.
-- Une panne GitHub/Supabase doit être marquée **non vérifiée**, pas transformée en zéro utilisateur, en date valide inventée ou en « Rien à signaler ». Au relevé du 16 novembre, la récupération d’utilisation Supabase a échoué ; les chiffres de contenu restaient disponibles séparément.
+- Une panne GitHub/Supabase doit être marquée **non vérifiée**, pas transformée en zéro utilisateur, en date valide inventée ou en « Rien à signaler ». Au relevé du 23 décembre, Supabase n’a pas répondu ; les chiffres de contenu restaient disponibles séparément.
 
 ## Maintenance et limites
 
@@ -356,6 +371,13 @@ Références : [référencement](docs/REFERENCEMENT-COURS-PUBLICS.md), [diffusio
 - Revoir la grille d’accès après la grâce, les mentions commerciales, la confidentialité et les conditions des récompenses. Ne pas annoncer une fonction gratuite si sa route la bloque.
 - Vérifier les référentiels/date de session, PDF officiels et liens externes ; aucune page historique ne fait autorité pour une nouvelle session.
 - Contrôler sauvegarde, erreurs, changements de compte et usage mobile avec les versions effectivement publiées.
+
+### Défauts connus au 24 décembre 2026
+
+Relevés par relecture et pas encore corrigés :
+
+- La feuille « Les coûts » du Labo Management affiche une page 404 en ligne : `app/scripts/publier.mjs` ne copie pas le dossier `exercices/`.
+- La variance et l’écart-type de la loi binomiale sont présentés en Terminale alors qu’ils sont hors programme.
 
 ### Maintenance courante
 
