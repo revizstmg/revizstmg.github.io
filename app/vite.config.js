@@ -13,6 +13,8 @@ import contenuIndex from './scripts/plugin-contenu.mjs'
 export default defineConfig({
   base: './',
   plugins: [react({ babel: { plugins: [publicTranslations,presentation] } }), contenuIndex()],
+  // Retire de Sentry le débogage et la mesure de vitesse, non utilisés.
+  define: { __SENTRY_DEBUG__: 'false', __SENTRY_TRACING__: 'false' },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
