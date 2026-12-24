@@ -89,7 +89,8 @@ export default function Privacy() {
         <p><TexteRiche texte={"Quand tu supprimes ton compte (« Supprimer mon compte » dans [[Mon espace|/moi]]), tout est **effacé aussitôt** : ton compte de connexion et ton **adresse e-mail**, ta progression, tes notes et tes notes de classe, ta classe et tes contributions, tes amis et tes duels, le suivi parent, tes signalements d'erreurs, ton abonnement au rappel téléphone, et tout ce que l'application gardait sur l'appareil où tu fais la suppression. Le code du site, publié sur GitHub, ne contient aucune donnée d'élève."} /></p>
         <p><TexteRiche texte={"Si tu as un abonnement, il est **résilié immédiatement** quand tu supprimes ton compte. Stripe conserve les données de paiement et les factures le temps exigé par la loi."} /></p>
         <p><TexteRiche texte={"Il ne reste, pour une durée limitée, que ce qui échappe à l'application : les journaux techniques et sauvegardes de l'hébergeur (Supabase), effacés à leur rotation ; les e-mails que tu nous aurais écrits, que nous supprimons sur demande ; et la copie locale gardée par un autre appareil où tu étais connecté, jusqu'à ce que tu t'y déconnectes ou effaces les données du site."} /></p>
-        <p><TexteRiche texte={"L'abonnement au rappel téléphone est aussi désactivé dès que tu arrêtes le rappel ou que tu te déconnectes. Les signalements d'erreurs sont gardés le temps de corriger le contenu. Les rapports de plantage sont effacés automatiquement par Sentry, au plus tard après 90 jours."} /></p>
+        <p><TexteRiche texte={"L'abonnement au rappel téléphone est aussi désactivé dès que tu arrêtes le rappel ou que tu te déconnectes. Les signalements d'erreurs sont gardés le temps de corriger le contenu."} /></p>
+        {SUIVI_ERREURS && <p><TexteRiche texte={"Les rapports de plantage sont effacés automatiquement par Sentry, au plus tard après 90 jours."} /></p>}
       </Section>
 
       <Section title="8. Sécurité">
