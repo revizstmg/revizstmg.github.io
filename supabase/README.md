@@ -9,6 +9,29 @@ migrations/        migrations versionnées de RévizSTMG (dont historique manuel
 functions/         examen-blanc, revizstmg-paiement, revizstmg-rappels, fiche-vision (déployées)
 ```
 
+## État au 24 décembre 2026
+
+| Fonction Edge | Version en ligne | JWT vérifié par Supabase |
+|---|---:|---|
+| `examen-blanc` | 36 | oui |
+| `fiche-vision` | 2 | non (contrôle dans la fonction) |
+| `revizstmg-paiement` | 11 | non (compte vérifié dans la fonction, signature Stripe pour le webhook) |
+| `revizstmg-rappels` | 6 | non (secret gardé en base) |
+
+`cleanup-account`, `accept-member` et `notify-email` appartiennent à NAH : ne pas y toucher.
+
+Le 23 décembre, avec l'accord du propriétaire, `migrations/20261223120000_revizstmg_corrections_relecture.sql`
+a été appliquée (version `20261223220141` dans l'historique de Supabase) :
+
+- mur : un nouveau message part sans réponse, non résolu, sans réaction, à l'heure du serveur ;
+- classement : on n'écrit que dans une classe dont on est membre ;
+- offre donnée par un administrateur : les identifiants d'un ancien abonnement Stripe de test sont oubliés ;
+- exclusion : le nom de l'élève est gardé, pour que le professeur sache qui réintégrer.
+
+Le 24 décembre, `revizstmg-paiement` et `revizstmg-rappels` ont été redéployées : une offre donnée puis terminée
+n'empêche plus de s'abonner, et un service de notification qui ne répond pas ne bloque plus les autres rappels.
+Réponses vérifiées sans compte ni secret (401, 400, 403) ; aucun paiement ni envoi réel n'a été testé.
+
 ## Règles d'accès des tables sociales (appliquées le 20 octobre 2026)
 
 Le propriétaire les a appliquées depuis Supabase → SQL Editor (l'outil de Claude
@@ -37,8 +60,7 @@ Les changements de genre, nom et anonymat d’un message sont réservés au prof
 
 `migrations/20261123110000_revizstmg_admin_lecture.sql` : fonctions de **lecture seule**
 `revizstmg_admin_apercu`, `_comptes`, `_compte(id)` et `_divers`, réservées aux deux comptes
-`donatmatys972@gmail.com` et `gabriel.merlin2872@icloud.com` (adresse confirmée, test dans
-`revizstmg_est_admin`). Tout autre compte, et l'accès anonyme, reçoit l'erreur 42501. Les e-mails sont
+administrateurs (adresse confirmée, liste dans `revizstmg_est_admin`). Tout autre compte, et l'accès anonyme, reçoit l'erreur 42501. Les e-mails sont
 masqués et les notes de classe, le Grand Oral, l'étude de gestion et les fiches ne sont jamais renvoyés.
 Aucune table n'est modifiée. Le lien « Administration » du site (`src/admin.js`, `src/pages/Admin.jsx`,
 route `/admin`) n'est qu'un confort : la protection est dans la base. Test : `supabase/tests/admin.sql`.
@@ -95,21 +117,21 @@ totaux, pas lire ni modifier autre chose.
 
 ## Les migrations
 
-Les fichiers de `migrations/` sont la copie des migrations, sauf `20261223120000_revizstmg_corrections_relecture.sql` : **proposée,
-pas encore appliquée**. Les 14 premiers sont la copie exacte des migrations appliquées sur
-Supabase (table `supabase_migrations.schema_migrations`). Chaque fichier a été
-comparé au serveur par empreinte md5 le 5 octobre 2026 : ils sont identiques.
+Les fichiers de `migrations/` sont la copie des migrations de RévizSTMG. Les 13 premiers (septembre 2026) ont été
+comparés au serveur par empreinte md5 le 5 octobre 2026. Trois particularités :
 
-À la même date, l'état réel de la base correspond exactement à ces migrations :
-mêmes colonnes, mêmes 61 règles RLS, RLS activée sur les 17 tables, et aucun
-trigger, aucune fonction et aucune publication Realtime sur ces tables. Rien n'a
-été modifié « à la main » en dehors des migrations.
+- `20261020151400` et `20261020151401` ont été appliquées à la main (SQL Editor) : absentes de l'historique de Supabase.
+- `20261102120000_revizstmg_securite_4_classe_mur_duels.sql` est aussi absente de l'historique et n'est appliquée
+  qu'**en partie** : au 24 décembre 2026, `revizstmg_mur` existe, mais pas les déclencheurs qui retirent du classement un
+  élève exclu ou parti. Les ajouter demande l'accord du propriétaire.
+- Plusieurs fichiers ont une version différente dans l'historique (l'heure de l'application) : comparer par le nom.
 
-**Tables de RévizSTMG (18) :** `profiles`, `leaderboard`, `friend_user`,
+**Tables de RévizSTMG (21) :** `profiles`, `leaderboard`, `friend_user`,
 `friend_request`, `friend_duel`, `class_quiz`, `class_quiz_result`, `class_member`,
 `class_group`, `class_meta`, `class_wall`, `class_duel`, `class_ban`,
-`live_session`, `live_player`, `teacher_class`, `child_stats`, et depuis le
-12 octobre 2026 `revizstmg_visites` (voir plus haut).
+`live_session`, `live_player`, `teacher_class`, `child_stats`, `revizstmg_visites`,
+`revizstmg_signalements`, `revizstmg_abonnements`, `revizstmg_ia_usage`. S'y ajoutent les tables du schéma
+`revizstmg_prive`, que l'API n'expose pas.
 
 **Ce qui n'est pas ici :** l'historique commun contient aussi les migrations de NAH
 (avant septembre 2026), plus deux migrations de septembre qui ne concernent que

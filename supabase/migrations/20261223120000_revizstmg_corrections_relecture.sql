@@ -1,5 +1,5 @@
 -- RévizSTMG : corrections issues de la relecture du 23/12/2026.
--- À APPLIQUER seulement avec l'accord explicite du propriétaire du projet. Aucune table NAH concernée,
+-- Appliquée le 23/12/2026 avec l'accord explicite du propriétaire du projet. Aucune table NAH concernée,
 -- aucune donnée supprimée.
 --
 --  1. Mur : un nouveau message part toujours sans réponse, non résolu, sans réaction, à l'heure du serveur.
@@ -13,8 +13,8 @@ create or replace function revizstmg_prive.mur_depart() returns trigger
 language plpgsql set search_path = '' as $$
 begin
   if auth.uid() is null then return new; end if;
-  new.answer := null;
-  new.answered_by := null;
+  new.answer := '';
+  new.answered_by := '';
   new.resolved := false;
   new.reactions := '{}'::jsonb;
   new.created_at := now();
@@ -28,6 +28,10 @@ create trigger revizstmg_mur_depart before insert on public.class_wall
 -- 2. Classement
 drop policy if exists lb_ajouter on public.leaderboard;
 create policy lb_ajouter on public.leaderboard for insert to authenticated
+  with check (device_id = (select auth.uid())::text and revizstmg_prive.est_membre(class_code));
+drop policy if exists lb_modifier on public.leaderboard;
+create policy lb_modifier on public.leaderboard for update to authenticated
+  using (device_id = (select auth.uid())::text)
   with check (device_id = (select auth.uid())::text and revizstmg_prive.est_membre(class_code));
 
 -- 3. Offre donnée : nettoyage limité aux lignes de test, avant l'écriture faite par revizstmg_admin_abonnement
