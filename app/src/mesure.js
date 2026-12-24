@@ -49,7 +49,7 @@ export function nomEcran(chemin) {
   return p.length === 1 && ECRANS.includes(p[0]) ? p[0] : 'introuvable'
 }
 
-const neRienSuivre = () => {
+export const neRienSuivre = () => {
   try { return navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1' } catch { return false }
 }
 

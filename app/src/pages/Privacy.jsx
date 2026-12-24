@@ -2,11 +2,12 @@ import TexteRiche from '../components/TexteRiche.jsx'
 import LegalContents from '../components/LegalContents.jsx'
 import { Link } from 'react-router-dom'
 import { MESURE_ACTIVE } from '../mesure.js'
+import { SUIVI_ERREURS } from '../sentry.js'
 import { useLang, usePublicText } from '../i18n.js'
 
 // Politique de confidentialité & RGPD. Rédigée en français : l'outil s'adresse à
 // des lycées français. Accessible depuis « Mon espace », le pied de page et
-// l'inscription. Dernière mise à jour : octobre 2026.
+// l'inscription. Dernière mise à jour : décembre 2026.
 export default function Privacy() {
   const lang = useLang()
   const tr = usePublicText()
@@ -16,7 +17,7 @@ export default function Privacy() {
         <p className="kicker"><TexteRiche texte={"RévizSTMG"} /></p>
         <h1 className="font-display text-3xl font-medium leading-tight"><TexteRiche texte={"Confidentialité & protection des données"} /></h1>
         {lang !== 'fr' && <p role="note" className="mt-2 text-sm">{tr('Texte juridique : seule la version française de cette page fait foi.')}</p>}
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400"><TexteRiche texte={"Dernière mise à jour : octobre 2026 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »"} /></p>
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400"><TexteRiche texte={"Dernière mise à jour : décembre 2026 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »"} /></p>
       </header>
       <hr className="rule-gold" /><LegalContents />
 
@@ -42,6 +43,7 @@ export default function Privacy() {
           <li><TexteRiche texte={"**Abonnement payant** : offre, période, statut, date de fin, identifiants client et abonnement chez Stripe, et nombre d’utilisations mensuelles de chaque aide par IA. Les informations de carte sont saisies chez Stripe : RévizSTMG ne les voit ni ne les conserve. L’état de ton abonnement est aussi gardé sur ton appareil pour t’éviter une vérification à chaque page."} /></li>
           <li><TexteRiche texte={"**Signalements d'erreurs** (bouton « Signaler une erreur ») : ton message, la page concernée et, si tu es connecté, l'identifiant de ton compte (pour limiter les abus)."} /></li>
           <li><TexteRiche texte={"**Rappel de révision sur le téléphone**, seulement si tu l'actives avec un compte : l'adresse d'abonnement fournie par ton navigateur, l'heure choisie et ton fuseau horaire."} /></li>
+          {SUIVI_ERREURS && <li><TexteRiche texte={"**Rapports de plantage** : si une page du site plante, un rapport technique est envoyé pour nous aider à la réparer (type d'erreur, ligne de code, page concernée, navigateur et modèle d'appareil, version du site). Il ne contient ni ton nom, ni ton e-mail, ni ton identifiant de compte, ni ton code de classe, ni tes notes, ni ce que tu écris."} /></li>}
           <li><TexteRiche texte={"**Données techniques minimales** : celles nécessaires au bon fonctionnement et à la sécurité (journalisation technique par notre hébergeur). Nous n'utilisons **aucun cookie publicitaire**."} /></li>
         </ul>
       </Section>
@@ -49,7 +51,7 @@ export default function Privacy() {
       <Section title="3. Finalités &amp; bases légales">
         <ul className="list-disc space-y-1 ps-5">
           <li><TexteRiche texte={"**Fournir le service** (compte, sauvegarde et synchronisation de la progression, espace classe) — base légale : **exécution du contrat** / mesures précontractuelles."} /></li>
-          <li><TexteRiche texte={"**Sécurité et prévention des abus** — base légale : **intérêt légitime**."} /></li>
+          <li><TexteRiche texte={"**Sécurité et prévention des abus, réparation des pannes** (rapports de plantage) — base légale : **intérêt légitime**."} /></li>
           <li><TexteRiche texte={"**Éléments facultatifs** (photo, rappels, notifications) — base légale : **ton consentement**, retirable à tout moment."} /></li>
           <li><TexteRiche texte={"**Gérer les abonnements** (paiement, accès, quotas d’IA) — base légale : **exécution du contrat** ; conservation des pièces comptables : **obligation légale**."} /></li>
         </ul>
@@ -67,6 +69,7 @@ export default function Privacy() {
           <li><TexteRiche texte={"**Supabase** (serveurs dans l'**Union européenne**, région de Paris) : comptes, progression, espaces partagés, et envoi des e-mails du service (confirmation d'inscription, nouveau mot de passe)."} /></li>
           <li><TexteRiche texte={"**Stripe** (paiement, reçus, portail « Gérer mon abonnement »), seulement si tu t’abonnes : il reçoit ton adresse e-mail, ton identifiant de compte et les informations de paiement, avec d’éventuels transferts hors de l’Union européenne encadrés par ses engagements contractuels."} /></li>
           <li><TexteRiche texte={"**Google** ou **Apple**, seulement si tu te connectes avec « Continuer avec Google » ou « Continuer avec Apple » : le fournisseur choisi vérifie ton identité et nous transmet ton adresse e-mail et ton nom ; il sait que tu te connectes à RévizSTMG. Ses propres règles de confidentialité s’appliquent."} /></li>
+          {SUIVI_ERREURS && <li><TexteRiche texte={"**Sentry** (serveurs dans l'**Union européenne**, en Allemagne ; société américaine) : reçoit les rapports de plantage décrits à la partie 2, sans cookie, sans historique de tes clics et sans enregistrement de ton écran. Comme pour toute requête réseau, il reçoit techniquement l'adresse IP de la connexion ; ni cette adresse ni le pays ne sont enregistrés avec le rapport. Rien n'est envoyé si ton navigateur demande à ne pas être suivi (« Do Not Track », « Global Privacy Control »)."} /></li>}
           <li><TexteRiche texte={"**GitHub** (États-Unis) héberge le site : comme tout hébergeur, il reçoit ton adresse IP et garde des journaux techniques."} /></li>
           <li><TexteRiche texte={"**Google (Gemini)** ou **Anthropic (Claude)**, pour la « fiche par photo », la création d’examens blancs et les aides générées par IA dans les chapitres (séries d’exercices, questions de contrôle, tuteur de cours) : la photo, la demande ou les extraits de cours sont transmis pour analyse. La correction de copie utilise Google (Gemini), après ton accord pour chaque envoi de PDF ou de photos. Avec l'offre gratuite de Gemini, Google peut utiliser les contenus reçus pour améliorer ses services : masque ton nom et tes coordonnées avant tout envoi de photo ou de copie."} /></li>
           <li><TexteRiche texte={"**MyMemory** (Translated, Italie) traduit les textes publics qui ne sont pas déjà disponibles dans la langue choisie. Les modèles d’interface sont envoyés sans les noms, messages ni valeurs des champs : les données variables sont ajoutées sur ton appareil. Si tu utilises le dictionnaire, le texte que tu demandes volontairement de traduire est envoyé au service ; n’y saisis pas d’informations personnelles. Comme pour toute requête réseau, le prestataire reçoit techniquement l’adresse IP de la connexion. Les résultats sont mémorisés sur ton appareil."} /></li>
@@ -86,7 +89,7 @@ export default function Privacy() {
         <p><TexteRiche texte={"Quand tu supprimes ton compte (« Supprimer mon compte » dans [[Mon espace|/moi]]), tout est **effacé aussitôt** : ton compte de connexion et ton **adresse e-mail**, ta progression, tes notes et tes notes de classe, ta classe et tes contributions, tes amis et tes duels, le suivi parent, tes signalements d'erreurs, ton abonnement au rappel téléphone, et tout ce que l'application gardait sur l'appareil où tu fais la suppression. Le code du site, publié sur GitHub, ne contient aucune donnée d'élève."} /></p>
         <p><TexteRiche texte={"Si tu as un abonnement, il est **résilié immédiatement** quand tu supprimes ton compte. Stripe conserve les données de paiement et les factures le temps exigé par la loi."} /></p>
         <p><TexteRiche texte={"Il ne reste, pour une durée limitée, que ce qui échappe à l'application : les journaux techniques et sauvegardes de l'hébergeur (Supabase), effacés à leur rotation ; les e-mails que tu nous aurais écrits, que nous supprimons sur demande ; et la copie locale gardée par un autre appareil où tu étais connecté, jusqu'à ce que tu t'y déconnectes ou effaces les données du site."} /></p>
-        <p><TexteRiche texte={"L'abonnement au rappel téléphone est aussi désactivé dès que tu arrêtes le rappel ou que tu te déconnectes. Les signalements d'erreurs sont gardés le temps de corriger le contenu."} /></p>
+        <p><TexteRiche texte={"L'abonnement au rappel téléphone est aussi désactivé dès que tu arrêtes le rappel ou que tu te déconnectes. Les signalements d'erreurs sont gardés le temps de corriger le contenu. Les rapports de plantage sont effacés automatiquement par Sentry, au plus tard après 90 jours."} /></p>
       </Section>
 
       <Section title="8. Sécurité">

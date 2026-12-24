@@ -5,10 +5,14 @@ import { StoreProvider } from './store.jsx'
 import { FocusProvider } from './focus.jsx'
 import App from './App.jsx'
 import { initPwa } from './pwa.js'
+import { initSuiviErreurs, sentryEnChargement } from './sentry.js'
 import './polices.css'
 import './index.css'
 import './editorial.css'
 import './mobile.css'
+
+// Signale les plantages, sans donnée personnelle (voir sentry.js).
+initSuiviErreurs()
 
 // Capture l'invite d'installation « Ajouter à l'écran d'accueil » dès le départ.
 initPwa()
@@ -20,7 +24,7 @@ initPwa()
 // chaque échec rechargerait la page en boucle).
 let dejaRecharge = false
 window.addEventListener('vite:preloadError', (event) => {
-  if (dejaRecharge) return
+  if (dejaRecharge || sentryEnChargement()) return
   try {
     if (sessionStorage.getItem('revizstmg-recharge')) return
     sessionStorage.setItem('revizstmg-recharge', '1')

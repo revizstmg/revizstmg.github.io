@@ -1,6 +1,7 @@
 import { Component } from 'react'
 import { Link } from 'react-router-dom'
 import { useT } from '../i18n.js'
+import { signalerPlantage } from '../sentry.js'
 
 // Écran de secours : si une page plante pendant son affichage, React démonterait
 // tout le site (écran blanc). Ce composant attrape l'erreur et ne remplace que la
@@ -14,6 +15,10 @@ export default class EcranSecours extends Component {
 
   static getDerivedStateFromError(erreur) {
     return { erreur }
+  }
+
+  componentDidCatch(erreur) {
+    signalerPlantage(erreur, true)
   }
 
   componentDidUpdate(avant) {
