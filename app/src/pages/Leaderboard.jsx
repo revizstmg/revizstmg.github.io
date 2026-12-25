@@ -195,6 +195,7 @@ export default function Leaderboard() {
 
       {rows && rows.length > 0 && (
         <div className="space-y-2">
+          <p className="px-3 text-end text-xs font-semibold text-slate-500 dark:text-slate-400">{t('coursesThisWeek')}</p>
           {rows.map((r, i) => {
             const me = r.device_id === myId
             const rang = rangs(rows.map((x) => x.courses))[i]
@@ -208,12 +209,12 @@ export default function Leaderboard() {
                 <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">
                   {r.photo ? <img src={r.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(r.name)}
                 </span>
-                <span className="min-w-0 flex-1 truncate font-semibold">
+                <span className="nom-eleve min-w-0 flex-1 font-semibold" dir="auto">
                   {r.name || 'Élève'}{me && <span className="ml-1 text-xs font-normal text-slate-400">· {t('youLabel')}</span>}
                 </span>
                 <span className="shrink-0 text-right">
                   <span className="font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{r.courses}</span>
-                  <span className="block text-[0.65rem] uppercase tracking-wide text-slate-400">{t('coursesThisWeek')}</span>
+                  <span className="sr-only"> {t('coursesThisWeek')}</span>
                 </span>
               </div>
             )

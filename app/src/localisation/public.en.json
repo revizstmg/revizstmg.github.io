@@ -3969,5 +3969,16 @@
   "Mes enfants": "My children",
   "Enfant": "Child",
   "Ajouter un autre enfant": "Add another child",
-  "Je suis élève : me connecter": "I'm a student: sign in"
+  "Je suis élève : me connecter": "I'm a student: sign in",
+  "Express": "Quick",
+  "Standard": "Standard",
+  "Intensif": "Intensive",
+  "Thèmes à revoir aujourd’hui (répétition espacée) : {v0}. Commence par là : c’est le meilleur moment pour ancrer la mémoire.": "Topics to review today (spaced repetition): {v0}. Start there: it is the best time to fix them in memory.",
+  "Ta matière la plus fragile est {v0} ({v1} %). Consacre-lui une séance ciblée cette semaine.": "Your weakest subject is {v0} ({v1}%). Give it a focused session this week.",
+  "Thèmes jamais travaillés : {v0}. Découvre-les pour couvrir tout le programme avant le bac.": "Topics never studied: {v0}. Explore them to cover the whole syllabus before the bac.",
+  "Excellent rythme : {v0} jours actifs cette semaine. Garde cette régularité, c’est elle qui paie.": "Excellent pace: {v0} active days this week. Keep it up, regular work is what pays off.",
+  "Jours actifs cette semaine : {v0}. Vise 15 min par jour : la régularité bat les longues séances.": "Active days this week: {v0}. Aim for 15 min a day: regular work beats long sessions.",
+  "Très bon niveau d’ensemble ({v0} % de réussite, {v1} % du programme couvert). Enchaîne des bacs blancs pour te mettre en conditions.": "Very good overall level ({v0}% correct, {v1}% of the syllabus covered). Take mock exams to train in real conditions.",
+  "Jours avant le bac : {v0}. Suis ton plan jour par jour, il commence par ce qui compte le plus pour toi.": "Days until the bac: {v0}. Follow your plan day by day: it starts with what matters most for you.",
+  "Recharger": "Reload"
 }

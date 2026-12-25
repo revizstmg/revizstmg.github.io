@@ -25,7 +25,7 @@ export default function Accessibility({ onClose }) {
   const t = useT()
   const a = state.a11y || {}
   const fenetre = useRef(null)
-  useFenetreClavier(fenetre, onClose)
+  useFenetreClavier(fenetre, onClose, true, { retour: true })
   return (
     <div className="no-print fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-16 backdrop-blur-sm" onClick={onClose}>
       <div ref={fenetre} role="dialog" aria-modal="true" aria-label={t('accessibility')} className="card card-lux w-full max-w-md animate-pop-in p-5" onClick={(e) => e.stopPropagation()}>

@@ -4847,5 +4847,16 @@
   "Mes enfants": "Meine Kinder",
   "Enfant": "Kind",
   "Ajouter un autre enfant": "Weiteres Kind hinzufügen",
-  "Je suis élève : me connecter": "Ich bin Schüler/in: anmelden"
+  "Je suis élève : me connecter": "Ich bin Schüler/in: anmelden",
+  "Express": "Kurz",
+  "Standard": "Standard",
+  "Intensif": "Intensiv",
+  "Thèmes à revoir aujourd’hui (répétition espacée) : {v0}. Commence par là : c’est le meilleur moment pour ancrer la mémoire.": "Heute zu wiederholende Themen (verteiltes Lernen): {v0}. Fang damit an: Jetzt prägt es sich am besten ein.",
+  "Ta matière la plus fragile est {v0} ({v1} %). Consacre-lui une séance ciblée cette semaine.": "Dein schwächstes Fach ist {v0} ({v1} %). Widme ihm diese Woche eine gezielte Einheit.",
+  "Thèmes jamais travaillés : {v0}. Découvre-les pour couvrir tout le programme avant le bac.": "Noch nie bearbeitete Themen: {v0}. Entdecke sie, um vor dem Bac den ganzen Stoff abzudecken.",
+  "Excellent rythme : {v0} jours actifs cette semaine. Garde cette régularité, c’est elle qui paie.": "Starkes Tempo: {v0} aktive Tage diese Woche. Bleib so regelmäßig dran, das zahlt sich aus.",
+  "Jours actifs cette semaine : {v0}. Vise 15 min par jour : la régularité bat les longues séances.": "Aktive Tage diese Woche: {v0}. Nimm dir 15 Min. am Tag vor: Regelmäßigkeit schlägt lange Einheiten.",
+  "Très bon niveau d’ensemble ({v0} % de réussite, {v1} % du programme couvert). Enchaîne des bacs blancs pour te mettre en conditions.": "Sehr gutes Gesamtniveau ({v0} % richtig, {v1} % des Stoffs abgedeckt). Mach Probeprüfungen, um unter echten Bedingungen zu üben.",
+  "Jours avant le bac : {v0}. Suis ton plan jour par jour, il commence par ce qui compte le plus pour toi.": "Tage bis zum Bac: {v0}. Folge deinem Plan Tag für Tag: Er beginnt mit dem Wichtigsten für dich.",
+  "Recharger": "Neu laden"
 }

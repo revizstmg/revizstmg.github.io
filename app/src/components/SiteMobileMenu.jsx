@@ -30,7 +30,7 @@ function Drawer({parentSeul,state,isDark,standalone,lang,first,last,mono,photo,o
  const prof=state.account?.role==='prof' // un enseignant n'a ni niveau à changer, ni espace parent, ni outils de révision d'élève
  const [editing,setEditing]=useState(false),panel=useRef(null),heading=useRef(null)
  useEffect(()=>{const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous}},[])
- useFenetreClavier(panel,onClose)
+ useFenetreClavier(panel,onClose, true, { retour: true })
  const run=fn=>()=>{onClose();fn?.()}
  const item=key=>{const entry=ALL_TABS[key];return <Link key={key} to={entry.to} onClick={onClose} aria-current={entry.match.some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))?'page':undefined}><span aria-hidden>{entry.icon}</span><span>{t(entry.labelKey)}{key==='amis'&&<PastilleAmis/>}<PastillePremium to={entry.to}/></span><span aria-hidden>›</span></Link>}
  const edit=value=>{setEditing(value);requestAnimationFrame(()=>{heading.current?.focus();panel.current?.querySelector('.site-menu-scroll')?.scrollTo(0,0)})}

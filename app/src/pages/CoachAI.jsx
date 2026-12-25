@@ -4,7 +4,7 @@ import { Link, Navigate } from 'react-router-dom'
 import { useStore, useStudyTimer } from '../store.jsx'
 import { analyzeStudent, buildTraining, buildStudyPlan, coachAdvice, coachSubjects } from '../data/coachAI.js'
 import { ProgressBar, Ring } from '../components/ui.jsx'
-import { useT } from '../i18n.js'
+import { usePublicText, useT } from '../i18n.js'
 import CoachSession from '../games/CoachSession.jsx'
 
 const REASON = {
@@ -37,7 +37,7 @@ export default function CoachAI() {
 
 function CoachAIPage() {
   const { state, setBacDate } = useStore()
-  const t = useT()
+  const t = useT(), tr = usePublicText()
   useStudyTimer() // le temps de l'entraînement coach IA compte pour les récompenses
   const [training, setTraining] = useState(null)
   const [subjectFilter, setSubjectFilter] = useState('')
@@ -52,7 +52,7 @@ function CoachAIPage() {
 
   const start = () => {
     const tr = buildTraining(state, state.track, sessionLen, subjectFilter || null)
-    if (tr.sequence.length) setTraining(tr)
+    if (tr.sequence.length) { setTraining(tr); window.scrollTo(0, 0) } // le bouton est en bas de page
   }
 
   if (training) {
@@ -259,7 +259,7 @@ function CoachAIPage() {
                 {advice.map((tip, i) => (
                   <li key={i} className="flex gap-2.5 text-sm text-slate-700 dark:text-slate-200">
                     <span className="shrink-0 text-base" aria-hidden>{tip.icon}</span>
-                    <span>{tip.text}</span>
+                    <span>{tr(tip.text, Object.fromEntries(tip.v.map((x, k) => [`v${k}`, typeof x === 'string' ? tr(x) : x])))}</span>
                   </li>
                 ))}
               </ul>
@@ -268,18 +268,18 @@ function CoachAIPage() {
 
           {/* ---------- Lancer l'entraînement ---------- */}
           <section className="card card-lux p-5">
-            <label className="mb-2 block text-xs font-medium text-slate-500 dark:text-slate-400">{t('aiTargetSubject')}</label>
-            <select value={subjectFilter} onChange={(e) => setSubjectFilter(e.target.value)} className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800">
+            <label htmlFor="coach-matiere" className="mb-2 block text-xs font-medium text-slate-500 dark:text-slate-400">{t('aiTargetSubject')}</label>
+            <select id="coach-matiere" value={subjectFilter} onChange={(e) => setSubjectFilter(e.target.value)} className="mb-4 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm dark:border-slate-700 dark:bg-slate-800">
               <option value="">{t('aiAllSubjects')}</option>
               {subjects.map((s) => <option key={s.id} value={s.id}><TextePublic text={s.name} /></option>)}
             </select>
-            <label className="mb-2 block text-xs font-medium text-slate-500 dark:text-slate-400">Longueur de la séance</label>
+            <p className="mb-2 block text-xs font-medium text-slate-500 dark:text-slate-400">{tr('Longueur de la séance')}</p>
             <div className="mb-4 grid grid-cols-3 gap-2">
               {[{ n: 8, l: 'Express' }, { n: 12, l: 'Standard' }, { n: 20, l: 'Intensif' }].map((o) => (
                 <button key={o.n} onClick={() => setSessionLen(o.n)} aria-pressed={sessionLen === o.n}
                   className={`rounded-xl px-2 py-2 text-center text-xs font-semibold transition ${sessionLen === o.n ? 'text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}
                   style={sessionLen === o.n ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>
-                  {o.l}<br /><span className="opacity-70">{o.n} questions</span>
+                  {tr(o.l)}<br /><span>{o.n} {tr('questions')}</span>
                 </button>
               ))}
             </div>

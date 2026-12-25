@@ -1004,9 +1004,9 @@
   "vraiFaux": [
     {
       "id": "v1",
-      "texte": "Le SIC n'est qu'une obligation administrative.",
-      "vrai": false,
-      "explication": "C'est aussi une source d'information stratégique : piloter, décider, informer.",
+      "texte": "Le SIC répond à une obligation légale et sert aussi à piloter l'entreprise.",
+      "vrai": true,
+      "explication": "C'est à la fois une obligation et une source d'information : piloter, décider, informer.",
       "section": 24,
       "niveau": 3
     },
@@ -1036,9 +1036,9 @@
     },
     {
       "id": "v5",
-      "texte": "Le commissaire aux comptes contrôle et certifie les comptes.",
-      "vrai": true,
-      "explication": "L'expert-comptable, lui, établit les comptes.",
+      "texte": "Le commissaire aux comptes établit les comptes de l'entreprise.",
+      "vrai": false,
+      "explication": "Il les contrôle et les certifie. L'expert-comptable, lui, les établit.",
       "section": 24,
       "niveau": 1
     },
@@ -1052,9 +1052,9 @@
     },
     {
       "id": "v7",
-      "texte": "La confidentialité garantit que seules les personnes autorisées accèdent à l'information.",
-      "vrai": true,
-      "explication": "C'est le C de DICP.",
+      "texte": "La confidentialité garantit que l'information est disponible à tout moment.",
+      "vrai": false,
+      "explication": "Elle garantit que seules les personnes autorisées y accèdent. L'accès à tout moment, c'est la disponibilité.",
       "section": 24,
       "niveau": 1
     },
@@ -1068,24 +1068,24 @@
     },
     {
       "id": "v9",
-      "texte": "Une donnée mise en contexte devient une information.",
-      "vrai": true,
-      "explication": "« 240 » n'est qu'une donnée ; « Facture n° 12 : 240 € TTC » est une information.",
+      "texte": "« 240 » tout seul est déjà une information.",
+      "vrai": false,
+      "explication": "Ce n'est qu'une donnée ; « Facture n° 12 : 240 € TTC » est une information.",
       "section": 25,
       "niveau": 1
     },
     {
       "id": "v10",
-      "texte": "Un PGI repose sur une base de données unique.",
-      "vrai": true,
-      "explication": "Une information saisie une seule fois est disponible partout, sans ressaisie.",
+      "texte": "Avec un PGI, chaque service garde sa propre base de données.",
+      "vrai": false,
+      "explication": "Le PGI repose sur une base unique : une information saisie une fois est disponible partout.",
       "section": 25,
       "niveau": 1
     },
     {
       "id": "v11",
-      "texte": "Le SIC est l'ensemble du système d'information de l'organisation.",
-      "vrai": false,
+      "texte": "Le SIC fait partie du SI, mais une partie du SI n'est pas comptable.",
+      "vrai": true,
       "explication": "Le SIC est seulement le sous-système comptable du SI.",
       "section": 25,
       "niveau": 3
@@ -1108,9 +1108,9 @@
     },
     {
       "id": "v14",
-      "texte": "La dématérialisation des factures supprime tout besoin de contrôle.",
-      "vrai": false,
-      "explication": "Elle déplace le travail vers le contrôle, elle ne le supprime pas.",
+      "texte": "Dématérialiser les factures déplace le travail vers le contrôle, sans supprimer le contrôle.",
+      "vrai": true,
+      "explication": "Un logiciel peut mal lire ou mal imputer une facture : quelqu'un doit vérifier.",
       "section": 24,
       "niveau": 3
     },
@@ -1124,9 +1124,9 @@
     },
     {
       "id": "v16",
-      "texte": "Le Code de commerce impose aux commerçants de tenir une comptabilité.",
-      "vrai": true,
-      "explication": "C’est une obligation légale.",
+      "texte": "Un commerçant est libre de ne pas tenir de comptabilité.",
+      "vrai": false,
+      "explication": "Le Code de commerce lui impose d'en tenir une.",
       "section": 24,
       "niveau": 1
     },
@@ -1164,9 +1164,9 @@
     },
     {
       "id": "v21",
-      "texte": "Les banques font partie des destinataires externes du SIC.",
-      "vrai": true,
-      "explication": "Avec le fisc, les associés et les salariés.",
+      "texte": "Les banques sont des utilisateurs internes du SIC.",
+      "vrai": false,
+      "explication": "Ce sont des destinataires externes, comme le fisc et les associés.",
       "section": 24,
       "niveau": 1
     },
@@ -1196,9 +1196,9 @@
     },
     {
       "id": "v25",
-      "texte": "Une connaissance est une information analysée qui guide l’action.",
-      "vrai": true,
-      "explication": "Exemple : « Nos ventes montent de 10 %, réapprovisionnons ».",
+      "texte": "Une connaissance est une donnée brute, sans analyse.",
+      "vrai": false,
+      "explication": "C’est une information analysée qui guide l’action : « Nos ventes montent de 10 %, réapprovisionnons ».",
       "section": 25,
       "niveau": 1
     },
@@ -1212,9 +1212,9 @@
     },
     {
       "id": "v27",
-      "texte": "Un PGI peut être coûteux et rigide à mettre en place.",
-      "vrai": true,
-      "explication": "Ce sont deux de ses limites, avec la dépendance à un fournisseur.",
+      "texte": "Un PGI est toujours gratuit et simple à mettre en place.",
+      "vrai": false,
+      "explication": "Il peut être coûteux et rigide, et il rend dépendant d'un fournisseur.",
       "section": 25,
       "niveau": 1
     },
@@ -1252,9 +1252,9 @@
     },
     {
       "id": "v32",
-      "texte": "Le RGPD interdit aux entreprises de garder des données sur leurs clients.",
-      "vrai": false,
-      "explication": "Il l'autorise sous conditions : une finalité claire, une durée limitée, des droits pour les personnes.",
+      "texte": "Une entreprise peut garder des données sur ses clients si la finalité est claire et la durée limitée.",
+      "vrai": true,
+      "explication": "Le RGPD l'autorise sous conditions : une finalité, une durée, des droits pour les personnes.",
       "section": 25,
       "niveau": 3
     },

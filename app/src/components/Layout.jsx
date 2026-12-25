@@ -465,7 +465,7 @@ function Breadcrumb() {
 // ferme, Tab reste dedans, le focus revient sur le bouton qui l'a ouvert.
 function Deroulant({ onClose, children, ...props }) {
   const panneau = useRef(null)
-  useFenetreClavier(panneau, onClose)
+  useFenetreClavier(panneau, onClose, true, { retour: true })
   return <div ref={panneau} {...props}>{children}</div>
 }
 
@@ -481,7 +481,7 @@ function SearchOverlay({ onClose }) {
   const results = useMemo(() => search(q, ids), [q, ids, charge]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const fenetre = useRef(null)
-  useFenetreClavier(fenetre, onClose)
+  useFenetreClavier(fenetre, onClose, true, { retour: true })
 
   const go = (r) => {
     onClose()

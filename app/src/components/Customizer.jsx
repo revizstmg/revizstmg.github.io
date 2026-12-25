@@ -118,7 +118,7 @@ export default function Customizer({ onClose }) {
 
   // Clavier : Échap ferme, Tab reste dans la fenêtre, le focus revient ensuite.
   const fenetre = useRef(null)
-  useFenetreClavier(fenetre, onClose)
+  useFenetreClavier(fenetre, onClose, true, { retour: true })
 
   const cur = (k) => {
     if (ct[k]) return ct[k]

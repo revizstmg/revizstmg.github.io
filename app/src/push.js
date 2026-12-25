@@ -83,7 +83,8 @@ export async function activerRappelsPush(heure, valide = () => true) {
       let fuseau = 'Europe/Paris'
       try { fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone || fuseau } catch { /* fuseau par défaut */ }
       if (!courant()) return false
-      const ok = await ecrire(operation, 'revizstmg_push_abonner', { p_endpoint: j.endpoint, p_p256dh: j.keys?.p256dh || '', p_auth: j.keys?.auth || '', p_minute: minuteDuJour(heure), p_fuseau: fuseau }, courant)
+      // Le serveur passe toutes les 10 minutes : après 23 h 50, il n'y aurait plus de passage ce jour-là.
+      const ok = await ecrire(operation, 'revizstmg_push_abonner', { p_endpoint: j.endpoint, p_p256dh: j.keys?.p256dh || '', p_auth: j.keys?.auth || '', p_minute: Math.min(1430, minuteDuJour(heure)), p_fuseau: fuseau }, courant)
       return courant() && ok
     }, 20000)
   } catch { return false }

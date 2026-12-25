@@ -3968,5 +3968,16 @@
   "Mes enfants": "I miei figli",
   "Enfant": "Figlio/a",
   "Ajouter un autre enfant": "Aggiungi un altro figlio",
-  "Je suis élève : me connecter": "Sono uno studente: accedi"
+  "Je suis élève : me connecter": "Sono uno studente: accedi",
+  "Express": "Rapida",
+  "Standard": "Standard",
+  "Intensif": "Intensiva",
+  "Thèmes à revoir aujourd’hui (répétition espacée) : {v0}. Commence par là : c’est le meilleur moment pour ancrer la mémoire.": "Temi da ripassare oggi (ripetizione dilazionata): {v0}. Comincia da lì: è il momento migliore per fissarli.",
+  "Ta matière la plus fragile est {v0} ({v1} %). Consacre-lui une séance ciblée cette semaine.": "La tua materia più debole è {v0} ({v1}%). Dedicale una sessione mirata questa settimana.",
+  "Thèmes jamais travaillés : {v0}. Découvre-les pour couvrir tout le programme avant le bac.": "Temi mai studiati: {v0}. Scoprili per coprire tutto il programma prima del bac.",
+  "Excellent rythme : {v0} jours actifs cette semaine. Garde cette régularité, c’est elle qui paie.": "Ottimo ritmo: {v0} giorni attivi questa settimana. Mantieni questa regolarità, è ciò che ripaga.",
+  "Jours actifs cette semaine : {v0}. Vise 15 min par jour : la régularité bat les longues séances.": "Giorni attivi questa settimana: {v0}. Punta a 15 min al giorno: la regolarità batte le sessioni lunghe.",
+  "Très bon niveau d’ensemble ({v0} % de réussite, {v1} % du programme couvert). Enchaîne des bacs blancs pour te mettre en conditions.": "Ottimo livello generale ({v0}% di risposte esatte, {v1}% del programma coperto). Fai simulazioni d'esame per allenarti.",
+  "Jours avant le bac : {v0}. Suis ton plan jour par jour, il commence par ce qui compte le plus pour toi.": "Giorni al bac: {v0}. Segui il tuo piano giorno per giorno: parte da ciò che conta di più per te.",
+  "Recharger": "Ricarica"
 }

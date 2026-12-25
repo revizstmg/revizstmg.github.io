@@ -61,7 +61,7 @@
     {
       "id": "f9",
       "recto": "Comment calcule-t-on le résultat d’exploitation (RE) ?",
-      "verso": "EBE + reprises et transferts de charges + produits de cession d’immobilisations + autres produits − dotations aux amortissements et provisions − VNC des immobilisations cédées − autres charges.",
+      "verso": "EBE + reprises + produits de cession d’immobilisations + autres produits − dotations aux amortissements et provisions − VNC des immobilisations cédées − autres charges.",
       "section": 8,
       "niveau": 1
     },
@@ -284,7 +284,7 @@
     },
     {
       "id": "f41",
-      "recto": "Dans l’exemple de Delta, quelle part de la VA les charges de personnel absorbent-elles ?",
+      "recto": "Valeur ajoutée 350 000 €, charges de personnel 220 000 € : quelle part de la VA revient au personnel ?",
       "verso": "220 000 ÷ 350 000, soit environ 63 % : cohérent pour une entreprise de main-d’œuvre.",
       "section": 15,
       "niveau": 1
@@ -413,7 +413,7 @@
         },
         {
           "id": "re-rep",
-          "texte": "Reprises et transferts de charges",
+          "texte": "Reprises sur amortissements et provisions",
           "signe": "+",
           "note": "Les reprises sont des produits : elles s’ajoutent."
         },
@@ -460,7 +460,7 @@
           "note": "L’impôt sur les bénéfices ne se retire qu’au résultat net."
         }
       ],
-      "formule": "RE = EBE + Reprises et transferts de charges + Produits de cession + Autres produits − Dotations − VNC des immobilisations cédées − Autres charges",
+      "formule": "RE = EBE + Reprises + Produits de cession + Autres produits − Dotations − VNC des immobilisations cédées − Autres charges",
       "piege": "Le produit de cession et la VNC vont ensemble : on ajoute l’un et on retire l’autre.",
       "niveau": 3
     },
@@ -973,7 +973,7 @@
       "explication": "C’est une mesure de profitabilité : elle rapporte le résultat net au chiffre d’affaires.",
       "notion": "Interpréter le taux de marge",
       "section": 18,
-      "niveau": 3
+      "niveau": 1
     },
     {
       "id": "q18",
@@ -1101,7 +1101,7 @@
       "retours": [
         "12,5 jours : tu as multiplié par 100 au lieu de 360.",
         "",
-        "Tu as inversé le rapport : c’est créances ÷ CA TTC.",
+        "720 000 ÷ 90 000 = 8 : tu as inversé le rapport, puis multiplié par 10 au lieu de 360.",
         "Vérifie la puissance de 10 : 0,125 × 360 = 45."
       ]
     },
@@ -1145,7 +1145,7 @@
       "retours": [
         "Tu as inversé le rapport : c’est résultat d’exploitation ÷ capitaux investis.",
         "",
-        "16 % est la rentabilité financière (résultat net ÷ capitaux propres).",
+        "Tu as pris les capitaux propres ? La rentabilité économique rapporte le résultat d’exploitation à tous les capitaux investis.",
         "Vérifie la virgule : 0,12 × 100 = 12 %."
       ]
     },
@@ -1557,9 +1557,9 @@
     },
     {
       "id": "v2",
-      "texte": "La valeur ajoutée mesure la richesse créée par l’entreprise.",
-      "vrai": true,
-      "explication": "Elle compare ce que l’entreprise produit à ce qu’elle consomme en provenance de tiers.",
+      "texte": "La valeur ajoutée mesure l'argent disponible en banque.",
+      "vrai": false,
+      "explication": "Elle mesure la richesse créée : la production moins ce qui est consommé en provenance de tiers.",
       "section": 9,
       "niveau": 1
     },
@@ -1581,9 +1581,9 @@
     },
     {
       "id": "v5",
-      "texte": "Un résultat net négatif entraîne toujours une CAF négative.",
-      "vrai": false,
-      "explication": "Les dotations, charges non décaissées, sont ajoutées dans la CAF : elle peut rester positive malgré une perte.",
+      "texte": "Une entreprise en perte peut avoir une CAF positive.",
+      "vrai": true,
+      "explication": "Les dotations, charges non décaissées, sont ajoutées dans la CAF.",
       "section": 10,
       "niveau": 3
     },
@@ -1597,9 +1597,9 @@
     },
     {
       "id": "v7",
-      "texte": "La méthode additive de la CAF part du résultat net.",
-      "vrai": true,
-      "explication": "On ajoute les dotations et la VNC, on retire les reprises et les produits de cession.",
+      "texte": "La méthode additive de la CAF part de l'EBE.",
+      "vrai": false,
+      "explication": "Elle part du résultat net. C'est la méthode soustractive qui part de l'EBE.",
       "section": 10,
       "niveau": 1
     },
@@ -1629,9 +1629,9 @@
     },
     {
       "id": "v11",
-      "texte": "Le taux de marge bénéficiaire rapporte le résultat net au chiffre d’affaires.",
-      "vrai": true,
-      "explication": "Taux de marge bénéficiaire = RN ÷ CA × 100.",
+      "texte": "Le taux de marge bénéficiaire rapporte le résultat net aux capitaux propres.",
+      "vrai": false,
+      "explication": "Il le rapporte au chiffre d’affaires : RN ÷ CA × 100.",
       "section": 18,
       "niveau": 1
     },
@@ -1749,9 +1749,9 @@
     },
     {
       "id": "v26",
-      "texte": "Le délai clients se calcule à partir du chiffre d'affaires TTC.",
-      "vrai": true,
-      "explication": "Les créances clients sont aussi TTC : délai clients = créances ÷ CA TTC × 360.",
+      "texte": "Le délai clients se calcule à partir du chiffre d'affaires HT.",
+      "vrai": false,
+      "explication": "Les créances clients sont TTC, donc on prend le CA TTC : créances ÷ CA TTC × 360.",
       "section": 6,
       "niveau": 1
     },
@@ -1845,9 +1845,9 @@
     },
     {
       "id": "v38",
-      "texte": "La capacité de remboursement est égale aux dettes financières divisées par la CAF.",
-      "vrai": true,
-      "explication": "Un repère indicatif est une durée inférieure à 4 ans.",
+      "texte": "La capacité de remboursement est égale à la CAF divisée par les dettes financières.",
+      "vrai": false,
+      "explication": "C'est l'inverse : dettes financières ÷ CAF, en années.",
       "section": 18,
       "niveau": 1
     },
@@ -1869,17 +1869,17 @@
     },
     {
       "id": "v41",
-      "texte": "Pour Delta, la CAF (80 000 €) dépasse le résultat net (50 000 €) grâce aux amortissements.",
+      "texte": "Résultat net 50 000 €, dotations 30 000 €, aucun autre élément calculé : la CAF est de 80 000 €.",
       "vrai": true,
-      "explication": "CAF = 50 000 + 30 000.",
+      "explication": "CAF = 50 000 + 30 000 : les dotations n'ont fait sortir aucun argent.",
       "section": 15,
       "niveau": 2
     },
     {
       "id": "v42",
-      "texte": "L’EBE de Delta est de 350 000 €.",
-      "vrai": false,
-      "explication": "350 000 € est la valeur ajoutée. L’EBE vaut 350 000 − 10 000 − 220 000 = 120 000 €.",
+      "texte": "Valeur ajoutée 350 000 €, impôts et taxes 10 000 €, charges de personnel 220 000 € : l’EBE est de 120 000 €.",
+      "vrai": true,
+      "explication": "EBE = 350 000 − 10 000 − 220 000 = 120 000 €.",
       "section": 15,
       "niveau": 3
     },
@@ -1893,9 +1893,9 @@
     },
     {
       "id": "v44",
-      "texte": "L’autonomie financière rapporte les capitaux propres au total du passif.",
-      "vrai": true,
-      "explication": "Elle mesure l’indépendance vis-à-vis des banques.",
+      "texte": "L’autonomie financière rapporte les dettes au total du passif.",
+      "vrai": false,
+      "explication": "Elle rapporte les capitaux propres au total du passif.",
       "section": 6,
       "niveau": 1
     },

@@ -10,7 +10,7 @@
       "id": "rh-t1",
       "name": "Thème 1 — Mobiliser les ressources humaines",
       "short": "De l’individu à l’acteur",
-      "keywords": "compétence qualification savoir savoir-faire savoir-être GPEC rémunération salaire primes périphériques équité interne externe motivation implication Maslow Herzberg performance sociale turnover absentéisme",
+      "keywords": "compétence qualification savoir savoir-faire savoir-être GPEC GEPP rémunération salaire primes périphériques équité interne externe motivation implication Maslow Herzberg performance sociale turnover absentéisme",
       "intro": "Une organisation ne performe que si ses salariés s’engagent. Ce thème montre comment transformer des individus en acteurs performants : reconnaître leurs compétences, les rémunérer équitablement et les motiver durablement.",
       "cours": [
         {
@@ -42,7 +42,7 @@
             },
             {
               "t": "p",
-              "c": "Anticiper les besoins de l’organisation, c’est le rôle de la **GPEC** (gestion prévisionnelle des emplois et des compétences). Elle réduit l’écart entre les compétences **actuelles** et celles **requises** demain, en agissant sur trois leviers : le **recrutement**, la **formation** et la **mobilité** interne (changement de poste)."
+              "c": "Anticiper les besoins de l’organisation, c’est le rôle de la **GPEC** (gestion prévisionnelle des emplois et des compétences), que le Code du travail appelle aujourd’hui **GEPP** (gestion des emplois et des parcours professionnels). Elle réduit l’écart entre les compétences **actuelles** et celles **requises** demain, en agissant sur trois leviers : le **recrutement**, la **formation** et la **mobilité** interne (changement de poste)."
             },
             {
               "t": "example",

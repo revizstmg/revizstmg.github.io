@@ -122,13 +122,13 @@ const lignesDe = (v) => {
     piege(v.va + v.subv - v.impots, 'Tu as oublié de retirer les charges de personnel.'),
   ])
   somme('re', 'Résultat d’exploitation (RE)', 'Résultat d’exploitation', [
-    T('EBE', v.ebe), T('Reprises et transferts de charges', v.reprises), T('Produits de cession d’immobilisations', v.pc), T('Autres produits', v.autresProduits),
+    T('EBE', v.ebe), T('Reprises', v.reprises), T('Produits de cession d’immobilisations', v.pc), T('Autres produits', v.autresProduits),
     T('Dotations aux amortissements et provisions', v.dot, -1), T('VNC des immobilisations cédées', v.vnc, -1), T('Autres charges', v.autresCharges, -1),
   ], [
     piege(v.ebe + v.reprises + v.pc + v.autresProduits - v.vnc - v.autresCharges, 'Tu as oublié les dotations aux amortissements et provisions : elles se retirent de l’EBE.'),
     v.pc !== 0 && piege(v.ebe + v.reprises + v.autresProduits - v.dot - v.autresCharges, 'Tu as oublié la cession : ajoute le produit de cession et retire la VNC (ici, elles sont classées dans l’exploitation).'),
     v.pc !== 0 && piege(v.ebe + v.reprises + v.pc + v.autresProduits - v.dot - v.autresCharges, 'Tu as oublié de retirer la valeur nette comptable (VNC) de l’immobilisation cédée.'),
-    v.reprises !== 0 && piege(v.ebe + v.pc + v.autresProduits - v.dot - v.vnc - v.autresCharges, 'Tu as oublié les reprises et transferts de charges : elles s’ajoutent à l’EBE.'),
+    v.reprises !== 0 && piege(v.ebe + v.pc + v.autresProduits - v.dot - v.vnc - v.autresCharges, 'Tu as oublié les reprises : elles s’ajoutent à l’EBE.'),
   ])
   somme('rf', 'Résultat financier', 'Résultat financier', [T('Produits financiers', v.pf), T('Charges financières', v.cf, -1)], [
     piege(v.cf - v.pf, 'Résultat financier = produits financiers − charges financières, pas l’inverse.'),
@@ -199,7 +199,7 @@ function compteDe(v) {
       ligne('ps', 'Production stockée (+ si le stock augmente, − s’il diminue)', v.ps),
       ligne('pi', 'Production immobilisée', v.pi),
       ligne('subv', 'Subventions d’exploitation', v.subv),
-      ligne('reprises', 'Reprises sur amortissements et provisions, transferts de charges', v.reprises),
+      ligne('reprises', 'Reprises sur amortissements et provisions', v.reprises),
       ligne('pc', 'Produits de cession d’immobilisations', v.pc),
       ligne('ap', 'Autres produits', v.autresProduits),
     ] },

@@ -20,7 +20,7 @@ export default function Dictionary({ onClose }) {
 
   // Clavier : Échap ferme, Tab reste dans la fenêtre, le focus revient ensuite.
   const fenetre = useRef(null)
-  useFenetreClavier(fenetre, onClose)
+  useFenetreClavier(fenetre, onClose, true, { retour: true })
 
   // Suggestions rapides depuis le glossaire (préfixe sur la langue source).
   const suggestions = useMemo(() => {

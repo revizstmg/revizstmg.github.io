@@ -3968,5 +3968,16 @@
   "Mes enfants": "أطفالي",
   "Enfant": "طفل",
   "Ajouter un autre enfant": "إضافة طفل آخر",
-  "Je suis élève : me connecter": "أنا تلميذ: تسجيل الدخول"
+  "Je suis élève : me connecter": "أنا تلميذ: تسجيل الدخول",
+  "Express": "سريعة",
+  "Standard": "عادية",
+  "Intensif": "مكثفة",
+  "Thèmes à revoir aujourd’hui (répétition espacée) : {v0}. Commence par là : c’est le meilleur moment pour ancrer la mémoire.": "مواضيع للمراجعة اليوم (التكرار المتباعد): {v0}. ابدأ بها، فهذا أفضل وقت لتثبيتها.",
+  "Ta matière la plus fragile est {v0} ({v1} %). Consacre-lui une séance ciblée cette semaine.": "أضعف مادة لديك هي {v0} ({v1}%). خصّص لها جلسة هذا الأسبوع.",
+  "Thèmes jamais travaillés : {v0}. Découvre-les pour couvrir tout le programme avant le bac.": "مواضيع لم تُدرس بعد: {v0}. اكتشفها لتغطية البرنامج كله قبل البكالوريا.",
+  "Excellent rythme : {v0} jours actifs cette semaine. Garde cette régularité, c’est elle qui paie.": "إيقاع ممتاز: {v0} أيام نشاط هذا الأسبوع. حافظ على هذا الانتظام.",
+  "Jours actifs cette semaine : {v0}. Vise 15 min par jour : la régularité bat les longues séances.": "أيام النشاط هذا الأسبوع: {v0}. استهدف 15 دقيقة يوميًا: الانتظام أفضل من الجلسات الطويلة.",
+  "Très bon niveau d’ensemble ({v0} % de réussite, {v1} % du programme couvert). Enchaîne des bacs blancs pour te mettre en conditions.": "مستوى عام جيد جدًا ({v0}% إجابات صحيحة، {v1}% من البرنامج). أنجز امتحانات تجريبية للتدرّب في ظروف حقيقية.",
+  "Jours avant le bac : {v0}. Suis ton plan jour par jour, il commence par ce qui compte le plus pour toi.": "الأيام المتبقية للبكالوريا: {v0}. اتبع خطتك يومًا بيوم: تبدأ بالأهم لك.",
+  "Recharger": "إعادة التحميل"
 }

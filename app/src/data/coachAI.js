@@ -115,13 +115,13 @@ export function analyzeStudent(state, track) {
 // Conseils actionnables du coach, dérivés du diagnostic (chaînes prêtes à afficher).
 export function coachAdvice(a) {
   const tips = []
-  if (a.dueCount > 0) tips.push({ icon: '⏰', text: `Tu as ${a.dueCount} thème${a.dueCount > 1 ? 's' : ''} à revoir aujourd’hui (répétition espacée). Commence par là : c’est le meilleur moment pour ancrer la mémoire.` })
-  if (a.weakestSubject && a.weakestSubject.avg < 70) tips.push({ icon: '🎯', text: `Ta matière la plus fragile est ${a.weakestSubject.name} (${a.weakestSubject.avg}%). Consacre-lui une séance ciblée cette semaine.` })
-  if (a.mastery.unseen > 0) tips.push({ icon: '🧭', text: `Il te reste ${a.mastery.unseen} thème${a.mastery.unseen > 1 ? 's' : ''} jamais travaillé${a.mastery.unseen > 1 ? 's' : ''}. Découvre-les pour couvrir tout le programme avant le bac.` })
-  if (a.momentum.activeDays >= 5) tips.push({ icon: '🔥', text: `Excellent rythme : ${a.momentum.activeDays} jours actifs cette semaine. Garde cette régularité, c’est elle qui paie.` })
-  else if (a.momentum.activeDays <= 2) tips.push({ icon: '📅', text: `Tu as été actif ${a.momentum.activeDays} jour${a.momentum.activeDays > 1 ? 's' : ''} cette semaine. Vise 15 min par jour : la régularité bat les longues séances.` })
-  if (a.acc >= 80 && a.coverage >= 70) tips.push({ icon: '🏆', text: `Très bon niveau d’ensemble (${a.acc}% de réussite, ${a.coverage}% du programme couvert). Enchaîne des bacs blancs pour te mettre en conditions.` })
-  if (a.daysToBac != null && a.daysToBac > 0 && a.daysToBac <= 45) tips.push({ icon: '⏳', text: `Plus que ${a.daysToBac} jours avant le bac : suis ton plan jour par jour, il priorise ce qui compte le plus pour toi.` })
+  if (a.dueCount > 0) tips.push({ icon: '⏰', text: 'Thèmes à revoir aujourd’hui (répétition espacée) : {v0}. Commence par là : c’est le meilleur moment pour ancrer la mémoire.', v: [a.dueCount] })
+  if (a.weakestSubject && a.weakestSubject.avg < 70) tips.push({ icon: '🎯', text: 'Ta matière la plus fragile est {v0} ({v1} %). Consacre-lui une séance ciblée cette semaine.', v: [a.weakestSubject.name, a.weakestSubject.avg] })
+  if (a.mastery.unseen > 0) tips.push({ icon: '🧭', text: 'Thèmes jamais travaillés : {v0}. Découvre-les pour couvrir tout le programme avant le bac.', v: [a.mastery.unseen] })
+  if (a.momentum.activeDays >= 5) tips.push({ icon: '🔥', text: 'Excellent rythme : {v0} jours actifs cette semaine. Garde cette régularité, c’est elle qui paie.', v: [a.momentum.activeDays] })
+  else if (a.momentum.activeDays <= 2) tips.push({ icon: '📅', text: 'Jours actifs cette semaine : {v0}. Vise 15 min par jour : la régularité bat les longues séances.', v: [a.momentum.activeDays] })
+  if (a.acc >= 80 && a.coverage >= 70) tips.push({ icon: '🏆', text: 'Très bon niveau d’ensemble ({v0} % de réussite, {v1} % du programme couvert). Enchaîne des bacs blancs pour te mettre en conditions.', v: [a.acc, a.coverage] })
+  if (a.daysToBac != null && a.daysToBac > 0 && a.daysToBac <= 45) tips.push({ icon: '⏳', text: 'Jours avant le bac : {v0}. Suis ton plan jour par jour, il commence par ce qui compte le plus pour toi.', v: [a.daysToBac] })
   return tips.slice(0, 4)
 }
 

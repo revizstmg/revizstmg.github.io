@@ -23,7 +23,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('focusin', (e) => { if (e.target !== focusCourant) { focusPrecedent = focusCourant; focusCourant = e.target } }, true)
 }
 
-export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine = false } = {}) {
+export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine = false, retour = false } = {}) {
   const fermer = useRef(onClose)
   fermer.current = onClose
   useEffect(() => {
@@ -53,12 +53,22 @@ export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine =
       else if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus() }
       else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus() }
     }
+    // Bouton Retour du téléphone : il ferme la fenêtre au lieu de quitter la page. L'état du routeur est conservé.
+    const surRetour = () => { if (!window.history.state?.fenetre) { rendu = true; fermer.current?.() } }
+    let rendu = !retour
+    if (retour) {
+      if (!window.history.state?.fenetre) window.history.pushState({ ...window.history.state, fenetre: true }, '')
+      window.addEventListener('popstate', surRetour)
+    }
     document.addEventListener('keydown', surTouche, true)
     return () => {
       document.removeEventListener('keydown', surTouche, true)
+      window.removeEventListener('popstate', surRetour)
+      // Fermée autrement que par Retour, sans changer de page : l'étape ajoutée est retirée.
+      if (!rendu) setTimeout(() => { if (window.history.state?.fenetre && !pile.length) window.history.back() }, 0)
       const i = pile.indexOf(entree)
       if (i >= 0) pile.splice(i, 1)
       if (avant && typeof avant.focus === 'function' && document.contains(avant)) avant.focus()
     }
-  }, [ref, actif])
+  }, [ref, actif, focusSurRacine, retour])
 }

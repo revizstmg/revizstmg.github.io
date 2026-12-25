@@ -115,7 +115,7 @@ function coutsSpecifiques(rng) {
         {
           id: 'q5', type: 'texte', points: 2, enonce: '5. Apprécie la faisabilité de ce projet.', label: 'Ta réponse :',
           groupes: [['faisable', 'realisable', 'possible', 'rentable', 'viable', 'oui']],
-          refuses: ['non faisable', 'pas faisable', 'infaisable', 'irrealisable', 'non realisable', 'pas realisable', 'pas rentable', 'non rentable', 'pas viable', 'non viable', 'impossible', 'pas possible', 'non'],
+          refuses: ['non faisable', 'pas faisable', 'infaisable', 'irrealisable', 'non realisable', 'pas realisable', 'pas rentable', 'non rentable', 'pas viable', 'non viable', 'impossible', 'pas possible', '^non', 'oui non'],
           explication: `Le projet est faisable : le seuil de rentabilité (${f2(seuil)} €) est bien inférieur au CA prévu (${f2(d.ca)} €), et le résultat prévisionnel est positif (${f2(res)} €). Écris une phrase du type « le projet est faisable car… ».`,
         },
       ],

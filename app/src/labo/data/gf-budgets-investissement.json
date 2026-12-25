@@ -469,7 +469,7 @@
       "explication": "Prévoir permet de réagir avant la rupture de trésorerie.",
       "notion": "Budget de trésorerie",
       "section": 12,
-      "niveau": 3
+      "niveau": 1
     },
     {
       "id": "q17",
@@ -735,7 +735,7 @@
       "explication": "Passé le délai de récupération, les gains cumulés dépassent la mise.",
       "notion": "Délai de récupération",
       "section": 14,
-      "niveau": 3
+      "niveau": 2
     },
     {
       "id": "q31",
@@ -1070,7 +1070,7 @@
       "vrai": false,
       "explication": "On a moins vendu que prévu : défavorable.",
       "section": 13,
-      "niveau": 3
+      "niveau": 1
     },
     {
       "id": "v21",
@@ -1098,9 +1098,9 @@
     },
     {
       "id": "v24",
-      "texte": "Si les quantités chutent alors que les prix tiennent, on agit d’abord sur les prix.",
+      "texte": "Si les quantités chutent alors que les prix tiennent, on commence par augmenter les prix.",
       "vrai": false,
-      "explication": "On agit sur la demande : promotion, communication.",
+      "explication": "Une hausse ferait encore baisser les quantités : on agit d'abord sur la demande (promotion, communication).",
       "section": 13,
       "niveau": 1
     },

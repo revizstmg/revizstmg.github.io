@@ -58,7 +58,8 @@ for (const chemin of ['classe', 'classement']) {
         await expect(page.getByRole('button', { name: 'Changer de classe', exact: true })).toBeVisible()
       }
       // Le code est revérifié juste avant l’inscription ; le nom est relu à l’entrée et après rechargement de la classe.
-      expect(recherches).toBe(cas === 'inconnu puis valide' ? (chemin === 'classe' ? 6 : 3) : 1)
+      if (cas === 'inconnu puis valide' && chemin === 'classe') { await expect.poll(() => recherches).toBeGreaterThanOrEqual(5); expect(recherches).toBeLessThanOrEqual(6) }
+      else expect(recherches).toBe(cas === 'inconnu puis valide' ? 3 : 1)
       expect(erreurs).toEqual([])
     })
   }

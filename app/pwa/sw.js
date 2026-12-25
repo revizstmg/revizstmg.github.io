@@ -93,12 +93,14 @@ self.addEventListener('message', (event) => {
 // Rappel de révision (PWA installée) : synchro périodique -> notification.
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'revision-reminder') {
-    event.waitUntil(
-      self.registration.showNotification('RévizSTMG', {
+    // Appareil abonné au rappel du serveur (envoyé à l'heure choisie) : celui-ci ferait doublon.
+    event.waitUntil((async () => {
+      if (await self.registration.pushManager?.getSubscription?.().catch(() => null)) return
+      await self.registration.showNotification('RévizSTMG', {
         body: 'C’est l’heure de réviser ! 📚',
         icon: './icon-192.png', badge: './favicon.png', tag: 'revision-reminder',
       })
-    )
+    })())
   }
 })
 

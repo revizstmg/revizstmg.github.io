@@ -9,7 +9,7 @@ import { getSession } from '../auth.js'
 // Tab reste dans la fenêtre, le focus revient ensuite où il était.
 function Alerte({ titreId, onClose, children }) {
   const fenetre = useRef(null)
-  useFenetreClavier(fenetre, onClose)
+  useFenetreClavier(fenetre, onClose, true, { retour: true })
   return (
     <div className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" onClick={onClose}>
       <div ref={fenetre} role="alertdialog" aria-modal="true" aria-labelledby={titreId} className="card w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>

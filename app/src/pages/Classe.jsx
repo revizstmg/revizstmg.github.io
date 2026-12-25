@@ -8,7 +8,7 @@ import { queueQuizResult, flushQuizResults, pendingQuizResults } from '../quizOu
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store.jsx'
-import { useT } from '../i18n.js'
+import { usePublicText, useT } from '../i18n.js'
 import { subjectsForTrack, subjectsForProf } from '../data/tracks.js'
 import { matieresClasse, moyenneEleve, moyenneMatiere, moyenne, aRelancer } from '../data/suiviClasse.js'
 import Qcm from '../games/Qcm.jsx'
@@ -55,6 +55,8 @@ function ErrorBox({ t, onRetry }) {
 const Empty = ({ children }) => <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{children}</div>
 
 // ===========================================================================
+const ONGLETS = ['overview', 'rank', 'goal', 'quiz', 'wall', 'members']
+
 export default function Classe() {
   const { state, derived, setClassCode, setCustomTheme, setTeacherClasses, addTeacherClass } = useStore()
   const t = useT()
@@ -66,7 +68,7 @@ export default function Classe() {
   const photo = state.profile?.photo || ''
   const teacherClasses = state.teacherClasses || []
   // ?vue=suivi ou ?vue=quiz (liens de l'accueil professeur) ouvrent directement la bonne section.
-  const [tab, setTab] = useState(() => { try { return ({ suivi: 'prof', quiz: 'quiz' })[new URLSearchParams(window.location.hash.split('?')[1] || '').get('vue')] || 'overview' } catch { return 'overview' } })
+  const [tab, setTab] = useState(() => { try { const vue = new URLSearchParams(window.location.hash.split('?')[1] || '').get('vue'); return vue === 'suivi' ? 'prof' : ONGLETS.includes(vue) ? vue : 'overview' } catch { return 'overview' } })
   const [profSection,setProfSection]=useState('board')
   const [identity,setIdentity]=useState(null)
   const [quizCreate,setQuizCreate]=useState(false)
@@ -195,6 +197,12 @@ export default function Classe() {
     if(classCode)fetchClassByCode(classCode).then(row=>{if(alive)setIdentity(row)}).catch(()=>{})
     return()=>{alive=false}
   },[classCode,accountId])
+  // L'onglet ouvert est gardé dans l'adresse : recharger la page ne ramène pas à la vue d'ensemble.
+  useEffect(() => {
+    const [chemin] = window.location.hash.split('?')
+    if (chemin !== '#/classe') return
+    window.history.replaceState(window.history.state, '', `${chemin}${tab === 'overview' ? '' : `?vue=${tab === 'prof' ? 'suivi' : tab}`}`)
+  }, [tab])
   const selectTab=(id,action)=>{if(id===tab&&!action)return;if(id==='prof')setProfSection(['groups','settings'].includes(action)?action:'board');setQuizCreate(action==='create'&&role==='prof');setTab(id);requestAnimationFrame(()=>sectionHeading.current?.focus())}
 
   // Instantané du membre (pour classements, podium, heatmap, groupes).
@@ -353,7 +361,7 @@ function JoinForm({ onJoin, t }) {
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('classCodeHint')}</p>
         <ClassCodeForm id="classe-code" onJoin={onJoin} t={t} />
         <p className="mt-3 text-xs text-slate-400">{t('classJoinPrivacy')}</p>
-        {!CLASSROOM_READY && <p className="mt-2 text-xs text-rose-500">{t('actionFailed')}</p>}
+        {!CLASSROOM_READY && <p className="mt-2 text-xs text-rose-700 dark:text-rose-400">{t('actionFailed')}</p>}
       </div>
     </div>
   )
@@ -495,7 +503,9 @@ function RankList({ rows, myId, value, unit, empty, t }) {
   const { state } = useStore()
   if (!rows.length) return <Empty>{empty}</Empty>
   const places = rangs(rows.map(value))
-  return rows.map((r, i) => {
+  return <>
+    <p className="px-3 text-end text-xs font-semibold text-slate-500 dark:text-slate-400">{unit}</p>
+    {rows.map((r, i) => {
     const me = r.device_id === myId
     const rang = places[i]
     return (
@@ -504,11 +514,12 @@ function RankList({ rows, myId, value, unit, empty, t }) {
         <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">
           {r.photo ? <img src={r.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(r.name)}
         </span>
-        <span className="min-w-0 flex-1 truncate font-semibold">{r.name || t('roleStudent')}{me && <span className="ml-1 text-xs font-normal text-slate-400">· {t('youLabel')}</span>}</span>
-        <span className="shrink-0 text-right"><span className="font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{typeof value(r) === 'number' ? nombre(value(r), state.lang) : value(r)}</span><span className="block text-[0.65rem] uppercase tracking-wide text-slate-400">{unit}</span></span>
+        <span className="nom-eleve min-w-0 flex-1 font-semibold" dir="auto">{r.name || t('roleStudent')}{me && <span className="ml-1 text-xs font-normal text-slate-400">· {t('youLabel')}</span>}</span>
+        <span className="shrink-0 text-right"><span className="font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{typeof value(r) === 'number' ? nombre(value(r), state.lang) : value(r)}</span><span className="sr-only"> {unit}</span></span>
       </div>
     )
-  })
+    })}
+  </>
 }
 
 function GroupStandings({ groups, students, t }) {
@@ -525,7 +536,7 @@ function GroupStandings({ groups, students, t }) {
         <div key={r.g.id} className="card flex items-center gap-3 p-3.5" style={{ boxShadow: `inset 0 0 0 1px ${(r.g.color || '#999')}55` }}>
           <span className="w-7 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && r.total > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, r.total)}</span>
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl text-xl" style={{ backgroundColor: (r.g.color || '#999') + '22' }}>{r.g.emoji || '🏳️'}</span>
-          <span className="min-w-0 flex-1"><span className="block truncate font-display font-semibold texte-matiere" style={{ '--mc': r.g.color || undefined }}>{r.g.name || t('groupUnnamed')}</span><span className="block text-xs text-slate-400">{r.count} {t('membersCount')}</span></span>
+          <span className="min-w-0 flex-1"><span className="nom-eleve font-display font-semibold texte-groupe" style={{ '--mc': r.g.color || undefined }}>{r.g.name || t('groupUnnamed')}</span><span className="block text-xs text-slate-400">{r.count} {t('membersCount')}</span></span>
           <span className="shrink-0 text-right"><span className="font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{r.total}</span><span className="block text-[0.65rem] uppercase tracking-wide text-slate-400">{t('coursesThisWeek')}</span></span>
         </div>
       ) })}
@@ -703,7 +714,7 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
               <ApercuQuiz quiz={qz} t={t} />
               <div className="mt-2 flex gap-2">
                 <button onClick={async () => { try { await approveQuiz(qz.id) } catch { alert(t('actionFailed')); return } load() }} className="btn-primary !min-h-0 flex-1 !py-2 text-sm">✓ {t('approve')}</button>
-                <button onClick={async () => { if (confirm(t('deleteQuizConfirm'))) { try { await deleteQuiz(qz.id) } catch { alert(t('actionFailed')); return } load() } }} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">{t('delete')}</button>
+                <button onClick={async () => { if (confirm(t('deleteQuizConfirm'))) { try { await deleteQuiz(qz.id) } catch { alert(t('actionFailed')); return } load() } }} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">{t('delete')}</button>
               </div>
             </div>
           ))}
@@ -752,7 +763,7 @@ function QuizCard({ qz, role, fait, t, onPlay, onResults, onEdit, reload }) {
         <div className="min-w-0 flex-1">
           <h3 className="font-display text-lg font-semibold leading-tight">{qz.title || t('quizUntitled')}</h3>
           <p className="text-xs text-slate-500 dark:text-slate-400">{qz.questions?.length || 0} {t('questionsWord')}{qz.author_name ? ` · ${qz.author_name}` : ''}</p>
-          {due && <p className={`mt-0.5 text-xs font-semibold ${overdue ? 'text-rose-500' : 'text-amber-600 dark:text-amber-400'}`}>📌 {t('dueBy')} {echeance(due, lang)}{overdue && role !== 'prof' && !fait ? ` · ${t('lateNotice')}` : ''}</p>}
+          {due && <p className={`mt-0.5 text-xs font-semibold ${overdue ? 'text-rose-700 dark:text-rose-400' : 'text-amber-700 dark:text-amber-400'}`}>📌 {t('dueBy')} {echeance(due, lang)}{overdue && role !== 'prof' && !fait ? ` · ${t('lateNotice')}` : ''}</p>}
           {fait && <p className="mt-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">✓ {t('quizDone')} : {fait.score}/{fait.total}</p>}
         </div>
       </div>
@@ -761,7 +772,7 @@ function QuizCard({ qz, role, fait, t, onPlay, onResults, onEdit, reload }) {
         <button onClick={onResults} className="btn-ghost !min-h-0 !py-2 text-sm">{t('quizRanking')}</button>
         {role === 'prof' && <button onClick={() => setAssigning((v) => !v)} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-[var(--c-accent-texte)] hover:bg-[color-mix(in_srgb,var(--c-accent)_12%,transparent)]">📌 {t('assign')}</button>}
         {role === 'prof' && <button onClick={onEdit} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-[var(--c-accent-texte)] hover:bg-[color-mix(in_srgb,var(--c-accent)_12%,transparent)]">✎ {t('editQuiz')}</button>}
-        {role === 'prof' && <button onClick={async () => { if (confirm(t('deleteQuizConfirm'))) { try { await deleteQuiz(qz.id) } catch { alert(t('actionFailed')); return } reload() } }} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">{t('delete')}</button>}
+        {role === 'prof' && <button onClick={async () => { if (confirm(t('deleteQuizConfirm'))) { try { await deleteQuiz(qz.id) } catch { alert(t('actionFailed')); return } reload() } }} className="!min-h-0 rounded-xl px-3 py-2 text-sm font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40">{t('delete')}</button>}
       </div>
       {assigning && role === 'prof' && (
         <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -776,6 +787,7 @@ function QuizCard({ qz, role, fait, t, onPlay, onResults, onEdit, reload }) {
 }
 
 function QuizTake({ quiz, prof = false, dejaFait, name, t, onDone, onBack }) {
+  const tr = usePublicText()
   const {state}=useStore()
   const [transmission,setTransmission]=useState(null)
   // QCM interrompu (rechargement, retour) : repris à la question où l'élève en était. Le tirage est gardé avec les réponses.
@@ -806,7 +818,7 @@ function QuizTake({ quiz, prof = false, dejaFait, name, t, onDone, onBack }) {
     <div className="space-y-3">
       <button onClick={onBack} className="lien-retour">← {t('backToQuizzes')}</button>
       <h2 className="font-display text-xl font-semibold">{quiz.title || t('quizUntitled')}</h2>
-      {transmission ? <section className="card space-y-3 p-5" aria-live="polite"><h3 className="font-display text-xl">QCM terminé</h3><p>{transmission.result.score} / {transmission.result.total}</p><p>{transmission.status==='essai' ? t('quizTeacherTry') : transmission.status==='sent' ? 'Ton résultat a été transmis au professeur.' : transmission.status==='sending' ? 'Transmission en cours…' : transmission.status==='refused' ? 'Ton résultat n’a pas été accepté : le QCM a été supprimé ou tu ne fais plus partie de cette classe.' : transmission.status==='pending' ? 'Résultat conservé sur cet appareil. Il sera renvoyé au retour du réseau.' : 'Le stockage est indisponible. Garde cette page ouverte et réessaie pour ne pas perdre ton résultat.'}</p><button className="btn-gold" disabled={transmission.status==='sending'} onClick={transmission.status==='refused' || transmission.status==='essai'?onBack:transmission.status==='sent'?onDone:()=>handleDone({correct:transmission.result.score,total:transmission.result.total})}>{transmission.status==='refused' || transmission.status==='essai'?t('backToQuizzes'):transmission.status==='sent'?'Voir les résultats':'Réessayer l’envoi'}</button></section> : <>{enRetard && <p className="class-alert">{t('lateWarning')}</p>}{dejaFait && <p className="class-notice">{t('replayOverwrites').replace('{s}',`${dejaFait.score}/${dejaFait.total}`)}</p>}<Qcm game={game} mode="fixe" color="var(--c-accent)" onDone={handleDone} reprise={brouillon?.faits} onProgress={garder} /></>}
+      {transmission ? <section className="card space-y-3 p-5" aria-live="polite"><h3 className="font-display text-xl">{tr('QCM terminé')}</h3><p>{transmission.result.score} / {transmission.result.total}</p><p>{transmission.status==='essai' ? t('quizTeacherTry') : transmission.status==='sent' ? tr('Ton résultat a été transmis au professeur.') : transmission.status==='sending' ? tr('Transmission en cours…') : transmission.status==='refused' ? tr('Ton résultat n’a pas été accepté : le QCM a été supprimé ou tu ne fais plus partie de cette classe.') : transmission.status==='pending' ? tr('Résultat conservé sur cet appareil. Il sera renvoyé au retour du réseau.') : tr('Le stockage est indisponible. Garde cette page ouverte et réessaie pour ne pas perdre ton résultat.')}</p><button className="btn-gold" disabled={transmission.status==='sending'} onClick={transmission.status==='refused' || transmission.status==='essai'?onBack:transmission.status==='sent'?onDone:()=>handleDone({correct:transmission.result.score,total:transmission.result.total})}>{transmission.status==='refused' || transmission.status==='essai'?t('backToQuizzes'):transmission.status==='sent'?tr('Voir les résultats'):tr('Réessayer l’envoi')}</button></section> : <>{enRetard && <p className="class-alert">{t('lateWarning')}</p>}{dejaFait && <p className="class-notice">{t('replayOverwrites').replace('{s}',`${dejaFait.score}/${dejaFait.total}`)}</p>}<Qcm game={game} mode="fixe" color="var(--c-accent)" onDone={handleDone} reprise={brouillon?.faits} onProgress={garder} /></>}
     </div>
   )
 }
@@ -859,7 +871,7 @@ function QuizResults({ quiz, classCode, role, t, onBack, onReplay }) {
             <span className="w-7 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && pct > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, pct)}</span>
             <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">{initialsOf(r.name)}</span>
             <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{r.name || t('roleStudent')}{me && <span className="ml-1 text-xs font-normal text-slate-400">· {t('youLabel')}</span>}</span>
-              {role === 'prof' && <span className="block text-xs text-slate-500 dark:text-slate-400">{quandLe(r.updated_at, lang)}{retard && <span className="font-semibold text-rose-600"> · {t('lateLabel')}</span>}{presents && !presents.has(r.device_id) && ` · ${t('leftClass')}`}</span>}</span>
+              {role === 'prof' && <span className="block text-xs text-slate-500 dark:text-slate-400">{quandLe(r.updated_at, lang)}{retard && <span className="font-semibold text-rose-700 dark:text-rose-400"> · {t('lateLabel')}</span>}{presents && !presents.has(r.device_id) && ` · ${t('leftClass')}`}</span>}</span>
             <span className="shrink-0 text-right"><span className="font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{r.score}/{r.total}</span><span className="block text-[0.65rem] uppercase tracking-wide text-slate-400">{pct}%</span></span>
           </div>
         )
@@ -951,14 +963,14 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
         <input aria-label={t('quizTitle')} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder={t('quizTitlePlaceholder')}
           className="mt-1 w-full rounded-xl border border-[color-mix(in_srgb,var(--c-accent)_30%,transparent)] bg-transparent px-3 py-2.5 text-base outline-none focus:border-[var(--c-accent)]" />
         {!propose && (
-          <button type="button" onClick={() => setShowBulk((v) => !v)} className="mt-3 text-xs font-semibold text-[var(--c-accent-texte)] hover:underline">⚡ {t('bulkImport')}</button>
+          <button type="button" onClick={() => setShowBulk((v) => !v)} aria-expanded={showBulk} className="mt-3 text-xs font-semibold text-[var(--c-accent-texte)] hover:underline">⚡ {t('bulkImport')}</button>
         )}
-        {!showBulk && bulkMsg && <p role="alert" className="mt-1 text-xs font-semibold text-rose-600">{bulkMsg}</p>}
+        {!showBulk && bulkMsg && <p role="alert" className="mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400">{bulkMsg}</p>}
         {showBulk && !propose && (
           <div className="mt-2 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
             <p className="mb-1.5 whitespace-pre-line text-xs text-slate-500 dark:text-slate-400">{t('bulkHelp')}</p>
             <textarea aria-label={t('bulkImport')} value={bulk} onChange={(e) => setBulk(e.target.value)} rows={8} placeholder={t('bulkPlaceholder')} className="w-full rounded-lg border border-slate-200 bg-transparent px-3 py-2 font-mono text-xs outline-none focus:border-[var(--c-accent)] dark:border-slate-700" />
-            {bulkMsg && <p className="mt-1 text-xs font-semibold text-rose-600">{bulkMsg}</p>}
+            {bulkMsg && <p className="mt-1 text-xs font-semibold text-rose-700 dark:text-rose-400">{bulkMsg}</p>}
             <button type="button" onClick={parseBulk} disabled={!bulk.trim()} className="btn-primary mt-2 w-full !py-2 text-sm disabled:opacity-50">＋ {t('bulkAdd')}</button>
           </div>
         )}
@@ -967,7 +979,7 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
         <div key={i} className="card p-4">
           <div className="mb-2 flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('question')} {i + 1}</span>
-            {questions.length > 1 && <button onClick={() => rmQ(i)} className="text-xs font-semibold text-rose-600 hover:underline">{t('remove')}</button>}
+            {questions.length > 1 && <button onClick={() => rmQ(i)} className="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('remove')}</button>}
           </div>
           <input aria-label={t('question')+' '+(i+1)} value={q.q} onChange={(e) => setQ(i, { q: e.target.value })} maxLength={300} placeholder={t('questionPlaceholder')}
             className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2.5 text-base outline-none focus:border-[var(--c-accent)] dark:border-slate-700" />
@@ -979,7 +991,7 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
                   className={`grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 text-xs font-bold transition ${q.answer === k ? 'border-emerald-500 bg-emerald-500 text-white' : 'border-slate-300 text-slate-400 dark:border-slate-600'}`}>{q.answer === k ? '✓' : String.fromCharCode(65 + k)}</button>
                 <input aria-label={t('choice')+' '+String.fromCharCode(65+k)+' · '+t('question')+' '+(i+1)} value={c} onChange={(e) => setChoice(i, k, e.target.value)} maxLength={160} placeholder={`${t('choice')} ${String.fromCharCode(65 + k)}`}
                   className="w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:border-[var(--c-accent)] dark:border-slate-700" />
-                {q.choices.length > 2 && <button type="button" onClick={() => rmChoice(i, k)} className="shrink-0 text-slate-400 hover:text-rose-500" aria-label={t('remove')}>✕</button>}
+                {q.choices.length > 2 && <button type="button" onClick={() => rmChoice(i, k)} className="shrink-0 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" aria-label={t('remove')}>✕</button>}
               </div>
             ))}
           </div>
@@ -987,11 +999,11 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
           <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{t('explainOptional')}</p>
           <input aria-label={t('explainOptional')+' · '+t('question')+' '+(i+1)} value={q.explain} onChange={(e) => setQ(i, { explain: e.target.value })} maxLength={300} placeholder={t('explainPlaceholder')}
             className="mt-1 w-full rounded-xl border border-slate-200 bg-transparent px-3 py-2 text-sm outline-none focus:border-[var(--c-accent)] dark:border-slate-700" />
-          <p className={`mt-2 text-xs ${q.answer < 0 ? 'font-semibold text-rose-600' : 'text-slate-400'}`}>✓ {t('correctChoiceHint')}</p>
+          <p className={`mt-2 text-xs ${q.answer < 0 ? 'font-semibold text-rose-700 dark:text-rose-400' : 'text-slate-400'}`}>✓ {t('correctChoiceHint')}</p>
         </div>
       ))}
       <button onClick={addQ} disabled={questions.length >= 30} className="btn-ghost w-full !py-2.5 text-sm">＋ {t('addQuestion')}</button>
-      {err && <p role="alert" className="text-sm font-semibold text-rose-600">{err}</p>}
+      {err && <p role="alert" className="text-sm font-semibold text-rose-700 dark:text-rose-400">{err}</p>}
       <div className="flex gap-2">
         <button onClick={quitter} className="btn-ghost flex-1">{t('cancel')}</button>
         <button onClick={save} disabled={!canSave || busy} className="btn-primary flex-[2]">{busy ? t('pleaseWait') : quiz ? t('save') : propose ? t('sendProposal') : t('publishQuiz')}</button>
@@ -1107,7 +1119,7 @@ function DuelList({ classCode, name, t }) {
       {mine.map((d) => (
         <div key={d.id} className="card flex items-center justify-between gap-2 p-3.5">
           <span className="min-w-0"><span className="block truncate font-semibold">⏳ {d.quiz_title}</span><span className="block text-xs text-slate-400">{t('waitingOpponent')} · {d.challenger_score}/{d.challenger_total}</span></span>
-          <button onClick={async () => { try { await deleteDuel(d.id) } catch { alert(t('actionFailed')); return } load() }} className="shrink-0 text-xs font-semibold text-rose-600 hover:underline">{t('cancel')}</button>
+          <button onClick={async () => { try { await deleteDuel(d.id) } catch { alert(t('actionFailed')); return } load() }} className="shrink-0 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('cancel')}</button>
         </div>
       ))}
 
@@ -1220,7 +1232,7 @@ function WallTab({ classCode, role, name, track, t }) {
           <div key={it.id} className={`card p-4 ${it.kind === 'announce' ? 'border-l-4' : ''}`} style={it.kind === 'announce' ? { borderColor: 'var(--c-accent)' } : undefined}>
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--c-accent-texte)' }}>{badge}</p>
-              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id) } catch { alert(t('actionFailed')); return } load() }} className="text-xs text-slate-400 hover:text-rose-500">✕</button>}
+              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id) } catch { alert(t('actionFailed')); return } load() }} className="text-xs text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">✕</button>}
             </div>
             {it.kind === 'sos' && it.chapter_label && <p className="mt-1 text-sm font-semibold">📚 {it.chapter_label}</p>}
             <TexteLie texte={it.text} className="mt-1 text-sm" />
@@ -1238,7 +1250,7 @@ function WallTab({ classCode, role, name, track, t }) {
               ))}
               {role === 'prof' && <AnswerButton it={it} name={name} t={t} onDone={() => load(true)} />}
               {!canManage && <button onClick={() => signaler(it)} className="ml-auto text-xs font-semibold text-slate-500 hover:underline dark:text-slate-400">⚑ {t('reportPost')}</button>}
-              {canManage && !it.resolved && it.kind !== 'announce' && <button onClick={async () => { try { await resolveWall(it.id, true) } catch { alert(t('actionFailed')); return } load() }} className="ml-auto text-xs font-semibold text-emerald-600 hover:underline">✓ {t('markResolved')}</button>}
+              {canManage && !it.resolved && it.kind !== 'announce' && <button onClick={async () => { try { await resolveWall(it.id, true) } catch { alert(t('actionFailed')); return } load() }} className="ml-auto text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">✓ {t('markResolved')}</button>}
             </div>
           </div>
         )
@@ -1267,7 +1279,7 @@ function AnswerButton({ it, name, t, onDone }) {
       <div className="mt-1 flex gap-2">
         <button onClick={() => setOpen(false)} className="text-xs font-semibold text-slate-400">{t('cancel')}</button>
         <button onClick={envoyer} className="btn-primary !min-h-0 !py-1.5 text-xs">{t('sendReply')}</button>
-        {it.answer && <button onClick={async () => { try { await answerWall(it.id, '', '') } catch (e) { setAlerte(messageErreur(e, t)); return } setVal(''); setOpen(false); onDone() }} className="text-xs font-semibold text-rose-600 hover:underline">{t('deleteAnswer')}</button>}
+        {it.answer && <button onClick={async () => { try { await answerWall(it.id, '', '') } catch (e) { setAlerte(messageErreur(e, t)); return } setVal(''); setOpen(false); onDone() }} className="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('deleteAnswer')}</button>}
       </div>
     </div>
   )
@@ -1345,7 +1357,7 @@ function lastActiveLabel(day, t) {
   if (d === 9999) return t('neverActive')
   if (d === 0) return t('todayWord')
   if (d === 1) return t('yesterdayWord')
-  return `${t('agoWord')} ${d} j`
+  try { return new Intl.RelativeTimeFormat(document.documentElement.lang || 'fr', { numeric: 'always' }).format(-d, 'day') } catch { return `${t('agoWord')} ${d} j` }
 }
 
 function ProfDashboard({ classCode, track, t }) {
@@ -1430,9 +1442,9 @@ function ProfDashboard({ classCode, track, t }) {
     <div className="space-y-3">
       {/* Vue d'ensemble : masquée tant que les élèves ne sont pas lus, plutôt que des zéros. */}
       <div className="card card-lux p-4" hidden={!members}>
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-semibold">📊 {t('classDashboard')}</h2>
-          <div className="no-print flex gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="min-w-0 font-display text-lg font-semibold">📊 {t('classDashboard')}</h2>
+          <div className="no-print flex flex-wrap gap-2">
             <button onClick={exportCsv} disabled={!students.length} className="btn-ghost !min-h-0 !py-1.5 text-xs">⬇︎ {t('exportCsv')}</button>
             <button onClick={() => window.print()} disabled={!students.length} className="btn-ghost !min-h-0 !py-1.5 text-xs">🖨 {t('printPdf')}</button>
           </div>
@@ -1557,10 +1569,10 @@ function ProfDashboard({ classCode, track, t }) {
             const tag = statusTag(m); const av = memberAvg(m); const isOpen = open === m.device_id
             return (
               <div key={m.device_id} className="card p-3">
-                <button onClick={() => setOpen(isOpen ? null : m.device_id)} className="flex w-full items-center gap-3 text-left">
+                <button onClick={() => setOpen(isOpen ? null : m.device_id)} aria-expanded={isOpen} className="flex w-full items-center gap-3 text-left">
                   <span className="monogram grid h-9 w-9 shrink-0 place-items-center overflow-hidden text-xs">{m.photo ? <img src={m.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(m.name)}</span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold">{m.name || t('roleStudent')}</span>
+                    <span className="nom-eleve text-sm font-semibold" dir="auto">{m.name || t('roleStudent')}</span>
                     <span className="block text-[0.7rem] text-slate-400">🔥 {m.streak} · {m.courses_week} {t('thisWeekShort')} · {t('lastActiveShort')} {lastActiveLabel(m.active_day, t)}</span>
                   </span>
                   <span className="shrink-0 text-right">
@@ -1635,8 +1647,8 @@ function ProfGroups({ classCode, t }) {
       {groups.map((g) => (
         <div key={g.id} className="card p-3.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="class-group-title inline-flex items-center gap-2 font-display font-semibold texte-matiere" style={{ '--mc': g.color || undefined }}><span className="text-lg">{g.emoji}</span>{g.name}</span>
-            <button onClick={async () => { if (confirm(t('deleteGroupConfirm'))) { try { await deleteGroup(g.id) } catch { alert(t('actionFailed')); return } load() } }} className="text-xs font-semibold text-rose-600 hover:underline">{t('delete')}</button>
+            <span className="class-group-title inline-flex items-center gap-2 font-display font-semibold texte-groupe" style={{ '--mc': g.color || undefined }}><span className="text-lg">{g.emoji}</span>{g.name}</span>
+            <button onClick={async () => { if (confirm(t('deleteGroupConfirm'))) { try { await deleteGroup(g.id) } catch { alert(t('actionFailed')); return } load() } }} className="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('delete')}</button>
           </div>
           <p className="mt-1 text-xs text-slate-400">{students.filter((m) => m.group_id === g.id).length} {t('membersCount')}</p>
         </div>
@@ -1657,7 +1669,7 @@ function ProfGroups({ classCode, t }) {
                   {groups.map((g) => <option key={g.id} value={g.id}>{g.emoji} {g.name}</option>)}
                 </select>
                 <button onClick={async () => { if (confirm(`${t('excludeConfirm')} ${m.name || ''}`.trim() + ' ?')) { try { await banStudent({ classCode, deviceId: m.device_id }) } catch { alert(t('classActionFailed')); return } load() } }}
-                  className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40" aria-label={t('exclude')+' '+(m.name || t('roleStudent'))} title={t('exclude')}>🚫</button>
+                  className="shrink-0 rounded-lg px-2 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40" aria-label={t('exclude')+' '+(m.name || t('roleStudent'))} title={t('exclude')}>🚫</button>
               </div>
             ))}
           </div>

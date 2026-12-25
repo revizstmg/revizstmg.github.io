@@ -9,6 +9,7 @@ import { trackLabel, trackIcon, subjectsForTrack } from '../data/tracks.js'
 import { badgeById } from '../badges.js'
 import { Ring, ProgressBar, Icon } from '../components/ui.jsx'
 import { usePublicText, useT } from '../i18n.js'
+import { TextePublic } from '../localisation/PublicText.jsx'
 import { supprimerCompte, isSignedIn, getSession } from '../auth.js'
 import { resilierAvantSuppression, lireEtatPaiement } from '../data/abonnement.js'
 import { pushPossible, activerRappelsPush, desactiverRappelsPush } from '../push.js'
@@ -227,7 +228,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
           <div className="flex flex-wrap gap-2">
             {earnedBadges.slice(0, 12).map((b) => (
               <span key={b.id} title={b.name} className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-sm font-semibold dark:bg-slate-800">
-                <span className="text-lg" aria-hidden>{b.icon}</span>{b.name}
+                <span className="text-lg" aria-hidden>{b.icon}</span><TextePublic text={b.name} />
               </span>
             ))}
           </div>
