@@ -1,0 +1,1 @@
+function n(){var i;if((i=globalThis.crypto)!=null&&i.randomUUID)return globalThis.crypto.randomUUID();const o=globalThis.crypto.getRandomValues(new Uint8Array(16));o[6]=o[6]&15|64,o[8]=o[8]&63|128;const t=[...o].map(r=>r.toString(16).padStart(2,"0")).join("");return`${t.slice(0,8)}-${t.slice(8,12)}-${t.slice(12,16)}-${t.slice(16,20)}-${t.slice(20)}`}export{n as u};

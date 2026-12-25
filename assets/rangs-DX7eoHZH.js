@@ -1,0 +1,1 @@
+function a(n){let t=0;return n.map((e,m)=>((m===0||e!==n[m-1])&&(t=m+1),t))}const s=(n,t=1)=>(Number(t)>0?["🥇","🥈","🥉"][n-1]:void 0)??`${n}`;function r(n){const t=String((n==null?void 0:n.firstName)||"").trim(),e=String((n==null?void 0:n.lastName)||"").trim();return[t,t&&e?`${[...e][0].toUpperCase()}.`:e].filter(Boolean).join(" ")}export{s as m,r as n,a as r};
