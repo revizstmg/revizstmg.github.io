@@ -222,7 +222,7 @@ export default {
   classDashboard: 'Dashboard', lacunaHint: 'Average level per subject (red = needs work).',
   classAvg: 'Class average', activeThisWeek: 'active this week', atRisk: 'At risk', atRiskOnly: 'At-risk only', noAtRisk: 'No one at risk 🎉',
   perStudent: 'Per-student tracking', sortBy: 'Sort', sortActivity: 'Activity', sortAverage: 'Average', sortWeek: 'Lessons/wk',
-  inactiveTag: 'Inactive', strugglingTag: 'Struggling', okTag: 'Active',
+  inactiveTag: 'Inactive', strugglingTag: 'Early progress', notStartedTag: 'Not started', okTag: 'Active',
   lastActiveShort: 'seen', neverActive: 'never', todayWord: 'today', yesterdayWord: 'yesterday', agoWord: 'about',
   exportCsv: 'Export CSV', printPdf: 'Print / PDF', lacunaTitle: 'Gaps map',
   nameCol: 'Name', streakCol: 'Streak', weekCol: 'Lessons (wk)', lastActiveCol: 'Last active', avgCol: 'Average',

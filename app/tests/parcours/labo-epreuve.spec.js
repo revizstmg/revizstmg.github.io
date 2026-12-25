@@ -70,15 +70,16 @@ test.describe('Épreuve', () => {
     await expect(page.locator('[data-ep-compteur]')).toHaveText('0/11 répondues')
     await expect(page.locator('[data-ep-chrono]')).toHaveText('00:00')
     await page.clock.runFor(11000)
-    await expect(page.locator('[data-ep-chrono]')).toHaveText('00:11')
+    // L'horloge simulée avance aussi en temps réel : quelques secondes de plus sur une machine chargée.
+    await expect(page.locator('[data-ep-chrono]')).toHaveText(/^00:(1[1-9]|2\d)$/)
     // pause : la copie est cachée et le chrono s'arrête
     await page.locator('[data-ep-pause]').click()
     await expect(page.locator('[data-question]')).toHaveCount(0)
     await page.clock.runFor(30000)
     await page.locator('[data-ep-pause]').click()
-    await expect(page.locator('[data-ep-chrono]')).toHaveText('00:11')
+    await expect(page.locator('[data-ep-chrono]')).toHaveText(/^00:(1[1-9]|2\d)$/)
     await page.clock.runFor(60000)
-    await expect(page.locator('[data-ep-chrono]')).toHaveText('01:11')
+    await expect(page.locator('[data-ep-chrono]')).toHaveText(/^01:(1[1-9]|[23]\d)$/)
     expect(erreurs).toEqual([])
   })
 

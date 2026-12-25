@@ -27,7 +27,7 @@ test('suivi parent volontaire, export et suppression complète', async ({ page }
   await page.goto('./#/moi?section=reglages')
   await page.waitForTimeout(4000)
   expect(appels, 'rien n’est publié sans accord').not.toContain('POST child_stats')
-  expect(appels, 'ce qui avait été publié est effacé').toContain('DELETE child_stats')
+  expect(appels, 'sans refus de l’élève, le suivi déjà publié depuis un autre appareil reste').not.toContain('DELETE child_stats')
 
   const partage = page.getByRole('switch', { name: /Partager ma progression/ })
   await expect(partage).toHaveAttribute('aria-checked', 'false')

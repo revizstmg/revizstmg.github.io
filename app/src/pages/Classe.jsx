@@ -9,7 +9,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { useT } from '../i18n.js'
-import { subjectsForTrack, subjectsForProf } from '../data/tracks.js'
+import { subjectsForTrack } from '../data/tracks.js'
+import { matieresClasse, moyenneEleve, moyenneMatiere, moyenne, aRelancer } from '../data/suiviClasse.js'
 import Qcm from '../games/Qcm.jsx'
 import { dayKey } from '../data/srs.js'
 import LiveSection from '../components/LiveMode.jsx'
@@ -721,20 +722,24 @@ function QuizTake({ quiz, name, t, onDone, onBack }) {
   const [transmission,setTransmission]=useState(null)
   useEffect(()=>{
     const update=()=>setTransmission(current=>current?.status==='pending' && !pendingQuizResults(state.account?.id).some(entry=>entry.quizId===quiz.id)?{...current,status:'sent'}:current)
-    window.addEventListener('stmg-quiz-outbox',update)
-    return()=>window.removeEventListener('stmg-quiz-outbox',update)
+    const refuse=e=>setTransmission(current=>current && e.detail?.quizId===quiz.id?{...current,status:'refused'}:current)
+    window.addEventListener('stmg-quiz-outbox',update);window.addEventListener('stmg-quiz-refuse',refuse)
+    return()=>{window.removeEventListener('stmg-quiz-outbox',update);window.removeEventListener('stmg-quiz-refuse',refuse)}
   },[state.account?.id,quiz.id])
   const handleDone = async ({ correct, total }) => {
     const result={quizId:quiz.id,name,score:correct,total}
     try {queueQuizResult(state.account?.id,result)} catch {setTransmission({result,status:'storage-error'});return}
     setTransmission({result,status:'sending'})
-    try {await flushQuizResults(state.account?.id);setTransmission({result,status:'sent'})} catch {setTransmission({result,status:'pending'})}
+    // Un autre résultat peut avoir échoué : seul compte le sort de celui-ci, resté ou non dans la file.
+    await flushQuizResults(state.account?.id).catch(()=>{})
+    const attend=pendingQuizResults(state.account?.id).some(entry=>entry.quizId===quiz.id)
+    setTransmission(current=>current?.status==='refused'?current:{result,status:attend?'pending':'sent'})
   }
   return (
     <div className="space-y-3">
       <button onClick={onBack} className="lien-retour">← {t('backToQuizzes')}</button>
       <h2 className="font-display text-xl font-semibold">{quiz.title || t('quizUntitled')}</h2>
-      {transmission ? <section className="card space-y-3 p-5" aria-live="polite"><h3 className="font-display text-xl">QCM terminé</h3><p>{transmission.result.score} / {transmission.result.total}</p><p>{transmission.status==='sent' ? 'Ton résultat a été transmis au professeur.' : transmission.status==='sending' ? 'Transmission en cours…' : transmission.status==='pending' ? 'Résultat conservé sur cet appareil. Il sera renvoyé au retour du réseau.' : 'Le stockage est indisponible. Garde cette page ouverte et réessaie pour ne pas perdre ton résultat.'}</p><button className="btn-gold" disabled={transmission.status==='sending'} onClick={transmission.status==='sent'?onDone:()=>handleDone({correct:transmission.result.score,total:transmission.result.total})}>{transmission.status==='sent'?'Voir les résultats':'Réessayer l’envoi'}</button></section> : <Qcm game={game} mode="training" color="var(--c-accent)" onDone={handleDone} />}
+      {transmission ? <section className="card space-y-3 p-5" aria-live="polite"><h3 className="font-display text-xl">QCM terminé</h3><p>{transmission.result.score} / {transmission.result.total}</p><p>{transmission.status==='sent' ? 'Ton résultat a été transmis au professeur.' : transmission.status==='sending' ? 'Transmission en cours…' : transmission.status==='refused' ? 'Ton résultat n’a pas été accepté : le QCM a été supprimé ou tu ne fais plus partie de cette classe.' : transmission.status==='pending' ? 'Résultat conservé sur cet appareil. Il sera renvoyé au retour du réseau.' : 'Le stockage est indisponible. Garde cette page ouverte et réessaie pour ne pas perdre ton résultat.'}</p><button className="btn-gold" disabled={transmission.status==='sending'} onClick={transmission.status==='refused'?onBack:transmission.status==='sent'?onDone:()=>handleDone({correct:transmission.result.score,total:transmission.result.total})}>{transmission.status==='refused'?t('backToQuizzes'):transmission.status==='sent'?'Voir les résultats':'Réessayer l’envoi'}</button></section> : <Qcm game={game} mode="training" color="var(--c-accent)" onDone={handleDone} />}
     </div>
   )
 }
@@ -1089,7 +1094,7 @@ function WallTab({ classCode, role, name, track, t }) {
             <div className="mt-2 flex flex-wrap items-center gap-1.5">
               {REACTIONS.map((e) => (
                 <button key={e} onClick={() => react(it.id, e)} className="rounded-full px-2 py-1 text-sm ring-1 ring-slate-200 transition hover:bg-slate-100 dark:ring-slate-700 dark:hover:bg-slate-800">
-                  {e}{it.reactions?.[e] ? <span className="ml-0.5 text-xs font-semibold">{it.reactions[e]}</span> : ''}
+                  {e}{Number(it.reactions?.[e]) > 0 ? <span className="ml-0.5 text-xs font-semibold">{Math.round(Number(it.reactions[e]))}</span> : ''}
                 </button>
               ))}
               {role === 'prof' && <AnswerButton it={it} name={name} t={t} onDone={load} />}
@@ -1216,24 +1221,24 @@ function ProfDashboard({ classCode, track, t }) {
   useEffect(() => { load() }, [load])
 
   const students = (members || []).filter((m) => m.role !== 'prof')
-  // Matières de la classe : toutes celles du niveau (spécialités comprises), réduites à celles que des élèves ont réellement
-  // travaillées : une matière sans aucune activité ne fait ni baisser la moyenne ni passer pour un « point faible ».
-  const toutesMatieres = (track ? subjectsForProf(track) : []).filter((s) => s && !s.comingSoon && s.chapters?.length)
-  const matieresTravaillees = toutesMatieres.filter((s) => students.some((m) => Number(m.subjects?.[s.id] || 0) > 0))
-  const trackSubjects = matieresTravaillees.length ? matieresTravaillees : toutesMatieres
-  const subjAvg = (sid) => students.length ? Math.round(students.reduce((a, m) => a + Number(m.subjects?.[sid] || 0), 0) / students.length) : 0
-  const memberAvg = (m) => trackSubjects.length ? Math.round(trackSubjects.reduce((a, s) => a + Number(m.subjects?.[s.id] || 0), 0) / trackSubjects.length) : 0
-  const isAtRisk = (m) => daysSinceDay(m.active_day) >= 7 || memberAvg(m) < 25
-  const statusTag = (m) => daysSinceDay(m.active_day) >= 7 ? { label: t('inactiveTag'), color: '#9f362e' } : (memberAvg(m) < 30 ? { label: t('strugglingTag'), color: '#8f501b' } : { label: t('okTag'), color: '#217451' })
+  const trackSubjects = matieresClasse(students, track)
+  const subjAvg = (sid) => moyenneMatiere(students, sid)
+  const memberAvg = (m) => moyenneEleve(m, trackSubjects) ?? 0
+  const isAtRisk = (m) => aRelancer(m)
+  const statusTag = (m) => isAtRisk(m) ? { label: t('inactiveTag'), color: '#9f362e' }
+    : moyenneEleve(m, trackSubjects) == null ? { label: t('notStartedTag'), color: '#56606e' }
+      : memberAvg(m) < 25 ? { label: t('strugglingTag'), color: '#8f501b' } : { label: t('okTag'), color: '#217451' }
 
-  const lacunes = students.length ? trackSubjects.map((s) => ({ s, v: subjAvg(s.id) })).sort((a, b) => a.v - b.v) : []
-  const classAvg = students.length ? Math.round(students.reduce((a, m) => a + memberAvg(m), 0) / students.length) : 0
-  const activeWk = students.filter((m) => daysSinceDay(m.active_day) < 7).length
+  // Les élèves qui n'ont encore rien commencé ne comptent pas dans les moyennes de la classe.
+  const commences = students.filter((m) => moyenneEleve(m, trackSubjects) != null)
+  const lacunes = commences.length ? trackSubjects.map((s) => ({ s, v: subjAvg(s.id) })).sort((a, b) => a.v - b.v) : []
+  const classAvg = moyenne(commences.map(memberAvg)) ?? 0
+  const activeWk = students.filter((m) => !isAtRisk(m)).length
   const atRiskCount = students.filter(isAtRisk).length
 
   // Statistiques avancées : médiane (plus robuste que la moyenne), participation,
   // répartition des niveaux, meilleurs élèves, recommandations d'action.
-  const sortedAvg = students.map(memberAvg).sort((a, b) => a - b)
+  const sortedAvg = commences.map(memberAvg).sort((a, b) => a - b)
   const median = sortedAvg.length ? (sortedAvg.length % 2 ? sortedAvg[(sortedAvg.length - 1) / 2] : Math.round((sortedAvg[sortedAvg.length / 2 - 1] + sortedAvg[sortedAvg.length / 2]) / 2)) : 0
   const participation = students.length ? Math.round((activeWk / students.length) * 100) : 0
   const BANDS = [
@@ -1242,9 +1247,9 @@ function ProfDashboard({ classCode, track, t }) {
     { label: '50–75', min: 50, max: 75, c: '#c8a24e' },
     { label: '75–100', min: 75, max: 101, c: '#16a085' },
   ]
-  const dist = BANDS.map((b) => ({ ...b, n: students.filter((m) => { const a = memberAvg(m); return a >= b.min && a < b.max }).length }))
+  const dist = BANDS.map((b) => ({ ...b, n: commences.filter((m) => { const a = memberAvg(m); return a >= b.min && a < b.max }).length }))
   const distMax = Math.max(1, ...dist.map((d) => d.n))
-  const top3 = [...students].sort((a, b) => memberAvg(b) - memberAvg(a) || b.xp - a.xp).slice(0, 3)
+  const top3 = [...commences].sort((a, b) => memberAvg(b) - memberAvg(a) || b.xp - a.xp).slice(0, 3)
   const insights = []
   if (atRiskCount > 0) insights.push({ icon: '⚠️', text: t('insightRelaunch').replace('{n}', atRiskCount) })
   if (lacunes[0] && lacunes[0].v < 60) insights.push({ icon: '🎯', text: t('insightWeakSubject').replace('{subject}', lacunes[0].s.name).replace('{pct}', lacunes[0].v) })
@@ -1323,12 +1328,11 @@ function ProfDashboard({ classCode, track, t }) {
           <p className="mb-2 text-xs text-slate-400">{t('dropoutHint')}</p>
           <div className="space-y-1.5">
             {students.filter(isAtRisk).slice(0, 8).map((m) => {
-              const reason = daysSinceDay(m.active_day) > 7 ? t('inactiveTag') : (memberAvg(m) < 25 ? t('strugglingTag') : t('noWorkWeek'))
               return (
                 <div key={m.device_id} className="flex items-center gap-2 text-sm">
                   <span className="monogram grid h-7 w-7 shrink-0 place-items-center overflow-hidden text-[0.7rem]">{m.photo ? <img src={m.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(m.name)}</span>
                   <span className="min-w-0 flex-1 truncate font-semibold">{m.name || t('roleStudent')}</span>
-                  <span className="shrink-0 text-right text-xs text-rose-700 dark:text-rose-400">{reason}<br /><span className="text-slate-400">{lastActiveLabel(m.active_day, t)}</span></span>
+                  <span className="shrink-0 text-right text-xs text-rose-700 dark:text-rose-400">{t('inactiveTag')}<br /><span className="text-slate-400">{lastActiveLabel(m.active_day, t)}</span></span>
                 </div>
               )
             })}
@@ -1501,11 +1505,11 @@ function ProfGroups({ classCode, t }) {
           <p className="mt-1 text-xs text-slate-400">{t('manageStudentsHint')}</p>
           <div className="mt-2 space-y-2">
             {students.map((m) => (
-              <div key={m.device_id} className="flex items-center gap-2">
+              <div key={m.device_id} className="flex flex-wrap items-center gap-2">
                 <span className="monogram grid h-8 w-8 shrink-0 place-items-center overflow-hidden text-xs">{m.photo ? <img src={m.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(m.name)}</span>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold">{m.name || t('roleStudent')}</span>
+                <span className="min-w-0 flex-1 basis-[calc(100%-3rem)] break-words text-sm font-semibold sm:basis-0" dir="auto">{m.name || t('roleStudent')}</span>
                 <select aria-label={t('profGroups')+' · '+(m.name || t('roleStudent'))} value={m.group_id || ''} onChange={async (e) => { try { await setMemberGroup({ classCode, deviceId: m.device_id, groupId: e.target.value || null }) } catch { alert(t('rankOffline')); return } load() }}
-                  className="shrink-0 rounded-lg border border-slate-200 bg-transparent px-2 py-1.5 text-sm dark:border-slate-700">
+                  className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-transparent px-2 py-1.5 text-sm sm:max-w-[14rem] sm:flex-none dark:border-slate-700">
                   <option value="">— {t('noGroup')} —</option>
                   {groups.map((g) => <option key={g.id} value={g.id}>{g.emoji} {g.name}</option>)}
                 </select>

@@ -25,13 +25,22 @@ test('les résultats ne passent jamais sous une autre session, même après déc
  await expect(flushQuizResults('eleve',send)).rejects.toThrow(/session/)
  expect(send).not.toHaveBeenCalled();expect(pendingQuizResults('eleve')).toHaveLength(1)
 })
-test('une tentative plus récente survit à la réponse de la précédente',async()=>{
+test('une tentative ajoutée pendant l’envoi part à son tour, une seule fois',async()=>{
  queueQuizResult('eleve',result)
- let finish;const send=vi.fn(()=>new Promise(resolve=>finish=resolve))
+ let finish;const send=vi.fn().mockImplementationOnce(()=>new Promise(resolve=>finish=resolve)).mockResolvedValue(undefined)
  const pending=flushQuizResults('eleve',send)
  expect(flushQuizResults('eleve',send)).toBe(pending)
  queueQuizResult('eleve',{...result,score:3});finish();await pending
- expect(pendingQuizResults('eleve')[0].score).toBe(3)
+ expect(send.mock.calls.map(([e])=>e.score)).toEqual([2,3])
+ expect(pendingQuizResults('eleve')).toEqual([])
+})
+test('un résultat refusé quitte la file et ne bloque pas les suivants ; un échec passager y reste',async()=>{
+ for(const quizId of ['supprime','panne','limite','bon'])queueQuizResult('eleve',{...result,quizId})
+ const statut={supprime:409,panne:503,limite:400}
+ const send=vi.fn(async e=>{if(statut[e.quizId])throw Object.assign(new Error('x'),{status:statut[e.quizId]})})
+ await expect(flushQuizResults('eleve',send)).rejects.toMatchObject({refuses:[{quizId:'supprime'}]})
+ expect(send).toHaveBeenCalledTimes(4)
+ expect(pendingQuizResults('eleve').map(e=>e.quizId)).toEqual(['panne','limite'])
 })
 test('un changement de compte pendant la réponse ne détruit pas le résultat',async()=>{
  queueQuizResult('eleve',result)

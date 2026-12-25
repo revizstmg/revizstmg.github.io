@@ -9,6 +9,7 @@ test('un mini-défi QCM donne un retour immédiat et un seul essai', async ({ pa
   const defi = page.locator('[data-defi]:visible').first()
   for (let i = 0; i < 8 && !(await defi.count()); i++) {
     const suivant = page.getByRole('button', { name: /Suivant/ }).first()
+    await suivant.waitFor({ timeout: 5000 }).catch(() => {})
     if (!(await suivant.isVisible().catch(() => false))) break
     await suivant.click()
   }

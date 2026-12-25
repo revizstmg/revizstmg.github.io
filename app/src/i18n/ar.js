@@ -223,7 +223,7 @@ export default {
   classDashboard: 'لوحة التحكم', lacunaHint: 'المستوى المتوسط لكل مادة (أحمر = يحتاج مراجعة).',
   classAvg: 'معدل القسم', activeThisWeek: 'نشطون هذا الأسبوع', atRisk: 'المتعثرون', atRiskOnly: 'المتعثرون فقط', noAtRisk: 'لا متعثرين 🎉',
   perStudent: 'المتابعة لكل تلميذ', sortBy: 'ترتيب', sortActivity: 'النشاط', sortAverage: 'المعدل', sortWeek: 'دروس/أسبوع',
-  inactiveTag: 'غير نشط', strugglingTag: 'يواجه صعوبة', okTag: 'نشط',
+  inactiveTag: 'غير نشط', "strugglingTag": "تقدّم محدود", "notStartedTag": "لم يبدأ", okTag: 'نشط',
   lastActiveShort: 'شوهد', neverActive: 'أبدًا', todayWord: 'اليوم', yesterdayWord: 'أمس', agoWord: 'منذ',
   exportCsv: 'تصدير CSV', printPdf: 'طباعة / PDF', lacunaTitle: 'خريطة الثغرات',
   nameCol: 'الاسم', streakCol: 'السلسلة', weekCol: 'دروس (أسبوع)', lastActiveCol: 'آخر نشاط', avgCol: 'المعدل',

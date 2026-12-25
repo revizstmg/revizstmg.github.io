@@ -189,7 +189,7 @@ export default {
   classDashboard: 'Tableau de bord', lacunaHint: 'Niveau moyen par matière (rouge = à retravailler).',
   classAvg: 'Moyenne classe', activeThisWeek: 'actifs cette semaine', atRisk: 'Décrocheurs', atRiskOnly: 'Décrocheurs uniquement', noAtRisk: 'Aucun décrocheur 🎉',
   perStudent: 'Suivi par élève', sortBy: 'Trier', sortActivity: 'Activité', sortAverage: 'Moyenne', sortWeek: 'Cours/sem.',
-  inactiveTag: 'Inactif', strugglingTag: 'En difficulté', okTag: 'Actif',
+  inactiveTag: 'Inactif', strugglingTag: 'Peu avancé', notStartedTag: 'Pas commencé', okTag: 'Actif',
   lastActiveShort: 'vu', neverActive: 'jamais', todayWord: 'aujourd’hui', yesterdayWord: 'hier', agoWord: 'il y a',
   exportCsv: 'Exporter CSV', printPdf: 'Imprimer / PDF', lacunaTitle: 'Carte des lacunes',
   nameCol: 'Nom', streakCol: 'Série', weekCol: 'Cours (sem.)', lastActiveCol: 'Dernière activité', avgCol: 'Moyenne',

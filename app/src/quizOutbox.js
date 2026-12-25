@@ -13,19 +13,31 @@ export function queueQuizResult(owner, result) {
   const entries=pendingQuizResults(owner).filter(e=>e.quizId!==result.quizId)
   localStorage.setItem(key(owner),JSON.stringify([...entries,entry]));notify();return entry
 }
+// Refus définitif du serveur (QCM supprimé, élève sorti de la classe) : renvoyer ne changera rien.
+const REFUS = new Set([403, 404, 409, 422])
+// Vide la file, entrées ajoutées pendant l'envoi comprises. Un résultat refusé quitte la file sans bloquer les
+// suivants ; un échec passager y reste. Renvoie les résultats refusés.
 export function flushQuizResults(owner, send = submitQuizResult) {
-  if (!owner) return Promise.resolve()
+  if (!owner) return Promise.resolve([])
   if (flights.has(owner)) return flights.get(owner)
   const flight=(async()=>{
-    for(const entry of pendingQuizResults(owner)) {
-      const current=getSession()?.user?.id
-      if (current!==owner) throw new Error('La session a changé.')
-      await send(entry)
-      const after=getSession()?.user?.id
-      if (current!==after) throw new Error('La session a changé.')
-      const remaining=pendingQuizResults(owner).filter(e=>e.id!==entry.id)
-      localStorage.setItem(key(owner),JSON.stringify(remaining));notify()
+    const essayes=new Set(),refuses=[];let echec=null
+    const retirer=id=>{localStorage.setItem(key(owner),JSON.stringify(pendingQuizResults(owner).filter(e=>e.id!==id)));notify()}
+    for(;;) {
+      const entry=pendingQuizResults(owner).find(e=>!essayes.has(e.id))
+      if(!entry) break
+      essayes.add(entry.id)
+      if (getSession()?.user?.id!==owner) throw new Error('La session a changé.')
+      try { await send(entry) } catch(error) {
+        if (getSession()?.user?.id!==owner) throw new Error('La session a changé.')
+        if (REFUS.has(error?.status)) { refuses.push(entry); if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('stmg-quiz-refuse', { detail: entry })); retirer(entry.id) } else echec=error
+        continue
+      }
+      if (getSession()?.user?.id!==owner) throw new Error('La session a changé.')
+      retirer(entry.id)
     }
+    if(echec) throw Object.assign(echec,{refuses})
+    return refuses
   })().finally(()=>flights.delete(owner))
   flights.set(owner,flight);return flight
 }

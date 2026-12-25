@@ -222,7 +222,7 @@ export default {
   classDashboard: 'Cruscotto', lacunaHint: 'Livello medio per materia (rosso = da rivedere).',
   classAvg: 'Media classe', activeThisWeek: 'attivi questa settimana', atRisk: 'A rischio', atRiskOnly: 'Solo a rischio', noAtRisk: 'Nessuno a rischio 🎉',
   perStudent: 'Monitoraggio per studente', sortBy: 'Ordina', sortActivity: 'Attività', sortAverage: 'Media', sortWeek: 'Lezioni/sett.',
-  inactiveTag: 'Inattivo', strugglingTag: 'In difficoltà', okTag: 'Attivo',
+  inactiveTag: 'Inattivo', strugglingTag: 'Poco avanzato', notStartedTag: 'Non iniziato', okTag: 'Attivo',
   lastActiveShort: 'visto', neverActive: 'mai', todayWord: 'oggi', yesterdayWord: 'ieri', agoWord: 'fa',
   exportCsv: 'Esporta CSV', printPdf: 'Stampa / PDF', lacunaTitle: 'Mappa delle lacune',
   nameCol: 'Nome', streakCol: 'Serie', weekCol: 'Lezioni (sett.)', lastActiveCol: 'Ultima attività', avgCol: 'Media',
