@@ -125,6 +125,8 @@ const emptyState = () => ({
   shopRewards: {}, // récompenses uniques ; offres futures réservées, jamais activées ici
   coins: 0, // pièces 🪙 dépensables en boutique (gagnées avec l'XP)
   owned: [], // ids d'articles cosmétiques achetés (boutique)
+  achats: {}, // reçus d'achat par article (voir la fusion, progression.js)
+  amisBloques: [], // personnes bloquées : [{ id, nom }]
   freezes: 0, // gels de série disponibles (protègent la série un jour manqué)
   tabs: null, // onglets choisis pour la barre du bas (null = par défaut)
   history: {}, // { 'YYYY-MM-DD': xpCumulé } — courbe de progression (120 j max)
@@ -930,6 +932,9 @@ export function StoreProvider({ children }) {
   }), [evaluateBadges])
 
   // Résolution depuis le catalogue : prix et conditions ne viennent pas du bouton.
+  // Personne bloquée : ses demandes et ses défis ne s'affichent plus (Friends.jsx, PastilleAmis.jsx).
+  const bloquerAmi = useCallback((id, nom) => setState((p) => ({ ...p, amisBloques: [...(p.amisBloques || []).filter((x) => x.id !== id), { id, nom: String(nom || '').slice(0, 40) }].slice(-200) })), [])
+  const debloquerAmi = useCallback((id) => setState((p) => ({ ...p, amisBloques: (p.amisBloques || []).filter((x) => x.id !== id) })), [])
   const buy = useCallback((item) => setState((p) => purchaseItem(p, item?.id)), [])
   const equip = useCallback((item) => setState((p) => equipItem(p, item?.id)), [])
   const claimShopReward = useCallback((id) => setState((p) => collectReward(p, id)), [])
@@ -993,6 +998,8 @@ export function StoreProvider({ children }) {
     setParcours,
     recordExamSeen,
     toggleFavorite,
+    bloquerAmi,
+    debloquerAmi,
     setLastChapter,
     setTheme,
     setTrack,

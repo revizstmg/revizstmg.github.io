@@ -19,7 +19,7 @@ import {
   upsertMember, fetchMembers, fetchStudentClasses, leaveStudentClass,
   fetchGroups, createGroup, deleteGroup, setMemberGroup,
   fetchMeta, upsertMeta,
-  fetchWall, postWall, answerWall, resolveWall, deleteWall, reactWall,
+  fetchWall, fetchWallAvant, postWall, answerWall, resolveWall, deleteWall, reactWall,
   createQuiz, updateQuiz, fetchMyQuizResults, deleteTeacherClass, fetchQuizzes, approveQuiz, assignQuiz, deleteQuiz, submitQuizResult, fetchQuizResults, validQuestion,
   fetchDuels, createDuel, acceptDuel, deleteDuel, fetchLeague,
   createTeacherClass, fetchTeacherClasses, renameTeacherClass, fetchClassByCode, banStudent, isBanned, fetchBans, unbanStudent, lireCodeClasse,
@@ -1177,6 +1177,19 @@ function WallTab({ classCode, role, name, track, t }) {
     if (!discret) setStatus('loading')
     try { setItems(await fetchWall(classCode)); setStatus('ok') } catch { if (!discret) setStatus('error') }
   }, [classCode])
+  // Messages plus anciens que les 100 derniers, à la demande.
+  const [anciens, setAnciens] = useState([])
+  const [suite, setSuite] = useState('')
+  useEffect(() => { setAnciens([]); setSuite('') }, [classCode])
+  const dejaLus = new Set((items || []).map((i) => i.id))
+  const tous = items && [...items, ...anciens.filter((i) => !dejaLus.has(i.id)).map((i) => ({ ...i, ancien: true }))]
+  const voirAnciens = async () => {
+    setSuite('charge')
+    try {
+      const lus = await fetchWallAvant(classCode, tous[tous.length - 1].created_at)
+      setAnciens((l) => [...l, ...lus]); setSuite(lus.length < 100 ? 'fin' : '')
+    } catch { setSuite('erreur') }
+  }
   // Le mur se relit seul toutes les 45 s et au retour sur la page.
   useEffect(() => {
     load()
@@ -1206,7 +1219,7 @@ function WallTab({ classCode, role, name, track, t }) {
       setText(''); setChapter(''); await load(true)
     } catch (e) { setAlerte(messageErreur(e, t)) } finally { setBusy(false) }
   }
-  const react = async (id, e) => { setAlerteMsg(null); try { const r = await reactWall(id, e); setItems((its) => its.map((it) => it.id === id ? { ...it, reactions: r } : it)) } catch (err) { setAlerteMsg({ id, texte: messageErreur(err, t) }); load(true) } }
+  const react = async (id, e) => { setAlerteMsg(null); try { const r = await reactWall(id, e); const maj = (its) => its.map((it) => it.id === id ? { ...it, reactions: r } : it); setItems(maj); setAnciens(maj) } catch (err) { setAlerteMsg({ id, texte: messageErreur(err, t) }); load(true) } }
   const signaler = async (it) => {
     if (!confirm(t('reportPostConfirm'))) return
     try { await envoyerSignalement({ page: `/classe?mur=${it.id}`, exercice: `Mur ${classCode}`, categorie: 'autre', message: `Message signalé : ${it.text}` }); alert(t('reportPostDone')) } catch (err) { setAlerteMsg({ id: it.id, texte: messageErreur(err, t) }) }
@@ -1245,15 +1258,15 @@ function WallTab({ classCode, role, name, track, t }) {
       {status === 'loading' && !items && <Loading />}
       {status === 'error' && <ErrorBox t={t} onRetry={() => load()} />}
       {status !== 'error' && items && items.length === 0 && <Empty>{t('wallEmpty')}</Empty>}
-      {items && items.map((it) => {
+      {tous && tous.map((it) => {
         const canManage = role === 'prof' || it.device_id === myId
-        const author = it.is_anon ? t('anonymous') : (it.name || t('roleStudent'))
+        const author = it.is_anon ? t('anonymous') : (it.name || t(it.ancien && it.kind === 'announce' ? 'roleTeacher' : 'roleStudent'))
         const badge = it.kind === 'announce' ? `📣 ${t('kindAnnounce')}` : it.kind === 'sos' ? `🆘 ${t('kindSos')}` : `❓ ${t('kindQuestion')}`
         return (
           <div key={it.id} className={`card p-4 ${it.kind === 'announce' ? 'border-l-4' : ''}`} style={it.kind === 'announce' ? { borderColor: 'var(--c-accent)' } : undefined}>
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--c-accent-texte)' }}>{badge}</p>
-              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id) } catch { alert(t('actionFailed')); return } oublierMessage(`mur:${classCode}`); load() }} className="text-xs text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">✕</button>}
+              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id); setAnciens((l) => l.filter((x) => x.id !== it.id)) } catch { alert(t('actionFailed')); return } oublierMessage(`mur:${classCode}`); load() }} className="text-xs text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">✕</button>}
             </div>
             {it.kind === 'sos' && it.chapter_label && <p className="mt-1 text-sm font-semibold">📚 {it.chapter_label}</p>}
             <TexteLie texte={it.text} className="mt-1 text-sm" />
@@ -1269,14 +1282,16 @@ function WallTab({ classCode, role, name, track, t }) {
                   {e}{Number(it.reactions?.[e]) > 0 ? <span className="ml-0.5 text-xs font-semibold">{Math.round(Number(it.reactions[e]))}</span> : ''}
                 </button>
               ))}
-              {role === 'prof' && <AnswerButton it={it} name={name} t={t} onDone={() => load(true)} />}
+              {role === 'prof' && <AnswerButton it={it} name={name} t={t} onDone={(answer) => { setAnciens((l) => l.map((x) => (x.id === it.id ? { ...x, answer, answered_by: answer ? name : '' } : x))); load(true) }} />}
               {!canManage && <button onClick={() => signaler(it)} className="ml-auto text-xs font-semibold text-slate-500 hover:underline dark:text-slate-400">⚑ {t('reportPost')}</button>}
-              {canManage && !it.resolved && it.kind !== 'announce' && <button onClick={async () => { try { await resolveWall(it.id, true) } catch { alert(t('actionFailed')); return } load() }} className="ml-auto text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">✓ {t('markResolved')}</button>}
+              {canManage && !it.resolved && it.kind !== 'announce' && <button onClick={async () => { try { await resolveWall(it.id, true); setAnciens((l) => l.map((x) => (x.id === it.id ? { ...x, resolved: true } : x))) } catch { alert(t('actionFailed')); return } load() }} className="ml-auto text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">✓ {t('markResolved')}</button>}
             </div>
             {alerteMsg?.id === it.id && <p role="alert" className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400">{alerteMsg.texte}</p>}
           </div>
         )
       })}
+      {suite === 'erreur' && <p role="alert" className="text-center text-xs font-semibold text-rose-700 dark:text-rose-400">{t('actionFailed')}</p>}
+      {items && items.length >= 100 && suite !== 'fin' && <button type="button" onClick={voirAnciens} disabled={suite === 'charge'} className="btn-ghost w-full">{suite === 'charge' ? t('pleaseWait') : t('wallOlder')}</button>}
     </div>
   )
 }
@@ -1292,7 +1307,7 @@ function AnswerButton({ it, name, t, onDone }) {
     if (probleme === 'msgTooFast' || probleme === 'msgDuplicate') probleme = null
     if (probleme) { setAlerte(t(probleme)); return }
     try { await answerWall(it.id, val, name); noterMessage(espace, val) } catch { setAlerte(t('postFailed')); return }
-    setOpen(false); onDone()
+    setOpen(false); onDone(val)
   }
   if (!open) return <button onClick={() => setOpen(true)} className="text-xs font-semibold text-[var(--c-accent-texte)] hover:underline">💬 {t('reply')}</button>
   return (
@@ -1303,7 +1318,7 @@ function AnswerButton({ it, name, t, onDone }) {
       <div className="mt-1 flex gap-2">
         <button onClick={() => setOpen(false)} className="text-xs font-semibold text-slate-400">{t('cancel')}</button>
         <button onClick={envoyer} className="btn-primary !min-h-0 !py-1.5 text-xs">{t('sendReply')}</button>
-        {it.answer && <button onClick={async () => { try { await answerWall(it.id, '', '') } catch (e) { setAlerte(messageErreur(e, t)); return } setVal(''); setOpen(false); onDone() }} className="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('deleteAnswer')}</button>}
+        {it.answer && <button onClick={async () => { try { await answerWall(it.id, '', '') } catch (e) { setAlerte(messageErreur(e, t)); return } setVal(''); setOpen(false); onDone('') }} className="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('deleteAnswer')}</button>}
       </div>
     </div>
   )

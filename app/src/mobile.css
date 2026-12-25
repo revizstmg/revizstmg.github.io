@@ -135,3 +135,5 @@ html.cookies-visibles body { padding-bottom: 5.5rem; }
   .mobile-header-row > a:first-of-type { font-size: 1.25rem; white-space: nowrap; }
   .mobile-header-row { gap: 4px; }
 }
+@media (max-width: 480px) { html.a11y-big .mobile-header-row > a:first-of-type { font-size: 1.05rem; white-space: nowrap; } }
+@media (max-width: 340px) { html.a11y-big .mobile-header-row > a:first-of-type { font-size: .85rem; } html.a11y-big .mobile-header-row { padding-inline: 8px; gap: 2px; } }

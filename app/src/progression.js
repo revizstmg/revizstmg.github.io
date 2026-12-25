@@ -20,7 +20,7 @@ import { fusionLabo } from './labo/sync.js'
 // les règles d'avant : le plus grand, le plus récent ou l'union.
 
 // Champs de progression synchronisés sur le compte (multi-appareil).
-export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare', 'labo']
+export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare', 'labo', 'achats', 'amisBloques']
 // Carnet d'erreurs : au plus tant de questions ratées, les plus récentes d'abord.
 export const CARNET_MAX = 150
 
@@ -33,6 +33,7 @@ const COLLECTIONS = {
   fiches: { cle: (f) => f?.id, ancienne: (x, y) => ((y.createdAt || 0) > (x.createdAt || 0) ? y : x) },
   erreurs: { cle: (e) => e?.id, ancienne: (x, y) => ((y.le || '') > (x.le || '') ? y : x) },
   notes: { carte: true, ancienne: (x, y) => (String(y).length > String(x).length ? y : x) },
+  amisBloques: { cle: (x) => x?.id, ancienne: (x) => x },
   notesClasse: { cle: (n) => n?.id, ancienne: (x, y) => ((y.ajouteLe || 0) > (x.ajouteLe || 0) ? y : x) },
 }
 const CHAMPS = ['lastChapter', 'bacDate', 'studyLanguages', 'parentShare']
@@ -202,7 +203,7 @@ export function detacherEssai(s) {
 
 // Remise à zéro demandée par l'élève sur un appareil : la copie d'un autre appareil, plus ancienne, ne doit pas faire
 // revenir ce qui a été effacé. Les compteurs, eux, sont déjà gérés par leurs apports.
-const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, grandOral: grandOralVide(), etudeGestion: null, parcours: null, labo: null }
+const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], achats: {}, shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, grandOral: grandOralVide(), etudeGestion: null, parcours: null, labo: null }
 const apresRemiseAZero = (s, sien, autre) => (nombre(autre) > nombre(sien) ? { ...s, ...EFFACES } : s)
 
 // Fusion locale ↔ compte (même utilisateur) : `a` est la copie de l'appareil,
@@ -221,6 +222,16 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   // Deux bases différentes : deux appareils sont passés à ce format chacun de
   // leur côté. Le solde dépensable part du portefeuille le plus récent (sinon un
   // achat fait avant serait remboursé) ; XP et réponses, du plus grand.
+  // Même objet de la boutique acheté sur deux appareils en même temps : le second achat est rendu. L'apport porte un nom
+  // fixe et la fusion garde le plus grand, donc il n'est jamais rendu deux fois.
+  const achats = {}
+  for (const id of new Set([...Object.keys(a.achats || {}), ...Object.keys(b.achats || {})])) achats[id] = { ...a.achats?.[id], ...b.achats?.[id] }
+  const rendus = {}
+  for (const [id, recus] of Object.entries(achats)) {
+    const prix = Object.keys(recus).sort().map((r) => nombre(recus[r]))
+    if (prix.length > 1) rendus[`rendu~${id}`] = [prix.slice(1).reduce((t, p) => t + p, 0), 0]
+  }
+  out.achats = achats
   const baseRecente = ea.versionBase >= eb.versionBase ? ea : eb
   const meta = { v: 1, rev: ea.rev, vuServeur: ea.vuServeur, empreinte: ea.empreinte, base: {}, versionBase: ma && mb ? baseRecente.versionBase : out.shopWalletUpdatedAt, compteurs: {}, items: {}, champs: {} }
 
@@ -229,6 +240,7 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
     let par, base
     if (ma && mb) {
       par = fusionCompteurs(ea.compteurs[f], eb.compteurs[f])
+      if (f === 'coins') par = fusionCompteurs(par, rendus)
       base = f === 'coins' || f === 'freezes' ? nombre(baseRecente.base[f]) : Math.max(nombre(ea.base[f]), nombre(eb.base[f]))
     } else if (ma || mb) { par = (ma ? ea : eb).compteurs[f] || {}; base = ancienneRegle(f, a, b) - somme(par) }
     else { par = {}; base = ancienneRegle(f, a, b) }

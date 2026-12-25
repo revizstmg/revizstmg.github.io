@@ -143,6 +143,10 @@ export async function fetchWall(classCode) {
 }
 // `name` n'est pas relu : la base le masque pour les messages anonymes (migration revizstmg_mur_nom_masque).
 const COLONNES_MUR = 'id,class_code,kind,text,chapter_label,answer,answered_by,reactions,is_anon,resolved,created_at'
+// Au-delà des 100 derniers messages : lecture directe, où la base ne donne pas le nom de l'auteur.
+export async function fetchWallAvant(classCode, avant) {
+  return getJSON(rest(`class_wall?select=${COLONNES_MUR}&class_code=eq.${enc(normalizeCode(classCode))}&created_at=lt.${enc(avant)}&order=created_at.desc&limit=100`))
+}
 // `id` choisi par le navigateur : si la réponse se perd, un second essai ne publie pas le message deux fois.
 export async function postWall({ id, classCode, name, kind, text, chapterLabel, isAnon }) {
   let res

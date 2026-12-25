@@ -3,6 +3,8 @@ import { encodeDeck, decodeDeck } from '../src/deckShare.js'
 import { lireCodeClasse } from '../src/classroom.js'
 import { fusionSeries, mergeProgress, grandOralVide } from '../src/progression.js'
 import { restoreAccountState } from '../src/store.jsx'
+import { purchaseItem, SHOP_ITEMS } from '../src/data/shop.js'
+import { noter, chargeUtile } from '../src/progression.js'
 import { uuid } from '../src/uuid.js'
 import { problemeMessage, noterMessage, oublierMessage } from '../src/formulaires.js'
 
@@ -48,6 +50,26 @@ describe('corrections du second contrôle', () => {
     expect(retour.xp).toBe(777)
     expect(retour.account.id).toBe('a')
     vi.unstubAllGlobals()
+  })
+  it('un objet acheté sur deux appareils en même temps n’est payé qu’une fois', () => {
+    const objet = SHOP_ITEMS.find((i) => i.type !== 'consumable' && !i.rewardOnly && !(i.minXp > 5000) && i.price > 0)
+    const depart = { xp: 5000, coins: 5000, owned: [], chapters: {} }
+    const surAppareil = (id) => {
+      vi.stubGlobal('localStorage', { getItem: (k) => (k === 'stmg_appareil' ? id : null), setItem() {}, removeItem() {} })
+      const s = { ...depart, _sync: chargeUtile(depart)._sync }
+      const apres = noter(s, purchaseItem(s, objet.id))
+      vi.unstubAllGlobals()
+      return apres
+    }
+    const a = surAppareil('tel'), b = surAppareil('pc')
+    expect(a.coins).toBe(5000 - objet.price)
+    const f = mergeProgress(a, b)
+    expect(f.coins).toBe(5000 - objet.price)
+    expect(f.owned).toEqual([objet.id])
+    // Refusionner, dans un sens ou dans l'autre, ne rend rien de plus.
+    expect(mergeProgress(f, b).coins).toBe(5000 - objet.price)
+    expect(mergeProgress(a, f).coins).toBe(5000 - objet.price)
+    expect(mergeProgress(f, f).coins).toBe(5000 - objet.price)
   })
   it('un identifiant valide existe même sans crypto.randomUUID (Safari avant 15.4)', () => {
     expect(uuid()).toMatch(UUID)
