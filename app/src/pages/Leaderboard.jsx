@@ -5,13 +5,13 @@ import { useT } from '../i18n.js'
 import ClassCodeForm from '../components/ClassCodeForm.jsx'
 import { Icon } from '../components/ui.jsx'
 import { ensureMember } from '../classroom.js'
+import { rangs, medaille, nomPublic } from '../data/rangs.js'
 import { submitScore, fetchRanking, fetchLeague, deviceId, normalizeCode, LEADERBOARD_READY } from '../leaderboard.js'
 
 const initialsOf = (name) => {
   const p = String(name || '').trim().split(/\s+/)
   return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·'
 }
-const medal = (i) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`)
 
 export default function Leaderboard() {
   const { state, derived, setClassCode } = useStore()
@@ -25,6 +25,7 @@ export default function Leaderboard() {
   const myId = deviceId()
 
   const name = `${state.profile?.firstName || ''} ${state.profile?.lastName || ''}`.trim() || 'Élève'
+  const nomClassement = nomPublic(state.profile) || 'Élève'
   const photo = state.profile?.photo || ''
   const courses = derived.weeklyCourses
   const classCode = state.classCode
@@ -34,15 +35,15 @@ export default function Leaderboard() {
     if (!classCode) return
     setStatus('loading')
     try {
-      if (!estProf) await ensureMember({ classCode, name, photo })
-      await submitScore({ classCode, name, photo, courses })
+      // Le professeur regarde le classement sans y figurer.
+      if (!estProf) { await ensureMember({ classCode, name, photo }); await submitScore({ classCode, name: nomClassement, photo, courses }) }
       const data = await fetchRanking(classCode)
       setRows(data)
       setStatus('ok')
-    } catch {
-      setStatus('error')
+    } catch (e) {
+      setStatus(e?.status === 403 ? 'sorti' : 'error')
     }
-  }, [classCode, name, photo, courses, estProf])
+  }, [classCode, name, nomClassement, photo, courses, estProf])
 
   useEffect(() => { load() }, [load])
 
@@ -50,14 +51,14 @@ export default function Leaderboard() {
     setLstatus('loading')
     try {
       // On (re)pousse d'abord son score pour apparaître dans la ligue.
-      if (classCode) { try { if (!estProf) await ensureMember({ classCode, name, photo }); await submitScore({ classCode, name, photo, courses }) } catch { /* ignore */ } }
+      if (classCode && !estProf) { try { await ensureMember({ classCode, name, photo }); await submitScore({ classCode, name: nomClassement, photo, courses }) } catch { /* ignore */ } }
       const data = await fetchLeague()
       setLeague(data)
       setLstatus('ok')
     } catch {
       setLstatus('error')
     }
-  }, [classCode, name, photo, courses, estProf])
+  }, [classCode, name, nomClassement, photo, courses, estProf])
 
   useEffect(() => { if (view === 'league' && lstatus === 'idle') loadLeague() }, [view, lstatus, loadLeague])
 
@@ -109,6 +110,7 @@ export default function Leaderboard() {
         {league && league.length > 0 && (
           <div className="space-y-2">
             {league.map((c, i) => {
+              const rang = rangs(league.map((x) => x.total))[i]
               const mine = myCode && c.code === myCode
               return (
                 <div
@@ -116,7 +118,7 @@ export default function Leaderboard() {
                   className={`card flex items-center gap-3 p-3 ${mine ? 'ring-2' : ''}`}
                   style={mine ? { boxShadow: 'inset 0 0 0 2px var(--c-accent)' } : undefined}
                 >
-                  <span className="w-7 shrink-0 text-center font-display text-lg font-semibold" style={{ color: i < 3 ? undefined : 'var(--c-accent-texte)' }}>{medal(i)}</span>
+                  <span className="w-7 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && c.total > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, c.total)}</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">
                       {c.code}{mine && <span className="ml-1 text-xs font-normal text-slate-400">· {t('myClass')}</span>}
@@ -181,6 +183,12 @@ export default function Leaderboard() {
           <button onClick={load} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button>
         </div>
       )}
+      {status === 'sorti' && (
+        <div className="card p-6 text-center" role="alert">
+          <p className="text-sm text-slate-500 dark:text-slate-400">{t('notInClassAnymore')}</p>
+          <button onClick={() => navigate('/classe')} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('joinClass')}</button>
+        </div>
+      )}
       {rows && rows.length === 0 && (
         <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{t('noOneYet')}</div>
       )}
@@ -189,13 +197,14 @@ export default function Leaderboard() {
         <div className="space-y-2">
           {rows.map((r, i) => {
             const me = r.device_id === myId
+            const rang = rangs(rows.map((x) => x.courses))[i]
             return (
               <div
                 key={r.device_id + i}
                 className={`card flex items-center gap-3 p-3 ${me ? 'ring-2' : ''}`}
                 style={me ? { boxShadow: 'inset 0 0 0 2px var(--c-accent)' } : undefined}
               >
-                <span className="w-7 shrink-0 text-center font-display text-lg font-semibold" style={{ color: i < 3 ? undefined : 'var(--c-accent-texte)' }}>{medal(i)}</span>
+                <span className="w-7 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && r.courses > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, r.courses)}</span>
                 <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">
                   {r.photo ? <img src={r.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(r.name)}
                 </span>
@@ -209,6 +218,13 @@ export default function Leaderboard() {
               </div>
             )
           })}
+          {!estProf && rows.length >= 100 && !rows.some((r) => r.device_id === myId) && (
+            <div className="card flex items-center gap-3 p-3" style={{ boxShadow: 'inset 0 0 0 2px var(--c-accent)' }}>
+              <span className="w-7 shrink-0 text-center" style={{ color: 'var(--c-accent-texte)' }}>…</span>
+              <span className="min-w-0 flex-1 truncate font-semibold">{nomClassement} <span className="text-xs font-normal text-slate-400">· {t('youLabel')}</span></span>
+              <span className="shrink-0 font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{courses}</span>
+            </div>
+          )}
         </div>
       )}
 

@@ -17,6 +17,7 @@ import { badgeById } from '../badges.js'
 import { Confetti, Icon } from './ui.jsx'
 import Welcome from './Welcome.jsx'
 import { updateMemberships } from '../classroom.js'
+import { majFiche } from '../friends.js'
 import Dictionary from './Dictionary.jsx'
 // Le personnaliseur ne s'ouvre qu'à la demande : chargé à ce moment-là.
 const Customizer = lazy(() => import('./Customizer.jsx'))
@@ -615,17 +616,19 @@ function BottomNav() {
 // quelques secondes après un changement, vers toutes ses classes.
 function SuiviClasses() {
   const { state, derived } = useStore()
-  const compte = state.account?.role !== 'prof' && state.classCode ? state.account?.id : null
+  const compte = state.account?.role !== 'prof' ? state.account?.id : null
+  const enClasse = !!state.classCode
   const instantane = compte ? JSON.stringify([state.xp, state.streak?.count, derived.weeklyCourses, derived.bySubject]) : ''
   useEffect(() => {
     if (!compte) return undefined
     const envoi = setTimeout(() => {
       if (navigator.onLine === false) return
       const [xp, streak, coursesWeek, subjects] = JSON.parse(instantane)
-      updateMemberships({ accountId: compte, xp, streak, coursesWeek, subjects }).catch(() => { /* renvoyé au prochain changement */ })
+      if (enClasse) updateMemberships({ accountId: compte, xp, streak, coursesWeek, subjects }).catch(() => { /* renvoyé au prochain changement */ })
+      majFiche({ xp, streak, coursesWeek }).catch(() => { /* idem */ })
     }, 8000)
     return () => clearTimeout(envoi)
-  }, [compte, instantane])
+  }, [compte, enClasse, instantane])
   return null
 }
 

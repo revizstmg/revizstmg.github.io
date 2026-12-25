@@ -80,7 +80,7 @@ export default function Privacy() {
       </Section>
 
       <Section title="6. Visibilité au sein de ta classe">
-        <p><TexteRiche texte={"Si tu rejoins une classe, un défi entre amis, le classement ou l'espace parent, ton **prénom, ta photo et tes scores** sont partagés (classement, entraide, QCM). Ton **adresse e-mail n'est jamais montrée**. Tu peux quitter une classe à tout moment. Le suivi parent n'est actif que si tu l'actives dans « Mon espace » ; le désactiver efface ce qui avait été partagé."} /></p>
+        <p><TexteRiche texte={"Si tu rejoins une classe, un défi entre amis, le classement ou l'espace parent, ton **nom, ta photo et tes scores** sont partagés : nom complet dans ta classe, prénom et initiale du nom pour tes amis et le classement. Ton **adresse e-mail n'est jamais montrée**. Tu peux quitter une classe à tout moment. Le suivi parent n'est actif que si tu l'actives dans « Mon espace » ; le désactiver efface ce qui avait été partagé."} /></p>
         <p><TexteRiche texte={"Les espaces partagés sont protégés par les règles d’accès de la base. Selon l’espace, l’accès dépend de ton compte, de ton rôle, de ta classe ou du code que tu partages. Utilise un prénom ou un surnom ; la photo est facultative."} /></p>
       </Section>
 

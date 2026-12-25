@@ -11,7 +11,7 @@ async function social(page){
  if(p.endsWith('/rpc/revizstmg_trouver_ami'))return json([{device_id:OTHER,name:'Noé Synthétique'}]);
  if(p.endsWith('/friend_request')){
   if(m==='PATCH'){server.writes.push({m,body:req.postDataJSON()});if(server.fail)return json({message:'panne synthétique'},503);server.requests[0].status=req.postDataJSON().status;return json([]);}
-  if(m==='DELETE'){server.writes.push({m});server.requests=[];return json([]);}
+  if(m==='DELETE'){if(u.searchParams.get('status')==='eq.pending'&&server.requests.every(x=>x.status!=='pending'))return json([]);server.writes.push({m});server.requests=[];return json([]);}
   if(m==='POST'){server.writes.push({m,body:req.postDataJSON()});return json([]);}
   const status=u.searchParams.get('status')?.slice(3);return json(server.requests.filter(x=>!status||x.status===status).filter(x=>!u.searchParams.has('from_device')||x.from_device===ME));
  }

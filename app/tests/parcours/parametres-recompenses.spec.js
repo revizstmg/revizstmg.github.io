@@ -6,7 +6,7 @@ test('session absente : invitation à se reconnecter sans requête sociale anony
  const errors=await preparer(page);const social=[]
  page.on('request',r=>{if(/rest\/v1\/(class_|friend_|leaderboard|rpc\/revizstmg_ligue)/.test(r.url()))social.push(r.url())})
  await page.goto('./#/accueil');await attendreAccueil(page)
- await page.evaluate(()=>{localStorage.removeItem('stmg_session');window.dispatchEvent(new Event('stmg-session-change'))})
+ await page.evaluate(()=>{localStorage.removeItem('stmg_session');window.dispatchEvent(new Event('stmg-session-change'))});social.length=0
  for(const path of ['classe','amis','classement']){await page.goto('./#/'+path);await expect(page.getByRole('heading',{name:'Reconnecte-toi',exact:true})).toBeVisible()}
  expect(social).toEqual([]);await page.getByRole('button',{name:'Me reconnecter',exact:true}).click();await expect(page.getByRole('dialog').getByRole('button',{name:'Se connecter',exact:true})).toBeVisible();expect(errors).toEqual([])
 })

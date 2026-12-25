@@ -16,14 +16,15 @@ export function decodeDeck(code) {
   try {
     const s = String(code || '').trim()
     if (!s) return null
-    const b = s.startsWith(TAG) ? s.slice(TAG.length) : s
+    // Code collé avec du texte autour (« Voici mon paquet : RSTMG1:… ») : on ne garde que lui.
+    const b = s.match(/RSTMG1:\s*([A-Za-z0-9+/=]+)/)?.[1] ?? s
     const json = decodeURIComponent(escape(atob(b)))
     const p = JSON.parse(json)
     const cards = (p.c || [])
       .map((pair) => ({ front: String(pair?.[0] ?? ''), back: String(pair?.[1] ?? '') }))
       .filter((c) => c.front && c.back)
     if (!cards.length) return null
-    return { ...(['fr','en','de','es','it','ar'].includes(p.l)?{language:p.l}:{}), title: String(p.t || 'Flashcards').slice(0, 80), cards: cards.slice(0, 400) }
+    return { ...(['fr','en','de','es','it','ar'].includes(p.l)?{language:p.l}:{}), title: String(p.t || 'Flashcards').slice(0, 80), cards: cards.slice(0, 400), ...(cards.length > 400 ? { retirees: cards.length - 400 } : {}) }
   } catch {
     return null
   }

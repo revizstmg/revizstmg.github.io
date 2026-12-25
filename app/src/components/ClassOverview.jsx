@@ -18,6 +18,8 @@ export default function ClassOverview({classCode,accountId,role,m,t,onSelect,lan
  const teacher=role==='prof'
  const stats=[[students?.length,m.students],[students?.filter(member=>member.active_day===todayKey()).length,m.active],[quizzes?.length,m.quizzes],[unanswered?.length,m.questions]]
  const date=value=>{const d=value&&new Date(value);return d&&Number.isFinite(+d)?d.toLocaleDateString(lang || 'fr'):m.noDeadline}
+ // Les devoirs à rendre bientôt d'abord, puis les QCM les plus récents.
+ const urgent=quizzes&&[...quizzes].sort((a,b)=>{const e=q=>{const v=q.due_at?+new Date(q.due_at):NaN;return v>=Date.now()?v:Infinity};return (e(a)-e(b))||0})
  return <div className="class-overview">
   {Object.values(data).some(value=>value===null)&&<div className="class-alert" role="status"><p>{m.partial}</p><button className="btn-ghost" onClick={()=>setReload(n=>n+1)}>{t('retry')}</button></div>}
   <div className="class-stat-grid">{stats.map(([value,label])=><article className="class-stat card" key={label}><strong>{value??'—'}</strong><span>{label}</span></article>)}</div>
@@ -27,7 +29,7 @@ export default function ClassOverview({classCode,accountId,role,m,t,onSelect,lan
   </div></section>
   <div className="class-overview-columns">
    <section className="class-work card"><header><h3 className="font-display">{m.nextQuiz}</h3><span aria-hidden>01</span></header>
-    {quizzes===null || quizzes===undefined?<p>{m.partial}</p>:quizzes.length?<ul>{quizzes.slice(0,4).map(quiz=><li key={quiz.id}><strong>{quiz.title || t('quizUntitled')}</strong><span>{date(quiz.due_at)}</span></li>)}</ul>:<p className="class-empty-text">{m.noQuiz}</p>}
+    {quizzes===null || quizzes===undefined?<p>{m.partial}</p>:quizzes.length?<ul>{urgent.slice(0,4).map(quiz=><li key={quiz.id}><strong>{quiz.title || t('quizUntitled')}</strong><span>{date(quiz.due_at)}</span></li>)}</ul>:<p className="class-empty-text">{m.noQuiz}</p>}
     <button className="class-text-action" onClick={()=>onSelect('quiz')}>{m.openQuiz} →</button>
    </section>
    <section className="class-latest card"><header><h3 className="font-display">{m.latest}</h3><span aria-hidden>02</span></header>

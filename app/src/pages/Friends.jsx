@@ -9,7 +9,7 @@ import { deviceId } from '../leaderboard.js'
 import KahootQuiz from '../games/KahootQuiz.jsx'
 import {
   FRIENDS_READY, friendCode, normFriendCode, upsertMe,
-  sendRequest, incoming, outgoing, respond, fetchFriends, removeFriend,
+  sendRequest, cancelRequest, incoming, outgoing, respond, fetchFriends, removeFriend,
   createDuelInvite, getDuel, acceptDuelInvite, submitDuel, cancelDuel, declineDuel,
   incomingDuels, sentDuels, liveDuels, myTurnToPlay, duelHistory, duelOutcome,
 } from '../friends.js'
@@ -18,7 +18,8 @@ const initialsOf = (name) => {
   const p = String(name || '').trim().split(/\s+/)
   return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·'
 }
-const medal = (i) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`)
+import { rangs, medaille, nomPublic } from '../data/rangs.js'
+import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
 
 import {scoresEnAttente,garderScore} from '../data/duelScores.js'
 
@@ -42,7 +43,9 @@ function FriendsPage() {
   const { state, derived } = useStore()
   const t = useT()
 
-  const myName = `${state.profile?.firstName || ''} ${state.profile?.lastName || ''}`.trim() || 'Élève'
+  const myName = nomPublic(state.profile) || 'Élève'
+  // « reseau » : la phrase « tu peux réessayer » n'a de sens que pour une panne.
+  const echec = (e) => (e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? { kind: 'err', text: e.message } : { kind: 'err', reseau: true, text: t('friendsOffline') })
   const code = friendCode()
   const subjects = useMemo(() => subjectsForTrack(state.track).filter((s) => !s.comingSoon && (s.chapters || []).length), [state.track])
   const allThemes = useMemo(() => {
@@ -69,18 +72,28 @@ function FriendsPage() {
   const [flow, setFlow] = useState(null)
   const [sel, setSel] = useState(() => new Set())
 
-  const load = useCallback(async () => {
+  const [codeSur, setCodeSur] = useState(false) // le serveur a confirmé mon code
+  const load = useCallback(async (discret = false) => {
     if (!FRIENDS_READY) { setStatus('error'); return }
-    setStatus('loading')
+    if (!discret) setStatus('loading')
     try {
       await upsertMe({ name: myName, photo: state.profile?.photo || '', xp: state.xp, streak: state.streak?.count, coursesWeek: derived.weeklyCourses })
+      setCodeSur(true)
       const [f, i, o, di, ds, dl, h] = await Promise.all([fetchFriends(), incoming(), outgoing(), incomingDuels(), sentDuels(), liveDuels(), duelHistory()])
       setFriends(f.sort((a, b) => (b.xp || 0) - (a.xp || 0)))
       setReqs(i); setSent(o); setDuelInv(di); setDuelSentInv(ds); setDuelLive(dl); setHistory(h); setStatus('ok')
-    } catch { setStatus('error') }
+    } catch { if (!discret) setStatus('error') }
   }, [myName, state.profile?.photo, state.xp, state.streak?.count, derived.weeklyCourses])
 
   useEffect(() => { load() }, [load])
+  // Une demande ou un défi reçu apparaît sans recharger la page.
+  useEffect(() => {
+    if (flow) return undefined
+    const relire = () => { if (document.visibilityState !== 'hidden' && navigator.onLine !== false) load(true) }
+    const id = setInterval(relire, 30000)
+    document.addEventListener('visibilitychange', relire)
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', relire) }
+  }, [load, flow])
 
   // Polling pendant l'attente (acceptation ou score de l'adversaire).
   useEffect(() => {
@@ -116,13 +129,14 @@ function FriendsPage() {
     setBusy(true); setMsg(null)
     try {
       const r = await sendRequest(c, myName)
-      const M = { sent: { kind: 'ok', text: t('friendReqSent') }, self: { kind: 'err', text: t('friendSelf') }, notfound: { kind: 'err', text: t('friendNotFound') }, exists: { kind: 'ok', text: t('friendReqPending') }, accepted: { kind: 'ok', text: t('friendAlready') } }
-      setMsg(M[r] || null); if (r === 'sent') { setInput(''); load() }
-    } catch { setMsg({ kind: 'err', text: t('rankOffline') }) }
+      const M = { sent: { kind: 'ok', text: t('friendReqSent') }, self: { kind: 'err', text: t('friendSelf') }, notfound: { kind: 'err', text: t('friendNotFound') }, exists: { kind: 'ok', text: t('friendReqPending') }, accepted: { kind: 'ok', text: t('friendAlready') }, matched: { kind: 'ok', text: t('friendMatched') } }
+      setMsg(M[r] || null); if (r === 'sent' || r === 'matched') { setInput(''); load() }
+    } catch (e) { setMsg(echec(e)) }
     setBusy(false)
   }
-  const answer = async (id, ok) => { setBusy(true); try { await respond(id, ok); await load() } catch { setMsg({kind:'err',text:t('rankOffline')}) } setBusy(false) }
-  const drop = async (dev) => { if (!confirm(t('friendRemoveConfirm'))) return; setBusy(true); try { await removeFriend(dev); await load() } catch { setMsg({kind:'err',text:t('rankOffline')}) } setBusy(false) }
+  const annulerDemande = async (id) => { setBusy(true); try { await cancelRequest(id); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
+  const answer = async (id, ok, autre) => { setBusy(true); try { await respond(id, ok, autre); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
+  const drop = async (dev) => { if (!confirm(t('friendRemoveConfirm'))) return; setBusy(true); try { await removeFriend(dev); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
   const copy = async () => {
     clearTimeout(copyTimer.current); setCopied(false); setMsg(null)
     try {
@@ -146,9 +160,9 @@ function FriendsPage() {
     setBusy(true); setMsg(null)
     try {
       const id = await createDuelInvite({ friendDevice: friend.device_id, friendName: friend.name, label, questions: pool, myName })
-      if (id) setFlow({ step: 'waiting', duelId: id, opp: friend.name, label }); else setMsg({ kind: 'err', text: t('rankOffline') })
+      if (id) setFlow({ step: 'waiting', duelId: id, opp: friend.name, label }); else setMsg(echec(e))
       load()
-    } catch { setMsg({ kind: 'err', text: t('rankOffline') }) }
+    } catch (e) { setMsg(echec(e)) }
     setBusy(false)
   }
   const launch = (friend) => {
@@ -164,18 +178,20 @@ function FriendsPage() {
     }
     setMsg({ kind: 'err', text: t('duelTooFew') })
   }
-  const acceptInvite = async (d) => { setBusy(true); try { await acceptDuelInvite(d.id); setFlow({ step: 'play', duel: { ...d, status: 'live' }, side: 'b' }) } catch { setMsg({ kind: 'err', text: t('rankOffline') }) } setBusy(false) }
+  const acceptInvite = async (d) => { setBusy(true); try { await acceptDuelInvite(d.id); setFlow({ step: 'play', duel: { ...d, status: 'live' }, side: 'b' }) } catch (e) { setFlow(null); setMsg(e?.message === 'duel_annule' ? { kind: 'err', text: t('duelDeclinedByOther') } : echec(e)); load(true) } setBusy(false) }
+  const cleDuel = (id) => `stmg_duel_partie:${me}:${id}`
   const envoyerScore = async (d, points, correct) => {
     if (deviceId() !== me) return
     setBusy(true)
     try {
       const fresh = await submitDuel(d, points, correct)
-      garderScore(me, d.id, null)
+      garderScore(me, d.id, null); writeSessionDraft(cleDuel(d.id), null)
       if (deviceId() !== me) return
       if (fresh && fresh.status === 'done') setFlow({ step: 'result', ...resultFromDuel(fresh) })
       else setFlow({ step: 'waitingResult', duelId: d.id })
       load()
-    } catch {
+    } catch (e) {
+      if (e?.message === 'duel_annule') { garderScore(me, d.id, null); setFlow(null); setMsg({ kind: 'err', text: t('duelDeclinedByOther') }); setBusy(false); load(true); return }
       garderScore(me, d.id, { points, correct })
       if (deviceId() !== me) return
       setFlow({ step: 'envoiEchoue', duel: d, points, correct })
@@ -189,7 +205,7 @@ function FriendsPage() {
     else setFlow({ step: 'play', duel: d, side: d.a_device === me ? 'a' : 'b' })
   }
   const onDuelDone = ({ points, correct }) => envoyerScore(flow.duel, points, correct)
-  const remove = async (id) => { setBusy(true); try { await cancelDuel(id); if (flow?.duelId === id) setFlow(null); await load() } catch { setMsg({kind:'err',text:t('rankOffline')}) } setBusy(false) }
+  const remove = async (id) => { setBusy(true); try { await cancelDuel(id); if (flow?.duelId === id) setFlow(null); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
 
   const liveToPlay = duelLive.filter((d) => myTurnToPlay(d))
   const liveWaiting = duelLive.filter((d) => !myTurnToPlay(d))
@@ -202,7 +218,7 @@ function FriendsPage() {
           <p className="kicker">⚔️ {t('duel')} · {t('duelVs')} {(flow.side === 'a' ? flow.duel.b_name : flow.duel.a_name) || 'Élève'}</p>
           <p className="text-sm text-slate-500 dark:text-slate-400">{flow.duel.chapter_label}</p>
         </header>
-        <KahootQuiz questions={flow.duel.questions} onDone={onDuelDone} />
+        <KahootQuiz questions={flow.duel.questions} onDone={onDuelDone} depart={readSessionDraft(cleDuel(flow.duel.id))} onEtape={(e) => writeSessionDraft(cleDuel(flow.duel.id), e)} />
         <button onClick={() => setFlow(null)} className="lien-retour">← {t('quit')}</button>
       </div>
     )
@@ -281,7 +297,7 @@ function FriendsPage() {
   const Tabs = () => (
     <div className="flex gap-2">
       {[['amis', `🤝 ${t('friends')}`], ['duels', `⚔️ ${t('duels')}`]].map(([k, lbl]) => {
-        const badge = k === 'duels' ? duelInv.length + liveToPlay.length : 0
+        const badge = k === 'duels' ? duelInv.length + liveToPlay.length : reqs.length
         return (
           <button key={k} onClick={() => setView(k)} className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${view === k ? 'text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`} style={view === k ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>
             {lbl}{badge > 0 ? ` (${badge})` : ''}
@@ -300,16 +316,16 @@ function FriendsPage() {
         <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{t('friendsSub')}</p>
       </header>
       <Tabs />
-      {msg && <p role={msg.kind === 'err' ? 'alert' : 'status'} className={`card p-3 text-sm ${msg.kind === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{msg.text}{msg.kind === 'err' && !msg.copy && <span className="mt-1 block">Ta demande n’a pas été confirmée. Tu peux réessayer avec le même bouton.</span>}</p>}
+      {msg && <p role={msg.kind === 'err' ? 'alert' : 'status'} className={`card p-3 text-sm ${msg.kind === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{msg.text}{msg.reseau && <span className="mt-1 block">Ta demande n’a pas été confirmée. Tu peux réessayer avec le même bouton.</span>}</p>}
 
-      {status === 'error' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{t('rankOffline')}</div>}
+      {status === 'error' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400"><p>{t('friendsOffline')}</p><button onClick={() => load()} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button></div>}
 
       {view === 'amis' && (
         <>
           <section className="card card-lux p-5 text-center">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('myFriendCode')}</p>
-            <p className="my-1 font-display text-4xl font-extrabold tracking-[0.2em]" style={{ color: 'var(--c-accent-texte)' }}>{code}</p>
-            <button onClick={copy} className="btn-ghost !min-h-0 !py-2 text-sm">{copied ? `✓ ${t('copied')}` : `📋 ${t('copyCode')}`}</button>
+            <p className="my-1 font-display text-4xl font-extrabold tracking-[0.2em]" style={{ color: 'var(--c-accent-texte)' }}>{codeSur ? code : '······'}</p>
+            <button onClick={copy} disabled={!codeSur} className="btn-ghost !min-h-0 !py-2 text-sm">{copied ? `✓ ${t('copied')}` : `📋 ${t('copyCode')}`}</button>
             <p className="mt-2 text-xs text-slate-400">{t('friendCodeHint')}</p>
           </section>
 
@@ -331,7 +347,7 @@ function FriendsPage() {
                   <div key={r.id} className="card flex items-center gap-3 p-3">
                     <span className="monogram grid h-9 w-9 shrink-0 place-items-center text-sm" aria-hidden>{initialsOf(r.from_name)}</span>
                     <span className="min-w-0 flex-1 truncate font-semibold">{r.from_name || 'Élève'} <span className="text-xs font-normal text-slate-400">· {r.from_code}</span></span>
-                    <button onClick={() => answer(r.id, true)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#3f9d6d' }}>✓ {t('accept')}</button>
+                    <button onClick={() => answer(r.id, true, r.from_device)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#3f9d6d' }}>✓ {t('accept')}</button>
                     <button onClick={() => answer(r.id, false)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
                   </div>
                 ))}
@@ -342,16 +358,27 @@ function FriendsPage() {
           <section>
             <div className="mb-2 flex items-end justify-between px-1">
               <h2 className="font-display text-lg font-semibold">{t('myFriends')}</h2>
-              {sent.length > 0 && <span className="text-xs text-slate-400">{sent.length} {t('friendReqWaiting')}</span>}
             </div>
+            {sent.length > 0 && (
+              <div className="mb-2 space-y-2">
+                {sent.map((r) => (
+                  <div key={r.id} className="card flex items-center gap-3 p-3 text-sm">
+                    <span aria-hidden>⌛</span>
+                    <span className="min-w-0 flex-1 truncate font-semibold">{r.to_name || 'Élève'} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">· {t('friendReqWaiting')}</span></span>
+                    <button onClick={() => annulerDemande(r.id)} disabled={busy} className="btn-ghost shrink-0 !min-h-0 !py-1.5 text-xs">{t('cancel')}</button>
+                  </div>
+                ))}
+              </div>
+            )}
             {status === 'loading' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">…</div>}
             {status === 'ok' && friends.length === 0 && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{t('noFriendsYet')}</div>}
             <div className="space-y-2">
               {friends.map((f, i) => {
                 const rec = record[f.device_id]
+                const rang = rangs(friends.map((x) => x.xp || 0))[i]
                 return (
                   <div key={f.device_id} className="card flex items-center gap-3 p-3">
-                    <span className="w-6 shrink-0 text-center font-display text-lg font-semibold" style={{ color: i < 3 ? undefined : 'var(--c-accent-texte)' }}>{medal(i)}</span>
+                    <span className="w-6 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && f.xp > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, f.xp)}</span>
                     <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">
                       {f.photo ? <img src={f.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(f.name)}
                     </span>
@@ -479,6 +506,7 @@ function FriendsPage() {
                   <div key={d.id} className="card flex items-center gap-3 p-3 text-sm">
                     <span className="text-xl" aria-hidden>⏳</span>
                     <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelWaitScoreHint')}</span></span>
+                    <button onClick={() => { if (confirm(t('duelAbandonConfirm'))) remove(d.id) }} disabled={busy} className="shrink-0 text-xs font-semibold text-rose-600 hover:underline">{t('duelAbandon')}</button>
                   </div>
                 ))}
               </div>

@@ -1,4 +1,5 @@
 import PastillePremium from './PastillePremium.jsx'
+import PastilleAmis from './PastilleAmis.jsx'
 import {useEffect,useRef,useState} from 'react'
 import {createPortal} from 'react-dom'
 import {Link,useLocation} from 'react-router-dom'
@@ -31,7 +32,7 @@ function Drawer({parentSeul,state,isDark,standalone,lang,first,last,mono,photo,o
  useEffect(()=>{const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=previous}},[])
  useFenetreClavier(panel,onClose)
  const run=fn=>()=>{onClose();fn?.()}
- const item=key=>{const entry=ALL_TABS[key];return <Link key={key} to={entry.to} onClick={onClose} aria-current={entry.match.some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))?'page':undefined}><span aria-hidden>{entry.icon}</span><span>{t(entry.labelKey)}<PastillePremium to={entry.to}/></span><span aria-hidden>›</span></Link>}
+ const item=key=>{const entry=ALL_TABS[key];return <Link key={key} to={entry.to} onClick={onClose} aria-current={entry.match.some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'))?'page':undefined}><span aria-hidden>{entry.icon}</span><span>{t(entry.labelKey)}{key==='amis'&&<PastilleAmis/>}<PastillePremium to={entry.to}/></span><span aria-hidden>›</span></Link>}
  const edit=value=>{setEditing(value);requestAnimationFrame(()=>{heading.current?.focus();panel.current?.querySelector('.site-menu-scroll')?.scrollTo(0,0)})}
  return <div className="site-menu-overlay no-print" onClick={event=>{if(event.target===event.currentTarget)onClose()}}>
   <div ref={panel} role="dialog" aria-modal="true" aria-label={t('menu')} className="site-menu-panel">

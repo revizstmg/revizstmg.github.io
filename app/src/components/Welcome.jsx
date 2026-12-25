@@ -310,12 +310,15 @@ export default function Welcome() {
           await upsertProfile({ role: 'prof', name: fullName, class_code: null, level, specialty: needsSpecialty ? specialty : null, subjects: subjectLabels, n_classes: nClasses, photo })
           // Génère un code unique par classe déclarée.
           const list = []
+          let manquees = 0
           try {
             for (let i = 0; i < nClasses; i++) {
               const c = await createTeacherClass({ ownerId: uid, ownerName: fullName, label: `${t('classWord')} ${i + 1}`, subject: subjectLabels })
               if (c?.code) list.push({ code: c.code, label: c.label || `${t('classWord')} ${i + 1}` })
             }
-          } catch { /* génération plus tard depuis l'espace classe */ }
+          } catch { /* les classes manquantes se créent depuis l'espace classe */ }
+          manquees = nClasses - list.length
+          if (manquees > 0) alert(t('classesPartial').replace('{a}', list.length).replace('{b}', nClasses))
           setTeacherClasses(list)
           if (list[0]) setClassCode(list[0].code)
           applyOnboarding({ profile: { firstName: firstName.trim(), lastName: lastName.trim() }, track })

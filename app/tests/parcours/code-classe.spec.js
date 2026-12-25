@@ -25,6 +25,7 @@ for (const chemin of ['classe', 'classement']) {
           if (cas === 'exclusion indisponible') return route.abort('failed')
           return json(cas === 'exclu' ? [{ device_id: 'test' }] : [])
         }
+        if (url.pathname.endsWith('/class_member') && req.method() === 'PATCH') return json(adhesions.some((a) => a.table.endsWith('/class_member')) ? [{ class_code: 'stmg-abc23' }] : [])
         if (req.method() !== 'GET' && req.method() !== 'OPTIONS') {
           const body = req.postDataJSON()
           const rows = Array.isArray(body) ? body : [body]
@@ -56,8 +57,8 @@ for (const chemin of ['classe', 'classement']) {
         await attendreAccueil(page)
         await expect(page.getByRole('button', { name: 'Changer de classe', exact: true })).toBeVisible()
       }
-      // Le nom est aussi relu à l’entrée et après rechargement de l’espace classe.
-      expect(recherches).toBe(cas === 'inconnu puis valide' ? (chemin === 'classe' ? 4 : 2) : 1)
+      // Le code est revérifié juste avant l’inscription ; le nom est relu à l’entrée et après rechargement de la classe.
+      expect(recherches).toBe(cas === 'inconnu puis valide' ? (chemin === 'classe' ? 6 : 3) : 1)
       expect(erreurs).toEqual([])
     })
   }

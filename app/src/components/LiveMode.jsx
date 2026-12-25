@@ -79,7 +79,7 @@ function HostLauncher({ classCode, name, t, onCreated }) {
       {erreur && <p role="alert" className="class-alert">{t('liveActionFailed')}</p>}
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('pickQuizForLive')}</p>
       {status === 'loading' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">…</div>}
-      {status === 'error' && <div className="card p-6 text-center"><p className="text-sm text-slate-500 dark:text-slate-400">{t('rankOffline')}</p><button onClick={load} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button></div>}
+      {status === 'error' && <div className="card p-6 text-center"><p className="text-sm text-slate-500 dark:text-slate-400">{t('loadFailed')}</p><button onClick={load} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button></div>}
       {quizzes && quizzes.length === 0 && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{t('noQuizForLive')}</div>}
       {quizzes && quizzes.map((qz) => (
         <button key={qz.id} disabled={busy} onClick={() => launch(qz)} className="card flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md disabled:opacity-60">
@@ -280,6 +280,15 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
   const idx = session.current_index || 0
   const q = (session.questions || [])[idx]
   const answered = answers[idx] || null
+  const vue = useRef({ idx: null, quand: 0 })
+  const enQuestion = session.phase === 'question'
+  useEffect(() => {
+    if (!enQuestion) return
+    const cle = `${draftKey}:vue:${idx}`
+    let quand = Number(readSessionDraft(cle)) || 0
+    if (!quand || quand > Date.now()) { quand = Date.now(); writeSessionDraft(cle, quand) }
+    vue.current = { idx, quand }
+  }, [enQuestion, idx, draftKey])
   // Une file par session/compte, pas par question : les réponses non envoyées
   // restent récupérables même quand le professeur a avancé.
   const flush = useCallback(async () => {
@@ -308,7 +317,8 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
     if (answersRef.current[idx] || !q) return
     const correct = i === q.answer
     let frac = 1
-    if (session.q_started_at) { const el = (Date.now() - new Date(session.q_started_at).getTime()) / 1000; frac = Math.max(0, Math.min(1, (QT - el) / QT)) }
+    // Temps compté depuis l'affichage de la question ici : l'horloge du téléphone peut avancer ou retarder.
+    if (vue.current.idx === idx) frac = Math.max(0, Math.min(1, (QT - (Date.now() - vue.current.quand) / 1000) / QT))
     const points = correct ? 100 + Math.round(400 * frac) : 0
     commit({ ...answersRef.current, [idx]: { index: idx, choice: i, correct, points, saved: false } })
     flush()
