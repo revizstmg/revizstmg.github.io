@@ -81,15 +81,26 @@ async function rembourserPremierPaiement(subId: string): Promise<boolean> {
     const s = await stripe(`/v1/subscriptions/${encodeURIComponent(subId)}`)
     const facture = typeof s.latest_invoice === 'string' ? s.latest_invoice : s.latest_invoice?.id
     if (!facture) return false
-    const f = await stripe(`/v1/invoices/${encodeURIComponent(facture)}`)
-    const paiement = typeof f.payment_intent === 'string' ? f.payment_intent : f.payment_intent?.id
-    const charge = typeof f.charge === 'string' ? f.charge : f.charge?.id
+    const f = await stripe(`/v1/invoices/${encodeURIComponent(facture)}?expand[]=payments`)
+    // Versions récentes de Stripe : le paiement est dans la liste « payments » de la facture, plus à sa racine.
+    const regle = (f.payments?.data || []).find((x: any) => x.status === 'paid')?.payment
+    const idDe = (x: any) => typeof x === 'string' ? x : x?.id
+    const paiement = idDe(regle?.payment_intent) || idDe(f.payment_intent)
+    const charge = idDe(regle?.charge) || idDe(f.charge)
     if (!paiement && !charge) return false
     const p = new URLSearchParams(paiement ? { payment_intent: paiement } : { charge: charge as string })
     p.set('reason', 'duplicate')
     await stripe('/v1/refunds', 'POST', p, { 'Idempotency-Key': `rembourse-${subId}` })
     return true
   } catch { return false }
+}
+
+// Vrai si Stripe confirme que ce client a été supprimé. Une panne relance l'exception : Stripe rejouera l'événement.
+async function clientSupprime(id: string): Promise<boolean> {
+  try { return !!(await stripe(`/v1/customers/${encodeURIComponent(id)}`)).deleted } catch (e) {
+    if (String((e as Error).message).includes('resource_missing')) return true
+    throw e
+  }
 }
 
 // ---- Webhook Stripe --------------------------------------------------------
@@ -141,7 +152,15 @@ async function webhook(req: Request) {
           return json({ recu: true, ignore: 'second_abonnement' })
         }
       }
+      // Abonnement terminé : un client déjà supprimé chez Stripe n'est pas réenregistré, sinon l'élève ne
+      // pourrait plus se réabonner (Stripe refuse un client supprimé).
+      if (!STATUTS_ACTIFS.includes(sub.status) && ligne.stripe_customer_id && await clientSupprime(ligne.stripe_customer_id)) {
+        ligne.stripe_customer_id = null
+        ligne.stripe_subscription_id = null
+      }
       try { await enregistrer(ligne) } catch (e) {
+        // Compte supprimé et abonnement déjà terminé : rien à résilier, et surtout rien à rembourser.
+        if ((e as Error).message === 'base_409' && !STATUTS_ACTIFS.includes(sub.status)) return json({ recu: true, ignore: 'compte_supprime' })
         // Compte supprimé entre-temps : on n'encaisse pas pour un compte qui n'existe plus.
         if ((e as Error).message === 'base_409') {
           try { await stripe(`/v1/subscriptions/${encodeURIComponent(sub.id)}`, 'DELETE') } catch { /* déjà résilié */ }
@@ -180,12 +199,13 @@ async function action(req: Request) {
 
   // Client Stripe : créé une fois par compte, retenu en base.
   const clientStripe = async () => {
-    if (ligne?.stripe_customer_id) return ligne.stripe_customer_id as string
+    const ancien = ligne?.stripe_customer_id as string | undefined
+    if (ancien && !(await clientSupprime(ancien))) return ancien
     const p = new URLSearchParams()
     if (u.email) p.set('email', u.email)
     p.set('metadata[user_id]', u.id)
     // Clé d'idempotence : deux demandes simultanées ne créent pas deux clients.
-    const c = await stripe('/v1/customers', 'POST', p, { 'Idempotency-Key': `cus-${u.id}-${MODE_TEST ? 'test' : 'reel'}` })
+    const c = await stripe('/v1/customers', 'POST', p, { 'Idempotency-Key': `cus-${u.id}-${MODE_TEST ? 'test' : 'reel'}${ancien ? `-${ancien}` : ''}` })
     await enregistrer({ user_id: u.id, stripe_customer_id: c.id, mode_test: MODE_TEST, ...remise, updated_at: new Date().toISOString() })
     return c.id as string
   }
