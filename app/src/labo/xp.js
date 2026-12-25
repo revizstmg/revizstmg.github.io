@@ -79,13 +79,15 @@ export function lireLabo(compte) {
   return proprete(depuisStock || copie[compte] || vide())
 }
 
-export function ecrireLabo(compte, etat) {
+// `silencieux` : écriture venue de la synchronisation (le magasin de données est déjà à jour).
+export function ecrireLabo(compte, etat, silencieux = false) {
   const propre = proprete(etat)
   copie = { ...copie, [compte]: propre }
   try {
     const tout = lireTout() || {}
     localStorage.setItem(CLE_LABO, JSON.stringify({ ...tout, [compte]: propre }))
   } catch { /* stockage indisponible : la copie en mémoire suffit pour cette session */ }
+  if (!silencieux && typeof window !== 'undefined') window.dispatchEvent?.(new Event('stmg-labo'))
   return propre
 }
 

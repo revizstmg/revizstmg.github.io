@@ -8,6 +8,7 @@ import { useStore } from '../store.jsx'
 import { LEVELS, subjectsForTrack } from '../data/tracks.js'
 import { useT } from '../i18n.js'
 import { SOURCES } from '../sources.js'
+import { destination } from '../destination.js'
 import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem } from '../classroom.js'
@@ -55,7 +56,10 @@ export default function Welcome() {
 
   // Mode parent : sur l'espace parent (ou parent déjà relié), on ne montre jamais
   // l'accueil d'inscription élève — le parent n'a pas de compte élève à créer.
-  const parentMode = ['/exemple-bilan', '/offres', '/vacances'].includes(location.pathname) || location.pathname.startsWith('/parent') || (!state.track && !state.profile?.firstName && (() => { try { return !!localStorage.getItem('stmg_parent_link') } catch { return false } })())
+  // « Je suis élève : me connecter » (espace parent) prime sur le mode parent, même si un enfant est relié ici.
+  const [demande, setDemande] = useState(false)
+  const codeVerifie = useRef(null) // code de récupération déjà consommé
+  const parentMode = !demande && (['/exemple-bilan', '/offres', '/vacances'].includes(location.pathname) || location.pathname.startsWith('/parent') || (!state.track && !state.profile?.firstName && (() => { try { return !!localStorage.getItem('stmg_parent_link') } catch { return false } })()))
 
   const hasProfile = !!state.profile?.firstName
   // Écran d'accueil : « form » si aucun compte, « plan » si le compte existe
@@ -151,6 +155,7 @@ export default function Welcome() {
   // progression de l'essai passe sur le compte dès sa création.
   useEffect(() => {
     const ouvrir = (event) => {
+      setDemande(true)
       setEssai(false); setRecoverStep(null); setOauthNew(false); setRole('eleve')
       setStudyLanguages(normalizeStudyLanguages(state.studyLanguages))
       setFirstName(state.profile?.firstName || ''); setLastName(state.profile?.lastName || '')
@@ -310,14 +315,13 @@ export default function Welcome() {
           await upsertProfile({ role: 'prof', name: fullName, class_code: null, level, specialty: needsSpecialty ? specialty : null, subjects: subjectLabels, n_classes: nClasses, photo })
           // Génère un code unique par classe déclarée.
           const list = []
-          let manquees = 0
           try {
             for (let i = 0; i < nClasses; i++) {
               const c = await createTeacherClass({ ownerId: uid, ownerName: fullName, label: `${t('classWord')} ${i + 1}`, subject: subjectLabels })
               if (c?.code) list.push({ code: c.code, label: c.label || `${t('classWord')} ${i + 1}` })
             }
           } catch { /* les classes manquantes se créent depuis l'espace classe */ }
-          manquees = nClasses - list.length
+          const manquees = nClasses - list.length
           if (manquees > 0) alert(t('classesPartial').replace('{a}', list.length).replace('{b}', nClasses))
           setTeacherClasses(list)
           if (list[0]) setClassCode(list[0].code)
@@ -380,7 +384,9 @@ export default function Welcome() {
     if (!motDePasseValide(newPass)) { setErr(t('resetNeedPass')); return }
     setBusy(true)
     try {
-      await verifyRecovery({ email: email.trim(), token: code })
+      // Le code ne sert qu'une fois : après un mot de passe refusé, on ne le revérifie pas.
+      const cle = `${email.trim()}|${code.trim()}`
+      if (codeVerifie.current !== cle || !getSession()?.token) { await verifyRecovery({ email: email.trim(), token: code }); codeVerifie.current = cle }
       await updatePassword(newPass)
       await loginFromSession()
     } catch (e) { setErr(e?.message || 'Erreur') } finally { setBusy(false) }
@@ -389,7 +395,7 @@ export default function Welcome() {
   const finish = () => {
     if (leaving) return
     setLeaving(true)
-    setTimeout(() => { setPhase('done'); if (location.pathname === '/') navigate('/accueil') }, 750)
+    setTimeout(() => { setPhase('done'); setDemande(false); if (location.pathname === '/' || location.pathname === '/parent') navigate(location.pathname === '/' ? destination() : '/accueil') }, 750)
   }
   finishRef.current = finish
 

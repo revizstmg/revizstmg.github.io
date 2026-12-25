@@ -7,13 +7,14 @@ import { SHOP_LEVELS, purchaseItem, equipItem, collectReward, walletRevision } f
 import { createContext, useContext, useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { SUBJECTS, ALL_CHAPTERS, chapitreDuJeu, exercicesParChapitre, EXERCICES_POUR_MAITRISER } from './data/index.js'
 import { BADGES, badgesForTrack } from './badges.js'
-import { envoyerProgression, isSignedIn, refreshSession, fetchProfile, getSession, signOut } from './auth.js'
+import { envoyerProgression, isSignedIn, refreshSession, fetchProfile, getSession, signOut, upsertProfile } from './auth.js'
 import { srsUpdate, todayKey, daysBetween, addDays } from './data/srs.js'
 import { dailyRewardFor } from './data/rewards.js'
 import { subjectsForTrack, trackLabel } from './data/tracks.js'
 import { publishChildStats, deleteMyChildStats, monPartage, PARENT_READY } from './parent.js'
 import { desactiverRappelsPush } from './push.js'
 import { ajouterNote } from './notesClasse.js'
+import { fusionLabo, resumeLabo, installerLabo, viderLabo } from './labo/sync.js'
 import { oublierTraductions } from './translate.js'
 import { CARNET_MAX, mergeProgress, grandOralVide, etudeGestionVide, noter, chargeUtile, empreinte, aSauvegarder, versionDe, avecVersionServeur, apresEnvoi, detacherEssai } from './progression.js'
 
@@ -133,6 +134,8 @@ const emptyState = () => ({
   notes: {}, // { [themeId]: texte } — notes personnelles de l'élève par thème
   fiches: [], // fiches de révision créées depuis une photo : { id, title, createdAt, source, sections }
   notesClasse: [], // notes reçues en classe (privées) : { id, note, matiere, chapitre, date, ajouteLe }
+  labo: null, // résumé du Labo, pour le retrouver sur un autre appareil (labo/sync.js)
+  profilAEnvoyer: null, // { track, photo } : changement de niveau ou de photo pas encore reçu par le compte (local)
   parcours: null, // parcours personnalisé : { objectifs, positionnement, semaine, maj }
 })
 
@@ -190,13 +193,15 @@ export function restoreAccountState(previous, profile, session) {
   const base = previous.account?.id === id ? previous
     : !previous.account?.id && aProgresse(previous) ? { ...detacherEssai(previous), classCode: '', teacherClasses: [] }
     : withoutAccount(previous)
+  const attente = base.account?.id === id ? base.profilAEnvoyer : null
   const parts = String(profile.name || 'Élève').trim().split(/\s+/)
   const role = profile.role === 'prof' ? 'prof' : 'eleve'
   return {
     ...avecVersionServeur(mergeProgress(base, profile.progress), versionDe(profile.progress)),
     account: { id, email: session.user.email, role },
-    profile: { firstName: parts[0], lastName: parts.slice(1).join(' '), photo: profile.photo || undefined },
-    track: profile.level ? { level: profile.level, specialty: profile.specialty || null } : base.track,
+    // Un changement fait ici et pas encore envoyé (hors ligne, panne) n'est pas annulé par l'ancienne fiche du compte.
+    profile: { firstName: parts[0], lastName: parts.slice(1).join(' '), photo: (attente?.photo ? base.profile?.photo : profile.photo) || undefined },
+    track: attente?.track && base.track ? base.track : profile.level ? { level: profile.level, specialty: profile.specialty || null } : base.track,
     onboarded: true,
     // Professeur : la classe ouverte en dernier sur cet appareil reste choisie.
     classCode: (role === 'prof' && base.classCode) || profile.class_code || '',
@@ -212,6 +217,16 @@ function lireCopie(cle) {
   return valeur
 }
 
+// Une valeur de mauvais type (copie abîmée, ancienne version) ferait planter toutes les pages : on reprend la valeur vide.
+function formesSures(s) {
+  const objet = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
+  for (const [k, vide] of Object.entries(emptyState())) {
+    if (vide === null) continue
+    if (Array.isArray(vide) ? !Array.isArray(s[k]) : typeof vide === 'object' ? !objet(s[k]) : typeof s[k] !== typeof vide) s[k] = vide
+  }
+  return s
+}
+
 function load() {
   let copie = null
   try {
@@ -221,7 +236,7 @@ function load() {
     try { copie = lireCopie(KEY_SECOURS) } catch { copie = null }
   }
   if (!copie) return emptyState()
-  const saved = repairStudyTime({ ...emptyState(), ...copie })
+  const saved = repairStudyTime(formesSures({ ...emptyState(), ...copie }))
   const id = getSession()?.user?.id
   return id && saved.account?.id && id !== saved.account.id ? withoutAccount(saved) : saved
 }
@@ -350,6 +365,38 @@ export function StoreProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.account?.id, state.track, state.parentShare, state.xp, state.streak, state.chapters, state.themeTime, state.weekly, state.badges, state.bacDate, state.profile, state.parcours])
 
+  // Labo : le magasin de données garde un résumé, envoyé au compte avec le reste ; ce que le compte apporte est écrit ici.
+  const compteLabo = state.account?.id || 'invite'
+  useEffect(() => {
+    const maj = () => setRaw((p) => {
+      if ((p.account?.id || 'invite') !== compteLabo) return p
+      const labo = fusionLabo(p.labo, resumeLabo(compteLabo))
+      return JSON.stringify(labo) === JSON.stringify(p.labo ?? null) ? p : { ...p, labo }
+    })
+    maj()
+    window.addEventListener('stmg-labo', maj)
+    return () => window.removeEventListener('stmg-labo', maj)
+  }, [compteLabo])
+  useEffect(() => { if (state.labo) installerLabo(compteLabo, state.labo) }, [state.labo, compteLabo])
+
+  // Changement de niveau ou de photo : la fiche du compte suit, avec un nouvel essai au retour du réseau.
+  useEffect(() => {
+    const a = state.profilAEnvoyer, owner = state.account?.id
+    if (!a || !owner || !isSignedIn() || getSession()?.user?.id !== owner) return
+    let fini = false
+    const envoyerFiche = async () => {
+      if (fini || navigator.onLine === false || getSession()?.user?.id !== owner) return
+      try {
+        await upsertProfile({ ...(a.track && state.track ? { level: state.track.level, specialty: state.track.specialty || null } : {}), ...(a.photo ? { photo: state.profile?.photo || null } : {}) })
+        if (!fini) setRaw((p) => (p.account?.id === owner && p.profilAEnvoyer === a ? { ...p, profilAEnvoyer: null } : p))
+      } catch { /* nouvel essai au retour du réseau ou à la prochaine ouverture */ }
+    }
+    const id = setTimeout(envoyerFiche, 400)
+    window.addEventListener('online', envoyerFiche)
+    return () => { fini = true; clearTimeout(id); window.removeEventListener('online', envoyerFiche) }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.profilAEnvoyer, state.account?.id])
+
   const refus = refusPartage(state)
   // Un consentement local désactivé ne prouve pas le retrait distant.
   // Réessayer sans republier, et ignorer toute réponse d'une ancienne identité.
@@ -394,22 +441,10 @@ export function StoreProvider({ children }) {
     return next
   }, [])
 
-  // Met à jour le streak (jours consécutifs) au moment d'une activité.
-  const bumpStreak = (s) => {
-    const t = todayKey()
-    if (s.streak.last === t) return s.streak
-    // Date de l'appareil reculée (fuseau, horloge) : la série et son jour restent intacts.
-    if (s.streak.last && daysBetween(s.streak.last, t) < 0) return s.streak
-    if (s.streak.last && daysBetween(s.streak.last, t) === 1)
-      return { count: s.streak.count + 1, last: t }
-    return { count: 1, last: t }
-  }
-
   // Check-in quotidien : à la première ouverture de la journée, on valide un
   // jour de connexion « d'affilée » et on offre la récompense d'XP du jour
   // (croissante + gros bonus aux paliers). Une seule fois par jour.
-  const checkIn = useCallback(() => {
-    setState((prev) => {
+  const validerJour = useCallback((prev) => {
       if (!prev.track) return prev // pas encore de filière : rien à récompenser
       const t = todayKey()
       if (prev.streak?.last === t) return prev // déjà validé aujourd'hui
@@ -436,14 +471,15 @@ export function StoreProvider({ children }) {
       next.coins = (next.coins || 0) + reward.xp // pièces gagnées à la connexion
       setDailyReward({ count, ...reward, usedFreeze })
       return evaluateBadges(next)
-    })
   }, [evaluateBadges])
+  const checkIn = useCallback(() => setState(validerJour), [validerJour])
   const clearDailyReward = useCallback(() => setDailyReward(null), [])
 
   const recordResult = useCallback(
     ({ chapterId, gameId, quiz = false, pct, correct = 0, total = 0, xp = 0 }) => {
       setState((prev) => {
-        const next = structuredCloneSafe(prev)
+        // Exercice fini après minuit : la journée est validée ici, avec sa récompense.
+        const next = structuredCloneSafe(validerJour(prev))
         const ch = (next.chapters[chapterId] ||= { games: {}, quiz: 0 })
         if (quiz) ch.quiz = Math.max(ch.quiz || 0, Math.round(pct))
         else ch.games[gameId] = Math.max(ch.games[gameId] || 0, Math.round(pct))
@@ -455,7 +491,6 @@ export function StoreProvider({ children }) {
         next.coins = (next.coins || 0) + Math.round(xp) // pièces gagnées avec l'XP
         next.totalAnswers += total
         next.correctAnswers += correct
-        next.streak = bumpStreak(next)
         // Suivi hebdomadaire : chapitres distincts travaillés cette semaine ISO.
         const wk = isoWeekKey()
         if (!next.weekly || next.weekly.week !== wk) next.weekly = { week: wk, done: [] }
@@ -472,7 +507,7 @@ export function StoreProvider({ children }) {
         return evaluateBadges(next)
       })
     },
-    [evaluateBadges],
+    [evaluateBadges, validerJour],
   )
 
   const recordMission = useCallback(({themeId, index, stage, pct, assisted = false}) => {
@@ -508,12 +543,12 @@ export function StoreProvider({ children }) {
   const setTheme = useCallback((theme) => setState((p) => ({ ...p, theme })), [])
 
   const setStudyLanguages = useCallback((languages) => setState(p => ({ ...p, studyLanguages: normalizeStudyLanguages(languages) })), [])
-  const setTrack = useCallback((track) => setState((p) => ({ ...p, track })), [])
+  const setTrack = useCallback((track) => setState((p) => ({ ...p, track, profilAEnvoyer: p.account?.id ? { ...p.profilAEnvoyer, track: true } : null })), [])
 
   const setProfile = useCallback((profile) => setState((p) => evaluateBadges({ ...p, profile })), [evaluateBadges])
 
   // Photo de profil (data URL déjà réduite) : fusionnée dans le profil.
-  const setPhoto = useCallback((photo) => setState((p) => ({ ...p, profile: { ...(p.profile || {}), photo: photo || undefined } })), [])
+  const setPhoto = useCallback((photo) => setState((p) => ({ ...p, profile: { ...(p.profile || {}), photo: photo || undefined }, profilAEnvoyer: p.account?.id ? { ...p.profilAEnvoyer, photo: true } : null })), [])
 
   const setLang = useCallback((lang) => setState((p) => ({ ...p, lang })), [])
 
@@ -796,10 +831,11 @@ export function StoreProvider({ children }) {
 
   // Défi du jour : à la fin du défi, une seule récompense par jour. La série
   // augmente si le défi de la veille a été relevé, sinon elle repart à 1.
-  const completeDailyChallenge = useCallback((pct = 0) => setState((p) => {
-    const day = todayKey()
+  const completeDailyChallenge = useCallback((pct = 0, jour = todayKey()) => setState((p) => {
+    // Commencé avant minuit : le défi compte pour le jour où il a commencé.
+    const day = daysBetween(jour, todayKey()) === 1 ? jour : todayKey()
     const dc = p.dailyChallenge || { last: null, streak: 0, best: 0 }
-    if (dc.last === day) return p // déjà relevé aujourd'hui
+    if (dc.last >= day && dc.last <= todayKey()) return p // déjà relevé aujourd'hui
     const gap = dc.last ? daysBetween(dc.last, day) : null
     const streak = gap === 1 ? (dc.streak || 0) + 1 : 1
     const best = Math.max(dc.best || 0, streak)
@@ -834,13 +870,15 @@ export function StoreProvider({ children }) {
   }, [evaluateBadges])
 
   // Remise à zéro de la progression : le compte, le profil, la classe et les réglages restent.
-  const resetAll = useCallback(() => setRaw((p) => {
+  const resetAll = useCallback(() => { viderLabo(latestState.current.account?.id || 'invite'); setRaw((p) => {
     if (!p.account?.id) return emptyState()
     const vide = emptyState()
     const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'reminder', 'parentShare', 'bacDate']
     for (const k of garde) if (p[k] !== undefined) vide[k] = p[k]
-    return noter(p, vide)
-  }), [])
+    const suivant = noter(p, vide)
+    // Date de la remise à zéro : la copie d'un autre appareil ne la défait pas (progression.js).
+    return { ...suivant, _sync: { ...suivant._sync, champs: { ...suivant._sync?.champs, raz: Date.now() } } }
+  }) }, [])
 
   const dismissBadge = useCallback(
     (id) => setNewBadges((q) => q.filter((b) => b !== id)),

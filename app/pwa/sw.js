@@ -33,24 +33,35 @@ const CORE = [
 // l'ancienne page, qui appelle des fichiers déjà effacés (page blanche hors
 // ligne). Si un fichier manque, l'installation échoue : l'ancienne version, dont
 // le cache est complet, reste en place et la mise à jour sera retentée.
+// Un fichier compilé (son nom change avec son contenu) déjà présent, ici ou dans la version précédente, n'est pas
+// retéléchargé : une mise à jour coupée par le réseau reprend où elle en était au lieu de repartir de zéro.
+const compile = (url) => /(^|\/)assets\//.test(url)
 const charger = async (cache, url) => {
+  if (compile(url)) {
+    const absolue = new URL(url, self.registration.scope).href
+    if (await cache.match(absolue, { ignoreVary: true })) return
+    const ancien = await caches.match(absolue, { ignoreVary: true })
+    if (ancien?.ok) { await cache.put(url, ancien); return }
+  }
   const res = await fetch(new Request(url, { cache: 'reload' }))
   if (!res.ok) throw new Error(`${url} : ${res.status}`)
   await cache.put(url, res)
+}
+
+// La page d'accueil lue sur le réseau ne remplace la copie hors ligne que si elle est de la même version : sinon elle
+// appellerait des fichiers pas encore téléchargés (la nouvelle version s'installe, elle, au complet).
+const garderAccueil = async (res) => {
+  const texte = await res.clone().text()
+  if (texte.includes(`name="revizstmg-version" content="${VERSION}"`)) await (await caches.open(CACHE)).put('./index.html', res)
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE)
-      try {
-        for (let i = 0; i < PRECACHE.length + CORE.length; i += 8) {
-          await Promise.all([...CORE, ...PRECACHE].slice(i, i + 8).map((url) => charger(cache, url)))
-        }
-      } catch (e) {
-        await caches.delete(CACHE)
-        throw e
-      }
+      // Les pages en dernier : un cache incomplet n'a jamais de page d'accueil.
+      const tout = [...PRECACHE, ...CORE]
+      for (let i = 0; i < tout.length; i += 8) await Promise.all(tout.slice(i, i + 8).map((url) => charger(cache, url)))
       await self.skipWaiting()
     })()
   )
@@ -162,17 +173,14 @@ self.addEventListener('fetch', (event) => {
           // Réseau « muet » (wifi saturé, métro) : après quatre secondes, l'app s'ouvre avec sa copie. La réponse
           // tardive met quand même la copie à jour pour la prochaine fois.
           const copie = url.pathname === new URL('./', self.location.href).pathname ? await (await caches.open(CACHE)).match('./index.html') : null
+          const accueil = new URL('./', self.location.href).pathname
+          const estAccueil = url.pathname === accueil || url.pathname === accueil + 'index.html'
+          if (estAccueil) event.waitUntil(reseau.then((r) => (r.status === 200 ? garderAccueil(r.clone()) : null)).catch(() => {}))
           const fresh = copie
             ? await Promise.race([reseau, new Promise((_, non) => setTimeout(() => non(new Error('reseau_lent')), 4000))])
             : await reseau
-          // Seule la vraie page d'accueil de l'app remplace la copie hors ligne :
-          // une page d'erreur (404 d'une adresse inconnue, panne du serveur) ne
-          // doit jamais prendre sa place.
-          const accueil = new URL('./', self.location.href).pathname
-          if (fresh.ok && fresh.status === 200 && (url.pathname === accueil || url.pathname === accueil + 'index.html')) {
-            const cache = await caches.open(CACHE)
-            cache.put('./index.html', fresh.clone())
-          }
+          // Seule la vraie page d'accueil de l'app remplace la copie hors ligne (garderAccueil) : une page d'erreur (404
+          // d'une adresse inconnue, panne du serveur) ne doit jamais prendre sa place.
           const scopePath = new URL('./', self.location.href).pathname
           const publicPage = ['cours/','a-propos/','partager/'].some(p => url.pathname.startsWith(scopePath + p))
           if(fresh.ok && publicPage){const cache=await caches.open(CACHE);cache.put(req,fresh.clone())}

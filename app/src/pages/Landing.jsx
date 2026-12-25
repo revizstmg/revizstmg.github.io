@@ -2,6 +2,7 @@ import {StudyPromise} from '../components/StudyJourney.jsx'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store.jsx'
+import { destination } from '../destination.js'
 import { LEVELS, trackLabel, trackIcon } from '../data/tracks.js'
 import { useT, usePublicText } from '../i18n.js'
 
@@ -16,7 +17,7 @@ export default function Landing() {
 
   const choose = (level, specialty = null) => {
     setTrack({ level, specialty })
-    navigate('/accueil')
+    navigate(state.track ? '/accueil' : destination())
   }
 
   return (

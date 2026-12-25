@@ -36,6 +36,7 @@ const MESSAGES_AUTH = [
   [/invalid login credentials|invalid_grant/i, 'E-mail ou mot de passe incorrect.'],
   [/already registered|already exists/i, 'Un compte existe déjà avec cette adresse : connecte-toi.'],
   [/email not confirmed/i, 'Confirme d’abord ton adresse e-mail grâce au lien reçu.'],
+  [/password.*different|same_password/i, 'Choisis un mot de passe différent de l’ancien.'],
   [/password.*(should|weak|short|pwned|leaked|known)/i, 'Mot de passe trop faible : 8 caractères minimum, avec des lettres et des chiffres.'],
   [/rate limit|too many|only request this after|for security purposes/i, 'Trop de tentatives : réessaie dans quelques minutes.'],
   [/invalid.*email|email.*invalid|unable to validate email/i, 'Adresse e-mail invalide.'],
@@ -270,7 +271,7 @@ export async function consumeOAuthRedirect() {
 // Mot de passe oublié : envoie un e-mail de récupération (lien + code OTP selon
 // le modèle d'e-mail configuré dans Supabase).
 export async function requestPasswordReset(email) {
-  await gotrue('recover', { email })
+  await gotrue(`recover?redirect_to=${encodeURIComponent(oauthRedirectTarget())}`, { email })
   return true
 }
 
@@ -288,7 +289,7 @@ export async function updatePassword(password) {
   if (!s?.token) throw new Error('no session')
   await withNetworkTimeout(async signal => {
     const res = await authFetch(`${SUPA_URL}/auth/v1/user`, { signal, method: 'PUT', body: JSON.stringify({ password }) })
-    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(d.error_description || d.msg || d.message || `Erreur ${res.status}`) }
+    if (!res.ok) { const d = await res.json().catch(() => ({})); throw new Error(messageAuth(res.status, d.error_description || d.msg || d.message || d.error_code)) }
     if (getSession()?.user?.id !== s.user?.id) throw new Error('La session a changé. Reconnecte-toi.')
   })
   return true

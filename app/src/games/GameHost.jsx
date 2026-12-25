@@ -119,7 +119,8 @@ export default function GameHost({ game, chapterId, color, quiz = false, onExit,
   const jeu = useMemo(() => reprise ? { ...game, questions: reprise, count: reprise.length } : tirage, [game, reprise, tirage])
   const correction = { themeId: chapterId, idx: chapterIndex ?? chapitreDuJeu(chapterId, game.id) }
 
-  const handleDone = ({ correct, total, timeBonus = 0, ratees, reussies }) => {
+  const handleDone = ({ correct, total, timeBonus: rapidite = 0, ratees, reussies }) => {
+    const timeBonus = correct ? rapidite : 0 // répondre au hasard très vite ne rapporte rien
     // Un ancien timer ne peut ni créditer le compte suivant, ni terminer un
     // exercice fermé. La session est vérifiée même avant la restauration du store.
     if (!actif.current || joueur.current !== joueurCourant.current || joueur.current !== (getSession()?.user?.id || null)) return

@@ -26,8 +26,20 @@ export default class EcranSecours extends Component {
   }
 
   render() {
-    return this.state.erreur ? <PagePlantee /> : this.props.children
+    return this.state.erreur ? (this.props.simple ? <SitePlante /> : <PagePlantee />) : this.props.children
   }
+}
+
+// L'en-tête ou le menu a planté : ni traduction, ni lien du routeur, ni données ne sont sûrs ici.
+function SitePlante() {
+  return (
+    <main role="alert" style={{ maxWidth: '28rem', margin: '0 auto', padding: '4rem 1.25rem', textAlign: 'center', fontFamily: 'system-ui, sans-serif' }}>
+      <p style={{ fontSize: '3rem' }} aria-hidden>🛠️</p>
+      <h1 style={{ fontSize: '1.5rem', fontWeight: 600 }}>RévizSTMG a rencontré un problème</h1>
+      <p style={{ margin: '0.75rem 0 1.5rem' }}>Tes révisions sont conservées. Recharge la page ; si le problème revient, écris-nous à revizstmg@gmail.com.</p>
+      <button type="button" onClick={() => window.location.assign(window.location.pathname)} style={{ minHeight: '3rem', padding: '0 1.5rem', borderRadius: '999px', background: '#2c2a26', color: '#fff', fontWeight: 600 }}>Recharger</button>
+    </main>
+  )
 }
 
 function PagePlantee() {

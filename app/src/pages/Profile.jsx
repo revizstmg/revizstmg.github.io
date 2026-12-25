@@ -86,7 +86,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
     if (busy) return
     if (!confirm(state.account?.id ? t('deleteAccountConfirm') : tr('Effacer toutes les données de cet appareil ?'))) return
     // Un abonnement payant est résilié en même temps que le compte : une seconde confirmation, pour ne pas le perdre sans l'avoir voulu.
-    if (state.account?.id && niveauAcces !== 'gratuit' && !confirm(tr('Ton abonnement payant sera résilié tout de suite. Tu confirmes une dernière fois ?'))) return
+    if (state.account?.id && niveauAcces !== 'gratuit' && !confirm(tr('Si tu as un abonnement payant, il sera résilié tout de suite. Tu confirmes une dernière fois ?'))) return
     setBusy(true)
     let deletionRequested = false
     // La base efface tout ce que l'app a publié ou envoyé pour cet élève

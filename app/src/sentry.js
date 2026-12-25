@@ -14,7 +14,7 @@ const SITE = 'https://revizstmg.github.io'
 const MAX_PAR_VISITE = 5
 
 // Bruit connu : coupures réseau, actions annulées, avertissements sans effet pour l'élève.
-const IGNOREES = /ResizeObserver loop|^Script error|^Failed to fetch$|^NetworkError|^Load failed$|network connection was lost|AbortError|aborted|NotAllowedError/i
+const IGNOREES = /ResizeObserver loop|^Script error|^Failed to fetch$|^NetworkError|^Load failed$|network connection was lost|AbortError|aborted|NotAllowedError|Le serveur ne répond pas|Pas de connexion|La requête a expiré|La session a changé/i
 const MODULE_ABSENT = /dynamically imported module|Importing a module script failed|Unable to preload/i
 
 // Adresse sans rien de personnel : les adresses de cours sont publiques, les autres sont réduites à leur
@@ -32,9 +32,14 @@ export function messagePropre(message) {
     .replace(/[^\s"'<>]+@[^\s"'<>]+/g, '[e-mail]')
     .replace(/[0-9a-f]{8}-[0-9a-f-]{27,}/gi, '[id]')
     .replace(/[\w-]{24,}(\.[\w-]+)*/g, '[code]')
+    .replace(/stmg-[a-z0-9]+/gi, '[code]')
+    .replace(/\+?\d[\d .-]{6,}\d/g, '[numéro]')
     .replace(/"[^"]*"|«[^»]*»|“[^”]*”/g, '"…"')
     .slice(0, 300)
 }
+
+// JSON.parse recopie dans son message un morceau du texte lu : on n'en garde rien.
+const messageErreur = (v) => (v.type === 'SyntaxError' && /JSON|unexpected|unterminated|expected/i.test(v.value || '') ? 'JSON illisible' : messagePropre(v.value))
 
 const versionDuSite = () => document.querySelector('meta[name="revizstmg-version"]')?.content || 'inconnue'
 
@@ -43,10 +48,11 @@ export function evenementPropre(evenement, { hash = '', agent = '' } = {}) {
   const valeurs = evenement?.exception?.values || []
   if (!valeurs.length) return null
   const cadres = valeurs.flatMap((v) => v.stacktrace?.frames || [])
-  if (cadres.some((c) => /-extension:\/\//.test(c.filename || ''))) return null
+  // La ligne fautive est la dernière : une extension seulement traversée ne fait pas écarter une erreur du site.
+  if (valeurs.some((v) => /-extension:\/\//.test(v.stacktrace?.frames?.at(-1)?.filename || ''))) return null
   const duSite = cadres.some((c) => (c.filename || '').startsWith(SITE))
   if (!duSite && !valeurs.some((v) => MODULE_ABSENT.test(v.value || ''))) return null
-  const ecran = ecranSansCode(hash)
+  const ecran = evenement.tags?.ecran || ecranSansCode(hash)
   return {
     event_id: evenement.event_id,
     timestamp: evenement.timestamp,
@@ -60,7 +66,7 @@ export function evenementPropre(evenement, { hash = '', agent = '' } = {}) {
     exception: {
       values: valeurs.map((v) => ({
         type: messagePropre(v.type),
-        value: messagePropre(v.value),
+        value: messageErreur(v),
         mechanism: v.mechanism && { type: v.mechanism.type, handled: v.mechanism.handled },
         stacktrace: { frames: (v.stacktrace?.frames || []).map((c) => ({
           filename: String(c.filename || '').split(/[?#]/)[0], function: c.function, lineno: c.lineno, colno: c.colno, in_app: c.in_app,
@@ -74,6 +80,7 @@ let client = null
 let chargement = 0
 let envoyees = 0
 const dejaVues = new Set()
+const enAttente = []
 
 // Vrai pendant le téléchargement de la bibliothèque : son échec ne doit pas recharger la page (voir main.jsx).
 export const sentryEnChargement = () => chargement > 0
@@ -99,9 +106,10 @@ async function clientSentry() {
       beforeSend: (e) => evenementPropre(e, { hash: window.location.hash, agent: navigator.userAgent }),
     })
     nouveau.init()
-    client = { envoyer: (erreur, plantee) => {
+    client = { envoyer: (erreur, plantee, ecran) => {
       const portee = new Scope()
       portee.setTag('page_plantee', plantee ? 'oui' : 'non')
+      portee.setTag('ecran', ecran)
       nouveau.captureException(erreur, { mechanism: { type: plantee ? 'page' : 'global', handled: false } }, portee)
     } }
     return client
@@ -109,20 +117,28 @@ async function clientSentry() {
 }
 
 // Signale une erreur. `plantee` : l'élève voit l'écran de secours. Ne lève jamais d'exception.
-export async function signalerPlantage(erreur, plantee = false) {
+export async function signalerPlantage(brut, plantee = false, ecran = ecranSansCode(window.location.hash)) {
   try {
-    if (!SUIVI_ERREURS || window.location.origin !== SITE || neRienSuivre() || navigator.onLine === false) return
-    if (!(erreur instanceof Error) || erreur.name === 'AbortError' || IGNOREES.test(`${erreur.name}: ${erreur.message}`) || IGNOREES.test(erreur.message)) return
+    if (!SUIVI_ERREURS || window.location.origin !== SITE || neRienSuivre()) return
+    // Hors ligne : signalée au retour du réseau, si la page est encore ouverte.
+    if (navigator.onLine === false) {
+      if (enAttente.length < MAX_PAR_VISITE) enAttente.push([brut, plantee, ecran])
+      return
+    }
+    // Rejet sans objet Error (texte, réponse…) : on garde son message.
+    const erreur = brut instanceof Error ? brut : typeof brut === 'string' || typeof brut?.message === 'string' ? new Error(String(brut?.message || brut)) : null
+    if (!erreur || erreur.name === 'AbortError' || IGNOREES.test(`${erreur.name}: ${erreur.message}`) || IGNOREES.test(erreur.message)) return
     const cle = `${erreur.name}|${erreur.message}|${String(erreur.stack || '').slice(0, 300)}`
     if (dejaVues.has(cle) || envoyees >= MAX_PAR_VISITE) return
     dejaVues.add(cle)
     envoyees++
     const c = await clientSentry()
-    c.envoyer(erreur, plantee)
+    c.envoyer(erreur, plantee, ecran)
   } catch { /* le suivi des erreurs ne doit jamais gêner l'élève */ }
 }
 
 export function initSuiviErreurs() {
   window.addEventListener('error', (e) => { if (e.error) signalerPlantage(e.error) })
   window.addEventListener('unhandledrejection', (e) => signalerPlantage(e.reason))
+  window.addEventListener('online', () => { for (const x of enAttente.splice(0)) signalerPlantage(...x) })
 }

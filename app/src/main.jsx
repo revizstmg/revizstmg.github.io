@@ -4,6 +4,7 @@ import { HashRouter } from 'react-router-dom'
 import { StoreProvider } from './store.jsx'
 import { FocusProvider } from './focus.jsx'
 import App from './App.jsx'
+import EcranSecours from './components/EcranSecours.jsx'
 import { initPwa } from './pwa.js'
 import { initSuiviErreurs, sentryEnChargement } from './sentry.js'
 import './polices.css'
@@ -40,12 +41,14 @@ window.addEventListener('load', () => {
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     {/* HashRouter : fonctionne sur GitHub Pages et en local sans configuration serveur. */}
-    <HashRouter>
-      <StoreProvider>
-        <FocusProvider>
-          <App />
-        </FocusProvider>
-      </StoreProvider>
-    </HashRouter>
+    <EcranSecours simple>
+      <HashRouter>
+        <StoreProvider>
+          <FocusProvider>
+            <App />
+          </FocusProvider>
+        </StoreProvider>
+      </HashRouter>
+    </EcranSecours>
   </React.StrictMode>,
 )

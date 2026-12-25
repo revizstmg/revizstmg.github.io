@@ -3,6 +3,7 @@ import {Link,Navigate,useNavigate,useParams} from 'react-router-dom'
 import {useStore,useThemeTimer} from '../store.jsx'
 import {getSubject,getChapter,themeChapters} from '../data/index.js'
 import {chapterMission,missionSubjects,nextMissionTarget,missionUrl,bossResult} from '../data/missions.js'
+import {subjectsForProf} from '../data/tracks.js'
 import {missionStatus,MISSION_PASS} from '../data/missionProgress.js'
 import {missionMessages,missionFormat as fmt} from '../i18n/missions.js'
 import {CourseText} from '../components/Course.jsx'
@@ -15,7 +16,8 @@ const cours = { fr: 'Cours', en: 'Lessons', es: 'Cursos', it: 'Lezioni', de: 'Ku
 export default function Missions() {
  const {state}=useStore(),{sid,tid,cidx}=useParams()
  if(!state.track)return <Navigate to="/" replace/>
- if(!missionSubjects(state.track).some(s=>s.id===sid&&s.chapters.some(t=>t.id===tid)))return <Introuvable retour={{to:'/cours',label:cours[state.lang] || cours.fr}}/>
+ const visibles=state.account?.role==='prof'?subjectsForProf(state.track):missionSubjects(state.track)
+ if(!visibles.some(s=>s.chapters?.length&&s.id===sid&&s.chapters.some(t=>t.id===tid)))return <Introuvable retour={{to:'/cours',label:cours[state.lang] || cours.fr}}/>
  return <MissionPage key={(state.account?.id || 'trial')+':'+sid+':'+tid+':'+cidx} sid={sid} tid={tid} index={Number(cidx)}/>
 }
 function MissionPage({sid,tid,index}) {

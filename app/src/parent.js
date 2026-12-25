@@ -142,6 +142,27 @@ export async function fetchChildByCode(code) {
 export function getLinkedChild() {
   try { return localStorage.getItem('stmg_parent_link') || '' } catch { return '' }
 }
+// Plusieurs enfants sur le même appareil : la liste des codes reliés ; `stmg_parent_link` reste celui affiché.
+export function getLinkedChildren() {
+  try {
+    const v = JSON.parse(localStorage.getItem('stmg_parent_links') || '[]')
+    const l = Array.isArray(v) ? v.filter((x) => typeof x?.code === 'string' && x.code) : []
+    const actif = getLinkedChild()
+    return !actif || l.some((x) => x.code === actif) ? l : [...l, { code: actif, name: '' }]
+  } catch { return [] }
+}
+export function rememberChild(code, name) {
+  const c = normParentCode(code)
+  const l = getLinkedChildren()
+  const suite = l.some((x) => x.code === c) ? l.map((x) => (x.code === c ? { code: c, name: name || x.name } : x)) : [...l, { code: c, name: name || '' }].slice(-8)
+  try { localStorage.setItem('stmg_parent_links', JSON.stringify(suite)) } catch { /* stockage indisponible */ }
+  return suite
+}
+export function forgetChild(code) {
+  const suite = getLinkedChildren().filter((x) => x.code !== code)
+  try { localStorage.setItem('stmg_parent_links', JSON.stringify(suite)) } catch { /* stockage indisponible */ }
+  return suite
+}
 export function setLinkedChild(code) {
   try {
     const c = normParentCode(code)

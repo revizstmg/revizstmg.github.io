@@ -85,13 +85,14 @@ export function lireProgression(compte) {
   return proprete((tout && tout[compte]) || copie[compte] || vide())
 }
 
-export function ecrireProgression(compte, prog) {
+export function ecrireProgression(compte, prog, silencieux = false) {
   const propre = proprete(prog)
   copie = { ...copie, [compte]: propre }
   try {
     const tout = lireTout() || {}
     localStorage.setItem(CLE_PROGRESSION, JSON.stringify({ ...tout, [compte]: propre }))
   } catch { /* stockage indisponible : la copie en mémoire suffit pour cette session */ }
+  if (!silencieux && typeof window !== 'undefined') window.dispatchEvent?.(new Event('stmg-labo'))
   return propre
 }
 

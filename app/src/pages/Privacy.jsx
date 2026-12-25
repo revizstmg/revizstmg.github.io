@@ -80,13 +80,13 @@ export default function Privacy() {
       </Section>
 
       <Section title="6. Visibilité au sein de ta classe">
-        <p><TexteRiche texte={"Si tu rejoins une classe, un défi entre amis, le classement ou l'espace parent, ton **nom, ta photo et tes scores** sont partagés : nom complet dans ta classe, prénom et initiale du nom pour tes amis et le classement. Ton **adresse e-mail n'est jamais montrée**. Tu peux quitter une classe à tout moment. Le suivi parent n'est actif que si tu l'actives dans « Mon espace » ; le désactiver efface ce qui avait été partagé."} /></p>
+        <p><TexteRiche texte={"Si tu rejoins une classe, un défi entre amis, le classement ou l'espace parent, ton **nom, ta photo et tes scores** sont partagés : nom complet dans ta classe, prénom et initiale du nom pour tes amis et le classement. Ton **adresse e-mail n'est jamais montrée**. Tu peux quitter une classe à tout moment. Le suivi parent n'est actif que si tu l'actives dans « Paramètres » ; le désactiver efface ce qui avait été partagé."} /></p>
         <p><TexteRiche texte={"Les espaces partagés sont protégés par les règles d’accès de la base. Selon l’espace, l’accès dépend de ton compte, de ton rôle, de ta classe ou du code que tu partages. Utilise un prénom ou un surnom ; la photo est facultative."} /></p>
       </Section>
 
       <Section title="7. Durée de conservation">
         <p><TexteRiche texte={"Tes données sont conservées **tant que ton compte existe**. Un compte resté **inactif plus de 24 mois** peut être supprimé après information."} /></p>
-        <p><TexteRiche texte={"Quand tu supprimes ton compte (« Supprimer mon compte » dans [[Mon espace|/moi]]), tout est **effacé aussitôt** : ton compte de connexion et ton **adresse e-mail**, ta progression, tes notes et tes notes de classe, ta classe et tes contributions, tes amis et tes duels, le suivi parent, tes signalements d'erreurs, ton abonnement au rappel téléphone, et tout ce que l'application gardait sur l'appareil où tu fais la suppression. Le code du site, publié sur GitHub, ne contient aucune donnée d'élève."} /></p>
+        <p><TexteRiche texte={"Quand tu supprimes ton compte (« Supprimer mon compte » dans [[Paramètres|/parametres]]), tout est **effacé aussitôt** : ton compte de connexion et ton **adresse e-mail**, ta progression, tes notes et tes notes de classe, ta classe et tes contributions, tes amis et tes duels, le suivi parent, tes signalements d'erreurs, ton abonnement au rappel téléphone, et tout ce que l'application gardait sur l'appareil où tu fais la suppression. Le code du site, publié sur GitHub, ne contient aucune donnée d'élève."} /></p>
         <p><TexteRiche texte={"Si tu as un abonnement, il est **résilié immédiatement** quand tu supprimes ton compte. Stripe conserve les données de paiement et les factures le temps exigé par la loi."} /></p>
         <p><TexteRiche texte={"Il ne reste, pour une durée limitée, que ce qui échappe à l'application : les journaux techniques et sauvegardes de l'hébergeur (Supabase), effacés à leur rotation ; les e-mails que tu nous aurais écrits, que nous supprimons sur demande ; et la copie locale gardée par un autre appareil où tu étais connecté, jusqu'à ce que tu t'y déconnectes ou effaces les données du site."} /></p>
         <p><TexteRiche texte={"L'abonnement au rappel téléphone est aussi désactivé dès que tu arrêtes le rappel ou que tu te déconnectes. Les signalements d'erreurs sont gardés le temps de corriger le contenu."} /></p>
@@ -100,9 +100,9 @@ export default function Privacy() {
       <Section title="9. Tes droits">
         <p><TexteRiche texte={"Conformément au RGPD, tu disposes des droits d'**accès**, de **rectification**, d'**effacement**, de **limitation**, de **portabilité** et d'**opposition**, ainsi que du droit de **retirer ton consentement** à tout moment. En pratique :"} /></p>
         <ul className="list-disc space-y-1 ps-5">
-          <li><TexteRiche texte={"**Accéder / rectifier** tes informations depuis « Mon espace » (profil et paramètres)."} /></li>
-          <li><TexteRiche texte={"**Supprimer ton compte et tes données** depuis [[Mon espace|/moi]] (bouton « Supprimer mon compte »)."} /></li>
-          <li><TexteRiche texte={"**Télécharger tes données** depuis [[Mon espace|/moi]] (bouton « Télécharger mes données »)."} /></li>
+          <li><TexteRiche texte={"**Accéder / rectifier** tes informations depuis « Paramètres » (profil)."} /></li>
+          <li><TexteRiche texte={"**Supprimer ton compte et tes données** depuis [[Paramètres|/parametres]] (bouton « Supprimer mon compte »)."} /></li>
+          <li><TexteRiche texte={"**Télécharger tes données** depuis [[Paramètres|/parametres]] (bouton « Télécharger mes données »)."} /></li>
           <li><TexteRiche texte={"**Exercer un autre droit** : écris à [[revizstmg@gmail.com|mailto:revizstmg@gmail.com]]."} /></li>
         </ul>
         <p><TexteRiche texte={"Nous répondons dans un délai maximal d'**un mois**. Tu peux aussi introduire une réclamation auprès de la **CNIL** :"} />{' '}<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#84671b] underline dark:text-[#d9bd77]">www.cnil.fr</a></p>
