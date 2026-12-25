@@ -73,10 +73,10 @@ export async function activerRappelsPush(heure, valide = () => true) {
       if (!courant() || !cle) return false
       const reg = await withNetworkTimeout(() => navigator.serviceWorker.ready, 3000)
       if (!courant()) return false
-      let abonnement = await reg.pushManager.getSubscription()
+      let abonnement = await reg.pushManager.getSubscription(), nouveau = false
       if (!courant()) return false
       if (!abonnement) {
-        abonnement = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) })
+        abonnement = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(cle) }); nouveau = true
         if (!courant()) { await retirerObsolete(abonnement, operation); return false }
       }
       const j = abonnement.toJSON()
@@ -84,7 +84,8 @@ export async function activerRappelsPush(heure, valide = () => true) {
       try { fuseau = Intl.DateTimeFormat().resolvedOptions().timeZone || fuseau } catch { /* fuseau par défaut */ }
       if (!courant()) return false
       // Le serveur passe toutes les 10 minutes : après 23 h 50, il n'y aurait plus de passage ce jour-là.
-      const ok = await ecrire(operation, 'revizstmg_push_abonner', { p_endpoint: j.endpoint, p_p256dh: j.keys?.p256dh || '', p_auth: j.keys?.auth || '', p_minute: Math.min(1430, minuteDuJour(heure)), p_fuseau: fuseau }, courant)
+      // Refusé par le serveur (trop d'appareils…) : sans abonnement ici, le rappel local reprend le relais.
+      const ok = await ecrire(operation, 'revizstmg_push_abonner', { p_endpoint: j.endpoint, p_p256dh: j.keys?.p256dh || '', p_auth: j.keys?.auth || '', p_minute: Math.min(1430, minuteDuJour(heure)), p_fuseau: fuseau }, courant).catch(async (e) => { if (nouveau || [400, 403, 409, 422].includes(e?.status)) await retirerObsolete(abonnement, operation); throw e })
       return courant() && ok
     }, 20000)
   } catch { return false }

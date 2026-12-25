@@ -9,7 +9,7 @@ export function pendingQuizResults(owner) {
 }
 export function queueQuizResult(owner, result) {
   if (!owner) throw new Error('Reconnecte-toi pour transmettre ton résultat.')
-  const entry={...result,id:globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`}
+  const entry={finiLe:new Date().toISOString(),...result,id:globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`}
   const entries=pendingQuizResults(owner).filter(e=>e.quizId!==result.quizId)
   localStorage.setItem(key(owner),JSON.stringify([...entries,entry]));notify();return entry
 }

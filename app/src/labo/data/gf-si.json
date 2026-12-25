@@ -1188,9 +1188,9 @@
     },
     {
       "id": "v24",
-      "texte": "Une donnée isolée comme « 240 » a un sens à elle seule.",
+      "texte": "Une information n’a pas besoin de contexte pour être utile.",
       "vrai": false,
-      "explication": "Il faut la mettre en contexte pour en faire une information.",
+      "explication": "C’est le contexte (qui, quoi, quand) qui transforme une donnée en information.",
       "section": 25,
       "niveau": 1
     },

@@ -61,7 +61,9 @@ function corrigerTexte(q, rep) {
   if (vide(rep)) return sansReponse(max, attendu)
   const t = normaliserTexte(rep)
   // `refuses` : formulations qui annulent la réponse (« pas faisable »), même si un mot accepté est présent ; « ^non » = seulement en début de réponse.
-  if ((q.refuses || []).some((m) => (m[0] === '^' ? `${t} `.startsWith(`${m.slice(1)} `) : contient(t, m)))) return resultat(max, 0, { eleve: String(rep).trim(), attendu })
+  // « pas du tout faisable », « pas vraiment rentable » : une négation suivie d'un mot de renfort annule aussi la réponse.
+  const nie = q.refuses && groupes.flat().some((m) => new RegExp(`\\b(?:pas|aucunement|nullement)(?: (?:du tout|vraiment|reellement|totalement|encore|assez|suffisamment|etre|financierement|economiquement|a priori))* ${m}\\b`).test(t))
+  if (nie || (q.refuses || []).some((m) => (m[0] === '^' ? `${t} `.startsWith(`${m.slice(1)} `) : contient(t, m)))) return resultat(max, 0, { eleve: String(rep).trim(), attendu })
   const trouves = groupes.filter((g) => g.some((m) => contient(t, m))).length
   return resultat(max, groupes.length ? trouves / groupes.length : 0, { eleve: String(rep).trim(), attendu })
 }

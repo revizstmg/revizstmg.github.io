@@ -1749,9 +1749,9 @@
     },
     {
       "id": "v26",
-      "texte": "Le délai clients se calcule à partir du chiffre d'affaires HT.",
+      "texte": "Le délai fournisseurs se calcule en divisant les dettes fournisseurs par le chiffre d'affaires.",
       "vrai": false,
-      "explication": "Les créances clients sont TTC, donc on prend le CA TTC : créances ÷ CA TTC × 360.",
+      "explication": "On les rapporte aux achats TTC : dettes fournisseurs ÷ achats TTC × 360.",
       "section": 6,
       "niveau": 1
     },

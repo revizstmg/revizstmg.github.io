@@ -922,9 +922,9 @@
     },
     {
       "id": "v2",
-      "texte": "Le budget de trésorerie est le plus décisif pour la survie à court terme.",
-      "vrai": true,
-      "explication": "Il repère les périodes de tension avant qu'elles arrivent.",
+      "texte": "Le budget des ventes suffit pour repérer les mois où l'argent manquera.",
+      "vrai": false,
+      "explication": "C'est le rôle du budget de trésorerie : il tient compte des dates d'encaissement et de décaissement.",
       "section": 12,
       "niveau": 1
     },
@@ -978,9 +978,9 @@
     },
     {
       "id": "v9",
-      "texte": "Plus le délai de récupération est court, moins le risque est élevé.",
-      "vrai": true,
-      "explication": "C'est un critère de prudence.",
+      "texte": "Plus le délai de récupération est long, moins le risque est élevé.",
+      "vrai": false,
+      "explication": "C'est l'inverse : plus il est court, plus vite la mise est récupérée.",
       "section": 14,
       "niveau": 1
     },
@@ -1018,17 +1018,17 @@
     },
     {
       "id": "v14",
-      "texte": "Le budget des approvisionnements prévoit les achats de matières nécessaires.",
-      "vrai": true,
-      "explication": "Il suit le budget de production.",
+      "texte": "Le budget des approvisionnements prévoit les quantités à fabriquer.",
+      "vrai": false,
+      "explication": "C'est le budget de production. Le budget des approvisionnements prévoit les achats de matières.",
       "section": 12,
       "niveau": 1
     },
     {
       "id": "v15",
-      "texte": "Le budget de trésorerie détaille les encaissements et les décaissements mois par mois.",
-      "vrai": true,
-      "explication": "Il repère les périodes de tension.",
+      "texte": "Le budget de trésorerie enregistre une vente à crédit le mois de la facture.",
+      "vrai": false,
+      "explication": "Il l'enregistre le mois où le client paie : seuls les encaissements et décaissements comptent.",
       "section": 12,
       "niveau": 1
     },
@@ -1042,9 +1042,9 @@
     },
     {
       "id": "v17",
-      "texte": "Des charges réelles inférieures aux charges prévues donnent un écart favorable.",
-      "vrai": true,
-      "explication": "On a dépensé moins que prévu.",
+      "texte": "Des charges réelles inférieures aux charges prévues donnent un écart défavorable.",
+      "vrai": false,
+      "explication": "On a dépensé moins que prévu : l'écart est favorable.",
       "section": 13,
       "niveau": 1
     },
@@ -1090,9 +1090,9 @@
     },
     {
       "id": "v23",
-      "texte": "Après avoir qualifié un écart, il faut chercher la cause puis décider d’une action corrective.",
-      "vrai": true,
-      "explication": "C’est la démarche de l’analyse d’écart.",
+      "texte": "Face à un écart défavorable, on choisit l’action corrective avant d’en chercher la cause.",
+      "vrai": false,
+      "explication": "On qualifie l’écart, on cherche sa cause, puis on décide de l’action.",
       "section": 13,
       "niveau": 1
     },
@@ -1122,9 +1122,9 @@
     },
     {
       "id": "v27",
-      "texte": "Au-delà du délai de récupération, l’investissement devient bénéficiaire.",
-      "vrai": true,
-      "explication": "La mise est récupérée.",
+      "texte": "Un investissement est bénéficiaire dès la première année de gains.",
+      "vrai": false,
+      "explication": "Il faut d’abord récupérer la mise : c’est ce que mesure le délai de récupération.",
       "section": 14,
       "niveau": 1
     },
@@ -1154,9 +1154,9 @@
     },
     {
       "id": "v31",
-      "texte": "Si les gains annuels doublent (gains constants), le délai de récupération est divisé par deux.",
-      "vrai": true,
-      "explication": "Délai = montant investi ÷ gain annuel.",
+      "texte": "Si les gains annuels doublent (gains constants), le délai de récupération double aussi.",
+      "vrai": false,
+      "explication": "Il est divisé par deux : délai = montant investi ÷ gain annuel.",
       "section": 14,
       "niveau": 1
     },

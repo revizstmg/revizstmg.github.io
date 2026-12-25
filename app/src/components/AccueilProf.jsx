@@ -60,7 +60,7 @@ export default function AccueilProf() {
     const connue = !!state.teacherClasses?.length
     let vivant = true
     setChargement(!connue); setErreurListe(false)
-    fetchTeacherClasses(compte).then((rows) => { if (vivant && (rows?.length || (connue && rows))) { setTeacherClasses(rows.map((c) => ({ code: c.code, label: c.label }))); if (rows.length && !rows.some((c) => c.code === state.classCode)) setClassCode(rows[0].code) } }).catch(() => { if (vivant) setErreurListe(true) }).finally(() => { if (vivant) setChargement(false) })
+    fetchTeacherClasses(compte).then((rows) => { if (vivant && (rows?.length || (connue && rows))) { setTeacherClasses(rows.map((c) => ({ code: c.code, label: c.label }))); if (!rows.some((c) => c.code === state.classCode)) setClassCode(rows[0]?.code || '') } }).catch(() => { if (vivant) setErreurListe(true) }).finally(() => { if (vivant) setChargement(false) })
     return () => { vivant = false }
   }, [compte, essai]) // eslint-disable-line react-hooks/exhaustive-deps
   const prenom = state.profile?.firstName?.trim() || ''

@@ -110,9 +110,12 @@ function HostView({ session: initial, t, onExit }) {
   const [busy, setBusy] = useState(false)
   const [erreur, setErreur] = useState(false)
   const id = initial.id
+  const action = useRef(0)
   const haut = useHautDuDirect(`${session.phase}:${session.current_index || 0}`)
   const refresh = useCallback(async () => {
-    try { const [s, p] = await Promise.all([fetchLive(id), fetchPlayers(id)]); if (s) setSession(s); setPlayers(p) } catch { /* */ }
+    // Une lecture partie avant la dernière action montrerait l'ancienne question : elle est ignorée.
+    const depart = action.current
+    try { const [s, p] = await Promise.all([fetchLive(id), fetchPlayers(id)]); if (s && depart === action.current) setSession(s); setPlayers(p) } catch { /* */ }
   }, [id])
   useEffect(() => { refresh(); const iv = setInterval(refresh, 1800); return () => clearInterval(iv) }, [refresh])
 
@@ -121,7 +124,7 @@ function HostView({ session: initial, t, onExit }) {
   const q = qs[idx]
   const answeredCount = players.filter((p) => p.answers && p.answers[idx] !== undefined).length
   // Le changement n'est affiché qu'une fois enregistré : sinon le professeur avance seul, les élèves restent à la question d'avant.
-  const set = async (patch) => { setBusy(true); setErreur(false); try { await updateLive(id, patch); setSession((s) => ({ ...s, ...patch })) } catch { setErreur(true) } finally { setBusy(false) } }
+  const set = async (patch) => { setBusy(true); setErreur(false); action.current++; try { await updateLive(id, patch); action.current++; setSession((s) => ({ ...s, ...patch })) } catch { setErreur(true) } finally { setBusy(false) } }
   const start = () => set({ phase: 'question', current_index: 0, q_started_at: new Date().toISOString() })
   const reveal = () => set({ phase: 'reveal' })
   const next = () => idx + 1 < qs.length ? set({ phase: 'question', current_index: idx + 1, q_started_at: new Date().toISOString() }) : set({ phase: 'ended' })
@@ -369,7 +372,7 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
     return (
       <div className="space-y-3">
         {Header}
-        <QTimer startedAt={session.q_started_at} />
+        <QTimer key={idx} depart={() => (vue.current.idx === idx ? vue.current.quand : 0)} />
         <div className="card p-5 text-center">
           <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('question')} {idx + 1} / {(session.questions || []).length}</p>
           <h2 className="mt-2 font-display text-lg font-semibold leading-snug">{q.q}</h2>
@@ -416,9 +419,9 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
       {Header}
       <div className="card card-lux p-8 text-center">
         <div className="text-4xl">🏁</div>
-        <h2 className="mt-2 font-display text-2xl font-semibold">{rank === 1 ? `🥇 ${t('youWon')}` : t('gameOver')}</h2>
+        <h2 className="mt-2 font-display text-2xl font-semibold">{rank === 1 && myScore > 0 ? `🥇 ${t('youWon')}` : t('gameOver')}</h2>
         <p className="mt-2 font-display text-3xl font-bold" style={{ color: 'var(--c-accent-texte)' }}>{myScore} pts</p>
-        {rank ? <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{medal(rank - 1)} {t('yourRank')}</p> : null}
+        {rank ? <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{myScore > 0 ? medal(rank - 1) : `#${rank}`} {t('yourRank')}</p> : null}
       </div>
       <button onClick={onExit} className="btn-ghost w-full">{t('close')}</button>
     </div>
@@ -426,12 +429,16 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
 }
 
 // Barre de temps indicative (repère visuel, l'hôte garde la main).
-function QTimer({ startedAt }) {
+// `depart` : début mesuré par cet appareil, comme pour les points (l'horloge du téléphone peut être décalée).
+function QTimer({ startedAt, depart }) {
+  const debut = useRef(depart)
+  debut.current = depart
   const [left, setLeft] = useState(QT)
   useEffect(() => {
     const tick = () => {
-      if (!startedAt) { setLeft(QT); return }
-      const el = (Date.now() - new Date(startedAt).getTime()) / 1000
+      const quand = debut.current ? debut.current() : startedAt ? new Date(startedAt).getTime() : 0
+      if (!quand) { setLeft(QT); return }
+      const el = (Date.now() - quand) / 1000
       setLeft(Math.max(0, QT - el))
     }
     tick(); const iv = setInterval(tick, 250); return () => clearInterval(iv)

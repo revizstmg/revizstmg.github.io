@@ -1820,7 +1820,7 @@
      },
      {
       "t": "p",
-      "c": "Le **RGPD** (Règlement Général sur la Protection des Données, 2018) impose le **consentement** de la personne, le droit d’**accès**, de **rectification** et à l’**oubli**, la **minimisation** (ne collecter que le nécessaire). En France, la **CNIL** veille à son respect et peut sanctionner."
+      "c": "Le **RGPD** (Règlement Général sur la Protection des Données, 2018) impose une **base légale** à chaque traitement (consentement de la personne, contrat, obligation légale…), le droit d’**accès**, de **rectification** et à l’**oubli**, la **minimisation** (ne collecter que le nécessaire). En France, la **CNIL** veille à son respect et peut sanctionner."
      },
      {
       "t": "warning",
@@ -1831,7 +1831,7 @@
       "kind": "vf",
       "q": "Selon le RGPD, une organisation peut collecter toutes les données personnelles qu’elle veut.",
       "a": "Faux : le principe de minimisation impose de ne collecter que le nécessaire.",
-      "explain": "Le RGPD exige aussi le consentement et garantit un droit d’accès, de rectification et à l’oubli."
+      "explain": "Le RGPD exige aussi une base légale (le consentement, un contrat, une obligation légale…) et garantit un droit d’accès, de rectification et à l’oubli."
      }
     ]
    },

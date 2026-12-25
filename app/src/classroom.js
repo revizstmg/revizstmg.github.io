@@ -35,7 +35,8 @@ export async function upsertMember({ classCode, name, photo, role, xp, streak, c
   const rows = await res.json().catch(() => [])
   if (Array.isArray(rows) && rows.length) { noterInscrit(cc); return true }
   if (row.role !== 'prof' && dejaInscrit(cc)) return false
-  await fetchClassByCode(cc)
+  // Classe supprimée entre-temps : ne pas réinscrire l'élève dans une classe fantôme.
+  if (!(await fetchClassByCode(cc)) && row.role !== 'prof') return false
   await send('POST', 'class_member?on_conflict=class_code,device_id', [row], 'resolution=merge-duplicates,return=minimal')
   noterInscrit(cc)
   return true
@@ -66,7 +67,7 @@ export async function updateMemberships({ accountId, xp, streak, coursesWeek, su
 // classement exige d'être membre de la classe).
 export async function ensureMember({ classCode, name, photo }) {
   if (dejaInscrit(classCode)) return
-  await fetchClassByCode(classCode)
+  if (!(await fetchClassByCode(classCode))) throw Object.assign(new Error('Classe introuvable'), { status: 403 })
   await send('POST', 'class_member?on_conflict=class_code,device_id', [{
     class_code: normalizeCode(classCode), device_id: deviceId(), name: String(name || '').slice(0, 40),
     photo: photo ? String(photo).slice(0, 40000) : null, role: 'eleve', week: isoWeekKey(), active_day: todayKey(),
@@ -219,11 +220,13 @@ export async function approveQuiz(id) { await send('PATCH', `class_quiz?id=eq.${
 export async function assignQuiz(id, dueAt) { await send('PATCH', `class_quiz?id=eq.${enc(id)}`, { due_at: dueAt || null }, 'return=minimal') }
 export async function deleteQuiz(id) { await send('DELETE', `class_quiz?id=eq.${enc(id)}`) }
 
-export async function submitQuizResult({ quizId, name, score, total }) {
+export async function submitQuizResult({ quizId, name, score, total, finiLe }) {
+  // Heure de fin du QCM, pas celle de l'envoi : fini à temps sans réseau, il n'est pas en retard.
+  const fini = Date.parse(finiLe || '')
   await send('POST', 'class_quiz_result?on_conflict=quiz_id,device_id', [{
     quiz_id: quizId, device_id: deviceId(), name: String(name || '').slice(0, 40),
     score: Math.max(0, Math.min(1000, Math.round(score || 0))), total: Math.max(0, Math.min(1000, Math.round(total || 0))),
-    updated_at: new Date().toISOString(),
+    updated_at: new Date(fini > 0 && fini < Date.now() ? fini : Date.now()).toISOString(),
   }], 'resolution=merge-duplicates,return=minimal')
 }
 export async function fetchQuizResults(quizId) {
@@ -342,7 +345,8 @@ export function genClassCode() {
 // Code retrouvé dans un texte collé (« Code : stmg-abc23. », lien d'invitation, code sans « stmg- »).
 export function lireCodeClasse(texte) {
   const s = String(texte || '').toLowerCase().replace(/[‐-―−]/g, '-')
-  const m = s.match(/stmg[-\s]*([a-z0-9]{5,8})(?![a-z0-9])/)
+  // « … classe RévizSTMG droit : stmg-abc23 » : le vrai code a un tiret, et vient en dernier.
+  const m = [...s.matchAll(/stmg-([a-z0-9]{5,8})(?![a-z0-9])/g)].pop() || s.match(/stmg[-\s]*([a-z0-9]{5,8})(?![a-z0-9])/)
   if (m) return `stmg-${m[1]}`
   const seul = s.trim()
   return /^([a-z0-9]{5}|[a-z0-9]{8})$/.test(seul) ? `stmg-${seul}` : normalizeCode(texte)
@@ -398,8 +402,8 @@ export async function classCodeProblem(code) {
     const classe = await fetchClassByCode(cc)
     if (!classe || classe.code !== cc) return 'classCodeUnknown'
     return await isBanned(cc) ? 'bannedFromClass' : null
-  } catch {
-    return 'classCodeCheckFailed'
+  } catch (e) {
+    return /patiente/i.test(e?.message || '') ? 'classCodeTooMany' : 'classCodeCheckFailed'
   }
 }
 // Supprime une classe et son contenu. Le contenu part d'abord : une fois la classe effacée, le professeur n'y a plus accès.

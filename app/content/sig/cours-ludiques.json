@@ -1497,7 +1497,7 @@
      },
      {
       "t": "p",
-      "c": "Le **RGPD (Règlement Général sur la Protection des Données)** encadre le traitement des **données personnelles** en Europe. Il impose : le **consentement**, la **finalité** (n’utiliser les données que dans le but annoncé), la **minimisation** (ne collecter que le nécessaire), la **sécurité**, et les **droits** des personnes (accès, rectification, effacement). Son non-respect expose à de lourdes **sanctions**."
+      "c": "Le **RGPD (Règlement Général sur la Protection des Données)** encadre le traitement des **données personnelles** en Europe. Il impose : une **base légale** (consentement, contrat, obligation légale…), la **finalité** (n’utiliser les données que dans le but annoncé), la **minimisation** (ne collecter que le nécessaire), la **sécurité**, et les **droits** des personnes (accès, rectification, effacement). Son non-respect expose à de lourdes **sanctions**."
      },
      {
       "t": "tip",

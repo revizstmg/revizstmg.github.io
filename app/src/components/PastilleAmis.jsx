@@ -6,6 +6,7 @@ import { aTraiter } from '../friends.js'
 import { getSession, isSignedIn } from '../auth.js'
 
 // Nombre de demandes d'ami et de défis qui attendent une réponse. Lu au plus une fois par minute et par compte.
+if (typeof window !== 'undefined') window.addEventListener('stmg-amis', () => { lu = { ...lu, quand: 0 } })
 let lu = { compte: null, quand: 0, n: 0 }
 export default function PastilleAmis({ carte = false }) {
   const { state } = useStore()
@@ -22,7 +23,8 @@ export default function PastilleAmis({ carte = false }) {
     }
     lire()
     document.addEventListener('visibilitychange', lire)
-    return () => { vivant = false; document.removeEventListener('visibilitychange', lire) }
+    window.addEventListener('stmg-amis', lire)
+    return () => { vivant = false; window.removeEventListener('stmg-amis', lire); document.removeEventListener('visibilitychange', lire) }
   }, [compte])
   if (!n) return null
   if (carte) return <Link to="/amis" className="card flex items-center justify-between gap-3 p-4 font-semibold"><span><span aria-hidden>🤝 </span>{t('friends')} : {n} {t('amisATraiter')}</span><span aria-hidden className="rtl:-scale-x-100">→</span></Link>

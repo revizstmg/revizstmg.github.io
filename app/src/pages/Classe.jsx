@@ -10,7 +10,7 @@ import { Link } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { usePublicText, useT } from '../i18n.js'
 import { subjectsForTrack, subjectsForProf } from '../data/tracks.js'
-import { matieresClasse, moyenneEleve, moyenneMatiere, moyenne, aRelancer } from '../data/suiviClasse.js'
+import { matieresClasse, moyenneEleve, moyenneMatiere, matieresTravaillees, nbCommences, moyenne, aRelancer } from '../data/suiviClasse.js'
 import Qcm from '../games/Qcm.jsx'
 import { dayKey } from '../data/srs.js'
 import LiveSection from '../components/LiveMode.jsx'
@@ -22,11 +22,12 @@ import {
   fetchWall, postWall, answerWall, resolveWall, deleteWall, reactWall,
   createQuiz, updateQuiz, fetchMyQuizResults, deleteTeacherClass, fetchQuizzes, approveQuiz, assignQuiz, deleteQuiz, submitQuizResult, fetchQuizResults, validQuestion,
   fetchDuels, createDuel, acceptDuel, deleteDuel, fetchLeague,
-  createTeacherClass, fetchTeacherClasses, renameTeacherClass, fetchClassByCode, banStudent, isBanned, fetchBans, unbanStudent,
+  createTeacherClass, fetchTeacherClasses, renameTeacherClass, fetchClassByCode, banStudent, isBanned, fetchBans, unbanStudent, lireCodeClasse,
 } from '../classroom.js'
 import { getSession, upsertProfile } from '../auth.js'
 import ClassCodeForm from '../components/ClassCodeForm.jsx'
-import { problemeMessage, noterMessage } from '../formulaires.js'
+import { problemeMessage, noterMessage, oublierMessage } from '../formulaires.js'
+import { uuid } from '../uuid.js'
 import { rangs, medaille } from '../data/rangs.js'
 import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
 import TexteLie from '../components/TexteLie.jsx'
@@ -37,7 +38,7 @@ const initialsOf = (name) => {
   return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·'
 }
 // Message de la base quand il est écrit pour l'élève (« Trop d'envois… patiente un peu »), sinon un texte clair selon le cas.
-const messageErreur = (e, t) => (e?.status === 403 ? t('notInClassAnymore') : e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? e.message : t('actionFailed'))
+const messageErreur = (e, t) => (e?.status === 403 ? t('notInClassAnymore') : e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? t('msgTooFast') : t('actionFailed'))
 const quandLe = (v, lang) => { const d = v && new Date(v); return d && Number.isFinite(+d) ? d.toLocaleString(lang || 'fr', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '' }
 const echeance = (d, lang) => `${d.toLocaleDateString(lang || 'fr')}, ${d.toLocaleTimeString(lang || 'fr', { hour: '2-digit', minute: '2-digit' })}`
 const GROUP_COLORS = ['#c0392b', '#2e86de', '#27ae60', '#8e44ad', '#e67e22', '#16a085', '#d81b60', '#f1c40f']
@@ -68,8 +69,8 @@ export default function Classe() {
   const photo = state.profile?.photo || ''
   const teacherClasses = state.teacherClasses || []
   // ?vue=suivi ou ?vue=quiz (liens de l'accueil professeur) ouvrent directement la bonne section.
-  const [tab, setTab] = useState(() => { try { const vue = new URLSearchParams(window.location.hash.split('?')[1] || '').get('vue'); return vue === 'suivi' ? 'prof' : ONGLETS.includes(vue) ? vue : 'overview' } catch { return 'overview' } })
-  const [profSection,setProfSection]=useState('board')
+  const [tab, setTab] = useState(() => { try { const vue = new URLSearchParams(window.location.hash.split('?')[1] || '').get('vue'); return ['suivi', 'groupes', 'reglages'].includes(vue) ? 'prof' : ONGLETS.includes(vue) ? vue : 'overview' } catch { return 'overview' } })
+  const [profSection,setProfSection]=useState(() => ({ groupes: 'groups', reglages: 'settings' })[new URLSearchParams(window.location.hash.split('?')[1] || '').get('vue')] || 'board')
   const [identity,setIdentity]=useState(null)
   const [quizCreate,setQuizCreate]=useState(false)
   const [overviewVersion,setOverviewVersion]=useState(0)
@@ -83,7 +84,7 @@ export default function Classe() {
   const [creating, setCreating] = useState(false)
   const [loadingClasses, setLoadingClasses] = useState(role === 'prof')
   const [studentClasses, setStudentClasses] = useState([])
-  const [joining, setJoining] = useState(false)
+  const [joining, setJoining] = useState(() => { try { const c = new URLSearchParams(window.location.hash.split('?')[1] || '').get('code'); return role !== 'prof' && !!classCode && !!c && lireCodeClasse(c) !== classCode } catch { return false } }) // lien d'invitation vers une autre classe
   const [classError, setClassError] = useState('')
   const [leaving, setLeaving] = useState(false)
   const [listeEnPanne, setListeEnPanne] = useState(false)
@@ -96,7 +97,7 @@ export default function Classe() {
   useEffect(() => {
     // Au premier rendu, l'onglet vient de l'adresse (?vue=suivi|quiz) : on ne le remet pas sur « Vue d'ensemble ».
     const initial = premierRendu.current; premierRendu.current = false
-    setStudentClasses([]);setJoining(false);if (!initial) setTab('overview');setCreating(false);setLeaving(false);setClassError('');setMetaError(false)
+    setStudentClasses([]);if (!initial) { setJoining(false); setTab('overview') };setCreating(false);setLeaving(false);setClassError('');setMetaError(false)
   }, [accountId])
   const sameAccount = () => activeAccount.current === accountId && getSession()?.user?.id === accountId
   const join = (code) => {
@@ -105,10 +106,10 @@ export default function Classe() {
     setClassCode(code); setJoining(false); setTab('overview')
   }
   // Le code actif de l'élève suit son compte : sans cela, un rechargement ramenait l'ancienne classe.
-  const switchClass = (code) => { setClassCode(code); setTab('overview'); setJoining(false); if (role !== 'prof') upsertProfile({ class_code: code }).catch(() => {}) }
+  const switchClass = (code) => { setExclu(''); setClassCode(code); setTab('overview'); setJoining(false); if (role !== 'prof') upsertProfile({ class_code: code }).catch(() => {}) }
   const leave = async () => {
     if (leaving) return
-    setLeaving(true); setClassError('')
+    setLeaving(true); setClassError(''); setExclu('')
     try {
       // Attendre l'instantané en cours pour ne pas réinscrire l'élève après le DELETE.
       await memberWrite.current.catch(() => {})
@@ -134,7 +135,7 @@ export default function Classe() {
       if (!alive) return
       const list = rows.map((c) => ({ code: c.code, label: c.label }))
       setTeacherClasses(list)
-      if (list.length && !list.some((c) => c.code === classCode)) setClassCode(list[0].code)
+      if (!list.some((c) => c.code === classCode)) setClassCode(list[0]?.code || '')
     }).catch(() => { if (alive) { setClassError(t('classActionFailed')); setListeEnPanne(true) } })
       .finally(() => { if (alive) setLoadingClasses(false) })
     return () => { alive = false }
@@ -150,7 +151,9 @@ export default function Classe() {
   }, [role, loadingClasses, teacherClasses, classCode, setClassCode])
 
   const sortir = (raison) => {
-    setStudentClasses((list) => list.filter((c) => c.code !== classCode)); setClassCode(''); setExclu(raison)
+    setStudentClasses((list) => list.filter((c) => c.code !== classCode)); setClassCode('')
+    const nom = identity?.label || studentClasses.find((c) => c.code === classCode)?.label || classCode
+    setExclu({ raison, nom })
     upsertProfile({ class_code: null }).catch(() => {})
   }
   // Élève : si le prof l'a exclu, on le retire de la classe.
@@ -170,7 +173,9 @@ export default function Classe() {
     if (!accountId || creating || loadingClasses) return
     setCreating(true); setClassError('')
     try {
-      const n = teacherClasses.length + 1
+      const pris = new Set(teacherClasses.map((c) => c.label))
+      let n = 1
+      while (pris.has(`${t('classWord')} ${n}`)) n++
       const c = await createTeacherClass({ ownerId: accountId, ownerName: myName, label: chosenName.trim() ? cleanClassName(chosenName) : `${t('classWord')} ${n}`, subject: '' })
       if (!sameAccount()) return
       if (c?.code) { addTeacherClass({ code: c.code, label: c.label || `${t('classWord')} ${n}` }); setTab('overview') }
@@ -201,9 +206,9 @@ export default function Classe() {
   useEffect(() => {
     const [chemin] = window.location.hash.split('?')
     if (chemin !== '#/classe') return
-    window.history.replaceState(window.history.state, '', `${chemin}${tab === 'overview' ? '' : `?vue=${tab === 'prof' ? 'suivi' : tab}`}`)
-  }, [tab])
-  const selectTab=(id,action)=>{if(id===tab&&!action)return;if(id==='prof')setProfSection(['groups','settings'].includes(action)?action:'board');setQuizCreate(action==='create'&&role==='prof');setTab(id);requestAnimationFrame(()=>sectionHeading.current?.focus())}
+    window.history.replaceState(window.history.state, '', `${chemin}${tab === 'overview' ? '' : `?vue=${tab === 'prof' ? ({ groups: 'groupes', settings: 'reglages' })[profSection] || 'suivi' : tab}`}`)
+  }, [tab, profSection])
+  const selectTab=(id,action)=>{setJumpLive(0);if(id===tab&&!action)return;if(id==='prof')setProfSection(['groups','settings'].includes(action)?action:'board');setQuizCreate(action==='create'&&role==='prof');setTab(id);requestAnimationFrame(()=>sectionHeading.current?.focus())}
 
   // Instantané du membre (pour classements, podium, heatmap, groupes).
   const subjectsKey = JSON.stringify(derived.bySubject)
@@ -217,7 +222,7 @@ export default function Classe() {
     })
     memberWrite.current.then(async (inscrit) => {
       // Sorti de cette classe depuis un autre appareil : on ne le réinscrit pas.
-      if (role !== 'prof' && inscrit === false) { if (alive) sortir('notInClassAnymore'); return }
+      if (role !== 'prof' && inscrit === false) { const exclue = await isBanned(classCode).catch(() => false); if (alive) sortir(exclue ? 'removedFromClass' : 'notInClassAnymore'); return }
       if (role !== 'prof' && accountId) {
         const list = await fetchStudentClasses(accountId)
         if (alive && list.length) setStudentClasses(list)
@@ -266,10 +271,12 @@ export default function Classe() {
     return () => { alive = false; clearInterval(iv) }
   }, [classCode])
 
+  // Affiché aussi quand l'élève est passé à une autre de ses classes, avec le nom de celle qu'il a perdue.
+  const avisExclu = exclu && <p role="alert" className="class-alert mb-3"><strong dir="auto">{exclu.nom}</strong> : {t(exclu.raison)}</p>
   if (loadingClasses && role === 'prof') return <Loading />
   if (!classCode) {
     if (role === 'prof' && listeEnPanne) return <ErrorBox t={t} onRetry={() => setEssaiListe((n) => n + 1)} />
-    return <>{exclu && <p role="alert" className="class-alert mb-3">{t(exclu)}</p>}{classError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-400">{classError}</p>}{role === 'prof'
+    return <>{avisExclu}{classError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-400">{classError}</p>}{role === 'prof'
       ? <TeacherStart key={accountId || 'trial'} creating={creating} onCreate={createClass} t={t} m={m} />
       : <JoinForm key={accountId || 'trial'} onJoin={join} t={t} />}</>
   }
@@ -303,6 +310,7 @@ export default function Classe() {
         {role !== 'prof' && <button disabled={leaving} onClick={() => setJoining(true)} className="shrink-0 text-xs font-semibold text-[#84671b] hover:underline dark:text-[#d9bd77]">{t('leaveClass')}</button>}
       </header>
 
+      {avisExclu}
       {classError && <p role="alert" className="text-sm text-rose-700 dark:text-rose-400">{classError}</p>}
       {role !== 'prof' && <details className="class-membership card space-y-3 p-4" open={joining||undefined}><summary className="font-semibold">{m.classes}</summary>
         <div className="flex flex-wrap gap-2"><label className="class-select-label">{m.activeClass}<select aria-label={m.activeClass} value={classCode} disabled={leaving} onChange={e=>switchClass(e.target.value)}>{studentClasses.map(c=><option key={c.code} value={c.code}>{c.label}</option>)}</select></label></div>
@@ -683,6 +691,8 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
     } catch { setStatus('error') }
   }, [classCode, role])
   useEffect(() => { if (view === 'list') load() }, [load, view])
+  // Après un envoi, rejouer depuis les résultats prévient aussi que le score sera remplacé.
+  useEffect(() => { if (view === 'results' && active && role !== 'prof') fetchMyQuizResults([active.id]).then((r) => setFaits((f) => ({ ...f, ...r }))).catch(() => {}) }, [view, active, role])
 
   if (view === 'build' || view === 'propose' || view === 'edit') {
     return <QuizBuilder quiz={view === 'edit' ? active : null} classCode={classCode} authorName={name} accountId={accountId} propose={view === 'propose'} t={t}
@@ -835,14 +845,17 @@ function QuizResults({ quiz, classCode, role, t, onBack, onReplay }) {
       const [r, m] = await Promise.all([fetchQuizResults(quiz.id), fetchMembers(classCode, { photo: false }).catch(() => null)])
       // Un essai du professeur enregistré autrefois ne compte pas.
       const profs = new Set((m || []).filter((x) => x.role === 'prof').map((x) => x.device_id))
-      setRows(r.filter((x) => !profs.has(x.device_id))); setMembres(m && m.filter((x) => x.role !== 'prof')); setStatus('ok')
+      // Le serveur trie sur le nombre de bonnes réponses : si le QCM a changé de longueur, c'est le pourcentage qui compte.
+      const part = (x) => (x.total ? x.score / x.total : 0)
+      setRows(r.filter((x) => !profs.has(x.device_id)).sort((a, b) => part(b) - part(a))); setMembres(m && m.filter((x) => x.role !== 'prof')); setStatus('ok')
     } catch { setStatus('error') }
   }, [quiz.id, classCode])
   useEffect(() => { load() }, [load])
   const places = rangs((rows || []).map((r) => (r.total ? r.score / r.total : 0)))
   const presents = membres && new Set(membres.map((m) => m.device_id))
   const absents = membres && rows ? membres.filter((m) => !rows.some((r) => r.device_id === m.device_id)) : []
-  const rendus = (rows || []).filter((r) => r.total)
+  // La moyenne est celle des élèves encore dans la classe.
+  const rendus = (rows || []).filter((r) => r.total && (!presents || presents.has(r.device_id)))
   const moyenneQuiz = rendus.length ? Math.round(rendus.reduce((n, r) => n + (r.score / r.total) * 100, 0) / rendus.length) : null
   const limite = quiz.due_at ? new Date(quiz.due_at) : null
   return (
@@ -913,11 +926,12 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
         choices.push(l)
       }
       // Une seule bonne réponse marquée, 2 à 6 choix : sinon le bloc reste dans la zone, à corriger.
-      if (etoiles === 1 && choices.length >= 2 && choices.length <= 6) out.push({ q, choices, answer, explain })
+      if (etoiles === 1 && choices.length >= 2 && choices.length <= 6 && q.length <= 300 && explain.length <= 300 && choices.every((c) => c.length <= 160)) out.push({ q, choices, answer, explain })
       else refuses.push(block.trim())
     }
     if (!out.length) { setBulkMsg(refuses.length ? t('bulkRefused').replace('{n}', refuses.length) : t('bulkNone')); return }
-    const gardees = questions.filter(validQuestion)
+    // Seules les questions encore vides laissent la place : une question en cours de saisie est gardée.
+    const gardees = questions.filter((x) => x.q?.trim() || x.explain?.trim() || x.choices?.some((c) => String(c || '').trim()))
     const enTrop = gardees.length + out.length - 30
     setQuestions([...gardees, ...out].slice(0, 30))
     setBulk(refuses.join('\n\n')); setShowBulk(refuses.length > 0)
@@ -1045,7 +1059,7 @@ function DuelList({ classCode, name, t }) {
         <h2 className="font-display text-xl font-semibold">{t('pickQuizForDuel')}</h2>
         {quizzes.length === 0 && <Empty>{t('noQuizForDuel')}</Empty>}
         {quizzes.map((qz) => (
-          <button key={qz.id} onClick={() => { setTransmission(null); setCtx({ quiz: qz, requestId: crypto.randomUUID() }); setView('play') }} className="card flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
+          <button key={qz.id} onClick={() => { setTransmission(null); setCtx({ quiz: qz, requestId: uuid() }); setView('play') }} className="card flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
             <span aria-hidden className="text-lg">📝</span>
             <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{qz.title || t('quizUntitled')}</span><span className="block text-xs text-slate-400">{qz.questions.length} {t('questionsWord')}</span></span>
             <span className="text-slate-300" aria-hidden>›</span>
@@ -1097,7 +1111,7 @@ function DuelList({ classCode, name, t }) {
           <button className="btn-primary !min-h-0 !py-2 text-sm" onClick={() => { setCtx(enAttente.ctx); setTransmission({ correct: enAttente.correct, total: enAttente.total, status: 'error' }); setView('play') }}>{t('duelSendRetry')}</button>
         </div>
       )}
-      <button onClick={() => setView('pickQuiz')} className="btn-primary w-full gap-1.5">⚔️ {t('startDuel')}</button>
+      <button disabled={!!enAttente} onClick={() => setView('pickQuiz')} className="btn-primary w-full gap-1.5">⚔️ {t('startDuel')}</button>
       {status === 'loading' && <Loading />}
       {status === 'error' && <ErrorBox t={t} onRetry={load} />}
       {status === 'ok' && open.length === 0 && done.length === 0 && <Empty>{t('noDuelYet')}</Empty>}
@@ -1109,7 +1123,7 @@ function DuelList({ classCode, name, t }) {
           <div key={d.id} className="card p-4">
             <p className="font-semibold">⚔️ {d.challenger_name || t('roleStudent')} <span className="text-slate-400">· {d.quiz_title}</span></p>
             <p className="text-xs text-slate-500 dark:text-slate-400">{t('theirScore')}: {d.challenger_score}/{d.challenger_total}</p>
-            {quiz ? <button onClick={() => { setTransmission(null); setCtx({ quiz, duelId: d.id }); setView('play') }} className="btn-primary mt-2 !min-h-0 w-full !py-2 text-sm">{t('acceptDuel')}</button>
+            {quiz ? <button disabled={!!enAttente} onClick={() => { setTransmission(null); setCtx({ quiz, duelId: d.id }); setView('play') }} className="btn-primary mt-2 !min-h-0 w-full !py-2 text-sm">{t('acceptDuel')}</button>
               : <p className="mt-2 text-xs text-slate-400">{t('quizGone')}</p>}
           </div>
         )
@@ -1156,6 +1170,7 @@ function WallTab({ classCode, role, name, track, t }) {
   const [busy, setBusy] = useState(false)
   const [alerte, setAlerte] = useState('')
   const { state: { lang } } = useStore()
+  const [alerteMsg, setAlerteMsg] = useState(null)
   const envoi = useRef({ id: '', texte: '' })
 
   const load = useCallback(async (discret = false) => {
@@ -1177,18 +1192,24 @@ function WallTab({ classCode, role, name, track, t }) {
     if (probleme) { setAlerte(t(probleme)); return }
     setBusy(true); setAlerte('')
     try {
-      const cle = `${kind}:${text.trim()}`
-      if (envoi.current.texte !== cle) envoi.current = { id: crypto.randomUUID(), texte: cle }
-      await postWall({ id: envoi.current.id, classCode, name, kind, text: text.trim(), chapterLabel: kind === 'sos' ? chapter : '', isAnon: kind !== 'announce' && anon })
+      const anonyme = kind !== 'announce' && anon
+      // Un essai annoncé comme échoué est peut-être arrivé quand même. Même message : même identifiant, donc pas de doublon.
+      // Message changé (rendu anonyme, corrigé) : on retire d'abord l'ancien, sinon il resterait en ligne avec le nom.
+      const cle = JSON.stringify([kind, text.trim(), kind === 'sos' ? chapter : '', anonyme])
+      if (envoi.current.texte !== cle) {
+        if (envoi.current.id) await deleteWall(envoi.current.id)
+        envoi.current = { id: uuid(), texte: cle }
+      }
+      await postWall({ id: envoi.current.id, classCode, name, kind, text: text.trim(), chapterLabel: kind === 'sos' ? chapter : '', isAnon: anonyme })
       noterMessage(espace, text)
       envoi.current = { id: '', texte: '' }
       setText(''); setChapter(''); await load(true)
     } catch (e) { setAlerte(messageErreur(e, t)) } finally { setBusy(false) }
   }
-  const react = async (id, e) => { try { const r = await reactWall(id, e); setItems((its) => its.map((it) => it.id === id ? { ...it, reactions: r } : it)) } catch (err) { setAlerte(messageErreur(err, t)) } }
+  const react = async (id, e) => { setAlerteMsg(null); try { const r = await reactWall(id, e); setItems((its) => its.map((it) => it.id === id ? { ...it, reactions: r } : it)) } catch (err) { setAlerteMsg({ id, texte: messageErreur(err, t) }); load(true) } }
   const signaler = async (it) => {
     if (!confirm(t('reportPostConfirm'))) return
-    try { await envoyerSignalement({ page: `/classe?mur=${it.id}`, exercice: `Mur ${classCode}`, categorie: 'autre', message: `Message signalé : ${it.text}` }); alert(t('reportPostDone')) } catch (err) { setAlerte(messageErreur(err, t)) }
+    try { await envoyerSignalement({ page: `/classe?mur=${it.id}`, exercice: `Mur ${classCode}`, categorie: 'autre', message: `Message signalé : ${it.text}` }); alert(t('reportPostDone')) } catch (err) { setAlerteMsg({ id: it.id, texte: messageErreur(err, t) }) }
   }
 
   const KINDS = role === 'prof'
@@ -1232,7 +1253,7 @@ function WallTab({ classCode, role, name, track, t }) {
           <div key={it.id} className={`card p-4 ${it.kind === 'announce' ? 'border-l-4' : ''}`} style={it.kind === 'announce' ? { borderColor: 'var(--c-accent)' } : undefined}>
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: 'var(--c-accent-texte)' }}>{badge}</p>
-              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id) } catch { alert(t('actionFailed')); return } load() }} className="text-xs text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">✕</button>}
+              {canManage && <button aria-label={t('delete')} onClick={async () => { if (!confirm(t('deletePostConfirm'))) return; try { await deleteWall(it.id) } catch { alert(t('actionFailed')); return } oublierMessage(`mur:${classCode}`); load() }} className="text-xs text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">✕</button>}
             </div>
             {it.kind === 'sos' && it.chapter_label && <p className="mt-1 text-sm font-semibold">📚 {it.chapter_label}</p>}
             <TexteLie texte={it.text} className="mt-1 text-sm" />
@@ -1252,6 +1273,7 @@ function WallTab({ classCode, role, name, track, t }) {
               {!canManage && <button onClick={() => signaler(it)} className="ml-auto text-xs font-semibold text-slate-500 hover:underline dark:text-slate-400">⚑ {t('reportPost')}</button>}
               {canManage && !it.resolved && it.kind !== 'announce' && <button onClick={async () => { try { await resolveWall(it.id, true) } catch { alert(t('actionFailed')); return } load() }} className="ml-auto text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline">✓ {t('markResolved')}</button>}
             </div>
+            {alerteMsg?.id === it.id && <p role="alert" className="mt-2 text-xs font-semibold text-rose-700 dark:text-rose-400">{alerteMsg.texte}</p>}
           </div>
         )
       })}
@@ -1265,7 +1287,9 @@ function AnswerButton({ it, name, t, onDone }) {
   const [alerte, setAlerte] = useState('')
   const envoyer = async () => {
     const espace = `reponse:${it.id}`
-    const probleme = problemeMessage(espace, val, { max: 1000 })
+    let probleme = problemeMessage(espace, val, { max: 1000 })
+    // Corriger sa réponse ne demande pas d'attendre.
+    if (probleme === 'msgTooFast' || probleme === 'msgDuplicate') probleme = null
     if (probleme) { setAlerte(t(probleme)); return }
     try { await answerWall(it.id, val, name); noterMessage(espace, val) } catch { setAlerte(t('postFailed')); return }
     setOpen(false); onDone()
@@ -1376,8 +1400,9 @@ function ProfDashboard({ classCode, track, t }) {
 
   const students = (members || []).filter((m) => m.role !== 'prof')
   const trackSubjects = matieresClasse(students, track)
+  const travaillees = matieresTravaillees(students, trackSubjects)
   const subjAvg = (sid) => moyenneMatiere(students, sid)
-  const memberAvg = (m) => moyenneEleve(m, trackSubjects) ?? 0
+  const memberAvg = (m) => moyenneEleve(m, trackSubjects, travaillees) ?? 0
   const isAtRisk = (m) => aRelancer(m)
   const statusTag = (m) => isAtRisk(m) ? { label: t('inactiveTag'), color: '#9f362e' }
     : moyenneEleve(m, trackSubjects) == null ? { label: t('notStartedTag'), color: '#56606e' }
@@ -1385,7 +1410,7 @@ function ProfDashboard({ classCode, track, t }) {
 
   // Les élèves qui n'ont encore rien commencé ne comptent pas dans les moyennes de la classe.
   const commences = students.filter((m) => moyenneEleve(m, trackSubjects) != null)
-  const lacunes = commences.length ? trackSubjects.map((s) => ({ s, v: subjAvg(s.id) })).sort((a, b) => a.v - b.v) : []
+  const lacunes = commences.length ? trackSubjects.map((s) => ({ s, v: subjAvg(s.id), n: nbCommences(students, s.id) })).sort((a, b) => a.v - b.v) : []
   const classAvg = moyenne(commences.map(memberAvg)) ?? 0
   const activeWk = students.filter((m) => !isAtRisk(m)).length
   const atRiskCount = students.filter(isAtRisk).length
@@ -1418,8 +1443,9 @@ function ProfDashboard({ classCode, track, t }) {
   }
   let list = [...students].sort(sortFns[sort])
   if (riskOnly) list = list.filter(isAtRisk)
-  const q = query.trim().toLowerCase()
-  if (q) list = list.filter((m) => String(m.name || '').toLowerCase().includes(q))
+  const sansAccent = (x) => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const q = sansAccent(query.trim())
+  if (q) list = list.filter((m) => sansAccent(m.name).includes(q))
 
   const exportCsv = () => {
     // Un nom commençant par = + - @ deviendrait une formule dans Excel : on le neutralise.
@@ -1536,10 +1562,10 @@ function ProfDashboard({ classCode, track, t }) {
         <div className="card p-4">
           <h3 className="mb-2 font-display font-semibold">🗺️ {t('lacunaTitle')}</h3>
           <p className="mb-2 text-xs text-slate-400">{t('lacunaHint')}</p>
-          {lacunes.map(({ s, v }) => (
+          {lacunes.map(({ s, v, n }) => (
             <div key={s.id} className="flex items-center gap-3 py-1.5">
               <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-sm" style={{ backgroundColor: s.color + '18' }}>{s.icon}</span>
-              <span className="min-w-0 flex-1"><span className="block truncate text-xs font-semibold">{s.name}</span>
+              <span className="min-w-0 flex-1"><span className="flex items-baseline justify-between gap-2 text-xs"><span className="min-w-0 truncate font-semibold">{s.name}</span><span className="shrink-0 text-slate-500 dark:text-slate-400" title={t('subjectStartedBy').replace('{n}', n).replace('{total}', students.length)}>👥 <span dir="ltr" aria-hidden="true">{n}/{students.length}</span><span className="sr-only">{t('subjectStartedBy').replace('{n}', n).replace('{total}', students.length)}</span></span></span>
                 <span className="mt-0.5 block h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><span className="block h-full rounded-full" style={{ width: `${Math.max(3, v)}%`, backgroundColor: heatColor(v) }} /></span>
               </span>
               <span className="texte-matiere shrink-0 text-sm font-semibold" style={{'--mc':heatColor(v)}}>{v}%</span>
@@ -1564,7 +1590,7 @@ function ProfDashboard({ classCode, track, t }) {
               <button key={s.id} onClick={() => setSort(s.id)} className={`whitespace-nowrap rounded-full px-2.5 py-1 font-semibold transition ${sort === s.id ? 'text-white' : 'text-slate-500 ring-1 ring-slate-200 dark:text-slate-400 dark:ring-slate-700'}`} style={sort === s.id ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>{s.label}</button>
             ))}
           </div>
-          {list.length === 0 && <Empty>{riskOnly ? t('noAtRisk') : t('noMemberYet')}</Empty>}
+          {list.length === 0 && <Empty>{q ? t('studentNotFound') : riskOnly ? t('noAtRisk') : t('noMemberYet')}</Empty>}
           {list.map((m) => {
             const tag = statusTag(m); const av = memberAvg(m); const isOpen = open === m.device_id
             return (

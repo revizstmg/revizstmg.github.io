@@ -11,7 +11,7 @@ import { SOURCES } from '../sources.js'
 import { destination } from '../destination.js'
 import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
-import { createTeacherClass, fetchTeacherClasses, classCodeProblem } from '../classroom.js'
+import { createTeacherClass, fetchTeacherClasses, classCodeProblem, ensureMember, lireCodeClasse } from '../classroom.js'
 import { emailValide, motDePasseValide, nomValide, inscriptionSuspecte, pauseConnexion } from '../formulaires.js'
 
 // Ce qu'un professeur peut enseigner (matières communes + spécialités STMG).
@@ -91,7 +91,7 @@ export default function Welcome() {
   const [signupStep, setSignupStep] = useState(1) // inscription en étapes : 1 compte · 2 identité · 3 études
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [classCodeInput, setClassCodeInput] = useState('')
+  const [classCodeInput, setClassCodeInput] = useState(() => { try { const q = new URLSearchParams(window.location.hash.split('?')[1] || '').get('code'); return q ? lireCodeClasse(q) : '' } catch { return '' } })
   const [taught, setTaught] = useState([]) // matières/spécialités enseignées (prof)
   const [nClasses, setNClasses] = useState(1) // nombre de classes (prof)
   const [recoverStep, setRecoverStep] = useState(null) // null | 'request' | 'code'
@@ -249,7 +249,7 @@ export default function Welcome() {
   const submitForm = async () => {
     setErr(''); setInfo('')
     const track = { level, specialty: needsSpecialty ? specialty : null }
-    const cc = normalizeCode(classCodeInput)
+    const cc = lireCodeClasse(classCodeInput)
     if (authMode === 'login') {
       const attente = pauseConnexion(echecs.current.n, echecs.current.quand)
       if (attente > 0) { setErr(t('loginPaused').replace('{s}', Math.ceil(attente / 1000))); return }
@@ -329,7 +329,8 @@ export default function Welcome() {
           setPhase('hello')
         } else {
           await upsertProfile({ role: 'eleve', name: fullName, class_code: cc || null, level, specialty: needsSpecialty ? specialty : null, photo })
-          if (cc) setClassCode(cc)
+          // Inscrit dans la classe tout de suite : le professeur le voit sans attendre qu'il ouvre la page Classe.
+          if (cc) { setClassCode(cc); await ensureMember({ classCode: cc, name: fullName, photo }).catch(() => {}) }
           setPhase('plan')
         }
       }
@@ -683,7 +684,7 @@ export default function Welcome() {
                 ) : (
                   <>
                     <label className="welcome-label" htmlFor="w-cc">{t('classCodeOptional')}</label>
-                    <input id="w-cc" className="welcome-input" value={classCodeInput} onChange={(e) => setClassCodeInput(e.target.value)} placeholder="ex : stmg-a3k9p" maxLength={24} />
+                    <input id="w-cc" className="welcome-input" value={classCodeInput} onChange={(e) => setClassCodeInput(e.target.value)} placeholder="ex : stmg-a3k9p" maxLength={200} />
                   </>
                 )}
                 <span className="welcome-label" id="w-source">{t('heardTitle')} <span className="font-normal">({t('optional')})</span></span>

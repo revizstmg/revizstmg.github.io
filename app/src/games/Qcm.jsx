@@ -63,6 +63,8 @@ export default function Qcm({ game, mode, color, onDone, reprise = null, onProgr
     clearInterval(tick.current)
     setPicked(idx)
     if (q.choices[idx]?.correct) setCorrect((c) => c + 1)
+    // Réponse retenue dès le choix : sortir avant « Question suivante » ne permet pas de recommencer la question.
+    if (i + 1 < questions.length) onProgress?.([...faits.current, !!q.choices[idx]?.correct])
   }
 
   const next = () => {

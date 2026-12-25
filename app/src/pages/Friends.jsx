@@ -19,7 +19,6 @@ const initialsOf = (name) => {
   return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·'
 }
 import { rangs, medaille, nomPublic } from '../data/rangs.js'
-import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
 
 import {scoresEnAttente,garderScore} from '../data/duelScores.js'
 
@@ -45,7 +44,7 @@ function FriendsPage() {
 
   const myName = nomPublic(state.profile) || 'Élève'
   // « reseau » : la phrase « tu peux réessayer » n'a de sens que pour une panne.
-  const echec = (e) => (e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? { kind: 'err', text: e.message } : { kind: 'err', reseau: true, text: t('friendsOffline') })
+  const echec = (e) => (e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? { kind: 'err', text: t('msgTooFast') } : e?.status === 403 ? { kind: 'err', text: t('friendsNoMore') } : e?.message === 'demande_annulee' ? { kind: 'err', text: t('friendReqCancelled') } : { kind: 'err', reseau: true, text: t('friendsOffline') })
   const code = friendCode()
   const subjects = useMemo(() => subjectsForTrack(state.track).filter((s) => !s.comingSoon && (s.chapters || []).length), [state.track])
   const allThemes = useMemo(() => {
@@ -107,7 +106,7 @@ function FriendsPage() {
           if (!d) { setMsg({ kind: 'err', text: t('duelDeclinedByOther') }); setFlow(null); load() }
           else if (d.status === 'live') setFlow({ step: 'play', duel: d, side: d.a_device === me ? 'a' : 'b' })
         } else if (flow.step === 'waitingResult') {
-          if (!d) { setFlow(null); load() }
+          if (!d) { setMsg({ kind: 'err', text: t('duelDeclinedByOther') }); setFlow(null); load() }
           else if (d.status === 'done') setFlow({ step: 'result', ...resultFromDuel(d) })
         }
       } catch { /* réseau : on retentera */ }
@@ -135,7 +134,7 @@ function FriendsPage() {
     setBusy(false)
   }
   const annulerDemande = async (id) => { setBusy(true); try { await cancelRequest(id); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
-  const answer = async (id, ok, autre) => { setBusy(true); try { await respond(id, ok, autre); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
+  const answer = async (id, ok, autre) => { setBusy(true); try { await respond(id, ok, autre); await load() } catch (e) { setMsg(echec(e)); load(true) } setBusy(false) }
   const drop = async (dev) => { if (!confirm(t('friendRemoveConfirm'))) return; setBusy(true); try { await removeFriend(dev); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
   const copy = async () => {
     clearTimeout(copyTimer.current); setCopied(false); setMsg(null)
@@ -168,7 +167,7 @@ function FriendsPage() {
     setBusy(true); setMsg(null)
     try {
       const id = await createDuelInvite({ friendDevice: friend.device_id, friendName: friend.name, label, questions: pool, myName })
-      if (id) setFlow({ step: 'waiting', duelId: id, opp: friend.name, label }); else setMsg(echec(e))
+      if (id) setFlow({ step: 'waiting', duelId: id, opp: friend.name, label }); else setMsg(echec(null))
       load()
     } catch (e) { setMsg(echec(e)) }
     setBusy(false)
@@ -186,14 +185,17 @@ function FriendsPage() {
     }
     setMsg({ kind: 'err', text: t('duelTooFew') })
   }
-  const acceptInvite = async (d) => { setBusy(true); try { await acceptDuelInvite(d.id); setFlow({ step: 'play', duel: { ...d, status: 'live' }, side: 'b' }) } catch (e) { setFlow(null); setMsg(e?.message === 'duel_annule' ? { kind: 'err', text: t('duelDeclinedByOther') } : echec(e)); load(true) } setBusy(false) }
+  const acceptInvite = async (d) => { setBusy(true); try { await acceptDuelInvite(d.id); setFlow({ step: 'play', duel: { ...d, status: 'live' }, side: 'b' }); load(true) } catch (e) { setFlow(null); setMsg(e?.message === 'duel_annule' ? { kind: 'err', text: t('duelDeclinedByOther') } : echec(e)); load(true) } setBusy(false) }
   const cleDuel = (id) => `stmg_duel_partie:${me}:${id}`
+  // Gardée sur l'appareil, pas seulement dans l'onglet : un second onglet ne rejoue pas des questions déjà vues.
+  const lirePartie = (id) => { try { return JSON.parse(localStorage.getItem(cleDuel(id)) || 'null') } catch { return null } }
+  const garderPartie = (id, v) => { try { if (v) localStorage.setItem(cleDuel(id), JSON.stringify(v)); else localStorage.removeItem(cleDuel(id)) } catch { /* stockage indisponible */ } }
   const envoyerScore = async (d, points, correct) => {
     if (deviceId() !== me) return
     setBusy(true)
     try {
       const fresh = await submitDuel(d, points, correct)
-      garderScore(me, d.id, null); writeSessionDraft(cleDuel(d.id), null)
+      garderScore(me, d.id, null); garderPartie(d.id, null)
       if (deviceId() !== me) return
       if (fresh && fresh.status === 'done') setFlow({ step: 'result', ...resultFromDuel(fresh) })
       else setFlow({ step: 'waitingResult', duelId: d.id })
@@ -213,7 +215,7 @@ function FriendsPage() {
     else setFlow({ step: 'play', duel: d, side: d.a_device === me ? 'a' : 'b' })
   }
   const onDuelDone = ({ points, correct }) => envoyerScore(flow.duel, points, correct)
-  const remove = async (id) => { setBusy(true); try { await cancelDuel(id); if (flow?.duelId === id) setFlow(null); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
+  const remove = async (id) => { setBusy(true); try { await cancelDuel(id); garderPartie(id, null); if (flow?.duelId === id) setFlow(null); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
 
   const liveToPlay = duelLive.filter((d) => myTurnToPlay(d))
   const liveWaiting = duelLive.filter((d) => !myTurnToPlay(d))
@@ -226,7 +228,7 @@ function FriendsPage() {
           <p className="kicker">⚔️ {t('duel')} · {t('duelVs')} {(flow.side === 'a' ? flow.duel.b_name : flow.duel.a_name) || 'Élève'}</p>
           <p className="text-sm text-slate-500 dark:text-slate-400">{flow.duel.chapter_label}</p>
         </header>
-        <KahootQuiz questions={flow.duel.questions} onDone={onDuelDone} depart={readSessionDraft(cleDuel(flow.duel.id))} onEtape={(e) => writeSessionDraft(cleDuel(flow.duel.id), e)} />
+        <KahootQuiz questions={flow.duel.questions} onDone={onDuelDone} depart={lirePartie(flow.duel.id)} onEtape={(e) => garderPartie(flow.duel.id, e)} />
         <button onClick={() => setFlow(null)} className="lien-retour">← {t('quit')}</button>
       </div>
     )
@@ -356,7 +358,7 @@ function FriendsPage() {
                     <span className="monogram grid h-9 w-9 shrink-0 place-items-center text-sm" aria-hidden>{initialsOf(r.from_name)}</span>
                     <span className="nom-eleve min-w-0 flex-1 font-semibold" dir="auto">{r.from_name || 'Élève'} <span className="text-xs font-normal text-slate-400">· {r.from_code}</span></span>
                     <button onClick={() => answer(r.id, true, r.from_device)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>✓ {t('accept')}</button>
-                    <button onClick={() => answer(r.id, false)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
+                    <button onClick={() => answer(r.id, false)} disabled={busy} aria-label={t('duelDecline')} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
                   </div>
                 ))}
               </div>
@@ -413,11 +415,11 @@ function FriendsPage() {
               <h2 className="mb-2 px-1 font-display text-lg font-semibold">🔴 {t('duelPlayNow')}</h2>
               <div className="space-y-2">
                 {liveToPlay.map((d) => (
-                  <button key={d.id} onClick={() => playLive(d)} className="card flex w-full items-center gap-3 p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md" style={{ boxShadow: 'inset 0 0 0 2px #2f7d55' }}>
+                  <div key={d.id} className="flex items-center gap-2"><button onClick={() => playLive(d)} className="card flex w-full items-center gap-3 p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md" style={{ boxShadow: 'inset 0 0 0 2px #2f7d55' }}>
                     <span className="text-2xl" aria-hidden>▶️</span>
                     <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{t('duelVs')} {(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelReadyPlay')}</span></span>
                     <span className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>{t('play')}</span>
-                  </button>
+                  </button><button onClick={() => { if (confirm(t('duelAbandonConfirm'))) remove(d.id) }} disabled={busy} className="shrink-0 p-2 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('duelAbandon')} aria-label={t('duelAbandon')}>✕</button></div>
                 ))}
               </div>
             </section>

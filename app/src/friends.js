@@ -95,7 +95,10 @@ export async function outgoing() {
   return getJSON(rest(`friend_request?select=id,to_device,to_name&from_device=eq.${enc(deviceId())}&status=eq.pending&order=created_at.desc&limit=100`))
 }
 export async function respond(id, accept, otherDevice) {
-  await send('PATCH', `friend_request?id=eq.${enc(id)}`, { status: accept ? 'accepted' : 'declined' }, 'return=minimal')
+  const res = await send('PATCH', `friend_request?id=eq.${enc(id)}`, { status: accept ? 'accepted' : 'declined' }, 'return=representation')
+  signalerReponse()
+  const rows = await res.json().catch(() => null)
+  if (accept && Array.isArray(rows) && !rows.length) throw new Error('demande_annulee')
   // Demandes croisées : la mienne, devenue inutile, ne reste pas « en attente ».
   if (accept && otherDevice) await send('DELETE', `friend_request?from_device=eq.${enc(deviceId())}&to_device=eq.${enc(otherDevice)}&status=eq.pending`, null, 'return=minimal').catch(() => {})
 }
@@ -103,12 +106,14 @@ export async function respond(id, accept, otherDevice) {
 export async function cancelRequest(id) {
   await send('DELETE', `friend_request?id=eq.${enc(id)}&from_device=eq.${enc(deviceId())}&status=eq.pending`, null, 'return=minimal')
 }
+// La pastille se recompte après chaque réponse.
+const signalerReponse = () => { if (typeof window !== 'undefined') window.dispatchEvent(new Event('stmg-amis')) }
 // Demandes et défis qui attendent une réponse de ma part (pastille du menu).
 export async function aTraiter() {
   const me = enc(deviceId())
   const [r, d] = await Promise.all([
     getJSON(rest(`friend_request?select=id&to_device=eq.${me}&status=eq.pending&limit=20`)),
-    getJSON(rest(`friend_duel?select=id&b_device=eq.${me}&status=eq.pending&limit=20`)),
+    getJSON(rest(`friend_duel?select=id&or=(and(b_device.eq.${me},status.eq.pending),and(b_device.eq.${me},status.eq.live,b_done.is.false),and(a_device.eq.${me},status.eq.live,a_done.is.false))&limit=20`)),
   ])
   return r.length + d.length
 }
@@ -156,6 +161,7 @@ export async function getDuel(id) {
 export async function acceptDuelInvite(id) {
   const res = await send('PATCH', `friend_duel?id=eq.${enc(id)}`, { status: 'live', updated_at: new Date().toISOString() }, 'return=representation')
   const rows = await res.json().catch(() => null)
+  signalerReponse()
   if (Array.isArray(rows) && !rows.length) throw new Error('duel_annule')
 }
 // Je soumets mon score. Si les deux ont joué, le duel devient « terminé ».
@@ -165,6 +171,7 @@ export async function submitDuel(duel, points, correct) {
   patch.updated_at = new Date().toISOString()
   await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, patch, 'return=minimal')
   const fresh = await getDuel(duel.id)
+  signalerReponse()
   if (!fresh) throw new Error('duel_annule')
   if (fresh && fresh.a_done && fresh.b_done && fresh.status !== 'done') {
     await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, { status: 'done', updated_at: new Date().toISOString() }, 'return=minimal')
@@ -174,7 +181,9 @@ export async function submitDuel(duel, points, correct) {
 }
 // Annuler / refuser un duel : le supprime (l'invitation disparaît des deux côtés).
 export async function cancelDuel(id) {
-  await send('DELETE', `friend_duel?id=eq.${enc(id)}`)
+  // Un duel déjà terminé reste dans l'historique des deux amis.
+  await send('DELETE', `friend_duel?id=eq.${enc(id)}&status=neq.done`)
+  signalerReponse()
 }
 export const declineDuel = cancelDuel // alias (refuser une invitation reçue)
 

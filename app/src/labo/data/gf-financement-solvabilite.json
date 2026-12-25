@@ -1032,9 +1032,9 @@
     },
     {
       "id": "v15",
-      "texte": "L’augmentation de capital doit être remboursée aux associés chaque année.",
+      "texte": "Une augmentation de capital ne change jamais le pouvoir des anciens associés.",
       "vrai": false,
-      "explication": "Il n'y a pas de remboursement, mais un partage du pouvoir.",
+      "explication": "L’arrivée de nouveaux associés dilue leur part et donc leur pouvoir.",
       "section": 13,
       "niveau": 1
     },
