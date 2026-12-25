@@ -354,11 +354,13 @@ function FriendsPage() {
               <h2 className="mb-2 px-1 font-display text-lg font-semibold">{t('friendRequests')} <span className="text-sm font-normal text-slate-400">({reqs.length})</span></h2>
               <div className="space-y-2">
                 {reqs.map((r) => (
-                  <div key={r.id} className="card flex items-center gap-3 p-3">
+                  <div key={r.id} className="card flex flex-wrap items-center gap-3 p-3">
                     <span className="monogram grid h-9 w-9 shrink-0 place-items-center text-sm" aria-hidden>{initialsOf(r.from_name)}</span>
-                    <span className="nom-eleve min-w-0 flex-1 font-semibold" dir="auto">{r.from_name || 'Élève'} <span className="text-xs font-normal text-slate-400">· {r.from_code}</span></span>
+                    <span className="min-w-[9rem] flex-1"><span className="nom-eleve font-semibold" dir="auto">{r.from_name || 'Élève'}</span><span className="block text-xs text-slate-500 dark:text-slate-400" dir="ltr">{r.from_code}</span></span>
+                    <span className="ms-auto flex shrink-0 items-center gap-3">
                     <button onClick={() => answer(r.id, true, r.from_device)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>✓ {t('accept')}</button>
                     <button onClick={() => answer(r.id, false)} disabled={busy} aria-label={t('duelDecline')} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -387,17 +389,19 @@ function FriendsPage() {
                 const rec = record[f.device_id]
                 const rang = rangs(friends.map((x) => x.xp || 0))[i]
                 return (
-                  <div key={f.device_id} className="card flex items-center gap-3 p-3">
+                  <div key={f.device_id} className="card flex flex-wrap items-center gap-3 p-3">
                     <span className="w-6 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && f.xp > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, f.xp)}</span>
                     <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">
                       {f.photo ? <img src={f.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(f.name)}
                     </span>
-                    <span className="min-w-0 flex-1">
+                    <span className="min-w-[9rem] flex-1">
                       <span className="nom-eleve font-semibold" dir="auto">{f.name || 'Élève'}</span>
                       <span className="block text-xs text-slate-400">🔥 {f.streak || 0} · {nombre(f.xp || 0, state.lang || 'fr')} XP{rec ? ` · ⚔️ ${rec.w}${t('duelWinShort')}-${rec.l}${t('duelLossShort')}` : ''}</span>
                     </span>
+                    <span className="ms-auto flex shrink-0 items-center gap-3">
                     <button onClick={() => openSetup(f)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--c-accent-fort)' }}>⚔️ {t('challenge')}</button>
                     <button onClick={() => drop(f.device_id)} disabled={busy} className="shrink-0 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('friendRemove')} aria-label={t('friendRemove')}>✕</button>
+                    </span>
                   </div>
                 )
               })}

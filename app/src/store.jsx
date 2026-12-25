@@ -184,13 +184,28 @@ function withoutAccount(s) {
 const aProgresse = (s) => (s?.xp || 0) > 0 || Object.keys(s?.chapters || {}).length > 0 || (s?.favorites || []).length > 0
   || Object.keys(s?.notes || {}).length > 0 || (s?.notesClasse || []).length > 0 || (s?.fiches || []).length > 0 || !!s?.parcours?.maj
 
+// Session expirée puis connexion d'un autre élève sur le même appareil : ce que le premier n'a pas encore envoyé est mis
+// de côté sous son identifiant, repris à son retour, et effacé dès que son compte est à jour.
+const cleAttente = (id) => `stmg_attente:${id}`
+function mettreDeCote(s) {
+  if (!s?.account?.id || !aSauvegarder(s)) return
+  try { localStorage.setItem(cleAttente(s.account.id), JSON.stringify(s)) } catch { /* stockage plein */ }
+}
+function copieMiseDeCote(id) {
+  try { const s = lireCopie(cleAttente(id)); return s?.account?.id === id ? repairStudyTime(formesSures({ ...emptyState(), ...s })) : null } catch { return null }
+}
+const oublierAttente = (id) => { try { localStorage.removeItem(cleAttente(id)) } catch { /* stockage indisponible */ } }
+
 export function restoreAccountState(previous, profile, session) {
   const id = session?.user?.id
   if (!id || !profile || (profile.id && profile.id !== id)) throw new Error('Profil du compte indisponible. Réessaie de te connecter.')
   // Même compte : sa copie locale. Essai sans compte (aucun compte sur
   // l'appareil) : sa progression rejoint le compte, comme promis à l'élève.
   // Autre compte : rien n'est repris.
+  const deCote = previous.account?.id === id ? null : copieMiseDeCote(id)
+  if (previous.account?.id && previous.account.id !== id) mettreDeCote(previous)
   const base = previous.account?.id === id ? previous
+    : deCote ? { ...withoutAccount(previous), ...deCote, lang: previous.lang, theme: previous.theme, a11y: previous.a11y }
     : !previous.account?.id && aProgresse(previous) ? { ...detacherEssai(previous), classCode: '', teacherClasses: [] }
     : withoutAccount(previous)
   const attente = base.account?.id === id ? base.profilAEnvoyer : null
@@ -238,7 +253,9 @@ function load() {
   if (!copie) return emptyState()
   const saved = repairStudyTime(formesSures({ ...emptyState(), ...copie }))
   const id = getSession()?.user?.id
-  return id && saved.account?.id && id !== saved.account.id ? withoutAccount(saved) : saved
+  if (!id || !saved.account?.id || id === saved.account.id) return saved
+  mettreDeCote(saved)
+  return withoutAccount(saved)
 }
 
 // Écrit la progression sur l'appareil. Si le stockage est plein, on libère
@@ -377,6 +394,19 @@ export function StoreProvider({ children }) {
     window.addEventListener('stmg-labo', maj)
     return () => window.removeEventListener('stmg-labo', maj)
   }, [compteLabo])
+  // Remise à zéro faite sur un autre appareil : la copie locale du Labo est vidée aussi, sinon elle reviendrait sur le compte.
+  const raz = Number(state._sync?.champs?.raz) || 0
+  const compteLaboAvant = useRef(compteLabo)
+  useEffect(() => {
+    try {
+      const cle = `stmg_raz:${compteLabo}`, connue = localStorage.getItem(cle)
+      if (connue !== null && raz > Number(connue)) viderLabo(compteLabo)
+      if (connue === null || raz > Number(connue)) localStorage.setItem(cle, String(raz))
+    } catch { /* stockage indisponible */ }
+    // L'essai sans compte est passé dans le compte : sa copie ne doit pas servir au visiteur suivant.
+    if (compteLaboAvant.current === 'invite' && compteLabo !== 'invite') viderLabo('invite')
+    compteLaboAvant.current = compteLabo
+  }, [raz, compteLabo])
   useEffect(() => { if (state.labo) installerLabo(compteLabo, state.labo) }, [state.labo, compteLabo])
 
   // Changement de niveau ou de photo : la fiche du compte suit, avec un nouvel essai au retour du réseau.
@@ -465,7 +495,9 @@ export function StoreProvider({ children }) {
         count = 1
       }
       const reward = dailyRewardFor(count)
-      next.streak = { count, last: t }
+      // Jours couverts par un gel, gardés pour que la fusion entre appareils ne les compte pas comme révisés.
+      const geles = count === 1 ? 0 : (Number(prev.streak.geles) || 0) + (usedFreeze ? gap - 1 : 0)
+      next.streak = { count, last: t, ...(geles ? { geles } : {}) }
       next.xp += reward.xp
       next.shopWalletUpdatedAt = walletRevision(prev)
       next.coins = (next.coins || 0) + reward.xp // pièces gagnées à la connexion
@@ -555,9 +587,11 @@ export function StoreProvider({ children }) {
   const setClassCode = useCallback((classCode) => setState((p) => ({ ...p, classCode: classCode || '' })), [])
 
   // Un autre compte (ou un essai) prend la place : la progression du précédent ne passe jamais au suivant.
-  const setAccount = useCallback((account) => setRaw((p) => p.account?.id && p.account.id !== account?.id
-    ? { ...withoutAccount(p), account: account || null }
-    : noter(p, { ...p, account: account || null })), [])
+  const setAccount = useCallback((account) => setRaw((p) => {
+    if (!p.account?.id || p.account.id === account?.id) return noter(p, { ...p, account: account || null })
+    if (account?.id) mettreDeCote(p)
+    return { ...withoutAccount(p), account: account || null }
+  }), [])
 
   // Classes du professeur (codes générés). setClassCode choisit la classe active.
   const setTeacherClasses = useCallback((list) => setState((p) => ({ ...p, teacherClasses: Array.isArray(list) ? list : [] })), [])
@@ -585,7 +619,7 @@ export function StoreProvider({ children }) {
       if (!s.account?.id) return 'local'
       const charge = chargeUtile(s)
       const emp = empreinte(charge)
-      if (emp === s._sync?.empreinte) return 'ok'
+      if (emp === s._sync?.empreinte) { if (compteActif(s)) oublierAttente(s.account.id); return 'ok' }
       // Session expirée : il faut se reconnecter (même compte) pour sauvegarder.
       if (!compteActif(s)) return getSession()?.user?.id ? 'local' : 'session'
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'horsLigne'
@@ -598,6 +632,7 @@ export function StoreProvider({ children }) {
         const envoye = (p) => (p.account?.id === s.account.id ? apresEnvoi(p, rev, emp) : p)
         latestState.current = envoye(latestState.current)
         setRaw(envoye)
+        oublierAttente(s.account.id)
         return 'ok'
       }
       if (!r.conflit) return r.raison === 'reseau' ? 'horsLigne' : 'erreur'

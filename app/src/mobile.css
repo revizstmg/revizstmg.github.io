@@ -10,10 +10,14 @@
 .reader-full-scroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
 
 html { scroll-padding-bottom: 6rem; }
+/* Le bandeau cookies se pose au-dessus de la barre d'onglets, qui reste utilisable. */
+body:has(.mobile-bottom-nav) .mobile-cookie-notice { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: .5rem !important; }
 /* Tablette tactile : mêmes zones de toucher qu'au téléphone. */
 @media screen and (min-width: 768px) and (pointer: coarse) {
   .site-main button, .site-main summary { min-height: 44px; min-width: 44px; }
   .site-shell > header :is(button, a) { min-height: 44px; }
+  .mobile-breadcrumb ol { align-items: center; }
+  .mobile-breadcrumb a { display: inline-flex; align-items: center; min-height: 32px !important; }
 }
 
 @media screen and (max-width: 767px), screen and (max-width: 1023px) and (max-height: 500px) {
@@ -98,11 +102,8 @@ html { scroll-padding-bottom: 6rem; }
   .site-main .bac-preview { height: 180px; }
   .site-main .bac-subject-body { padding: 20px; }
   .site-main .bac-creator .bac-preview { height: 180px; min-height: 0; }
-  .site-shell:has(.mobile-bottom-nav) .mobile-cookie-notice { bottom: 64px; }
   /* La bannière « Installe l'appli » ne doit pas recouvrir la barre d'onglets. */
   body:has(.mobile-bottom-nav) .mobile-install-banner { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
-  /* Le bandeau cookies se pose au-dessus de la barre d'onglets, qui reste utilisable. */
-  body:has(.mobile-bottom-nav) .mobile-cookie-notice { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding-bottom: .5rem !important; }
   .mobile-cookie-notice button { min-width: 48px; min-height: 44px; }
   .mobile-keyboard-open :is(.mobile-bottom-nav, .mobile-cookie-notice) { display: none; }
 }

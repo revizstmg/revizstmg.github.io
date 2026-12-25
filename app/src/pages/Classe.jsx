@@ -331,7 +331,7 @@ export default function Classe() {
       )}
 
       {live && (
-        <button onClick={() => { setTab('quiz'); setJumpLive((n) => n + 1) }} className="flex w-full items-center gap-3 rounded-2xl p-3.5 text-left text-white shadow-md" style={{ backgroundColor: '#e21b3c' }}>
+        <button onClick={() => { setTab('quiz'); setJumpLive((n) => n + 1) }} className="flex w-full items-center gap-3 rounded-2xl p-3.5 text-left text-white shadow-md" style={{ backgroundColor: '#c8102e' }}>
           <span className="text-xl">🔴</span>
           <span className="min-w-0 flex-1"><span className="block font-display font-semibold">{t('liveNow')}</span><span className="block truncate text-xs opacity-90">{live.title || t('liveMode')} · {t('tapToJoin')}</span></span>
           <span aria-hidden>›</span>
@@ -1343,7 +1343,7 @@ function MemberRow({ m, group, t }) {
     <div className="card flex items-center gap-3 p-3">
       <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">{m.photo ? <img src={m.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(m.name)}</span>
       <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{m.name || t('roleStudent')}</span>
-        {group && <span className="mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold" style={{ backgroundColor: (group.color || '#999') + '22', color: group.color || undefined }}>{group.emoji} {group.name}</span>}
+        {group && <span className="mt-0.5 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.65rem] font-semibold texte-groupe" style={{ backgroundColor: (group.color || '#999') + '22', '--mc': group.color || undefined }}>{group.emoji} {group.name}</span>}
       </span>
       <span className="shrink-0 text-right text-xs text-slate-400">
         <span className="block font-display text-base font-semibold text-[color:var(--c-accent-texte)]">{m.xp} XP</span>
@@ -1411,6 +1411,8 @@ function ProfDashboard({ classCode, track, t }) {
   // Les élèves qui n'ont encore rien commencé ne comptent pas dans les moyennes de la classe.
   const commences = students.filter((m) => moyenneEleve(m, trackSubjects) != null)
   const lacunes = commences.length ? trackSubjects.map((s) => ({ s, v: subjAvg(s.id), n: nbCommences(students, s.id) })).sort((a, b) => a.v - b.v) : []
+  // Point faible : parmi les matières réellement travaillées, pas une matière que personne n'a commencée.
+  const faible = lacunes.find((l) => l.n > 0 && travaillees.some((x) => x.id === l.s.id))
   const classAvg = moyenne(commences.map(memberAvg)) ?? 0
   const activeWk = students.filter((m) => !isAtRisk(m)).length
   const atRiskCount = students.filter(isAtRisk).length
@@ -1431,7 +1433,7 @@ function ProfDashboard({ classCode, track, t }) {
   const top3 = [...commences].sort((a, b) => memberAvg(b) - memberAvg(a) || b.xp - a.xp).slice(0, 3)
   const insights = []
   if (atRiskCount > 0) insights.push({ icon: '⚠️', text: t('insightRelaunch').replace('{n}', atRiskCount) })
-  if (lacunes[0] && lacunes[0].v < 60) insights.push({ icon: '🎯', text: t('insightWeakSubject').replace('{subject}', lacunes[0].s.name).replace('{pct}', lacunes[0].v) })
+  if (faible && faible.v < 60) insights.push({ icon: '🎯', text: t('insightWeakSubject').replace('{subject}', faible.s.name).replace('{pct}', faible.v) })
   if (participation < 60 && students.length) insights.push({ icon: '🔥', text: t('insightLowPart').replace('{a}', activeWk).replace('{b}', students.length) })
   if (classAvg >= 70) insights.push({ icon: '🚀', text: t('insightGood').replace('{pct}', classAvg) })
 
@@ -1527,13 +1529,13 @@ function ProfDashboard({ classCode, track, t }) {
 
       {/* Répartition des niveaux + meilleurs élèves */}
       {students.length > 0 && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div className="card p-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="card min-w-0 p-4">
             <h3 className="mb-2 font-display font-semibold">📈 {t('distributionTitle')}</h3>
             <div className="flex items-end justify-between gap-2" style={{ height: 96 }}>
               {dist.map((d) => (
                 <div key={d.label} className="flex flex-1 flex-col items-center justify-end gap-1">
-                  <span className="text-xs font-bold" style={{ color: d.c }}>{d.n}</span>
+                  <span className="texte-groupe text-xs font-bold" style={{ '--mc': d.c }}>{d.n}</span>
                   <span className="w-full rounded-t-md transition-all" style={{ height: `${Math.round((d.n / distMax) * 64) + 2}px`, backgroundColor: d.c, opacity: d.n ? 1 : 0.25 }} />
                   <span className="text-[0.6rem] text-slate-400">{d.label}</span>
                 </div>
@@ -1541,7 +1543,7 @@ function ProfDashboard({ classCode, track, t }) {
             </div>
             <p className="mt-1 text-center text-[0.65rem] text-slate-400">% {t('classAvg').toLowerCase()}</p>
           </div>
-          <div className="card p-4">
+          <div className="card min-w-0 p-4">
             <h3 className="mb-2 font-display font-semibold">🏆 {t('topStudents')}</h3>
             <div className="space-y-1.5">
               {top3.map((m, k) => (
@@ -1571,7 +1573,7 @@ function ProfDashboard({ classCode, track, t }) {
               <span className="texte-matiere shrink-0 text-sm font-semibold" style={{'--mc':heatColor(v)}}>{v}%</span>
             </div>
           ))}
-          {lacunes[0] && <p className="pt-1 text-xs text-slate-400">🔴 {t('weakest')} : {lacunes[0].s.name} ({lacunes[0].v}%)</p>}
+          {faible && <p className="pt-1 text-xs text-slate-400">🔴 {t('weakest')} : {faible.s.name} ({faible.v}%)</p>}
         </div>
       )}
 

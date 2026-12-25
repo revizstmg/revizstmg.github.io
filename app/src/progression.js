@@ -92,7 +92,13 @@ export function fusionSeries(x, y) {
   const [vieux, recent] = (b.last || '') > (a.last || '') || ((b.last || '') === (a.last || '') && nombre(b.count) > nombre(a.count)) ? [a, b] : [b, a]
   if (!vieux.last || !nombre(vieux.count)) return recent
   const ecart = daysBetween(vieux.last, recent.last)
-  return ecart <= nombre(recent.count) ? { ...recent, count: Math.max(nombre(recent.count), nombre(vieux.count) + ecart) } : recent
+  // Les jours protégés par un gel sont dans la suite, mais ne comptent pas comme des jours révisés.
+  const duree = (s) => nombre(s.count) + nombre(s.geles)
+  if (ecart > duree(recent)) return recent
+  // La suite récente contient déjà toute l'ancienne (même série, continuée ici) : rien à ajouter.
+  if (duree(recent) - ecart >= duree(vieux)) return recent
+  const count = Math.max(nombre(recent.count), nombre(vieux.count) + Math.min(ecart, nombre(recent.count)))
+  return { ...recent, count, ...(vieux.geles || recent.geles ? { geles: Math.max(nombre(vieux.geles), nombre(recent.geles)) } : {}) }
 }
 const somme = (par) => Object.values(par || {}).reduce((t, e) => t + nombre(e?.[0]) - nombre(e?.[1]), 0)
 const metaDe = (s) => (s?._sync && s._sync.v === 1 ? s._sync : null)
@@ -196,7 +202,7 @@ export function detacherEssai(s) {
 
 // Remise à zéro demandée par l'élève sur un appareil : la copie d'un autre appareil, plus ancienne, ne doit pas faire
 // revenir ce qui a été effacé. Les compteurs, eux, sont déjà gérés par leurs apports.
-const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, grandOral: {}, etudeGestion: null, parcours: null, labo: null }
+const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, grandOral: grandOralVide(), etudeGestion: null, parcours: null, labo: null }
 const apresRemiseAZero = (s, sien, autre) => (nombre(autre) > nombre(sien) ? { ...s, ...EFFACES } : s)
 
 // Fusion locale ↔ compte (même utilisateur) : `a` est la copie de l'appareil,
@@ -323,7 +329,7 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   if (ga.maj || gb.maj) out.grandOral = { ...grandOralVide(), ...((gb.maj || 0) > (ga.maj || 0) ? gb : ga) }
   else {
     const grandOral = {}
-    for (const k of new Set([...Object.keys(ga), ...Object.keys(gb)])) grandOral[k] = String(gb[k] || '').length > String(ga[k] || '').length ? gb[k] : ga[k]
+    for (const k of new Set([...Object.keys(ga), ...Object.keys(gb)])) grandOral[k] = String(gb[k] || '').length > String(ga[k] || '').length ? gb[k] : (ga[k] ?? gb[k] ?? '')
     out.grandOral = grandOral
   }
   // Étude de gestion : un seul dossier, on garde la version modifiée en dernier.

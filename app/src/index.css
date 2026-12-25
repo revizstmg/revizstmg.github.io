@@ -816,7 +816,7 @@ html.dark .frise-label { color: #d4ccbd; }
 /* Couleur choisie par le professeur : foncée en clair, éclaircie en sombre, pour rester lisible. */
 .texte-groupe { color: color-mix(in srgb, var(--mc, currentColor) 50%, #1c1917); }
 html.dark .texte-groupe { color: color-mix(in srgb, var(--mc, currentColor) 50%, #fff); }
-.texte-matiere { color: var(--mc); }
+.texte-matiere { color: color-mix(in srgb, var(--mc, currentColor) 62%, #1c1917); }
 html.dark .texte-matiere { color: color-mix(in srgb, var(--mc) 55%, #fff); }
 
 /* Formulaire de compte : aide sous un champ, erreur, piège à robots invisible. */

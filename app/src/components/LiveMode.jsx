@@ -93,12 +93,10 @@ function HostLauncher({ classCode, name, t, onCreated }) {
 }
 
 // ----- Vue Professeur (à projeter) -----------------------------------------
-// Nouvelle question ou réponse révélée : elle s'affiche en haut de l'écran, même si on avait fait défiler la page.
+// Arrivée dans le Direct, nouvelle question ou réponse révélée : elle s'affiche en haut de l'écran, même si on avait fait défiler la page.
 function useHautDuDirect(cle) {
   const haut = useRef(null)
-  const premier = useRef(true)
   useEffect(() => {
-    if (premier.current) { premier.current = false; return }
     haut.current?.scrollIntoView({ block: 'start' })
   }, [cle])
   return haut
@@ -134,7 +132,7 @@ function HostView({ session: initial, t, onExit }) {
     <>
       <div ref={haut} className="flex scroll-mt-28 items-center justify-between gap-2">
         <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ backgroundColor: '#c8102e' }}>🔴 {t('liveMode')}</span>
-        <button onClick={close} className="text-xs font-semibold text-rose-600 hover:underline">{t('endLive')}</button>
+        <button onClick={close} className="text-xs font-semibold text-rose-700 dark:text-rose-300 hover:underline">{t('endLive')}</button>
       </div>
       {erreur && <p role="alert" className="class-alert">{t('liveActionFailed')}</p>}
     </>

@@ -386,7 +386,7 @@ export default {
   caseStudy: 'حالة عملية', sortedClass: 'تصنيف مبرَّر', development: 'تطوير', writing: 'تحرير',
   myBadges: 'أوسمتي', myFavorites: 'مفضّلاتي', badgesOf: 'أوسمة', favoritesOf: 'مفضّلات',
   unlocked: 'مفتوحة', earnedCheck: 'مكتسب ✓', resetProgress: 'إعادة ضبط تقدّمي',
-  resetConfirm: 'مسح كل تقدّمك (الخبرة، الأوسمة، النتائج) على هذا الجهاز؟',
+  resetConfirm: 'مسح كل تقدّمك (الخبرة، الأوسمة، النتائج)؟ سيُمسح من حسابك ومن جميع أجهزتك.',
   noFavYet: 'لا فصول في المفضّلة بعد.',
   addFavHint: 'أضفها بالنجمة ☆ في صفحة موضوع.',
   removeFav: 'إزالة من المفضّلة', addFav: 'إضافة إلى المفضّلة',

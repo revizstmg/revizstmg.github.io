@@ -23,6 +23,33 @@ if (typeof document !== 'undefined') {
   document.addEventListener('focusin', (e) => { if (e.target !== focusCourant) { focusPrecedent = focusCourant; focusCourant = e.target } }, true)
 }
 
+// Bouton Retour du téléphone. Une fenêtre ouverte ajoute une étape `fenetre` à l'historique, que Retour consomme.
+// Trois règles pour que cette étape ne gêne jamais la navigation :
+// - un lien ouvert depuis une fenêtre remplace l'étape au lieu de s'empiler dessus (sinon Retour semble sans effet) ;
+// - fermée autrement, l'étape est retirée par un retour fait par le code, que personne d'autre ne doit voir ;
+// - si une page ou une fenêtre s'ouvre avant l'arrivée de ce retour, elle est rétablie juste après.
+let retourDuCode = false, aRetablir = null, pousser = null
+if (typeof window !== 'undefined' && window.history?.pushState) {
+  pousser = window.history.pushState.bind(window.history)
+  window.history.pushState = (etat, titre, url) => {
+    if (!window.history.state?.fenetre || etat?.fenetre) return pousser(etat, titre, url)
+    if (retourDuCode) aRetablir = [etat, titre, url]
+    return window.history.replaceState(etat, titre, url)
+  }
+  window.addEventListener('popstate', (e) => {
+    if (!retourDuCode) return
+    retourDuCode = false
+    e.stopImmediatePropagation()
+    if (aRetablir) { const page = aRetablir; aRetablir = null; pousser(...page) }
+    if (pile.some((f) => f.retour)) pousser({ ...window.history.state, fenetre: true }, '')
+  })
+}
+const retirerEtape = () => {
+  if (retourDuCode || pile.some((f) => f.retour) || !window.history.state?.fenetre) return
+  retourDuCode = true
+  window.history.back()
+}
+
 export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine = false, retour = false } = {}) {
   const fermer = useRef(onClose)
   fermer.current = onClose
@@ -30,7 +57,7 @@ export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine =
     const racine = ref.current
     if (!actif || !racine) return
     const avant = racine.contains(document.activeElement) ? focusPrecedent : document.activeElement
-    const entree = {}
+    const entree = { retour }
     pile.push(entree)
     if (!racine.contains(document.activeElement)) {
       const [premier] = focusSurRacine ? [] : focalisables(racine)
@@ -53,7 +80,6 @@ export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine =
       else if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus() }
       else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus() }
     }
-    // Bouton Retour du téléphone : il ferme la fenêtre au lieu de quitter la page. L'état du routeur est conservé.
     const surRetour = () => { if (!window.history.state?.fenetre) { rendu = true; fermer.current?.() } }
     let rendu = !retour
     if (retour) {
@@ -65,7 +91,7 @@ export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine =
       document.removeEventListener('keydown', surTouche, true)
       window.removeEventListener('popstate', surRetour)
       // Fermée autrement que par Retour, sans changer de page : l'étape ajoutée est retirée.
-      if (!rendu) setTimeout(() => { if (window.history.state?.fenetre && !pile.length) window.history.back() }, 0)
+      if (!rendu) setTimeout(retirerEtape, 0)
       const i = pile.indexOf(entree)
       if (i >= 0) pile.splice(i, 1)
       if (avant && typeof avant.focus === 'function' && document.contains(avant)) avant.focus()

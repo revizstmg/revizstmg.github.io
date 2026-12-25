@@ -381,7 +381,7 @@ export default {
   caseStudy: 'Case study', sortedClass: 'Justified sorting', development: 'Development', writing: 'Writing',
   myBadges: 'My badges', myFavorites: 'My favorites', badgesOf: 'Badges of', favoritesOf: 'Favorites of',
   unlocked: 'unlocked', earnedCheck: 'Earned ✓', resetProgress: 'Reset my progress',
-  resetConfirm: 'Erase all your progress (XP, badges, scores) on this device?',
+  resetConfirm: 'Erase all your progress (XP, badges, scores)? It will be erased from your account and all your devices.',
   noFavYet: 'No favorite chapter yet.',
   addFavHint: 'Add some with the star ☆ on a topic page.',
   removeFav: 'Remove from favorites', addFav: 'Add to favorites',

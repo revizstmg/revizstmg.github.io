@@ -381,7 +381,7 @@ export default {
   caseStudy: 'Caso pratico', sortedClass: 'Classificazione giustificata', development: 'Sviluppo', writing: 'Redazione',
   myBadges: 'I miei badge', myFavorites: 'I miei preferiti', badgesOf: 'I badge di', favoritesOf: 'I preferiti di',
   unlocked: 'sbloccati', earnedCheck: 'Ottenuto ✓', resetProgress: 'Reimposta i miei progressi',
-  resetConfirm: 'Cancellare tutti i tuoi progressi (XP, badge, punteggi) su questo dispositivo?',
+  resetConfirm: 'Cancellare tutti i tuoi progressi (XP, badge, punteggi)? Saranno cancellati dal tuo account e da tutti i tuoi dispositivi.',
   noFavYet: 'Ancora nessun capitolo tra i preferiti.',
   addFavHint: 'Aggiungine con la stella ☆ su una pagina di tema.',
   removeFav: 'Rimuovi dai preferiti', addFav: 'Aggiungi ai preferiti',

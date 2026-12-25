@@ -1053,7 +1053,7 @@ export default {
   "unlocked": "freigeschaltet",
   "earnedCheck": "Erhalten ✓",
   "resetProgress": "Setze meinen Fortschritt zurück",
-  "resetConfirm": "Alle deine Fortschritte (XP, Abzeichen, Punkte) auf diesem Gerät löschen?",
+  "resetConfirm": "Deinen gesamten Fortschritt (XP, Abzeichen, Punkte) löschen? Er wird aus deinem Konto und von allen deinen Geräten gelöscht.",
   "noFavYet": "Noch keine Lieblingskapitel.",
   "addFavHint": "Füge einige mit dem Stern ☆ auf einer Themenseite hinzu.",
   "removeFav": "Aus Favoriten entfernen",

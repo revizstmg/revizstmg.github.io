@@ -2,7 +2,7 @@
 // l'adresse demandée est gardée pour l'y ramener ensuite.
 const lire = () => {
   const h = typeof window === 'undefined' ? '' : (window.location.hash || '').replace(/^#/, '')
-  return /^\/[a-z][\w/-]*(\?[\w=&%.-]*)?$/.test(h) && !/^\/(changer|parent|accueil)\b/.test(h) ? h : null
+  return /^\/[a-z][\w/-]*(\?[\w=&%.-]*)?$/.test(h) && !/^\/(changer|parent|accueil|offres|exemple-bilan|vacances|faq|cgu|confidentialite|guide)\b/.test(h) ? h : null
 }
 let demandee = lire()
 export const destination = () => demandee || '/accueil'

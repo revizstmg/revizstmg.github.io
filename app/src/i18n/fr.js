@@ -370,7 +370,7 @@ export default {
   // pages badges / favoris
   myBadges: 'Mes badges', myFavorites: 'Mes favoris', badgesOf: 'Les badges de', favoritesOf: 'Les favoris de',
   unlocked: 'débloqués', earnedCheck: 'Obtenu ✓', resetProgress: 'Réinitialiser ma progression',
-  resetConfirm: 'Effacer toute ta progression (XP, badges, scores) sur cet appareil ?',
+  resetConfirm: 'Effacer toute ta progression (XP, badges, scores) ? Elle sera effacée de ton compte et de tous tes appareils.',
   noFavYet: 'Aucun chapitre en favori pour l’instant.',
   addFavHint: 'Ajoute-en avec l’étoile ☆ sur une page de thème.',
   removeFav: 'Retirer des favoris', addFav: 'Ajouter aux favoris',

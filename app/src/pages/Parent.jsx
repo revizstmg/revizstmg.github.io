@@ -208,7 +208,7 @@ export default function Parent() {
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
                         {syn.strengths.length > 0 && (
                           <div>
-                            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">💪 {tr('Points forts')}</p>
+                            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-400">💪 {tr('Points forts')}</p>
                             <div className="flex flex-wrap gap-1.5">
                               {syn.strengths.map((s, i) => <span key={i} className="chip bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">{s.short} · {s.score || 0}%</span>)}
                             </div>

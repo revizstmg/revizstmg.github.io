@@ -14,7 +14,7 @@ const SITE = 'https://revizstmg.github.io'
 const MAX_PAR_VISITE = 5
 
 // Bruit connu : coupures réseau, actions annulées, avertissements sans effet pour l'élève.
-const IGNOREES = /ResizeObserver loop|^Script error|^Failed to fetch$|^NetworkError|^Load failed$|network connection was lost|AbortError|aborted|NotAllowedError|Le serveur ne répond pas|Pas de connexion|La requête a expiré|La session a changé/i
+const IGNOREES = /ResizeObserver loop|^Script error|^Failed to fetch$|^NetworkError|^Load failed$|network connection was lost|AbortError|aborted|NotAllowedError|Le serveur ne répond pas|Pas de connexion|La requête a expiré|La session a changé|Object Not Found Matching Id/i
 const MODULE_ABSENT = /dynamically imported module|Importing a module script failed|Unable to preload/i
 
 // Adresse sans rien de personnel : les adresses de cours sont publiques, les autres sont réduites à leur
@@ -125,8 +125,9 @@ export async function signalerPlantage(brut, plantee = false, ecran = ecranSansC
       if (enAttente.length < MAX_PAR_VISITE) enAttente.push([brut, plantee, ecran])
       return
     }
-    // Rejet sans objet Error (texte, réponse…) : on garde son message.
+    // Rejet sans objet Error (texte, réponse…) : son texte peut citer l'élève, on ne l'envoie pas.
     const erreur = brut instanceof Error ? brut : typeof brut === 'string' || typeof brut?.message === 'string' ? new Error(String(brut?.message || brut)) : null
+    if (erreur && !(brut instanceof Error)) { if (IGNOREES.test(erreur.message)) return; erreur.message = 'Rejet sans objet Error' }
     if (!erreur || erreur.name === 'AbortError' || IGNOREES.test(`${erreur.name}: ${erreur.message}`) || IGNOREES.test(erreur.message)) return
     const cle = `${erreur.name}|${erreur.message}|${String(erreur.stack || '').slice(0, 300)}`
     if (dejaVues.has(cle) || envoyees >= MAX_PAR_VISITE) return

@@ -57,4 +57,11 @@ export function installerLabo(compte, resume) {
 export function viderLabo(compte) {
   ecrireLabo(compte, null, true)
   ecrireProgression(compte, null, true)
+  // Banque d'erreurs, parties en cours, copies d'épreuve et XP du jour : restés sur l'appareil, effacés avec le reste.
+  for (const cle of ['stmg_labo_suivi_v1', 'stmg_labo_copies_v1', 'stmg_labo_xpjour_v1']) {
+    try {
+      const tout = JSON.parse(localStorage.getItem(cle) || 'null')
+      if (tout?.[compte]) localStorage.setItem(cle, JSON.stringify({ ...tout, [compte]: {} }))
+    } catch { /* stockage indisponible */ }
+  }
 }

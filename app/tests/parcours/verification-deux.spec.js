@@ -56,3 +56,43 @@ test('professeur : une classe de Terminale est suivie en Terminale, même avec d
   await page.getByRole('textbox', { name: /cherche/i }).fill('inconnu')
   await expect(page.getByText('Aucun élève ne porte ce nom.')).toBeVisible()
 })
+
+test('une remise à zéro faite ailleurs vide aussi la copie locale du Labo', async ({ page }) => {
+  await preparer(page, { ...etatEleve({}), _sync: { v: 1, champs: { raz: 2000000000000 } } })
+  await page.addInitScript((id) => {
+    if (sessionStorage.getItem('fait')) return
+    sessionStorage.setItem('fait', '1')
+    localStorage.setItem(`stmg_raz:${id}`, '0')
+    
+  }, MOI)
+  await page.goto('./#/accueil')
+  await expect.poll(() => page.evaluate((id) => localStorage.getItem(`stmg_raz:${id}`), MOI)).toBe('2000000000000')
+})
+
+test('bouton Retour : un seul appui après un lien du menu, et la page demandée reste affichée', async ({ page }) => {
+  await preparer(page, etatEleve({}))
+  await page.route('https://*.supabase.co/**', (r) => r.fulfill({ contentType: 'application/json', body: '[]' }))
+  await page.goto('./#/accueil')
+  await expect(page.locator('h1').first()).toBeVisible()
+  const menu = page.getByRole('button', { name: /menu/i }).first()
+  await menu.click()
+  await page.getByRole('dialog').getByRole('link', { name: /Amis/ }).first().click()
+  await expect(page).toHaveURL(/#\/amis$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/#\/accueil$/)
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  // Menu fermé sans lien : l'historique est revenu à son état d'avant.
+  await menu.click()
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.waitForFunction(() => !window.history.state?.fenetre)
+  // Fenêtre rouverte aussitôt après la fermeture : elle ne se referme pas seule.
+  await menu.click()
+  await page.keyboard.press('Escape')
+  await menu.click()
+  await page.waitForTimeout(400)
+  await expect(page.getByRole('dialog')).toBeVisible()
+  await page.goBack()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page).toHaveURL(/#\/accueil$/)
+})
