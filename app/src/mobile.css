@@ -11,7 +11,7 @@
 
 html { scroll-padding-bottom: 6rem; }
 /* Tablette tactile : mêmes zones de toucher qu'au téléphone. */
-@media screen and (pointer: coarse) {
+@media screen and (min-width: 768px) and (pointer: coarse) {
   .site-main button, .site-main summary { min-height: 44px; min-width: 44px; }
   .site-shell > header :is(button, a) { min-height: 44px; }
 }
