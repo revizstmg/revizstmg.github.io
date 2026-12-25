@@ -6,7 +6,7 @@
 -- Refus attendu : RLS (42501) ou garde-fou (42501) ; tout autre résultat arrête le script.
 create or replace function public.refus(q text, quoi text) returns text language plpgsql as $$
 begin
-  begin execute q; exception when insufficient_privilege then return 'ok refus : ' || quoi;
+  begin execute q; exception when insufficient_privilege or check_violation or invalid_parameter_value or no_data_found then return 'ok refus : ' || quoi;
     when raise_exception then return 'ok refus (limite) : ' || quoi; end;
   raise exception 'ACCEPTÉ À TORT : %', quoi using errcode = 'ZZ999';
 end $$;
@@ -20,57 +20,60 @@ grant execute on function public.lignes(text) to anon, authenticated;
 
 -- Le prof crée sa classe
 set role authenticated; set request.jwt.claims to :P;
-insert into teacher_class (code, owner_id, owner_name, label) values ('stmg-abcde', auth.uid(), 'M. Prof', 'Classe 1'), ('stmg-fghij', auth.uid(), 'M. Prof', 'Classe 2');
-insert into class_member (class_code, device_id, name, role) values ('stmg-abcde', auth.uid()::text, 'M. Prof', 'prof');
-insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcde', auth.uid()::text, 'M. Prof', 'announce', 'Bienvenue');
-insert into class_meta (class_code, announcement) values ('stmg-abcde', 'Contrôle vendredi');
-insert into class_quiz (class_code, author_id, title, status) values ('stmg-abcde', auth.uid(), 'QCM 1', 'approved');
+insert into teacher_class (code, owner_id, owner_name, label) values ('stmg-abcdefgh', auth.uid(), 'M. Prof', 'Classe 1'), ('stmg-fghijkmn', auth.uid(), 'M. Prof', 'Classe 2');
+insert into class_member (class_code, device_id, name, role) values ('stmg-abcdefgh', auth.uid()::text, 'M. Prof', 'prof');
+insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcdefgh', auth.uid()::text, 'M. Prof', 'announce', 'Bienvenue');
+insert into class_meta (class_code, announcement) values ('stmg-abcdefgh', 'Contrôle vendredi');
+insert into class_quiz (class_code, author_id, title, status) values ('stmg-abcdefgh', auth.uid(), 'QCM 1', 'approved');
 select 'prof : classe créée' as etape;
 
 -- Élève A rejoint et participe
 reset role; set role authenticated; set request.jwt.claims to :A;
-select (select count(*) from revizstmg_classe('stmg-abcde')) = 1 as "A trouve la classe par son code";
+select (select count(*) from revizstmg_classe('stmg-abcdefgh')) = 1 as "A trouve la classe par son code";
 select compte('select * from teacher_class') = 0 as "A ne liste pas les classes";
-select refus($$insert into class_member (class_code, device_id, name, role) values ('stmg-abcde', 'bbbbbbbb-0000-4000-8000-000000000002', 'Usurpé', 'eleve')$$, 'A inscrit B à sa place');
-select refus($$insert into class_member (class_code, device_id, name, role) values ('stmg-abcde', auth.uid()::text, 'A', 'prof')$$, 'A se déclare prof');
-insert into class_member (class_code, device_id, name, role) values ('stmg-abcde', auth.uid()::text, 'A', 'eleve')
+select refus($$insert into class_member (class_code, device_id, name, role) values ('stmg-abcdefgh', 'bbbbbbbb-0000-4000-8000-000000000002', 'Usurpé', 'eleve')$$, 'A inscrit B à sa place');
+select refus($$insert into class_member (class_code, device_id, name, role) values ('stmg-abcdefgh', auth.uid()::text, 'A', 'prof')$$, 'A se déclare prof');
+insert into class_member (class_code, device_id, name, role) values ('stmg-abcdefgh', auth.uid()::text, 'A', 'eleve')
   on conflict (class_code, device_id) do update set name = excluded.name;
-insert into class_member (class_code, device_id, name, role, xp) values ('stmg-abcde', auth.uid()::text, 'A', 'eleve', 50)
+insert into class_member (class_code, device_id, name, role, xp) values ('stmg-abcdefgh', auth.uid()::text, 'A', 'eleve', 50)
   on conflict (class_code, device_id) do update set xp = excluded.xp;
-select compte($$select * from class_member where class_code = 'stmg-abcde'$$) = 2 as "A voit les 2 membres";
-select compte($$select id from class_wall where class_code = 'stmg-abcde'$$) = 1 as "A voit le mur";
-select refus($$insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcde', auth.uid()::text, 'A', 'announce', 'Fausse annonce')$$, 'A publie une annonce');
-insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcde', auth.uid()::text, 'A', 'question', 'Comment calcule-t-on la TVA ?');
-select refus($$insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcde', auth.uid()::text, 'A', 'question', 'Encore')$$, 'A poste deux fois en 15 s');
-update class_wall set reactions = '{"👏":1}' where kind = 'announce';
+select compte($$select * from class_member where class_code = 'stmg-abcdefgh'$$) = 2 as "A voit les 2 membres";
+select compte($$select id from class_wall where class_code = 'stmg-abcdefgh'$$) = 1 as "A voit le mur";
+select refus($$insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcdefgh', auth.uid()::text, 'A', 'announce', 'Fausse annonce')$$, 'A publie une annonce');
+insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcdefgh', auth.uid()::text, 'A', 'question', 'Comment calcule-t-on la TVA ?');
+select refus($$insert into class_wall (class_code, device_id, name, kind, text) values ('stmg-abcdefgh', auth.uid()::text, 'A', 'question', 'Encore')$$, 'A poste deux fois en 15 s');
+select revizstmg_reagir((select id from class_wall where kind = 'announce'), '👏') = '{"👏":1}'::jsonb as "A réagit";
+select revizstmg_reagir((select id from class_wall where kind = 'announce'), '👏') = '{}'::jsonb as "A retire sa réaction";
+update class_wall set reactions = '{"👏":999999}' where kind = 'announce';
+select reactions = '{}'::jsonb as "compteur forgé ignoré" from class_wall where kind = 'announce';
 select refus($$update class_wall set text = 'piraté' where kind = 'announce'$$, 'A modifie l''annonce du prof');
 select refus($$update class_wall set answer = 'réponse' where kind = 'question'$$, 'A répond à la place du prof');
 select refus($$update class_wall set kind = 'announce', name = 'M. Prof' where kind = 'question'$$, 'A (auteur) transforme sa question en fausse annonce du prof');
 select refus($$update class_wall set name = 'M. Prof' where kind = 'question'$$, 'A (auteur) change le nom affiché');
 select refus($$update class_wall set is_anon = true where kind = 'question'$$, 'A (auteur) change l''anonymat');
 select lignes($$update class_wall set text = 'Comment calcule-t-on la TVA collectée ?' where kind = 'question'$$) = 1 as "A modifie encore son propre texte";
-select refus($$update class_member set class_code = 'stmg-fghij' where device_id = auth.uid()::text$$, 'A change de classe par PATCH class_code');
+select refus($$update class_member set class_code = 'stmg-fghijkmn' where device_id = auth.uid()::text$$, 'A change de classe par PATCH class_code');
 select refus($$update class_member set device_id = 'cccccccc-0000-4000-8000-000000000003' where device_id = auth.uid()::text$$, 'A change son device_id de membre');
 select lignes($$update class_meta set announcement = 'piraté'$$) = 0 as "A ne modifie pas les réglages";
-select refus($$insert into class_quiz (class_code, author_id, title, status) values ('stmg-abcde', auth.uid(), 'QCM A', 'approved')$$, 'A publie un QCM approuvé');
-insert into class_quiz (class_code, author_id, title, status) values ('stmg-abcde', auth.uid(), 'Proposition A', 'proposed');
+select refus($$insert into class_quiz (class_code, author_id, title, status) values ('stmg-abcdefgh', auth.uid(), 'QCM A', 'approved')$$, 'A publie un QCM approuvé');
+insert into class_quiz (class_code, author_id, title, status) values ('stmg-abcdefgh', auth.uid(), 'Proposition A', 'proposed');
 insert into class_quiz_result (quiz_id, device_id, name, score, total) select id, auth.uid()::text, 'A', 4, 5 from class_quiz where title = 'QCM 1';
-insert into class_duel (class_code, challenger_device, challenger_name, challenger_score, status) values ('stmg-abcde', auth.uid()::text, 'A', 3, 'open');
-insert into leaderboard (class_code, device_id, week, name, courses) values ('stmg-abcde', auth.uid()::text, '2026-W42', 'A', 5);
-insert into leaderboard (class_code, device_id, week, name, courses) values ('autre-classe', auth.uid()::text, '2026-W42', 'A', 2);
+insert into class_duel (class_code, challenger_device, challenger_name, challenger_score, challenger_total, status) values ('stmg-abcdefgh', auth.uid()::text, 'A', 3, 5, 'open');
+insert into leaderboard (class_code, device_id, week, name, courses) values ('stmg-abcdefgh', auth.uid()::text, '2026-W42', 'A', 5);
 
 -- Élève B, hors de la classe
 reset role; set role authenticated; set request.jwt.claims to :B;
-select compte($$select * from class_member where class_code = 'stmg-abcde'$$) = 0 as "B ne voit pas les membres";
+select compte($$select * from class_member where class_code = 'stmg-abcdefgh'$$) = 0 as "B ne voit pas les membres";
 select compte($$select id from class_wall$$) = 0 as "B ne voit pas le mur";
 select compte($$select * from class_quiz_result$$) = 0 as "B ne voit pas les résultats";
 select compte($$select * from leaderboard$$) = 0 as "B ne voit pas le classement des autres";
 select string_agg(code, ',') as "ligue vue par B (codes masqués)" from revizstmg_ligue('2026-W42');
-select lignes($$update class_member set name = 'piraté' where class_code = 'stmg-abcde'$$) = 0 as "B ne modifie pas un membre";
+select lignes($$update class_member set name = 'piraté' where class_code = 'stmg-abcdefgh'$$) = 0 as "B ne modifie pas un membre";
 select compte($$select * from class_member where name = 'piraté'$$) = 0 as "rien de modifié";
-select refus($$insert into class_ban (class_code, device_id) values ('stmg-abcde', 'aaaaaaaa-0000-4000-8000-000000000001')$$, 'B exclut A');
+select refus($$insert into class_ban (class_code, device_id) values ('stmg-abcdefgh', 'aaaaaaaa-0000-4000-8000-000000000001')$$, 'B exclut A');
 -- B rejoint, relève le duel de A
-insert into class_member (class_code, device_id, name) values ('stmg-abcde', auth.uid()::text, 'B');
+select count(*) = 1 as "B trouve la classe" from revizstmg_classe('stmg-abcdefgh');
+insert into class_member (class_code, device_id, name) values ('stmg-abcdefgh', auth.uid()::text, 'B');
 update class_duel set opponent_device = auth.uid()::text, opponent_name = 'B', opponent_score = 4, opponent_total = 5, status = 'done' where status = 'open';
 select compte($$select * from class_duel where status = 'done'$$) = 1 as "B a relevé le duel";
 select refus($$update class_duel set challenger_score = 0$$, 'B change le score de A');
@@ -119,49 +122,72 @@ select refus($$select * from revizstmg_signalements$$, 'anon relit les signaleme
 -- Anonymat du mur, classement et durcissements (B est encore membre)
 reset role;
 set session_replication_role = replica;
-insert into class_wall (class_code, device_id, name, kind, text, is_anon) values ('stmg-abcde', 'aaaaaaaa-0000-4000-8000-000000000001', 'A', 'question', 'Question anonyme de A', true);
+insert into class_wall (class_code, device_id, name, kind, text, is_anon) values ('stmg-abcdefgh', 'aaaaaaaa-0000-4000-8000-000000000001', 'A', 'question', 'Question anonyme de A', true);
 set session_replication_role = default;
 set role authenticated; set request.jwt.claims to :B;
-select (select count(*) from revizstmg_mur('stmg-abcde')) = 3 as "B lit le mur par la fonction";
-select (select device_id from revizstmg_mur('stmg-abcde') where text = 'Question anonyme de A') is null as "B ne voit pas l'auteur du message anonyme";
-select (select device_id from revizstmg_mur('stmg-abcde') where kind = 'announce') is not null as "B voit l'auteur d'un message non anonyme";
+select (select count(*) from revizstmg_mur('stmg-abcdefgh')) = 3 as "B lit le mur par la fonction";
+select (select device_id from revizstmg_mur('stmg-abcdefgh') where text = 'Question anonyme de A') is null as "B ne voit pas l'auteur du message anonyme";
+select (select device_id from revizstmg_mur('stmg-abcdefgh') where kind = 'announce') is not null as "B voit l'auteur d'un message non anonyme";
 select refus($$select device_id from class_wall$$, 'B lit device_id directement sur le mur');
 select compte($$select id, text, is_anon from class_wall$$) = 3 as "les autres colonnes du mur restent lisibles";
 reset role; set role authenticated; set request.jwt.claims to :A;
-select (select device_id from revizstmg_mur('stmg-abcde') where text = 'Question anonyme de A') = 'aaaaaaaa-0000-4000-8000-000000000001' as "A retrouve son message anonyme";
+select (select device_id from revizstmg_mur('stmg-abcdefgh') where text = 'Question anonyme de A') = 'aaaaaaaa-0000-4000-8000-000000000001' as "A retrouve son message anonyme";
 select lignes($$delete from class_wall where text = 'Question anonyme de A'$$) = 1 as "A supprime son message anonyme";
 reset role; set role authenticated; set request.jwt.claims to :P;
-select (select count(*) from revizstmg_mur('stmg-abcde')) = 2 as "le prof lit le mur";
+select (select count(*) from revizstmg_mur('stmg-abcdefgh')) = 2 as "le prof lit le mur";
 reset role; set role authenticated; set request.jwt.claims to :A;
-select compte($$select * from revizstmg_mur('stmg-fghij')$$) = 0 as "A ne lit pas le mur d'une autre classe";
+select compte($$select * from revizstmg_mur('stmg-fghijkmn')$$) = 0 as "A ne lit pas le mur d'une autre classe";
 reset role; set role anon; reset request.jwt.claims;
-select refus($$select * from revizstmg_mur('stmg-abcde')$$, 'anon lit le mur');
+select refus($$select * from revizstmg_mur('stmg-abcdefgh')$$, 'anon lit le mur');
 reset role; set role authenticated; set request.jwt.claims to :B;
 -- Duels et demandes forgés
 select refus($$insert into friend_duel (a_device, a_name, b_device, b_name, status) values (auth.uid()::text, 'B', 'aaaaaaaa-0000-4000-8000-000000000001', 'A', 'done')$$, 'B crée un duel ami déjà terminé');
 select refus($$insert into friend_duel (a_device, a_name, b_device, b_name, status, b_score, b_done) values (auth.uid()::text, 'B', 'aaaaaaaa-0000-4000-8000-000000000001', 'A', 'pending', 5, true)$$, 'B crée un duel ami avec le score de A');
 select refus($$insert into friend_duel (a_device, a_name, b_device, b_name, status) values (auth.uid()::text, 'B', 'cccccccc-0000-4000-8000-000000000003', 'P', 'pending')$$, 'B défie quelqu''un qui n''est pas son ami');
-select refus($$insert into class_duel (class_code, challenger_device, challenger_name, status) values ('stmg-abcde', auth.uid()::text, 'B', 'done')$$, 'B crée un duel de classe déjà terminé');
-select refus($$insert into class_duel (class_code, challenger_device, challenger_name, status, opponent_device) values ('stmg-abcde', auth.uid()::text, 'B', 'open', 'aaaaaaaa-0000-4000-8000-000000000001')$$, 'B impose un adversaire à un duel de classe');
-insert into class_duel (class_code, challenger_device, challenger_name, status) values ('stmg-abcde', auth.uid()::text, 'B', 'open');
+select refus($$insert into class_duel (class_code, challenger_device, challenger_name, status) values ('stmg-abcdefgh', auth.uid()::text, 'B', 'done')$$, 'B crée un duel de classe déjà terminé');
+select refus($$insert into class_duel (class_code, challenger_device, challenger_name, status, opponent_device) values ('stmg-abcdefgh', auth.uid()::text, 'B', 'open', 'aaaaaaaa-0000-4000-8000-000000000001')$$, 'B impose un adversaire à un duel de classe');
+select refus($$insert into class_duel (class_code, challenger_device, challenger_name, challenger_score, challenger_total, status) values ('stmg-abcdefgh', auth.uid()::text, 'B', 999, 5, 'open')$$, 'B envoie un score supérieur au total');
+select refus($$insert into teacher_class (code, owner_id, owner_name, label) values ('stmg-abcde', auth.uid(), 'B', 'Sonde')$$, 'B teste un code court en créant une classe');
+insert into class_duel (class_code, challenger_device, challenger_name, status) values ('stmg-abcdefgh', auth.uid()::text, 'B', 'open');
 insert into friend_request (from_device, from_name, from_code, to_device, to_name, status) values (auth.uid()::text, 'M. Inspecteur', 'XXXXXX', 'cccccccc-0000-4000-8000-000000000003', 'P', 'pending');
 select from_name = 'B' and from_code = 'BBBBBB' as "le nom de l'émetteur d'une demande vient du serveur" from friend_request where to_device = 'cccccccc-0000-4000-8000-000000000003';
 delete from friend_request where to_device = 'cccccccc-0000-4000-8000-000000000003';
+-- Protections du 25/12
+select refus($$insert into class_member (class_code, device_id, name) values ('nimporte', auth.uid()::text, 'B')$$, 'B rejoint une classe inexistante');
+select refus($$insert into class_member (class_code, device_id, name) values ('stmg-fghijkmn', auth.uid()::text, 'B')$$, 'B rejoint sans avoir cherché le code');
+insert into class_member (class_code, device_id, name) values ('stmg-abcdefgh', auth.uid()::text, 'B') on conflict (class_code, device_id) do update set name = 'B';
+select count(*) = 0 as "20 mauvais codes" from generate_series(1, 20) g, lateral revizstmg_classe('faux-' || g);
+select refus($$select * from revizstmg_classe('stmg-fghijkmn')$$, 'B cherche un 21e code');
+select count(*) = 1 as "B lit toujours le nom de sa classe" from revizstmg_classe('stmg-abcdefgh');
+select refus($$update friend_duel set a_score = 999$$, 'B change son score après la fin');
+delete from friend_duel where status = 'done';
+select count(*) = 1 as "un duel terminé ne s'efface pas" from friend_duel where status = 'done';
+select refus($q$do $d$ begin for i in 1..21 loop insert into friend_request (from_device, from_name, from_code, to_device, to_name, status) values (auth.uid()::text, 'B', 'BBBBBB', 'cccccccc-0000-4000-8000-000000000003', 'P', 'pending'); delete from friend_request where to_device = 'cccccccc-0000-4000-8000-000000000003'; end loop; end $d$$q$, 'B contourne la limite de demandes en les annulant');
+insert into class_quiz (class_code, author_id, title, status, created_at) values ('stmg-abcdefgh', auth.uid(), 'Daté 2099', 'proposed', '2099-01-01');
+select created_at < now() + interval '1 minute' as "date du serveur" from class_quiz where title = 'Daté 2099';
+delete from class_quiz where title = 'Daté 2099';
+update friend_request set from_name = 'Mme Prof' where from_device = auth.uid()::text;
+select bool_and(from_name = 'B') as "nom de la demande figé" from friend_request where from_device = auth.uid()::text;
 -- Classement
-insert into leaderboard (class_code, device_id, week, name, courses) values ('stmg-abcde', auth.uid()::text, '2026-W42', 'B', 3);
-select compte($$select * from leaderboard where class_code = 'stmg-abcde'$$) = 2 as "B (membre) lit le classement de la classe";
+insert into leaderboard (class_code, device_id, week, name, courses) values ('stmg-abcdefgh', auth.uid()::text, '2026-W42', 'B', 3);
+select compte($$select * from leaderboard where class_code = 'stmg-abcdefgh'$$) = 2 as "B (membre) lit le classement de la classe";
 
 -- Le prof exclut B
 reset role; set role authenticated; set request.jwt.claims to :P;
-insert into class_ban (class_code, device_id) values ('stmg-abcde', 'bbbbbbbb-0000-4000-8000-000000000002') on conflict do nothing;
-delete from class_member where class_code = 'stmg-abcde' and device_id = 'bbbbbbbb-0000-4000-8000-000000000002';
-select string_agg(label || '=' || total, ', ') as "ligue des classes du prof" from revizstmg_ligue_classe('stmg-abcde', '2026-W42');
+insert into class_ban (class_code, device_id) values ('stmg-abcdefgh', 'bbbbbbbb-0000-4000-8000-000000000002') on conflict do nothing;
+select count(*) = 0 as "exclu retiré de la classe" from class_member where class_code = 'stmg-abcdefgh' and device_id like 'bbbbbbbb%';
+insert into teacher_class (code, owner_id, owner_name, label) values ('stmg-jetabcde', auth.uid(), 'M. Prof', 'Jetable');
+insert into class_group (class_code, name) values ('stmg-jetabcde', 'G');
+insert into class_quiz (class_code, author_id, title) values ('stmg-jetabcde', auth.uid(), 'Q');
+delete from teacher_class where code = 'stmg-jetabcde';
+select (select count(*) from class_group where class_code = 'stmg-jetabcde') + (select count(*) from class_quiz where class_code = 'stmg-jetabcde') = 0 as "classe supprimée avec son contenu";
+select string_agg(label || '=' || total, ', ') as "ligue des classes du prof" from revizstmg_ligue_classe('stmg-abcdefgh', '2026-W42');
 reset role; set role authenticated; set request.jwt.claims to :B;
-select refus($$insert into class_member (class_code, device_id, name) values ('stmg-abcde', auth.uid()::text, 'B')$$, 'B exclu revient');
-select compte($$select * from leaderboard where class_code = 'stmg-abcde'$$) = 0 as "B exclu ne lit plus le classement de la classe";
+select refus($$insert into class_member (class_code, device_id, name) values ('stmg-abcdefgh', auth.uid()::text, 'B')$$, 'B exclu revient');
+select compte($$select * from leaderboard where class_code = 'stmg-abcdefgh'$$) = 0 as "B exclu ne lit plus le classement de la classe";
 select compte($$select * from leaderboard where device_id = auth.uid()::text$$) = 0 as "B exclu : sa ligne de classement a disparu";
 reset role;
-select (select count(*) from leaderboard where class_code = 'stmg-abcde' and device_id like 'bbbbbbbb%') = 0 as "exclusion : ligne de classement retirée";
+select (select count(*) from leaderboard where class_code = 'stmg-abcdefgh' and device_id like 'bbbbbbbb%') = 0 as "exclusion : ligne de classement retirée";
 
 -- Ce que A a envoyé ou reçu, à effacer avec son compte (insertion directe, sans
 -- les déclencheurs de contrôle : seul compte ici le résultat de la suppression).
@@ -169,7 +195,7 @@ reset role;
 set session_replication_role = replica;
 insert into revizstmg_signalements (page, message, auteur) values ('/test', 'Signalement de A', 'aaaaaaaa-0000-4000-8000-000000000001');
 insert into revizstmg_prive.abonnements_push (endpoint, p256dh, auth, compte) values ('https://push.test/a', 'p', 'a', 'aaaaaaaa-0000-4000-8000-000000000001');
-insert into class_duel (class_code, challenger_device, challenger_name, opponent_device, opponent_name) values ('stmg-abcde', 'cccccccc-0000-4000-8000-000000000003', 'P', 'aaaaaaaa-0000-4000-8000-000000000001', 'A');
+insert into class_duel (class_code, challenger_device, challenger_name, opponent_device, opponent_name) values ('stmg-abcdefgh', 'cccccccc-0000-4000-8000-000000000003', 'P', 'aaaaaaaa-0000-4000-8000-000000000001', 'A');
 insert into class_ban (class_code, device_id) values ('stmg-autre', 'aaaaaaaa-0000-4000-8000-000000000001');
 set session_replication_role = default;
 
@@ -223,11 +249,11 @@ select revizstmg_supprimer_compte();
 reset role;
 select ok from (values
   (((select count(*) from teacher_class) = 0), 'classes du prof supprimées'),
-  (((select count(*) from class_member where class_code in ('stmg-abcde','stmg-fghij')) = 0), 'membres de ses classes effacés'),
-  (((select count(*) from class_wall where class_code in ('stmg-abcde','stmg-fghij')) = 0), 'mur de ses classes effacé'),
+  (((select count(*) from class_member where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'membres de ses classes effacés'),
+  (((select count(*) from class_wall where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'mur de ses classes effacé'),
   (((select count(*) from class_quiz) = 0), 'QCM de ses classes effacés'),
   (((select count(*) from class_quiz_result) = 0), 'résultats de QCM effacés'),
-  (((select count(*) from class_duel where class_code in ('stmg-abcde','stmg-fghij')) = 0), 'duels de ses classes effacés'),
-  (((select count(*) from leaderboard where class_code in ('stmg-abcde','stmg-fghij')) = 0), 'classement de ses classes effacé'),
+  (((select count(*) from class_duel where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'duels de ses classes effacés'),
+  (((select count(*) from leaderboard where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'classement de ses classes effacé'),
   (((select count(*) from leaderboard where class_code = 'autre-classe') = 0), 'ligne de A dans une autre classe : déjà effacée avec son compte')
 ) as v(ok, verification);

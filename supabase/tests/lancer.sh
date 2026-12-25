@@ -27,7 +27,15 @@ $P -d essai >/dev/null <<'SQL'
 insert into auth.users values ('aaaaaaaa-0000-4000-8000-000000000001','a@t.fr'),('bbbbbbbb-0000-4000-8000-000000000002','b@t.fr'),('cccccccc-0000-4000-8000-000000000003','prof@t.fr');
 insert into public.profiles (id, role, name) values ('aaaaaaaa-0000-4000-8000-000000000001','eleve','A'),('bbbbbbbb-0000-4000-8000-000000000002','eleve','B'),('cccccccc-0000-4000-8000-000000000003','prof','P');
 SQL
-$P -d essai -f "$ICI/regles-acces.sql" 2>&1 | grep -E "^ ?(ok refus|t$|f$)|ERROR|ACCEPTÉ" | sort | uniq -c
+ERREURS=0
+ACCES=$($P -d essai -f "$ICI/regles-acces.sql" 2>&1) || ERREURS=1
+ACCES=$(echo "$ACCES" | grep -E "^ ?(ok refus|t *$|f *$)|ERROR|ACCEPTÉ" || true)
+echo "$ACCES" | sort | uniq -c
+# « f », une erreur ou un « ACCEPTÉ » inattendu : le script finit en échec.
+if [ -z "$ACCES" ] || echo "$ACCES" | grep -qE "^ ?f *$|ERROR|ACCEPTÉ"; then ERREURS=1; fi
 echo "Scénarios terminés (une erreur arrête le script ; « f » signale une vérification ratée)."
 # Menu administrateur : seuls les deux e-mails confirmés lisent, tous les autres reçoivent « refus 42501 ».
-$P -d essai -A -t -f "$ICI/admin.sql" 2>&1 | grep -E "ACCEPTÉ|refus|ERROR"
+ADMIN=$($P -d essai -A -t -f "$ICI/admin.sql" 2>&1) || ERREURS=1
+echo "$ADMIN" | grep -E "ACCEPTÉ|refus|ERROR" || ERREURS=1
+if echo "$ADMIN" | grep -q "ERROR"; then ERREURS=1; fi
+[ "$ERREURS" = 0 ] || { echo "ÉCHEC : au moins une vérification a raté."; exit 1; }

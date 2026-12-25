@@ -15,10 +15,16 @@ functions/         examen-blanc, revizstmg-paiement, revizstmg-rappels, fiche-vi
 |---|---:|---|
 | `examen-blanc` | 36 | oui |
 | `fiche-vision` | 2 | non (contrôle dans la fonction) |
-| `revizstmg-paiement` | 11 | non (compte vérifié dans la fonction, signature Stripe pour le webhook) |
+| `revizstmg-paiement` | 12 | non (compte vérifié dans la fonction, signature Stripe pour le webhook) |
 | `revizstmg-rappels` | 6 | non (secret gardé en base) |
 
 `cleanup-account`, `accept-member` et `notify-email` appartiennent à NAH : ne pas y toucher.
+
+Le 25 décembre, avec l'accord du propriétaire, `migrations/20261225090000_revizstmg_protections.sql`
+a été appliquée (version `20261225203945` dans l'historique de Supabase) : exclusion et départ d'une classe,
+inscription par code, contenu d'une classe supprimée, réactions du mur comptées par la base, duels et demandes
+d'ami, dates fixées par le serveur, tailles. Le même jour, `functions/revizstmg-paiement` a été redéployée
+(version 12) : remboursement d'un abonnement en double, client Stripe supprimé, compte supprimé.
 
 Le 23 décembre, avec l'accord du propriétaire, `migrations/20261223120000_revizstmg_corrections_relecture.sql`
 a été appliquée (version `20261223220141` dans l'historique de Supabase) :
