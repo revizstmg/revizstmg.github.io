@@ -2,20 +2,18 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { fetchMembers, fetchTeacherClasses } from '../classroom.js'
-import { todayKey, daysBetween } from '../data/srs.js'
+import { aRelancer } from '../data/suiviClasse.js'
 
 // Accueil du professeur : ses classes et les élèves à relancer, plutôt que
 // l'accueil d'un élève (séance, série, boutique…). Le détail de chaque classe
 // reste dans l'espace classe (tableau de bord, groupes, quiz, direct).
-const INACTIF = 7 // jours sans activité
 
-function resumeClasse(membres, jour) {
+function resumeClasse(membres) {
   const eleves = (membres || []).filter((m) => m.role !== 'prof')
-  const depuis = (m) => (m.active_day ? daysBetween(m.active_day, jour) : Infinity)
   return {
     eleves: eleves.length,
-    actifs: eleves.filter((m) => depuis(m) < INACTIF).length,
-    aRelancer: eleves.filter((m) => depuis(m) >= INACTIF).length,
+    actifs: eleves.filter((m) => !aRelancer(m)).length,
+    aRelancer: eleves.filter((m) => aRelancer(m)).length,
   }
 }
 
@@ -24,7 +22,7 @@ function CarteClasse({ classe, active, ouvrir }) {
   const [erreur, setErreur] = useState(false)
   useEffect(() => {
     let vivant = true
-    fetchMembers(classe.code, { photo: false }).then((m) => { if (vivant) setResume(resumeClasse(m, todayKey())) }).catch(() => { if (vivant) setErreur(true) })
+    fetchMembers(classe.code, { photo: false }).then((m) => { if (vivant) setResume(resumeClasse(m)) }).catch(() => { if (vivant) setErreur(true) })
     return () => { vivant = false }
   }, [classe.code])
   return (

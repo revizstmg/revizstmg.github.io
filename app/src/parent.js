@@ -11,7 +11,7 @@ import { cleanVacancesSummary } from './data/vacancesState.js'
 import { accountCode, saveAccountCode } from './accountCode.js'
 import { SUPA_READY } from './supabase.js'
 import { deviceId } from './leaderboard.js'
-import { enc, send, rpc } from './reseau.js'
+import { enc, send, rpc, rest, getJSON } from './reseau.js'
 
 export const PARENT_READY = SUPA_READY
 const clampInt = (v, min, max) => Math.max(min, Math.min(max, Math.round(v || 0)))
@@ -90,6 +90,16 @@ async function publier(snap) {
   const rows = await withNetworkTimeout(() => res.json()).catch(() => [])
   const storedCode = rows?.[0]?.code
   if (storedCode && deviceId() === owner) saveAccountCode('parent', owner, storedCode)
+}
+
+// ÉLÈVE — le compte partage-t-il déjà sa progression ? Renvoie le code connu des parents (repris sur cet
+// appareil) ou null ; une panne est signalée par une erreur.
+export async function monPartage() {
+  const owner = deviceId()
+  const rows = await getJSON(rest(`child_stats?select=code&device_id=eq.${enc(owner)}&limit=1`))
+  const code = rows?.[0]?.code || null
+  if (code && deviceId() === owner) saveAccountCode('parent', owner, code)
+  return code
 }
 
 // ÉLÈVE — supprime son instantané (rompre le suivi côté enfant). Renvoie vrai si

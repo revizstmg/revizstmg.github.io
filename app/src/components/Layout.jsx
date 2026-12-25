@@ -632,16 +632,17 @@ function SuiviClasses() {
 // Récompense de connexion : au premier lancement de la journée, on valide le
 // jour d'affilée et on offre l'XP (célébration + gros bonus aux paliers).
 function DailyRewardModal() {
-  const { state, dailyReward, checkIn, clearDailyReward } = useStore()
+  const { state, compteLu, dailyReward, checkIn, clearDailyReward } = useStore()
   const t = useT()
   // Application laissée ouverte la nuit : le jour se valide au retour, avec les gels de série, sans attendre un rechargement.
   useEffect(() => {
-    if (!state.track) return undefined
+    // La série du compte peut être plus à jour que celle de cet appareil : on la lit avant de compter le jour.
+    if (!state.track || !compteLu) return undefined
     checkIn()
     const retour = () => { if (!document.hidden) checkIn() }
     document.addEventListener('visibilitychange', retour)
     return () => document.removeEventListener('visibilitychange', retour)
-  }, [state.track, checkIn])
+  }, [state.track, compteLu, checkIn])
   // La récompense est créditée dans tous les cas ; sa fenêtre ne s'ouvre que si
   // aucune autre ne s'est ouverte pendant la visite.
   const montree = useFenetreAutomatique('recompense', !!dailyReward)

@@ -1,6 +1,7 @@
 import { mergeVacances } from './data/vacancesState.js'
 import { mergeMissions } from './data/missionProgress.js'
 import { repairStudyTime } from './data/studyTime.js'
+import { daysBetween } from './data/srs.js'
 // Progression de l'élève : ce qui part sur son compte, et la fusion entre la
 // copie de l'appareil et celle du compte quand il révise sur plusieurs appareils.
 //
@@ -18,7 +19,7 @@ import { repairStudyTime } from './data/studyTime.js'
 // les règles d'avant : le plus grand, le plus récent ou l'union.
 
 // Champs de progression synchronisés sur le compte (multi-appareil).
-export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours']
+export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare']
 // Carnet d'erreurs : au plus tant de questions ratées, les plus récentes d'abord.
 export const CARNET_MAX = 150
 
@@ -33,7 +34,7 @@ const COLLECTIONS = {
   notes: { carte: true, ancienne: (x, y) => (String(y).length > String(x).length ? y : x) },
   notesClasse: { cle: (n) => n?.id, ancienne: (x, y) => ((y.ajouteLe || 0) > (x.ajouteLe || 0) ? y : x) },
 }
-const CHAMPS = ['lastChapter', 'bacDate', 'studyLanguages']
+const CHAMPS = ['lastChapter', 'bacDate', 'studyLanguages', 'parentShare']
 // La trace d'un élément supprimé est oubliée au bout de 120 jours.
 const OUBLI = 120 * 86400000
 
@@ -82,6 +83,16 @@ export function appareil() {
 }
 
 const nombre = (v) => Number(v) || 0
+
+// Série de jours : chaque copie couvre une suite de jours finissant à `last`. Si les deux suites se touchent
+// (un appareil resté fermé repart à 1 alors que la série continuait ailleurs), on garde la suite entière.
+export function fusionSeries(x, y) {
+  const a = x?.last ? x : { count: 0, last: null }, b = y?.last ? y : { count: 0, last: null }
+  const [vieux, recent] = (b.last || '') > (a.last || '') || ((b.last || '') === (a.last || '') && nombre(b.count) > nombre(a.count)) ? [a, b] : [b, a]
+  if (!vieux.last || !nombre(vieux.count)) return recent
+  const ecart = daysBetween(vieux.last, recent.last)
+  return ecart <= nombre(recent.count) ? { ...recent, count: Math.max(nombre(recent.count), nombre(vieux.count) + ecart) } : recent
+}
 const somme = (par) => Object.values(par || {}).reduce((t, e) => t + nombre(e?.[0]) - nombre(e?.[1]), 0)
 const metaDe = (s) => (s?._sync && s._sync.v === 1 ? s._sync : null)
 const memeValeur = (x, y) => x === y || JSON.stringify(x ?? null) === JSON.stringify(y ?? null)
@@ -261,7 +272,7 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   out.chapters = chapters
   out.missions = mergeMissions(a.missions, b.missions)
   const as = a.streak || { count: 0, last: null }, bs = b.streak || { count: 0, last: null }
-  out.streak = (bs.last || '') > (as.last || '') || ((bs.last || '') === (as.last || '') && (bs.count || 0) > (as.count || 0)) ? bs : as
+  out.streak = fusionSeries(a.streak, b.streak)
   // Objectif de la semaine : chapitres des deux copies, récompense réclamée une seule fois.
   const aw = a.weekly || { week: null, done: [] }, bw = b.weekly || { week: null, done: [] }
   if (aw.week && aw.week === bw.week) {

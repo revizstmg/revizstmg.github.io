@@ -2,7 +2,7 @@
 // le téléphone et l'ordinateur modifient chacun leur copie, puis passent par
 // la copie du compte.
 import { describe, expect, it } from 'vitest'
-import { mergeProgress, noter, chargeUtile, empreinte, aSauvegarder, apresEnvoi, avecVersionServeur, versionDe, CARNET_MAX } from '../src/progression.js'
+import { mergeProgress, fusionSeries, noter, chargeUtile, empreinte, aSauvegarder, apresEnvoi, avecVersionServeur, versionDe, CARNET_MAX } from '../src/progression.js'
 import { purchaseItem } from '../src/data/shop.js'
 
 const vide = (extra = {}) => ({
@@ -164,6 +164,30 @@ describe('autres champs', () => {
     const a = vide({ streak: { count: 3, last: '2026-10-19' } })
     const b = vide({ streak: { count: 5, last: '2026-10-19' } })
     expect(mergeProgress(a, b).streak.count).toBe(5)
+  })
+})
+
+describe('série de jours entre deux appareils', () => {
+  const serie = (a, b) => [fusionSeries(a, b), fusionSeries(b, a)]
+  it('un appareil resté fermé ne ramène pas la série à 1', () => {
+    for (const s of serie({ count: 30, last: '2026-10-19' }, { count: 1, last: '2026-10-20' })) expect(s).toEqual({ count: 31, last: '2026-10-20' })
+    for (const s of serie({ count: 30, last: '2026-10-20' }, { count: 1, last: '2026-10-20' })) expect(s.count).toBe(30)
+  })
+  it('un vrai jour manqué remet bien la série à zéro', () => {
+    for (const s of serie({ count: 30, last: '2026-10-17' }, { count: 1, last: '2026-10-20' })) expect(s).toEqual({ count: 1, last: '2026-10-20' })
+  })
+  it('deux suites qui se chevauchent ne s’additionnent pas', () => {
+    for (const s of serie({ count: 5, last: '2026-10-19' }, { count: 5, last: '2026-10-20' })) expect(s.count).toBe(6)
+  })
+})
+
+describe('partage avec les parents', () => {
+  it('le dernier choix de l’élève suit le compte ; sans choix, le partage existant reste', () => {
+    const oui = sur('tel', 1, vide(), (x) => ({ ...x, parentShare: true }))
+    const non = sur('ordi', 2, oui, (x) => ({ ...x, parentShare: false }))
+    expect(mergeProgress(oui, non).parentShare).toBe(false)
+    expect(mergeProgress(non, oui).parentShare).toBe(false)
+    expect(mergeProgress(vide(), oui).parentShare).toBe(true)
   })
 })
 

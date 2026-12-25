@@ -202,7 +202,13 @@ function oauthRedirectTarget() {
 const CLE_RETOUR = 'stmg_oauth_demande'
 const retourAttendu = () => { try { return Date.now() - Number(localStorage.getItem(CLE_RETOUR) || 0) < 15 * 60000 } catch { return true } }
 const oublierRetour = () => { try { localStorage.removeItem(CLE_RETOUR) } catch { /* stockage indisponible */ } }
-export function signInWithOAuth(provider) {
+// Le rôle choisi (élève ou professeur) avant de partir chez le fournisseur est retrouvé au retour.
+const CLE_ROLE = 'stmg_oauth_role'
+export function roleDemande() {
+  try { const r = sessionStorage.getItem(CLE_ROLE); sessionStorage.removeItem(CLE_ROLE); return r === 'prof' ? 'prof' : 'eleve' } catch { return 'eleve' }
+}
+export function signInWithOAuth(provider, role) {
+  try { if (role === 'prof') sessionStorage.setItem(CLE_ROLE, role); else sessionStorage.removeItem(CLE_ROLE) } catch { /* stockage indisponible */ }
   try { localStorage.setItem(CLE_RETOUR, String(Date.now())) } catch { /* stockage indisponible */ }
   const params = new URLSearchParams({ provider, redirect_to: oauthRedirectTarget() })
   // Google : forcer le SÉLECTEUR de compte (« Choisissez un compte ») pour que
@@ -363,8 +369,9 @@ export async function fetchProfile() {
   if (!s?.token || !s.user?.id) return null
   return withNetworkTimeout(async signal => {
     const res = await authFetch(`${SUPA_URL}/rest/v1/profiles?id=eq.${s.user.id}&select=*`, { signal })
-    if (!res.ok) return null
-    const rows = await res.json().catch(() => [])
+    // Une panne n'est pas un compte vide : null veut dire « aucune fiche », jamais « lecture impossible ».
+    if (!res.ok) throw new Error('Ton compte n’a pas pu être lu. Réessaie dans un instant.')
+    const rows = await res.json()
     if (getSession()?.user?.id !== s.user.id) throw new Error('La session a changé. Reconnecte-toi.')
     return rows[0] || null
   },15000)

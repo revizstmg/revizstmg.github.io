@@ -222,7 +222,7 @@ export default {
   classDashboard: 'Panel de control', lacunaHint: 'Nivel medio por asignatura (rojo = a reforzar).',
   classAvg: 'Media de la clase', activeThisWeek: 'activos esta semana', atRisk: 'En riesgo', atRiskOnly: 'Solo en riesgo', noAtRisk: 'Nadie en riesgo 🎉',
   perStudent: 'Seguimiento por alumno', sortBy: 'Ordenar', sortActivity: 'Actividad', sortAverage: 'Media', sortWeek: 'Lecc./sem.',
-  inactiveTag: 'Inactivo', strugglingTag: 'Con dificultades', okTag: 'Activo',
+  inactiveTag: 'Inactivo', strugglingTag: 'Poco avanzado', notStartedTag: 'Sin empezar', okTag: 'Activo',
   lastActiveShort: 'visto', neverActive: 'nunca', todayWord: 'hoy', yesterdayWord: 'ayer', agoWord: 'hace',
   exportCsv: 'Exportar CSV', printPdf: 'Imprimir / PDF', lacunaTitle: 'Mapa de lagunas',
   nameCol: 'Nombre', streakCol: 'Racha', weekCol: 'Lecciones (sem.)', lastActiveCol: 'Última actividad', avgCol: 'Media',

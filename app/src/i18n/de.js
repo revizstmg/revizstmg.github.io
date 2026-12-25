@@ -561,7 +561,7 @@ export default {
   "sortAverage": "Durchschnitt",
   "sortWeek": "Kurs/Woche",
   "inactiveTag": "Inaktiv",
-  "strugglingTag": "In Schwierigkeiten",
+  "strugglingTag": "Wenig Fortschritt", "notStartedTag": "Nicht begonnen",
   "okTag": "Aktiv",
   "lastActiveShort": "zuletzt aktiv",
   "neverActive": "nie",

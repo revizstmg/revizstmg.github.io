@@ -8,7 +8,7 @@ import { useStore } from '../store.jsx'
 import { LEVELS, subjectsForTrack } from '../data/tracks.js'
 import { useT } from '../i18n.js'
 import { SOURCES } from '../sources.js'
-import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
+import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem } from '../classroom.js'
 import { emailValide, motDePasseValide, nomValide, inscriptionSuspecte, pauseConnexion } from '../formulaires.js'
@@ -118,7 +118,16 @@ export default function Welcome() {
   // Déconnexion : quand le profil disparaît, on rouvre l'écran de connexion
   // (le composant reste monté, il faut donc réagir au changement).
   useEffect(() => {
-    if (!hasProfile) { setLeaving(false); setPhase('form') }
+    if (hasProfile) return
+    setLeaving(false); setPhase('form')
+    // Appareil partagé : rien de ce qu'a saisi la personne précédente (mot de passe, nom, code de classe) ne reste.
+    // Une session ouverte veut dire qu'une inscription est en cours : on garde alors la saisie.
+    if (getSession()?.token) return
+    setEmail(''); setPassword(''); setNewPass(''); setCode(''); setClassCodeInput(''); setPiege('')
+    setFirstName(''); setLastName(''); setLevel(null); setSpecialty(null); setStudyLanguages(normalizeStudyLanguages(null))
+    setAuthMode('login'); setRole('eleve'); setOauthNew(false); setSignupStep(1); setRecoverStep(null); setEssai(false)
+    setTaught([]); setNClasses(1); setSource(''); setConsent(false); setShowPrivacy(false); setVu({})
+    setErr(''); setInfo(''); setChosen({}); setLastPick(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hasProfile])
 
@@ -171,10 +180,13 @@ export default function Welcome() {
       // Remplacer aussi sa route évite la 404 après connexion/inscription.
       navigate('/accueil', { replace: true })
       if (!res || res.error) { setBusy(false); if (res?.error) setErr(res.error); return }
-      const prof = await fetchProfile().catch(() => null)
+      let prof
+      // Une panne ne doit pas faire passer un compte existant pour un nouveau compte.
+      try { prof = await fetchProfile().catch(() => fetchProfile()) } catch { setBusy(false); setErr('Tu es bien connecté, mais ton compte n’a pas pu être lu. Recharge la page pour réessayer.'); return }
+      const demande = roleDemande()
       if (prof && prof.level) { await loginFromSessionRef.current(); setBusy(false); return }
       // Nouveau compte OAuth : e-mail pré-rempli, on complète le profil (étape 2).
-      setEmail(getSession()?.user?.email || '')
+      setEmail(getSession()?.user?.email || ''); setRole(demande)
       setAuthMode('create'); setOauthNew(true); setSignupStep(2); setInfo(t('oauthFinish')); setBusy(false)
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -271,8 +283,7 @@ export default function Welcome() {
           if (classes) { setTeacherClasses(classes); setClassCode(classes[0]?.code || prof?.class_code || '') }
           else if (prof?.class_code) setClassCode(prof.class_code)
         } else {
-          const joinCode = prof?.class_code || cc
-          if (joinCode) setClassCode(joinCode)
+          if (prof?.class_code) setClassCode(prof.class_code)
         }
         setPhase('hello') // connexion → on réaffiche « Bienvenue » à chaque entrée
       } else {
@@ -291,10 +302,12 @@ export default function Welcome() {
         const fullName = `${firstName.trim()} ${lastName.trim()}`.trim()
         const uid = getSession()?.user?.id
         if (oauthNew && source) { try { await majMetadonnees({ source }) } catch { /* facultatif : l'inscription continue */ } }
+        // La photo d'un autre compte resté sur l'appareil ne suit pas la nouvelle inscription.
+        const photo = state.account?.id && state.account.id !== uid ? null : state.profile?.photo || null
         setAccount({ id: uid, email: email.trim(), role })
         if (role === 'prof') {
           const subjectLabels = TAUGHT.filter((s) => taught.includes(s.id)).map((s) => s.label).join(', ')
-          await upsertProfile({ role: 'prof', name: fullName, class_code: null, level, specialty: needsSpecialty ? specialty : null, subjects: subjectLabels, n_classes: nClasses, photo: state.profile?.photo || null })
+          await upsertProfile({ role: 'prof', name: fullName, class_code: null, level, specialty: needsSpecialty ? specialty : null, subjects: subjectLabels, n_classes: nClasses, photo })
           // Génère un code unique par classe déclarée.
           const list = []
           try {
@@ -308,7 +321,7 @@ export default function Welcome() {
           applyOnboarding({ profile: { firstName: firstName.trim(), lastName: lastName.trim() }, track })
           setPhase('hello')
         } else {
-          await upsertProfile({ role: 'eleve', name: fullName, class_code: cc || null, level, specialty: needsSpecialty ? specialty : null, photo: state.profile?.photo || null })
+          await upsertProfile({ role: 'eleve', name: fullName, class_code: cc || null, level, specialty: needsSpecialty ? specialty : null, photo })
           if (cc) setClassCode(cc)
           setPhase('plan')
         }
@@ -325,8 +338,9 @@ export default function Welcome() {
   const essaiOk = prenomOk && !!chosenLevel?.available && specialtyOk
   const commencerEssai = () => {
     if (!essaiOk) return
+    const photo = state.account?.id ? undefined : state.profile?.photo
     setAccount(null)
-    applyOnboarding({ profile: { firstName: firstName.trim(), lastName: '', photo: state.profile?.photo }, track: { level, specialty: needsSpecialty ? specialty : null }, studyLanguages })
+    applyOnboarding({ profile: { firstName: firstName.trim(), lastName: '', photo }, track: { level, specialty: needsSpecialty ? specialty : null }, studyLanguages })
     setEssai(false)
     setPhase('plan')
   }
@@ -434,7 +448,7 @@ export default function Welcome() {
     <>
       <div className="mt-3 grid gap-2">
         {providers.google && (
-          <button type="button" onClick={() => signInWithOAuth('google')}
+          <button type="button" onClick={() => signInWithOAuth('google', role)}
             className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700">
             <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden>
               <path fill="#EA4335" d="M24 9.5c3.9 0 6.6 1.7 8.1 3.1l5.9-5.9C34.6 3.1 29.8 1 24 1 14.6 1 6.5 6.4 2.6 14.3l6.9 5.4C11.3 13.7 17.1 9.5 24 9.5z" />
@@ -446,7 +460,7 @@ export default function Welcome() {
           </button>
         )}
         {providers.apple && (
-          <button type="button" onClick={() => signInWithOAuth('apple')}
+          <button type="button" onClick={() => signInWithOAuth('apple', role)}
             className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-slate-800 bg-black px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-900">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="currentColor">
               <path d="M16.365 1.43c0 1.14-.42 2.2-1.12 3-.76.9-2 1.6-3.02 1.52-.14-1.1.44-2.26 1.12-3 .78-.86 2.12-1.5 3.02-1.52.02.16.02.34 0 .5zM20.5 17.2c-.55 1.27-.82 1.84-1.53 2.96-.99 1.57-2.39 3.52-4.12 3.53-1.54.02-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.06-1.78-4.05-3.35C-.03 16.9-.29 12.1 1.9 9.5c1.06-1.28 2.7-2.09 4.24-2.09 1.57 0 2.56 1.01 3.86 1.01 1.26 0 2.03-1.01 3.85-1.01 1.36 0 2.8.74 3.83 2.02-3.37 1.85-2.82 6.66.92 7.77z" />
@@ -609,6 +623,12 @@ export default function Welcome() {
             {signupStep === 2 && (
               <>
                 {oauthNew && <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">✓ {getSession()?.user?.email || ''}</p>}
+                {oauthNew && (
+                  <div role="group" aria-label={t('account')} className="mt-3 flex flex-wrap gap-2">
+                    <button type="button" aria-pressed={role === 'eleve'} className={seg(role === 'eleve')} onClick={() => setRole('eleve')}>🎓 {t('roleStudent')}</button>
+                    <button type="button" aria-pressed={role === 'prof'} className={seg(role === 'prof')} onClick={() => setRole('prof')}>🧑‍🏫 {t('roleTeacher')}</button>
+                  </div>
+                )}
                 <label className="welcome-label" htmlFor="w-first">{t('firstName')}</label>
                 <input id="w-first" className="welcome-input" value={firstName} onBlur={quitte('prenom')} aria-invalid={Boolean(vu.prenom && firstName.trim() && !prenomOk)} aria-describedby={vu.prenom && firstName.trim() && !prenomOk ? 'w-first-aide' : undefined} onChange={(e) => setFirstName(e.target.value)} placeholder={t('yourFirstName')} autoComplete="given-name" maxLength={40} />
                 {vu.prenom && firstName.trim() && !prenomOk ? <p id="w-first-aide" className="welcome-aide erreur">{t('nameRule')}</p> : !prenomOk && <p className="welcome-aide">{t('nameRule')}</p>}

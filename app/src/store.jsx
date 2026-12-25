@@ -11,7 +11,7 @@ import { envoyerProgression, isSignedIn, refreshSession, fetchProfile, getSessio
 import { srsUpdate, todayKey, daysBetween, addDays } from './data/srs.js'
 import { dailyRewardFor } from './data/rewards.js'
 import { subjectsForTrack, trackLabel } from './data/tracks.js'
-import { publishChildStats, deleteMyChildStats, PARENT_READY } from './parent.js'
+import { publishChildStats, deleteMyChildStats, monPartage, PARENT_READY } from './parent.js'
 import { desactiverRappelsPush } from './push.js'
 import { ajouterNote } from './notesClasse.js'
 import { oublierTraductions } from './translate.js'
@@ -162,6 +162,9 @@ export function isoWeekKey(d = new Date()) {
 
 // La progression de l'état appartient au compte ouvert sur cet appareil.
 const compteActif = (s) => !!s?.account?.id && s.account.id === getSession()?.user?.id
+
+// L'élève a-t-il lui-même arrêté le suivi parent (sur cet appareil ou un autre) ?
+const refusPartage = (s) => !s?.parentShare && s?._sync?.champs?.parentShare != null
 
 // Seules les préférences d'affichage passent d'un compte à l'autre.
 function withoutAccount(s) {
@@ -347,19 +350,24 @@ export function StoreProvider({ children }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.account?.id, state.track, state.parentShare, state.xp, state.streak, state.chapters, state.themeTime, state.weekly, state.badges, state.bacDate, state.profile, state.parcours])
 
+  const refus = refusPartage(state)
   // Un consentement local désactivé ne prouve pas le retrait distant.
   // Réessayer sans republier, et ignorer toute réponse d'une ancienne identité.
   useEffect(() => {
     const owner = state.account?.id
     if (!PARENT_READY || !state.track || state.parentShare || !isSignedIn() || getSession()?.user?.id !== owner) return
+    // Seul un refus exprimé (daté) efface le suivi. Un appareil qui n'a rien décidé reprend le choix du compte :
+    // s'y connecter ne doit pas couper le suivi que les parents consultent déjà.
     let cancelled = false, busy = false, confirmed = false
     setParentRemoval({ owner, status: 'pending' })
     const retry = async () => {
       if (cancelled || busy || confirmed || getSession()?.user?.id !== owner) return
       busy = true
-      const ok = await deleteMyChildStats().catch(() => false)
+      const partage = refus ? null : await monPartage().catch(() => undefined)
+      const ok = refus ? await deleteMyChildStats().catch(() => false) : partage === null
       busy = false
       if (cancelled || getSession()?.user?.id !== owner) return
+      if (partage) { confirmed = true; setRaw((p) => (p.account?.id === owner && !refusPartage(p) ? { ...p, parentShare: true } : p)); return }
       confirmed = ok
       setParentRemoval({ owner, status: ok ? 'confirmed' : 'pending' })
     }
@@ -373,7 +381,7 @@ export function StoreProvider({ children }) {
       window.removeEventListener('online', retry)
       window.removeEventListener('stmg-parent-retry', retry)
     }
-  }, [state.account?.id, state.track, state.parentShare])
+  }, [state.account?.id, state.track, state.parentShare, refus])
 
   const evaluateBadges = useCallback((next) => {
     const derived = deriveAll(next)
@@ -511,7 +519,10 @@ export function StoreProvider({ children }) {
 
   const setClassCode = useCallback((classCode) => setState((p) => ({ ...p, classCode: classCode || '' })), [])
 
-  const setAccount = useCallback((account) => setState((p) => ({ ...p, account: account || null })), [])
+  // Un autre compte (ou un essai) prend la place : la progression du précédent ne passe jamais au suivant.
+  const setAccount = useCallback((account) => setRaw((p) => p.account?.id && p.account.id !== account?.id
+    ? { ...withoutAccount(p), account: account || null }
+    : noter(p, { ...p, account: account || null })), [])
 
   // Classes du professeur (codes générés). setClassCode choisit la classe active.
   const setTeacherClasses = useCallback((list) => setState((p) => ({ ...p, teacherClasses: Array.isArray(list) ? list : [] })), [])
@@ -669,19 +680,20 @@ export function StoreProvider({ children }) {
   // (fusion sans perte). Ainsi, une fois connecté, on le reste durablement et
   // sur tous ses appareils.
   const booted = useRef(false)
+  const [compteLu, setCompteLu] = useState(() => !isSignedIn())
   useEffect(() => {
     if (booted.current) return
     booted.current = true
     if (!isSignedIn()) return
     const owner = getSession()?.user?.id
     ;(async () => {
-      await refreshSession().catch(() => {})
-      if (!isSignedIn() || getSession()?.user?.id !== owner) return
       try {
+        await refreshSession().catch(() => {})
+        if (!isSignedIn() || getSession()?.user?.id !== owner) return
         const session = getSession()
         const profile = await fetchProfile()
         if (profile && getSession()?.user?.id === owner) restoreAccount(profile, session)
-      } catch { /* hors-ligne : on garde uniquement le local du même compte */ }
+      } catch { /* hors-ligne : on garde uniquement le local du même compte */ } finally { setCompteLu(true) }
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -901,6 +913,7 @@ export function StoreProvider({ children }) {
     setReminder,
     setGrandOral,
     setParentShare,
+    compteLu,
     parentRemovalStatus: parentRemoval && parentRemoval.owner === state.account?.id ? parentRemoval.status : 'pending',
     noterReponses,
     setEtudeGestion,
