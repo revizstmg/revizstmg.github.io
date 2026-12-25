@@ -109,13 +109,14 @@ export async function cancelRequest(id) {
 // La pastille se recompte après chaque réponse.
 const signalerReponse = () => { if (typeof window !== 'undefined') window.dispatchEvent(new Event('stmg-amis')) }
 // Demandes et défis qui attendent une réponse de ma part (pastille du menu).
-export async function aTraiter() {
+export async function aTraiter(bloques = []) {
   const me = enc(deviceId())
   const [r, d] = await Promise.all([
-    getJSON(rest(`friend_request?select=id&to_device=eq.${me}&status=eq.pending&limit=20`)),
-    getJSON(rest(`friend_duel?select=id&or=(and(b_device.eq.${me},status.eq.pending),and(b_device.eq.${me},status.eq.live,b_done.is.false),and(a_device.eq.${me},status.eq.live,a_done.is.false))&limit=20`)),
+    getJSON(rest(`friend_request?select=id,from_device&to_device=eq.${me}&status=eq.pending&limit=50`)),
+    getJSON(rest(`friend_duel?select=id,a_device,b_device&or=(and(b_device.eq.${me},status.eq.pending),and(b_device.eq.${me},status.eq.live,b_done.is.false),and(a_device.eq.${me},status.eq.live,a_done.is.false))&limit=50`)),
   ])
-  return r.length + d.length
+  const non = new Set(bloques)
+  return r.filter((x) => !non.has(x.from_device)).length + d.filter((x) => !non.has(x.a_device) && !non.has(x.b_device)).length
 }
 
 // Amis (relations acceptées) + leurs stats actuelles.

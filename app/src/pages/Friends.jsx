@@ -39,7 +39,7 @@ export default function Friends() {
 
 function FriendsPage() {
   const me = deviceId()
-  const { state, derived } = useStore()
+  const { state, derived, bloquerAmi, debloquerAmi } = useStore()
   const t = useT()
 
   const myName = nomPublic(state.profile) || 'Élève'
@@ -56,11 +56,11 @@ function FriendsPage() {
   const [view, setView] = useState('amis')
   const [status, setStatus] = useState('loading')
   const [friends, setFriends] = useState([])
-  const [reqs, setReqs] = useState([])
+  const [reqsTous, setReqs] = useState([])
   const [sent, setSent] = useState([])
-  const [duelInv, setDuelInv] = useState([]) // invitations reçues (pending)
+  const [duelInvTous, setDuelInv] = useState([]) // invitations reçues (pending)
   const [duelSentInv, setDuelSentInv] = useState([]) // invitations envoyées (pending)
-  const [duelLive, setDuelLive] = useState([]) // duels acceptés
+  const [duelLiveTous, setDuelLive] = useState([]) // duels acceptés
   const [history, setHistory] = useState([])
   const [input, setInput] = useState('')
   const [msg, setMsg] = useState(null)
@@ -71,6 +71,11 @@ function FriendsPage() {
   const [flow, setFlow] = useState(null)
   const [sel, setSel] = useState(() => new Set())
 
+  // Les demandes et défis des personnes bloquées ne s'affichent pas (sauf si elles sont redevenues amies depuis).
+  const bloques = useMemo(() => new Set((state.amisBloques || []).map((x) => x.id).filter((id) => !friends.some((f) => f.device_id === id))), [state.amisBloques, friends])
+  const reqs = reqsTous.filter((r) => !bloques.has(r.from_device))
+  const duelInv = duelInvTous.filter((d) => !bloques.has(d.a_device))
+  const duelLive = duelLiveTous.filter((d) => !bloques.has(d.a_device) && !bloques.has(d.b_device))
   const [codeSur, setCodeSur] = useState(false) // le serveur a confirmé mon code
   const load = useCallback(async (discret = false) => {
     if (!FRIENDS_READY) { setStatus('error'); return }
@@ -136,6 +141,12 @@ function FriendsPage() {
   const annulerDemande = async (id) => { setBusy(true); try { await cancelRequest(id); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
   const answer = async (id, ok, autre) => { setBusy(true); try { await respond(id, ok, autre); await load() } catch (e) { setMsg(echec(e)); load(true) } setBusy(false) }
   const drop = async (dev) => { if (!confirm(t('friendRemoveConfirm'))) return; setBusy(true); try { await removeFriend(dev); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
+  const bloquer = async (dev, nom) => {
+    if (!confirm(t('friendBlockConfirm').replace('{name}', nom || t('roleStudent')))) return
+    setBusy(true)
+    try { await removeFriend(dev); bloquerAmi(dev, nom); await load(true); window.dispatchEvent(new Event('stmg-amis')) } catch (e) { setMsg(echec(e)) }
+    setBusy(false)
+  }
   const copy = async () => {
     clearTimeout(copyTimer.current); setCopied(false); setMsg(null)
     try {
@@ -360,6 +371,7 @@ function FriendsPage() {
                     <span className="ms-auto flex shrink-0 items-center gap-3">
                     <button onClick={() => answer(r.id, true, r.from_device)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>✓ {t('accept')}</button>
                     <button onClick={() => answer(r.id, false)} disabled={busy} aria-label={t('duelDecline')} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
+                      <button onClick={() => bloquer(r.from_device, r.from_name)} disabled={busy} className="shrink-0 text-sm font-semibold text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">{t('friendBlock')}</button>
                     </span>
                   </div>
                 ))}
@@ -401,12 +413,26 @@ function FriendsPage() {
                     <span className="ms-auto flex shrink-0 items-center gap-3">
                     <button onClick={() => openSetup(f)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--c-accent-fort)' }}>⚔️ {t('challenge')}</button>
                     <button onClick={() => drop(f.device_id)} disabled={busy} className="shrink-0 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('friendRemove')} aria-label={t('friendRemove')}>✕</button>
+                      <button onClick={() => bloquer(f.device_id, f.name)} disabled={busy} className="shrink-0 text-sm font-semibold text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400">{t('friendBlock')}</button>
                     </span>
                   </div>
                 )
               })}
             </div>
           </section>
+          {(state.amisBloques || []).length > 0 && (
+            <details className="card p-4">
+              <summary className="cursor-pointer text-sm font-semibold">{t('friendsBlocked')} ({state.amisBloques.length})</summary>
+              <ul className="mt-2 space-y-2">
+                {state.amisBloques.map((x) => (
+                  <li key={x.id} className="flex items-center justify-between gap-3">
+                    <span className="nom-eleve min-w-0 text-sm" dir="auto">{x.nom || t('roleStudent')}</span>
+                    <button onClick={() => debloquerAmi(x.id)} className="btn-ghost shrink-0 !min-h-0 !py-1.5 text-sm">{t('friendUnblock')}</button>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           <p className="pt-1 text-center text-xs text-slate-400">{t('friendsPrivacy')}</p>
         </>
       )}

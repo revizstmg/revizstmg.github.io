@@ -33,7 +33,11 @@ export function purchaseItem(state, id) {
   if (item.type !== 'consumable' && (state.owned || []).includes(id)) return state
   const next = { ...state, coins: state.coins - item.price, shopWalletUpdatedAt: walletRevision(state) }
   if (item.type === 'consumable') next.freezes = (state.freezes || 0) + (item.quantity || 1)
-  else next.owned = [...(state.owned || []), id]
+  else {
+    next.owned = [...(state.owned || []), id]
+    // Reçu de l'achat : deux reçus pour le même objet (deux appareils ouverts) valent un remboursement à la fusion.
+    next.achats = { ...state.achats, [id]: { ...state.achats?.[id], [Math.random().toString(36).slice(2, 10)]: item.price } }
+  }
   return next
 }
 export function equipItem(state, id) {
