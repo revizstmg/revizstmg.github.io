@@ -38,6 +38,9 @@ describe('épreuves de contrôle des coûts (management)', () => {
       expect(corrigerQuestion(q, 'Faisable').points).toBe(2)
       expect(corrigerQuestion(q, 'Le projet est viable car rentable').points).toBe(2)
       expect(corrigerQuestion(q, 'oui non').points).toBe(0)
+      expect(corrigerQuestion(q, 'Le projet n’est pas du tout faisable').points).toBe(0)
+      expect(corrigerQuestion(q, 'Il n’est pas vraiment rentable').points).toBe(0)
+      expect(corrigerQuestion(q, 'C’est le projet le plus rentable').points).toBe(2)
     }
   })
   it('le seuil accepte l’unité (litres, unités) et un taux de MSCV arrondi', () => {

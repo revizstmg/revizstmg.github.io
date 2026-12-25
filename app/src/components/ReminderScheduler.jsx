@@ -3,6 +3,7 @@ import { useStore } from '../store.jsx'
 import { useT } from '../i18n.js'
 import { notify, registerPeriodicReminder } from '../notify.js'
 import { activerRappelsPush } from '../push.js'
+import { isSignedIn } from '../auth.js'
 import { todayKey } from '../data/srs.js'
 
 // Planifie le rappel « il est temps de réviser » :
@@ -42,6 +43,10 @@ export default function ReminderScheduler() {
         // Déjà révisé aujourd'hui, ou rappel déjà montré : on ne dérange pas.
         if (state.streak?.last === day) return
         if (localStorage.getItem('stmg_reminder_shown') === day) return
+        // Cet appareil reçoit déjà le rappel du serveur : pas de second rappel local.
+        const reg = isSignedIn() ? await navigator.serviceWorker?.getRegistration?.() : null
+        if (await reg?.pushManager?.getSubscription?.()) return
+        if (cancelled || localStorage.getItem('stmg_reminder_shown') === day) return
         localStorage.setItem('stmg_reminder_shown', day)
         const streak = state.streak?.count || 0
         const body = streak > 0 ? t('reminderBodyStreak').replace('{n}', streak) : t('reminderBody')

@@ -9,7 +9,7 @@ import { deviceId } from '../leaderboard.js'
 import KahootQuiz from '../games/KahootQuiz.jsx'
 import {
   FRIENDS_READY, friendCode, normFriendCode, upsertMe,
-  sendRequest, incoming, outgoing, respond, fetchFriends, removeFriend,
+  sendRequest, cancelRequest, incoming, outgoing, respond, fetchFriends, removeFriend,
   createDuelInvite, getDuel, acceptDuelInvite, submitDuel, cancelDuel, declineDuel,
   incomingDuels, sentDuels, liveDuels, myTurnToPlay, duelHistory, duelOutcome,
 } from '../friends.js'
@@ -18,7 +18,7 @@ const initialsOf = (name) => {
   const p = String(name || '').trim().split(/\s+/)
   return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·'
 }
-const medal = (i) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`)
+import { rangs, medaille, nomPublic } from '../data/rangs.js'
 
 import {scoresEnAttente,garderScore} from '../data/duelScores.js'
 
@@ -42,7 +42,9 @@ function FriendsPage() {
   const { state, derived } = useStore()
   const t = useT()
 
-  const myName = `${state.profile?.firstName || ''} ${state.profile?.lastName || ''}`.trim() || 'Élève'
+  const myName = nomPublic(state.profile) || 'Élève'
+  // « reseau » : la phrase « tu peux réessayer » n'a de sens que pour une panne.
+  const echec = (e) => (e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? { kind: 'err', text: t('msgTooFast') } : e?.status === 403 ? { kind: 'err', text: t('friendsNoMore') } : e?.message === 'demande_annulee' ? { kind: 'err', text: t('friendReqCancelled') } : { kind: 'err', reseau: true, text: t('friendsOffline') })
   const code = friendCode()
   const subjects = useMemo(() => subjectsForTrack(state.track).filter((s) => !s.comingSoon && (s.chapters || []).length), [state.track])
   const allThemes = useMemo(() => {
@@ -69,18 +71,28 @@ function FriendsPage() {
   const [flow, setFlow] = useState(null)
   const [sel, setSel] = useState(() => new Set())
 
-  const load = useCallback(async () => {
+  const [codeSur, setCodeSur] = useState(false) // le serveur a confirmé mon code
+  const load = useCallback(async (discret = false) => {
     if (!FRIENDS_READY) { setStatus('error'); return }
-    setStatus('loading')
+    if (!discret) setStatus('loading')
     try {
       await upsertMe({ name: myName, photo: state.profile?.photo || '', xp: state.xp, streak: state.streak?.count, coursesWeek: derived.weeklyCourses })
+      setCodeSur(true)
       const [f, i, o, di, ds, dl, h] = await Promise.all([fetchFriends(), incoming(), outgoing(), incomingDuels(), sentDuels(), liveDuels(), duelHistory()])
       setFriends(f.sort((a, b) => (b.xp || 0) - (a.xp || 0)))
       setReqs(i); setSent(o); setDuelInv(di); setDuelSentInv(ds); setDuelLive(dl); setHistory(h); setStatus('ok')
-    } catch { setStatus('error') }
+    } catch { if (!discret) setStatus('error') }
   }, [myName, state.profile?.photo, state.xp, state.streak?.count, derived.weeklyCourses])
 
   useEffect(() => { load() }, [load])
+  // Une demande ou un défi reçu apparaît sans recharger la page.
+  useEffect(() => {
+    if (flow) return undefined
+    const relire = () => { if (document.visibilityState !== 'hidden' && navigator.onLine !== false) load(true) }
+    const id = setInterval(relire, 30000)
+    document.addEventListener('visibilitychange', relire)
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', relire) }
+  }, [load, flow])
 
   // Polling pendant l'attente (acceptation ou score de l'adversaire).
   useEffect(() => {
@@ -94,7 +106,7 @@ function FriendsPage() {
           if (!d) { setMsg({ kind: 'err', text: t('duelDeclinedByOther') }); setFlow(null); load() }
           else if (d.status === 'live') setFlow({ step: 'play', duel: d, side: d.a_device === me ? 'a' : 'b' })
         } else if (flow.step === 'waitingResult') {
-          if (!d) { setFlow(null); load() }
+          if (!d) { setMsg({ kind: 'err', text: t('duelDeclinedByOther') }); setFlow(null); load() }
           else if (d.status === 'done') setFlow({ step: 'result', ...resultFromDuel(d) })
         }
       } catch { /* réseau : on retentera */ }
@@ -116,13 +128,14 @@ function FriendsPage() {
     setBusy(true); setMsg(null)
     try {
       const r = await sendRequest(c, myName)
-      const M = { sent: { kind: 'ok', text: t('friendReqSent') }, self: { kind: 'err', text: t('friendSelf') }, notfound: { kind: 'err', text: t('friendNotFound') }, exists: { kind: 'ok', text: t('friendReqPending') }, accepted: { kind: 'ok', text: t('friendAlready') } }
-      setMsg(M[r] || null); if (r === 'sent') { setInput(''); load() }
-    } catch { setMsg({ kind: 'err', text: t('rankOffline') }) }
+      const M = { sent: { kind: 'ok', text: t('friendReqSent') }, self: { kind: 'err', text: t('friendSelf') }, notfound: { kind: 'err', text: t('friendNotFound') }, exists: { kind: 'ok', text: t('friendReqPending') }, accepted: { kind: 'ok', text: t('friendAlready') }, matched: { kind: 'ok', text: t('friendMatched') } }
+      setMsg(M[r] || null); if (r === 'sent' || r === 'matched') { setInput(''); load() }
+    } catch (e) { setMsg(echec(e)) }
     setBusy(false)
   }
-  const answer = async (id, ok) => { setBusy(true); try { await respond(id, ok); await load() } catch { setMsg({kind:'err',text:t('rankOffline')}) } setBusy(false) }
-  const drop = async (dev) => { if (!confirm(t('friendRemoveConfirm'))) return; setBusy(true); try { await removeFriend(dev); await load() } catch { setMsg({kind:'err',text:t('rankOffline')}) } setBusy(false) }
+  const annulerDemande = async (id) => { setBusy(true); try { await cancelRequest(id); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
+  const answer = async (id, ok, autre) => { setBusy(true); try { await respond(id, ok, autre); await load() } catch (e) { setMsg(echec(e)); load(true) } setBusy(false) }
+  const drop = async (dev) => { if (!confirm(t('friendRemoveConfirm'))) return; setBusy(true); try { await removeFriend(dev); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
   const copy = async () => {
     clearTimeout(copyTimer.current); setCopied(false); setMsg(null)
     try {
@@ -133,6 +146,14 @@ function FriendsPage() {
   }
 
   // ---- Duels (synchrone) ----
+  // Le choix des thèmes s'ouvre plus bas que la liste d'amis : on y amène l'élève, au clavier comme à l'écran.
+  const formulaire = useRef(null)
+  const amiDefie = flow?.step === 'setup' ? flow.friend.device_id : null
+  useEffect(() => {
+    if (!amiDefie || !formulaire.current) return
+    formulaire.current.scrollIntoView({ block: 'start' })
+    formulaire.current.focus({ preventScroll: true })
+  }, [amiDefie])
   const openSetup = (friend) => { setView('duels'); setSel(new Set()); setMsg(null); setFlow({ step: 'setup', friend }) }
   const toggleTheme = (id) => setSel((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n })
   const buildPool = (ids) => {
@@ -146,9 +167,9 @@ function FriendsPage() {
     setBusy(true); setMsg(null)
     try {
       const id = await createDuelInvite({ friendDevice: friend.device_id, friendName: friend.name, label, questions: pool, myName })
-      if (id) setFlow({ step: 'waiting', duelId: id, opp: friend.name, label }); else setMsg({ kind: 'err', text: t('rankOffline') })
+      if (id) setFlow({ step: 'waiting', duelId: id, opp: friend.name, label }); else setMsg(echec(null))
       load()
-    } catch { setMsg({ kind: 'err', text: t('rankOffline') }) }
+    } catch (e) { setMsg(echec(e)) }
     setBusy(false)
   }
   const launch = (friend) => {
@@ -164,18 +185,23 @@ function FriendsPage() {
     }
     setMsg({ kind: 'err', text: t('duelTooFew') })
   }
-  const acceptInvite = async (d) => { setBusy(true); try { await acceptDuelInvite(d.id); setFlow({ step: 'play', duel: { ...d, status: 'live' }, side: 'b' }) } catch { setMsg({ kind: 'err', text: t('rankOffline') }) } setBusy(false) }
+  const acceptInvite = async (d) => { setBusy(true); try { await acceptDuelInvite(d.id); setFlow({ step: 'play', duel: { ...d, status: 'live' }, side: 'b' }); load(true) } catch (e) { setFlow(null); setMsg(e?.message === 'duel_annule' ? { kind: 'err', text: t('duelDeclinedByOther') } : echec(e)); load(true) } setBusy(false) }
+  const cleDuel = (id) => `stmg_duel_partie:${me}:${id}`
+  // Gardée sur l'appareil, pas seulement dans l'onglet : un second onglet ne rejoue pas des questions déjà vues.
+  const lirePartie = (id) => { try { return JSON.parse(localStorage.getItem(cleDuel(id)) || 'null') } catch { return null } }
+  const garderPartie = (id, v) => { try { if (v) localStorage.setItem(cleDuel(id), JSON.stringify(v)); else localStorage.removeItem(cleDuel(id)) } catch { /* stockage indisponible */ } }
   const envoyerScore = async (d, points, correct) => {
     if (deviceId() !== me) return
     setBusy(true)
     try {
       const fresh = await submitDuel(d, points, correct)
-      garderScore(me, d.id, null)
+      garderScore(me, d.id, null); garderPartie(d.id, null)
       if (deviceId() !== me) return
       if (fresh && fresh.status === 'done') setFlow({ step: 'result', ...resultFromDuel(fresh) })
       else setFlow({ step: 'waitingResult', duelId: d.id })
       load()
-    } catch {
+    } catch (e) {
+      if (e?.message === 'duel_annule') { garderScore(me, d.id, null); setFlow(null); setMsg({ kind: 'err', text: t('duelDeclinedByOther') }); setBusy(false); load(true); return }
       garderScore(me, d.id, { points, correct })
       if (deviceId() !== me) return
       setFlow({ step: 'envoiEchoue', duel: d, points, correct })
@@ -189,7 +215,7 @@ function FriendsPage() {
     else setFlow({ step: 'play', duel: d, side: d.a_device === me ? 'a' : 'b' })
   }
   const onDuelDone = ({ points, correct }) => envoyerScore(flow.duel, points, correct)
-  const remove = async (id) => { setBusy(true); try { await cancelDuel(id); if (flow?.duelId === id) setFlow(null); await load() } catch { setMsg({kind:'err',text:t('rankOffline')}) } setBusy(false) }
+  const remove = async (id) => { setBusy(true); try { await cancelDuel(id); garderPartie(id, null); if (flow?.duelId === id) setFlow(null); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
 
   const liveToPlay = duelLive.filter((d) => myTurnToPlay(d))
   const liveWaiting = duelLive.filter((d) => !myTurnToPlay(d))
@@ -202,7 +228,7 @@ function FriendsPage() {
           <p className="kicker">⚔️ {t('duel')} · {t('duelVs')} {(flow.side === 'a' ? flow.duel.b_name : flow.duel.a_name) || 'Élève'}</p>
           <p className="text-sm text-slate-500 dark:text-slate-400">{flow.duel.chapter_label}</p>
         </header>
-        <KahootQuiz questions={flow.duel.questions} onDone={onDuelDone} />
+        <KahootQuiz questions={flow.duel.questions} onDone={onDuelDone} depart={lirePartie(flow.duel.id)} onEtape={(e) => garderPartie(flow.duel.id, e)} />
         <button onClick={() => setFlow(null)} className="lien-retour">← {t('quit')}</button>
       </div>
     )
@@ -281,7 +307,7 @@ function FriendsPage() {
   const Tabs = () => (
     <div className="flex gap-2">
       {[['amis', `🤝 ${t('friends')}`], ['duels', `⚔️ ${t('duels')}`]].map(([k, lbl]) => {
-        const badge = k === 'duels' ? duelInv.length + liveToPlay.length : 0
+        const badge = k === 'duels' ? duelInv.length + liveToPlay.length : reqs.length
         return (
           <button key={k} onClick={() => setView(k)} className={`flex-1 rounded-xl px-3 py-2 text-sm font-semibold transition ${view === k ? 'text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`} style={view === k ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>
             {lbl}{badge > 0 ? ` (${badge})` : ''}
@@ -300,16 +326,16 @@ function FriendsPage() {
         <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">{t('friendsSub')}</p>
       </header>
       <Tabs />
-      {msg && <p role={msg.kind === 'err' ? 'alert' : 'status'} className={`card p-3 text-sm ${msg.kind === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{msg.text}{msg.kind === 'err' && !msg.copy && <span className="mt-1 block">Ta demande n’a pas été confirmée. Tu peux réessayer avec le même bouton.</span>}</p>}
+      {msg && <p role={msg.kind === 'err' ? 'alert' : 'status'} className={`card p-3 text-sm ${msg.kind === 'ok' ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{msg.text}{msg.reseau && <span className="mt-1 block">Ta demande n’a pas été confirmée. Tu peux réessayer avec le même bouton.</span>}</p>}
 
-      {status === 'error' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{t('rankOffline')}</div>}
+      {status === 'error' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400"><p>{t('friendsOffline')}</p><button onClick={() => load()} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button></div>}
 
       {view === 'amis' && (
         <>
           <section className="card card-lux p-5 text-center">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('myFriendCode')}</p>
-            <p className="my-1 font-display text-4xl font-extrabold tracking-[0.2em]" style={{ color: 'var(--c-accent-texte)' }}>{code}</p>
-            <button onClick={copy} className="btn-ghost !min-h-0 !py-2 text-sm">{copied ? `✓ ${t('copied')}` : `📋 ${t('copyCode')}`}</button>
+            <p className="my-1 font-display text-4xl font-extrabold tracking-[0.2em]" style={{ color: 'var(--c-accent-texte)' }}>{codeSur ? code : '······'}</p>
+            <button onClick={copy} disabled={!codeSur} className="btn-ghost text-sm">{copied ? `✓ ${t('copied')}` : `📋 ${t('copyCode')}`}</button>
             <p className="mt-2 text-xs text-slate-400">{t('friendCodeHint')}</p>
           </section>
 
@@ -328,11 +354,13 @@ function FriendsPage() {
               <h2 className="mb-2 px-1 font-display text-lg font-semibold">{t('friendRequests')} <span className="text-sm font-normal text-slate-400">({reqs.length})</span></h2>
               <div className="space-y-2">
                 {reqs.map((r) => (
-                  <div key={r.id} className="card flex items-center gap-3 p-3">
+                  <div key={r.id} className="card flex flex-wrap items-center gap-3 p-3">
                     <span className="monogram grid h-9 w-9 shrink-0 place-items-center text-sm" aria-hidden>{initialsOf(r.from_name)}</span>
-                    <span className="min-w-0 flex-1 truncate font-semibold">{r.from_name || 'Élève'} <span className="text-xs font-normal text-slate-400">· {r.from_code}</span></span>
-                    <button onClick={() => answer(r.id, true)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#3f9d6d' }}>✓ {t('accept')}</button>
-                    <button onClick={() => answer(r.id, false)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
+                    <span className="min-w-[9rem] flex-1"><span className="nom-eleve font-semibold" dir="auto">{r.from_name || 'Élève'}</span><span className="block text-xs text-slate-500 dark:text-slate-400" dir="ltr">{r.from_code}</span></span>
+                    <span className="ms-auto flex shrink-0 items-center gap-3">
+                    <button onClick={() => answer(r.id, true, r.from_device)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>✓ {t('accept')}</button>
+                    <button onClick={() => answer(r.id, false)} disabled={busy} aria-label={t('duelDecline')} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 ring-1 ring-slate-200 dark:ring-slate-700">✕</button>
+                    </span>
                   </div>
                 ))}
               </div>
@@ -342,25 +370,38 @@ function FriendsPage() {
           <section>
             <div className="mb-2 flex items-end justify-between px-1">
               <h2 className="font-display text-lg font-semibold">{t('myFriends')}</h2>
-              {sent.length > 0 && <span className="text-xs text-slate-400">{sent.length} {t('friendReqWaiting')}</span>}
             </div>
+            {sent.length > 0 && (
+              <div className="mb-2 space-y-2">
+                {sent.map((r) => (
+                  <div key={r.id} className="card flex items-center gap-3 p-3 text-sm">
+                    <span aria-hidden>⌛</span>
+                    <span className="nom-eleve min-w-0 flex-1 font-semibold" dir="auto">{r.to_name || 'Élève'} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">· {t('friendReqWaiting')}</span></span>
+                    <button onClick={() => annulerDemande(r.id)} disabled={busy} className="btn-ghost shrink-0 !min-h-0 !py-1.5 text-xs">{t('cancel')}</button>
+                  </div>
+                ))}
+              </div>
+            )}
             {status === 'loading' && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">…</div>}
             {status === 'ok' && friends.length === 0 && <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{t('noFriendsYet')}</div>}
             <div className="space-y-2">
               {friends.map((f, i) => {
                 const rec = record[f.device_id]
+                const rang = rangs(friends.map((x) => x.xp || 0))[i]
                 return (
-                  <div key={f.device_id} className="card flex items-center gap-3 p-3">
-                    <span className="w-6 shrink-0 text-center font-display text-lg font-semibold" style={{ color: i < 3 ? undefined : 'var(--c-accent-texte)' }}>{medal(i)}</span>
+                  <div key={f.device_id} className="card flex flex-wrap items-center gap-3 p-3">
+                    <span className="w-6 shrink-0 text-center font-display text-lg font-semibold" style={{ color: rang <= 3 && f.xp > 0 ? undefined : 'var(--c-accent-texte)' }}>{medaille(rang, f.xp)}</span>
                     <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">
                       {f.photo ? <img src={f.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(f.name)}
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold">{f.name || 'Élève'}</span>
+                    <span className="min-w-[9rem] flex-1">
+                      <span className="nom-eleve font-semibold" dir="auto">{f.name || 'Élève'}</span>
                       <span className="block text-xs text-slate-400">🔥 {f.streak || 0} · {nombre(f.xp || 0, state.lang || 'fr')} XP{rec ? ` · ⚔️ ${rec.w}${t('duelWinShort')}-${rec.l}${t('duelLossShort')}` : ''}</span>
                     </span>
+                    <span className="ms-auto flex shrink-0 items-center gap-3">
                     <button onClick={() => openSetup(f)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--c-accent-fort)' }}>⚔️ {t('challenge')}</button>
-                    <button onClick={() => drop(f.device_id)} disabled={busy} className="shrink-0 text-slate-300 hover:text-rose-500" title={t('friendRemove')} aria-label={t('friendRemove')}>✕</button>
+                    <button onClick={() => drop(f.device_id)} disabled={busy} className="shrink-0 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('friendRemove')} aria-label={t('friendRemove')}>✕</button>
+                    </span>
                   </div>
                 )
               })}
@@ -378,11 +419,11 @@ function FriendsPage() {
               <h2 className="mb-2 px-1 font-display text-lg font-semibold">🔴 {t('duelPlayNow')}</h2>
               <div className="space-y-2">
                 {liveToPlay.map((d) => (
-                  <button key={d.id} onClick={() => playLive(d)} className="card flex w-full items-center gap-3 p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md" style={{ boxShadow: 'inset 0 0 0 2px #3f9d6d' }}>
+                  <div key={d.id} className="flex items-center gap-2"><button onClick={() => playLive(d)} className="card flex w-full items-center gap-3 p-3 text-left transition hover:-translate-y-0.5 hover:shadow-md" style={{ boxShadow: 'inset 0 0 0 2px #2f7d55' }}>
                     <span className="text-2xl" aria-hidden>▶️</span>
-                    <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{t('duelVs')} {(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelReadyPlay')}</span></span>
-                    <span className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#3f9d6d' }}>{t('play')}</span>
-                  </button>
+                    <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{t('duelVs')} {(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelReadyPlay')}</span></span>
+                    <span className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>{t('play')}</span>
+                  </button><button onClick={() => { if (confirm(t('duelAbandonConfirm'))) remove(d.id) }} disabled={busy} className="shrink-0 p-2 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('duelAbandon')} aria-label={t('duelAbandon')}>✕</button></div>
                 ))}
               </div>
             </section>
@@ -396,9 +437,9 @@ function FriendsPage() {
                 {duelInv.map((d) => (
                   <div key={d.id} className="card flex items-center gap-3 p-3">
                     <span className="text-2xl" aria-hidden>⚔️</span>
-                    <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{d.a_name || 'Élève'} {t('duelChallengesYou')}</span><span className="block text-xs text-slate-400">{d.chapter_label}</span></span>
-                    <button onClick={() => acceptInvite(d)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#3f9d6d' }}>▶ {t('duelAccept')}</button>
-                    <button onClick={() => remove(d.id)} disabled={busy} className="shrink-0 text-slate-300 hover:text-rose-500" aria-label={t('duelDecline')}>✕</button>
+                    <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{d.a_name || 'Élève'} {t('duelChallengesYou')}</span><span className="block text-xs text-slate-400">{d.chapter_label}</span></span>
+                    <button onClick={() => acceptInvite(d)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>▶ {t('duelAccept')}</button>
+                    <button onClick={() => remove(d.id)} disabled={busy} className="shrink-0 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" aria-label={t('duelDecline')}>✕</button>
                   </div>
                 ))}
               </div>
@@ -416,15 +457,15 @@ function FriendsPage() {
                 {friends.map((f) => (
                   <button key={f.device_id} onClick={() => openSetup(f)} className="flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2.5 text-left text-sm font-semibold hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700">
                     <span className="monogram grid h-7 w-7 shrink-0 place-items-center text-xs" aria-hidden>{initialsOf(f.name)}</span>
-                    <span className="min-w-0 flex-1 truncate">{f.name || 'Élève'}</span>
+                    <span className="nom-eleve min-w-0 flex-1" dir="auto">{f.name || 'Élève'}</span>
                     <span aria-hidden>⚔️</span>
                   </button>
                 ))}
               </div>
             ) : (
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <p className="text-sm">{t('duelWith')} <b>{flow.friend.name || 'Élève'}</b></p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p ref={formulaire} tabIndex={-1} className="scroll-mt-28 text-sm outline-none">{t('duelWith')} <b>{flow.friend.name || 'Élève'}</b></p>
                   <button onClick={() => randomDuel(flow.friend)} disabled={busy} className="rounded-full px-3 py-1.5 text-xs font-semibold text-white" style={{ backgroundColor: 'var(--c-accent-fort)' }}>🎲 {t('duelRandom')}</button>
                 </div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('duelPickThemes')}</p>
@@ -462,8 +503,8 @@ function FriendsPage() {
                 {duelSentInv.map((d) => (
                   <div key={d.id} className="card flex items-center gap-3 p-3 text-sm">
                     <span className="text-xl" aria-hidden>⌛</span>
-                    <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{d.b_name || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label}</span></span>
-                    <button onClick={() => remove(d.id)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1 text-xs font-semibold text-rose-500 ring-1 ring-rose-200 hover:bg-rose-50 dark:ring-rose-800 dark:hover:bg-rose-950/40">{t('duelCancel')}</button>
+                    <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{d.b_name || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label}</span></span>
+                    <button onClick={() => remove(d.id)} disabled={busy} className="shrink-0 rounded-lg px-3 py-1 text-xs font-semibold text-rose-700 dark:text-rose-400 ring-1 ring-rose-200 hover:bg-rose-50 dark:ring-rose-800 dark:hover:bg-rose-950/40">{t('duelCancel')}</button>
                   </div>
                 ))}
               </div>
@@ -478,7 +519,8 @@ function FriendsPage() {
                 {liveWaiting.map((d) => (
                   <div key={d.id} className="card flex items-center gap-3 p-3 text-sm">
                     <span className="text-xl" aria-hidden>⏳</span>
-                    <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelWaitScoreHint')}</span></span>
+                    <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelWaitScoreHint')}</span></span>
+                    <button onClick={() => { if (confirm(t('duelAbandonConfirm'))) remove(d.id) }} disabled={busy} className="shrink-0 text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">{t('duelAbandon')}</button>
                   </div>
                 ))}
               </div>
@@ -492,11 +534,11 @@ function FriendsPage() {
             <div className="space-y-2">
               {history.map((d) => {
                 const o = duelOutcome(d)
-                const badge = o.result === 'win' ? { t: t('duelWinShort'), c: '#3f9d6d' } : o.result === 'loss' ? { t: t('duelLossShort'), c: '#e11d48' } : { t: t('duelDrawShort'), c: '#9a8330' }
+                const badge = o.result === 'win' ? { t: t('duelWinShort'), c: '#2f7d55' } : o.result === 'loss' ? { t: t('duelLossShort'), c: '#e11d48' } : { t: t('duelDrawShort'), c: '#9a8330' }
                 return (
                   <div key={d.id} className="card flex items-center gap-3 p-3 text-sm">
                     <span className="shrink-0 rounded-md px-2 py-0.5 text-xs font-bold text-white" style={{ backgroundColor: badge.c }}>{badge.t}</span>
-                    <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{t('duelVs')} {o.opp || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label}</span></span>
+                    <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{t('duelVs')} {o.opp || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label}</span></span>
                     <span className="shrink-0 font-display font-semibold tabular-nums">{o.mine} — {o.theirs}</span>
                   </div>
                 )

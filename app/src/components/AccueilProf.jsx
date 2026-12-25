@@ -20,11 +20,13 @@ function resumeClasse(membres) {
 function CarteClasse({ classe, active, ouvrir }) {
   const [resume, setResume] = useState(null)
   const [erreur, setErreur] = useState(false)
+  const [essai, setEssai] = useState(0)
   useEffect(() => {
     let vivant = true
+    setErreur(false)
     fetchMembers(classe.code, { photo: false }).then((m) => { if (vivant) setResume(resumeClasse(m)) }).catch(() => { if (vivant) setErreur(true) })
     return () => { vivant = false }
-  }, [classe.code])
+  }, [classe.code, essai])
   return (
     <li className="card flex flex-wrap items-center gap-3 p-4">
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-xl" style={{ backgroundColor: 'color-mix(in srgb, var(--c-accent) 16%, transparent)' }} aria-hidden>🧑‍🏫</span>
@@ -33,8 +35,9 @@ function CarteClasse({ classe, active, ouvrir }) {
         <span className="block text-xs text-slate-500 dark:text-slate-400">
           Code <span className="font-mono font-semibold" translate="no">{classe.code}</span>
           {resume && <> · {resume.eleves > 1 ? `${resume.eleves} élèves` : `${resume.eleves} élève`} · {resume.actifs > 1 ? `${resume.actifs} actifs cette semaine` : `${resume.actifs} actif cette semaine`}</>}
-          {erreur && ' · élèves indisponibles hors connexion'}
+          {erreur && ' · élèves momentanément indisponibles'}
         </span>
+        {erreur && <button type="button" onClick={() => setEssai((n) => n + 1)} className="mt-1 text-xs font-semibold text-[var(--c-accent-texte)] underline">Réessayer</button>}
         {resume?.aRelancer > 0 && <span className="mt-1 block text-xs font-semibold text-rose-700 dark:text-rose-400">{resume.aRelancer > 1 ? `${resume.aRelancer} élèves à relancer` : 'Un élève à relancer'}</span>}
       </span>
       <button onClick={ouvrir} className="btn-primary shrink-0 !py-2 text-sm" style={{ backgroundColor: 'var(--c-accent-fort)' }}>Ouvrir la classe</button>
@@ -52,10 +55,12 @@ export default function AccueilProf() {
   const compte = state.account?.id
   // À froid (nouvel appareil, rechargement), les classes ne sont pas encore connues : on les charge ici au lieu d'annoncer « Aucune classe ».
   useEffect(() => {
-    if (!compte || state.teacherClasses?.length) return undefined
+    if (!compte) return undefined
+    // Liste déjà connue : elle reste affichée pendant l'actualisation (classe créée ou renommée sur un autre appareil).
+    const connue = !!state.teacherClasses?.length
     let vivant = true
-    setChargement(true); setErreurListe(false)
-    fetchTeacherClasses(compte).then((rows) => { if (vivant && rows?.length) { setTeacherClasses(rows.map((c) => ({ code: c.code, label: c.label }))); if (!state.classCode) setClassCode(rows[0].code) } }).catch(() => { if (vivant) setErreurListe(true) }).finally(() => { if (vivant) setChargement(false) })
+    setChargement(!connue); setErreurListe(false)
+    fetchTeacherClasses(compte).then((rows) => { if (vivant && (rows?.length || (connue && rows))) { setTeacherClasses(rows.map((c) => ({ code: c.code, label: c.label }))); if (!rows.some((c) => c.code === state.classCode)) setClassCode(rows[0]?.code || '') } }).catch(() => { if (vivant) setErreurListe(true) }).finally(() => { if (vivant) setChargement(false) })
     return () => { vivant = false }
   }, [compte, essai]) // eslint-disable-line react-hooks/exhaustive-deps
   const prenom = state.profile?.firstName?.trim() || ''

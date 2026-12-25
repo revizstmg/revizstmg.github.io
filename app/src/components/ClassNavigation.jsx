@@ -21,7 +21,7 @@ export default function ClassNavigation({tabs,tab,profSection,role,className,m,t
   resize()
   return()=>{desktop.removeEventListener('change',resize);panel.close();document.body.style.overflow=previous}
  },[open])
- useFenetreClavier(dialog,()=>setOpen(false),open)
+ useFenetreClavier(dialog,()=>setOpen(false),open,{retour:true})
  const choose=(id,action)=>{setOpen(false);onSelect(id,action)}
  const groups=[
   {title:m.learning,items:tabs.filter(item=>['overview','quiz','wall'].includes(item.id))},

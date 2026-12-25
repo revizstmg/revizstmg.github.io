@@ -2,6 +2,7 @@ import { mergeVacances } from './data/vacancesState.js'
 import { mergeMissions } from './data/missionProgress.js'
 import { repairStudyTime } from './data/studyTime.js'
 import { daysBetween } from './data/srs.js'
+import { fusionLabo } from './labo/sync.js'
 // Progression de l'élève : ce qui part sur son compte, et la fusion entre la
 // copie de l'appareil et celle du compte quand il révise sur plusieurs appareils.
 //
@@ -19,7 +20,7 @@ import { daysBetween } from './data/srs.js'
 // les règles d'avant : le plus grand, le plus récent ou l'union.
 
 // Champs de progression synchronisés sur le compte (multi-appareil).
-export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare']
+export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare', 'labo']
 // Carnet d'erreurs : au plus tant de questions ratées, les plus récentes d'abord.
 export const CARNET_MAX = 150
 
@@ -91,7 +92,13 @@ export function fusionSeries(x, y) {
   const [vieux, recent] = (b.last || '') > (a.last || '') || ((b.last || '') === (a.last || '') && nombre(b.count) > nombre(a.count)) ? [a, b] : [b, a]
   if (!vieux.last || !nombre(vieux.count)) return recent
   const ecart = daysBetween(vieux.last, recent.last)
-  return ecart <= nombre(recent.count) ? { ...recent, count: Math.max(nombre(recent.count), nombre(vieux.count) + ecart) } : recent
+  // Les jours protégés par un gel sont dans la suite, mais ne comptent pas comme des jours révisés.
+  const duree = (s) => nombre(s.count) + nombre(s.geles)
+  if (ecart > duree(recent)) return recent
+  // La suite récente contient déjà toute l'ancienne (même série, continuée ici) : rien à ajouter.
+  if (duree(recent) - ecart >= duree(vieux)) return recent
+  const count = Math.max(nombre(recent.count), nombre(vieux.count) + Math.min(ecart, nombre(recent.count)))
+  return { ...recent, count, ...(vieux.geles || recent.geles ? { geles: Math.max(nombre(vieux.geles), nombre(recent.geles)) } : {}) }
 }
 const somme = (par) => Object.values(par || {}).reduce((t, e) => t + nombre(e?.[0]) - nombre(e?.[1]), 0)
 const metaDe = (s) => (s?._sync && s._sync.v === 1 ? s._sync : null)
@@ -193,6 +200,11 @@ export function detacherEssai(s) {
   return { ...s, _sync: { ...m, compteurs } }
 }
 
+// Remise à zéro demandée par l'élève sur un appareil : la copie d'un autre appareil, plus ancienne, ne doit pas faire
+// revenir ce qui a été effacé. Les compteurs, eux, sont déjà gérés par leurs apports.
+const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, grandOral: grandOralVide(), etudeGestion: null, parcours: null, labo: null }
+const apresRemiseAZero = (s, sien, autre) => (nombre(autre) > nombre(sien) ? { ...s, ...EFFACES } : s)
+
 // Fusion locale ↔ compte (même utilisateur) : `a` est la copie de l'appareil,
 // `b` celle du compte. Les champs hors progression viennent de `a`.
 export function mergeProgress(a, b, maintenant = Date.now()) {
@@ -201,6 +213,9 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   if (!b || typeof b !== 'object' || !Object.keys(b).length) return a
   const ma = metaDe(a), mb = metaDe(b)
   const ea = avecMeta(a), eb = avecMeta(b)
+  const raz = Math.max(nombre(ea.champs.raz), nombre(eb.champs.raz))
+  a = apresRemiseAZero(a, ea.champs.raz, raz)
+  b = apresRemiseAZero(b, eb.champs.raz, raz)
   const out = { ...a }
   out.shopWalletUpdatedAt = Math.max(nombre(a.shopWalletUpdatedAt), nombre(b.shopWalletUpdatedAt))
   // Deux bases différentes : deux appareils sont passés à ce format chacun de
@@ -260,6 +275,8 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
     if (le) meta.champs[k] = le
   }
 
+  if (raz) meta.champs.raz = raz
+
   // Le reste ne fait que progresser : on garde le meilleur des deux.
   out.badges = Array.from(new Set([...(a.badges || []), ...(b.badges || [])]))
   const chapters = { ...(a.chapters || {}) }
@@ -300,6 +317,7 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   for (const [tid, s] of Object.entries(b.themeTime || {})) tt[tid] = Math.max(tt[tid] || 0, s || 0)
   out.themeTime = tt
   out.themeTimeInvalid = { ...b.themeTimeInvalid, ...a.themeTimeInvalid }
+  out.labo = fusionLabo(b.labo, a.labo)
   // Défi du jour : on garde la date la plus récente et la meilleure série.
   const ad = a.dailyChallenge || {}, bd = b.dailyChallenge || {}
   const recent = (bd.last || '') > (ad.last || '') ? bd : ad
@@ -311,7 +329,7 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   if (ga.maj || gb.maj) out.grandOral = { ...grandOralVide(), ...((gb.maj || 0) > (ga.maj || 0) ? gb : ga) }
   else {
     const grandOral = {}
-    for (const k of new Set([...Object.keys(ga), ...Object.keys(gb)])) grandOral[k] = String(gb[k] || '').length > String(ga[k] || '').length ? gb[k] : ga[k]
+    for (const k of new Set([...Object.keys(ga), ...Object.keys(gb)])) grandOral[k] = String(gb[k] || '').length > String(ga[k] || '').length ? gb[k] : (ga[k] ?? gb[k] ?? '')
     out.grandOral = grandOral
   }
   // Étude de gestion : un seul dossier, on garde la version modifiée en dernier.

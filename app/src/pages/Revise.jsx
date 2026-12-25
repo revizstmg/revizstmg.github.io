@@ -70,7 +70,7 @@ function RevisePage() {
     const deck = decodeDeck(importCode)
     if (!deck) { setImportMsg(t('importError')); return }
     saveDeck({ id: `import-${Date.now()}`, title: deck.title, language: deck.language || 'fr', subjectId: null, themeId: null, color: '#7c3aed', cards: deck.cards })
-    setImportCode(''); setImportMsg(`✅ ${deck.title} (${deck.cards.length} ${t('cardsCount')})`)
+    setImportCode(''); setImportMsg(`✅ ${deck.title} (${deck.cards.length} ${t('cardsCount')})${deck.retirees ? ` · ${t('deckTrimmed').replace('{n}', deck.retirees)}` : ''}`)
   }
 
   // Matière présélectionnée : celle du thème le plus à reprendre, sinon la dernière lue, sinon la première de la filière.

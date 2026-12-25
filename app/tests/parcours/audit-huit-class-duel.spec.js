@@ -10,7 +10,7 @@ test('duel classe : un double clic ne doit pas créer deux duels',async({page},i
   if(p.endsWith('/class_duel')&&m==='POST'){posts++;await new Promise(resolve=>releases.push(resolve));return r.fulfill({json:[{id:'duel-synthetic-'+posts}]})}
   return r.fulfill({json:[]})
  })
- await page.goto('./#/classe');await attendreAccueil(page)
+ await page.route('https://*.supabase.co/rest/v1/rpc/revizstmg_classe',r=>r.fulfill({json:[{code:'stmg-abc23',label:'T1',owner_name:'Prof'}]}));await page.goto('./#/classe');await attendreAccueil(page)
  await page.locator('.class-menu-trigger').click();await page.getByRole('dialog').getByRole('button',{name:/Quiz et travail/}).click()
  await page.getByRole('button',{name:/Duels/,exact:false}).click()
  await page.getByRole('button',{name:/Lancer un duel/}).click()
@@ -37,7 +37,7 @@ test('duel classe : résultat conservé et même identifiant au réessai',async(
   }
   return r.fulfill({json:[]})
  })
- await page.goto('/#/classe');await attendreAccueil(page);await page.locator('.class-menu-trigger').click();await page.getByRole('dialog').getByRole('button',{name:/Quiz et travail/}).click();await page.getByRole('button',{name:/Duels/}).click();await page.getByRole('button',{name:/Lancer un duel/}).click();await page.getByRole('button',{name:/Duel à renvoyer/}).click()
+ await page.route('https://*.supabase.co/rest/v1/rpc/revizstmg_classe',r=>r.fulfill({json:[{code:'stmg-abc23',label:'T1',owner_name:'Prof'}]}));await page.goto('/#/classe');await attendreAccueil(page);await page.locator('.class-menu-trigger').click();await page.getByRole('dialog').getByRole('button',{name:/Quiz et travail/}).click();await page.getByRole('button',{name:/Duels/}).click();await page.getByRole('button',{name:/Lancer un duel/}).click();await page.getByRole('button',{name:/Duel à renvoyer/}).click()
  await page.getByRole('button',{name:/Oui correct/}).click();await page.getByRole('button',{name:'Voir mon score',exact:true}).click()
  await expect(page.getByRole('alert')).toContainText('Ton résultat est conservé');await expect(page.locator('main')).toContainText('1 / 1')
  await page.locator('main').getByRole('button',{name:'Réessayer',exact:true}).click();await expect(page.getByRole('button',{name:/Lancer un duel/})).toBeVisible()

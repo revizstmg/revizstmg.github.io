@@ -920,9 +920,9 @@
   "vraiFaux": [
     {
       "id": "v1",
-      "texte": "Autofinancement = CAF − dividendes distribués.",
-      "vrai": true,
-      "explication": "C'est la part de la CAF que l'entreprise conserve.",
+      "texte": "Autofinancement = CAF + dividendes distribués.",
+      "vrai": false,
+      "explication": "On retranche les dividendes : l'entreprise garde CAF − dividendes.",
       "section": 13,
       "niveau": 1
     },
@@ -960,9 +960,9 @@
     },
     {
       "id": "v6",
-      "texte": "La liquidité concerne le court terme, la solvabilité l'ensemble des dettes.",
-      "vrai": true,
-      "explication": "Liquidité : payer à temps. Solvabilité : pouvoir tout rembourser.",
+      "texte": "La liquidité concerne le long terme.",
+      "vrai": false,
+      "explication": "Elle concerne le court terme : payer à temps. La solvabilité concerne l'ensemble des dettes.",
       "section": 14,
       "niveau": 1
     },
@@ -1032,9 +1032,9 @@
     },
     {
       "id": "v15",
-      "texte": "L’augmentation de capital est un financement externe par fonds propres.",
-      "vrai": true,
-      "explication": "Pas de remboursement, mais un partage du pouvoir.",
+      "texte": "Une augmentation de capital ne change jamais le pouvoir des anciens associés.",
+      "vrai": false,
+      "explication": "L’arrivée de nouveaux associés dilue leur part et donc leur pouvoir.",
       "section": 13,
       "niveau": 1
     },
@@ -1056,9 +1056,9 @@
     },
     {
       "id": "v18",
-      "texte": "Le crédit-bail est une location avec option d’achat.",
-      "vrai": true,
-      "explication": "Aussi appelé leasing.",
+      "texte": "Avec le crédit-bail, l’entreprise est propriétaire du bien dès le premier jour.",
+      "vrai": false,
+      "explication": "C’est une location avec option d’achat : elle devient propriétaire si elle lève l'option.",
       "section": 13,
       "niveau": 1
     },
@@ -1104,9 +1104,9 @@
     },
     {
       "id": "v24",
-      "texte": "Une capacité de remboursement de 3 ans est jugée préoccupante par les banques.",
-      "vrai": false,
-      "explication": "Elle est sous le repère de 4 ans.",
+      "texte": "Avec 300 000 € de dettes financières et 100 000 € de CAF, la capacité de remboursement est jugée correcte.",
+      "vrai": true,
+      "explication": "300 000 ÷ 100 000 = 3 ans, sous le repère de 4 ans.",
       "section": 14,
       "niveau": 3
     },
@@ -1168,9 +1168,9 @@
     },
     {
       "id": "v32",
-      "texte": "Un emprunt est sans risque si l’entreprise est rentable.",
-      "vrai": false,
-      "explication": "Il augmente le risque : le levier amplifie les pertes comme les gains.",
+      "texte": "Même rentable, une entreprise augmente son risque en empruntant.",
+      "vrai": true,
+      "explication": "Le levier amplifie les pertes comme les gains.",
       "section": 13,
       "niveau": 3
     },

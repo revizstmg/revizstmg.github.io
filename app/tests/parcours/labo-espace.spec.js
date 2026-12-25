@@ -184,6 +184,7 @@ test('clavier : choisir une matière puis un chapitre sans souris', async ({ pag
 for (const theme of ['light', 'dark']) {
   test(`360 px : accueil et matière, sans défilement horizontal, contraste AA, cibles de 44 px : ${theme}`, async ({ page }) => {
     test.setTimeout(120000)
+    await page.emulateMedia({ reducedMotion: 'reduce' }) // contraste mesuré hors animation d'arrivée
     const erreurs = await preparer(page, etatEleve({ theme }))
     await semer(page, { 'gf-sig-caf': { modules: { qcm: { meilleur: 90, parties: 1 } }, derniere: '2026-12-01' } })
     await page.setViewportSize({ width: 360, height: 740 })

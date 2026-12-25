@@ -929,9 +929,9 @@
     },
     {
       "id": "v2",
-      "texte": "La TVA est supportée par le consommateur final.",
-      "vrai": true,
-      "explication": "C'est un impôt indirect sur la consommation.",
+      "texte": "La TVA est supportée par le commerçant.",
+      "vrai": false,
+      "explication": "Elle est supportée par le consommateur final : c'est un impôt sur la consommation.",
       "section": 5,
       "niveau": 1
     },
@@ -1009,9 +1009,9 @@
     },
     {
       "id": "v12",
-      "texte": "La TVA payée sur les achats est une charge qui diminue le résultat de l’entreprise.",
-      "vrai": false,
-      "explication": "C’est une créance sur l’État : l’entreprise la récupère en la déduisant.",
+      "texte": "Pour une entreprise assujettie, la TVA payée sur les achats ne diminue pas le résultat.",
+      "vrai": true,
+      "explication": "C’est une créance sur l’État, pas une charge : l’entreprise la récupère.",
       "section": 5,
       "niveau": 3
     },
@@ -1065,9 +1065,9 @@
     },
     {
       "id": "v19",
-      "texte": "Un article à 120 € TTC, TVA à 20 %, a un prix HT de 96 €.",
-      "vrai": false,
-      "explication": "120 ÷ 1,20 = 100 € : retirer 20 % du TTC donne 96 €, ce qui est faux.",
+      "texte": "Un article à 120 € TTC, TVA à 20 %, a un prix HT de 100 €.",
+      "vrai": true,
+      "explication": "120 ÷ 1,20 = 100 €. Retirer 20 % du TTC donnerait 96 €, ce qui est faux.",
       "section": 21,
       "niveau": 3
     },
@@ -1105,9 +1105,9 @@
     },
     {
       "id": "v24",
-      "texte": "Avec 5 000 € de TVA collectée et 5 500 € de TVA déductible, l’entreprise doit 500 € à l’État.",
-      "vrai": false,
-      "explication": "La déductible dépasse la collectée : c’est un crédit de TVA, l’État doit 500 €.",
+      "texte": "Avec 5 000 € de TVA collectée et 5 500 € de TVA déductible, l’entreprise a un crédit de TVA de 500 €.",
+      "vrai": true,
+      "explication": "La déductible dépasse la collectée : c’est l’État qui doit 500 €.",
       "section": 17,
       "niveau": 3
     },
@@ -1121,9 +1121,9 @@
     },
     {
       "id": "v26",
-      "texte": "Le prix TTC se calcule en ajoutant la TVA au prix HT.",
-      "vrai": true,
-      "explication": "TTC = HT + TVA, soit HT × (1 + taux).",
+      "texte": "Le prix TTC se calcule en retirant la TVA du prix HT.",
+      "vrai": false,
+      "explication": "On l'ajoute : TTC = HT + TVA.",
       "section": 0,
       "niveau": 1
     },
@@ -1161,9 +1161,9 @@
     },
     {
       "id": "v31",
-      "texte": "À 10 %, retirer 10 % d’un prix TTC de 3,30 € donne le prix HT.",
-      "vrai": false,
-      "explication": "Il faut diviser par 1,10 : 3,30 ÷ 1,10 = 3 €. Retirer 10 % donnerait 2,97 €.",
+      "texte": "À 10 %, un prix de 3,30 € TTC correspond à 3 € HT.",
+      "vrai": true,
+      "explication": "3,30 ÷ 1,10 = 3 €. Retirer 10 % donnerait 2,97 €, ce qui est faux.",
       "section": 21,
       "niveau": 3
     },

@@ -1836,10 +1836,10 @@
             "La SAS",
             "L'entreprise individuelle",
             "La SARL",
-            "La SA"
+            "La SNC"
           ],
           "bonne": 1,
-          "explication": "Ils sont trois.",
+          "explication": "Ils sont trois : une entreprise individuelle n'a qu'un seul propriétaire.",
           "section": 12
         },
         {

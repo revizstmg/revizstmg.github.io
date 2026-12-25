@@ -16,14 +16,21 @@ export function decodeDeck(code) {
   try {
     const s = String(code || '').trim()
     if (!s) return null
-    const b = s.startsWith(TAG) ? s.slice(TAG.length) : s
-    const json = decodeURIComponent(escape(atob(b)))
-    const p = JSON.parse(json)
+    // Code collé avec du texte autour (« Voici mon paquet : RSTMG1:… ») ou coupé en plusieurs lignes par une messagerie :
+    // on ajoute les morceaux un à un jusqu'à obtenir un paquet lisible, sans avaler le texte qui suit.
+    const suite = s.includes(TAG) ? s.slice(s.indexOf(TAG) + TAG.length) : s
+    const morceaux = suite.trim().split(/\s+/)
+    let p = null
+    for (let n = 1, b = ''; n <= morceaux.length && !p; n++) {
+      b += morceaux[n - 1].match(/^[A-Za-z0-9+/=]*/)[0]
+      try { p = JSON.parse(decodeURIComponent(escape(atob(b)))) } catch { /* code encore incomplet */ }
+    }
+    if (!p) return null
     const cards = (p.c || [])
       .map((pair) => ({ front: String(pair?.[0] ?? ''), back: String(pair?.[1] ?? '') }))
       .filter((c) => c.front && c.back)
     if (!cards.length) return null
-    return { ...(['fr','en','de','es','it','ar'].includes(p.l)?{language:p.l}:{}), title: String(p.t || 'Flashcards').slice(0, 80), cards: cards.slice(0, 400) }
+    return { ...(['fr','en','de','es','it','ar'].includes(p.l)?{language:p.l}:{}), title: String(p.t || 'Flashcards').slice(0, 80), cards: cards.slice(0, 400), ...(cards.length > 400 ? { retirees: cards.length - 400 } : {}) }
   } catch {
     return null
   }

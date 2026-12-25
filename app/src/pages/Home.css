@@ -54,6 +54,7 @@ html.a11y-contrast .home-hero { background:#000!important; }
  .home-destination h2 { font-size:23px; }
  .home-destination p { margin-top:3px; }
  .home-destination-arrow { top:50%; transform:translateY(-50%); inset-inline-end:17px; }
+ [dir=rtl] .home-destination-arrow { transform:translateY(-50%) scaleX(-1); }
  .home-progress-card { padding:22px; }
  .home-progress-heading { flex-wrap:wrap; gap:4px 12px; }
  .home-progress-heading h2 { font-size:26px; }

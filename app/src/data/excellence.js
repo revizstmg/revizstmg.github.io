@@ -4,10 +4,10 @@ import {getValidToken,getSession} from '../auth.js'
 import {SUPA_URL,SUPA_ANON} from '../supabase.js'
 export {EXCELLENCE_SUBJECTS,EXCELLENCE_RUBRIC} from '../../../supabase/functions/examen-blanc/excellence.js'
 export const excellenceKey=owner=>`revizstmg_excellence_v1_${owner}`
-export function readExcellence(owner,storage=localStorage){
+export function readExcellence(owner,storage){
  if(!owner)return {}
  try{
-  const all=JSON.parse(storage.getItem(excellenceKey(owner))||'{}'),checked={}
+  const all=JSON.parse((storage||localStorage).getItem(excellenceKey(owner))||'{}'),checked={}
   if(!all||typeof all!=='object'||Array.isArray(all))return {}
   for(const s of EXCELLENCE_SUBJECTS){const d=all[s.id];if(!d||typeof d.answer!=='string'||d.answer.length>60000)continue
    checked[s.id]={answer:d.answer,startedAt:Number.isFinite(d.startedAt)&&d.startedAt>0?d.startedAt:null,submitted:!!d.submitted,submittedAt:Number.isFinite(d.submittedAt)&&d.submittedAt>0?d.submittedAt:null}

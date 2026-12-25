@@ -811,7 +811,12 @@ html.dark .frise-label { color: #d4ccbd; }
 /* Couleur d'une matière en texte : la couleur est passée par --mc
    (style={{ '--mc': couleur }}). En mode sombre, elle est éclaircie pour rester
    lisible sur les cartes sombres. */
-.texte-matiere { color: var(--mc); }
+/* Nom d'élève ou de groupe : deux lignes au plus, jamais coupé au bout de quelques lettres. */
+.nom-eleve { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; line-height: 1.3; }
+/* Couleur choisie par le professeur : foncée en clair, éclaircie en sombre, pour rester lisible. */
+.texte-groupe { color: color-mix(in srgb, var(--mc, currentColor) 50%, #1c1917); }
+html.dark .texte-groupe { color: color-mix(in srgb, var(--mc, currentColor) 50%, #fff); }
+.texte-matiere { color: color-mix(in srgb, var(--mc, currentColor) 62%, #1c1917); }
 html.dark .texte-matiere { color: color-mix(in srgb, var(--mc) 55%, #fff); }
 
 /* Formulaire de compte : aide sous un champ, erreur, piège à robots invisible. */

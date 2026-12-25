@@ -44,10 +44,10 @@ export async function requestExam(body, accountId, signal) {
   return body.action === 'plan' ? checkPlan(data.plan, body.catalog) : body.action === 'grade' ? checkGrade(data.grade, body.exam) : checkExam(data.exam, body.courses, body.duration)
 }
 export const draftKey = id => `revizstmg_exam_v1_${id}`
-export function readDraft(id, storage = localStorage) {
+export function readDraft(id, storage) {
   if (!id) return null
   try {
-    const draft = JSON.parse(storage.getItem(draftKey(id)) || 'null')
+    const draft = JSON.parse((storage || localStorage).getItem(draftKey(id)) || 'null')
     if (!draft || draft.owner !== id || !DURATIONS.includes(draft.duration) || !Array.isArray(draft.courses) || !draft.courses.length) return null
     checkExam(draft.exam, draft.courses, draft.duration)
     if (!draft.answers || typeof draft.answers !== 'object' || Array.isArray(draft.answers) || Object.values(draft.answers).some(v => typeof v !== 'string' || v.length > 16000)) return null

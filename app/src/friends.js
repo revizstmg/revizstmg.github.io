@@ -48,7 +48,18 @@ export async function findByCode(code) {
   return rows?.[0] || null
 }
 
-// Envoie une demande. Retourne : 'sent' | 'self' | 'notfound' | 'exists' | 'accepted'
+// Chiffres de la fiche, envoyés dès qu'ils changent (et non à la seule ouverture de la page Amis). PATCH : ne crée
+// jamais de fiche à un élève qui n'utilise pas les amis.
+export async function majFiche({ xp, streak, coursesWeek }) {
+  await send('PATCH', `friend_user?device_id=eq.${enc(deviceId())}`, {
+    xp: Math.max(0, Math.min(100000000, Math.round(xp || 0))),
+    streak: Math.max(0, Math.min(100000, Math.round(streak || 0))),
+    courses_week: Math.max(0, Math.min(1000, Math.round(coursesWeek || 0))),
+    week: isoWeekKey(), updated_at: new Date().toISOString(),
+  }, 'return=minimal')
+}
+
+// Envoie une demande. Retourne : 'sent' | 'self' | 'notfound' | 'exists' | 'accepted' | 'matched' (sa demande acceptée)
 export async function sendRequest(code, myName) {
   const me = deviceId()
   const assertOwner = () => { if (deviceId() !== me) throw new Error('La session a changé. Reconnecte-toi.') }
@@ -59,6 +70,9 @@ export async function sendRequest(code, myName) {
   const existing = await getJSON(rest(`friend_request?select=id,status,from_device,to_device&or=(and(from_device.eq.${enc(me)},to_device.eq.${enc(target.device_id)}),and(from_device.eq.${enc(target.device_id)},to_device.eq.${enc(me)}))&limit=2`))
   assertOwner()
   if (existing.some(r => r.status === 'accepted')) return 'accepted'
+  // Il m'avait déjà demandé : entrer son code vaut acceptation.
+  const recue = existing.find(r => r.status === 'pending' && r.from_device === target.device_id)
+  if (recue) { await respond(recue.id, true, target.device_id); return 'matched' }
   if (existing.some(r => r.status === 'pending')) return 'exists'
   // Un refus n’est pas une attente. Recréer la demande respecte aussi le
   // déclencheur qui réserve les changements de statut au destinataire.
@@ -80,8 +94,28 @@ export async function incoming() {
 export async function outgoing() {
   return getJSON(rest(`friend_request?select=id,to_device,to_name&from_device=eq.${enc(deviceId())}&status=eq.pending&order=created_at.desc&limit=100`))
 }
-export async function respond(id, accept) {
-  await send('PATCH', `friend_request?id=eq.${enc(id)}`, { status: accept ? 'accepted' : 'declined' }, 'return=minimal')
+export async function respond(id, accept, otherDevice) {
+  const res = await send('PATCH', `friend_request?id=eq.${enc(id)}`, { status: accept ? 'accepted' : 'declined' }, 'return=representation')
+  signalerReponse()
+  const rows = await res.json().catch(() => null)
+  if (accept && Array.isArray(rows) && !rows.length) throw new Error('demande_annulee')
+  // Demandes croisées : la mienne, devenue inutile, ne reste pas « en attente ».
+  if (accept && otherDevice) await send('DELETE', `friend_request?from_device=eq.${enc(deviceId())}&to_device=eq.${enc(otherDevice)}&status=eq.pending`, null, 'return=minimal').catch(() => {})
+}
+// Retirer une demande que j'ai envoyée et qui attend encore.
+export async function cancelRequest(id) {
+  await send('DELETE', `friend_request?id=eq.${enc(id)}&from_device=eq.${enc(deviceId())}&status=eq.pending`, null, 'return=minimal')
+}
+// La pastille se recompte après chaque réponse.
+const signalerReponse = () => { if (typeof window !== 'undefined') window.dispatchEvent(new Event('stmg-amis')) }
+// Demandes et défis qui attendent une réponse de ma part (pastille du menu).
+export async function aTraiter() {
+  const me = enc(deviceId())
+  const [r, d] = await Promise.all([
+    getJSON(rest(`friend_request?select=id&to_device=eq.${me}&status=eq.pending&limit=20`)),
+    getJSON(rest(`friend_duel?select=id&or=(and(b_device.eq.${me},status.eq.pending),and(b_device.eq.${me},status.eq.live,b_done.is.false),and(a_device.eq.${me},status.eq.live,a_done.is.false))&limit=20`)),
+  ])
+  return r.length + d.length
 }
 
 // Amis (relations acceptées) + leurs stats actuelles.
@@ -90,11 +124,16 @@ export async function fetchFriends() {
   const rows = await getJSON(rest(`friend_request?select=from_device,to_device&or=(from_device.eq.${enc(me)},to_device.eq.${enc(me)})&status=eq.accepted&limit=300`))
   const ids = [...new Set(rows.map((r) => (r.from_device === me ? r.to_device : r.from_device)))].filter(Boolean)
   if (!ids.length) return []
-  const users = await getJSON(rest(`friend_user?select=device_id,code,name,photo,xp,streak,courses_week&device_id=in.(${ids.map(enc).join(',')})&limit=300`))
-  return users
+  const lots = []
+  for (let i = 0; i < ids.length; i += 100) lots.push(ids.slice(i, i + 100))
+  const users = (await Promise.all(lots.map((lot) => getJSON(rest(`friend_user?select=device_id,code,name,photo,xp,streak,courses_week,updated_at&device_id=in.(${lot.map(enc).join(',')})&limit=100`))))).flat()
+  // Une série non mise à jour depuis plus de deux jours est perdue : ne pas l'afficher.
+  return users.map((u) => (u.updated_at && Date.now() - new Date(u.updated_at) > 2 * 86400000 ? { ...u, streak: 0 } : u))
 }
 export async function removeFriend(otherDevice) {
   const me = deviceId()
+  // Les duels non terminés avec cette personne s'arrêtent avec l'amitié.
+  await send('DELETE', `friend_duel?or=(and(a_device.eq.${enc(me)},b_device.eq.${enc(otherDevice)}),and(a_device.eq.${enc(otherDevice)},b_device.eq.${enc(me)}))&status=neq.done`, null, 'return=minimal').catch(() => {})
   await send('DELETE', `friend_request?or=(and(from_device.eq.${enc(me)},to_device.eq.${enc(otherDevice)}),and(from_device.eq.${enc(otherDevice)},to_device.eq.${enc(me)}))`)
 }
 
@@ -120,7 +159,10 @@ export async function getDuel(id) {
 }
 // L'ami accepte l'invitation → le duel démarre (les deux peuvent jouer).
 export async function acceptDuelInvite(id) {
-  await send('PATCH', `friend_duel?id=eq.${enc(id)}`, { status: 'live', updated_at: new Date().toISOString() }, 'return=minimal')
+  const res = await send('PATCH', `friend_duel?id=eq.${enc(id)}`, { status: 'live', updated_at: new Date().toISOString() }, 'return=representation')
+  const rows = await res.json().catch(() => null)
+  signalerReponse()
+  if (Array.isArray(rows) && !rows.length) throw new Error('duel_annule')
 }
 // Je soumets mon score. Si les deux ont joué, le duel devient « terminé ».
 export async function submitDuel(duel, points, correct) {
@@ -129,6 +171,8 @@ export async function submitDuel(duel, points, correct) {
   patch.updated_at = new Date().toISOString()
   await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, patch, 'return=minimal')
   const fresh = await getDuel(duel.id)
+  signalerReponse()
+  if (!fresh) throw new Error('duel_annule')
   if (fresh && fresh.a_done && fresh.b_done && fresh.status !== 'done') {
     await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, { status: 'done', updated_at: new Date().toISOString() }, 'return=minimal')
     return { ...fresh, status: 'done' }
@@ -137,7 +181,9 @@ export async function submitDuel(duel, points, correct) {
 }
 // Annuler / refuser un duel : le supprime (l'invitation disparaît des deux côtés).
 export async function cancelDuel(id) {
-  await send('DELETE', `friend_duel?id=eq.${enc(id)}`)
+  // Un duel déjà terminé reste dans l'historique des deux amis.
+  await send('DELETE', `friend_duel?id=eq.${enc(id)}&status=neq.done`)
+  signalerReponse()
 }
 export const declineDuel = cancelDuel // alias (refuser une invitation reçue)
 

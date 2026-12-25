@@ -36,4 +36,13 @@ describe('rapports de plantage : aucune donnée personnelle', () => {
     expect(evenementPropre(evenement({ value: 'Failed to fetch dynamically imported module: https://revizstmg.github.io/assets/a.js' }, []))).not.toBe(null)
     expect(evenementPropre({ message: 'x' })).toBe(null)
   })
+  it('garde une erreur du site quand une extension est seulement traversée', () => {
+    expect(evenementPropre(evenement({}, [{ filename: 'chrome-extension://abc/x.js' }, cadre]))).not.toBe(null)
+  })
+  it('n’envoie rien du texte illisible, ni codes de classe, ni numéros', () => {
+    const e = evenementPropre(evenement({ type: 'SyntaxError', value: "Unexpected token 'L', Léa a eu 12 is not valid JSON" }))
+    expect(e.exception.values[0].value).toBe('JSON illisible')
+    const m = messagePropre('classe STMG-4K7QX introuvable, tel 06 12 34 56 78')
+    expect(m).not.toMatch(/4K7QX|12 34/)
+  })
 })

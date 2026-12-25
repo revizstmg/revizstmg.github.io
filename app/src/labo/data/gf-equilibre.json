@@ -942,9 +942,9 @@
     },
     {
       "id": "v8",
-      "texte": "Les amortissements s'ajoutent aux ressources stables.",
-      "vrai": true,
-      "explication": "C'est de l'argent « gardé » pour renouveler les machines.",
+      "texte": "Les amortissements se retirent des ressources stables.",
+      "vrai": false,
+      "explication": "Ils s'y ajoutent : c'est de l'argent « gardé » pour renouveler les machines.",
       "section": 3,
       "niveau": 1
     },
@@ -958,9 +958,9 @@
     },
     {
       "id": "v10",
-      "texte": "Raccourcir le délai de paiement des clients réduit le BFR.",
-      "vrai": true,
-      "explication": "L'argent rentre plus vite, donc moins est immobilisé.",
+      "texte": "Raccourcir le délai de paiement des clients augmente le BFR.",
+      "vrai": false,
+      "explication": "L'argent rentre plus vite, donc moins est immobilisé : le BFR diminue.",
       "section": 5,
       "niveau": 1
     },
@@ -998,9 +998,9 @@
     },
     {
       "id": "v15",
-      "texte": "Dans le bilan fonctionnel, les immobilisations sont prises en valeur brute.",
-      "vrai": true,
-      "explication": "Les amortissements sont ajoutés aux ressources stables.",
+      "texte": "Dans le bilan fonctionnel, les immobilisations sont prises en valeur nette.",
+      "vrai": false,
+      "explication": "Elles sont prises en valeur brute ; les amortissements sont ajoutés aux ressources stables.",
       "section": 3,
       "niveau": 1
     },
@@ -1086,9 +1086,9 @@
     },
     {
       "id": "v26",
-      "texte": "Une augmentation de capital renforce le FRNG.",
-      "vrai": true,
-      "explication": "C’est une ressource stable supplémentaire.",
+      "texte": "Une augmentation de capital diminue le FRNG.",
+      "vrai": false,
+      "explication": "C’est une ressource stable supplémentaire : le FRNG augmente.",
       "section": 5,
       "niveau": 1
     },

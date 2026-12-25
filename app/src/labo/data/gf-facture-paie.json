@@ -935,9 +935,9 @@
     },
     {
       "id": "v2",
-      "texte": "La remise récompense l'importance de la commande ou la fidélité du client.",
-      "vrai": true,
-      "explication": "Rabais : défaut. Remise : importance ou fidélité. Ristourne : total des achats d'une période.",
+      "texte": "La remise compense un défaut de qualité.",
+      "vrai": false,
+      "explication": "Elle récompense l'importance de la commande ou la fidélité. Le défaut, c'est le rabais.",
       "section": 10,
       "niveau": 1
     },
@@ -951,9 +951,9 @@
     },
     {
       "id": "v4",
-      "texte": "La TVA d'une facture se calcule sur le net financier.",
-      "vrai": true,
-      "explication": "C'est le prix après toutes les réductions, escompte compris.",
+      "texte": "La TVA d'une facture se calcule sur le prix brut.",
+      "vrai": false,
+      "explication": "Elle se calcule sur le net financier, après toutes les réductions.",
       "section": 22,
       "niveau": 1
     },
@@ -975,17 +975,17 @@
     },
     {
       "id": "v7",
-      "texte": "Quand un client paie, on débite le compte 512 Banque et on crédite le compte 411 Clients.",
-      "vrai": true,
-      "explication": "La banque augmente et la créance disparaît.",
+      "texte": "Quand un client paie par virement, on crédite le compte 512 Banque.",
+      "vrai": false,
+      "explication": "On débite 512 Banque, qui augmente, et on crédite 411 Clients.",
       "section": 11,
       "niveau": 1
     },
     {
       "id": "v8",
-      "texte": "Le règlement d'une facture crée un produit pour l'entreprise.",
-      "vrai": false,
-      "explication": "Le règlement ne crée ni charge ni produit : il transforme une créance en trésorerie.",
+      "texte": "Quand le client paie sa facture, le résultat de l'entreprise ne change pas.",
+      "vrai": true,
+      "explication": "Le produit a été enregistré à la facture : le règlement transforme seulement une créance en trésorerie.",
       "section": 11,
       "niveau": 3
     },
@@ -1015,9 +1015,9 @@
     },
     {
       "id": "v12",
-      "texte": "Le prix brut d’une facture est le prix avant toute réduction : quantité × prix unitaire.",
-      "vrai": true,
-      "explication": "Les réductions et la TVA s’appliquent ensuite, dans un ordre précis.",
+      "texte": "Le prix brut d’une facture est le prix après toutes les réductions.",
+      "vrai": false,
+      "explication": "C'est le prix avant toute réduction : quantité × prix unitaire.",
       "section": 10,
       "niveau": 1
     },
@@ -1031,9 +1031,9 @@
     },
     {
       "id": "v14",
-      "texte": "L’escompte se calcule sur le prix brut.",
-      "vrai": false,
-      "explication": "Il se calcule sur le net commercial, après les réductions commerciales.",
+      "texte": "L’escompte se calcule après les réductions commerciales, sur le net commercial.",
+      "vrai": true,
+      "explication": "L'ordre est : prix brut, réductions commerciales, net commercial, escompte, net financier.",
       "section": 22,
       "niveau": 3
     },
@@ -1055,9 +1055,9 @@
     },
     {
       "id": "v17",
-      "texte": "Le net à payer TTC est supérieur au net financier.",
-      "vrai": true,
-      "explication": "Il est égal au net financier plus la TVA.",
+      "texte": "Le net à payer TTC est inférieur au net financier.",
+      "vrai": false,
+      "explication": "Il est supérieur : c'est le net financier plus la TVA.",
       "section": 22,
       "niveau": 1
     },
@@ -1111,17 +1111,17 @@
     },
     {
       "id": "v24",
-      "texte": "Les cotisations salariales sont retenues sur le salaire brut.",
-      "vrai": true,
-      "explication": "Le salarié reçoit donc le net.",
+      "texte": "Les cotisations salariales s'ajoutent au salaire brut.",
+      "vrai": false,
+      "explication": "Elles sont retenues dessus : le salarié reçoit le net.",
       "section": 12,
       "niveau": 1
     },
     {
       "id": "v25",
-      "texte": "L’employeur ne paie que le salaire net de ses salariés.",
-      "vrai": false,
-      "explication": "Il paie aussi les cotisations salariales (reversées) et patronales.",
+      "texte": "Un salarié coûte à l’employeur plus que son salaire brut.",
+      "vrai": true,
+      "explication": "L'employeur ajoute les cotisations patronales au salaire brut.",
       "section": 12,
       "niveau": 3
     },
@@ -1135,9 +1135,9 @@
     },
     {
       "id": "v27",
-      "texte": "Le compte 421 enregistre ce que l’entreprise doit à son personnel.",
-      "vrai": true,
-      "explication": "C’est le net dû, jusqu’au paiement.",
+      "texte": "Le compte 421 enregistre ce que les clients doivent à l’entreprise.",
+      "vrai": false,
+      "explication": "Il enregistre ce que l'entreprise doit à son personnel, jusqu’au paiement.",
       "section": 12,
       "niveau": 1
     },
@@ -1191,9 +1191,9 @@
     },
     {
       "id": "v34",
-      "texte": "Une ristourne apparaît toujours sur la facture de chaque commande.",
-      "vrai": false,
-      "explication": "Elle est calculée en fin de période sur l'ensemble des achats, souvent sur un avoir.",
+      "texte": "Une ristourne peut être accordée par un avoir, plusieurs mois après les factures.",
+      "vrai": true,
+      "explication": "Elle est calculée en fin de période sur l'ensemble des achats.",
       "section": 10,
       "niveau": 3
     },

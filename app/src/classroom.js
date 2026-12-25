@@ -28,10 +28,26 @@ export async function upsertMember({ classCode, name, photo, role, xp, streak, c
     subjects: subjects && typeof subjects === 'object' ? subjects : {},
     updated_at: new Date().toISOString(),
   }
-  // Ne pas écraser le groupe déjà attribué : on met à jour les colonnes utiles.
-  await send('POST', 'class_member?on_conflict=class_code,device_id', [row],
-    'resolution=merge-duplicates,return=minimal')
+  // Ouvrir la page met la fiche à jour (PATCH) sans jamais réinscrire un élève sorti ou exclu. L'inscription ne part
+  // que si cet appareil n'a encore jamais vu le compte dans la classe (code donné à l'inscription, par exemple).
+  const { class_code: cc, device_id: moi, ...champs } = row
+  const res = await send('PATCH', `class_member?class_code=eq.${enc(cc)}&device_id=eq.${enc(moi)}&select=class_code`, champs, 'return=representation')
+  const rows = await res.json().catch(() => [])
+  if (Array.isArray(rows) && rows.length) { noterInscrit(cc); return true }
+  if (row.role !== 'prof' && dejaInscrit(cc)) return false
+  // Classe supprimée entre-temps : ne pas réinscrire l'élève dans une classe fantôme.
+  if (!(await fetchClassByCode(cc)) && row.role !== 'prof') return false
+  await send('POST', 'class_member?on_conflict=class_code,device_id', [row], 'resolution=merge-duplicates,return=minimal')
+  noterInscrit(cc)
+  return true
 }
+// Classes où ce compte a déjà été vu inscrit depuis cet appareil.
+const cleInscrit = () => `stmg_inscrit:${deviceId()}`
+const lireInscrit = () => { try { const v = JSON.parse(localStorage.getItem(cleInscrit()) || '[]'); return Array.isArray(v) ? v : [] } catch { return [] } }
+export const dejaInscrit = (code) => lireInscrit().includes(normalizeCode(code))
+function noterInscrit(code) { try { if (!dejaInscrit(code)) localStorage.setItem(cleInscrit(), JSON.stringify([...lireInscrit(), normalizeCode(code)].slice(-30))) } catch { /* stockage indisponible */ } }
+// Saisir un code rouvre le droit de s'inscrire.
+export function oublierInscrit(code) { try { localStorage.setItem(cleInscrit(), JSON.stringify(lireInscrit().filter((c) => c !== normalizeCode(code)))) } catch { /* stockage indisponible */ } }
 
 // Même instantané, envoyé à toutes les classes de l'élève en une requête. Un PATCH ne réinscrit jamais
 // un élève sorti ou exclu d'une classe.
@@ -50,10 +66,13 @@ export async function updateMemberships({ accountId, xp, streak, coursesWeek, su
 // Inscrit l'élève comme membre sans toucher à une ligne existante (la lecture du
 // classement exige d'être membre de la classe).
 export async function ensureMember({ classCode, name, photo }) {
+  if (dejaInscrit(classCode)) return
+  if (!(await fetchClassByCode(classCode))) throw Object.assign(new Error('Classe introuvable'), { status: 403 })
   await send('POST', 'class_member?on_conflict=class_code,device_id', [{
     class_code: normalizeCode(classCode), device_id: deviceId(), name: String(name || '').slice(0, 40),
     photo: photo ? String(photo).slice(0, 40000) : null, role: 'eleve', week: isoWeekKey(), active_day: todayKey(),
   }], 'resolution=ignore-duplicates,return=minimal')
+  noterInscrit(classCode)
 }
 
 // `photo: false` : sans les photos (jusqu'à 40 ko chacune), pour les écrans qui n'affichent que des chiffres.
@@ -124,12 +143,15 @@ export async function fetchWall(classCode) {
 }
 // `name` n'est pas relu : la base le masque pour les messages anonymes (migration revizstmg_mur_nom_masque).
 const COLONNES_MUR = 'id,class_code,kind,text,chapter_label,answer,answered_by,reactions,is_anon,resolved,created_at'
-export async function postWall({ classCode, name, kind, text, chapterLabel, isAnon }) {
-  const res = await send('POST', `class_wall?select=${COLONNES_MUR}`, [{
+// `id` choisi par le navigateur : si la réponse se perd, un second essai ne publie pas le message deux fois.
+export async function postWall({ id, classCode, name, kind, text, chapterLabel, isAnon }) {
+  let res
+  try { res = await send('POST', `class_wall?select=${COLONNES_MUR}`, [{
+    ...(id ? { id } : {}),
     class_code: normalizeCode(classCode), device_id: deviceId(), name: String(name || '').slice(0, 40),
     kind: kind || 'question', text: String(text || '').slice(0, 1000),
     chapter_label: String(chapterLabel || '').slice(0, 120), is_anon: !!isAnon,
-  }], 'return=representation')
+  }], 'return=representation') } catch (error) { if (id && error?.status === 409) return { id }; throw error }
   const rows = await res.json().catch(() => [])
   // device_id n'est plus lisible en retour : c'est le sien, on le rajoute.
   return rows[0] ? { ...rows[0], device_id: deviceId(), name: String(name || '').slice(0, 40) } : rows[0]
@@ -141,8 +163,9 @@ export async function resolveWall(id, resolved = true) {
   await send('PATCH', `class_wall?id=eq.${enc(id)}`, { resolved: !!resolved }, 'return=minimal')
 }
 export async function deleteWall(id) { await send('DELETE', `class_wall?id=eq.${enc(id)}`) }
-// Réaction (👏🔥…) : lecture-modification-écriture du compteur jsonb.
+// Réaction (👏🔥…) : comptée par la base, un second appui la retire. Tant que la fonction manque (404), ancien compteur.
 export async function reactWall(id, emoji) {
+  try { return (await rpc('revizstmg_reagir', { p_id: id, p_emoji: emoji })) || {} } catch (error) { if (error?.status !== 404) throw error }
   const rows = await getJSON(rest(`class_wall?select=reactions&id=eq.${enc(id)}&limit=1`))
   const reactions = { ...(rows[0]?.reactions || {}) }
   reactions[emoji] = (reactions[emoji] || 0) + 1
@@ -185,19 +208,36 @@ export async function fetchQuizzes(classCode) {
   const cols = 'id,title,author_id,author_name,questions,status,proposed_by,due_at,created_at'
   return getJSON(rest(`class_quiz?select=${cols}&class_code=eq.${enc(normalizeCode(classCode))}&order=created_at.desc&limit=100`))
 }
+// Corriger un QCM publié : les résultats déjà rendus restent.
+export async function updateQuiz({ id, title, questions }) {
+  const res = await send('PATCH', `class_quiz?id=eq.${enc(id)}&select=id`, {
+    title: String(title || '').slice(0, 120),
+    questions: questions.map(sanitizeQuestion).filter((q) => q.q && q.choices.length >= 2 && q.answer >= 0).slice(0, 30),
+  }, 'return=representation')
+  if (!(await res.json().catch(() => []))?.length) throw new Error('quiz_not_saved')
+}
 export async function approveQuiz(id) { await send('PATCH', `class_quiz?id=eq.${enc(id)}`, { status: 'approved' }, 'return=minimal') }
 export async function assignQuiz(id, dueAt) { await send('PATCH', `class_quiz?id=eq.${enc(id)}`, { due_at: dueAt || null }, 'return=minimal') }
 export async function deleteQuiz(id) { await send('DELETE', `class_quiz?id=eq.${enc(id)}`) }
 
-export async function submitQuizResult({ quizId, name, score, total }) {
+export async function submitQuizResult({ quizId, name, score, total, finiLe }) {
+  // Heure de fin du QCM, pas celle de l'envoi : fini à temps sans réseau, il n'est pas en retard.
+  const fini = Date.parse(finiLe || '')
   await send('POST', 'class_quiz_result?on_conflict=quiz_id,device_id', [{
     quiz_id: quizId, device_id: deviceId(), name: String(name || '').slice(0, 40),
     score: Math.max(0, Math.min(1000, Math.round(score || 0))), total: Math.max(0, Math.min(1000, Math.round(total || 0))),
-    updated_at: new Date().toISOString(),
+    updated_at: new Date(fini > 0 && fini < Date.now() ? fini : Date.now()).toISOString(),
   }], 'resolution=merge-duplicates,return=minimal')
 }
 export async function fetchQuizResults(quizId) {
   return getJSON(rest(`class_quiz_result?select=device_id,name,score,total,updated_at&quiz_id=eq.${enc(quizId)}&order=score.desc,updated_at.asc&limit=100`))
+}
+
+// Mes propres résultats dans une classe : { [quiz_id]: { score, total } }.
+export async function fetchMyQuizResults(quizIds) {
+  if (!quizIds?.length) return {}
+  const rows = await getJSON(rest(`class_quiz_result?select=quiz_id,score,total&device_id=eq.${enc(deviceId())}&quiz_id=in.(${quizIds.map(enc).join(',')})&limit=100`))
+  return Object.fromEntries((rows || []).map((r) => [r.quiz_id, r]))
 }
 
 // --- Duels 1v1 -------------------------------------------------------------
@@ -300,17 +340,35 @@ export async function submitLiveAnswer({ sessionId, index, choice, correct, addS
 // Code lisible sans caractères ambigus (ni 0/O/1/l/i).
 export function genClassCode() {
   const A = 'abcdefghjkmnpqrstuvwxyz23456789'
-  let s = ''
-  for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]
-  return 'stmg-' + s
+  return 'stmg-' + Array.from(crypto.getRandomValues(new Uint8Array(8)), (n) => A[n % A.length]).join('')
 }
+// Code retrouvé dans un texte collé (« Code : stmg-abc23. », lien d'invitation, code sans « stmg- »).
+export function lireCodeClasse(texte) {
+  const s = String(texte || '').toLowerCase().replace(/[‐-―−]/g, '-')
+  // « … classe RévizSTMG droit : stmg-abc23 » : le vrai code a un tiret, et vient en dernier.
+  const m = [...s.matchAll(/stmg-([a-z0-9]{5,8})(?![a-z0-9])/g)].pop() || s.match(/stmg[-\s]*([a-z0-9]{5,8})(?![a-z0-9])/)
+  if (m) return `stmg-${m[1]}`
+  const seul = s.trim()
+  return /^([a-z0-9]{5}|[a-z0-9]{8})$/.test(seul) ? `stmg-${seul}` : normalizeCode(texte)
+}
+// Dernière création sans réponse : le même code repart au nouvel essai, pour ne pas créer la classe en double.
+let creationEnAttente = null
 export async function createTeacherClass({ownerId,ownerName,label,subject}) {
   const name=cleanClassName(label)
   for(let attempt=0;attempt<8;attempt++) {
-    const code=genClassCode()
+    const cle=`${ownerId}:${name}`
+    const code=creationEnAttente?.cle===cle?creationEnAttente.code:genClassCode()
+    creationEnAttente={cle,code}
     let response
     try {response=await send('POST','teacher_class',[{code,owner_id:ownerId || null,owner_name:String(ownerName || '').slice(0,60),label:name,subject:String(subject || '').slice(0,200)}],'return=representation')}
-    catch(error){if(error.status===409)continue;throw error}
+    catch(error){
+      if(error.status!==409)throw error
+      creationEnAttente=null
+      const mienne=((await fetchTeacherClasses(ownerId)) || []).find(c=>c.code===code)
+      if(mienne)return mienne
+      continue
+    }
+    creationEnAttente=null
     const rows=await response.json().catch(()=>[])
     if(!rows[0]?.code)throw new Error('CLASS_CREATE_FAILED')
     return rows[0]
@@ -344,11 +402,19 @@ export async function classCodeProblem(code) {
     const classe = await fetchClassByCode(cc)
     if (!classe || classe.code !== cc) return 'classCodeUnknown'
     return await isBanned(cc) ? 'bannedFromClass' : null
-  } catch {
-    return 'classCodeCheckFailed'
+  } catch (e) {
+    return /patiente/i.test(e?.message || '') ? 'classCodeTooMany' : 'classCodeCheckFailed'
   }
 }
-export async function deleteTeacherClass(id) { await send('DELETE', `teacher_class?id=eq.${enc(id)}`) }
+// Supprime une classe et son contenu. Le contenu part d'abord : une fois la classe effacée, le professeur n'y a plus accès.
+export async function deleteTeacherClass({ classCode, ownerId }) {
+  const cc = enc(normalizeCode(classCode))
+  for (const table of ['class_quiz', 'live_session', 'class_wall', 'class_duel', 'class_member', 'class_group', 'class_ban']) {
+    await send('DELETE', `${table}?class_code=eq.${cc}`, null, 'return=minimal').catch((error) => { if (!error?.status) throw error })
+  }
+  const res = await send('DELETE', `teacher_class?code=eq.${cc}&owner_id=eq.${enc(ownerId)}&select=code`, null, 'return=representation')
+  if (!(await res.json().catch(() => []))?.length) throw new Error('class_not_deleted')
+}
 
 // --- Exclusion d'élèves ----------------------------------------------------
 export async function banStudent({ classCode, deviceId: dev }) {

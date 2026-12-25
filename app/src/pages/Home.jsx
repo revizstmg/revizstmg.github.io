@@ -1,5 +1,6 @@
 import PastillePremium from '../components/PastillePremium.jsx'
 import { Link, Navigate } from 'react-router-dom'
+import PastilleAmis from '../components/PastilleAmis.jsx'
 import { getChapter } from '../data/index.js'
 import { subjectsForTrack, getLevel, getSpecialty } from '../data/tracks.js'
 import { useStore, subjectScore } from '../store.jsx'
@@ -74,6 +75,8 @@ export default function Home() {
           <Link to={last ? resumeUrl : '/cours'} className="home-main-action">{last ? t('resume') : t('startCourseBtn')} <span aria-hidden className="inline-block rtl:-scale-x-100">→</span></Link>
         </div>
       </section>
+
+      <PastilleAmis carte />
 
       <section className="home-destinations" aria-label={t('planTitle')}>
         <Link to="/cours" className="home-destination">

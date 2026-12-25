@@ -1,3 +1,4 @@
+import { uuid } from '../uuid.js'
 import GardeAcces from '../components/Reserve.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -44,7 +45,7 @@ function VacancesPage() {
 function Setup({subject,m,track,onCreate}) {
  const chapters = useMemo(()=>vacancesChapters(subject),[subject])
  const [selection,setSelection]=useState(['']),[goal,setGoal]=useState('bases'),[date,setDate]=useState(todayKey()),[rhythm,setRhythm]=useState(4),[minutes,setMinutes]=useState(20),[error,setError]=useState('')
- const [programId]=useState(()=>crypto.randomUUID())
+ const [programId]=useState(()=>uuid())
  const preview=useMemo(()=>{if(!subject||!selection.some(Boolean))return null;try{return {program:createVacances({subject,selection:selection.filter(Boolean),track,startDate:date,goal,minutes,rhythm,id:programId})}}catch(e){return {error:e.message}}},[subject,selection,track,date,goal,minutes,rhythm,programId])
  const sample = chapters.find(ch=>selection.includes(ch.id))?.questions[0]
  function submit(e) {

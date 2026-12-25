@@ -33,24 +33,40 @@ const CORE = [
 // l'ancienne page, qui appelle des fichiers déjà effacés (page blanche hors
 // ligne). Si un fichier manque, l'installation échoue : l'ancienne version, dont
 // le cache est complet, reste en place et la mise à jour sera retentée.
+// Un fichier compilé (son nom change avec son contenu) déjà présent, ici ou dans la version précédente, n'est pas
+// retéléchargé : une mise à jour coupée par le réseau reprend où elle en était au lieu de repartir de zéro.
+const compile = (url) => /(^|\/)assets\//.test(url)
+const pageHtml = (r) => /text\/html/i.test(r.headers.get('content-type') || '')
 const charger = async (cache, url) => {
+  if (compile(url)) {
+    const absolue = new URL(url, self.registration.scope).href
+    if (await cache.match(absolue, { ignoreVary: true })) return
+    const ancien = await caches.match(absolue, { ignoreVary: true })
+    if (ancien?.ok && !pageHtml(ancien)) { await cache.put(url, ancien); return }
+  }
   const res = await fetch(new Request(url, { cache: 'reload' }))
   if (!res.ok) throw new Error(`${url} : ${res.status}`)
+  // Un filtre de réseau (portail wifi) peut répondre une page à la place d'un fichier du site : ne pas la garder.
+  if (compile(url) && pageHtml(res)) throw new Error(`${url} : page reçue à la place du fichier`)
+  // Publication en cours : une page d'accueil d'une autre version appellerait des fichiers absents de ce cache.
+  if ((url === './' || url === './index.html') && !(await res.clone().text()).includes(`name="revizstmg-version" content="${VERSION}"`)) throw new Error(`${url} : autre version`)
   await cache.put(url, res)
+}
+
+// La page d'accueil lue sur le réseau ne remplace la copie hors ligne que si elle est de la même version : sinon elle
+// appellerait des fichiers pas encore téléchargés (la nouvelle version s'installe, elle, au complet).
+const garderAccueil = async (res) => {
+  const texte = await res.clone().text()
+  if (texte.includes(`name="revizstmg-version" content="${VERSION}"`)) await (await caches.open(CACHE)).put('./index.html', res)
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE)
-      try {
-        for (let i = 0; i < PRECACHE.length + CORE.length; i += 8) {
-          await Promise.all([...CORE, ...PRECACHE].slice(i, i + 8).map((url) => charger(cache, url)))
-        }
-      } catch (e) {
-        await caches.delete(CACHE)
-        throw e
-      }
+      // Les pages en dernier : un cache incomplet n'a jamais de page d'accueil.
+      const tout = [...PRECACHE, ...CORE]
+      for (let i = 0; i < tout.length; i += 8) await Promise.all(tout.slice(i, i + 8).map((url) => charger(cache, url)))
       await self.skipWaiting()
     })()
   )
@@ -82,12 +98,14 @@ self.addEventListener('message', (event) => {
 // Rappel de révision (PWA installée) : synchro périodique -> notification.
 self.addEventListener('periodicsync', (event) => {
   if (event.tag === 'revision-reminder') {
-    event.waitUntil(
-      self.registration.showNotification('RévizSTMG', {
+    // Appareil abonné au rappel du serveur (envoyé à l'heure choisie) : celui-ci ferait doublon.
+    event.waitUntil((async () => {
+      if (await self.registration.pushManager?.getSubscription?.().catch(() => null)) return
+      await self.registration.showNotification('RévizSTMG', {
         body: 'C’est l’heure de réviser ! 📚',
         icon: './icon-192.png', badge: './favicon.png', tag: 'revision-reminder',
       })
-    )
+    })())
   }
 })
 
@@ -162,20 +180,19 @@ self.addEventListener('fetch', (event) => {
           // Réseau « muet » (wifi saturé, métro) : après quatre secondes, l'app s'ouvre avec sa copie. La réponse
           // tardive met quand même la copie à jour pour la prochaine fois.
           const copie = url.pathname === new URL('./', self.location.href).pathname ? await (await caches.open(CACHE)).match('./index.html') : null
+          const accueil = new URL('./', self.location.href).pathname
+          const estAccueil = url.pathname === accueil || url.pathname === accueil + 'index.html'
+          if (estAccueil) event.waitUntil(reseau.then((r) => (r.status === 200 ? garderAccueil(r.clone()) : null)).catch(() => {}))
           const fresh = copie
             ? await Promise.race([reseau, new Promise((_, non) => setTimeout(() => non(new Error('reseau_lent')), 4000))])
             : await reseau
-          // Seule la vraie page d'accueil de l'app remplace la copie hors ligne :
-          // une page d'erreur (404 d'une adresse inconnue, panne du serveur) ne
-          // doit jamais prendre sa place.
-          const accueil = new URL('./', self.location.href).pathname
-          if (fresh.ok && fresh.status === 200 && (url.pathname === accueil || url.pathname === accueil + 'index.html')) {
-            const cache = await caches.open(CACHE)
-            cache.put('./index.html', fresh.clone())
-          }
+          // Seule la vraie page d'accueil de l'app remplace la copie hors ligne (garderAccueil) : une page d'erreur (404
+          // d'une adresse inconnue, panne du serveur) ne doit jamais prendre sa place.
           const scopePath = new URL('./', self.location.href).pathname
           const publicPage = ['cours/','a-propos/','partager/'].some(p => url.pathname.startsWith(scopePath + p))
           if(fresh.ok && publicPage){const cache=await caches.open(CACHE);cache.put(req,fresh.clone())}
+          // Panne de l'hébergeur : l'app s'ouvre avec sa copie complète plutôt qu'une page d'erreur.
+          if (estAccueil && fresh.status >= 500) { const secours = await (await caches.open(CACHE)).match('./index.html'); if (secours) return secours }
           return fresh
         } catch {
           const cache = await caches.open(CACHE)
@@ -205,7 +222,7 @@ self.addEventListener('fetch', (event) => {
       if (cached) return cached
       try {
         const fresh = await fetch(req)
-        if (fresh && fresh.status === 200 && fresh.type === 'basic') {
+        if (fresh && fresh.status === 200 && fresh.type === 'basic' && !(compile(url.pathname) && pageHtml(fresh))) {
           cache.put(req, fresh.clone())
         }
         return fresh

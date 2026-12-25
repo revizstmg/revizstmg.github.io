@@ -1256,7 +1256,7 @@
           },
           {
             "name": "Recherche partielle",
-            "f": "WHERE nom LIKE \"A%\"",
+            "f": "WHERE nom LIKE 'A%'",
             "note": "commence par A"
           },
           {

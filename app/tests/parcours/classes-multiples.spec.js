@@ -72,6 +72,7 @@ async function ouvrir(page, role,extra={}) {
         if (server.failLeave) return json({ message: 'indisponible' }, 503)
         members.delete(url.searchParams.get('class_code').slice(3)); return json([])
       }
+      if (method === 'PATCH') { const code = url.searchParams.get('class_code')?.slice(3); return json(members.has(code) ? [{ class_code: code }] : []) }
       if (url.searchParams.get('select') === 'class_code') return json([...members].map((class_code) => ({ class_code })))
       return json(server.memberRows)
     }

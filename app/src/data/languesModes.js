@@ -129,15 +129,15 @@ export function verdictEntretien(total, max) {
 
 // --- Stockage local (par appareil). Tout est dans un seul objet, avec des valeurs par défaut sûres.
 const CLE = 'stmg_langues_modes_v1'
-export function lireStock(stock = typeof localStorage === 'undefined' ? null : localStorage) {
+export function lireStock(stock) {
   try {
-    const v = JSON.parse(stock?.getItem(CLE) || 'null')
+    const v = JSON.parse((stock || globalThis.localStorage)?.getItem(CLE) || 'null')
     if (v && typeof v === 'object') return v
   } catch { /* stockage indisponible ou abîmé */ }
   return {}
 }
-export function ecrireStock(v, stock = typeof localStorage === 'undefined' ? null : localStorage) {
-  try { stock?.setItem(CLE, JSON.stringify(v)) } catch { /* stockage indisponible */ }
+export function ecrireStock(v, stock) {
+  try { (stock || globalThis.localStorage)?.setItem(CLE, JSON.stringify(v)) } catch { /* stockage indisponible */ }
 }
 export function etatSemaine(stock, maintenant = new Date()) {
   const semaine = lundiDe(maintenant)

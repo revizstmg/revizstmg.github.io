@@ -21,14 +21,18 @@ export default function DailyChallenge() {
   useStudyTimer() // le temps du défi du jour compte pour les récompenses
   const t = useT()
   const navigate = useNavigate()
-  const today = todayKey()
+  // Le jour est figé au début du défi : passé minuit, ni les questions ni la série ne changent en cours de route.
+  const [debut, setDebut] = useState(todayKey)
+  const [phase, setPhase] = useState(null) // null (selon la reprise) | intro | run | result
+  const today = phase === 'run' || phase === 'result' ? debut : todayKey()
   const dc = state.dailyChallenge || {}
   const alreadyDone = dc.last === today
 
   const questions = useMemo(() => (state.track ? buildDailyChallenge(state.track, today) : []), [state.track, today])
   const compteId = state.account?.id || null
   const reprise = useMemo(() => (alreadyDone ? null : lireReprise(compteId, today)), [alreadyDone, compteId, today])
-  const [phase, setPhase] = useState(reprise?.length && reprise.length < questions.length ? 'run' : 'intro') // intro | run | result
+  // Au premier affichage seulement : une partie commencée aujourd'hui reprend.
+  if (phase === null) setPhase(reprise?.length && reprise.length < questions.length ? 'run' : 'intro')
   const [result, setResult] = useState(null)
   const accent = '#84671b' // or foncé : lisible sous du texte blanc
 
@@ -41,7 +45,7 @@ export default function DailyChallenge() {
     const pct = total ? Math.round((correct / total) * 100) : 0
     ecrireReprise(compteId, today, null)
     noterReponses({ themeId: null, type: 'qcm', ratees, reussies })
-    completeDailyChallenge(pct)
+    completeDailyChallenge(pct, today)
     setResult({ correct, total, pct })
     setPhase('result')
   }
@@ -118,7 +122,7 @@ export default function DailyChallenge() {
         {(dc.streak || 0) > 0 && (
           <p className="mt-3 text-sm font-semibold" style={{ color: 'var(--c-accent-texte)' }}>🔥 {t('challengeStreak')} : {dc.streak}</p>
         )}
-        <button onClick={() => setPhase('run')} className="btn-gold mt-5 w-full !py-3 text-base">▶ {t('challengeStart')}</button>
+        <button onClick={() => { setDebut(todayKey()); setPhase('run') }} className="btn-gold mt-5 w-full !py-3 text-base">▶ {t('challengeStart')}</button>
       </div>
     </div>
   )

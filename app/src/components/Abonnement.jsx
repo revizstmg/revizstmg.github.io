@@ -92,7 +92,8 @@ function AbonnementCompte() {
         <div className="space-y-2 text-sm">
           <p><b>{tr('Offre active')}</b> : {OFFRES[ab.offre]?.nom}{offert ? '' : ` (${tr(ab.periode === 'annuel' ? 'annuel' : 'mensuel')})`}</p>
           {offert ? <p>{fin ? tr('Offre donnée par RévizSTMG jusqu’au {date}. Rien ne te sera prélevé.', { date: fin }) : tr('Offre donnée par RévizSTMG. Rien ne te sera prélevé.')}</p> : <>
-          <p>{ab.annulation_prevue ? tr('Fin de l’abonnement le {date}.', { date: fin }) : tr('Prochain renouvellement le {date}.', { date: fin })}</p>
+          {ab.statut === 'past_due' && <p role="alert" className="font-semibold text-rose-700 dark:text-rose-400">{tr('Ton dernier paiement a été refusé. Mets ta carte à jour avec « Gérer mon abonnement » pour garder ton offre.')}</p>}
+          <p>{ab.statut === 'past_due' ? '' : ab.annulation_prevue ? tr('Fin de l’abonnement le {date}.', { date: fin }) : tr('Prochain renouvellement le {date}.', { date: fin })}</p>
           <button type="button" className="btn-primary" disabled={occupe} onClick={gerer}>{tr('Gérer mon abonnement')}</button></>}
         </div>
       ) : (

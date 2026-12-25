@@ -65,7 +65,7 @@ test('QCM de classe : un envoi échoué survit au rechargement puis est renvoyé
   if(url.pathname.endsWith('/class_quiz'))return route.fulfill({contentType:'application/json',body:JSON.stringify([{id:'quiz-test',title:'QCM réseau',status:'approved',questions:[{q:'Combien font 2 + 2 ?',choices:['4','3'],answer:0,explain:'2 + 2 = 4.'}]}])})
   return route.fulfill({contentType:'application/json',body:'[]'})
  })
- await page.goto('./#/classe');await attendreAccueil(page)
+ await page.route('https://*.supabase.co/rest/v1/rpc/revizstmg_classe',r=>r.fulfill({json:[{code:'stmg-abc23',label:'T1',owner_name:'Prof'}]}));await page.goto('./#/classe');await attendreAccueil(page)
  await page.locator('.class-menu-trigger').click()
  await page.getByRole('dialog').getByRole('button',{name:'Quiz et travail',exact:false}).click()
  await page.getByRole('button',{name:'Jouer',exact:true}).click()

@@ -5,7 +5,7 @@
   "icon": "🧮",
   "color": "#2563eb",
   "niveau": "premiere",
-  "tagline": "Maths appliquées à la gestion (contrôle continu).",
+  "tagline": "Maths appliquées à la gestion, avec une épreuve anticipée en fin de première.",
   "chapters": [
     {
       "id": "p1-math-c1",

@@ -941,9 +941,9 @@
     },
     {
       "id": "v3",
-      "texte": "MCV = chiffre d'affaires − charges variables.",
-      "vrai": true,
-      "explication": "Elle sert à couvrir les charges fixes, puis à faire du bénéfice.",
+      "texte": "MCV = chiffre d'affaires − charges fixes.",
+      "vrai": false,
+      "explication": "On retranche les charges variables. La MCV sert ensuite à couvrir les charges fixes.",
       "section": 4,
       "niveau": 1
     },
@@ -1021,9 +1021,9 @@
     },
     {
       "id": "v14",
-      "texte": "Les matières premières sont des charges variables.",
-      "vrai": true,
-      "explication": "Elles suivent le volume produit.",
+      "texte": "Les matières premières sont des charges fixes.",
+      "vrai": false,
+      "explication": "Ce sont des charges variables : elles suivent le volume produit.",
       "section": 3,
       "niveau": 1
     },
@@ -1101,8 +1101,8 @@
     },
     {
       "id": "v24",
-      "texte": "Avec 90 000 € de charges fixes et un taux de MCV de 30 %, le seuil est de 27 000 €.",
-      "vrai": false,
+      "texte": "Avec 90 000 € de charges fixes et un taux de MCV de 30 %, le seuil est de 300 000 €.",
+      "vrai": true,
       "explication": "90 000 ÷ 0,30 = 300 000 € : on divise, on ne multiplie pas.",
       "section": 5,
       "niveau": 3

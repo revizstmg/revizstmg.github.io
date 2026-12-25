@@ -1017,9 +1017,9 @@
     },
     {
       "id": "v9",
-      "texte": "Une entreprise peut compenser une dette et une créance et n'afficher que la différence au bilan.",
-      "vrai": false,
-      "explication": "Le principe de non-compensation impose de faire apparaître chaque dette et chaque créance pour son montant.",
+      "texte": "Une entreprise qui doit 500 € à une société et a 300 € à en recevoir affiche les deux montants au bilan.",
+      "vrai": true,
+      "explication": "Le principe de non-compensation interdit de n'afficher que la différence de 200 €.",
       "section": 19,
       "niveau": 3
     },
@@ -1033,9 +1033,9 @@
     },
     {
       "id": "v11",
-      "texte": "Résultat de l'exercice = total des produits − total des charges.",
-      "vrai": true,
-      "explication": "Un bénéfice si les produits dépassent les charges, une perte sinon.",
+      "texte": "Résultat de l'exercice = total des charges − total des produits.",
+      "vrai": false,
+      "explication": "C'est l'inverse : produits − charges. Un résultat positif est un bénéfice.",
       "section": 8,
       "niveau": 1
     },
@@ -1065,17 +1065,17 @@
     },
     {
       "id": "v15",
-      "texte": "Les comptes de la classe 7 sont des comptes de produits.",
-      "vrai": true,
-      "explication": "Exemple : 707 Ventes de marchandises.",
+      "texte": "Les comptes de la classe 7 sont des comptes de charges.",
+      "vrai": false,
+      "explication": "Ce sont des comptes de produits, par exemple 707 Ventes de marchandises.",
       "section": 4,
       "niveau": 1
     },
     {
       "id": "v16",
-      "texte": "Dans la vente de 1 000 € HT à 20 %, on crédite 411 Clients de 1 200 €.",
-      "vrai": false,
-      "explication": "Le compte Clients est débité : c’est une créance. On crédite 707 et 44571.",
+      "texte": "Dans la vente à crédit de 1 000 € HT à 20 %, on débite 411 Clients de 1 200 €.",
+      "vrai": true,
+      "explication": "C’est une créance TTC. On crédite 707 de 1 000 € et 44571 de 200 €.",
       "section": 6,
       "niveau": 3
     },
@@ -1089,8 +1089,8 @@
     },
     {
       "id": "v18",
-      "texte": "Dans un achat de marchandises, la TVA déductible est portée au débit.",
-      "vrai": true,
+      "texte": "Dans un achat de marchandises, la TVA déductible est portée au crédit.",
+      "vrai": false,
       "explication": "Elle est débitée au compte 44566 avec les achats.",
       "section": 6,
       "niveau": 1
@@ -1129,9 +1129,9 @@
     },
     {
       "id": "v23",
-      "texte": "L’indépendance des exercices rattache une charge à l’année où elle est payée.",
-      "vrai": false,
-      "explication": "Elle la rattache à l’exercice qui la concerne, même si le paiement a lieu plus tard.",
+      "texte": "Une facture d'électricité de décembre payée en janvier est une charge de décembre.",
+      "vrai": true,
+      "explication": "L’indépendance des exercices la rattache à l’exercice qui la concerne, pas à celui du paiement.",
       "section": 19,
       "niveau": 3
     },
@@ -1177,9 +1177,9 @@
     },
     {
       "id": "v29",
-      "texte": "Les capitaux propres figurent au passif du bilan.",
-      "vrai": true,
-      "explication": "Capital et résultat sont des ressources de l’entreprise.",
+      "texte": "Les capitaux propres figurent à l'actif du bilan.",
+      "vrai": false,
+      "explication": "Ils figurent au passif : ce sont des ressources.",
       "section": 8,
       "niveau": 1
     },
@@ -1217,8 +1217,8 @@
     },
     {
       "id": "v34",
-      "texte": "Un résultat bénéficiaire signifie que l'argent correspondant est à la banque.",
-      "vrai": false,
+      "texte": "Une entreprise peut faire un bénéfice et manquer d'argent à la banque.",
+      "vrai": true,
       "explication": "Le bénéfice peut être dans des créances ou des stocks : résultat et trésorerie sont différents.",
       "section": 8,
       "niveau": 3

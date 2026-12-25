@@ -4,8 +4,8 @@ import {SUPA_URL,SUPA_ANON} from '../supabase.js'
 import {getValidToken,getSession} from '../auth.js'
 export {practiceUnits}
 export function practiceKey(course,owner){let h=2166136261;for(const c of course.text)h=Math.imul(h^c.charCodeAt(0),16777619);return `revizstmg_practice_v1:${owner||'trial'}:${course.id}:${h>>>0}`}
-export function readPractice(course,owner,storage=localStorage){
- try{const d=JSON.parse(storage.getItem(practiceKey(course,owner))||'null');if(!d||!Array.isArray(d.previous)||d.previous.some(s=>typeof s!=='string')||d.previous.length>60)return {counts:{},previous:[]};return {counts:d.counts&&typeof d.counts==='object'?d.counts:{},previous:d.previous,bank:d.bank?checkPracticeResult(d.bank,{course,targets:d.targets,previous:[]}):null,targets:d.targets}}
+export function readPractice(course,owner,storage){
+ try{const d=JSON.parse((storage||localStorage).getItem(practiceKey(course,owner))||'null');if(!d||!Array.isArray(d.previous)||d.previous.some(s=>typeof s!=='string')||d.previous.length>60)return {counts:{},previous:[]};return {counts:d.counts&&typeof d.counts==='object'?d.counts:{},previous:d.previous,bank:d.bank?checkPracticeResult(d.bank,{course,targets:d.targets,previous:[]}):null,targets:d.targets}}
  catch{return {counts:{},previous:[]}}
 }
 export function practiceTargets(course,history={}){

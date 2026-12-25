@@ -38,6 +38,7 @@ for (const theme of ['light', 'dark']) {
 
 test('fenêtre ouverte et exercice en cours sans défaut détecté', async ({ page }) => {
   test.setTimeout(120000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await preparer(page)
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('./')
@@ -46,6 +47,8 @@ test('fenêtre ouverte et exercice en cours sans défaut détecté', async ({ pa
   await expect(page.getByRole('dialog')).toBeVisible()
   expect(await defauts(page)).toEqual([])
   await page.keyboard.press('Escape')
+  // La fermeture retire l'étape ajoutée pour le bouton Retour.
+  await page.waitForFunction(() => !window.history.state?.fenetre)
   await page.goto('./#/subject/droit/theme/droit-t5/chapter/1')
   await page.getByRole('button', { name: /Exercices/ }).click()
   if(await page.locator('.chapter-memorisation').count())await page.locator('.chapter-memorisation').evaluate(el=>el.open=true)

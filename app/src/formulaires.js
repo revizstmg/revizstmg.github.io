@@ -62,6 +62,9 @@ export function noterMessage(espace, texte, maintenant = Date.now()) {
   ecrire({ ...lire(), [espace]: { texte: normaliser(texte), quand: maintenant } })
 }
 
+// Message supprimé par son auteur : il peut le republier (en anonyme, par exemple) sans attendre.
+export function oublierMessage(espace) { const { [espace]: _, ...reste } = lire(); ecrire(reste) }
+
 // ---- Inscription : pièges à robots ----
 // Un champ invisible que seul un robot remplit, et un temps minimal : un humain
 // met bien plus de 3 s à remplir les trois étapes de l'inscription.

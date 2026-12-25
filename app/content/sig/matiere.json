@@ -516,7 +516,7 @@
             },
             {
               "t": "p",
-              "c": "Les conditions du WHERE utilisent les opérateurs `=`, `<`, `>`, `<=`, `>=`, `<>` (différent), et se combinent avec **AND** / **OR**. Pour une recherche partielle, on emploie **LIKE** (ex. `LIKE \"A%\"` = commence par A)."
+              "c": "Les conditions du WHERE utilisent les opérateurs `=`, `<`, `>`, `<=`, `>=`, `<>` (différent), et se combinent avec **AND** / **OR**. Pour une recherche partielle, on emploie **LIKE** (ex. `LIKE 'A%'` = commence par A)."
             },
             {
               "t": "warning",

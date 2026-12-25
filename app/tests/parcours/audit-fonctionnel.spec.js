@@ -106,6 +106,7 @@ test('Mode Direct : panne visible, réponse conservée à la révélation et rep
       return json([player])
     }
     if (path.endsWith('/rpc/revizstmg_classe')) return json([{ code: 'stmg-audit', label: 'Classe audit' }])
+    if (path.endsWith('/class_member') && req.method() === 'PATCH') return json([{ class_code: 'stmg-audit' }])
     return json([])
   })
   await page.goto('./#/classe'); await attendreAccueil(page)

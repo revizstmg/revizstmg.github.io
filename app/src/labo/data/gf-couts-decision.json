@@ -1030,9 +1030,9 @@
     },
     {
       "id": "v13",
-      "texte": "Le coût partiel ne retient que les charges variables.",
-      "vrai": true,
-      "explication": "Il sert surtout aux décisions ponctuelles.",
+      "texte": "Le coût partiel comprend toutes les charges, directes et indirectes.",
+      "vrai": false,
+      "explication": "C'est le coût complet. Le coût partiel ne retient qu'une partie des charges, par exemple les charges variables.",
       "section": 6,
       "niveau": 1
     },
@@ -1054,9 +1054,9 @@
     },
     {
       "id": "v16",
-      "texte": "Le loyer d’un atelier commun à plusieurs produits est une charge indirecte.",
-      "vrai": true,
-      "explication": "Il demande une répartition.",
+      "texte": "Le loyer d’un atelier commun à plusieurs produits est une charge directe.",
+      "vrai": false,
+      "explication": "Commun à plusieurs produits, il demande une répartition : c’est une charge indirecte.",
       "section": 8,
       "niveau": 1
     },
@@ -1094,9 +1094,9 @@
     },
     {
       "id": "v21",
-      "texte": "Le coût marginal est souvent bien inférieur au coût complet moyen.",
-      "vrai": true,
-      "explication": "Les charges fixes sont déjà couvertes.",
+      "texte": "Tant que l’atelier n’est pas saturé, le coût marginal dépasse le coût complet moyen.",
+      "vrai": false,
+      "explication": "Il est souvent bien inférieur : les charges fixes sont déjà couvertes.",
       "section": 9,
       "niveau": 1
     },
@@ -1142,17 +1142,17 @@
     },
     {
       "id": "v27",
-      "texte": "Produire soi-même permet de garder la maîtrise du savoir-faire.",
-      "vrai": true,
-      "explication": "En contrepartie, cela mobilise des ressources.",
+      "texte": "Produire soi-même fait perdre la maîtrise du savoir-faire.",
+      "vrai": false,
+      "explication": "C’est la sous-traitance qui présente ce risque. Produire soi-même permet de garder le savoir-faire.",
       "section": 10,
       "niveau": 1
     },
     {
       "id": "v28",
-      "texte": "Le compte de résultat différentiel classe les charges en variables et en fixes.",
-      "vrai": true,
-      "explication": "Il fait apparaître la MCV.",
+      "texte": "Le compte de résultat différentiel classe les charges en directes et indirectes.",
+      "vrai": false,
+      "explication": "Il les classe en variables et fixes, ce qui fait apparaître la MCV.",
       "section": 11,
       "niveau": 1
     },
@@ -1166,9 +1166,9 @@
     },
     {
       "id": "v30",
-      "texte": "Avec 60 000 € de charges fixes et un taux de MCV de 40 %, un CA de 250 000 € donne un résultat de 40 000 €.",
-      "vrai": true,
-      "explication": "250 000 × 40 % − 60 000 = 40 000 €.",
+      "texte": "Avec 60 000 € de charges fixes et un taux de MCV de 40 %, un CA de 250 000 € donne un résultat de 190 000 €.",
+      "vrai": false,
+      "explication": "Il faut aussi retirer les charges variables : 250 000 × 40 % − 60 000 = 40 000 €.",
       "section": 11,
       "niveau": 2
     },

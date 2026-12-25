@@ -17,7 +17,7 @@ export default function Qcm({ game, mode, color, onDone, reprise = null, onProgr
       ? game.questions.map((q) => ({ ...q, orig: q, choices: q.choices.map((c, i) => ({ text: c, correct: i === q.answer })) }))
       :
       // Une question chiffrée (« gen ») est refaite avec de nouveaux nombres.
-      shuffle(game.questions.map((q) => instancierQuestion(q))).map((q) => ({
+      (mode === 'fixe' ? (l) => l : shuffle)(game.questions.map((q) => instancierQuestion(q))).map((q) => ({
         ...q,
         orig: q, // la question telle que jouée, pour le carnet d'erreurs
         choices: shuffle(q.choices.map((c, i) => ({ text: c, correct: i === q.answer }))),
@@ -63,6 +63,8 @@ export default function Qcm({ game, mode, color, onDone, reprise = null, onProgr
     clearInterval(tick.current)
     setPicked(idx)
     if (q.choices[idx]?.correct) setCorrect((c) => c + 1)
+    // Réponse retenue dès le choix : sortir avant « Question suivante » ne permet pas de recommencer la question.
+    if (i + 1 < questions.length) onProgress?.([...faits.current, !!q.choices[idx]?.correct])
   }
 
   const next = () => {

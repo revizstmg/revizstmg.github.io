@@ -958,25 +958,25 @@
     },
     {
       "id": "v2",
-      "texte": "L'amortissement correspond chaque année à une sortie d'argent.",
-      "vrai": false,
+      "texte": "La dotation aux amortissements diminue le résultat sans faire sortir d'argent de la caisse.",
+      "vrai": true,
       "explication": "L'argent est parti à l'achat. L'amortissement est une charge calculée, non décaissée.",
       "section": 7,
       "niveau": 3
     },
     {
       "id": "v3",
-      "texte": "En amortissement linéaire, l'annuité est la même chaque année.",
-      "vrai": true,
-      "explication": "C'est le cumul qui grandit et la VNC qui baisse du même montant.",
+      "texte": "En amortissement linéaire, l'annuité baisse chaque année.",
+      "vrai": false,
+      "explication": "Elle reste la même : c'est la VNC qui baisse et le cumul qui grandit.",
       "section": 7,
       "niveau": 1
     },
     {
       "id": "v4",
-      "texte": "VNC = valeur d'origine − cumul des amortissements.",
-      "vrai": true,
-      "explication": "On retire aussi les éventuelles dépréciations.",
+      "texte": "VNC = valeur d'origine + cumul des amortissements.",
+      "vrai": false,
+      "explication": "On retranche le cumul : VNC = valeur d'origine − cumul des amortissements.",
       "section": 2,
       "niveau": 1
     },
@@ -1014,8 +1014,8 @@
     },
     {
       "id": "v9",
-      "texte": "La dépréciation d'une créance client se calcule sur le montant TTC.",
-      "vrai": false,
+      "texte": "Pour une créance de 1 200 € TTC (TVA à 20 %), la dépréciation se calcule sur 1 000 €.",
+      "vrai": true,
       "explication": "Elle se calcule sur le HT, car la TVA sera récupérée si la créance devient irrécouvrable.",
       "section": 16,
       "niveau": 3
@@ -1042,12 +1042,12 @@
       "vrai": false,
       "explication": "Il est consommé dans l’année : c’est une charge.",
       "section": 2,
-      "niveau": 3
+      "niveau": 1
     },
     {
       "id": "v13",
-      "texte": "Un ordinateur utilisé plusieurs années est une immobilisation.",
-      "vrai": true,
+      "texte": "Un ordinateur utilisé plusieurs années est une charge de l'année d'achat.",
+      "vrai": false,
       "explication": "C’est un bien durable : il entre à l’actif et s’amortit.",
       "section": 2,
       "niveau": 1
@@ -1066,29 +1066,29 @@
       "vrai": false,
       "explication": "Elle baisse de l’annuité chaque année.",
       "section": 2,
-      "niveau": 3
+      "niveau": 1
     },
     {
       "id": "v16",
-      "texte": "Les frais d’installation s’ajoutent au prix d’achat pour fixer le coût d’acquisition.",
-      "vrai": true,
+      "texte": "Les frais d’installation ne comptent pas dans le coût d’acquisition d'une machine.",
+      "vrai": false,
       "explication": "Le coût d’acquisition comprend tous les frais nécessaires à la mise en service.",
       "section": 14,
       "niveau": 1
     },
     {
       "id": "v17",
-      "texte": "La TVA payée sur une immobilisation n’est jamais déductible.",
-      "vrai": false,
-      "explication": "Elle est déductible (compte 44562).",
+      "texte": "Lors de l'achat d'une machine, la TVA passe au débit du compte 44562 et n'entre pas dans la valeur à amortir.",
+      "vrai": true,
+      "explication": "Elle est déductible : l'entreprise la récupère, on amortit donc le HT.",
       "section": 14,
       "niveau": 3
     },
     {
       "id": "v18",
-      "texte": "Une petite fourniture de bureau s’enregistre directement en charge.",
-      "vrai": true,
-      "explication": "Seul un bien durable et significatif est une immobilisation.",
+      "texte": "Une boîte de stylos est une immobilisation.",
+      "vrai": false,
+      "explication": "Seul un bien durable et significatif est une immobilisation : ici, c'est une charge.",
       "section": 14,
       "niveau": 1
     },
@@ -1126,25 +1126,25 @@
     },
     {
       "id": "v23",
-      "texte": "Une créance douteuse est reclassée du compte 411 vers le compte 416.",
-      "vrai": true,
-      "explication": "Le 416 est le compte Clients douteux.",
+      "texte": "Une créance douteuse reste au compte 411 Clients.",
+      "vrai": false,
+      "explication": "Elle est reclassée au compte 416 Clients douteux.",
       "section": 16,
       "niveau": 1
     },
     {
       "id": "v24",
-      "texte": "Avec un risque de 40 % sur une créance de 1 000 € HT, la dépréciation est de 480 €.",
-      "vrai": false,
-      "explication": "1 000 × 40 % = 400 € : on calcule sur le HT, pas sur le TTC.",
+      "texte": "Avec un risque de 40 % sur une créance de 1 200 € TTC (TVA à 20 %), la dépréciation est de 400 €.",
+      "vrai": true,
+      "explication": "1 200 ÷ 1,20 = 1 000 € HT, puis 1 000 × 40 % = 400 €.",
       "section": 16,
       "niveau": 3
     },
     {
       "id": "v25",
-      "texte": "Si le stock diminue, les charges consommées dépassent les achats de l’année.",
-      "vrai": true,
-      "explication": "On a puisé dans le stock pour vendre.",
+      "texte": "Si le stock diminue, les charges consommées sont inférieures aux achats de l’année.",
+      "vrai": false,
+      "explication": "Elles les dépassent : on a puisé dans le stock pour vendre.",
       "section": 13,
       "niveau": 1
     },
@@ -1158,9 +1158,9 @@
     },
     {
       "id": "v27",
-      "texte": "Le stock final se retranche dans le calcul du coût d’achat des marchandises vendues.",
-      "vrai": true,
-      "explication": "Achats + stock initial − stock final.",
+      "texte": "Le stock final s'ajoute dans le calcul du coût d’achat des marchandises vendues.",
+      "vrai": false,
+      "explication": "Il se retranche : achats + stock initial − stock final.",
       "section": 13,
       "niveau": 1
     },
@@ -1174,16 +1174,16 @@
     },
     {
       "id": "v29",
-      "texte": "Les travaux d’inventaire sont réalisés avant d’établir le bilan et le compte de résultat.",
-      "vrai": true,
-      "explication": "Ce sont des écritures de régularisation de clôture.",
+      "texte": "Les travaux d’inventaire se font après avoir établi le bilan.",
+      "vrai": false,
+      "explication": "Ils se font avant : ce sont des écritures de régularisation de clôture.",
       "section": 15,
       "niveau": 1
     },
     {
       "id": "v30",
-      "texte": "Une charge payée l’an prochain mais qui concerne cette année doit être comptée l’an prochain.",
-      "vrai": false,
+      "texte": "Une charge qui concerne cette année mais sera payée l'an prochain diminue le résultat de cette année.",
+      "vrai": true,
       "explication": "L’indépendance des exercices la rattache à l’année qu’elle concerne.",
       "section": 15,
       "niveau": 3

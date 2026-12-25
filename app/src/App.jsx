@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from './store.jsx'
 import { JEUX, modeMaths, accueilMaths } from './data/jeuMaths.js'
@@ -7,6 +7,7 @@ import Layout from './components/Layout.jsx'
 import EcranSecours from './components/EcranSecours.jsx'
 import Introuvable from './pages/Introuvable.jsx'
 import { getLinkedChild } from './parent.js'
+import { destination, destinationAtteinte } from './destination.js'
 import AvecCompte from './components/CompteRequis.jsx'
 import GardeAcces from './components/Reserve.jsx'
 import { Chargement, ContenuMatiere, ContenuFiliere } from './content/Contenu.jsx'
@@ -109,7 +110,7 @@ function OldChapterRedirect() {
 // Le changement de filière volontaire passe par la route « /changer ».
 function RootEntry() {
   const { state } = useStore()
-  if (state.track) return <Navigate to="/accueil" replace />
+  if (state.track) return <Navigate to={destination()} replace />
   // Un parent déjà relié à un enfant (et sans filière élève) ouvre directement
   // son espace de suivi.
   if (getLinkedChild()) return <Navigate to="/parent" replace />
@@ -118,6 +119,9 @@ function RootEntry() {
 
 export default function App() {
   const { pathname } = useLocation()
+  const { state } = useStore()
+  const pret = !!state.track
+  useEffect(() => { if (pret) destinationAtteinte(pathname) }, [pret, pathname])
   return (
     <Layout>
       <EcranSecours cle={pathname}>

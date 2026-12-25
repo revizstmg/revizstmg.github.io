@@ -205,7 +205,7 @@ function Detail({ id, onRetour, onOffre }) {
       </section>
       <section className="adm-bloc">
         <h3>Chapitres et exercices</h3>
-        {chapitres.length ? <table><tbody>{chapitres.map(([k, v]) => <tr key={k}><td>{k}</td><td>{Object.keys(v?.games || {}).length} exercice(s)</td><td><b>{v?.pct ?? '—'} %</b></td></tr>)}</tbody></table> : <p>Aucun exercice enregistré.</p>}
+        {chapitres.length ? <table><tbody>{chapitres.map(([k, v]) => <tr key={k}><td>{k}</td><td>{Object.keys(v?.games || {}).length} exercice(s)</td><td><b>{Math.max(0, v?.quiz || 0, ...Object.values(v?.games || {}).map((n) => Number(n) || 0))} % au mieux</b></td></tr>)}</tbody></table> : <p>Aucun exercice enregistré.</p>}
       </section>
       {d.ia?.length > 0 && <section className="adm-bloc"><h3>Usage de l’IA</h3><table><tbody>{d.ia.map((i, k) => <tr key={k}><td>{i.fonction}</td><td>{i.periode}</td><td><b>{i.n}</b></td></tr>)}</tbody></table></section>}
     </div>

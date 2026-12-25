@@ -12,11 +12,13 @@ const TILES = [
   { bg: '#26890c', shape: '■' },
 ]
 
-export default function KahootQuiz({ questions, onDone }) {
+// `depart` / `onEtape` : une partie quittée reprend où elle en était, la question en cours comptant comme ratée.
+export default function KahootQuiz({ questions, onDone, depart = null, onEtape }) {
   const t = useT()
-  const [i, setI] = useState(0)
-  const [points, setPoints] = useState(0)
-  const [correct, setCorrect] = useState(0)
+  const reprise = depart && Number.isInteger(depart.i) && depart.i <= questions.length ? depart : null
+  const [i, setI] = useState(reprise?.i || 0)
+  const [points, setPoints] = useState(reprise?.points || 0)
+  const [correct, setCorrect] = useState(reprise?.correct || 0)
   const [picked, setPicked] = useState(null) // index | 'timeout' | null
   const [left, setLeft] = useState(DUR)
   const [gain, setGain] = useState(0)
@@ -34,6 +36,13 @@ export default function KahootQuiz({ questions, onDone }) {
     }, 100)
     return () => clearInterval(id)
   }, [i])
+
+  // Écrit dès l'affichage : quitter après avoir vu la question ne permet pas de la rejouer.
+  // Dernière question déjà vue : la partie est finie, le score part tel quel.
+  useEffect(() => {
+    if (i >= questions.length) { onDone({ points, correct, total: questions.length }); return }
+    onEtape?.({ i: i + 1, points, correct })
+  }, [i, points, correct]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const choose = (k) => {
     if (answered) return

@@ -6,8 +6,9 @@ import { ProgressBar } from '../components/ui.jsx'
 import { fmtDuration } from '../components/StatsCharts.jsx'
 import { useT, useLang, usePublicText } from '../i18n.js'
 import { daysUntil, dayKey, todayKey, daysBetween } from '../data/srs.js'
+import { isSignedIn } from '../auth.js'
 import { isoWeekKey } from '../leaderboard.js'
-import { PARENT_READY, fetchChildByCode, getLinkedChild, setLinkedChild, normParentCode } from '../parent.js'
+import { PARENT_READY, fetchChildByCode, getLinkedChild, setLinkedChild, getLinkedChildren, rememberChild, forgetChild, normParentCode } from '../parent.js'
 
 // Temps relatif localisé (« il y a 5 min ») sans clé i18n dédiée.
 function relativeTime(iso, lang) {
@@ -60,7 +61,7 @@ function StatTile({ icon, label, value, sub, color }) {
   return (
     <div className="card p-4 text-center">
       <div className="text-2xl" aria-hidden>{icon}</div>
-      <div className="mt-1 font-display text-2xl font-extrabold tabular-nums" style={color ? { color } : undefined}>{value}</div>
+      <div className="texte-matiere mt-1 font-display text-2xl font-extrabold tabular-nums" style={color ? { '--mc': color } : undefined}>{value}</div>
       <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</div>
       {sub && <div className="mt-0.5 text-[11px] text-slate-400">{sub}</div>}
     </div>
@@ -72,6 +73,8 @@ export default function Parent() {
   const lang = useLang()
   const accent = '#0e7490'
   const [linked, setLinked] = useState(() => getLinkedChild())
+  const [enfants, setEnfants] = useState(getLinkedChildren)
+  const [ajout, setAjout] = useState(false) // saisie du code d'un autre enfant
   const [code, setCode] = useState('')
   const [child, setChild] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -87,6 +90,7 @@ export default function Parent() {
       const row = await fetchChildByCode(c)
       if (id !== generation.current) return
       setChild(aJour(row) || null)
+      if (row) setEnfants(rememberChild(c, row.name))
       if (!row) setError(t('parentNotFound'))
     } catch { if (id === generation.current) setError(t('parentOffline')) }
     finally { if (id === generation.current) setLoading(false) }
@@ -105,12 +109,18 @@ export default function Parent() {
     try {
       const row = await fetchChildByCode(c)
       if (id !== generation.current) return
-      if (row) { setLinkedChild(c); setLinked(c); setChild(aJour(row)); setCode('') }
+      if (row) { setLinkedChild(c); setLinked(c); setEnfants(rememberChild(c, row.name)); setChild(aJour(row)); setCode(''); setAjout(false) }
       else setError(t('parentNotFound'))
     } catch { if (id === generation.current) setError(t('parentOffline')) }
     finally { if (id === generation.current) setLoading(false) }
   }
-  const unlink = () => { generation.current++; setLinkedChild(''); setLinked(''); setChild(null); setLoading(false); setError('') }
+  const montrer = (c) => { generation.current++; setLinkedChild(c); setLinked(c); setChild(null); setLoading(false); setError(''); setAjout(false) }
+  const unlink = () => {
+    if (!window.confirm(tr('Retirer {v0} de cet appareil ? Il faudra ressaisir son code pour revoir son suivi.', { v0: child?.name || tr('Votre enfant') }))) return
+    const reste = forgetChild(linked)
+    setEnfants(reste)
+    montrer(reste[0]?.code || '')
+  }
 
   const bacDays = child?.bac_date ? daysUntil(child.bac_date) : null
 
@@ -128,7 +138,13 @@ export default function Parent() {
       )}
 
       {/* Reliage : saisir le code de l'enfant */}
-      {!linked && (
+      {linked && (
+        <nav aria-label={tr('Mes enfants')} className="flex flex-wrap items-center justify-center gap-2">
+          {enfants.length > 1 && enfants.map((e, i) => <button key={e.code} type="button" aria-pressed={!ajout && e.code === linked} onClick={() => montrer(e.code)} className={`min-h-11 rounded-full border px-4 text-sm font-semibold ${!ajout && e.code === linked ? 'border-cyan-700 bg-cyan-700 text-white' : 'border-slate-400'}`} dir="auto">{e.name || `${tr('Enfant')} ${i + 1}`}</button>)}
+          <button type="button" aria-expanded={ajout} onClick={() => { setAjout((v) => !v); setError('') }} className="min-h-11 px-3 text-sm font-semibold underline">{ajout ? tr('Annuler') : tr('Ajouter un autre enfant')}</button>
+        </nav>
+      )}
+      {(!linked || ajout) && (
         <section className="card card-lux p-6">
           <h2 className="font-display text-lg font-semibold">🔗 {t('parentLinkTitle')}</h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('parentLinkHelp')}</p>
@@ -152,7 +168,7 @@ export default function Parent() {
       )}
 
       {/* Tableau de bord de l'enfant relié */}
-      {linked && (
+      {linked && !ajout && (
         <>
           <section className="card card-lux flex items-center gap-4 p-5">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-2xl text-white" style={{ backgroundColor: accent }}>🎓</span>
@@ -175,7 +191,7 @@ export default function Parent() {
               <section className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <StatTile icon="🔥" label={t('parentStreak')} value={child.streak || 0} sub={child.streak === 1 ? tr('jour de suite') : t('parentDays')} color="#e8590c" />
                 <StatTile icon="⭐" label={t('parentLevel')} value={child.level || 0} sub={`${nombre(child.xp || 0, lang)} XP`} color="#c8a24e" />
-                <StatTile icon="⏱️" label={t('parentTotalTime')} value={fmtDuration(child.total_time || 0, t)} color={accent} />
+                <StatTile icon="⏱️" label={t('parentTotalTime')} value={fmtDuration(child.total_time || 0, t)} color="#0e7490" />
                 <StatTile icon="🎯" label={t('parentWeeklyGoal')} value={`${child.courses_week || 0}/${child.weekly_goal || 5}`} sub={t('themesCount')} color="#2f9e44" />
                 <StatTile icon="🏅" label={t('parentBadges')} value={child.badges || 0} color="#7c3aed" />
                 {bacDays != null && bacDays >= 0 && <StatTile icon="📅" label={t('parentBacIn')} value={bacDays} sub={bacDays === 1 ? tr('jour') : t('parentDaysShort')} color="#e11d48" />}
@@ -192,7 +208,7 @@ export default function Parent() {
                       <div className="mt-3 grid gap-3 sm:grid-cols-2">
                         {syn.strengths.length > 0 && (
                           <div>
-                            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-600 dark:text-emerald-400">💪 {tr('Points forts')}</p>
+                            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-400">💪 {tr('Points forts')}</p>
                             <div className="flex flex-wrap gap-1.5">
                               {syn.strengths.map((s, i) => <span key={i} className="chip bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">{s.short} · {s.score || 0}%</span>)}
                             </div>
@@ -232,10 +248,11 @@ export default function Parent() {
           )}
 
           <div className="text-center">
-            <button onClick={unlink} className="text-sm font-semibold text-slate-400 hover:text-rose-600">{t('parentUnlink')}</button>
+            <button onClick={unlink} className="min-h-11 text-sm font-semibold text-slate-600 hover:text-rose-700 dark:text-slate-300">{t('parentUnlink')}</button>
           </div>
         </>
       )}
+      {!isSignedIn() && <p className="text-center"><button type="button" onClick={() => window.dispatchEvent(new CustomEvent('stmg-creer-compte', { detail: { login: true } }))} className="min-h-11 text-sm font-semibold underline">{tr('Je suis élève : me connecter')}</button></p>}
     </div>
   )
 }

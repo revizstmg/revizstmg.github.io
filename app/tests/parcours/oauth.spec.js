@@ -15,7 +15,7 @@ for (const nouveau of [false, true]) {
       return route.fulfill({ json: [] })
     })
     await page.goto('/#access_token=oauth-test-token&refresh_token=oauth-test-refresh&expires_in=3600&token_type=bearer')
-    await expect(page).toHaveURL(/#\/accueil$/)
+    await expect(page).toHaveURL(nouveau ? /#\/(accueil)?$/ : /#\/accueil$/) // sans filière, l'accueil renvoie au choix du niveau
     await expect(page.getByText('Page introuvable', { exact: true })).toHaveCount(0)
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('stmg_session') || '{}').token)).toBe('oauth-test-token')
     if (nouveau) {

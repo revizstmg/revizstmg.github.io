@@ -9,6 +9,7 @@ import { trackLabel, trackIcon, subjectsForTrack } from '../data/tracks.js'
 import { badgeById } from '../badges.js'
 import { Ring, ProgressBar, Icon } from '../components/ui.jsx'
 import { usePublicText, useT } from '../i18n.js'
+import { TextePublic } from '../localisation/PublicText.jsx'
 import { supprimerCompte, isSignedIn, getSession } from '../auth.js'
 import { resilierAvantSuppression, lireEtatPaiement } from '../data/abonnement.js'
 import { pushPossible, activerRappelsPush, desactiverRappelsPush } from '../push.js'
@@ -86,7 +87,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
     if (busy) return
     if (!confirm(state.account?.id ? t('deleteAccountConfirm') : tr('Effacer toutes les données de cet appareil ?'))) return
     // Un abonnement payant est résilié en même temps que le compte : une seconde confirmation, pour ne pas le perdre sans l'avoir voulu.
-    if (state.account?.id && niveauAcces !== 'gratuit' && !confirm(tr('Ton abonnement payant sera résilié tout de suite. Tu confirmes une dernière fois ?'))) return
+    if (state.account?.id && niveauAcces !== 'gratuit' && !confirm(tr('Si tu as un abonnement payant, il sera résilié tout de suite. Tu confirmes une dernière fois ?'))) return
     setBusy(true)
     let deletionRequested = false
     // La base efface tout ce que l'app a publié ou envoyé pour cet élève
@@ -227,7 +228,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
           <div className="flex flex-wrap gap-2">
             {earnedBadges.slice(0, 12).map((b) => (
               <span key={b.id} title={b.name} className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5 text-sm font-semibold dark:bg-slate-800">
-                <span className="text-lg" aria-hidden>{b.icon}</span>{b.name}
+                <span className="text-lg" aria-hidden>{b.icon}</span><TextePublic text={b.name} />
               </span>
             ))}
           </div>
