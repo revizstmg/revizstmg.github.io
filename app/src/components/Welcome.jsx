@@ -9,7 +9,7 @@ import { LEVELS, subjectsForTrack } from '../data/tracks.js'
 import { useT } from '../i18n.js'
 import { SOURCES } from '../sources.js'
 import { destination } from '../destination.js'
-import { majMetadonnees, signUp, signIn, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
+import { majMetadonnees, signUp, signIn, signOut, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem, ensureMember, lireCodeClasse } from '../classroom.js'
 import { emailValide, motDePasseValide, nomValide, inscriptionSuspecte, pauseConnexion } from '../formulaires.js'
@@ -49,7 +49,7 @@ function FenetreAccueil({ children, ...props }) {
 }
 
 export default function Welcome() {
-  const { state, applyOnboarding, setAccount, setClassCode, setPhoto, setTeacherClasses, restoreAccount } = useStore()
+  const { state, applyOnboarding, setAccount, setClassCode, setPhoto, setTeacherClasses, restoreAccount, setStudyLanguages: garderLangues } = useStore()
   const t = useT()
   const navigate = useNavigate()
   const location = useLocation()
@@ -59,7 +59,7 @@ export default function Welcome() {
   // « Je suis élève : me connecter » (espace parent) prime sur le mode parent, même si un enfant est relié ici.
   const [demande, setDemande] = useState(false)
   const codeVerifie = useRef(null) // code de récupération déjà consommé
-  const parentMode = !demande && (['/exemple-bilan', '/offres', '/vacances'].includes(location.pathname) || location.pathname.startsWith('/parent') || (!state.track && !state.profile?.firstName && (() => { try { return !!localStorage.getItem('stmg_parent_link') } catch { return false } })()))
+  const parentMode = !demande && (['/exemple-bilan', '/offres', '/vacances', '/cgu', '/confidentialite', '/faq', '/guide'].includes(location.pathname) || location.pathname.startsWith('/parent') || (!state.track && !state.profile?.firstName && (() => { try { return !!localStorage.getItem('stmg_parent_link') } catch { return false } })()))
 
   const hasProfile = !!state.profile?.firstName
   // Écran d'accueil : « form » si aucun compte, « plan » si le compte existe
@@ -67,12 +67,13 @@ export default function Welcome() {
   // l’animation Bienvenue une fois par ouverture de l’onglet.
   const initialPhase = !hasProfile ? 'form' : (!state.onboarded && state.track ? 'plan' : shouldWelcome(state) ? 'hello' : 'done')
   const [phase, setPhase] = useState(initialPhase) // 'form' | 'plan' | 'hello' | 'done'
+  const [recoverStep, setRecoverStep] = useState(null) // null | 'request' | 'code' | 'lien' (lien de l'e-mail déjà ouvert)
   const [leaving, setLeaving] = useState(false)
   useEffect(()=>{if(phase==='hello'&&!parentMode)try{sessionStorage.setItem('revizstmg-welcome:'+(state.account?.id||'trial'),'1')}catch{}},[phase,parentMode,state.account?.id])
   // Une session restaurée peut remplacer le profil local d'un autre compte.
   useEffect(() => {
-    if (hasProfile && state.account?.id === getSession()?.user?.id && getSession()?.token && state.onboarded && phase === 'form') setPhase('hello')
-  }, [hasProfile, state.account?.id, state.onboarded, phase])
+    if (hasProfile && state.account?.id === getSession()?.user?.id && getSession()?.token && state.onboarded && phase === 'form' && !recoverStep) setPhase('hello')
+  }, [hasProfile, state.account?.id, state.onboarded, phase, recoverStep])
 
 
   // Identité + filière
@@ -94,7 +95,6 @@ export default function Welcome() {
   const [classCodeInput, setClassCodeInput] = useState(() => { try { const q = new URLSearchParams(window.location.hash.split('?')[1] || '').get('code'); return q ? lireCodeClasse(q) : '' } catch { return '' } })
   const [taught, setTaught] = useState([]) // matières/spécialités enseignées (prof)
   const [nClasses, setNClasses] = useState(1) // nombre de classes (prof)
-  const [recoverStep, setRecoverStep] = useState(null) // null | 'request' | 'code'
   const [essai, setEssai] = useState(false) // écran « Essayer sans compte »
   const [code, setCode] = useState('')
   const [newPass, setNewPass] = useState('')
@@ -121,7 +121,10 @@ export default function Welcome() {
 
   // Déconnexion : quand le profil disparaît, on rouvre l'écran de connexion
   // (le composant reste monté, il faut donc réagir au changement).
+  const premier = useRef(true)
   useEffect(() => {
+    // À l'ouverture, le formulaire est déjà neuf : le vider effacerait le code d'invitation lu dans l'adresse.
+    if (premier.current) { premier.current = false; return }
     if (hasProfile) return
     setLeaving(false); setPhase('form')
     // Appareil partagé : rien de ce qu'a saisi la personne précédente (mot de passe, nom, code de classe) ne reste.
@@ -162,10 +165,15 @@ export default function Welcome() {
       if (state.track?.level) { setLevel(state.track.level); setSpecialty(state.track.specialty || null) }
       setAuthMode(event?.detail?.login ? 'login' : 'create'); setSignupStep(1); setErr(''); setInfo(''); debutInscription.current = Date.now()
       setLeaving(false); setPhase('form')
+      // Compte déjà créé, mais inscription coupée avant la fin : on la reprend au lieu de redemander un e-mail.
+      if (getSession()?.token && !state.account?.id) fetchProfile().then((prof) => {
+        if (prof?.level) return loginFromSessionRef.current()
+        setEmail(getSession()?.user?.email || ''); setAuthMode('create'); setOauthNew(true); setSignupStep(2)
+      }).catch(() => {})
     }
     window.addEventListener('stmg-creer-compte', ouvrir)
     return () => window.removeEventListener('stmg-creer-compte', ouvrir)
-  }, [state.profile?.firstName, state.profile?.lastName, state.track?.level, state.track?.specialty, state.studyLanguages])
+  }, [state.profile?.firstName, state.profile?.lastName, state.track?.level, state.track?.specialty, state.studyLanguages, state.account?.id])
 
   // Quels fournisseurs OAuth sont réellement activés : on n'affiche que
   // ces boutons-là (sinon un clic renverrait « provider is not enabled »).
@@ -179,12 +187,16 @@ export default function Welcome() {
     if (oauthDone.current || !hasOAuthRedirect()) return
     oauthDone.current = true
     ;(async () => {
+      // Après un essai ou sur l'appareil d'un parent, l'accueil est fermé : on le rouvre pour finir l'inscription ou dire l'erreur.
+      setDemande(true); setEssai(false); setLeaving(false); setPhase('form')
       setBusy(true); setErr(''); setInfo('')
       const res = await consumeOAuthRedirect()
       // replaceState nettoie les jetons, mais ne met pas à jour HashRouter.
       // Remplacer aussi sa route évite la 404 après connexion/inscription.
       navigate('/accueil', { replace: true })
       if (!res || res.error) { setBusy(false); if (res?.error) setErr(res.error); return }
+      // Lien « mot de passe oublié » de l'e-mail : la session est ouverte, il reste à choisir le nouveau mot de passe.
+      if (res.recuperation) { setEmail(res.user?.email || ''); setRecoverStep('lien'); setBusy(false); return }
       let prof
       // Une panne ne doit pas faire passer un compte existant pour un nouveau compte.
       try { prof = await fetchProfile().catch(() => fetchProfile()) } catch { setBusy(false); setErr('Tu es bien connecté, mais ton compte n’a pas pu être lu. Recharge la page pour réessayer.'); return }
@@ -304,12 +316,13 @@ export default function Welcome() {
           const problem = await classCodeProblem(cc)
           if (problem) throw new Error(t(problem))
         }
-        const fullName = `${firstName.trim()} ${lastName.trim()}`.trim()
+        const fullName = `${firstName.trim()} ${lastName.trim()}`.trim().slice(0, 60).trim() // limite de la base
         const uid = getSession()?.user?.id
         if (oauthNew && source) { try { await majMetadonnees({ source }) } catch { /* facultatif : l'inscription continue */ } }
         // La photo d'un autre compte resté sur l'appareil ne suit pas la nouvelle inscription.
         const photo = state.account?.id && state.account.id !== uid ? null : state.profile?.photo || null
-        setAccount({ id: uid, email: email.trim(), role })
+        // Le compte n'est relié à l'appareil qu'une fois sa fiche enregistrée : sinon une coupure laisserait un compte sans fiche.
+        const relier = () => { setAccount({ id: uid, email: email.trim(), role }); garderLangues(studyLanguages) }
         if (role === 'prof') {
           const subjectLabels = TAUGHT.filter((s) => taught.includes(s.id)).map((s) => s.label).join(', ')
           await upsertProfile({ role: 'prof', name: fullName, class_code: null, level, specialty: needsSpecialty ? specialty : null, subjects: subjectLabels, n_classes: nClasses, photo })
@@ -323,6 +336,7 @@ export default function Welcome() {
           } catch { /* les classes manquantes se créent depuis l'espace classe */ }
           const manquees = nClasses - list.length
           if (manquees > 0) alert(t('classesPartial').replace('{a}', list.length).replace('{b}', nClasses))
+          relier()
           setTeacherClasses(list)
           if (list[0]) setClassCode(list[0].code)
           applyOnboarding({ profile: { firstName: firstName.trim(), lastName: lastName.trim() }, track })
@@ -330,7 +344,10 @@ export default function Welcome() {
         } else {
           await upsertProfile({ role: 'eleve', name: fullName, class_code: cc || null, level, specialty: needsSpecialty ? specialty : null, photo })
           // Inscrit dans la classe tout de suite : le professeur le voit sans attendre qu'il ouvre la page Classe.
-          if (cc) { setClassCode(cc); await ensureMember({ classCode: cc, name: fullName, photo }).catch(() => {}) }
+          if (cc) await ensureMember({ classCode: cc, name: fullName, photo }).catch(() => {})
+          if (getSession()?.user?.id !== uid) throw new Error('La session a changé. Reconnecte-toi.')
+          relier()
+          if (cc) setClassCode(cc)
           setPhase('plan')
         }
       }
@@ -347,6 +364,7 @@ export default function Welcome() {
   const commencerEssai = () => {
     if (!essaiOk) return
     const photo = state.account?.id ? undefined : state.profile?.photo
+    if (getSession()?.token && !state.account?.id) signOut() // compte Google ouvert mais jamais terminé
     setAccount(null)
     applyOnboarding({ profile: { firstName: firstName.trim(), lastName: '', photo }, track: { level, specialty: needsSpecialty ? specialty : null }, studyLanguages })
     setEssai(false)
@@ -381,13 +399,13 @@ export default function Welcome() {
   }
   const doReset = async () => {
     setErr(''); setInfo('')
-    if (code.trim().length < 4) { setErr(t('resetNeedCode')); return }
+    if (recoverStep !== 'lien' && code.trim().length < 4) { setErr(t('resetNeedCode')); return }
     if (!motDePasseValide(newPass)) { setErr(t('resetNeedPass')); return }
     setBusy(true)
     try {
       // Le code ne sert qu'une fois : après un mot de passe refusé, on ne le revérifie pas.
       const cle = `${email.trim()}|${code.trim()}`
-      if (codeVerifie.current !== cle || !getSession()?.token) { await verifyRecovery({ email: email.trim(), token: code }); codeVerifie.current = cle }
+      if (recoverStep !== 'lien' && (codeVerifie.current !== cle || !getSession()?.token)) { await verifyRecovery({ email: email.trim(), token: code }); codeVerifie.current = cle }
       await updatePassword(newPass)
       await loginFromSession()
     } catch (e) { setErr(e?.message || 'Erreur') } finally { setBusy(false) }
@@ -495,7 +513,7 @@ export default function Welcome() {
       : isProf && !taught.length ? 'Choisissez au moins une matière enseignée.'
         : isProf && !(nClasses >= 1) ? 'Indiquez votre nombre de classes.'
           : 'Accepte les conditions pour créer ton compte.'
-  const goLogin = () => { setAuthMode('login'); setOauthNew(false); setSignupStep(1); setErr(''); setInfo(''); setRecoverStep(null) }
+  const goLogin = () => { if (oauthNew && !state.account?.id) signOut(); setAuthMode('login'); setOauthNew(false); setSignupStep(1); setErr(''); setInfo(''); setRecoverStep(null) }
   const goCreate = () => { setAuthMode('create'); setSignupStep(1); setErr(''); setInfo(''); setRecoverStep(null); debutInscription.current = Date.now() }
   // Un enseignant arrive directement sur l'inscription « Professeur » (classes, suivi des élèves), sans chercher le choix à l'étape 1.
   const goCreateProf = () => { setEssai(false); setRole('prof'); goCreate() }
@@ -548,14 +566,14 @@ export default function Welcome() {
         ) : recoverStep ? (
           <>
             <h1 className="welcome-h">{t('forgotPassword')}</h1>
-            <p className="welcome-sub">{recoverStep === 'request' ? t('resetIntro') : t('resetCodeIntro')}</p>
+            <p className="welcome-sub">{recoverStep === 'lien' ? t('resetNeedPass') : recoverStep === 'request' ? t('resetIntro') : t('resetCodeIntro')}</p>
             <label className="welcome-label" htmlFor="w-email">{t('emailField')}</label>
-            <input id="w-email" className="welcome-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} onBlur={quitte('email')} aria-invalid={emailFaux} aria-describedby={emailFaux ? 'w-email-aide' : undefined} placeholder="prenom.nom@exemple.fr" autoComplete="email" maxLength={80} disabled={recoverStep === 'code'} />
+            <input id="w-email" className="welcome-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} onBlur={quitte('email')} aria-invalid={emailFaux} aria-describedby={emailFaux ? 'w-email-aide' : undefined} placeholder="prenom.nom@exemple.fr" autoComplete="email" maxLength={80} disabled={recoverStep !== 'request'} />
             {emailFaux ? <p id="w-email-aide" className="welcome-aide erreur">{t('emailHint')}</p> : !emailOk && <p className="welcome-aide">{t('emailHint')}</p>}
-            {recoverStep === 'code' && (
+            {recoverStep !== 'request' && (
               <>
-                <label className="welcome-label" htmlFor="w-code">{t('recoveryCode')}</label>
-                <input id="w-code" className="welcome-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="123456" inputMode="numeric" autoComplete="one-time-code" maxLength={12} />
+                {recoverStep === 'code' && <><label className="welcome-label" htmlFor="w-code">{t('recoveryCode')}</label>
+                <input id="w-code" className="welcome-input" value={code} onChange={(e) => setCode(e.target.value)} placeholder="123456" inputMode="numeric" autoComplete="one-time-code" maxLength={12} /></>}
                 <label className="welcome-label" htmlFor="w-newpass">{t('newPassword')}</label>
                 <input id="w-newpass" className="welcome-input" aria-describedby="w-newpass-aide" type="password" value={newPass} onChange={(e) => setNewPass(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && !busy && doReset()} placeholder="••••••••" autoComplete="new-password" maxLength={72} />
                 <p id="w-newpass-aide" className={`welcome-aide ${motDePasseValide(newPass) ? 'ok' : ''}`}>{motDePasseValide(newPass) ? '✓ ' : ''}{t('passwordRule')}</p>
@@ -563,11 +581,11 @@ export default function Welcome() {
             )}
             {err && <p role="alert" className="mt-3 text-sm font-semibold text-rose-600">{err}</p>}
             {info && <p className="mt-3 text-sm font-semibold text-emerald-700">{info}</p>}
-            <button type="button" className="welcome-cta" disabled={busy || (recoverStep === 'request' ? !emailOk : (code.trim().length < 4 || !motDePasseValide(newPass)))} onClick={() => (recoverStep === 'request' ? sendReset() : doReset())}>
+            <button type="button" className="welcome-cta" disabled={busy || (recoverStep === 'request' ? !emailOk : ((recoverStep === 'code' && code.trim().length < 4) || !motDePasseValide(newPass)))} onClick={() => (recoverStep === 'request' ? sendReset() : doReset())}>
               {busy ? t('pleaseWait') : recoverStep === 'request' ? t('sendResetCode') : t('resetPassword')}
             </button>
             {recoverStep === 'code' && <button type="button" className="welcome-skip" disabled={busy} onClick={sendReset}>{t('resendCode')}</button>}
-            <button type="button" className="welcome-skip" disabled={busy} onClick={() => { setRecoverStep(null); setErr(''); setInfo('') }}>{t('backToLogin')}</button>
+            <button type="button" className="welcome-skip" disabled={busy} onClick={() => { if (recoverStep === 'lien' && !state.account?.id) signOut(); setRecoverStep(null); setAuthMode('login'); setErr(''); setInfo('') }}>{t('backToLogin')}</button>
           </>
         ) : authMode === 'login' ? (
           /* ---------- Connexion ---------- */
@@ -586,7 +604,8 @@ export default function Welcome() {
             <button type="button" className="welcome-cta" disabled={!step1Ok || busy} onClick={() => submitForm()}>{busy ? t('pleaseWait') : t('loginTab')}</button>
             {!step1Ok && <p className="welcome-aide">Renseigne une adresse e-mail valide et ton mot de passe pour continuer.</p>}
             <button type="button" className="welcome-skip" disabled={busy} onClick={goCreate}>{t('noAccountYet')}</button>
-            <button type="button" className="welcome-skip !mt-5 !rounded-xl !border !border-slate-400 !px-4 !py-3 !font-semibold" disabled={busy} onClick={() => { setEssai(true); setErr(''); setInfo('') }}>Essayer sans compte</button>
+            {/* Session expirée : l'élève a déjà un compte ici, un essai mettrait sa progression de côté. */}
+            {!state.account?.id && <button type="button" className="welcome-skip !mt-5 !rounded-xl !border !border-slate-400 !px-4 !py-3 !font-semibold" disabled={busy} onClick={() => { setEssai(true); setErr(''); setInfo('') }}>Essayer sans compte</button>}
             <button type="button" className="welcome-skip !mt-3 !rounded-xl !border !border-slate-400 !px-4 !py-3 !font-semibold" disabled={busy} onClick={goCreateProf}>🧑‍🏫 Je suis professeur : créer mon espace classe</button>
           </>
         ) : (
@@ -607,7 +626,7 @@ export default function Welcome() {
                 {isParent ? (
                   <div className="mt-3 rounded-2xl bg-black/5 p-4 text-sm leading-relaxed text-slate-600 dark:bg-white/5 dark:text-slate-300">
                     <p>{t('parentSignupHint')}</p>
-                    <button type="button" className="welcome-cta mt-3" onClick={() => { setPhase('done'); navigate('/parent') }}>👨‍👩‍👧 {t('parentContinue')}</button>
+                    <button type="button" className="welcome-cta mt-3" onClick={() => { setDemande(false); navigate('/parent') }}>👨‍👩‍👧 {t('parentContinue')}</button>
                   </div>
                 ) : (
                   <>
@@ -643,7 +662,7 @@ export default function Welcome() {
                 <input id="w-first" className="welcome-input" value={firstName} onBlur={quitte('prenom')} aria-invalid={Boolean(vu.prenom && firstName.trim() && !prenomOk)} aria-describedby={vu.prenom && firstName.trim() && !prenomOk ? 'w-first-aide' : undefined} onChange={(e) => setFirstName(e.target.value)} placeholder={t('yourFirstName')} autoComplete="given-name" maxLength={40} />
                 {vu.prenom && firstName.trim() && !prenomOk ? <p id="w-first-aide" className="welcome-aide erreur">{t('nameRule')}</p> : !prenomOk && <p className="welcome-aide">{t('nameRule')}</p>}
                 <label className="welcome-label" htmlFor="w-last">{t('lastName')}</label>
-                <input id="w-last" className="welcome-input" value={lastName} onBlur={quitte('nom')} aria-invalid={Boolean(vu.nom && lastName.trim() && !nomOk)} aria-describedby={vu.nom && lastName.trim() && !nomOk ? 'w-last-aide' : undefined} onChange={(e) => setLastName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && step2Ok && setSignupStep(3)} placeholder={t('yourLastName')} autoComplete="family-name" maxLength={40} />
+                <input id="w-last" className="welcome-input" value={lastName} onBlur={quitte('nom')} aria-invalid={Boolean(vu.nom && lastName.trim() && !nomOk)} aria-describedby={vu.nom && lastName.trim() && !nomOk ? 'w-last-aide' : undefined} onChange={(e) => setLastName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && step2Ok && setSignupStep(3)} placeholder={t('yourLastName')} autoComplete="family-name" maxLength={Math.max(1, Math.min(40, 59 - firstName.trim().length))} />
                 {vu.nom && lastName.trim() && !nomOk ? <p id="w-last-aide" className="welcome-aide erreur">{t('nameRule')}</p> : !nomOk && <p className="welcome-aide">{t('nameRule')}</p>}
                 <div className="mt-3 flex gap-2">
                   {!oauthNew && <button type="button" className={backBtn} onClick={() => setSignupStep(1)}>{t('back')}</button>}
@@ -684,7 +703,7 @@ export default function Welcome() {
                 ) : (
                   <>
                     <label className="welcome-label" htmlFor="w-cc">{t('classCodeOptional')}</label>
-                    <input id="w-cc" className="welcome-input" value={classCodeInput} onChange={(e) => setClassCodeInput(e.target.value)} placeholder="ex : stmg-a3k9p" maxLength={200} />
+                    <input id="w-cc" className="welcome-input" value={classCodeInput} onChange={(e) => setClassCodeInput(e.target.value)} placeholder="ex : stmg-a3k9p" maxLength={2000} />
                   </>
                 )}
                 <span className="welcome-label" id="w-source">{t('heardTitle')} <span className="font-normal">({t('optional')})</span></span>

@@ -10,10 +10,11 @@ import { makeCalcMix } from '../calc.js'
 import { useStore, starsFromScore } from '../store.jsx'
 import { Stars, Confetti, Rich } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
+import { getSession } from '../auth.js'
 import Qcm from './Qcm.jsx'
 
 // Un rechargement ne fait plus perdre le test en cours : même tirage, partie déjà faite conservée (cet onglet seulement).
-const cleReprise = (id) => `stmg_test_theme_v1:${id}`
+const cleReprise = (id) => `stmg_test_theme_v1:${getSession()?.user?.id || 'essai'}:${id}`
 const lireReprise = (id) => { try { const v = JSON.parse(sessionStorage.getItem(cleReprise(id))); return v?.test && v.step ? v : null } catch { return null } }
 const ecrireReprise = (id, v) => { try { if (v) sessionStorage.setItem(cleReprise(id), JSON.stringify(v)); else sessionStorage.removeItem(cleReprise(id)) } catch { /* stockage indisponible */ } }
 

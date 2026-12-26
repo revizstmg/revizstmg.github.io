@@ -1053,7 +1053,7 @@ export default {
   "unlocked": "freigeschaltet",
   "earnedCheck": "Erhalten ✓",
   "resetProgress": "Setze meinen Fortschritt zurück",
-  "resetConfirm": "Deinen gesamten Fortschritt (XP, Abzeichen, Punkte) löschen? Er wird aus deinem Konto und von allen deinen Geräten gelöscht.",
+  "resetConfirm": "Deinen gesamten Fortschritt (XP, Abzeichen, Punkte) löschen? Er wird aus deinem Konto und von allen deinen Geräten gelöscht. Deine Notizen, Karteikarten, dein Grand Oral und deine Managementstudie bleiben erhalten.",
   "noFavYet": "Noch keine Lieblingskapitel.",
   "addFavHint": "Füge einige mit dem Stern ☆ auf einer Themenseite hinzu.",
   "removeFav": "Aus Favoriten entfernen",

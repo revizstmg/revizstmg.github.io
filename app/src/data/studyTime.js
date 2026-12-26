@@ -16,6 +16,7 @@ export function activeSeconds(previous, now, visible) {
 // Réappliqué à chaque fusion pour empêcher une ancienne copie de la réintroduire.
 export function repairStudyTime(state) {
   if (!state?.themeTime || typeof state.themeTime !== 'object') return state
+  if (Date.now() < STUDY_STARTED_AT) return state // horloge de l'appareil très en retard : rien à juger
   const times = { ...state.themeTime }
   const archived = { ...state.themeTimeInvalid }
   let changed = false

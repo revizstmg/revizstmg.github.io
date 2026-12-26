@@ -381,7 +381,7 @@ export default {
   caseStudy: 'Caso práctico', sortedClass: 'Clasificación justificada', development: 'Desarrollo', writing: 'Redacción',
   myBadges: 'Mis insignias', myFavorites: 'Mis favoritos', badgesOf: 'Las insignias de', favoritesOf: 'Los favoritos de',
   unlocked: 'desbloqueadas', earnedCheck: 'Obtenida ✓', resetProgress: 'Reiniciar mi progreso',
-  resetConfirm: '¿Borrar todo tu progreso (XP, insignias, puntuaciones)? Se borrará de tu cuenta y de todos tus dispositivos.',
+  resetConfirm: '¿Borrar todo tu progreso (XP, insignias, puntuaciones)? Se borrará de tu cuenta y de todos tus dispositivos. Tus apuntes, fichas, Grand Oral y estudio de gestión se conservan.',
   noFavYet: 'Aún no hay ningún capítulo favorito.',
   addFavHint: 'Añade con la estrella ☆ en una página de tema.',
   removeFav: 'Quitar de favoritos', addFav: 'Añadir a favoritos',

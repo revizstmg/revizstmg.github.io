@@ -18,7 +18,7 @@ import { themeEffectif } from './themes.js'
 import { useUnivers } from './univers.js'
 import { choisirNiveauExos, choisirNiveauLecture, choisirTaille, enregistrerLecture, enregistrerResultat, etatLabo, etapesParcours, exosFaits, jauge, noterExo, noterTotalExos, lireProgression, ecrireProgression, noterJour, noterOuverture, niveauxMaitrises } from './progression.js'
 import { toutesLesQuestions } from './lecture.js'
-import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, retirerReprise, voirAstuce } from './suivi.js'
+import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, reprisesDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
 import { Confettis, Horizon, Paillasse } from './Ambiance.jsx'
 import { TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour, xpAutorise } from './xp.js'
@@ -204,9 +204,10 @@ function LaboOuvert({ labo, onglet, version }) {
   useEffect(() => { try { ecrireProgression(compte, noterOuverture(lireProgression(compte), labo, adresseLabo(labo))) } catch { /* reprise secondaire */ } }, [compte, labo])
 
   const reprise = useMemo(() => ({
-    lire: (module) => repriseDe(suiviRef.current, labo.id, module),
+    lire: (module, id) => repriseDe(suiviRef.current, labo.id, module, id),
+    toutes: (module) => reprisesDe(suiviRef.current, labo.id, module),
     ecrire: (module, valeur) => majSuivi((s) => garderReprise(s, labo.id, module, valeur), false),
-    effacer: (module) => majSuivi((s) => retirerReprise(s, labo.id, module)),
+    effacer: (module, id) => majSuivi((s) => retirerReprise(s, labo.id, module, id)),
   }), [labo.id, majSuivi])
   const astuces = useMemo(() => ({ vue: (cle) => astuceVue(suivi, cle), voir: (cle) => majSuivi((s) => voirAstuce(s, cle)) }), [suivi, majSuivi])
   const noter = useCallback((type, id, juste) => {

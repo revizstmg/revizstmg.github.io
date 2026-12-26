@@ -534,9 +534,11 @@ function DefiInteractif({ b, o }) {
     if (fini) return
     setChoisi(k)
     if (k !== o.bonne || !store?.addXp) return
+    const compte = store.state?.account?.id
+    const cleFaits = compte ? `stmg_defis_faits:${compte}` : 'stmg_defis_faits' // appareil partagé : chacun les siens
     try {
-      const deja = JSON.parse(localStorage.getItem('stmg_defis_faits') || '[]')
-      if (!deja.includes(cleDefi(b))) { store.addXp(2); localStorage.setItem('stmg_defis_faits', JSON.stringify([...deja, cleDefi(b)].slice(-800))) }
+      const deja = JSON.parse(localStorage.getItem(cleFaits) || '[]')
+      if (!deja.includes(cleDefi(b))) { store.addXp(2); localStorage.setItem(cleFaits, JSON.stringify([...deja, cleDefi(b)].slice(-800))) }
     } catch { store.addXp(2) }
   }
   return (

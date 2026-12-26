@@ -107,14 +107,34 @@ export const labosAvecErreurs = (suivi) => Object.entries(suivi?.erreurs || {}).
 
 // ---------- Reprise d'une partie ----------
 
-export const repriseDe = (suivi, laboId, module) => suivi?.reprises?.[laboId]?.[module] || null
+// Une épreuve et un texte par reprise : en ouvrir un autre range la copie précédente sous « module:identifiant » au lieu de l'effacer.
+const AUTRES_MAX = 6
+const idReprise = (v) => v?.vid || v?.texteId || null
+export function repriseDe(suivi, laboId, module, id = null) {
+  const r = suivi?.reprises?.[laboId]
+  return !id || idReprise(r?.[module]) === id ? r?.[module] || null : r?.[`${module}:${id}`] || null
+}
+// La copie du moment d'abord, puis les copies rangées, de la plus récente à la plus ancienne.
+export function reprisesDe(suivi, laboId, module) {
+  const r = suivi?.reprises?.[laboId] || {}
+  return [r[module], ...Object.keys(r).filter((k) => k.startsWith(`${module}:`)).reverse().map((k) => r[k])].filter(Boolean)
+}
 
 export function garderReprise(suivi, laboId, module, valeur) {
   const s = proprete(suivi)
-  return proprete({ ...s, reprises: { ...s.reprises, [laboId]: { ...(s.reprises[laboId] || {}), [module]: { ...valeur, maj: todayKey() } } } })
+  const modules = { ...(s.reprises[laboId] || {}) }
+  const avant = modules[module], id = idReprise(valeur)
+  if (id && idReprise(avant) !== id) {
+    delete modules[`${module}:${id}`]
+    if (idReprise(avant) && avant.repondues !== 0) modules[`${module}:${idReprise(avant)}`] = avant
+    const rangees = Object.keys(modules).filter((k) => k.startsWith(`${module}:`))
+    for (const k of rangees.slice(0, Math.max(0, rangees.length - AUTRES_MAX))) delete modules[k]
+  }
+  return proprete({ ...s, reprises: { ...s.reprises, [laboId]: { ...modules, [module]: { ...valeur, maj: todayKey() } } } })
 }
 
-export function retirerReprise(suivi, laboId, module) {
+export function retirerReprise(suivi, laboId, module, id = null) {
+  if (id && idReprise(suivi?.reprises?.[laboId]?.[module]) !== id) module = `${module}:${id}`
   const s = proprete(suivi)
   if (!s.reprises[laboId]?.[module]) return suivi
   const modules = { ...s.reprises[laboId] }

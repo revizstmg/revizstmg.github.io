@@ -57,7 +57,7 @@ export function collectReward(state, id, now = new Date().toISOString()) {
   const next = { ...state, shopRewards: { ...state.shopRewards, [id]: { claimedAt: now, status: reward.offer ? 'reserved' : 'collected' } } }
   const items = rewardItemIds(reward)
   if (items.length) next.owned = [...new Set([...(state.owned || []), ...items])]
-  if (reward.freezes) { next.freezes = (state.freezes || 0) + reward.freezes; next.shopWalletUpdatedAt = walletRevision(state) }
+  if (reward.freezes) { next.freezes = (state.freezes || 0) + reward.freezes; next._uniques = [{ nom: `l~${id}`, freezes: [reward.freezes, 0] }]; next.shopWalletUpdatedAt = walletRevision(state) }
   if (reward.title) next.customTheme = { ...state.customTheme, title: reward.title }
   if (reward.banner) next.customTheme = { ...state.customTheme, banner: reward.banner }
   return next

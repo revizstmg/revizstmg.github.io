@@ -35,7 +35,8 @@ describe('corrections du second contrôle', () => {
   it('après une remise à zéro faite ailleurs, le Grand Oral reste complet', () => {
     const autre = { xp: 5, grandOral: { ...grandOralVide(), q1: 'Ma question', sources: [{ t: 'x' }] }, _sync: { v: 1, champs: {} } }
     const vide = { xp: 0, grandOral: grandOralVide(), _sync: { v: 1, champs: { raz: 2 } } }
-    expect(mergeProgress(autre, vide).grandOral).toEqual(grandOralVide())
+    // La remise à zéro n'efface pas ce que l'élève a écrit : le Grand Oral de l'autre appareil reste.
+    expect(mergeProgress(autre, vide).grandOral).toMatchObject({ q1: 'Ma question', sources: [{ t: 'x' }] })
     expect(Object.values(mergeProgress(autre, { ...vide, grandOral: {} }).grandOral)).not.toContain(undefined)
     expect(mergeProgress({ grandOral: {} }, { xp: 1, grandOral: { q1: 'Ancienne' } }).grandOral).toEqual({ q1: 'Ancienne' })
   })

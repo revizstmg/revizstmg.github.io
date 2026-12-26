@@ -22,6 +22,17 @@ import { daysUntil, todayKey } from '../data/srs.js'
 import { estEnEssai, creerMonCompte } from '../components/CompteRequis.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
 
+// Appareil partagé : seule la part de l'élève connecté sort. Une clé, ou une entrée, au nom d'un autre compte est ignorée.
+const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i
+export function partDuCompte(cle, brut, compte) {
+  const autre = (texte) => UUID.test(texte) && !(compte && texte.includes(compte))
+  if (autre(cle)) return undefined
+  let v
+  try { v = JSON.parse(brut) } catch { return brut }
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return v
+  return Object.fromEntries(Object.entries(v).filter(([k]) => !autre(k)))
+}
+
 // Droit à la portabilité (RGPD) : tout ce que l'app garde sur cet appareil pour
 // l'élève, dans un fichier JSON lisible, sans passer par un e-mail.
 async function telechargerMesDonnees(state) {
@@ -34,9 +45,9 @@ async function telechargerMesDonnees(state) {
   donnees.appareil = {}
   try {
     for (const cle of Object.keys(localStorage)) {
-      if (!/^(stmg|revizstmg)[_-]/.test(cle) || /session|oauth|^stmg_progress_v2/.test(cle)) continue
-      const brut = localStorage.getItem(cle)
-      try { donnees.appareil[cle] = JSON.parse(brut) } catch { donnees.appareil[cle] = brut }
+      if (!/^(stmg|revizstmg)[_-]/.test(cle) || /session|oauth|^stmg_progress_v|^stmg_attente/.test(cle)) continue
+      const v = partDuCompte(cle, localStorage.getItem(cle), state.account?.id)
+      if (v !== undefined) donnees.appareil[cle] = v
     }
   } catch { /* stockage indisponible */ }
   const url = URL.createObjectURL(new Blob([JSON.stringify(donnees, null, 2)], { type: 'application/json' }))
@@ -115,7 +126,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
     }
     // Puis tout ce que garde ce navigateur, et l'application repart à neuf :
     // rien de l'ancien compte ne reste en mémoire.
-    effacerDonneesAppareil()
+    effacerDonneesAppareil(state.account?.id)
     window.location.replace(window.location.pathname)
   }
 

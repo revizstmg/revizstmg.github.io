@@ -32,7 +32,12 @@ export function clearSession() {
 export function isSignedIn() { return !!getSession()?.token }
 
 // Messages de Supabase Auth (en anglais) traduits pour l'élève.
+const HORS_LIGNE = 'Pas de connexion : réessaie une fois en ligne.'
 const MESSAGES_AUTH = [
+  [/failed to fetch|networkerror|network request failed|load failed/i, HORS_LIGNE],
+  [/link.*(invalid|expired)/i, 'Ce lien n’est plus valable. Demande un nouveau lien, puis ouvre le plus récent.'],
+  [/access_denied|user denied|cancell?ed/i, 'Connexion annulée. Réessaie quand tu veux.'],
+  [/sending.*(confirmation|recovery|email|mail)/i, 'L’e-mail n’a pas pu être envoyé. Réessaie dans quelques minutes.'],
   [/invalid login credentials|invalid_grant/i, 'E-mail ou mot de passe incorrect.'],
   [/already registered|already exists/i, 'Un compte existe déjà avec cette adresse : connecte-toi.'],
   [/email not confirmed/i, 'Confirme d’abord ton adresse e-mail grâce au lien reçu.'],
@@ -47,7 +52,7 @@ export function messageAuth(status, brut) {
   const trouve = MESSAGES_AUTH.find(([motif]) => motif.test(brut || ''))
   if (trouve) return trouve[1]
   if (status === 429) return 'Trop de tentatives : réessaie dans quelques minutes.'
-  return brut || `Erreur ${status}`
+  return status ? `Une erreur est survenue (erreur ${status}). Réessaie dans un instant.` : 'La connexion a échoué. Réessaie dans un instant.'
 }
 
 async function gotrue(path, body) {
@@ -60,7 +65,7 @@ async function gotrue(path, body) {
         body: JSON.stringify(body),
       })
     } catch {
-      throw new Error('Pas de connexion : réessaie une fois en ligne.')
+      throw new Error(HORS_LIGNE)
     }
     const data = await res.json().catch(() => ({}))
     if (!res.ok) throw new Error(messageAuth(res.status, data.error_description || data.msg || data.message || data.error_code))
@@ -136,12 +141,14 @@ export async function authFetch(url, opts = {}) {
       ...(opts.headers || {}),
     },
   })
-  let res = await fetch(url, build(token))
+  // « Failed to fetch » (coupure de réseau) n'est jamais montré tel quel à l'élève.
+  const demander = (t) => fetch(url, build(t)).catch((e) => { throw e?.name === 'TypeError' ? new TypeError(HORS_LIGNE) : e })
+  let res = await demander(token)
   assertOwner()
   if (res.status === 401) {
     const ns = await refreshSession()
     assertOwner()
-    if (ns?.token) res = await fetch(url, build(ns.token))
+    if (ns?.token) res = await demander(ns.token)
     assertOwner()
     if(res.status===401 && getSession()?.user?.id===owner) clearSession()
   }
@@ -250,9 +257,10 @@ export async function consumeOAuthRedirect() {
   const h = (window.location.hash || '').replace(/^#\/?/, '')
   const params = new URLSearchParams(h)
   const cleanHash = () => { try { history.replaceState(null, '', window.location.pathname + window.location.search) } catch { /* ignore */ } }
-  if (params.get('error')) { const e = params.get('error_description') || params.get('error'); cleanHash(); return { error: e } }
+  if (params.get('error')) { const e = params.get('error_description') || params.get('error'); cleanHash(); return { error: messageAuth(0, e), detail: e } }
   const access_token = params.get('access_token')
   if (!access_token) return null
+  const recuperation = params.get('type') === 'recovery'
   // Retirer immédiatement les jetons de l'adresse, même si le fournisseur attend.
   cleanHash()
   const previous = getSession()?.token
@@ -264,7 +272,7 @@ export async function consumeOAuthRedirect() {
     if (ouvert && ouvert !== user.id && !retourAttendu()) throw new Error('Tu es déjà connecté à un autre compte. Déconnecte-toi d’abord.')
     oublierRetour()
     saveSession({ access_token, refresh_token: params.get('refresh_token'), expires_in: params.get('expires_in'), user })
-    return { ok: true, user }
+    return { ok: true, user, recuperation }
   } catch (error) { return { error: error.message || 'La connexion a échoué. Réessaie de te connecter.' } }
 }
 
@@ -306,7 +314,7 @@ export async function upsertProfile(patch) {
       headers: { Prefer: 'resolution=merge-duplicates,return=representation' },
       body: JSON.stringify([row]),
     })
-    if (!res.ok) throw new Error('profile ' + res.status)
+    if (!res.ok) throw new Error(`Ta fiche n’a pas pu être enregistrée (erreur ${res.status}). Réessaie dans un instant.`)
     const rows = await res.json()
     if (getSession()?.user?.id !== s.user.id) throw new Error('La session a changé. Reconnecte-toi.')
     return rows[0] || row

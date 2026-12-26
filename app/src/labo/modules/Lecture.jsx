@@ -29,16 +29,16 @@ export default function Lecture() {
   const { donnees, labo, progression, choisirNiveau, reprise } = useLabo()
   const choisi = niveauLecture(progression, labo.id)
   const [ecran, setEcran] = useState(() => (choisi && textesDuNiveau(donnees, choisi).length ? { type: 'liste' } : { type: 'niveau' }))
-  const [enCours, setEnCours] = useState(() => reprendreLecture(donnees, reprise.lire('lecture')))
+  const lireEnCours = () => reprise.toutes('lecture').map((r) => reprendreLecture(donnees, r)).filter(Boolean)
+  const [enCours, setEnCours] = useState(lireEnCours)
 
   const choisir = (n) => { choisirNiveau(n); setEcran({ type: 'liste' }) }
   const lire = (niveau, texte, depart = null) => {
     const p = depart || { niveau, texteId: texte.id, plan: planDuTexte(texte), i: 0, rep: null, score: 0, ratees: [] }
-    if (!depart) reprise.effacer('lecture')
-    setEnCours(null)
+    if (!depart) reprise.effacer('lecture', texte.id)
     setEcran({ type: 'partie', p })
   }
-  const versListe = () => { setEnCours(reprendreLecture(donnees, reprise.lire('lecture'))); setEcran({ type: 'liste' }) }
+  const versListe = () => { setEnCours(lireEnCours()); setEcran({ type: 'liste' }) }
 
   if (ecran.type === 'partie') return <Partie key={`${ecran.p.niveau}-${ecran.p.texteId}`} depart={ecran.p} versListe={versListe} lire={lire} choisir={choisir} />
   if (ecran.type === 'niveau' || !choisi) return <ChoixNiveau choisi={choisi} onChoix={choisir} />
@@ -86,7 +86,7 @@ function Liste({ niveau, enCours, lire, changer }) {
   const ids = textes.map((t) => t.id)
   const reussis = reussisDuNiveau(progression, labo.id, niveau, ids)
   const maitrise = reussis >= MIN_TEXTES_MAITRISE
-  const reprendre = enCours ? { ...enCours, texte: textesDuNiveau(donnees, enCours.niveau).find((t) => t.id === enCours.texteId) } : null
+  const reprendre = enCours[0] ? { ...enCours[0], texte: textesDuNiveau(donnees, enCours[0].niveau).find((t) => t.id === enCours[0].texteId) } : null
   return (
     <section className="space-y-3" aria-labelledby="lec-liste-titre" data-no-translate lang="fr" data-lecture-liste>
       <div className="card p-4 space-y-3">
@@ -108,22 +108,22 @@ function Liste({ niveau, enCours, lire, changer }) {
       <ul className="space-y-2" data-lec-textes>
         {textes.map((t) => {
           const r = resultatDuTexte(progression, labo.id, t.id)
-          const encoursIci = enCours && enCours.texteId === t.id && enCours.niveau === niveau
+          const encoursIci = enCours.find((c) => c.texteId === t.id && c.niveau === niveau)
           const etat = r && r.meilleur >= NIVEAU_OK ? 'reussi' : encoursIci || r ? 'en-cours' : 'a-lire'
           const libelle = { reussi: '✓ Réussi', 'en-cours': 'En cours', 'a-lire': 'À lire' }[etat]
           return (
             <li key={t.id}>
-              <button type="button" className="labo-lec-ligne" data-texte={t.id} data-etat={etat} onClick={() => lire(niveau, t, encoursIci ? enCours : null)}>
+              <button type="button" className="labo-lec-ligne" data-texte={t.id} data-etat={etat} onClick={() => lire(niveau, t, encoursIci || null)}>
                 <span className="min-w-0 flex-1 space-y-0.5 text-left">
                   <span className="block font-semibold leading-snug" lang={code} dir={dir}>{t.titre}</span>
                   <span className="block text-sm labo-doux">{t.axe} · {nbMots(t)} mots</span>
                 </span>
                 <span className="labo-lec-etat">
                   <span className={etat === 'reussi' ? 'labo-ok' : 'font-semibold'} data-lec-etat>{libelle}</span>
-                  {(r || encoursIci) && <span className="block text-xs labo-doux" data-lec-score>{encoursIci ? `question ${enCours.i + 1}/${t.questions.length}` : `Meilleur : ${r.meilleur} %`}</span>}
+                  {(r || encoursIci) && <span className="block text-xs labo-doux" data-lec-score>{encoursIci ? `question ${encoursIci.i + 1}/${t.questions.length}` : `Meilleur : ${r.meilleur} %`}</span>}
                 </span>
               </button>
-              {encoursIci && <button type="button" className="labo-lec-recommencer" data-recommencer onClick={() => { reprise.effacer('lecture'); lire(niveau, t) }}>Recommencer ce texte</button>}
+              {encoursIci && <button type="button" className="labo-lec-recommencer" data-recommencer onClick={() => { lire(niveau, t) }}>Recommencer ce texte</button>}
             </li>
           )
         })}
@@ -146,7 +146,7 @@ function Partie({ depart, versListe, lire, choisir }) {
   useEffect(() => { if (!fini && (p.i > 0 || p.rep)) reprise.ecrire('lecture', p) }, [p]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!fini) return
-    reprise.effacer('lecture')
+    reprise.effacer('lecture', texte.id)
     resultatTexte(p.niveau, texte.id, (p.score / total) * 100)
     if (p.ratees.length === 0) badge('lecture-parfaite')
   }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps

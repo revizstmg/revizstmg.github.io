@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useStore, useThemeTimer } from '../store.jsx'
 import { composerSeance } from '../data/seance.js'
@@ -28,6 +28,9 @@ function SeancePage() {
 
   const etape = etapes[k]
   useThemeTimer(!fin ? etape?.themeId : null)
+  // Même objet d'un affichage à l'autre : sinon les questions seraient tirées à nouveau en plein exercice.
+  const titre = etape && tr('Étape {k}/{n} · {titre}', { k: k + 1, n: etapes.length, titre: tr(etape.titre) })
+  const jeu = useMemo(() => etape && { ...etape.game, title: titre }, [etape, titre])
   if (!fin && etape) {
     const derniere = k + 1 >= etapes.length
     const suivante = () => {
@@ -38,7 +41,7 @@ function SeancePage() {
     return (
       <GameHost
         key={etape.id}
-        game={{ ...etape.game, title: tr('Étape {k}/{n} · {titre}', { k: k + 1, n: etapes.length, titre: tr(etape.titre) }) }}
+        game={jeu}
         chapterId={etape.themeId}
         color={etape.color || 'var(--c-accent-fort)'}
         modeInitial="train"
