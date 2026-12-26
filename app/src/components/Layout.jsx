@@ -374,6 +374,15 @@ const PAGES_SIMPLES = {
   'fiches-photo': 'photoFiche', 'coach-ia': 'coachAI', 'atelier-formules': 'formulaWorkshop',
 }
 
+// « /scroll/droit/droit-t5/2 », « /maths-reviser/math-c1 », « /labo/m/droit » : la page, puis le thème ou la matière.
+function titreDeThemeOuvert(pathname, titres) {
+  const parts = pathname.split('/').filter(Boolean)
+  const page = titres[`/${parts[0]}`]
+  if (!page) return ''
+  const sujet = parts.slice(1).map((p) => getChapter(p) || getSubject(p)).filter(Boolean).pop()
+  return sujet ? `${sujet.short || sujet.name} · ${page}` : page
+}
+
 function Breadcrumb() {
   const publicText = usePublicText()
   const { pathname } = useLocation()
@@ -434,8 +443,8 @@ function Breadcrumb() {
 
   // Titre de l'onglet : la page en cours, puis le nom du site.
   // Les pages sans fil d'Ariane (cours, séance…) ont un titre propre plutôt que le titre générique.
-  const TITRES_SANS_FIL = { '/parcours-avenir': 'Parcours Avenir', '/cours': 'Cours', '/seance': 'Séance du jour', '/mes-notes': 'Mes notes de classe', '/vacances': 'Vacances', '/parcours': 'Parcours personnalisé', '/changer': 'Changer de niveau', '/labo': 'Labo' }
-  const dernier = crumbs.length > 1 ? crumbs[crumbs.length - 1].label : (TITRES_SANS_FIL[pathname.replace(/\/+$/, '')] || '')
+  const TITRES_SANS_FIL = { '/parcours-avenir': 'Parcours Avenir', '/cours': 'Cours', '/seance': 'Séance du jour', '/mes-notes': 'Mes notes de classe', '/vacances': 'Vacances', '/parcours': 'Parcours personnalisé', '/changer': 'Changer de niveau', '/labo': 'Labo', '/scroll': 'Scroll', '/maths-mode': 'Maths', '/maths-reviser': 'Réviser les maths', '/jeu-maths': 'Le jeu de maths', '/sport-bac': 'Sport au bac', '/admin': 'Administration', '/labo/outils/couts': 'Outil : les coûts' }
+  const dernier = crumbs.length > 1 ? crumbs[crumbs.length - 1].label : (TITRES_SANS_FIL[pathname.replace(/\/+$/, '')] || titreDeThemeOuvert(pathname, TITRES_SANS_FIL))
   useEffect(() => {
     document.title = cleanCopy(dernier ? `${dernier} - RévizSTMG` : 'Révision bac STMG | RévizSTMG')
   }, [dernier])

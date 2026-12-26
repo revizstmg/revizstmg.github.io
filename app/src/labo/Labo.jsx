@@ -10,6 +10,7 @@ import { epreuveDeVersion } from './epreuve/epreuve.js'
 import { getLabo, aEpreuve, titreCourt, ongletValide, ongletsDeclares, ongletsDisponibles, ongletParDefaut, adresseLabo, ONGLETS, ONGLETS_MOTEUR, ONGLET_PARCOURS } from './index.js'
 import { getGenerateur } from './generateurs/index.js'
 import { normaliserCalcul } from './calcul.js'
+import { creerRng } from './saisie.js'
 import { LaboCtx } from './contexte.js'
 import BarreHaut, { Etoiles } from './BarreHaut.jsx'
 import { TYPES_EXO, avancement, cleExo, listeExos } from './exercices.js'
@@ -43,12 +44,26 @@ const DUREE_TOAST_MS = 2600
 // Le site recrée la page à chaque changement d'adresse : l'entreprise du moment et la progression des
 // calculs vivent donc ici, hors du composant, le temps de la visite (par compte et par Labo).
 const SESSIONS = new Map()
+const CLE_CALCUL = 'stmg_labo_calcul:'
+const nouvelleGraine = () => Math.floor(Math.random() * 2 ** 31) + 1
+function lireCalcul(cle) {
+  try {
+    const v = JSON.parse(sessionStorage.getItem(CLE_CALCUL + cle))
+    const c = v?.calcul
+    return Number.isInteger(v?.graine) && Number.isInteger(v?.seq) ? { ...v, calcul: c && c.seq === v.seq && c.saisies && c.etats && c.analyse ? c : null } : null
+  } catch { return null }
+}
+function garderCalcul(s) {
+  try { sessionStorage.setItem(CLE_CALCUL + s.cle, JSON.stringify({ seq: s.seq, graine: s.graine, calcul: s.memoire.current.calcul })) } catch { /* convenance */ }
+}
 function sessionDe(compte, labo, generateur) {
   const cle = `${compte}:${labo.id}`
   let s = SESSIONS.get(cle)
   if (!s) {
-    s = { seq: 1, memoire: { current: {} } }
-    s.entreprise = generateur ? { ...normaliserCalcul(generateur.generer(Math.random)), seq: 1 } : null
+    // Les mêmes chiffres et les réponses déjà données reviennent après un rechargement (cet onglet seulement).
+    const garde = generateur ? lireCalcul(cle) : null
+    s = { cle, seq: garde?.seq || 1, graine: garde?.graine || nouvelleGraine(), memoire: { current: garde?.calcul ? { calcul: garde.calcul } : {} } }
+    s.entreprise = generateur ? { ...normaliserCalcul(generateur.generer(creerRng(s.graine))), seq: s.seq } : null
     SESSIONS.set(cle, s)
   }
   return s
@@ -127,13 +142,15 @@ function LaboOuvert({ labo, onglet, version }) {
   }, [labo])
 
   // L'entreprise du moment, partagée par l'escalier et le calcul guidé, et la mémoire de la visite
-  // (elles survivent au changement d'onglet, pas au rechargement de la page).
+  // (elles survivent au changement d'onglet et au rechargement de la page).
   const session = sessionDe(compte, labo, generateur)
   const memoire = session.memoire
+  const garderLeCalcul = useCallback(() => garderCalcul(session), [session])
   const [entreprise, setEntreprise] = useState(session.entreprise)
   const nouvelleEntreprise = useCallback(() => {
     session.seq += 1
-    session.entreprise = { ...normaliserCalcul(generateur.generer(Math.random)), seq: session.seq }
+    session.graine = nouvelleGraine()
+    session.entreprise = { ...normaliserCalcul(generateur.generer(creerRng(session.graine))), seq: session.seq }
     setEntreprise(session.entreprise)
   }, [generateur, session])
 
@@ -200,6 +217,10 @@ function LaboOuvert({ labo, onglet, version }) {
     if (!niveauxMaitrises(avant, labo.id).includes(niveau) && niveauxMaitrises(apres, labo.id).includes(niveau)) toast(`Niveau ${niveau} maîtrisé !`, 'niveau')
   }, [compte, labo.id, toast])
 
+  // Et dernier thème travaillé (« Reprendre » de l'accueil du site), sauf en langues, sans page de thème propre.
+  const { setLastChapter } = useStore()
+  useEffect(() => { if (labo.theme && !/langues/.test(labo.matiere || '')) setLastChapter(labo.matiere, labo.theme) }, [labo, setLastChapter])
+
   // Dernier Labo ouvert (bouton « Reprendre » de l'espace Labo).
   useEffect(() => { try { ecrireProgression(compte, noterOuverture(lireProgression(compte), labo, adresseLabo(labo))) } catch { /* reprise secondaire */ } }, [compte, labo])
 
@@ -241,7 +262,7 @@ function LaboOuvert({ labo, onglet, version }) {
   }, [labo, navigate])
 
   const contexte = useMemo(() => ({
-    labo, generateur, donnees, entreprise, nouvelleEntreprise, memoire, etat, gagner, badge, meilleur, resultat, toast,
+    labo, generateur, donnees, entreprise, nouvelleEntreprise, garderLeCalcul, memoire, etat, gagner, badge, meilleur, resultat, toast,
     compte, progression, etapes, aller, reprise, astuces, noter, erreurs: itemsErreurs, nbErreurs, choisirNiveau, resultatTexte, epreuves, version, exos, changerNiveau, changerTaille,
   }), [labo, generateur, donnees, entreprise, nouvelleEntreprise, etat, gagner, badge, meilleur, resultat, toast, compte, progression, etapes, aller, reprise, astuces, noter, itemsErreurs, nbErreurs, choisirNiveau, resultatTexte, epreuves, version, exos, changerNiveau, changerTaille])
 
@@ -297,7 +318,7 @@ function LaboOuvert({ labo, onglet, version }) {
       <div role="region" id="labo-panneau" ref={panneau} aria-label={accueil ? 'Chapitre' : 'Exercice'} tabIndex={-1} className="labo-panneau" data-labo-theme={themeEffectif(choixTheme, onglet)}>
         {erreurChargement ? (
           <p className="card p-4" role="alert">Le contenu du Labo n’a pas pu être chargé. Vérifie ta connexion puis recharge la page.</p>
-        ) : !donnees || (aEpreuve(labo) && onglet === 'epreuve' && !epreuves) ? (
+        ) : !donnees || (aEpreuve(labo) && (onglet === 'epreuve' || onglet === 'erreurs') && !epreuves) ? (
           <p className="card p-4" aria-busy="true">Chargement du Labo…</p>
         ) : (
           <LaboCtx.Provider value={contexte}>

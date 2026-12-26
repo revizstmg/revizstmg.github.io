@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
@@ -138,7 +138,8 @@ function MonEntreprise() {
 // Mission de maths : le jeu d'entreprise d'un thème (voir data/jeuMaths.js).
 export default function JeuMathsPage() {
   const { tid, cidx, sous } = useParams()
-  const { state } = useStore()
+  const { state, setLastChapter } = useStore()
+  useEffect(() => { const th = tid && getChapter(tid); if (th) setLastChapter(th.subjectId, tid) }, [tid, setLastChapter])
   if (!state.track) return <Navigate to="/" replace />
   if (!tid) return <MonEntreprise />
   const theme = getChapter(tid)

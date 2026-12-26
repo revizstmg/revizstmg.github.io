@@ -76,18 +76,23 @@ function FriendsPage() {
   const reqs = reqsTous.filter((r) => !bloques.has(r.from_device))
   const duelInv = duelInvTous.filter((d) => !bloques.has(d.a_device))
   const duelLive = duelLiveTous.filter((d) => !bloques.has(d.a_device) && !bloques.has(d.b_device))
+  const blocage = useRef(0), bloquesRef = useRef([])
+  bloquesRef.current = state.amisBloques || []
   const [codeSur, setCodeSur] = useState(false) // le serveur a confirmé mon code
   const load = useCallback(async (discret = false) => {
     if (!FRIENDS_READY) { setStatus('error'); return }
     if (!discret) setStatus('loading')
+    const debut = Date.now()
     try {
       await upsertMe({ name: myName, photo: state.profile?.photo || '', xp: state.xp, streak: state.streak?.count, coursesWeek: derived.weeklyCourses })
       setCodeSur(true)
       const [f, i, o, di, ds, dl, h] = await Promise.all([fetchFriends(), incoming(), outgoing(), incomingDuels(), sentDuels(), liveDuels(), duelHistory()])
       setFriends(f.sort((a, b) => (b.xp || 0) - (a.xp || 0)))
-      setReqs(i); setSent(o); setDuelInv(di); setDuelSentInv(ds); setDuelLive(dl); setHistory(h); setStatus('ok')
+      setReqs(i); setSent(o); setDuelInv(di); setDuelSentInv(ds); setDuelLive(dl.filter((d) => d.status !== 'done')); setHistory([...dl.filter((d) => d.status === 'done'), ...h]); setStatus('ok')
+      // Redevenus amis : le blocage n'a plus lieu d'être (pastille du menu comprise).
+      if (debut > blocage.current) for (const x of bloquesRef.current) if (f.some((a) => a.device_id === x.id)) debloquerAmi(x.id)
     } catch { if (!discret) setStatus('error') }
-  }, [myName, state.profile?.photo, state.xp, state.streak?.count, derived.weeklyCourses])
+  }, [myName, state.profile?.photo, state.xp, state.streak?.count, derived.weeklyCourses, debloquerAmi])
 
   useEffect(() => { load() }, [load])
   // Une demande ou un défi reçu apparaît sans recharger la page.
@@ -144,7 +149,7 @@ function FriendsPage() {
   const bloquer = async (dev, nom) => {
     if (!confirm(t('friendBlockConfirm').replace('{name}', nom || t('roleStudent')))) return
     setBusy(true)
-    try { await removeFriend(dev); bloquerAmi(dev, nom); await load(true); window.dispatchEvent(new Event('stmg-amis')) } catch (e) { setMsg(echec(e)) }
+    try { await removeFriend(dev); blocage.current = Date.now(); bloquerAmi(dev, nom); await load(true); window.dispatchEvent(new Event('stmg-amis')) } catch (e) { setMsg(echec(e)) }
     setBusy(false)
   }
   const copy = async () => {
@@ -183,6 +188,8 @@ function FriendsPage() {
     } catch (e) { setMsg(echec(e)) }
     setBusy(false)
   }
+  // Un thème sans assez de questions à choix (certains chapitres de maths) n'est pas proposé.
+  const jouables = useMemo(() => (flow?.step === 'setup' ? new Set(allThemes.filter((x) => (buildQuiz(x.id) || []).length >= 3).map((x) => x.id)) : new Set()), [flow?.step, allThemes])
   const launch = (friend) => {
     const ids = [...sel]
     if (!ids.length) { setMsg({ kind: 'err', text: t('duelPickTheme') }); return }
@@ -190,8 +197,9 @@ function FriendsPage() {
     invite(friend, ids, selThemes.length === 1 ? selThemes[0].label : `${selThemes.length} ${t('chaptersWord')}`)
   }
   const randomDuel = (friend) => {
+    const possibles = allThemes.filter((x) => jouables.has(x.id))
     for (let tries = 0; tries < 14; tries++) {
-      const th = allThemes[Math.floor(Math.random() * allThemes.length)]
+      const th = possibles[Math.floor(Math.random() * possibles.length)]
       if (th && buildPool([th.id]).length >= 3) { invite(friend, [th.id], th.label); return }
     }
     setMsg({ kind: 'err', text: t('duelTooFew') })
@@ -228,6 +236,12 @@ function FriendsPage() {
   const onDuelDone = ({ points, correct }) => envoyerScore(flow.duel, points, correct)
   const remove = async (id) => { setBusy(true); try { await cancelDuel(id); garderPartie(id, null); if (flow?.duelId === id) setFlow(null); await load() } catch (e) { setMsg(echec(e)) } setBusy(false) }
 
+  // L'autre a déjà joué : abandonner, c'est perdre le duel (0 point), pas l'effacer.
+  const abandonner = async (d) => {
+    const adverse = d.a_device === me ? d.b_done : d.a_done
+    if (!confirm(t(adverse ? 'duelAbandonPerdu' : 'duelAbandonConfirm'))) return
+    if (adverse) { garderPartie(d.id, null); await envoyerScore(d, 0, 0) } else await remove(d.id)
+  }
   const liveToPlay = duelLive.filter((d) => myTurnToPlay(d))
   const liveWaiting = duelLive.filter((d) => !myTurnToPlay(d))
 
@@ -449,7 +463,7 @@ function FriendsPage() {
                     <span className="text-2xl" aria-hidden>▶️</span>
                     <span className="min-w-0 flex-1"><span className="nom-eleve font-semibold" dir="auto">{t('duelVs')} {(d.a_device === me ? d.b_name : d.a_name) || 'Élève'}</span><span className="block text-xs text-slate-400">{d.chapter_label} · {t('duelReadyPlay')}</span></span>
                     <span className="shrink-0 rounded-lg px-3 py-1.5 text-sm font-semibold text-white" style={{ backgroundColor: '#2f7d55' }}>{t('play')}</span>
-                  </button><button onClick={() => { if (confirm(t('duelAbandonConfirm'))) remove(d.id) }} disabled={busy} className="shrink-0 p-2 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('duelAbandon')} aria-label={t('duelAbandon')}>✕</button></div>
+                  </button><button onClick={() => abandonner(d)} disabled={busy} className="shrink-0 p-2 text-slate-500 hover:text-rose-700 dark:text-slate-300 dark:hover:text-rose-400" title={t('duelAbandon')} aria-label={t('duelAbandon')}>✕</button></div>
                 ))}
               </div>
             </section>
@@ -496,11 +510,11 @@ function FriendsPage() {
                 </div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{t('duelPickThemes')}</p>
                 <div className="max-h-64 space-y-3 overflow-y-auto rounded-xl bg-slate-50 p-3 dark:bg-slate-800/40">
-                  {subjects.map((s) => (
+                  {subjects.filter((s) => (s.chapters || []).some((th) => jouables.has(th.id))).map((s) => (
                     <div key={s.id}>
                       <p className="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400">{s.icon} {s.short || s.name}</p>
                       <div className="flex flex-wrap gap-1.5">
-                        {(s.chapters || []).map((th) => {
+                        {(s.chapters || []).filter((th) => jouables.has(th.id)).map((th) => {
                           const on = sel.has(th.id)
                           return (
                             <button key={th.id} onClick={() => toggleTheme(th.id)} className={`rounded-full px-2.5 py-1 text-xs font-semibold transition ${on ? 'text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:ring-slate-700'}`} style={on ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>

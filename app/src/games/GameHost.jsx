@@ -2,6 +2,7 @@ import '../pages/CourseStudio.css'
 import { drawQuestionSession, rememberQuestionSession } from '../data/questionSessions.js'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { useRetourFerme } from '../retour.js'
 import { useStore, starsFromScore } from '../store.jsx'
 import { getSession } from '../auth.js'
 import { chapitreDuJeu } from '../data/index.js'
@@ -74,7 +75,8 @@ const REJOUABLES = new Set(['qcm', 'vraifaux', 'trou', 'saisie'])
 // distractions et de touchers perdus. La page en dessous ne défile plus.
 // Au clavier, Tab reste dans l'exercice et le focus revient ensuite sur la page ;
 // Échap ne quitte pas, pour ne pas perdre une série par mégarde (« Quitter » le fait).
-function PleinEcran({ titre, children }) {
+function PleinEcran({ titre, children, fermer }) {
+  useRetourFerme(fermer)
   const fenetre = useRef(null)
   useFenetreClavier(fenetre, null, true, { focusSurRacine: true })
   useEffect(() => {
@@ -196,7 +198,7 @@ export default function GameHost({ game, chapterId, color, quiz = false, onExit,
     const great = result.pct >= 80
     const aRefaire = REJOUABLES.has(game.type) ? result.ratees.length : 0
     return (
-      <PleinEcran titre={game.title}>
+      <PleinEcran fermer={onExit} titre={game.title}>
       <div className="card animate-pop-in p-6 text-center">
         <Confetti show={great} />
         <div className="animate-bounce-in text-5xl">{great ? '🎉' : result.pct >= 50 ? '👍' : '💪'}</div>
@@ -221,7 +223,7 @@ export default function GameHost({ game, chapterId, color, quiz = false, onExit,
   }
 
   return (
-    <PleinEcran titre={game.title}>
+    <PleinEcran fermer={onExit} titre={game.title}>
     <div className="animate-pop-in">
       <div className="mb-3 flex items-center justify-between gap-3">
         <button onClick={onExit} className="lien-retour">← {t('quit')}</button>

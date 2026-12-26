@@ -1,4 +1,5 @@
 import { uuid } from '../uuid.js'
+import { useHautDePage } from '../retour.js'
 import GardeAcces from '../components/Reserve.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -27,6 +28,7 @@ function VacancesPage() {
  const program = state.parcours?.vacances?.trackKey === vacancesTrackKey(state.track) ? state.parcours.vacances : null
  const [editing,setEditing] = useState(false), [phase,setPhase] = useState(null)
  const [sid,setSid] = useState(program?.subjectId || '')
+ useHautDePage(!program || editing ? 'reglages' : phase !== null ? `seance:${phase}` : 'plan')
  const update = fn => setParcours(previous => ({...previous,vacances:fn(previous.vacances)}))
  const replace = () => { if (window.confirm(m('replace'))) {setEditing(true);setPhase(null)} }
  return <div className="vacances-page space-y-6">

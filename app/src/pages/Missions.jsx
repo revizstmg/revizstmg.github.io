@@ -1,4 +1,4 @@
-import {useMemo,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState} from 'react'
 import {Link,Navigate,useNavigate,useParams} from 'react-router-dom'
 import {useStore,useThemeTimer} from '../store.jsx'
 import {getSubject,getChapter,themeChapters} from '../data/index.js'
@@ -14,7 +14,7 @@ import './Missions.css'
 const cours = { fr: 'Cours', en: 'Lessons', es: 'Cursos', it: 'Lezioni', de: 'Kurse', ar: 'الدروس' }
 
 export default function Missions() {
- const {state}=useStore(),{sid,tid,cidx}=useParams()
+ const {state,setLastChapter}=useStore(),{sid,tid,cidx}=useParams()
  if(!state.track)return <Navigate to="/" replace/>
  const visibles=state.account?.role==='prof'?subjectsForProf(state.track):missionSubjects(state.track)
  if(!visibles.some(s=>s.chapters?.length&&s.id===sid&&s.chapters.some(t=>t.id===tid)))return <Introuvable retour={{to:'/cours',label:cours[state.lang] || cours.fr}}/>
@@ -32,6 +32,7 @@ function MissionPage({sid,tid,index}) {
  const results=useRef([])
  const heading=useRef(null)
  useThemeTimer(tid)
+ useEffect(()=>{if(mission)setLastChapter(sid,tid)},[mission,sid,tid,setLastChapter])
  const playingGame=useMemo(()=>{
   if(!run || !mission)return null
   const game=run==='boss'?mission.rounds[round]:mission.practice[run]

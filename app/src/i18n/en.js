@@ -438,6 +438,7 @@ export default {
   friendMatched: "You are now friends: this person had already sent you a request.",
   duelAbandon: "Give up",
   duelAbandonConfirm: "Give up this duel? It will disappear for both of you.",
+  duelAbandonPerdu: "Give up this duel? The other player has already played: you will score 0.",
   deckTrimmed: "{n} extra cards were not imported (400 maximum)",
   classesPartial: "{a} of {b} classes created. You can create the others from the Class page.",
   amisATraiter: "waiting for your reply",

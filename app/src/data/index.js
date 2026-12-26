@@ -1541,12 +1541,29 @@ const PAGES_RECHERCHE = [
   { to: '/scroll', label: 'Scroll : des exercices en faisant défiler', mots: 'scroll tiktok vertical cartes flemme rapide telephone defiler swipe flashcards' },
   { to: '/seance', label: 'Ma séance du jour', mots: 'seance jour reviser rapide questions quotidien express' },
   { to: '/bac-blanc', label: 'Bac blanc : sujets et corrigés', mots: 'bac blanc sujet sujets corrige corriges annales pdf examen entrainement' },
-  { to: '/grand-oral', label: 'Grand Oral : préparer l’épreuve', mots: 'grand oral epreuve jury projet orientation questions' },
+  { to: '/grand-oral', label: 'Grand Oral : préparer l’épreuve', mots: 'grand oral epreuve jury projet orientation questions', niveau: 'terminale' },
   { to: '/sport-bac', label: 'Sport au bac : épreuve et référentiel', mots: 'sport eps epreuve ccf referentiel bareme notes' },
   { to: '/atelier-formules', label: 'Atelier de formules', mots: 'formule formules calcul calculs aide memoire' },
   { to: '/offres', label: 'Les offres : gratuit, Premium, Ultimate', mots: 'offre offres prix tarif abonnement abonner premium ultimate gratuit payant paiement' },
   { to: '/changer', label: 'Changer de niveau', mots: 'changer niveau premiere terminale specialite filiere' },
   { to: '/classement', label: 'Classement de la semaine', mots: 'classement ligue points classe amis rang' },
+  { to: '/labo', label: 'Labo : des exercices par chapitre', mots: 'labo exercices chapitre niveau facile difficile bac epreuve qcm vrai faux' },
+  { to: '/defi', label: 'Défi du jour', mots: 'defi jour quotidien recompense serie' },
+  { to: '/vacances', label: 'Vacances : un programme de révision', mots: 'vacances programme ete toussaint noel hiver printemps' },
+  { to: '/favoris', label: 'Mes favoris', mots: 'favoris favori etoile enregistres' },
+  { to: '/methodo', label: 'Méthodologie', mots: 'methodologie methode methodo rediger apprendre organisation' },
+  { to: '/mes-notes', label: 'Mes notes de classe', mots: 'notes note moyenne bulletin classe matiere' },
+  { to: '/parametres', label: 'Paramètres : profil, photo, mot de passe', mots: 'parametres reglages profil photo mot de passe compte langue theme sombre notifications rappel supprimer deconnexion' },
+  { to: '/boutique', label: 'Boutique', mots: 'boutique pieces acheter personnaliser couleurs avatar' },
+  { to: '/badges', label: 'Mes badges', mots: 'badges badge recompenses trophees' },
+  { to: '/fiches-photo', label: 'Fiche depuis une photo', mots: 'fiche fiches photo cours cahier scanner resume' },
+  { to: '/classe', label: 'Ma classe : rejoindre avec un code', mots: 'classe code professeur prof rejoindre qcm devoirs' },
+  { to: '/amis', label: 'Amis et duels', mots: 'amis ami duel duels code ajouter' },
+  { to: '/parent', label: 'Espace parent', mots: 'parent parents suivi code' },
+  { to: '/parcours-avenir', label: 'Parcours Avenir : mon orientation', mots: 'avenir orientation parcoursup etudes bts but metier apres bac' },
+  { to: '/coach-ia', label: 'Coach IA', mots: 'coach ia intelligence artificielle aide question tuteur' },
+  { to: '/etude-de-gestion', label: 'Étude de gestion', mots: 'etude gestion projet organisation sciences', niveau: 'premiere' },
+  { to: '/excellence-economique', label: 'Prix de l’excellence économique', mots: 'prix excellence economique concours', niveau: 'terminale' },
   { to: '/faq', label: 'Questions fréquentes', mots: 'faq aide question questions aide probleme contact' },
 ]
 // « 4 p » et « 4P » doivent se valoir ; chaque mot de la recherche doit se retrouver (dans n'importe quel ordre).
@@ -1557,7 +1574,10 @@ export function search(query, idsMatieres = null) {
   if (!mots.length) return []
   const tous = (hay) => mots.every((m) => hay.includes(m))
   const res = []
+  // Un outil réservé à un niveau n'est proposé qu'à ce niveau.
+  const niveau = idsMatieres?.length ? (idsMatieres.some((id) => id.startsWith('p1-')) ? 'premiere' : 'terminale') : null
   for (const p of PAGES_RECHERCHE) {
+    if (niveau && p.niveau && p.niveau !== niveau) continue
     if (tous(sansAccents(`${p.label} ${p.mots}`))) res.push({ type: 'page', id: p.to, to: p.to, label: p.label, sub: 'Page du site', color: '#c8a24e' })
   }
   for (const s of SUBJECTS) {
@@ -1582,6 +1602,7 @@ export function search(query, idsMatieres = null) {
   for (const c of Object.values(ALL_CHAPTERS)) {
     if (res.length >= 12) break
     if (idsMatieres && !idsMatieres.includes(c.subjectId)) continue
+    if (['langues', 'p1-langues'].includes(c.subjectId)) continue // leurs pages passent par le menu Langues
     ;(c.cours || []).forEach((sec, i) => {
       if (res.length >= 12 || !sec?.h) return
       const titre = stripMd(String(sec.h))

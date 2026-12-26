@@ -438,6 +438,7 @@ export default {
   friendMatched: "Ora siete amici: questa persona ti aveva già inviato una richiesta.",
   duelAbandon: "Abbandona",
   duelAbandonConfirm: "Abbandonare questo duello? Sparirà per entrambi.",
+  duelAbandonPerdu: "Abbandonare questo duello? L’altro giocatore ha già giocato: avrai 0 punti.",
   deckTrimmed: "{n} carte in più non sono state importate (massimo 400)",
   classesPartial: "{a} classi create su {b}. Puoi creare le altre dalla pagina Classe.",
   amisATraiter: "in attesa della tua risposta",

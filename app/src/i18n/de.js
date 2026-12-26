@@ -1111,6 +1111,7 @@ export default {
   "friendMatched": "Ihr seid jetzt befreundet: Diese Person hatte dir bereits eine Anfrage geschickt.",
   "duelAbandon": "Aufgeben",
   "duelAbandonConfirm": "Dieses Duell aufgeben? Es verschwindet für euch beide.",
+  "duelAbandonPerdu": "Dieses Duell aufgeben? Die andere Person hat schon gespielt: Du bekommst 0 Punkte.",
   "deckTrimmed": "{n} überzählige Karten wurden nicht importiert (höchstens 400)",
   "classesPartial": "{a} von {b} Klassen erstellt. Die übrigen kannst du auf der Klassenseite anlegen.",
   "amisATraiter": "warten auf deine Antwort",

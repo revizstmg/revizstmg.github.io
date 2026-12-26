@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { getChapter } from '../data/index.js'
@@ -158,7 +158,8 @@ function Chapitre({ tid, partie }) {
 
 export default function RevisionMaths() {
   const { tid, cidx, sous } = useParams()
-  const { state } = useStore()
+  const { state, setLastChapter } = useStore()
+  useEffect(() => { const th = tid && getChapter(tid); if (th) setLastChapter(th.subjectId, tid) }, [tid, setLastChapter])
   const nav = useNavigate()
   if (!state.track) return <Navigate to="/" replace />
   if (tid && (!getChapter(tid) || !CHAPITRES[tid])) return <Introuvable />

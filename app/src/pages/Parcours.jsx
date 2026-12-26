@@ -1,3 +1,4 @@
+import { useHautDePage } from '../retour.js'
 import VacancesEntry from '../components/VacancesEntry.jsx'
 // « Mon parcours » : des objectifs, un test de positionnement, puis un plan semaine par semaine
 // qui se recalcule à chaque résultat (voir data/parcours.js). Calcul local : ni IA, ni coût.
@@ -31,6 +32,7 @@ function ParcoursPage() {
   const [test, setTest] = useState(null) // { subjectId, questions } pendant un test de positionnement
   const [edition, setEdition] = useState(false)
   const configure = objectifsValides(parcours.objectifs)
+  useHautDePage(test ? `test:${test.subjectId}` : !configure || edition ? 'reglages' : 'plan')
 
   if (test) {
     return (

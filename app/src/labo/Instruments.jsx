@@ -36,7 +36,7 @@ export default function BarreLabo({ repli }) {
     dernier
       ? { id: 'route', icone: ic[1], nom: 'Reprendre', label: 'Reprendre la route : dernier chapitre', to: dernier.adresse }
       : { id: 'route', icone: ic[1], nom: 'Reprendre', label: 'Reprendre : aucun chapitre commencé', inactif: true },
-    { id: 'erreurs', icone: ic[2], nom: 'Erreurs', label: erreurs ? `Mes erreurs à revoir (${erreurs})` : 'Mes erreurs à revoir', to: '/labo', ancre: 'labo-erreurs', pastille: erreurs },
+    !erreurs ? { id: 'erreurs', icone: ic[2], nom: 'Erreurs', label: 'Aucune erreur à revoir', inactif: true } : { id: 'erreurs', icone: ic[2], nom: 'Erreurs', label: erreurs ? `Mes erreurs à revoir (${erreurs})` : 'Mes erreurs à revoir', to: '/labo', ancre: 'labo-erreurs', pastille: erreurs },
     { id: 'badges', icone: ic[3], nom: 'Badges', label: 'Mes badges', to: '/labo', ancre: 'labo-badges' },
     { id: 'quitter', icone: ic[4], nom: 'Quitter', label: 'Quitter le Labo', to: '/accueil' },
   ]

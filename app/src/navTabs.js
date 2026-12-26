@@ -3,7 +3,7 @@
 // pointe vers une clé i18n. `match` : préfixes d'URL qui allument l'onglet.
 export const ALL_TABS = {
   accueil: { icon: '🏠', labelKey: 'home', to: '/accueil', match: ['/accueil'] },
-  cours: { icon: '📖', labelKey: 'coursTab', to: '/cours', match: ['/cours', '/subject'] },
+  cours: { icon: '📖', labelKey: 'coursTab', to: '/cours', match: ['/cours', '/subject', '/maths-mode', '/maths-reviser', '/jeu-maths'] },
   revision: { icon: '🧠', labelKey: 'reviseTab', to: '/revision', match: ['/revision', '/seance', '/missions'] },
   coachia: { icon: '🤖', labelKey: 'coachAI', to: '/coach-ia', match: ['/coach-ia'] },
   defi: { icon: '⚡', labelKey: 'dailyChallenge', to: '/defi', match: ['/defi'] },
