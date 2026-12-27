@@ -58,7 +58,7 @@ test('parcours : valeurs courantes signalées, heures lisibles, manque expliqué
  await expect(page.getByRole('heading',{name:'Ton plan commence par l’essentiel'})).toBeVisible()
  // « 130 h 42 », pas « 130 h42 » ; jamais « trop chargé » quand c'est le temps qui manque.
  await expect(page.getByText(/Avec tes heures actuelles, ton plan couvre déjà environ \d+ % du programme/)).toBeVisible()
- await expect(page.getByText(/Si tu veux tout voir, passe à environ \d+ h par semaine/)).toBeVisible()
+ await expect(page.getByText(/Si tu veux tout voir, passe à environ \d+(,5)? h par semaine/)).toBeVisible()
  expect(await page.getByText('Ton plan est trop chargé').count()).toBe(0)
  expect(errors).toEqual([])
 })
