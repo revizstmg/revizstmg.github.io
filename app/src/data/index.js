@@ -8,6 +8,7 @@
 // thèmes et complète ces objets SUR PLACE. Les fonctions qui lisent le contenu
 // (themeChapters, buildQuiz, decks…) supposent la matière chargée : les pages
 // qui s'en servent passent par <Contenu> (src/content/Contenu.jsx).
+import { phrasesDe } from './phrases.js'
 import { ORDRE_MATIERES, MATIERES, COUCHES, commun, chargerFichiers, remplacerEnPlace } from '../content/contenu.js'
 import { THEME_TERMS } from './keyterms.js'
 import { PIEGES } from './pieges.js'
@@ -502,7 +503,7 @@ export function estEtapeMethode(terme) {
 // [1950, 1953]. Deux dates dont les plages se recouvrent peuvent désigner le
 // même moment : jamais l'une en bonne réponse et l'autre en mauvaise.
 export function plageAnnees(d) {
-  const ans = [...String(d ?? '').matchAll(/(?<!\d)\d{3,4}(?!\d)/g)].map((m) => Number(m[0]))
+  const ans = [...String(d ?? '').matchAll(/\d+/g)].filter((m) => m[0].length === 3 || m[0].length === 4).map((m) => Number(m[0]))
   return ans.length ? [Math.min(...ans), Math.max(...ans)] : null
 }
 export function datesCompatibles(d1, d2) {
@@ -569,10 +570,10 @@ export function sensProches(p, o, seulementLeSens = false) {
 const echapperRegExp = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const sansAccent = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 export function masquerMot(texte, terme) {
-  const re = new RegExp(`(?<![\\p{L}\\d])${echapperRegExp(terme)}(?![\\p{L}\\d])`, 'giu') // sans tenir compte de la casse : « Will » / « will »
+  const re = new RegExp(`(^|[^\\p{L}\\d])${echapperRegExp(terme)}(?![\\p{L}\\d])`, 'giu') // sans tenir compte de la casse : « Will » / « will »
   const n = (texte.match(re) || []).length
   if (!n || n > 2) return null
-  const reste = texte.replace(re, ' ')
+  const reste = texte.replace(re, '$1 ')
   // Réponse chiffrée : le même nombre ne doit pas figurer ailleurs (étape suivante d'un calcul).
   const nombres = (t) => (String(t).match(/\d[\d  ]*(?:[.,]\d+)?/g) || []).map((x) => x.replace(/[\s ]/g, '').replace('.', ',')).filter((x) => x.length)
   const aMasquer = nombres(terme)
@@ -580,10 +581,10 @@ export function masquerMot(texte, terme) {
   // Même radical (au moins 6 lettres) dans la phrase : « convention » / « conventionnelle ».
   const radicaux = sansAccent(terme).split(/[^a-z0-9]+/).filter((w) => w.length >= 6).map((w) => w.slice(0, 6))
   if (radicaux.length) { const mots = sansAccent(reste).split(/[^a-z0-9]+/); if (radicaux.some((r) => mots.some((m) => m.length >= 6 && m.startsWith(r)))) return null }
-  const masque = texte.replace(re, '____')
+  const masque = texte.replace(re, '$1____')
   // La réponse (à l'accent près) ne doit plus apparaître en clair dans l'énoncé.
   const mots = sansAccent(terme).trim()
-  if (mots && new RegExp(`(?<![a-z0-9])${echapperRegExp(mots)}(?![a-z0-9])`).test(sansAccent(masque))) return null
+  if (mots && new RegExp(`(?:^|[^a-z0-9])${echapperRegExp(mots)}(?![a-z0-9])`).test(sansAccent(masque))) return null
   return masque
 }
 
@@ -838,7 +839,7 @@ function shortenDef(def, max = 130) {
   const d = String(def || '')
   if (d.length <= max) return d
   // Une définition coupée net dans une phrase perd son sens : on garde plutôt la première phrase quand elle tient.
-  const phrase = d.split(/(?<=[.;])\s/)[0].replace(/[.;]$/, '')
+  const phrase = phrasesDe(d, '.;')[0].replace(/[.;]$/, '')
   if (phrase.length >= 25 && phrase.length <= max) return phrase
   let s = d.slice(0, max - 2).replace(/\s\S*$/, '')
   s = s.replace(/[\s,;:.–—-]+(l’|d’|de|des|du|le|la|les|un|une|à|au|aux|et|ou|en|pour|sur|dans|par|avec|qui|que|se|sa|son|ses|ce|cet|cette|leur)$/i, '')
@@ -946,7 +947,7 @@ function qcmMotManquant(trou, id, distractorPool = trou) {
     if (MOTS_VIDES.has(cleReponse(q.answer)) || String(q.text).split('____').length > 2) return null
     // « les deux », « tous », « aucun » : réponse qui dépend d'une liste, pas un mot à trouver.
     if (/^(?:les|tous|toutes)?\s*(?:deux|trois|quatre)$|^(?:tous|toutes|aucun|aucune|les deux)$|^(?:tous|toutes) les (?:deux|trois)$/.test(cleReponse(q.answer))) return null
-    const dansLaPhrase = (m) => new RegExp(`(?<![\\p{L}\\d])${echapperRegExp(String(m))}(?![\\p{L}\\d])`, 'iu').test(q.text)
+    const dansLaPhrase = (m) => new RegExp(`(?:^|[^\\p{L}\\d])${echapperRegExp(String(m))}(?![\\p{L}\\d])`, 'iu').test(q.text)
     // Même nature : un mot seul n'a que des mots seuls pour distracteurs ; un groupe, des mots ou des groupes à peine plus longs.
     const memeForme = (m) => nbMots(q.answer) > 1 ? nbMots(m) <= nbMots(q.answer) + 1 : nbMots(m) === 1
     const proches = shuffle(pool.filter((m) => cleReponse(m) !== cleReponse(q.answer) && !notionsLiees(m, q.answer) && !dansLaPhrase(m) && memeForme(m)))

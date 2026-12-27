@@ -2,6 +2,7 @@
 // l'Edge Function Supabase « fiche-vision » qui appelle Claude côté serveur.
 // La clé d'API n'est jamais dans l'appli. Si la fonction n'est pas configurée,
 // l'appel échoue proprement et l'appli retombe sur l'OCR embarqué.
+import { unSignal } from './unSignal.js'
 import { reserverIA } from './data/ia.js'
 import { SUPA_URL, SUPA_ANON, SUPA_READY } from './supabase.js'
 import { getValidToken } from './auth.js'
@@ -53,7 +54,7 @@ export async function analyzeWithVision(files, { signal } = {}) {
       method: 'POST',
       headers: { apikey: SUPA_ANON, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ images }),
-      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(90000)]) : AbortSignal.timeout(90000),
+      signal: unSignal([signal], 90000),
     })
   } catch (err) { const e = new Error(err?.name === 'TimeoutError' ? 'timeout' : 'network'); e.code = e.message; throw e }
 

@@ -25,7 +25,15 @@ export default function Terme({ terme, definition }) {
     setPos({ gauche, largeur, haut: dessus ? b.top - hauteur - 8 : b.bottom + 8 })
   }
 
-  useLayoutEffect(() => { if (ouvert) placer() }, [ouvert])
+  useLayoutEffect(() => { if (ouvert) placer(); else setPos(null) }, [ouvert])
+  // La définition prend le focus dès qu'elle est placée : elle est lue par un lecteur d'écran et fermable au clavier.
+  const placee = ouvert && !!pos
+  useEffect(() => { if (placee) fenetre.current?.focus({ preventScroll: true }) }, [placee])
+  const auClavier = (e) => {
+    if (e.key !== 'Tab') return
+    e.stopPropagation()
+    if (e.shiftKey || document.activeElement !== fenetre.current) { e.preventDefault(); setOuvert(false); bouton.current?.focus() }
+  }
   useEffect(() => {
     if (!ouvert) return undefined
     // Échap : écouté sur window en phase de capture, donc avant le lecteur de cours (fenêtre modale)
@@ -51,10 +59,10 @@ export default function Terme({ terme, definition }) {
         aria-haspopup="true" onClick={(e) => { e.stopPropagation(); setOuvert((v) => !v) }}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); setOuvert((v) => !v) } }}>{terme}</span>
       {ouvert && createPortal(
-        <div ref={fenetre} id={id} role="dialog" aria-label={`Définition : ${terme}`} lang="fr" className="terme-def no-print" onClick={(e) => e.stopPropagation()}
+        <div ref={fenetre} id={id} role="dialog" tabIndex={-1} aria-label={`Définition : ${terme}`} aria-describedby={`${id}-texte`} lang="fr" className="terme-def no-print outline-none" onKeyDown={auClavier} onClick={(e) => e.stopPropagation()}
           style={pos ? { left: pos.gauche, top: pos.haut, width: pos.largeur } : { left: 12, top: 0, width: 280, visibility: 'hidden' }}>
           <p className="terme-def-titre">{terme}</p>
-          <p className="terme-def-texte">{definition}</p>
+          <p id={`${id}-texte`} className="terme-def-texte">{definition}</p>
           <button type="button" className="terme-def-fermer" onClick={() => { setOuvert(false); bouton.current?.focus() }}>Fermer</button>
         </div>, bouton.current?.closest('[role="dialog"]') || document.body)}
     </>

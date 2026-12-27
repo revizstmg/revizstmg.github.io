@@ -4,6 +4,7 @@
 // reprendre la même notion sous des formes différentes, ce qui aide à la retenir.
 // Les exercices fabriqués automatiquement passent par des filtres de qualité : pièges de même forme que la
 // bonne réponse, jamais déjà présents dans la phrase, définitions complètes et distinctes, pas de doublon.
+import { phrasesDe } from './phrases.js'
 import { ALL_CHAPTERS, themeChapters, flashcardsForSection, termesDuChapitre, masquerMot, melangerPropositions } from './index.js'
 import { cleTerme, termesPrincipaux } from './termes.js'
 import { instancierQuestion } from '../qcmgen.js'
@@ -102,7 +103,7 @@ export function phrasesDuChapitre(sec) {
     else if (b.t === 'list' && Array.isArray(b.c)) textes.push(...b.c.map(String))
   }
   const ABR = /\b(ex|cf|env|art|etc|notamment|resp|fig|vs|p|n°|M|Mme)\.(\s)/gi
-  return textes.flatMap((t) => t.replace(ABR, '$1§$2').split(/(?<=[.!?…])\s+/)).map((x) => x.replace(/§/g, '.').trim()).filter((x) => x.length >= 40 && /^[\p{Lu}\d«"“]/u.test(x) && /[.!?…»"”]$/.test(x) && !CONSIGNE.test(x) && !/[=≈→]/.test(x) && (x.match(/\(/g) || []).length === (x.match(/\)/g) || []).length)
+  return textes.flatMap((t) => phrasesDe(t.replace(ABR, '$1§$2'), '.!?…')).map((x) => x.replace(/§/g, '.').trim()).filter((x) => x.length >= 40 && /^[\p{Lu}\d«"“]/u.test(x) && /[.!?…»"”]$/.test(x) && !CONSIGNE.test(x) && !/[=≈→]/.test(x) && (x.match(/\(/g) || []).length === (x.match(/\)/g) || []).length)
 }
 
 // « À compléter » : une phrase du cours dont on retire un terme de vocabulaire (en gras dans le cours).

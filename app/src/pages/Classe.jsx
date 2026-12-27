@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { usePublicText, useT } from '../i18n.js'
-import { subjectsForTrack, subjectsForProf } from '../data/tracks.js'
+import { subjectsForProf } from '../data/tracks.js'
 import { matieresClasse, moyenneEleve, moyenneMatiere, matieresTravaillees, nbCommences, moyenne, aRelancer } from '../data/suiviClasse.js'
 import Qcm from '../games/Qcm.jsx'
 import { dayKey } from '../data/srs.js'
@@ -30,6 +30,7 @@ import { problemeMessage, noterMessage, oublierMessage } from '../formulaires.js
 import { uuid } from '../uuid.js'
 import { rangs, medaille } from '../data/rangs.js'
 import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
+import { cleanCopy } from '../presentation/style.js'
 import TexteLie from '../components/TexteLie.jsx'
 import { envoyerSignalement } from '../components/SignalerErreur.jsx'
 
@@ -37,8 +38,10 @@ const initialsOf = (name) => {
   const p = String(name || '').trim().split(/\s+/)
   return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·'
 }
+const useM = () => { const { state: { lang } } = useStore(); return classMessages[lang] || classMessages.fr }
+const tropDEnvois = (e) => e?.status === 400 && /patiente|trop d/i.test(e.message || '')
 // Message de la base quand il est écrit pour l'élève (« Trop d'envois… patiente un peu »), sinon un texte clair selon le cas.
-const messageErreur = (e, t) => (e?.status === 403 ? t('notInClassAnymore') : e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? t('msgTooFast') : t('actionFailed'))
+const messageErreur = (e, t) => (e?.status === 403 ? t('notInClassAnymore') : tropDEnvois(e) ? t('msgTooFast') : t('actionFailed'))
 const quandLe = (v, lang) => { const d = v && new Date(v); return d && Number.isFinite(+d) ? d.toLocaleString(lang || 'fr', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '' }
 const echeance = (d, lang) => `${d.toLocaleDateString(lang || 'fr')}, ${d.toLocaleTimeString(lang || 'fr', { hour: '2-digit', minute: '2-digit' })}`
 const GROUP_COLORS = ['#c0392b', '#2e86de', '#27ae60', '#8e44ad', '#e67e22', '#16a085', '#d81b60', '#f1c40f']
@@ -150,9 +153,12 @@ export default function Classe() {
     }
   }, [role, loadingClasses, teacherClasses, classCode, setClassCode])
 
+  // Nom affiché de la classe, tenu à jour pour les vérifications lancées plus tôt.
+  const nomClasse = useRef('')
+  nomClasse.current = identity?.label || studentClasses.find((c) => c.code === classCode)?.label || classCode
   const sortir = (raison) => {
+    const nom = nomClasse.current
     setStudentClasses((list) => list.filter((c) => c.code !== classCode)); setClassCode('')
-    const nom = identity?.label || studentClasses.find((c) => c.code === classCode)?.label || classCode
     setExclu({ raison, nom })
     upsertProfile({ class_code: null }).catch(() => {})
   }
@@ -179,7 +185,7 @@ export default function Classe() {
       const c = await createTeacherClass({ ownerId: accountId, ownerName: myName, label: chosenName.trim() ? cleanClassName(chosenName) : `${t('classWord')} ${n}`, subject: '' })
       if (!sameAccount()) return
       if (c?.code) { addTeacherClass({ code: c.code, label: c.label || `${t('classWord')} ${n}` }); setTab('overview') }
-    } catch(error) { if (sameAccount()) setClassError(error.message==='CLASS_NAME_INVALID'?m.invalidName:t('classActionFailed')) } finally { if (sameAccount()) setCreating(false) }
+    } catch(error) { if (sameAccount()) setClassError(error.message==='CLASS_NAME_INVALID'?m.invalidName:tropDEnvois(error)?m.classLimit:t('classActionFailed')) } finally { if (sameAccount()) setCreating(false) }
   }
 
   const supprimerClasse = async () => {
@@ -212,6 +218,12 @@ export default function Classe() {
 
   // Instantané du membre (pour classements, podium, heatmap, groupes).
   const subjectsKey = JSON.stringify(derived.bySubject)
+  const [essaiFiche, setEssaiFiche] = useState(0)
+  useEffect(() => {
+    const relancer = () => setEssaiFiche((n) => n + 1)
+    window.addEventListener('online', relancer)
+    return () => window.removeEventListener('online', relancer)
+  }, [])
   useEffect(() => {
     if (!classCode || leaving) return
     let alive = true
@@ -227,9 +239,10 @@ export default function Classe() {
         const list = await fetchStudentClasses(accountId)
         if (alive && list.length) setStudentClasses(list)
       }
+      if (alive && essaiFiche) setClassError('')
     }).catch(() => { if (alive) setClassError(t('classActionFailed')) })
     return () => { alive = false }
-  }, [classCode, accountId, leaving, myName, photo, role, state.xp, state.streak.count, derived.weeklyCourses, subjectsKey])
+  }, [classCode, accountId, leaving, myName, photo, role, state.xp, state.streak.count, derived.weeklyCourses, subjectsKey, essaiFiche])
 
   useEffect(() => {
     if (role === 'prof' || !accountId || classCode || joining) return
@@ -237,7 +250,8 @@ export default function Classe() {
     fetchStudentClasses(accountId).then((list) => {
       if (!alive) return
       setStudentClasses(list)
-      if (list.length) setClassCode(list[0].code)
+      // Le profil garde aussi ce code : sinon un rechargement ramène l'élève sans classe.
+      if (list.length) { setClassCode(list[0].code); upsertProfile({ class_code: list[0].code }).catch(() => {}) }
     }).catch(() => { if (alive) setClassError(t('classActionFailed')) })
     return () => { alive = false }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -256,8 +270,8 @@ export default function Classe() {
   const reloadMeta = () => {const code=classCode;setMetaError(false);return loadMeta()?.then(data=>{if(activeClass.current===code&&activeAccount.current===accountId)setMeta(data || {})}).catch(()=>{if(activeClass.current===code&&activeAccount.current===accountId)setMetaError(true)})}
 
   const refreshClass=()=>{
-    const code=classCode;reloadMeta();setOverviewVersion(n=>n+1)
-    fetchClassByCode(code).then(row=>{if(activeClass.current===code&&activeAccount.current===accountId){setIdentity(row);if(row?.label){setStudentClasses(list=>list.map(c=>c.code===code?{...c,label:row.label}:c));if(role==='prof')setTeacherClasses(teacherClasses.map(c=>c.code===code?{...c,label:row.label}:c))}}}).catch(()=>{if(activeClass.current===code&&activeAccount.current===accountId)setClassError(m.partial)})
+    const code=classCode;reloadMeta();setOverviewVersion(n=>n+1);setEssaiFiche(n=>n+1)
+    fetchClassByCode(code).then(row=>{if(activeClass.current===code&&activeAccount.current===accountId){if(!row&&role!=='prof'){sortir('notInClassAnymore');return}setIdentity(row);if(row?.label){setStudentClasses(list=>list.map(c=>c.code===code?{...c,label:row.label}:c));if(role==='prof')setTeacherClasses(teacherClasses.map(c=>c.code===code?{...c,label:row.label}:c))}}}).catch(()=>{if(activeClass.current===code&&activeAccount.current===accountId)setClassError(m.partial)})
   }
 
   // Sonde d'une session « Direct » en cours pour afficher une bannière.
@@ -346,7 +360,7 @@ export default function Classe() {
       {tab==='overview'&&<ClassOverview refreshKey={overviewVersion} lang={state.lang} classCode={classCode} accountId={accountId} role={role} m={m} t={t} onSelect={selectTab}/>}
       {tab === 'rank' && <RankTab classCode={classCode} track={state.track} t={t} />}
       {tab === 'goal' && <GoalTab classCode={classCode} meta={meta} state={state} derived={derived} setCustomTheme={setCustomTheme} t={t} />}
-      {tab === 'quiz' && <QuizTab key={classCode+':'+quizCreate} createInitially={quizCreate} classCode={classCode} role={role} name={myName} photo={photo} accountId={state.account?.id} jumpLive={jumpLive} t={t} />}
+      {tab === 'quiz' && <QuizTab key={classCode+':'+quizCreate} createInitially={quizCreate} classCode={classCode} role={role} name={myName} photo={photo} accountId={state.account?.id} jumpLive={jumpLive} liveId={live?.id} t={t} />}
       {tab === 'wall' && <WallTab classCode={classCode} role={role} name={myName} track={state.track} t={t} />}
       {tab === 'members' && <MembersTab classCode={classCode} track={state.track} t={t} />}
       {tab === 'prof' && role === 'prof' && <ProfTab sub={profSection} setSub={setProfSection} classCode={classCode} name={myName} track={state.track} meta={meta} reloadMeta={reloadMeta} t={t} onDeleteClass={supprimerClasse} label={blason || classCode} />}
@@ -442,7 +456,7 @@ function RankTab({ classCode, track, t }) {
     { id: 'league', label: t('segLeague') },
   ]
   const students = (members || []).filter((m) => m.role !== 'prof')
-  const trackSubjects = (track ? subjectsForTrack(track) : []).filter((s) => s && !s.comingSoon && s.chapters?.length)
+  const trackSubjects = matieresClasse(students, track)
 
   return (
     <div className="space-y-3">
@@ -656,7 +670,7 @@ function GoalTab({ classCode, meta, state, derived, setCustomTheme, t }) {
 }
 
 // ----- Onglet QCM (+ devoirs, propositions, duels, direct) ------------------
-function QuizTab({ classCode, role, name, photo, accountId, jumpLive, t, createInitially=false }) {
+function QuizTab({ classCode, role, name, photo, accountId, jumpLive, liveId, t, createInitially=false }) {
   const [seg, setSeg] = useState('quiz') // quiz | duel | direct
   useEffect(() => { if (jumpLive) setSeg('direct') }, [jumpLive])
   return (
@@ -670,7 +684,7 @@ function QuizTab({ classCode, role, name, photo, accountId, jumpLive, t, createI
       </div>
       {seg === 'quiz' && <QuizList createInitially={createInitially} classCode={classCode} role={role} name={name} accountId={accountId} t={t} />}
       {seg === 'duel' && <DuelList classCode={classCode} name={name} t={t} />}
-      {seg === 'direct' && <LiveSection classCode={classCode} role={role} name={name} photo={photo} t={t} />}
+      {seg === 'direct' && <LiveSection classCode={classCode} role={role} name={name} photo={photo} liveId={liveId} t={t} />}
     </div>
   )
 }
@@ -681,6 +695,8 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
   const [status, setStatus] = useState('loading')
   const [active, setActive] = useState(null)
   const [faits, setFaits] = useState({})
+  const [propose, setPropose] = useState(false)
+  const m = useM()
 
   const load = useCallback(async () => {
     setStatus('loading')
@@ -696,7 +712,7 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
 
   if (view === 'build' || view === 'propose' || view === 'edit') {
     return <QuizBuilder quiz={view === 'edit' ? active : null} classCode={classCode} authorName={name} accountId={accountId} propose={view === 'propose'} t={t}
-      onCancel={() => setView('list')} onSaved={() => setView('list')} />
+      onCancel={() => setView('list')} onSaved={() => { setPropose(view === 'propose'); setView('list') }} />
   }
   if (view === 'take' && active) return <QuizTake quiz={active} prof={role === 'prof'} dejaFait={faits[active.id]} name={name} t={t} onDone={() => setView('results')} onBack={() => setView('list')} />
   if (view === 'results' && active) return <QuizResults quiz={active} classCode={classCode} role={role} accountId={accountId} t={t} onBack={() => { setActive(null); setView('list') }} onReplay={() => setView('take')} />
@@ -709,7 +725,8 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
     <div className="space-y-3">
       {role === 'prof'
         ? <button onClick={() => setView('build')} className="btn-primary w-full gap-1.5"><span aria-hidden>＋</span> {t('createQuiz')}</button>
-        : <button onClick={() => setView('propose')} className="btn-ghost w-full gap-1.5"><span aria-hidden>＋</span> {t('proposeQuestion')}</button>}
+        : <button onClick={() => { setPropose(false); setView('propose') }} className="btn-ghost w-full gap-1.5"><span aria-hidden>＋</span> {t('proposeQuestion')}</button>}
+      {propose && <p role="status" className="class-notice">{m.proposalSent}</p>}
 
       {status === 'loading' && <Loading />}
       {status === 'error' && <ErrorBox t={t} onRetry={load} />}
@@ -731,6 +748,13 @@ function QuizList({ classCode, role, name, accountId, t, createInitially=false }
         </div>
       )}
 
+      {role !== 'prof' && proposals.some((q) => q.author_id === accountId) && (
+        <div className="card p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{m.myProposals}</p>
+          <ul className="mt-1 space-y-1 text-sm">{proposals.filter((q) => q.author_id === accountId).map((q) => <li key={q.id} dir="auto">⏳ {q.title || t('quizUntitled')}</li>)}</ul>
+        </div>
+      )}
+
       {status === 'ok' && visible.filter((q) => q.status !== 'proposed').length === 0 && (
         <Empty>{role === 'prof' ? t('noQuizProf') : t('noQuizStudent')}</Empty>
       )}
@@ -749,9 +773,9 @@ function ApercuQuiz({ quiz, t }) {
     <details className="mt-2 text-sm">
       <summary className="cursor-pointer font-semibold text-[var(--c-accent-texte)]">{t('previewQuiz')}</summary>
       <ol className="mt-2 list-decimal space-y-2 ps-5">
-        {(quiz.questions || []).map((q, i) => (
-          <li key={i}><span dir="auto">{q.q}</span>
-            <ul className="mt-0.5 space-y-0.5 text-slate-600 dark:text-slate-300">{(q.choices || []).map((c, k) => <li key={k} dir="auto" className={k === q.answer ? 'font-semibold text-emerald-700 dark:text-emerald-400' : ''}>{k === q.answer ? '✓ ' : '· '}{c}</li>)}</ul>
+        {(Array.isArray(quiz.questions) ? quiz.questions : []).filter(Boolean).map((q, i) => (
+          <li key={i}><span dir="auto">{String(q.q || '')}</span>
+            <ul className="mt-0.5 space-y-0.5 text-slate-600 dark:text-slate-300">{(Array.isArray(q.choices) ? q.choices.map(String) : []).map((c, k) => <li key={k} dir="auto" className={k === q.answer ? 'font-semibold text-emerald-700 dark:text-emerald-400' : ''}>{k === q.answer ? '✓ ' : '· '}{c}</li>)}</ul>
             {q.explain && <p className="text-xs text-slate-500 dark:text-slate-400" dir="auto">{q.explain}</p>}
           </li>
         ))}
@@ -910,6 +934,7 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
   const [showBulk, setShowBulk] = useState(false)
   const [bulk, setBulk] = useState('')
   const [bulkMsg, setBulkMsg] = useState('')
+  const m = useM()
   // Import rapide : un bloc par question (ligne vide entre blocs). 1re ligne =
   // question ; lignes suivantes = choix (préfixe * = bonne réponse) ;
   // ligne « = … » = explication (optionnelle).
@@ -951,6 +976,7 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
   const rmQ = (i) => setQuestions((qs) => (qs.length > 1 ? qs.filter((_, j) => j !== i) : qs))
   const valid = questions.filter(validQuestion)
   const canSave = title.trim().length > 0 && valid.length > 0
+  const envoi = useRef('') // même identifiant au réessai : pas de QCM en double
   const save = async () => {
     setErr('')
     if (!canSave) { setErr(t('quizNeedsOne')); return }
@@ -959,11 +985,11 @@ function QuizBuilder({ quiz = null, classCode, authorName, accountId, propose, t
     setBusy(true)
     try {
       if (quiz) await updateQuiz({ id: quiz.id, title: title.trim(), questions: valid })
-      else await createQuiz({ classCode, authorId: accountId, authorName, title: title.trim(), questions: valid,
+      else await createQuiz({ id: envoi.current ||= uuid(), classCode, authorId: accountId, authorName, title: title.trim(), questions: valid,
         status: propose ? 'proposed' : 'approved', proposedBy: propose ? authorName : '' })
       writeSessionDraft(cleBrouillon, null)
       onSaved()
-    } catch (e) { setErr(messageErreur(e, t)); setBusy(false) }
+    } catch (e) { setErr(tropDEnvois(e) ? m.tooMany : messageErreur(e, t)); setBusy(false) }
   }
   return (
     <div className="class-quiz-builder space-y-4">
@@ -1041,6 +1067,8 @@ function DuelList({ classCode, name, t }) {
   const lireDuel = () => { try { return JSON.parse(localStorage.getItem(cleDuel) || 'null') } catch { return null } }
   const garderDuel = (v) => { try { if (v) localStorage.setItem(cleDuel, JSON.stringify(v)); else localStorage.removeItem(cleDuel) } catch { /* stockage indisponible */ } }
   const [enAttente, setEnAttente] = useState(lireDuel)
+  const m = useM()
+  const abandonner = () => { garderDuel(null); setEnAttente(null); setTransmission(null); setCtx(null); setView('list') }
 
   const load = useCallback(async () => {
     setStatus('loading')
@@ -1079,9 +1107,9 @@ function DuelList({ classCode, name, t }) {
         if (ctx.duelId) await acceptDuel({ id: ctx.duelId, name, score: correct, total })
         else await createDuel({ requestId: ctx.requestId, classCode, quizId: ctx.quiz.id, quizTitle: ctx.quiz.title, name, score: correct, total })
       } catch (e) {
-        const perdu = e?.message === 'duel_pris' || [403, 404, 409].includes(e?.status)
+        const perdu = ['duel_pris', 'duel_retire'].includes(e?.message) || [403, 404, 409].includes(e?.status)
         if (perdu) { garderDuel(null); setEnAttente(null) } else setEnAttente(lireDuel())
-        setTransmission({ correct, total, status: e?.message === 'duel_pris' ? 'pris' : perdu ? 'refus' : 'error' }); return
+        setTransmission({ correct, total, status: e?.message === 'duel_pris' ? 'pris' : perdu ? 'refus' : tropDEnvois(e) ? 'limite' : 'error' }); return
       }
       finally { sending.current = false }
       garderDuel(null); setEnAttente(null); setTransmission(null); setCtx(null); setView('list')
@@ -1092,7 +1120,7 @@ function DuelList({ classCode, name, t }) {
         <h2 className="font-display text-xl font-semibold">⚔️ {ctx.quiz.title || t('quizUntitled')}</h2>
         {transmission ? <section className="card space-y-3 p-5" aria-live="polite">
           <p>{transmission.correct} / {transmission.total}</p>
-          {transmission.status === 'sending' ? <p>{t('duelSending')}</p> : transmission.status === 'pris' ? <p role="alert">{t('duelTaken')}</p> : transmission.status === 'refus' ? <p role="alert">{t('duelRefused')}</p> : <><p role="alert">{t('duelSendError')}</p><button className="btn-primary" onClick={() => onDone(transmission)}>{t('retry')}</button></>}
+          {transmission.status === 'sending' ? <p>{t('duelSending')}</p> : transmission.status === 'pris' ? <p role="alert">{t('duelTaken')}</p> : transmission.status === 'refus' ? <p role="alert">{t('duelRefused')}</p> : <><p role="alert">{transmission.status === 'limite' ? m.tooMany : t('duelSendError')}</p><div className="flex flex-wrap gap-2"><button className="btn-primary" onClick={() => onDone(transmission)}>{t('retry')}</button><button className="btn-ghost" onClick={abandonner}>{m.duelDrop}</button></div></>}
         </section> : <Qcm game={game} mode="training" color="var(--c-accent)" onDone={onDone} />}
       </div>
     )
@@ -1109,6 +1137,7 @@ function DuelList({ classCode, name, t }) {
         <div className="card flex flex-wrap items-center justify-between gap-2 p-3.5" role="status">
           <span className="min-w-0 text-sm"><strong>{enAttente.ctx.quiz.title}</strong> · {enAttente.correct}/{enAttente.total}<br />{t('duelPending')}</span>
           <button className="btn-primary !min-h-0 !py-2 text-sm" onClick={() => { setCtx(enAttente.ctx); setTransmission({ correct: enAttente.correct, total: enAttente.total, status: 'error' }); setView('play') }}>{t('duelSendRetry')}</button>
+          <button className="btn-ghost !min-h-0 !py-2 text-sm" onClick={abandonner}>{m.duelDrop}</button>
         </div>
       )}
       <button disabled={!!enAttente} onClick={() => setView('pickQuiz')} className="btn-primary w-full gap-1.5">⚔️ {t('startDuel')}</button>
@@ -1160,6 +1189,7 @@ function DuelList({ classCode, name, t }) {
 // ----- Onglet Mur -----------------------------------------------------------
 const REACTIONS = ['👏', '🔥', '💡', '🙋']
 function WallTab({ classCode, role, name, track, t }) {
+  const m = useM()
   const myId = deviceId()
   const [items, setItems] = useState(null)
   const [status, setStatus] = useState('loading')
@@ -1222,7 +1252,7 @@ function WallTab({ classCode, role, name, track, t }) {
   const react = async (id, e) => { setAlerteMsg(null); try { const r = await reactWall(id, e); const maj = (its) => its.map((it) => it.id === id ? { ...it, reactions: r } : it); setItems(maj); setAnciens(maj) } catch (err) { setAlerteMsg({ id, texte: messageErreur(err, t) }); load(true) } }
   const signaler = async (it) => {
     if (!confirm(t('reportPostConfirm'))) return
-    try { await envoyerSignalement({ page: `/classe?mur=${it.id}`, exercice: `Mur ${classCode}`, categorie: 'autre', message: `Message signalé : ${it.text}` }); alert(t('reportPostDone')) } catch (err) { setAlerteMsg({ id: it.id, texte: messageErreur(err, t) }) }
+    try { await envoyerSignalement({ page: `/classe?mur=${it.id}`, exercice: `Mur ${classCode}`, categorie: 'autre', message: `Message signalé : ${it.text}` }); alert(t('reportPostDone')) } catch (err) { setAlerteMsg({ id: it.id, texte: tropDEnvois(err) ? m.tooMany : messageErreur(err, t) }) }
   }
 
   const KINDS = role === 'prof'
@@ -1656,6 +1686,7 @@ function ProfGroups({ classCode, t }) {
   const [gemoji, setGemoji] = useState(GROUP_EMOJIS[0])
   const [gcolor, setGcolor] = useState(GROUP_COLORS[0])
   const [posting,setPosting]=useState(false),[actionError,setActionError]=useState('')
+  const envoi=useRef({cle:'',id:''})
   const load = useCallback(async () => {
     setStatus('loading')
     try { const [m, g] = await Promise.all([fetchMembers(classCode), fetchGroups(classCode)]); setMembers(m); setGroups(g); setStatus('ok') } catch { setStatus('error') }
@@ -1665,7 +1696,10 @@ function ProfGroups({ classCode, t }) {
   const create = async () => {
     if (!gname.trim()||posting) return
     setPosting(true);setActionError('')
-    try { await createGroup({ classCode, name: gname.trim(), color: gcolor, emoji: gemoji });setGname('');load() } catch { setActionError(t('classActionFailed')) }finally{setPosting(false)}
+    // Même groupe réessayé : même identifiant, donc pas de doublon.
+    const cle=JSON.stringify([classCode,gname.trim(),gcolor,gemoji])
+    if(envoi.current.cle!==cle)envoi.current={cle,id:uuid()}
+    try { await createGroup({ id: envoi.current.id, classCode, name: gname.trim(), color: gcolor, emoji: gemoji });envoi.current={cle:'',id:''};setGname('');load() } catch { setActionError(t('classActionFailed')) }finally{setPosting(false)}
   }
   return (
     <div className="space-y-3">
@@ -1851,7 +1885,9 @@ function SupprimerClasse({ label, onDelete, t }) {
   const [erreur, setErreur] = useState('')
   const vivant = useRef(true)
   useEffect(() => { vivant.current = true; return () => { vivant.current = false } }, [])
-  const pareil = saisie.trim().toLowerCase() === String(label).trim().toLowerCase()
+  // Comparé tel qu'il est affiché : le site remplace les tirets longs et « Gestion & Finance » à l'écran.
+  const comparable = (v) => cleanCopy(String(v || '')).replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase()
+  const pareil = comparable(saisie) === comparable(label)
   const supprimer = async (e) => {
     e.preventDefault()
     if (!pareil || busy) return

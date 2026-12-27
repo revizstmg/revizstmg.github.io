@@ -39,6 +39,8 @@ function SeancePage() {
       else setK(k + 1)
     }
     return (
+      <>
+      <h1 className="sr-only">Séance du jour</h1>
       <GameHost
         key={etape.id}
         game={jeu}
@@ -49,6 +51,7 @@ function SeancePage() {
         onResult={r=>setResultats(p=>({...p,[etape.id]:r}))}
         suite={{ label: tr(derniere ? 'Terminer la séance' : 'Étape suivante →'), onClick: suivante }}
       />
+      </>
     )
   }
 

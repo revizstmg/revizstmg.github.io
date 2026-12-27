@@ -36,7 +36,7 @@ export default function ReadyExams({ level }) {
           <h4 id={`ready-${subject.id}`} className="font-display" lang="fr" translate="no">{subject.title}</h4>
           <p className="bac-ready-description" lang="fr" translate="no">{subject.summary}</p>
           <p className="bac-facts"><span>{tr('{minutes} min', { minutes: subject.duration })}</span><span>{tr('{count} documents', { count: subject.documents })}</span><span>{tr('{count} questions', { count: subject.questions })}</span><span>{tr('20 points')}</span></p>
-          <div className="bac-ready-actions"><a className="bac-pdf-link" href={pdf(subject, 'sujet')} download>{tr('Télécharger le sujet')}<span aria-hidden="true">↗</span></a><a className="bac-ready-correction" href={pdf(subject, 'corrige')} download>{tr('Télécharger le corrigé')}</a></div>
+          <div className="bac-ready-actions"><a className="bac-pdf-link" href={pdf(subject, 'sujet')} download>{tr('Télécharger le sujet')}<span aria-hidden="true">↗</span></a><a className="bac-ready-correction inline-flex min-h-[44px] items-center" href={pdf(subject, 'corrige')} download>{tr('Télécharger le corrigé')}</a></div>
         </div>
       </article>)}
         </div>

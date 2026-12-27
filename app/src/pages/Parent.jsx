@@ -151,11 +151,11 @@ export default function Parent() {
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
             <input
               value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              onChange={(e) => setCode(normParentCode(e.target.value))}
               aria-label={t('parentCodePlaceholder')}
               onKeyDown={(e) => e.key === 'Enter' && doLink()}
               placeholder={t('parentCodePlaceholder')}
-              maxLength={12}
+              maxLength={40}
               className="flex-1 rounded-xl border border-slate-200 bg-white px-4 py-3 text-center font-mono text-lg font-bold uppercase tracking-widest shadow-inner focus:border-cyan-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800"
             />
             <button onClick={doLink} disabled={loading} className="btn-primary text-white disabled:opacity-50" style={{ backgroundColor: accent }}>

@@ -158,6 +158,11 @@ export function xpParJour(history) {
   return jours.map(([jour, total], i) => ({ jour, total, gagne: i ? Math.max(0, total - jours[i - 1][1]) : null })).reverse()
 }
 
+// La progression vient de l'appareil de l'élève : une valeur d'un type inattendu ne doit pas vider la fiche.
+const nombreSur = (v) => (Number.isFinite(Number(v)) && typeof v !== 'object' ? Number(v) : 0)
+const listeSure = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string').join(', ') : '') || '—'
+const objetSur = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {})
+
 function Detail({ id, onRetour, onOffre }) {
   const [etat, setEtat] = useState({ charge: false })
   useEffect(() => {
@@ -168,10 +173,10 @@ function Detail({ id, onRetour, onOffre }) {
   if (!etat.charge) return <p role="status" lang="fr" data-no-translate>Chargement…</p>
   if (!etat.ok || !etat.data) return <p role="alert" className="adm-erreur" lang="fr" data-no-translate>Compte introuvable ou erreur : {etat.erreur || 'aucune donnée'}.</p>
   const d = etat.data
-  const p = d.progression || {}
-  const temps = Object.entries(p.themeTime || {}).sort((a, b) => b[1] - a[1])
-  const jours = xpParJour(p.history)
-  const chapitres = Object.entries(p.chapters || {})
+  const p = objetSur(d.progression)
+  const temps = Object.entries(objetSur(p.themeTime)).map(([k, v]) => [k, nombreSur(v)]).sort((a, b) => b[1] - a[1])
+  const jours = xpParJour(Object.fromEntries(Object.entries(objetSur(p.history)).map(([k, v]) => [k, nombreSur(v)])))
+  const chapitres = Object.entries(objetSur(p.chapters))
   return (
     <div lang="fr" data-no-translate>
       <button type="button" className="lien-retour adm-retour" onClick={onRetour}>← Retour à la liste</button>
@@ -184,13 +189,13 @@ function Detail({ id, onRetour, onOffre }) {
           <Ligne nom="Inscrit le" valeur={dateFr(d.cree)} />
           <Ligne nom="Dernière synchronisation" valeur={dateFr(d.maj)} />
           <Ligne nom="Dernière connexion" valeur={dateFr(d.connexion)} />
-          <Ligne nom="XP et pièces" valeur={`${p.xp ?? 0} XP · ${p.coins ?? 0} pièces`} />
-          <Ligne nom="Série" valeur={`${p.streak?.count ?? 0} jour(s)`} />
-          <Ligne nom="Réponses" valeur={`${p.totalAnswers ?? 0} (${p.correctAnswers ?? 0} justes)`} />
-          <Ligne nom="Dernier chapitre" valeur={p.lastChapter?.chapterId || '—'} />
-          <Ligne nom="Langues étudiées" valeur={(p.studyLanguages || []).join(', ') || '—'} />
-          <Ligne nom="Badges" valeur={(p.badges || []).join(', ') || '—'} />
-          <Ligne nom="Favoris" valeur={(p.favorites || []).join(', ') || '—'} />
+          <Ligne nom="XP et pièces" valeur={`${nombreSur(p.xp)} XP · ${nombreSur(p.coins)} pièces`} />
+          <Ligne nom="Série" valeur={`${nombreSur(p.streak?.count)} jour(s)`} />
+          <Ligne nom="Réponses" valeur={`${nombreSur(p.totalAnswers)} (${nombreSur(p.correctAnswers)} justes)`} />
+          <Ligne nom="Dernier chapitre" valeur={String(p.lastChapter?.chapterId || '—')} />
+          <Ligne nom="Langues étudiées" valeur={listeSure(p.studyLanguages)} />
+          <Ligne nom="Badges" valeur={listeSure(p.badges)} />
+          <Ligne nom="Favoris" valeur={listeSure(p.favorites)} />
           {d.abonnement && <Ligne nom="Abonnement" valeur={`${d.abonnement.offre || '—'} / ${d.abonnement.periode || '—'} / ${d.abonnement.statut}${d.abonnement.mode_test ? ' (test)' : ''}`} />}
         </dl>
       </section>
@@ -205,9 +210,9 @@ function Detail({ id, onRetour, onOffre }) {
       </section>
       <section className="adm-bloc">
         <h3>Chapitres et exercices</h3>
-        {chapitres.length ? <table><tbody>{chapitres.map(([k, v]) => <tr key={k}><td>{k}</td><td>{Object.keys(v?.games || {}).length} exercice(s)</td><td><b>{Math.max(0, v?.quiz || 0, ...Object.values(v?.games || {}).map((n) => Number(n) || 0))} % au mieux</b></td></tr>)}</tbody></table> : <p>Aucun exercice enregistré.</p>}
+        {chapitres.length ? <table><tbody>{chapitres.map(([k, v]) => <tr key={k}><td>{k}</td><td>{Object.keys(objetSur(v?.games)).length} exercice(s)</td><td><b>{Math.max(0, nombreSur(v?.quiz), ...Object.values(objetSur(v?.games)).map(nombreSur))} % au mieux</b></td></tr>)}</tbody></table> : <p>Aucun exercice enregistré.</p>}
       </section>
-      {d.ia?.length > 0 && <section className="adm-bloc"><h3>Usage de l’IA</h3><table><tbody>{d.ia.map((i, k) => <tr key={k}><td>{i.fonction}</td><td>{i.periode}</td><td><b>{i.n}</b></td></tr>)}</tbody></table></section>}
+      {Array.isArray(d.ia) && d.ia.length > 0 && <section className="adm-bloc"><h3>Usage de l’IA</h3><table><tbody>{d.ia.map((i, k) => <tr key={k}><td>{i.fonction}</td><td>{i.periode}</td><td><b>{i.n}</b></td></tr>)}</tbody></table></section>}
     </div>
   )
 }
@@ -373,7 +378,7 @@ export default function Admin() {
       <header className="adm-entete">
         <p className="adm-doux" style={{ fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase' }}>Administration</p>
         <h1>Tableau de bord</h1>
-        <p className="adm-doux">E-mails masqués. Seul le changement d’offre modifie des données.</p>
+        <p className="adm-doux">E-mails masqués. Seuls le changement d’offre et « Marquer traité » modifient des données.</p>
       </header>
       {acces === 'verif' && <p role="status">Vérification de ton accès…</p>}
       {acces === 'erreur' && <p role="alert" className="adm-erreur">Impossible de charger les données (réseau ou base). Réessaie dans un instant.</p>}

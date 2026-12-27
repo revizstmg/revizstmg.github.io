@@ -1,3 +1,4 @@
+import { phrasesDe } from './phrases.js'
 // Génération d'une FICHE DE RÉVISION à partir d'un texte de cours (issu d'une
 // photo via OCR, ou saisi/collé). Tout est traité SUR L'APPAREIL : on repère les
 // définitions, les repères chiffrés, les idées clés et les mots-clés, puis on
@@ -44,9 +45,7 @@ function isProse(s) {
 
 // Découpe en phrases exploitables, propres (assez longues, pas du charabia).
 function sentences(text) {
-  return flatten(text)
-    .replace(/\n+/g, ' ')
-    .split(/(?<=[.!?…])\s+(?=[A-ZÀ-ÖÉÈÊ0-9])/)
+  return phrasesDe(flatten(text).replace(/\n+/g, ' '), '.!?…', '(?=[A-ZÀ-ÖÉÈÊ0-9])')
     .map((s) => s.trim())
     .filter((s) => s.length >= 25 && s.length <= 320 && isProse(s))
 }
@@ -124,7 +123,7 @@ function findQuestions(text) {
   const add = (raw) => {
     let q = cleanQuestion(raw)
     // Ne garde que la dernière phrase de l'unité : la question elle-même.
-    const bits = q.split(/(?<=[.!])\s+/)
+    const bits = phrasesDe(q, '.!')
     q = cleanQuestion(bits[bits.length - 1])
     if (q.length < 12 || q.length > 240 || !isProse(q)) return
     if (!/\?$/.test(q)) q = q.replace(/\s*[.]+$/, '')
@@ -134,7 +133,7 @@ function findQuestions(text) {
     out.push(q.charAt(0).toUpperCase() + q.slice(1))
   }
   // 1) Interrogations directes (se terminent par « ? »).
-  for (const u of ft.split(/\n+/)) for (const s of u.split(/(?<=\?)\s+/)) if (/\?\s*$/.test(s)) add(s)
+  for (const u of ft.split(/\n+/)) for (const s of phrasesDe(u, '?')) if (/\?\s*$/.test(s)) add(s)
   // 2) Consignes à l'impératif : on repart du verbe jusqu'à la fin de la phrase.
   const reImp = new RegExp('\\b(' + CONSIGNES + ')\\b[^?.!\\n]{6,220}[?.!]?', 'gi')
   let m

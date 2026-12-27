@@ -24,7 +24,8 @@ for (const f of readdirSync(SRC)) {
 // 2) Liste des fichiers compilés (noms dépendant du contenu) et version.
 // Les polices existent en woff2 et en woff : tous les navigateurs actuels lisent le
 // woff2, on ne met donc pas les woff en cache (ils restent servis si besoin).
-const assets = readdirSync(join(OUT, 'assets')).filter((f) => !f.endsWith('.woff')).sort().map((f) => `./assets/${f}`)
+// Les guides PDF (4 Mo) ne sont pas téléchargés d'avance : chacun est gardé à sa première ouverture.
+const assets = readdirSync(join(OUT, 'assets')).filter((f) => !/\.(?:woff|pdf)$/.test(f)).sort().map((f) => `./assets/${f}`)
 const version = createHash('sha256').update(assets.join('\n')).update(readFileSync(join(OUT, 'index.html'))).update(readFileSync(join(OUT, 'sw.js'))).update(existsSync(join(OUT,'cours','cours.css'))?readFileSync(join(OUT,'cours','cours.css')):'').digest('hex').slice(0, 10)
 const swPath = join(OUT, 'sw.js')
 let sw = readFileSync(swPath, 'utf8')

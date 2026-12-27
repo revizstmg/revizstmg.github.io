@@ -11,7 +11,7 @@ import { Rich, Ring } from '../components/ui.jsx'
 import AudioRecorder from '../components/AudioRecorder.jsx'
 import {
   CHAMP, ETIQUETTE, LIEN, Pli, Detail, Onglets, OngletSources, OngletAnalyse, OngletArguments,
-  noteGlobale, virgule, analyseTexte, argumentsTexte, sourcesTexte, aDuContenu, telecharger,
+  noteGlobale, virgule, analyseTexte, argumentsTexte, sourcesTexte, aDuContenu, rempli, telecharger,
 } from '../components/DossierProjet.jsx'
 
 // Grand Oral (Terminale STMG) : le même accompagnement que l'étude de gestion,
@@ -87,7 +87,7 @@ function GrandOralPage() {
         <p className="mx-auto mt-2 max-w-lg text-sm text-slate-500 dark:text-slate-400"><TextePublic text={CONTENU.intro} /></p>
       </header>
 
-      <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="grid gap-2 text-center" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(6.4rem, 1fr))' }}>
         {CONTENU.enBref.map((x) => (
           <div key={x.l} className="rounded-xl p-2.5" style={{ backgroundColor: 'color-mix(in srgb, var(--c-accent) 10%, transparent)' }}>
             <p className="font-display text-xl font-bold" style={LIEN}><TextePublic text={x.v} /></p>
@@ -114,7 +114,7 @@ function GrandOralPage() {
           )} />
       )}
 
-      {aDuContenu(go) && (
+      {(aDuContenu(go) || [go.q1, go.q2, go.notes, go.organisation].some(rempli)) && (
         <button onClick={() => telecharger('grand-oral.txt', preparationTexte(go))} className="btn-gold w-full !py-3">⬇️ {t('goDownload')}</button>
       )}
       </LevelToolNotice>

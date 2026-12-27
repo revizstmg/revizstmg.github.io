@@ -33,7 +33,7 @@ export default function ClassCodeForm({ onJoin, t, id }) {
       <label htmlFor={id} className="mt-4 block text-xs font-semibold uppercase tracking-wide text-slate-400">{t('classCodeField')}</label>
       <input id={id} value={code} onChange={(e) => { setCode(e.target.value); setError('') }}
         disabled={busy} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined}
-        placeholder="ex : stmg-abc23" maxLength={200} autoFocus
+        placeholder="ex : stmg-abc23" maxLength={2000} autoFocus
         className="mt-1 w-full rounded-xl border border-[color-mix(in_srgb,var(--c-accent)_30%,transparent)] bg-transparent px-3 py-2.5 text-base outline-none focus:border-[var(--c-accent)]" />
       <button type="submit" disabled={busy || lireCodeClasse(code).length < 2} className="btn-primary mt-4 w-full">{busy ? t('pleaseWait') : t('joinBtn')}</button>
       {error && <p id={`${id}-error`} role="alert" className="mt-3 text-sm font-semibold text-rose-700 dark:text-rose-400">{error}</p>}

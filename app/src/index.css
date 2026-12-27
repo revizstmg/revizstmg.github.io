@@ -27,9 +27,14 @@
     --c-card: #1c292c;
     --c-accent-texte: color-mix(in srgb, var(--c-accent) 70%, #fff);
   }
+  /* Navigateurs sans color-mix (avant iOS 16.2) : couleurs proches, sinon les boutons perdent leur fond. */
+  @supports not (color: color-mix(in srgb, red, blue)) {
+    :root { --c-accent-fort: #7d6428; --c-accent-texte: #6f5922; }
+    html.dark { --c-accent-texte: #d9bf85; }
+  }
   html {
     -webkit-text-size-adjust: 100%;
-    font-size: var(--scale, 16px); /* taille du texte personnalisable */
+    font-size: var(--scale, 1rem); /* taille du texte personnalisable */
   }
   body {
     @apply antialiased;
@@ -76,7 +81,7 @@
   html.a11y-contrast .card { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c-ink) 30%, transparent); }
 
   /* Grand texte. */
-  html.a11y-big { font-size: 20px; }
+  html.a11y-big { font-size: 1.25rem; }
 }
 
 @layer components {
@@ -351,7 +356,7 @@ button, a { transition: transform 0.15s cubic-bezier(0.22, 0.68, 0.24, 1); }
   .print-footer {
     display: block !important;
     margin-top: 16px;
-    font-size: 10px;
+    font-size: 0.625rem;
     color: #666;
     text-align: center;
   }
@@ -368,10 +373,10 @@ button, a { transition: transform 0.15s cubic-bezier(0.22, 0.68, 0.24, 1); }
     padding-bottom: 8px;
     border-bottom: 2px solid #c8a24e;
     color: #333;
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .print-header .print-title {
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 700;
     color: #111;
   }
@@ -859,35 +864,35 @@ html.dark .texte-matiere { color: color-mix(in srgb, var(--mc) 55%, #fff); }
 --------------------------------------------------------------------------- */
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .fiche-visuelle { break-after: page; page-break-after: always; font-size: 12px; color: #111; }
+  .fiche-visuelle { break-after: page; page-break-after: always; font-size: 0.75rem; color: #111; }
   .fiche-visuelle ~ .print-header { display: none !important; }
   .fiche-bandeau { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; color: #fff; }
-  .fiche-bandeau-icone { font-size: 44px; line-height: 1; }
-  .fiche-bandeau-sur { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .95; }
-  .fiche-bandeau-titre { font-size: 22px; font-weight: 800; line-height: 1.15; margin: 2px 0; }
-  .fiche-bandeau-sous { font-size: 11px; opacity: .95; }
+  .fiche-bandeau-icone { font-size: 2.75rem; line-height: 1; }
+  .fiche-bandeau-sur { font-size: 0.6875rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .95; }
+  .fiche-bandeau-titre { font-size: 1.375rem; font-weight: 800; line-height: 1.15; margin: 2px 0; }
+  .fiche-bandeau-sous { font-size: 0.6875rem; opacity: .95; }
   .fiche-flemme { margin: 8px 0 4px; padding: 6px 10px; background: #fff7cc; border: 2px dashed #d97706; border-radius: 6px; font-weight: 700; }
   .fiche-zone { margin-top: 10px; break-inside: avoid; page-break-inside: avoid; }
-  .fiche-zone h2 { font-size: 15px; font-weight: 800; margin: 0 0 6px; }
+  .fiche-zone h2 { font-size: 0.9375rem; font-weight: 800; margin: 0 0 6px; }
   .fiche-idees { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
   .fiche-idees li { display: flex; gap: 8px; align-items: center; padding: 5px 9px; border-left: 5px solid; border-radius: 6px; }
-  .fiche-idees li span { font-size: 18px; }
-  .fiche-idees li p { margin: 0; font-size: 12.5px; font-weight: 600; }
+  .fiche-idees li span { font-size: 1.125rem; }
+  .fiche-idees li p { margin: 0; font-size: 0.7812rem; font-weight: 600; }
   .fiche-carte { max-height: 90mm; }
-  .fiche-formules p { margin: 0 0 4px; padding: 7px 10px; background: #fef08a; border: 2px solid #ca8a04; border-radius: 6px; font-weight: 700; font-size: 13px; }
+  .fiche-formules p { margin: 0 0 4px; padding: 7px 10px; background: #fef08a; border: 2px solid #ca8a04; border-radius: 6px; font-weight: 700; font-size: 0.8125rem; }
   .fiche-mots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .fiche-mots li { border: 2px solid; border-radius: 6px; padding: 5px 7px; break-inside: avoid; }
-  .fiche-mots strong { display: inline-block; padding: 1px 6px; border-radius: 4px; margin-bottom: 3px; font-size: 12px; }
-  .fiche-mots span { display: block; font-size: 11px; line-height: 1.35; }
+  .fiche-mots strong { display: inline-block; padding: 1px 6px; border-radius: 4px; margin-bottom: 3px; font-size: 0.75rem; }
+  .fiche-mots span { display: block; font-size: 0.6875rem; line-height: 1.35; }
   .fiche-cartes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .fiche-carte-info { border-radius: 6px; padding: 6px 8px; border: 2px solid; break-inside: avoid; }
-  .fiche-carte-info b { display: block; font-size: 12px; margin-bottom: 2px; }
-  .fiche-carte-info p { margin: 0; font-size: 11px; line-height: 1.35; }
+  .fiche-carte-info b { display: block; font-size: 0.75rem; margin-bottom: 2px; }
+  .fiche-carte-info p { margin: 0; font-size: 0.6875rem; line-height: 1.35; }
   .fiche-piege { background: #fee2e2; border-color: #dc2626; }
   .fiche-astuce { background: #dcfce7; border-color: #059669; }
   .fiche-exemple { background: #dbeafe; border-color: #2563eb; }
   .fiche-test { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 12px; }
-  .fiche-test li { font-size: 12px; font-weight: 600; }
+  .fiche-test li { font-size: 0.75rem; font-weight: 600; }
 
   /* Encadrés du cours complet : couleurs franches à l'impression */
   .course-callout { border-width: 2px !important; border-left-width: 6px !important; }
@@ -895,7 +900,7 @@ html.dark .texte-matiere { color: color-mix(in srgb, var(--mc) 55%, #fff); }
   .course-tip { background: #dcfce7 !important; border-color: #059669 !important; }
   .course-warning { background: #fef3c7 !important; border-color: #d97706 !important; }
   .formula { background: #fef08a !important; border: 2px solid #ca8a04 !important; font-weight: 700; }
-  .course-callout p:first-child { font-size: 12px !important; }
+  .course-callout p:first-child { font-size: 0.75rem !important; }
 }
 
 /* Autres impressions : bilan Avenir et plans de sport au bac, en aplats colorés. */
@@ -916,4 +921,4 @@ html.dark .texte-matiere { color: color-mix(in srgb, var(--mc) 55%, #fff); }
 /* Plancher de lisibilité : aucun texte courant sous 12 px, quelle que soit la taille de texte choisie. */
 .text-xs, .kicker, .page-hero .kicker, .chip, .chapter-kicker, .course-callout > p:first-child,
 .chapter-exercise-card small, .chapter-exercise-card > .chip, .revision-eyebrow, .revision-stats dt,
-.study-library small, .course-studio small, .welcome-label { font-size: max(12px, 0.75rem); }
+.study-library small, .course-studio small, .welcome-label { font-size: max(0.75rem, 0.75rem); }

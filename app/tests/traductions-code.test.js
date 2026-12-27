@@ -18,10 +18,9 @@ const marches = (d) => readdirSync(d).flatMap((n) => {
 function clesDuCode() {
   const cles = new Map()
   for (const f of marches(SRC)) {
-    const code = transformSync(readFileSync(f, 'utf8'), { filename: f, plugins: [plugin], parserOpts: { plugins: ['jsx'] }, configFile: false, babelrc: false }).code
+    const code = transformSync(readFileSync(f, 'utf8'), { filename: f, plugins: [plugin], parserOpts: { plugins: ['jsx'] }, configFile: false, babelrc: false, generatorOpts: { jsescOption: { minimal: true } } }).code
     for (const m of code.matchAll(/\btext(?:=\{?|"?:\s*)("(?:[^"\\]|\\.)*")/g)) {
-      let k
-      try { k = normalise(JSON.parse(m[1])) } catch { continue }
+      const k = normalise(JSON.parse(m[1])) // une phrase illisible ici fait échouer le test au lieu d'être sautée
       if (k) cles.set(k, f.slice(SRC.length))
     }
   }

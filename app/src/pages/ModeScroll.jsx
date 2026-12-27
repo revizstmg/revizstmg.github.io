@@ -367,6 +367,7 @@ export function FluxScroll() {
   const fermer = () => navigate(`/scroll/${sid}/${tid}`)
   return createPortal(
     <div className="scroll-flux" role="region" aria-label="Mode Scroll" lang="fr" data-no-translate>
+      <h1 className="sr-only">Mode Scroll</h1>
       <div className="scroll-haut">
         <button type="button" onClick={fermer} aria-label="Fermer le mode scroll" className="grid h-12 w-12 place-items-center rounded-full text-xl">✕</button>
         <div className="scroll-barre" role="progressbar" aria-valuemin={0} aria-valuemax={cartes.length} aria-valuenow={Math.min(index + 1, cartes.length)} aria-label="Avancement"><span style={{ width: `${(Math.min(index + 1, cartes.length) / Math.max(1, cartes.length)) * 100}%` }} /></div>

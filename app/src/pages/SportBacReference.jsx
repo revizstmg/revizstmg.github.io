@@ -168,7 +168,9 @@ function Estimation() {
   const resultat = useMemo(() => {
     try { return estimerNote({ degresAfl1: d1, degreAfl2: d2, degreAfl3: d3, repartition: rep.split('-').map(Number) }) } catch { return null }
   }, [d1, d2, d3, rep])
-  const moyenne = moyenneEpreuves([notes.a, notes.b, notes.c].map((n) => Number(String(n).replace(',', '.'))).filter((n, i) => [notes.a, notes.b, notes.c][i] !== '' && n >= 0 && n <= 20))
+  const saisies = [notes.a, notes.b, notes.c].map((n) => String(n).trim().replace(',', '.')).filter(Boolean)
+  const justes = saisies.filter((n) => /^\d+(\.\d+)?$/.test(n) && Number(n) <= 20).map(Number)
+  const moyenne = moyenneEpreuves(justes)
   const selectDegre = (valeur, set, label) => (
     <label className="text-sm">{label}
       <select className="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 dark:border-slate-600 dark:bg-slate-800" value={valeur} onChange={(e) => set(Number(e.target.value))}>
@@ -210,6 +212,7 @@ function Estimation() {
             </label>
           ))}
         </div>
+        {justes.length < saisies.length && <p role="alert" className="text-sm text-rose-700 dark:text-rose-400">Écris une note entre 0 et 20.</p>}
         {moyenne != null && <p role="status" aria-live="polite" className="text-sm">Moyenne EPS ≈ <strong>{moyenne}/20</strong>.</p>}
       </fieldset>
     </section>
