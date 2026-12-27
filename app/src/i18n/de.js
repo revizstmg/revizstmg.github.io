@@ -8,6 +8,7 @@ export default {
   "studyLanguagesTitle": "Deine Lernsprachen",
   "studyLanguagesHelp": "Wähle eine oder mehrere Sprachen. Du kannst die Auswahl in den Einstellungen ändern. Ohne Auswahl bleiben alle verfügbaren Materialien sichtbar.",
   "studyLanguagesHelpSettings": "Wähle eine oder mehrere Sprachen. Ohne Auswahl bleiben alle verfügbaren Materialien sichtbar.",
+  "autresLangues": "Weitere Sprachen",
   "studyArabic": "Arabisch",
   "studyEnglish": "Englisch",
   "studyItalian": "Italienisch",

@@ -1791,7 +1791,10 @@
       "answer": "Indefinido (daté)",
       "explanation": "Ayer situe une action achevée dans le passé ; comí présente cet événement au passé simple.",
       "context": "",
-      "id": "es-ex-022"
+      "id": "es-ex-022",
+      "alternatives": [
+        "Indefinido"
+      ]
     },
     {
       "lessonId": "langues-lng-es-gram-1",
@@ -1803,7 +1806,10 @@
       "answer": "Imperfecto (décor/habitude)",
       "explanation": "Cuando era niño introduit la période de l’enfance ; jugaba décrit une habitude de cette période, donc l’imparfait.",
       "context": "",
-      "id": "es-ex-023"
+      "id": "es-ex-023",
+      "alternatives": [
+        "Imperfecto"
+      ]
     },
     {
       "lessonId": "langues-lng-es-gram-1",
@@ -1815,7 +1821,10 @@
       "answer": "Indefinido (daté)",
       "explanation": "Habló présente l’appel comme un événement situé à une heure donnée, ici a las 8 : passé simple.",
       "context": "",
-      "id": "es-ex-024"
+      "id": "es-ex-024",
+      "alternatives": [
+        "Indefinido"
+      ]
     },
     {
       "lessonId": "langues-lng-es-gram-1",
@@ -1827,7 +1836,10 @@
       "answer": "Imperfecto (décor/habitude)",
       "explanation": "Todos los días signale une répétition habituelle ; iba décrit cette habitude à l’imparfait.",
       "context": "",
-      "id": "es-ex-025"
+      "id": "es-ex-025",
+      "alternatives": [
+        "Imperfecto"
+      ]
     },
     {
       "lessonId": "langues-lng-es-gram-1",
@@ -1839,7 +1851,10 @@
       "answer": "Indefinido (daté)",
       "explanation": "Llegó puis saludó présentent deux événements successifs et achevés : on emploie le passé simple.",
       "context": "",
-      "id": "es-ex-026"
+      "id": "es-ex-026",
+      "alternatives": [
+        "Indefinido"
+      ]
     },
     {
       "lessonId": "langues-lng-es-gram-1",
@@ -1851,7 +1866,10 @@
       "answer": "Imperfecto (décor/habitude)",
       "explanation": "Hacía et cantaban installent le décor d’un récit, sans présenter ici des actions achevées : imparfait.",
       "context": "",
-      "id": "es-ex-027"
+      "id": "es-ex-027",
+      "alternatives": [
+        "Imperfecto"
+      ]
     },
     {
       "lessonId": "langues-lng-es-gram-2",
@@ -3157,7 +3175,11 @@
       "explanation": "Porque introduit une explication ; por qué sert à poser une question.",
       "choices": [],
       "context": "",
-      "id": "es-ex-114"
+      "id": "es-ex-114",
+      "alternatives": [
+        "Recomiendo esta solución ya que es más barata.",
+        "Recomiendo esta solución puesto que es más barata."
+      ]
     },
     {
       "lessonId": "p1-langues-p1-lng-es-1",
@@ -3205,7 +3227,11 @@
       "explanation": "On ne mélange pas haber et une forme conjuguée au passé simple. La consigne demande un passé simple situé par ayer.",
       "choices": [],
       "context": "",
-      "id": "es-ex-118"
+      "id": "es-ex-118",
+      "alternatives": [
+        "Yo trabajé ayer.",
+        "Ayer trabajé."
+      ]
     },
     {
       "lessonId": "langues-lng-es-voc-7",

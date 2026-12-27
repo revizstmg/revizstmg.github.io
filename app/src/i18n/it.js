@@ -10,6 +10,7 @@ export default {
   studyLanguagesTitle: "Le lingue che studi",
   studyLanguagesHelp: "Scegli una o più lingue. Puoi modificarle nelle impostazioni. Senza selezione, vengono mostrati tutti i corsi disponibili.",
   studyLanguagesHelpSettings: "Scegli una o più lingue. Senza selezione, vengono mostrati tutti i corsi disponibili.",
+  autresLangues: "Altre lingue",
   studyArabic: "Arabo",
   studyEnglish: "Inglese",
   studyItalian: "Italiano",

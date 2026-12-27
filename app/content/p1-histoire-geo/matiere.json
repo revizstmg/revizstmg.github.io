@@ -1770,6 +1770,417 @@
           ]
         }
       ]
+    },
+    {
+      "id": "p1-hg-g4",
+      "name": "Géographie — La Chine : des recompositions spatiales multiples",
+      "short": "La Chine",
+      "keywords": "chine recompositions spatiales urbanisation littoralisation mégalopole shanghai pékin hukou espaces ruraux inégalités nouvelles routes de la soie",
+      "intro": "En quarante ans, la **Chine** est passée d’un pays surtout rural à une puissance urbaine et industrielle. Cette croissance a **redessiné tout son territoire**, avec de forts contrastes.",
+      "cours": [
+        {
+          "h": "🐉 Un développement rapide mais inégal",
+          "blocks": [
+            {
+              "t": "accroche",
+              "emoji": "🚄",
+              "h": "Chiffre qui étonne",
+              "c": "En 1978, moins d’un Chinois sur cinq vivait en ville. Aujourd’hui, c’est environ deux sur trois."
+            },
+            {
+              "t": "p",
+              "c": "À partir de **1978**, le dirigeant **Deng Xiaoping** lance des **réformes** : la Chine s’ouvre aux échanges et aux investissements étrangers. Elle crée des **zones économiques spéciales** (ZES), comme **Shenzhen**, où les entreprises étrangères profitent d’avantages fiscaux."
+            },
+            {
+              "t": "p",
+              "c": "Le pays devient l’« **atelier du monde** », puis la **deuxième économie mondiale**. Des centaines de millions de personnes sont sorties de la pauvreté."
+            },
+            {
+              "t": "p",
+              "c": "Mais ce développement est **inégal** :"
+            },
+            {
+              "t": "list",
+              "c": [
+                "entre le **littoral**, riche et ouvert sur le monde, et l’**intérieur** ;",
+                "entre les **villes** et les **campagnes** ;",
+                "dans les villes, entre habitants aisés et travailleurs migrants."
+              ]
+            },
+            {
+              "t": "tip",
+              "h": "À retenir",
+              "c": "1978 : réformes et ouverture. Résultat : forte croissance, forts contrastes."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Zone économique spéciale",
+                  "Espace qui attire les entreprises étrangères grâce à des avantages fiscaux ; Shenzhen en est un exemple"
+                ],
+                [
+                  "Atelier du monde",
+                  "Surnom de la Chine, qui fabrique une grande partie des biens vendus dans le monde"
+                ],
+                [
+                  "Recomposition spatiale",
+                  "Transformation de l’organisation d’un territoire"
+                ]
+              ]
+            },
+            {
+              "t": "defi",
+              "kind": "vf",
+              "q": "Depuis 1978, toutes les régions chinoises se sont développées au même rythme.",
+              "a": "Faux",
+              "explain": "Le littoral s’est développé bien plus vite que l’intérieur du pays."
+            }
+          ]
+        },
+        {
+          "h": "🌊 La littoralisation : la façade maritime, moteur du pays",
+          "blocks": [
+            {
+              "t": "accroche",
+              "emoji": "🚢",
+              "h": "Question qui pique",
+              "c": "Où se trouve le premier port à conteneurs du monde ? À Shanghai, sur la côte chinoise. Ce n’est pas un hasard."
+            },
+            {
+              "t": "p",
+              "c": "La **littoralisation** est la concentration des habitants et des activités sur les **côtes**. En Chine, elle est très marquée : usines, ports et sièges d’entreprises se sont installés à l’est, face aux routes maritimes mondiales."
+            },
+            {
+              "t": "p",
+              "c": "Trois grands ensembles urbains dominent :"
+            },
+            {
+              "t": "list",
+              "c": [
+                "au nord, **Pékin – Tianjin**, autour de la capitale politique ;",
+                "au centre, le **delta du Yangzi**, autour de **Shanghai**, capitale économique et premier port à conteneurs du monde ;",
+                "au sud, le **delta de la rivière des Perles**, avec **Canton, Shenzhen et Hong Kong**."
+              ]
+            },
+            {
+              "t": "p",
+              "c": "Pour **rééquilibrer** le territoire, l’État développe l’intérieur : autoroutes, lignes à grande vitesse, usines à **Chongqing** ou **Chengdu**. Les **nouvelles routes de la soie**, lancées en 2013, relient aussi l’ouest du pays à l’Asie centrale et à l’Europe."
+            },
+            {
+              "t": "tip",
+              "h": "À retenir",
+              "c": "Littoral : trois grands pôles, Pékin, Shanghai, delta de la rivière des Perles. Intérieur : un rattrapage voulu par l’État."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Littoralisation",
+                  "Concentration des habitants et des activités sur les côtes"
+                ],
+                [
+                  "Façade maritime",
+                  "Littoral où des ports proches concentrent les échanges avec le monde"
+                ],
+                [
+                  "Nouvelles routes de la soie",
+                  "Projet chinois de routes, de voies ferrées et de ports lancé en 2013 pour relier la Chine au reste du monde"
+                ]
+              ]
+            },
+            {
+              "t": "defi",
+              "kind": "qcm",
+              "q": "Quelle ville est la capitale économique de la Chine ?\nA) Pékin\nB) Shanghai\nC) Chengdu",
+              "a": "B) Shanghai",
+              "explain": "Pékin est la capitale politique ; Chengdu est une grande ville de l’intérieur."
+            }
+          ]
+        },
+        {
+          "h": "🏙️ Une urbanisation massive : mégapoles et travailleurs migrants",
+          "blocks": [
+            {
+              "t": "accroche",
+              "emoji": "🏗️",
+              "h": "Mini-histoire",
+              "c": "Wei quitte son village pour un chantier à Shenzhen. Il y vit depuis dix ans, mais ses enfants ont du mal à y être scolarisés. Pourquoi ?"
+            },
+            {
+              "t": "p",
+              "c": "L’**urbanisation** chinoise est la plus massive de l’histoire. Des dizaines de villes dépassent le million d’habitants. Autour de Shanghai ou de Canton, les villes se rejoignent et forment des **mégalopoles**."
+            },
+            {
+              "t": "p",
+              "c": "La population urbaine a grandi grâce à l’**exode rural**. Des centaines de millions de **travailleurs migrants**, les **mingong**, ont quitté les campagnes. Le **hukou**, un livret qui rattache chacun à son lieu d’origine, limite leur accès à l’école, aux soins ou au logement en ville, même s’il a été assoupli."
+            },
+            {
+              "t": "p",
+              "c": "Les paysages changent vite : quartiers d’affaires comme **Pudong** à Shanghai, grands ensembles, villes nouvelles. Mais la croissance urbaine a un coût : **pollution**, logements chers, **étalement** sur les terres agricoles."
+            },
+            {
+              "t": "tip",
+              "h": "À retenir",
+              "c": "Exode rural, mingong, hukou : trois mots pour comprendre les villes chinoises."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Mingong",
+                  "Travailleur venu de la campagne pour travailler en ville"
+                ],
+                [
+                  "Hukou",
+                  "Livret de résidence qui rattache chaque Chinois à son lieu d’origine et conditionne certains droits"
+                ],
+                [
+                  "Mégalopole",
+                  "Très vaste région urbaine formée de plusieurs grandes villes reliées entre elles"
+                ]
+              ]
+            },
+            {
+              "t": "defi",
+              "kind": "qcm",
+              "q": "Qu’est-ce que le hukou ?\nA) Un livret de résidence\nB) Un train à grande vitesse\nC) Un quartier d’affaires",
+              "a": "A) Un livret de résidence",
+              "explain": "Il rattache chaque personne à son lieu d’origine et conditionne l’accès à certains services."
+            }
+          ]
+        },
+        {
+          "h": "🌾 Des campagnes en mutation et un environnement sous pression",
+          "blocks": [
+            {
+              "t": "accroche",
+              "emoji": "💧",
+              "h": "Question qui pique",
+              "c": "La Chine doit nourrir près d’un cinquième de l’humanité avec moins d’un dixième des terres cultivées du monde. Comment faire ?"
+            },
+            {
+              "t": "p",
+              "c": "Les **espaces ruraux** chinois se transforment eux aussi :"
+            },
+            {
+              "t": "list",
+              "c": [
+                "l’**agriculture** se modernise : machines, engrais, exploitations plus grandes, serres près des villes ;",
+                "les campagnes **proches des villes** accueillent usines, logements et loisirs ;",
+                "les campagnes **isolées** perdent leurs jeunes et vieillissent ; certaines misent sur le **tourisme**."
+              ]
+            },
+            {
+              "t": "p",
+              "c": "L’**environnement** est sous pression : air pollué, rivières et sols dégradés, eau rare dans le nord. L’État réagit : il transfère de l’eau du sud vers le nord, plante des forêts et investit massivement dans le solaire et l’éolien. La Chine reste pourtant le **premier émetteur de CO₂** du monde, en raison notamment de son usage du **charbon**."
+            },
+            {
+              "t": "tip",
+              "h": "À retenir",
+              "c": "Campagnes : modernisées près des villes, vieillissantes ailleurs. Environnement : fortes pressions, gros investissements."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Exode rural",
+                  "Départ des habitants des campagnes vers les villes"
+                ],
+                [
+                  "Transition énergétique",
+                  "Passage des énergies fossiles, comme le charbon, à des énergies moins polluantes"
+                ],
+                [
+                  "Stress hydrique",
+                  "Situation où l’eau disponible ne suffit pas aux besoins"
+                ]
+              ]
+            },
+            {
+              "t": "defi",
+              "kind": "vf",
+              "q": "La Chine investit dans les énergies renouvelables, mais reste le premier émetteur de CO₂ du monde.",
+              "a": "Vrai",
+              "explain": "Elle développe le solaire et l’éolien, mais utilise encore beaucoup de charbon."
+            }
+          ]
+        }
+      ],
+      "essentiel": [
+        "Depuis **1978**, les réformes ont fait de la Chine la **deuxième économie mondiale**.",
+        "**Littoralisation** : trois grands pôles à l’est (Pékin, Shanghai, delta de la rivière des Perles).",
+        "**Urbanisation** massive, nourrie par l’exode rural ; le **hukou** limite les droits des migrants.",
+        "Campagnes en **mutation**, environnement sous **pression**, inégalités entre littoral et intérieur."
+      ],
+      "resources": [
+        {
+          "kind": "video",
+          "label": "La Chine : des recompositions spatiales",
+          "note": "Vidéos — recherche YouTube",
+          "url": "https://www.youtube.com/results?search_query=chine%20recompositions%20spatiales%20premi%C3%A8re%20g%C3%A9ographie"
+        }
+      ],
+      "games": [
+        {
+          "id": "p1-hg-g4-qcm",
+          "type": "qcm",
+          "title": "QCM — La Chine",
+          "icon": "❓",
+          "questions": [
+            {
+              "q": "En quelle année commencent les réformes économiques de Deng Xiaoping ?",
+              "choices": [
+                "1978",
+                "1949",
+                "2001",
+                "2013"
+              ],
+              "answer": 0,
+              "explain": "1949 est la naissance de la République populaire, 2001 l’entrée à l’OMC, 2013 le lancement des nouvelles routes de la soie."
+            },
+            {
+              "q": "Où les activités chinoises se concentrent-elles surtout ?",
+              "choices": [
+                "Sur le littoral est",
+                "Dans les montagnes de l’ouest",
+                "À la frontière mongole",
+                "Au Tibet"
+              ],
+              "answer": 0,
+              "explain": "C’est la littoralisation : l’est est ouvert sur les routes maritimes."
+            },
+            {
+              "q": "À quoi sert une zone économique spéciale ?",
+              "choices": [
+                "À attirer des entreprises étrangères",
+                "À protéger une forêt et ses animaux",
+                "À loger les paysans venus en ville",
+                "À former les soldats de l’armée"
+              ],
+              "answer": 0,
+              "explain": "Elle offre des avantages fiscaux ; Shenzhen en est l’exemple le plus connu."
+            },
+            {
+              "q": "Comment appelle-t-on les travailleurs venus des campagnes ?",
+              "choices": [
+                "Les mingong",
+                "Les hukou",
+                "Les ZES",
+                "Les Pudong"
+              ],
+              "answer": 0,
+              "explain": "Le hukou est leur livret de résidence ; Pudong est un quartier de Shanghai."
+            },
+            {
+              "q": "Quel projet, lancé en 2013, relie la Chine à l’Europe et à l’Asie centrale ?",
+              "choices": [
+                "Les nouvelles routes de la soie",
+                "La Grande Muraille verte",
+                "Le Grand Bond en avant",
+                "Le delta du Yangzi"
+              ],
+              "answer": 0,
+              "explain": "Il comprend des routes, des voies ferrées et des ports."
+            },
+            {
+              "q": "Quel ensemble urbain comprend Canton, Shenzhen et Hong Kong ?",
+              "choices": [
+                "Le delta de la rivière des Perles",
+                "Le delta du Yangzi",
+                "L’ensemble Pékin – Tianjin",
+                "Le bassin du Sichuan"
+              ],
+              "answer": 0,
+              "explain": "Il se trouve au sud du littoral chinois."
+            }
+          ]
+        },
+        {
+          "id": "p1-hg-g4-flash",
+          "type": "flashcard",
+          "title": "Flashcards — La Chine",
+          "icon": "🃏",
+          "cards": [
+            {
+              "front": "Littoralisation",
+              "back": "Concentration des habitants et des activités sur les côtes."
+            },
+            {
+              "front": "Zone économique spéciale",
+              "back": "Espace qui attire les entreprises étrangères grâce à des avantages fiscaux."
+            },
+            {
+              "front": "Hukou",
+              "back": "Livret de résidence qui rattache chacun à son lieu d’origine."
+            },
+            {
+              "front": "Mingong",
+              "back": "Travailleur venu de la campagne pour travailler en ville."
+            },
+            {
+              "front": "Shanghai",
+              "back": "Capitale économique de la Chine et premier port à conteneurs du monde."
+            },
+            {
+              "front": "1978",
+              "back": "Début des réformes et de l’ouverture économique avec Deng Xiaoping."
+            },
+            {
+              "front": "Nouvelles routes de la soie",
+              "back": "Projet lancé en 2013 : routes, voies ferrées et ports vers l’Asie, l’Europe et l’Afrique."
+            }
+          ]
+        },
+        {
+          "id": "p1-hg-g4-vf",
+          "type": "vraifaux",
+          "title": "Vrai / Faux rapide",
+          "icon": "⚡",
+          "questions": [
+            {
+              "statement": "La majorité des Chinois vit aujourd’hui en ville.",
+              "answer": true,
+              "explain": "Vrai : environ deux habitants sur trois."
+            },
+            {
+              "statement": "L’intérieur de la Chine est plus riche que le littoral.",
+              "answer": false,
+              "explain": "Faux : le littoral concentre les richesses et les activités."
+            },
+            {
+              "statement": "Le hukou facilite l’accès des migrants aux services de la ville.",
+              "answer": false,
+              "explain": "Faux : il limite leurs droits, même s’il a été assoupli."
+            },
+            {
+              "statement": "L’État chinois cherche à développer les régions de l’intérieur.",
+              "answer": true,
+              "explain": "Vrai : transports, usines et grandes villes comme Chongqing ou Chengdu."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

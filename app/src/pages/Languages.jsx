@@ -32,14 +32,18 @@ export default function Languages({ langueInitiale = null }) {
  // Un défi reçu par lien (?defi=en-1abc.4) ouvre directement la bonne langue.
  const [params] = useSearchParams()
  const defi = lireCode(params.get('defi'))
- const [language,setLanguage] = useState(defi && guides.some(g=>g.id===defi.langue) ? defi.langue : (guides.some(g=>g.id===langueInitiale) ? langueInitiale : (derniereLangue(guides) || selected[0] || 'en')))
+ const [language,setLanguage] = useState(defi && guides.some(g=>g.id===defi.langue) ? defi.langue : (guides.some(g=>g.id===langueInitiale) ? langueInitiale : (derniereLangue(selected.length ? guides.filter(g=>selected.includes(g.id)) : guides) || selected[0] || 'en')))
+ // Les langues choisies d'abord ; les autres restent à portée d'un bouton.
+ const [toutes,setToutes] = useState(false)
+ const siennes = guides.filter(g=>selected.includes(g.id)||g.id===language)
+ const visibles = toutes || !selected.length ? guides : siennes
  const [videoLevel,setVideoLevel] = useState('all')
  const guide = guides.find(g=>g.id===language) || guides[0]
  const levels = [...new Set(guide.videos.map(v=>v.level))]
  const videos = guide.videos.filter(v=>videoLevel==='all'||v.level===videoLevel)
  return <div className="language-hub animate-lux space-y-6">
   <header className="page-hero language-hero"><p className="kicker">L’atelier des langues</p><h1 className="font-display text-3xl sm:text-4xl">Ose prendre la parole.</h1><p lang="fr" data-no-translate className="mt-2 max-w-xl text-sm">Des modes pour jouer, des guides à garder et des voix à écouter.</p></header>
-  <nav aria-label="Choisir une langue" className="language-choices">{guides.map(g=><button key={g.id} type="button" aria-pressed={language===g.id} onClick={()=>{setLanguage(g.id);setVideoLevel('all');retenirLangue(g.id)}}>{names[g.id]}<span dir="auto">{g.label}</span></button>)}</nav>
+  <nav aria-label="Choisir une langue" className="language-choices">{visibles.map(g=><button key={g.id} type="button" aria-pressed={language===g.id} onClick={()=>{setLanguage(g.id);setVideoLevel('all');retenirLangue(g.id)}}>{names[g.id]}<span dir="auto">{g.label}</span></button>)}{visibles.length<guides.length && <button type="button" aria-pressed={false} onClick={()=>setToutes(true)}>{t('autresLangues')}<span aria-hidden>+</span></button>}</nav>
   <LanguesModes langue={language} nomLangue={names[guide.id]} defiTexte={params.get('defi') || ''} />
   {(()=>{const labo=labosLecture().find(l=>l.langue===language);return labo?<OutilReserve icone="🧪" titre={TITRE_LABO_LECTURE}><Link to={adresseLabo(labo)} data-labo-lecture-lien={labo.id} data-no-translate lang="fr" className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold underline underline-offset-4" style={{color:'var(--c-accent-texte)'}}><span aria-hidden>🧪</span>Labo : compréhension écrite</Link></OutilReserve>:null})()}
   <details className="language-guide-details"><summary lang="fr" data-no-translate className="card cursor-pointer p-4 font-semibold">Le guide PDF de {names[guide.id]} · {guide.stats.lessons} leçons, {guide.stats.exercises} exercices corrigés</summary>

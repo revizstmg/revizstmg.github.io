@@ -1,0 +1,85 @@
+{
+  "math-c3": [
+    {
+      "h": "↔️ La fonction inverse : courbe, variations et asymptotes",
+      "blocks": [
+        {
+          "t": "accroche",
+          "emoji": "🍕",
+          "h": "Question qui pique",
+          "c": "Une pizza à partager : à 2, chacun en a la moitié ; à 10, un dixième. Et à 1 000 ? La part devient minuscule… mais jamais nulle."
+        },
+        {
+          "t": "p",
+          "c": "La **fonction inverse** est la fonction **f(x) = 1/x**. Elle est définie pour tout x **différent de 0** : on ne divise jamais par zéro."
+        },
+        {
+          "t": "p",
+          "c": "Quelques valeurs : f(−2) = **−0,5** ; f(−1) = **−1** ; f(0,5) = **2** ; f(1) = **1** ; f(2) = **0,5** ; f(10) = **0,1**. Pour x positif, plus x grandit, plus 1/x diminue."
+        },
+        {
+          "t": "p",
+          "c": "Sa **dérivée** est f′(x) = **−1/x²**. Elle est toujours **négative** : la fonction est donc **décroissante** sur ]−∞ ; 0[ et décroissante sur ]0 ; +∞[."
+        },
+        {
+          "t": "warning",
+          "c": "Elle n’est pas décroissante sur les deux intervalles réunis : f(−1) = −1 est plus petit que f(1) = 1."
+        },
+        {
+          "t": "p",
+          "c": "**Aux bornes**, la courbe s’approche de deux droites, appelées **asymptotes** :"
+        },
+        {
+          "t": "list",
+          "c": [
+            "quand x devient très grand (ou très grand en négatif), 1/x se rapproche de **0** : l’axe des abscisses, d’équation **y = 0**, est une **asymptote horizontale** ;",
+            "quand x se rapproche de 0 par valeurs positives, 1/x devient de plus en plus grand : l’axe des ordonnées, d’équation **x = 0**, est une **asymptote verticale**."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "La courbe s’appelle une **hyperbole**. Elle est symétrique par rapport à l’origine du repère."
+        },
+        {
+          "t": "example",
+          "h": "Le coût moyen",
+          "c": "Une machine coûte 600 € et chaque box coûte 2 € à fabriquer. Le coût moyen pour x box est M(x) = 2 + 600/x.\n→ Pour 100 box : 2 + 6 = **8 €**. Pour 600 box : 2 + 1 = **3 €**. Plus on produit, plus le coût moyen se rapproche de 2 €, sans jamais l’atteindre."
+        },
+        {
+          "t": "tip",
+          "h": "À retenir",
+          "c": "1/x : interdit en 0, dérivée −1/x², décroissante de chaque côté de 0, asymptotes x = 0 et y = 0."
+        },
+        {
+          "t": "table",
+          "h": "Notions et définitions",
+          "head": [
+            "Notion",
+            "Définition"
+          ],
+          "rows": [
+            [
+              "Fonction inverse",
+              "Fonction qui, à tout x différent de 0, associe 1/x"
+            ],
+            [
+              "Asymptote",
+              "Droite dont une courbe se rapproche de plus en plus"
+            ],
+            [
+              "Hyperbole",
+              "Courbe représentative de la fonction inverse"
+            ]
+          ]
+        },
+        {
+          "t": "defi",
+          "kind": "qcm",
+          "q": "Quel est le sens de variation de la fonction inverse sur ]0 ; +∞[ ?\nA) Croissante\nB) Décroissante\nC) Constante",
+          "a": "B) Décroissante",
+          "explain": "Sa dérivée −1/x² est toujours négative."
+        }
+      ]
+    }
+  ]
+}

@@ -8,7 +8,8 @@ const sections = (tid) => {
   const f = tid.startsWith('p1-') ? 'p1-maths' : 'maths'
   const d = JSON.parse(readFileSync(new URL(`../content/${f}/cours-ludiques.json`, import.meta.url), 'utf8'))
   const v = d[tid]
-  return (Array.isArray(v) ? v : v.sections).map((x) => x.h)
+  const plus = f === 'maths' ? JSON.parse(readFileSync(new URL('../content/maths/complements.json', import.meta.url), 'utf8'))[tid] || [] : []
+  return [...(Array.isArray(v) ? v : v.sections), ...plus].map((x) => x.h)
 }
 
 describe('jeu de maths : chapitres jouables', () => {

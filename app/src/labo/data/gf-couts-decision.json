@@ -299,7 +299,7 @@
     },
     {
       "id": "q6",
-      "question": "Coût complet de 31,50 €, marge visée de 25 %. Quel est le prix de vente HT (arrondi au centime) ?",
+      "question": "Coût complet de 31,50 €, marge visée de 25 % du coût complet. Quel est le prix de vente HT (arrondi au centime) ?",
       "choix": [
         "31,50 €",
         "39,38 €",
@@ -581,7 +581,7 @@
     },
     {
       "id": "q21",
-      "question": "Avec un coût complet de 26 € et une marge visée de 25 %, quel est le prix de vente HT ?",
+      "question": "Avec un coût complet de 26 € et une marge visée de 25 % du coût complet, quel est le prix de vente HT ?",
       "choix": [
         "32,50 €",
         "26 €",

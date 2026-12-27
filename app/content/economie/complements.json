@@ -1,0 +1,288 @@
+{
+  "eco-t6": [
+    {
+      "h": "🏛️ État-gendarme ou État-providence : quelle place pour l’État ?",
+      "blocks": [
+        {
+          "t": "accroche",
+          "emoji": "👮",
+          "h": "Question qui pique",
+          "c": "Police et justice seulement, ou aussi école, santé et retraites ? Jusqu’où l’État doit-il aller ?"
+        },
+        {
+          "t": "p",
+          "c": "Deux grandes visions de l’État s’opposent."
+        },
+        {
+          "t": "list",
+          "c": [
+            "**État-gendarme** : il se limite aux fonctions dites régaliennes, comme la défense, la police et la justice. Il laisse le reste au marché.",
+            "**État-providence** : il intervient aussi dans l’économie et protège la population contre les risques de la vie (maladie, chômage, vieillesse, pauvreté)."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Elles s’appuient sur deux courants de pensée. Pour le **libéralisme**, le marché s’équilibre le plus souvent seul ; trop d’État freine l’initiative. Pour l’**interventionnisme**, le marché laissé à lui-même crée des crises et des inégalités : l’État doit agir. **Keynes** défend ainsi le soutien de la demande pendant une crise."
+        },
+        {
+          "t": "p",
+          "c": "En France, l’État-providence s’est surtout développé après **1945**, avec la création de la **Sécurité sociale**."
+        },
+        {
+          "t": "tip",
+          "h": "À retenir",
+          "c": "Gendarme : il garantit l’ordre. Providence : il protège et redistribue."
+        },
+        {
+          "t": "table",
+          "h": "Notions et définitions",
+          "head": [
+            "Notion",
+            "Définition"
+          ],
+          "rows": [
+            [
+              "État-gendarme",
+              "État limité à la défense, à la police et à la justice"
+            ],
+            [
+              "État-providence",
+              "État qui intervient dans l’économie et protège la population contre les risques sociaux"
+            ],
+            [
+              "Libéralisme",
+              "Courant qui fait confiance au marché et veut limiter l’action publique"
+            ],
+            [
+              "Interventionnisme",
+              "Courant favorable à l’action publique pour corriger les crises et les inégalités"
+            ]
+          ]
+        },
+        {
+          "t": "defi",
+          "kind": "vf",
+          "q": "Un État qui verse des allocations chômage est un simple État-gendarme.",
+          "a": "Faux",
+          "explain": "Protéger contre le chômage est une mission de l’État-providence."
+        }
+      ]
+    },
+    {
+      "h": "🐟 Biens communs et défaillances de l’État",
+      "blocks": [
+        {
+          "t": "accroche",
+          "emoji": "🎣",
+          "h": "Mini-histoire",
+          "c": "Chaque pêcheur prend un peu plus de poisson chaque jour. Chacun y gagne… jusqu’au matin où la mer est vide."
+        },
+        {
+          "t": "p",
+          "c": "Un **bien commun** est un bien dont on ne peut pas empêcher l’accès (**non excluable**), mais qui s’épuise quand on l’utilise (**rival**) : poissons de la haute mer, nappes d’eau, forêts. Chacun a intérêt à en prendre plus : la ressource risque d’être **surexploitée**."
+        },
+        {
+          "t": "p",
+          "c": "On classe les biens avec deux questions. Peut-on **exclure** quelqu’un ? L’usage par l’un **prive-t-il** l’autre ?\n- **bien privé** (rival, excluable) : un sandwich ;\n- **bien commun** (rival, non excluable) : les poissons en haute mer ;\n- **bien de club** (non rival, excluable) : une chaîne payante ;\n- **bien public** (non rival, non excluable) : l’éclairage d’une rue."
+        },
+        {
+          "t": "p",
+          "c": "Plusieurs solutions existent : des **quotas**, des **taxes**, des droits d’usage, ou une gestion par les utilisateurs eux-mêmes, étudiée par l’économiste **Elinor Ostrom**."
+        },
+        {
+          "t": "p",
+          "c": "L’État corrige les défaillances du marché, mais il peut échouer lui aussi : ce sont les **défaillances de l’État**. Il manque parfois d’informations, agit trop tard, coûte cher ou subit l’influence de groupes de pression."
+        },
+        {
+          "t": "tip",
+          "h": "À retenir",
+          "c": "Bien public : non rival. Bien commun : rival, donc menacé d’épuisement."
+        },
+        {
+          "t": "table",
+          "h": "Notions et définitions",
+          "head": [
+            "Notion",
+            "Définition"
+          ],
+          "rows": [
+            [
+              "Bien commun",
+              "Bien rival et non excluable, menacé de surexploitation"
+            ],
+            [
+              "Bien rival",
+              "Bien dont l’usage par une personne réduit la quantité disponible pour les autres"
+            ],
+            [
+              "Défaillances de l’État",
+              "Situations où l’action publique est inefficace : retard, coût, manque d’informations, influence de groupes"
+            ]
+          ]
+        },
+        {
+          "t": "defi",
+          "kind": "qcm",
+          "q": "Les poissons de la haute mer sont…\nA) un bien public\nB) un bien privé\nC) un bien commun",
+          "a": "C) un bien commun",
+          "explain": "Personne ne peut être exclu de la pêche en haute mer, mais chaque poisson pris manque aux autres."
+        }
+      ]
+    },
+    {
+      "h": "🔄 Politique contracyclique et politique de la concurrence",
+      "blocks": [
+        {
+          "t": "accroche",
+          "emoji": "🌦️",
+          "h": "Question qui pique",
+          "c": "Dépenser plus quand tout va mal, moins quand tout va bien : une drôle d’idée ? C’est pourtant une stratégie économique."
+        },
+        {
+          "t": "p",
+          "c": "Une politique **contracyclique** agit à l’inverse de la conjoncture :"
+        },
+        {
+          "t": "list",
+          "c": [
+            "en **récession**, une politique de **relance** soutient l’activité : dépenses publiques en hausse, impôts ou taux d’intérêt en baisse ;",
+            "en période de **surchauffe**, une politique de **rigueur** freine la demande et l’inflation : dépenses en baisse, impôts ou taux en hausse."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "La **politique de la concurrence** agit, elle, sur le fonctionnement des marchés. En France, l’**Autorité de la concurrence** et, en Europe, la **Commission européenne** :"
+        },
+        {
+          "t": "list",
+          "c": [
+            "sanctionnent les **ententes** (des concurrents qui se mettent d’accord sur les prix) ;",
+            "sanctionnent les **abus de position dominante** ;",
+            "contrôlent les **fusions** entre grandes entreprises."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Le but : des prix plus justes, plus de choix et plus d’innovation pour les consommateurs."
+        },
+        {
+          "t": "tip",
+          "h": "À retenir",
+          "c": "Contracyclique : à contre-courant de la conjoncture. Concurrence : empêcher les ententes et les abus."
+        },
+        {
+          "t": "table",
+          "h": "Notions et définitions",
+          "head": [
+            "Notion",
+            "Définition"
+          ],
+          "rows": [
+            [
+              "Politique contracyclique",
+              "Politique qui soutient l’activité en récession et la freine en période de surchauffe"
+            ],
+            [
+              "Politique de relance",
+              "Hausse des dépenses ou baisse des impôts et des taux pour soutenir l’activité"
+            ],
+            [
+              "Politique de rigueur",
+              "Baisse des dépenses ou hausse des impôts pour réduire le déficit ou l’inflation"
+            ],
+            [
+              "Entente",
+              "Accord interdit entre concurrents, par exemple sur les prix"
+            ]
+          ]
+        },
+        {
+          "t": "defi",
+          "kind": "qcm",
+          "q": "L’économie entre en récession. Quelle mesure est contracyclique ?\nA) Augmenter les impôts\nB) Réduire les dépenses publiques\nC) Augmenter l’investissement public",
+          "a": "C) Augmenter l’investissement public",
+          "explain": "En récession, une politique contracyclique soutient la demande."
+        }
+      ]
+    },
+    {
+      "h": "🩺 La protection sociale : assurance, assistance et redistribution",
+      "blocks": [
+        {
+          "t": "accroche",
+          "emoji": "🩹",
+          "h": "Mini-histoire",
+          "c": "Nora cotise chaque mois et n’est jamais malade. Son voisin ne travaille pas et touche le RSA. Deux situations, deux logiques."
+        },
+        {
+          "t": "p",
+          "c": "La **protection sociale** couvre les grands risques de la vie : maladie, vieillesse, chômage, famille, pauvreté. Elle suit deux logiques."
+        },
+        {
+          "t": "list",
+          "c": [
+            "**Assurance** : on **cotise** en travaillant et on reçoit une prestation si le risque se réalise. Exemple : l’allocation chômage.",
+            "**Assistance** : une aide est versée selon les **besoins**, sans cotisation préalable, financée surtout par l’impôt. Exemple : le RSA."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Elle organise une **redistribution** des revenus, dans deux sens :"
+        },
+        {
+          "t": "list",
+          "c": [
+            "**Redistribution horizontale** : entre personnes dans des situations différentes, sans regarder leur revenu : des bien-portants vers les malades, des actifs vers les retraités.",
+            "**Redistribution verticale** : des plus aisés vers les plus modestes, pour réduire les **inégalités**. Exemple : l’impôt progressif et les aides sous condition de ressources."
+          ]
+        },
+        {
+          "t": "p",
+          "c": "Ce système réduit la pauvreté, mais il coûte cher : son **financement** est discuté, surtout avec le vieillissement de la population."
+        },
+        {
+          "t": "tip",
+          "h": "À retenir",
+          "c": "Horizontale : selon la situation. Verticale : selon le revenu."
+        },
+        {
+          "t": "table",
+          "h": "Notions et définitions",
+          "head": [
+            "Notion",
+            "Définition"
+          ],
+          "rows": [
+            [
+              "Protection sociale",
+              "Ensemble des mécanismes qui couvrent les risques de la vie : maladie, vieillesse, chômage, famille"
+            ],
+            [
+              "Logique d’assurance",
+              "Droits ouverts par des cotisations versées en travaillant"
+            ],
+            [
+              "Logique d’assistance",
+              "Aide versée selon les besoins, sans cotisation préalable"
+            ],
+            [
+              "Redistribution horizontale",
+              "Transfert entre personnes de situations différentes, comme des bien-portants vers les malades"
+            ],
+            [
+              "Redistribution verticale",
+              "Transfert des plus aisés vers les plus modestes"
+            ]
+          ]
+        },
+        {
+          "t": "defi",
+          "kind": "qcm",
+          "q": "Les cotisations de salariés en bonne santé financent les soins des malades. Quelle redistribution est-ce ?\nA) Horizontale\nB) Verticale\nC) Aucune",
+          "a": "A) Horizontale",
+          "explain": "Le transfert dépend de la situation (malade ou non), pas du revenu."
+        }
+      ]
+    }
+  ]
+}

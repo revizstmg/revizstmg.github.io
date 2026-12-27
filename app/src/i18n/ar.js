@@ -10,6 +10,7 @@ export default {
   studyLanguagesTitle: "اللغات التي تدرسها",
   studyLanguagesHelp: "اختر لغة واحدة أو أكثر. يمكنك تعديل اختيارك في الإعدادات. بدون اختيار، تظهر جميع الدروس المتاحة.",
   studyLanguagesHelpSettings: "اختر لغة واحدة أو أكثر. بدون اختيار، تظهر جميع الدروس المتاحة.",
+  autresLangues: "لغات أخرى",
   studyArabic: "العربية",
   studyEnglish: "الإنجليزية",
   studyItalian: "الإيطالية",

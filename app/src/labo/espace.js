@@ -19,7 +19,8 @@ const titreRiche = titreCourt
 
 // [{ themeId, titre, groupes: [{ titre: string | null, lignes: [{ cle, labo, titre, riche }] }] }] ; [] si la matière n'est pas chargée.
 // Langues : un seul thème « Compréhension écrite », une ligne par langue qui a son Labo (aucun contenu de matière à charger).
-function planLangues() {
+// `choisies` : langues étudiées par l'élève ; sans choix (ou si aucune n'a de Labo), toutes sont affichées.
+function planLangues(choisies) {
   const labos = lesLabos().filter((l) => l.matiere === 'langues' && LANGUES[l.langue])
   const themes = []
   for (const code of CODES_LANGUES) {
@@ -28,11 +29,12 @@ function planLangues() {
       .map((labo) => ({ cle: labo.id, labo, titre: titreRiche(labo), riche: !estLecture(labo) }))
     if (lignes.length) themes.push({ themeId: `langue-${code}`, titre: `${lg.drapeau} ${lg.nom}`, groupes: [{ titre: null, lignes }] })
   }
-  return themes
+  const siennes = themes.filter((t) => (choisies || []).includes(t.themeId.replace('langue-', '')))
+  return siennes.length ? siennes : themes
 }
 
-export function plan(subjectId) {
-  if (matiereLangues(subjectId)) return planLangues()
+export function plan(subjectId, languesChoisies = null) {
+  if (matiereLangues(subjectId)) return planLangues(languesChoisies)
   const matiere = getSubject(subjectId)
   if (!matiere || !matiereDuLabo(matiere) || !matiereChargee(subjectId)) return []
   const themes = []

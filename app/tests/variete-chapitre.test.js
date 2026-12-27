@@ -1,7 +1,7 @@
 import {test,expect} from 'vitest'
 import {themeChapters} from '../src/data/index.js'
 import {avecGraine} from './outils.js'
-const cours=()=>[...Array.from({length:24},(_,i)=>({t:'p',c:`Le **concept ${i}** sert à analyser cette situation précise du cours et ses conséquences pour les acteurs.`})),{t:'table',h:'Notions et définitions',head:['Notion','Définition'],rows:Array.from({length:20},(_,i)=>[`concept ${i}`,`Description propre au concept ${i} avec ses caractéristiques distinctives.`])}]
+const cours=()=>[...Array.from({length:24},(_,i)=>({t:'p',c:`Le **concept ${i}** sert à analyser cette situation précise du cours et ses conséquences pour les acteurs.`})),{t:'table',h:'Notions et définitions',head:['Notion','Définition'],rows:Array.from({length:20},(_,i)=>[`concept ${i}`,`${['alpha','bravo','carbo','delta'][i%4]}${i}xyz ${['lune','terre','venus','saturne','jupiter'][i%5]}${i}abc : idée ${i}.`])}]
 const chapter=blocks=>avecGraine('variete',()=>themeChapters({id:'variete-test',subjectId:'management',cours:[{h:'Mon chapitre',blocks}],games:[]})[0])
 test('une phrase ne figure pas dans plusieurs exercices à trous/QCM/saisie du chapitre',()=>{
  const ch=chapter(cours()),owners=new Map()

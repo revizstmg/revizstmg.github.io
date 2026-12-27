@@ -192,8 +192,8 @@
      {
       "t": "defi",
       "kind": "intrus",
-      "q": "Trouve l’intrus : (1) prix élevé, (2) peur de se tromper, (3) culpabilité, (4) plaisir de la nouveauté.",
-      "a": "(4) : c’est un mobile hédoniste ; les trois autres sont des freins.",
+      "q": "Trouve l’intrus :\nA) Prix élevé\nB) Peur de se tromper\nC) Culpabilité\nD) Plaisir de la nouveauté",
+      "a": "D) Plaisir de la nouveauté : c’est un mobile hédoniste ; les trois autres sont des freins.",
       "explain": "Prix, peur de se tromper et culpabilité retiennent l’achat."
      }
     ]

@@ -975,7 +975,10 @@
       "choices": [],
       "answer": "ihr seid",
       "explanation": "Seid est la deuxième personne du pluriel ; sind correspond à wir/sie/Sie.",
-      "context": ""
+      "context": "",
+      "alternatives": [
+        "seid"
+      ]
     },
     {
       "id": "de-ex-017",

@@ -270,7 +270,7 @@
       "choix": [
         "Stelle",
         "Stellt",
-        "Stellung",
+        "Stall",
         "Stieg"
       ],
       "bonne": 0,
@@ -279,7 +279,7 @@
       "retours": [
         "",
         "Stellt est une forme verbale, il faut un nom après neue.",
-        "Stellung existe, mais l’expression courante est eine Stelle suchen.",
+        "Non : der Stall est l’étable.",
         "Ce mot n’existe pas ici."
       ],
       "notion": "Vocabulaire du travail"

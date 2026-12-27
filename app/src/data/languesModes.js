@@ -30,7 +30,7 @@ export function normaliserItem(src, r = Math.random, id = '') {
 }
 
 // Un énoncé qui renvoie à un support qu'on ne voit pas dans le mode (« le document », « le texte »…) est écarté.
-const SUPPORT_ABSENT = /\ble document\b|\bl['’]exemple\b|\bce texte\b|\ble texte\b|\bci-dessus\b|\bci-dessous\b|\bl['’]extrait\b|\ble dialogue\b|\bce document\b/i
+const SUPPORT_ABSENT = /\ble document\b|\bl['’]exemple\b|\bce texte\b|\ble texte\b|\bci-dessus\b|\bci-dessous\b|\bl['’]extrait\b|\ble dialogue\b|\bce document\b|\b(?:la|cette) fiche\b|\ble cours\b/i
 // « Dans cette fiche, que signifie… » : la fiche n'est pas affichée, on garde simplement la question.
 export function enonceAutonome(prompt) {
   const sans = String(prompt).replace(/^Dans cette fiche,\s*/i, '')

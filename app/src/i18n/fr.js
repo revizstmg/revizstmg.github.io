@@ -9,6 +9,7 @@ export default {
   studyLanguagesTitle: "Tes langues étudiées",
   studyLanguagesHelp: "Choisis une ou plusieurs langues. Tu pourras modifier ce choix dans les réglages. Sans sélection, tous les cours disponibles restent affichés.",
   studyLanguagesHelpSettings: "Choisis une ou plusieurs langues. Sans sélection, tous les cours disponibles restent affichés.",
+  autresLangues: "Autres langues",
   studyArabic: "Arabe",
   studyEnglish: "Anglais",
   studyItalian: "Italien",

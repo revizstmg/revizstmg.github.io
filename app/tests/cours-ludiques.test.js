@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chargerMatiere, ALL_CHAPTERS, SUBJECTS } from '../src/data/index.js'
 
@@ -9,18 +9,24 @@ import { chargerMatiere, ALL_CHAPTERS, SUBJECTS } from '../src/data/index.js'
 const AUTORISES = new Set(['lab', 'p', 'list', 'formula', 'table', 'example', 'tip', 'warning', 'accroche', 'defi', 'figure', 'frise'])
 const matieres = readdirSync(join(__dirname, '../content')).filter((m) => existsSync(join(__dirname, `../content/${m}/cours-ludiques.json`)))
 
+const DEJA_LUDIQUES = { 'p1-histoire-geo': ['p1-hg-g4'] }
+
 describe('cours ludiques', () => {
   it('au moins une matière pilote', () => { expect(matieres.length).toBeGreaterThan(0) })
   for (const m of matieres) {
     it(`${m} : sections alignées, accroche en tête, mini-défi à la fin, blocs valides`, async () => {
-      const brut = (await import(`../content/${m}/cours-ludiques.json`)).default
+      const brut = { ...(await import(`../content/${m}/cours-ludiques.json`)).default }
       await chargerMatiere(m)
       const sujet = SUBJECTS.find((s) => s.id === m)
+      const fichier = join(__dirname, `../content/${m}/complements.json`)
+      const complements = existsSync(fichier) ? JSON.parse(readFileSync(fichier, 'utf8')) : {}
+      // Thèmes écrits directement dans ce style dans matiere.json : mêmes contrôles, sans version de base à remplacer.
+      for (const id of DEJA_LUDIQUES[m] || []) brut[id] = { sections: ALL_CHAPTERS[id].cours }
       expect(Object.keys(brut).sort()).toEqual(sujet.chapters.map((t) => t.id).sort())
       for (const [id, entree] of Object.entries(brut)) {
         const c = ALL_CHAPTERS[id]
         // appliqué = les sections de la matière sont bien celles du fichier ludique
-        expect(c.cours.length, id).toBe(entree.sections.length)
+        expect(c.cours.length, id).toBe(entree.sections.length + (complements[id]?.length || 0))
         expect(c.cours[0].blocks[0]?.t, `${id} appliqué`).toBe('accroche')
         c.cours.forEach((sec, i) => {
           const where = `${id}#${i} « ${sec.h} »`

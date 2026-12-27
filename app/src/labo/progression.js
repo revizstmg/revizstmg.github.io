@@ -222,7 +222,10 @@ export function jauge(prog, laboId, modules) {
   const liste = criteres(modules)
   const part = partExercices(prog, laboId) / SEUIL_EXERCICES
   if (part >= 1) return { pct: 100, manque: [], maitrise: true }
-  if (!liste.length) return { pct: l && Object.keys(l.modules || {}).length ? 100 : 0, manque: [], maitrise: !!(l && Object.keys(l.modules || {}).length) }
+  if (!liste.length) {
+    const fait = !!(l && Object.keys(l.modules || {}).length)
+    return { pct: fait ? 100 : Math.round(part * 100), manque: [], maitrise: fait }
+  }
   let somme = 0
   const manque = []
   for (const c of liste) {

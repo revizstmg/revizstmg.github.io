@@ -55,9 +55,10 @@ function chapitresDe(theme) {
 }
 
 // Contenu d'un chapitre : { flashcards, qcm, vraiFaux, classer } (listes éventuellement vides).
-export function contenuAuto(chapitre, theme) {
+export function contenuAuto(chapitre, theme, avecTheme = false) {
   const idx = chapitre.idx
-  const jeux = jeuxAffiches(chapitre, theme)
+  // Un QCM complété avec les notions de tout le thème sortirait du chapitre (et serait le même partout) : pas dans son Labo.
+  const jeux = jeuxAffiches(chapitre, theme).filter((g) => avecTheme || !g.duTheme)
   const out = { flashcards: [], qcm: [], vraiFaux: [], classer: [] }
 
   // Flashcards : paquet du chapitre (notions et dates), puis les définitions du tableau final du cours.
@@ -74,7 +75,8 @@ export function contenuAuto(chapitre, theme) {
 
   // QCM et vrai/faux : exercices du chapitre, puis mini-défis du cours.
   const questions = new Set()
-  const ajouterQcm = (question, choix, bonne, explication) => {
+  const phrases = new Set() // une phrase à trou par phrase du cours : pas la même phrase avec un autre mot caché
+  const ajouterQcm = (question, choix, bonne, explication, phrase = '') => {
     const q = net(question)
     const textes = (choix || []).map(net)
     if (!q || textes.length < 2 || textes.some((t) => !t) || /\*/.test(q + textes.join('') + net(explication)) || new Set(textes.map(cle)).size !== textes.length) return
@@ -85,8 +87,10 @@ export function contenuAuto(chapitre, theme) {
     if (/\b(ce même|cette même|ce dernier|cette dernière|ces deux|ci-dessus|ci-dessous)\b/i.test(q)) return
     // Explication qui renvoie à des lettres (« A) inverse les signes ») devenues fausses après le mélange, ou énoncé à trous qui renvoie à un contexte absent.
     if (/(?:^|\s)[A-F]\)\s/.test(net(explication)) || /^(?:ici|là|dans ce cas|dans cet exemple)\b/i.test(q)) return
+    if (phrase && phrases.has(phrase)) return
     if (questions.has(cle(q)) || out.qcm.length >= PLAFOND.qcm) return
     questions.add(cle(q))
+    if (phrase) phrases.add(phrase)
     out.qcm.push({ id: `q${out.qcm.length + 1}`, question: q, choix: textes, bonne, explication: net(explication) || `La bonne réponse : ${textes[bonne]}.`, section: idx })
   }
   const enonces = new Set()
@@ -97,7 +101,7 @@ export function contenuAuto(chapitre, theme) {
     out.vraiFaux.push({ id: `v${out.vraiFaux.length + 1}`, texte: t, vrai, explication: net(explication) || (vrai ? 'C’est exact d’après le cours.' : 'C’est faux d’après le cours.'), section: idx })
   }
   for (const g of jeux) {
-    if (g.type === 'qcm') for (const q of g.questions || []) ajouterQcm(q.q, q.choices, q.answer, q.explain)
+    if (g.type === 'qcm') for (const q of g.questions || []) ajouterQcm(q.q, q.choices, q.answer, q.explain, /____/.test(q.q) ? q.drawSource : '')
     if (g.type === 'vraifaux') for (const q of g.questions || []) ajouterVf(q.statement, q.answer, q.explain)
     if (g.type === 'tri') {
       const categories = (g.categories || []).map((c) => ({ id: c.id, libelle: net(c.label) })).filter((c) => c.id && c.libelle)
@@ -117,6 +121,32 @@ export function contenuAuto(chapitre, theme) {
   return out
 }
 
+// Maths : de vrais calculs, tirés des modèles du mode « Réviser » (une réponse chiffrée, un indice, un corrigé). Chaque modèle donne
+// plusieurs questions à chiffres différents, toujours les mêmes d'une visite à l'autre (la progression reste juste).
+const MATHS = new Set(['maths', 'p1-maths'])
+const TIRAGES = 8
+const netTitre = (t) => cle(t).replace(/[^\p{L}\d]+/gu, ' ').trim()
+const graineDe = (t) => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h }
+// Niveau d'après le calcul demandé : une opération (facile), deux ou trois (moyen), davantage (difficile).
+const niveauCalcul = (m) => { const n = (String(m.reponse).replace(/^\s*-/, '').match(/[-+*/^]/g) || []).length; return n <= 1 ? 1 : n <= 3 ? 2 : 3 }
+export async function calculsDuChapitre(themeId, titre, section) {
+  const [{ CHAPITRES }, { instancier }] = await Promise.all([import('../data/jeuChapitres.js'), import('../data/jeuModeles.js')])
+  const chapitre = (CHAPITRES[themeId] || []).find((c) => netTitre(c.titre) === netTitre(titre))
+  const vues = new Set(), out = []
+  ;(chapitre?.notions || []).forEach((n) => (n.modeles || []).forEach((m, k) => {
+    const rnd = creerRng(graineDe(`${themeId}:${n.id}:${k}`))
+    for (let i = 0; i < TIRAGES; i++) {
+      const q = instancier(m, 'lea', rnd)
+      if (!q || vues.has(cle(q.question))) continue
+      vues.add(cle(q.question))
+      out.push({ id: `${n.id}-${k}-${i}`, question: q.question, reponse: q.reponse, tolerance: q.tolerance, ...(q.unite ? { unite: q.unite } : {}), indice: q.indice, explication: q.explication, niveau: niveauCalcul(m), section })
+    }
+  }))
+  return out
+}
+
+const assez = (c) => c.flashcards.length >= NB_MIN || c.qcm.length >= NB_MIN || c.vraiFaux.length >= NB_MIN || c.classer.length > 0
+
 const memoLabos = new Map()
 // Le Labo léger du chapitre idx du thème themeId, ou null (matière non chargée, ou trop peu d'exercices : moins de NB_MIN partout).
 export function laboAuto(themeId, idx) {
@@ -127,7 +157,10 @@ export function laboAuto(themeId, idx) {
   if (!chapitre) return null
   const k = `${themeId}::${i}`
   if (memoLabos.has(k)) return memoLabos.get(k)
-  const c = sansHasard(k, () => contenuAuto(chapitre, theme))
+  let c = sansHasard(k, () => contenuAuto(chapitre, theme))
+  // Chapitre trop court pour ses propres questions : on révise tout son thème, et c'est dit à l'élève.
+  const duTheme = !assez(c)
+  if (duTheme) c = sansHasard(k, () => contenuAuto(chapitre, theme, true))
   const donnees = {
     id: `auto-${themeId}-${i}`,
     flashcards: c.flashcards.length >= NB_MIN ? c.flashcards : [],
@@ -136,18 +169,19 @@ export function laboAuto(themeId, idx) {
     classer: c.classer,
   }
   const modules = ['flashcards', 'qcm', 'vraiFaux', 'classer'].filter((m) => donnees[m].length > 0)
-  const labo = modules.length === 0 ? null : {
+  const maths = MATHS.has(theme.subjectId)
+  const labo = modules.length === 0 && !maths ? null : {
     id: donnees.id,
     auto: true,
     titre: `Labo du chapitre : ${String(chapitre.title || '').replace(/^(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})[\u200d\ufe0f\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}]*\s*)+/u, '')}`,
     emoji: '🧪',
-    resume: `${modules.map((m) => NOMS[m]).join(', ').replace(/^./, (c) => c.toUpperCase())} tirés de ce chapitre.`,
+    resume: `${[...(maths ? ['calculs'] : []), ...modules.map((m) => NOMS[m])].join(', ').replace(/^./, (c) => c.toUpperCase())} ${duTheme ? 'sur tout le thème : ce chapitre est court.' : 'tirés de ce chapitre.'}`,
     matiere: theme.subjectId,
     theme: themeId,
     sections: [i],
     chapitre: chapitre.title,
     modules,
-    donnees: () => Promise.resolve(donnees),
+    donnees: maths ? async () => ({ ...donnees, saisie: await calculsDuChapitre(themeId, chapitre.title, i) }) : () => Promise.resolve(donnees),
     cours: [{ libelle: 'Voir la fiche de cours', idx: i }],
   }
   memoLabos.set(k, labo)

@@ -1912,7 +1912,10 @@
       "choices": [],
       "answer": "is going to rain",
       "explanation": "Indice présent → be going to.",
-      "alternatives": [],
+      "alternatives": [
+        "it's going to rain",
+        "'s going to rain"
+      ],
       "context": "",
       "sourceQuestion": 1,
       "id": "en-ex-018"
@@ -3216,7 +3219,10 @@
       "explanation": "À la troisième personne du singulier, l’auxiliaire négatif est doesn't ; like reste à la base.",
       "choices": [],
       "context": "",
-      "id": "en-ex-103"
+      "id": "en-ex-103",
+      "alternatives": [
+        "She does not like working alone."
+      ]
     },
     {
       "lessonId": "langues-lng-en-voc-1",
