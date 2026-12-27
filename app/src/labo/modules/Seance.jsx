@@ -13,7 +13,7 @@ import { Txt } from './bidi.jsx'
 export function lireSeance(r, exos) {
   if (!r || !Array.isArray(r.cles) || !r.cles.length || !r.cles.every((c) => exos.some((e) => e.cle === c))) return null
   const i = Number(r.i)
-  if (!Number.isInteger(i) || i < 0 || i >= r.cles.length) return null
+  if (!Number.isInteger(i) || i < 0 || i > r.cles.length) return null
   return { niveau: r.niveau, taille: r.taille, cles: r.cles, i, rates: Array.isArray(r.rates) ? r.rates.filter((c) => r.cles.includes(c)) : [] }
 }
 export const neuve = (exos, niveau, taille, fait) => ({ niveau, taille, cles: tirerSeance(exos, niveau, taille, fait).map((e) => e.cle), i: 0, rates: [] })
@@ -53,7 +53,7 @@ export default function Seance() {
         {descendre && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={precedent.n} onClick={() => relancer(precedent.n)}>Essayer le niveau {nomNiveau(precedent.n)}</button>}
         <button type="button" className={`${monter || descendre ? 'btn-ghost' : 'btn-primary labo-gros'} w-full`} data-seance-encore onClick={() => relancer(p.niveau)}>Continuer en {nomNiveau(p.niveau)}</button>
         {nbErreurs > 0 && <button type="button" className="btn-ghost w-full" data-vers-erreurs onClick={() => aller('erreurs')}>Revoir mes erreurs ({nbErreurs})</button>}
-        <button type="button" className="btn-ghost w-full" data-vers-parcours onClick={() => aller('parcours')}>Retour au chapitre</button>
+        <button type="button" className="btn-ghost w-full" data-vers-parcours onClick={() => { reprise.effacer('seance'); aller('parcours') }}>Retour au chapitre</button>
         {rates.length > 0 && (
           <details>
             <summary className="labo-resume">Les exercices ratés ({rates.length})</summary>
@@ -70,8 +70,7 @@ export default function Seance() {
     noter(exo.type, exo.id, juste)
     const rates = juste ? p.rates : [...p.rates, exo.cle]
     setP({ ...p, rates })
-    if (p.i + 1 < total) reprise.ecrire('seance', { ...p, rates, i: p.i + 1 })
-    else reprise.effacer('seance')
+    reprise.ecrire('seance', { ...p, rates, i: p.i + 1 }) // le bilan aussi survit au rechargement
   }
   return (
     <div className="space-y-3" data-seance data-exo={exo.cle} data-exo-type={exo.type} data-no-translate lang="fr">

@@ -19,7 +19,8 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, univer
   const bateau = useRef(null)
   const [zoom, setZoom] = useState(null)
   const filet = useRef(null)
-  useEffect(() => () => clearTimeout(filet.current), []) // quitter la carte annule toute navigation en attente
+  const ici = useRef(true)
+  useEffect(() => { ici.current = true; return () => { ici.current = false; clearTimeout(filet.current) } }, []) // quitter la carte annule toute navigation en attente
   const [ou, setOu] = useState(() => { try { return sessionStorage.getItem(CLE_BATEAU) } catch { return null } })
   const position = (id) => {
     const li = lis.current[id]; const ile = li?.querySelector('.labo-ile-art'); const ul = liste.current
@@ -43,6 +44,7 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, univer
     const ile = lis.current[m.id]?.querySelector('.labo-ile-art')
     try { sessionStorage.setItem(CLE_BATEAU, m.id) } catch { /* mémoire du bateau facultative */ }
     const zoomer = () => {
+      if (!ici.current) return // l'élève est déjà parti ailleurs pendant l'animation
       const r = ile.getBoundingClientRect()
       setZoom({ x: r.left + r.width / 2, y: r.top + r.height / 2, couleur: m.color || '#2f7d4a', adresse })
       filet.current = setTimeout(() => navigate(adresse), 1000) // filet de sécurité : la fin de l'animation navigue normalement

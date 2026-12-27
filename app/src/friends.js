@@ -7,6 +7,7 @@ import { accountCode, saveAccountCode } from './accountCode.js'
 import { SUPA_READY } from './supabase.js'
 import { deviceId, isoWeekKey } from './leaderboard.js'
 import { rest, enc, getJSON, send, rpc } from './reseau.js'
+import { uuid } from './uuid.js'
 
 export const FRIENDS_READY = SUPA_READY
 
@@ -144,14 +145,21 @@ export async function removeFriend(otherDevice) {
 // chacun joue et soumet son score → quand les deux ont joué, c'est « terminé ».
 // Personne ne joue avant l'acceptation.
 export async function createDuelInvite({ friendDevice, friendName, label, questions, myName }) {
-  const res = await send('POST', 'friend_duel', [{
+  // Identifiant choisi ici : si la réponse se perd en route, le second envoi ne crée pas un second duel.
+  const id = uuid()
+  const ligne = [{
+    id,
     a_device: deviceId(), a_name: String(myName || '').slice(0, 40), a_code: friendCode(),
     b_device: friendDevice, b_name: String(friendName || '').slice(0, 40),
     theme_id: '', chapter_label: String(label || '').slice(0, 120),
     questions, a_score: 0, a_total: 0, a_done: false, b_done: false, status: 'pending',
-  }], 'return=representation')
-  const rows = await res.json().catch(() => [])
-  return rows[0]?.id || null
+  }]
+  const envoyer = () => send('POST', 'friend_duel', ligne, 'return=minimal')
+  try { await envoyer() } catch (e) {
+    if (e?.status) throw e
+    try { await envoyer() } catch (e2) { if (e2?.status !== 409) throw e2 }
+  }
+  return id
 }
 // Lecture d'un duel (pour le polling).
 export async function getDuel(id) {
@@ -170,15 +178,20 @@ export async function submitDuel(duel, points, correct) {
   const isA = duel.a_device === deviceId()
   const patch = isA ? { a_score: Math.round(points || 0), a_total: Math.round(correct || 0), a_done: true } : { b_score: Math.round(points || 0), b_total: Math.round(correct || 0), b_done: true }
   patch.updated_at = new Date().toISOString()
-  await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, patch, 'return=minimal')
+  let refus = null
+  try { await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, patch, 'return=minimal') } catch (e) { if (!e?.status || e.status >= 500) throw e; refus = e }
   const fresh = await getDuel(duel.id)
+  // Refusé parce que ce score était déjà arrivé (réponse perdue la première fois) : tout va bien.
+  if (refus && fresh && !(isA ? fresh.a_done : fresh.b_done)) throw refus
   signalerReponse()
   if (!fresh) throw new Error('duel_annule')
-  if (fresh && fresh.a_done && fresh.b_done && fresh.status !== 'done') {
-    await send('PATCH', `friend_duel?id=eq.${enc(duel.id)}`, { status: 'done', updated_at: new Date().toISOString() }, 'return=minimal')
-    return { ...fresh, status: 'done' }
-  }
-  return fresh
+  return terminer(fresh)
+}
+// Les deux ont joué, mais la fin n'a pas été enregistrée (coupure entre les deux) : n'importe lequel des deux la termine.
+async function terminer(d) {
+  if (!d.a_done || !d.b_done || d.status === 'done') return d
+  await send('PATCH', `friend_duel?id=eq.${enc(d.id)}`, { status: 'done', updated_at: new Date().toISOString() }, 'return=minimal').catch(() => {})
+  return { ...d, status: 'done' }
 }
 // Annuler / refuser un duel : le supprime (l'invitation disparaît des deux côtés).
 export async function cancelDuel(id) {
@@ -199,7 +212,8 @@ export async function sentDuels() {
 // Duels acceptés (« live ») où je suis impliqué : à jouer ou en attente de l'autre.
 export async function liveDuels() {
   const me = deviceId()
-  return getJSON(rest(`friend_duel?select=*&or=(a_device.eq.${enc(me)},b_device.eq.${enc(me)})&status=eq.live&order=updated_at.desc&limit=50`))
+  const duels = await getJSON(rest(`friend_duel?select=*&or=(a_device.eq.${enc(me)},b_device.eq.${enc(me)})&status=eq.live&order=updated_at.desc&limit=50`))
+  return Promise.all(duels.map(terminer))
 }
 export function myTurnToPlay(d, me = deviceId()) {
   return d.a_device === me ? !d.a_done : !d.b_done

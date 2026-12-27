@@ -1,4 +1,4 @@
-import {useMemo,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState} from 'react'
 import {Link,Navigate,useNavigate,useParams} from 'react-router-dom'
 import {useStore,useThemeTimer} from '../store.jsx'
 import {getSubject,getChapter,themeChapters} from '../data/index.js'
@@ -21,7 +21,7 @@ export default function Missions() {
  return <MissionPage key={(state.account?.id || 'trial')+':'+sid+':'+tid+':'+cidx} sid={sid} tid={tid} index={Number(cidx)}/>
 }
 function MissionPage({sid,tid,index}) {
- const {state,recordMission}=useStore(),navigate=useNavigate()
+ const {state,recordMission,setLastChapter}=useStore(),navigate=useNavigate()
  const m=missionMessages[state.lang] || missionMessages.fr
  const subject=getSubject(sid),theme=getChapter(tid)
  const mission=useMemo(()=>Number.isInteger(index)&&index>=0?chapterMission(tid,index):null,[tid,index])
@@ -32,6 +32,7 @@ function MissionPage({sid,tid,index}) {
  const results=useRef([])
  const heading=useRef(null)
  useThemeTimer(tid)
+ useEffect(()=>{if(mission)setLastChapter(sid,tid)},[mission,sid,tid,setLastChapter])
  const playingGame=useMemo(()=>{
   if(!run || !mission)return null
   const game=run==='boss'?mission.rounds[round]:mission.practice[run]

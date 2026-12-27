@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { fmtNombre, lireNombre, melanger } from '../saisie.js'
 import { ordreDesChoix } from '../tirage.js'
-import { SEUIL_EXO, corrigerSaisie, estNumerique } from '../exercices.js'
+import { SEUIL_EXO, nombreSaisi, corrigerSaisie, estNumerique } from '../exercices.js'
 import { BarreAction, Question, Retour, Touche } from './commun.jsx'
 import { BoutonMoins } from '../../games/common.jsx'
 import { CarteVF } from './VraiFaux.jsx'
@@ -104,7 +104,7 @@ function Saisie({ item, xp, onFini, onSuite, libelleSuite }) {
     ev.preventDefault()
     if (statut) return
     if (!valeur.trim()) { setMessage('Écris ta réponse avant de vérifier.'); return }
-    const n = chiffre ? lireNombre(valeur, { entier: Number.isInteger(item.reponse) }) : null
+    const n = chiffre ? nombreSaisi(item, valeur, (v) => lireNombre(v, { entier: Number.isInteger(item.reponse) })) : null
     if (chiffre && n === null) { setMessage('Écris seulement un nombre, par exemple 1 250 ou 12,5.'); return }
     const s = corrigerSaisie(item, valeur, n, { langue: /^(p1-)?lng-/.test(labo?.id || '') })
     setMessage(''); setStatut(s); xp(s !== 'faux', indice ? 0.5 : 1); onFini(s !== 'faux')

@@ -42,7 +42,7 @@ function Accueil() {
   const [mode, setMode] = useState(MODES.reel)
   const [copies, setCopies] = useState(() => lireCopies(compte, labo.id))
   const [voir, setVoir] = useState(null)
-  const [enCours, setEnCours] = useState(() => reprise.lire('epreuve'))
+  const [enCours, setEnCours] = useState(() => reprise.toutes('epreuve'))
   const versions = versionsDe(epreuves)
   const meilleure = (id) => copies.filter((c) => c.vid.split('~')[0] === id && c.mode === MODES.reel).reduce((m, c) => Math.max(m, c.note), -1)
 
@@ -50,7 +50,7 @@ function Accueil() {
     const ep = epreuveDeVersion(epreuves, voir.vid)
     if (ep) return <Correction ep={ep} mode={voir.mode} reponses={voir.reponses} duree={voir.duree} vid={voir.vid} retour={() => setVoir(null)} />
   }
-  const enCoursEp = enCours && epreuveDeVersion(epreuves, enCours.vid)
+  const copiesEnCours = enCours.map((c) => ({ c, titre: epreuveDeVersion(epreuves, c.vid)?.titre })).filter((x) => x.titre)
   const lancer = (v) => navigate(adresseVersion(labo, v.genere ? `${v.id}~${Math.floor(Math.random() * 1e9) + 1}` : v.id, mode))
   return (
     <section className="space-y-3" aria-labelledby="ep-accueil-titre" data-no-translate lang="fr" data-epreuve-accueil>
@@ -70,16 +70,16 @@ function Accueil() {
         </fieldset>
       </div>
 
-      {enCoursEp && (
-        <div className="card p-4 space-y-2" data-ep-en-cours>
-          <p className="font-semibold">Copie en cours : {enCoursEp.titre}</p>
-          <p className="text-sm labo-doux">{enCours.repondues ?? 0} sur {enCours.total ?? '?'} répondues{enCours.mode === MODES.reel ? ` · ${formatDuree(enCours.ecoule || 0)}` : ' · mode guidé'}</p>
+      {copiesEnCours.map(({ c, titre }) => (
+        <div key={c.vid} className="card p-4 space-y-2" data-ep-en-cours>
+          <p className="font-semibold">Copie en cours : {titre}</p>
+          <p className="text-sm labo-doux">{c.repondues ?? 0} sur {c.total ?? '?'} répondues{c.mode === MODES.reel ? ` · ${formatDuree(c.ecoule || 0)}` : ' · mode guidé'}</p>
           <div className="flex flex-wrap gap-2">
-            <Link className="btn-primary labo-petit" to={adresseVersion(labo, enCours.vid, enCours.mode)} data-ep-reprendre>Reprendre ma copie</Link>
-            <button type="button" className="btn-ghost labo-petit" onClick={() => { reprise.effacer('epreuve'); setEnCours(null) }}>Abandonner</button>
+            <Link className="btn-primary labo-petit" to={adresseVersion(labo, c.vid, c.mode)} data-ep-reprendre>Reprendre ma copie</Link>
+            <button type="button" className="btn-ghost labo-petit" onClick={() => { reprise.effacer('epreuve', c.vid); setEnCours(reprise.toutes('epreuve')) }}>Abandonner</button>
           </div>
         </div>
-      )}
+      ))}
 
       <ul className="ep-versions" aria-label="Versions de l’épreuve">
         {versions.map((v) => {
@@ -140,7 +140,7 @@ function Passage({ ep }) {
   const { labo, compte, reprise, noter, gagner, badge, resultat } = useLabo()
   const [params] = useSearchParams()
   const navigate = useNavigate()
-  const sauvee = useMemo(() => { const r = reprise.lire('epreuve'); return r && r.vid === ep.vid && !r.rendu ? r : null }, [reprise, ep.vid])
+  const sauvee = useMemo(() => { const r = reprise.lire('epreuve', ep.vid); return r && r.vid === ep.vid && !r.rendu ? r : null }, [reprise, ep.vid])
   const mode = sauvee?.mode || (params.get('mode') === 'guide' ? MODES.guide : MODES.reel)
   const [reponses, setReponses] = useState(() => sauvee?.reponses || {})
   const [verifies, setVerifies] = useState(() => sauvee?.verifies || {})
@@ -190,7 +190,7 @@ function Passage({ ep }) {
     dejaRendu.current = true
     const secondes = Math.round(lire())
     const n = noterCopie(ep, mode, reponses)
-    reprise.effacer('epreuve')
+    reprise.effacer('epreuve', ep.vid)
     garderCopie(compte, labo.id, { vid: ep.vid, titre: ep.titre, mode, note: n.note, max: NOTE_SUR, duree: secondes, date: Date.now(), reponses })
     for (const { ex, q, cle } of questions) noter('epreuve', `${ep.vid}|${cle}`, n.resultats[cle].statut === 'juste')
     if (mode === MODES.reel) resultat('epreuve', pourcentage(n.note))

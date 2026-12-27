@@ -5,7 +5,7 @@
 import { ALL_CHAPTERS, getSubject, matiereChargee } from '../data/index.js'
 import { CHAPITRES_PROGRAMME } from '../data/chapitresProgramme/index.js'
 import { laboAuto, matiereAvecLaboAuto } from './auto.js'
-import { laboDuChapitre, labosLecture, lesLabos, titreCourt } from './index.js'
+import { laboDuChapitre, labosDuTheme, labosLecture, lesLabos, titreCourt } from './index.js'
 
 import { CODES_LANGUES, LANGUES, estLecture } from './lecture.js'
 import { etatLabo, jauge } from './progression.js'
@@ -50,6 +50,13 @@ export function plan(subjectId) {
         if (!labo || vus.has(labo.id)) continue
         vus.add(labo.id)
         lignes.push({ cle: labo.id, labo, titre: riche ? titreRiche(riche) : labo.chapitre, riche: !!riche })
+        // Un second Labo sur la même section (ex. les épreuves de coûts) a sa propre ligne.
+        for (const autre of labosDuTheme(theme.id)) {
+          if (vus.has(autre.id) || !autre.sections.includes(i) || laboDuChapitre(theme.id, i) === autre) continue
+          if (autre.sections.some((k) => laboDuChapitre(theme.id, k) === autre)) continue // déjà le premier ailleurs
+          vus.add(autre.id)
+          lignes.push({ cle: autre.id, labo: autre, titre: titreRiche(autre), riche: true })
+        }
       }
       return { titre: g.titre, lignes }
     }).filter((g) => g.lignes.length)

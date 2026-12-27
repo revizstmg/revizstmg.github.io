@@ -33,5 +33,5 @@ test('changement de compte dans profil ouvert : formulaire suit B',async({page},
 test('OAuth refus simple : message visible et connexion utilisable',async({page})=>{
  const erreurs=await preparer(page,null);await page.route('https://*.supabase.co/**',r=>r.fulfill({json:{external:{google:true}}}))
  await page.goto('./#error=access_denied&error_description=Refus%20Google')
- await expect(page.getByRole('dialog').getByText('Refus Google',{exact:true})).toBeVisible();await page.locator('#w-email').fill('nouveau@test.fr');await page.locator('#w-pass').fill('Motdepasse123');await expect(page.getByRole('dialog').getByRole('button',{name:'Se connecter',exact:true})).toBeEnabled();expect(erreurs).toEqual([])
+ await expect(page.getByRole('dialog').getByText('Connexion annulée. Réessaie quand tu veux.',{exact:true})).toBeVisible();await page.locator('#w-email').fill('nouveau@test.fr');await page.locator('#w-pass').fill('Motdepasse123');await expect(page.getByRole('dialog').getByRole('button',{name:'Se connecter',exact:true})).toBeEnabled();expect(erreurs).toEqual([])
 })

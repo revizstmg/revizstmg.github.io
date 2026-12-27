@@ -13,6 +13,8 @@ const TILES = [
 ]
 
 // `depart` / `onEtape` : une partie quittée reprend où elle en était, la question en cours comptant comme ratée.
+const sansGras = (x) => String(x ?? '').replace(/\*\*/g, '')
+
 export default function KahootQuiz({ questions, onDone, depart = null, onEtape }) {
   const t = useT()
   const reprise = depart && Number.isInteger(depart.i) && depart.i <= questions.length ? depart : null
@@ -81,7 +83,7 @@ export default function KahootQuiz({ questions, onDone, depart = null, onEtape }
 
       {/* Question */}
       <div className="card mb-4 p-6 text-center">
-        <p className="font-display text-xl font-semibold leading-snug text-balance">{q.q}</p>
+        <p className="font-display text-xl font-semibold leading-snug text-balance">{sansGras(q.q)}</p>
       </div>
 
       {/* Tuiles de réponse */}
@@ -107,7 +109,7 @@ export default function KahootQuiz({ questions, onDone, depart = null, onEtape }
               }}
             >
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/25 text-lg" aria-hidden>{tile.shape}</span>
-              <span className="flex-1">{c}</span>
+              <span className="flex-1">{sansGras(c)}</span>
               {answered && isAns && <span aria-hidden>✓</span>}
               {answered && isMine && !isAns && <span aria-hidden>✗</span>}
             </button>

@@ -467,7 +467,7 @@ html.dark [data-univers='quete'], html.dark .labo-panneau[data-labo-theme='quete
 .labo-instruments[data-univers] .labo-instrument:focus-visible { outline-color: var(--u-glow); }
 .labo-carte-monde[data-univers] { --c-ink: var(--u-ink); --c-card: var(--u-paper); --c-accent-fort: var(--u-acc); --c-accent-texte: var(--u-acct); --labo-trait: color-mix(in srgb, var(--u-trait) 45%, transparent); --labo-route: var(--u-acc); background-color: var(--u-paper); border-color: var(--u-trait); box-shadow: inset 0 0 40px color-mix(in srgb, var(--u-trait) 30%, transparent), 0 10px 24px -16px #000; }
 html.dark .labo-carte-monde[data-univers] { box-shadow: inset 0 0 50px #0006; }
-.labo-carte-monde[data-univers] .labo-etoiles { color: color-mix(in srgb, var(--u-trait) 50%, transparent); }
+.labo-carte-monde[data-univers] .labo-etoiles { color: color-mix(in srgb, var(--u-trait, var(--labo-trait, #8a7a5c)) 50%, transparent); }
 .labo-ile-art { filter: drop-shadow(0 6px 6px color-mix(in srgb, var(--u-ink, #3b2a17) 40%, transparent)); }
 
 /* Décor du fond de carte, par univers */

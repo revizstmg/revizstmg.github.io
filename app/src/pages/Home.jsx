@@ -28,7 +28,9 @@ export default function Home() {
       ? Math.round(realSubjects.reduce((a, s) => a + subjectScore(state, s.id), 0) / realSubjects.length)
       : 0
 
-  const position = readPosition(state.account?.id)
+  // Le dernier thème ouvert, où que ce soit (cours, maths, missions, Scroll) ; la page précise vient du repère de lecture.
+  const repere = readPosition(state.account?.id)
+  const position = !state.lastChapter || repere?.themeId === state.lastChapter.chapterId ? repere : [readPosition(state.account?.id, state.lastChapter.subjectId)].find((p) => p?.themeId === state.lastChapter.chapterId) || null
   const recent = position && realSubjects.some((s) => s.id === position.subjectId) ? getChapter(position.themeId) : null
   const previous = state.lastChapter ? getChapter(state.lastChapter.chapterId) : null
   const last = recent || (previous && realSubjects.some((s) => s.id === previous.subjectId) ? previous : null)

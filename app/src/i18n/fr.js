@@ -370,7 +370,7 @@ export default {
   // pages badges / favoris
   myBadges: 'Mes badges', myFavorites: 'Mes favoris', badgesOf: 'Les badges de', favoritesOf: 'Les favoris de',
   unlocked: 'débloqués', earnedCheck: 'Obtenu ✓', resetProgress: 'Réinitialiser ma progression',
-  resetConfirm: 'Effacer toute ta progression (XP, badges, scores) ? Elle sera effacée de ton compte et de tous tes appareils.',
+  resetConfirm: 'Effacer toute ta progression (XP, badges, scores) ? Elle sera effacée de ton compte et de tous tes appareils. Tes notes, tes fiches, ton Grand Oral et ton étude de gestion sont conservés.',
   noFavYet: 'Aucun chapitre en favori pour l’instant.',
   addFavHint: 'Ajoute-en avec l’étoile ☆ sur une page de thème.',
   removeFav: 'Retirer des favoris', addFav: 'Ajouter aux favoris',
@@ -428,6 +428,7 @@ export default {
   friendMatched: "Vous êtes maintenant amis : cette personne t’avait déjà envoyé une demande.",
   duelAbandon: "Abandonner",
   duelAbandonConfirm: "Abandonner ce duel ? Il disparaîtra pour vous deux.",
+  duelAbandonPerdu: "Abandonner ce duel ? L’autre joueur a déjà joué : tu auras 0 point.",
   deckTrimmed: "{n} cartes en trop n’ont pas été importées (400 au maximum)",
   classesPartial: "{a} classe(s) créée(s) sur {b}. Tu pourras créer les autres depuis la page Classe.",
   amisATraiter: "en attente de ta réponse",

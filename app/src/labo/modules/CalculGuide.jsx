@@ -21,10 +21,10 @@ export default function CalculGuide() {
 }
 
 function Calcul({ stock }) {
-  const { entreprise, nouvelleEntreprise, gagner, badge, resultat } = useLabo()
+  const { entreprise, garderLeCalcul, nouvelleEntreprise, gagner, badge, resultat } = useLabo()
   const [saisies, setSaisies] = useState(stock.saisies)
   const [etats, setEtats] = useState(stock.etats) // id → { fini: 'juste' | 'solution', erreurs, indice, message, ton }
-  useEffect(() => { stock.saisies = saisies; stock.etats = etats }, [saisies, etats, stock])
+  useEffect(() => { stock.saisies = saisies; stock.etats = etats; garderLeCalcul?.() }, [saisies, etats, stock, garderLeCalcul])
 
   const lignes = entreprise.lignes
   const termines = lignes.filter((l) => etats[l.id]?.fini).length

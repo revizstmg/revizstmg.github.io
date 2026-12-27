@@ -20,6 +20,12 @@ functions/         examen-blanc, revizstmg-paiement, revizstmg-rappels, fiche-vi
 
 `cleanup-account`, `accept-member` et `notify-email` appartiennent à NAH : ne pas y toucher.
 
+Le 26 décembre, avec l'accord du propriétaire, `migrations/20261226204047_revizstmg_donnees_protegees.sql` a été
+appliquée : photos intégrées seulement, forme et taille des données vérifiées, noms uniques dans une classe, message
+d'un élève modifiable par lui seul, duel terminé par la base, QCM accepté gardé (sans auteur) quand son auteur supprime
+son compte, essais de codes limités. Aucune ligne existante n'a été modifiée. Le 27 décembre, `functions/revizstmg-rappels`
+a été redéployée (version 7) : une adresse invalide n'arrête plus l'envoi aux autres élèves.
+
 Le 25 décembre, avec l'accord du propriétaire, `migrations/20261225090000_revizstmg_protections.sql`
 a été appliquée (version `20261225203945` dans l'historique de Supabase) : exclusion et départ d'une classe,
 inscription par code, contenu d'une classe supprimée, réactions du mur comptées par la base, duels et demandes

@@ -50,6 +50,31 @@ export function etudeGestionVide() {
 // Grand Oral (Terminale) : les deux questions et le plan, puis, comme pour
 // l'étude de gestion, l'organisation qui les illustre, les sources, l'analyse
 // et les arguments A-E-I (chacun rattaché à la question 1 ou 2).
+// `dates` : date de modification de chaque champ, pour que deux appareils ouverts en même temps ne s'effacent pas l'un l'autre.
+export function modifierDossier(avant, apres, maintenant = Date.now()) {
+  const maj = Math.max(maintenant, nombre(avant?.maj) + 1)
+  const dates = avant?.dates ? { ...avant.dates }
+    : Object.fromEntries(Object.keys(avant || {}).filter((k) => k !== 'maj' && rempli(avant[k])).map((k) => [k, nombre(avant.maj)]))
+  for (const k of new Set([...Object.keys(avant || {}), ...Object.keys(apres || {})])) {
+    if (k !== 'maj' && k !== 'dates' && !memeValeur(avant?.[k], apres?.[k])) dates[k] = maj
+  }
+  return { ...apres, dates, maj }
+}
+const rempli = (v) => (Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? Object.keys(v).length > 0 : !!v)
+function fusionDossier(x, y, vide) {
+  const a = x || {}, b = y || {}
+  if (!a.dates && !b.dates) return { ...vide, ...(nombre(b.maj) > nombre(a.maj) ? b : a) }
+  const date = (d, k) => (d.dates ? nombre(d.dates[k]) : rempli(d[k]) ? nombre(d.maj) : 0)
+  const out = { ...vide }, dates = {}
+  for (const k of new Set([...Object.keys(vide), ...Object.keys(a), ...Object.keys(b)])) {
+    if (k === 'maj' || k === 'dates') continue
+    const da = date(a, k), db = date(b, k)
+    const v = db > da ? b[k] : da > db ? a[k] : rempli(a[k]) ? a[k] : b[k]
+    if (v !== undefined) out[k] = v
+    if (da || db) dates[k] = Math.max(da, db)
+  }
+  return { ...out, dates, maj: Math.max(nombre(a.maj), nombre(b.maj)) }
+}
 export function grandOralVide() {
   return { spec: '', q1: '', q2: '', notes: '', organisation: '', sources: [], analyse: {}, arguments: [], maj: 0 }
 }
@@ -137,13 +162,19 @@ function elements(valeur, def) {
 export function noter(avant, apres, { appareil: ici = appareil(), maintenant = Date.now() } = {}) {
   if (!apres || apres === avant) return apres
   const m = avecMeta(avant)
-  let change = !metaDe(avant)
+  // Récompenses uniques (jour, défi, semaine, lot) : leur apport porte un nom fixe au lieu du nom de l'appareil. Reçues sur
+  // deux appareils, elles ne comptent qu'une fois, puisque la fusion garde le plus grand apport de chaque nom.
+  const { _uniques: uniques = [], ...propre } = apres
+  if (uniques.length) apres = propre
+  let change = !metaDe(avant) || uniques.length > 0
   for (const f of COMPTEURS) {
-    const d = nombre(apres[f]) - nombre(avant?.[f])
-    if (!d) continue
+    let d = nombre(apres[f]) - nombre(avant?.[f])
+    const nommes = uniques.filter((u) => u[f] && !m.compteurs[f]?.[u.nom])
+    if (!d && !nommes.length) continue
     const par = { ...(m.compteurs[f] || {}) }
+    for (const u of nommes) { par[u.nom] = u[f]; d -= u[f][0] - u[f][1] }
     const [plus, moins] = par[ici] || [0, 0]
-    par[ici] = d > 0 ? [nombre(plus) + d, nombre(moins)] : [nombre(plus), nombre(moins) - d]
+    if (d) par[ici] = d > 0 ? [nombre(plus) + d, nombre(moins)] : [nombre(plus), nombre(moins) - d]
     m.compteurs = { ...m.compteurs, [f]: par }
     change = true
   }
@@ -154,13 +185,14 @@ export function noter(avant, apres, { appareil: ici = appareil(), maintenant = D
     for (const id of new Set([...a.keys(), ...b.keys()])) {
       if (memeValeur(a.get(id), b.get(id))) continue
       dates ||= { ...(m.items[k] || {}) }
-      dates[cleCourte(id)] = maintenant
+      // Jamais avant la date déjà notée : un appareil dont l'horloge avance n'annule pas une correction faite après.
+      dates[cleCourte(id)] = Math.max(maintenant, nombre(dates[cleCourte(id)]) + 1)
     }
     if (dates) { m.items = { ...m.items, [k]: dates }; change = true }
   }
   for (const k of CHAMPS) {
     if (memeValeur(avant?.[k], apres[k])) continue
-    m.champs = { ...m.champs, [k]: maintenant }
+    m.champs = { ...m.champs, [k]: Math.max(maintenant, nombre(m.champs[k]) + 1) }
     change = true
   }
   return change ? { ...apres, _sync: m } : apres
@@ -203,14 +235,43 @@ export function detacherEssai(s) {
 
 // Remise à zéro demandée par l'élève sur un appareil : la copie d'un autre appareil, plus ancienne, ne doit pas faire
 // revenir ce qui a été effacé. Les compteurs, eux, sont déjà gérés par leurs apports.
-const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], achats: {}, shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, grandOral: grandOralVide(), etudeGestion: null, parcours: null, labo: null }
+const EFFACES = { chapters: {}, badges: [], srs: {}, missions: {}, history: {}, themeTime: {}, owned: [], achats: {}, shopRewards: {}, streak: { count: 0, last: null }, weekly: { week: null, done: [] }, dailyChallenge: {}, parcours: null, labo: null }
 const apresRemiseAZero = (s, sien, autre) => (nombre(autre) > nombre(sien) ? { ...s, ...EFFACES } : s)
+
+// Une valeur abîmée (mauvais type, entrée vide) ferait planter toutes les pages : elle est retirée. Une série datée du
+// futur (horloge déréglée) bloquerait les jours suivants : elle est ramenée à aujourd'hui.
+const OBJETS = ['missions', 'chapters', 'srs', 'history', 'themeTime', 'themeTimeInvalid', 'notes', 'shopRewards', 'achats', 'streak', 'weekly', 'dailyChallenge']
+const LISTES = ['badges', 'favorites', 'owned', 'savedDecks', 'fiches', 'erreurs', 'reussites', 'notesClasse', 'amisBloques']
+const LISTES_TEXTE = ['badges', 'favorites', 'owned']
+const estObjet = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
+export function assainir(s, maintenant = Date.now()) {
+  if (!estObjet(s)) return s
+  const out = { ...s }
+  for (const k of OBJETS) if (out[k] != null && !estObjet(out[k])) out[k] = {}
+  for (const k of LISTES) {
+    if (out[k] == null) continue
+    const bon = LISTES_TEXTE.includes(k) ? (x) => typeof x === 'string' : estObjet
+    if (!Array.isArray(out[k])) out[k] = []
+    else if (!out[k].every(bon)) out[k] = out[k].filter(bon)
+  }
+  for (const k of ['chapters', 'srs']) {
+    if (out[k] && !Object.values(out[k]).every(estObjet)) out[k] = Object.fromEntries(Object.entries(out[k]).filter(([, v]) => estObjet(v)))
+  }
+  if (out.chapters && Object.values(out.chapters).some((c) => !estObjet(c.games))) out.chapters = Object.fromEntries(Object.entries(out.chapters).map(([id, c]) => [id, estObjet(c.games) ? c : { ...c, games: {} }]))
+  if (out.streak?.last > jourLocal(maintenant + 86400000)) out.streak = { ...out.streak, last: jourLocal(maintenant) }
+  if (out.dailyChallenge?.last > jourLocal(maintenant + 86400000)) out.dailyChallenge = { ...out.dailyChallenge, last: jourLocal(maintenant) }
+  return out
+}
+function jourLocal(ms) {
+  const d = new Date(ms)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
 
 // Fusion locale ↔ compte (même utilisateur) : `a` est la copie de l'appareil,
 // `b` celle du compte. Les champs hors progression viennent de `a`.
 export function mergeProgress(a, b, maintenant = Date.now()) {
-  a = repairStudyTime(a)
-  b = repairStudyTime(b)
+  a = repairStudyTime(assainir(a, maintenant))
+  b = repairStudyTime(assainir(b, maintenant))
   if (!b || typeof b !== 'object' || !Object.keys(b).length) return a
   const ma = metaDe(a), mb = metaDe(b)
   const ea = avecMeta(a), eb = avecMeta(b)
@@ -236,6 +297,7 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   const meta = { v: 1, rev: ea.rev, vuServeur: ea.vuServeur, empreinte: ea.empreinte, base: {}, versionBase: ma && mb ? baseRecente.versionBase : out.shopWalletUpdatedAt, compteurs: {}, items: {}, champs: {} }
 
   // Compteurs : apports de chaque appareil (copies récentes) ou ancienne règle.
+  let releve = false
   for (const f of COMPTEURS) {
     let par, base
     if (ma && mb) {
@@ -249,9 +311,13 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
     const brut = base + somme(par)
     const plancher = f === 'coins' || f === 'freezes' ? Math.max(0, brut) : brut
     meta.base[f] = base + (plancher - brut)
+    if (plancher !== brut) releve = true
     if (Object.keys(par).length) meta.compteurs[f] = par
     out[f] = plancher
   }
+
+  // Base relevée : sa version avance, sinon chaque appareil garderait la sienne et les deux soldes resteraient différents.
+  if (releve) meta.versionBase = nombre(meta.versionBase) + 1
 
   // Éléments datés : le plus récemment modifié l'emporte, suppression comprise.
   for (const [k, def] of Object.entries(COLLECTIONS)) {
@@ -334,19 +400,19 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
   const ad = a.dailyChallenge || {}, bd = b.dailyChallenge || {}
   const recent = (bd.last || '') > (ad.last || '') ? bd : ad
   out.dailyChallenge = { last: recent.last || null, streak: recent.streak || 0, best: Math.max(ad.best || 0, bd.best || 0), lastBonus: recent.lastBonus || 0 }
-  // Préparation du Grand Oral : depuis qu'elle contient sources, analyse et
-  // arguments, la version modifiée en dernier l'emporte (`maj`). Une ancienne
+  // Préparation du Grand Oral : chaque champ garde sa version modifiée en dernier (`dates`, ou `maj` pour une copie
+  // écrite par une ancienne version de l'application). Une ancienne
   // préparation sans date se fusionne champ par champ (le texte le plus complet).
   const ga = a.grandOral || {}, gb = b.grandOral || {}
-  if (ga.maj || gb.maj) out.grandOral = { ...grandOralVide(), ...((gb.maj || 0) > (ga.maj || 0) ? gb : ga) }
+  if (ga.maj || gb.maj) out.grandOral = fusionDossier(ga, gb, grandOralVide())
   else {
     const grandOral = {}
     for (const k of new Set([...Object.keys(ga), ...Object.keys(gb)])) grandOral[k] = String(gb[k] || '').length > String(ga[k] || '').length ? gb[k] : (ga[k] ?? gb[k] ?? '')
     out.grandOral = grandOral
   }
-  // Étude de gestion : un seul dossier, on garde la version modifiée en dernier.
+  // Étude de gestion : même règle.
   const ega = a.etudeGestion, egb = b.etudeGestion
-  out.etudeGestion = (egb?.maj || 0) > (ega?.maj || 0) ? egb : (ega || egb || etudeGestionVide())
+  out.etudeGestion = fusionDossier(ega, egb, etudeGestionVide())
 
   // Parcours personnalisé : un seul dossier (objectifs, test de positionnement, base de la semaine).
   // La version modifiée en dernier l'emporte, mais un test de positionnement n'est jamais perdu :

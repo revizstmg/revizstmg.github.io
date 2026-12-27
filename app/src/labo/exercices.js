@@ -75,6 +75,30 @@ export function tirerSeance(exos, niveau, taille, fait, rng = Math.random) {
 // { id, question, reponse: nombre, unite?, tolerance? } ou { id, question, accepte: ['took', …] } ; indice, explication, section, niveau.
 const aplatir = (t) => String(t ?? '').normalize('NFC').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!?;,\s]+$/g, '').replace(/\s+/g, ' ').trim()
 const sansAccent = (t) => aplatir(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+// Hors langues, la ponctuation interne ne compte pas (« C.S.E. », « dommages-intérêts »), ni les mots déjà donnés par la
+// question (« licenciement abusif » pour « Quel adjectif qualifie un licenciement… »).
+const mots = (t, accents = false) => (accents ? aplatir(t) : sansAccent(t)).replace(/\b([a-z])\.(?=[a-z](?:\.|\b))/g, '$1').replace(/[^\p{L}\p{N}'\s]/gu, ' ').replace(/\b[ldnsc]'/g, ' ').split(/\s+/).filter(Boolean)
+const PETITS = new Set(['l', 'd', 'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'et', 'est', 'c', 'ce', 'cet', 'cette', 'il', 'elle'])
+function memesMots(question, reponse, saisie, accents) {
+  const r = mots(reponse, accents), s = mots(saisie, accents)
+  if (!r.length) return false
+  const i = s.findIndex((_, k) => r.every((m, j) => s[k + j] === m))
+  if (i < 0) return r.join('') === s.join('')
+  const donnes = new Set(mots(question))
+  return [...s.slice(0, i), ...s.slice(i + r.length)].every((m) => PETITS.has(m) || donnes.has(sansAccent(m)))
+}
+// Le nombre écrit par l'élève, avec ou sans unité (« 112 k€ », « 5 ans », « 30 milliards ») : seule une unité attendue ou
+// nommée dans la question est acceptée, jamais une autre.
+export function nombreSaisi(item, saisie, lire) {
+  const m = /^(\s*[-−–+(]?\s*\d[\d\s\u00a0\u202f.,']*\)?)\s*(.*)$/s.exec(String(saisie ?? ''))
+  const reste = m && m[2].trim()
+  if (!reste) return lire(saisie)
+  const brut = (t) => sansAccent(t).replace(/\s/g, '')
+  if (item.unite && brut(reste) === brut(item.unite)) return lire(m[1])
+  if (lire(saisie) !== null) return lire(saisie)
+  const connus = new Set([...mots(item.question), ...mots(item.unite)])
+  return mots(reste).every((x) => PETITS.has(x) || connus.has(x) || connus.has(`${x}s`) || connus.has(x.replace(/s$/, ''))) ? lire(m[1]) : null
+}
 export const estNumerique = (item) => typeof item?.reponse === 'number'
 // 'juste', 'accent' (juste à un accent près), 'faux'. `nombre` : la saisie déjà lue (lireNombre) pour une réponse chiffrée.
 // `langue` : en langues, l'article fait partie de la réponse ; ailleurs « le bilan » vaut « bilan ».
@@ -84,5 +108,7 @@ export function corrigerSaisie(item, saisie, nombre, { langue = false } = {}) {
   if ((item.accepte || []).some((a) => aplatir(a) === s)) return 'juste'
   const sansArticle = (t) => aplatir(t).replace(/^(l'|d'|le |la |les |un |une |des |du |de la |de l')/, '')
   if (!langue && sansArticle(s) && (item.accepte || []).some((a) => sansArticle(a) === sansArticle(s))) return 'juste'
+  if (!langue && (item.accepte || []).some((a) => memesMots(item.question, a, s, true))) return 'juste'
+  if (!langue && (item.accepte || []).some((a) => memesMots(item.question, a, s, false))) return 'accent'
   return (item.accepte || []).some((a) => sansAccent(a) === sansAccent(s) || (!langue && sansAccent(sansArticle(a)) === sansAccent(sansArticle(s)))) ? 'accent' : 'faux'
 }

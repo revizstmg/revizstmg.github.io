@@ -322,9 +322,10 @@ export function ChapitresScroll() {
 // Les exercices d'un chapitre, un par écran.
 export function FluxScroll() {
   const { sid, tid, cidx } = useParams()
-  const { state, addXp } = useStore()
+  const { state, addXp, setLastChapter } = useStore()
   const navigate = useNavigate()
   const theme = getChapter(tid)
+  useEffect(() => { if (theme && theme.subjectId === sid) setLastChapter(sid, tid) }, [theme, sid, tid, setLastChapter])
   const chapitres = useMemo(() => (theme && theme.subjectId === sid ? chapitresDuTheme(tid) : []), [theme, sid, tid])
   const chapitre = chapitres.find((c) => String(c.idx) === String(cidx))
   const niveau = useNiveauAcces()

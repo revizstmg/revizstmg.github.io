@@ -18,7 +18,7 @@ fi
 runuser -u postgres -- "$BIN/pg_ctl" -D "$DOSSIER/data" -o "-p $PORT -k $DOSSIER -c listen_addresses=''" -l "$DOSSIER/log.txt" start >/dev/null 2>&1 || true
 sleep 1
 P="psql -h $DOSSIER -p $PORT -U postgres -q -v ON_ERROR_STOP=1"
-$P -c "drop database if exists essai" -c "create database essai" >/dev/null 2>&1
+$P -c "drop database if exists essai" -c "create database essai encoding 'UTF8' template template0 lc_collate 'C.UTF-8' lc_ctype 'C.UTF-8'" >/dev/null 2>&1
 $P -d essai -f "$ICI/imitation-supabase.sql" >/dev/null
 for f in "$RACINE"/migrations/*.sql "$@"; do
   grep -v "create extension if not exists pg_cron" "$f" | $P -d essai >/dev/null 2>&1 || { echo "ÉCHEC : $f"; grep -v "create extension if not exists pg_cron" "$f" | $P -d essai; exit 1; }

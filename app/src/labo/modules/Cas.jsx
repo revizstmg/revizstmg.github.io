@@ -5,7 +5,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
-import { SEUIL_EXO } from '../exercices.js'
+import { SEUIL_EXO, cleExo } from '../exercices.js'
+import { exosFaits } from '../progression.js'
 import { ordreDesChoix, ordreValide } from '../tirage.js'
 import { Astuce, Question, Suite } from './commun.jsx'
 import { Txt } from './bidi.jsx'
@@ -27,10 +28,14 @@ function reprendre(liste, r) {
 }
 
 export default function Cas() {
-  const { donnees, reprise } = useLabo()
+  const { donnees, reprise, progression, labo } = useLabo()
   const cas = donnees.cas
   const [depart, setDepart] = useState(() => reprendre(cas, reprise.lire('cas')))
-  const [courant, setCourant] = useState(depart?.courant || 0)
+  const [courant, setCourant] = useState(() => {
+    if (depart) return depart.courant
+    const ok = new Set(exosFaits(progression, labo.id)?.ok || [])
+    return Math.max(0, cas.findIndex((c) => !ok.has(cleExo('cas', c.id)))) // le premier cas pas encore réussi
+  })
   const [partie, setPartie] = useState(0)
   const suivant = () => { setDepart(null); setCourant((c) => (c + 1) % cas.length); setPartie((p) => p + 1) }
   return <Partie key={`${courant}-${partie}`} cas={cas[courant]} numero={courant} total={cas.length} suivant={suivant} depart={depart} />

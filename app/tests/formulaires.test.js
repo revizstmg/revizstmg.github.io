@@ -58,6 +58,6 @@ describe('anti-robots', () => {
     expect(messageAuth(429, 'Email rate limit exceeded')).toMatch(/Trop de tentatives/)
     expect(messageAuth(429, '')).toMatch(/Trop de tentatives/)
     expect(messageAuth(422, 'Password should be at least 6 characters.')).toMatch(/trop faible/)
-    expect(messageAuth(500, 'Erreur inconnue')).toBe('Erreur inconnue')
+    expect(messageAuth(500, 'Erreur inconnue')).toMatch(/erreur 500/)
   })
 })

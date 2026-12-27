@@ -8,8 +8,8 @@ test('FAQ et guide en allemand : phrases entières, sans reste de français, san
   for (const route of ['faq', 'guide']) {
     await page.goto(`./#/${route}`)
     await expect(page.locator('main h1, h1').first()).toBeVisible()
-    const texte = await page.locator('main').innerText()
-    expect(texte, route).not.toMatch(/\b(choisis|saisis|Sur l[’']écran|Va dans|ton compte|Ouvre)\b/)
+    // Les traductions arrivent juste après la page.
+    await expect(page.locator('main'), route).not.toContainText(/\b(choisis|saisis|Sur l[’']écran|Va dans|ton compte|Ouvre)\b/, { useInnerText: true })
   }
   await page.goto('./#/faq')
   await expect(page.getByText('Wie erstelle ich ein Konto?')).toBeVisible()
