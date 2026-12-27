@@ -116,6 +116,6 @@ for (const [description, expected] of [
   const replaceState = vi.fn()
   vi.stubGlobal('history', { replaceState })
   // L'élève lit une phrase en français ; le motif du fournisseur, décodé une seule fois, reste à part.
-  expect(await api.consumeOAuthRedirect()).toEqual({ error: expect.stringMatching(/La connexion a échoué/), detail: expected })
+  expect(await api.consumeOAuthRedirect()).toEqual({ error: expect.stringMatching(/Connexion annulée/), detail: expected })
   expect(replaceState).toHaveBeenCalledWith(null, '', '/')
 })

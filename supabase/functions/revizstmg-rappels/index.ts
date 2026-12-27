@@ -63,8 +63,8 @@ async function jetonVapid(audience: string, privee: string) {
 
 // Envoie un rappel sans contenu. Renvoie le statut HTTP du service de notification.
 async function envoyer(endpoint: string, k: Cles) {
-  const jeton = await jetonVapid(new URL(endpoint).origin, k.privee)
   try {
+    const jeton = await jetonVapid(new URL(endpoint).origin, k.privee)
     const r = await fetch(endpoint, {
       method: 'POST',
       signal: AbortSignal.timeout(10000), // un service muet ne bloque pas les autres rappels
@@ -92,11 +92,12 @@ Deno.serve(async (req) => {
       const k = await cles()
       const dus: { endpoint: string }[] = (await rpc('revizstmg_push_a_envoyer')) || []
       let ok = 0
-      for (const a of dus) {
+      // Vingt à la fois : un service muet ne retarde plus tous les autres.
+      for (let i = 0; i < dus.length; i += 20) await Promise.all(dus.slice(i, i + 20).map(async (a) => {
         const statut = await envoyer(a.endpoint, k)
         if (statut >= 200 && statut < 300) ok++
-        await rpc('revizstmg_push_resultat', { p_endpoint: a.endpoint, p_statut: statut })
-      }
+        try { await rpc('revizstmg_push_resultat', { p_endpoint: a.endpoint, p_statut: statut }) } catch { /* rappel suivant */ }
+      }))
       return Response.json({ dus: dus.length, envoyes: ok }, { headers: CORS })
     }
     return new Response('Méthode non prise en charge', { status: 405, headers: CORS })

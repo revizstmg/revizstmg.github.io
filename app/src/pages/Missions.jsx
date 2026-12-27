@@ -14,14 +14,14 @@ import './Missions.css'
 const cours = { fr: 'Cours', en: 'Lessons', es: 'Cursos', it: 'Lezioni', de: 'Kurse', ar: 'الدروس' }
 
 export default function Missions() {
- const {state,setLastChapter}=useStore(),{sid,tid,cidx}=useParams()
+ const {state}=useStore(),{sid,tid,cidx}=useParams()
  if(!state.track)return <Navigate to="/" replace/>
  const visibles=state.account?.role==='prof'?subjectsForProf(state.track):missionSubjects(state.track)
  if(!visibles.some(s=>s.chapters?.length&&s.id===sid&&s.chapters.some(t=>t.id===tid)))return <Introuvable retour={{to:'/cours',label:cours[state.lang] || cours.fr}}/>
  return <MissionPage key={(state.account?.id || 'trial')+':'+sid+':'+tid+':'+cidx} sid={sid} tid={tid} index={Number(cidx)}/>
 }
 function MissionPage({sid,tid,index}) {
- const {state,recordMission}=useStore(),navigate=useNavigate()
+ const {state,recordMission,setLastChapter}=useStore(),navigate=useNavigate()
  const m=missionMessages[state.lang] || missionMessages.fr
  const subject=getSubject(sid),theme=getChapter(tid)
  const mission=useMemo(()=>Number.isInteger(index)&&index>=0?chapterMission(tid,index):null,[tid,index])

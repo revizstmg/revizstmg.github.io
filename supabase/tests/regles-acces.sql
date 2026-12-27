@@ -194,7 +194,7 @@ select (select count(*) from leaderboard where class_code = 'stmg-abcdefgh' and 
 reset role;
 set session_replication_role = replica;
 insert into revizstmg_signalements (page, message, auteur) values ('/test', 'Signalement de A', 'aaaaaaaa-0000-4000-8000-000000000001');
-insert into revizstmg_prive.abonnements_push (endpoint, p256dh, auth, compte) values ('https://push.test/a', 'p', 'a', 'aaaaaaaa-0000-4000-8000-000000000001');
+insert into revizstmg_prive.abonnements_push (endpoint, p256dh, auth, compte) values ('https://fcm.googleapis.com/a', 'p', 'a', 'aaaaaaaa-0000-4000-8000-000000000001');
 insert into class_duel (class_code, challenger_device, challenger_name, opponent_device, opponent_name) values ('stmg-abcdefgh', 'cccccccc-0000-4000-8000-000000000003', 'P', 'aaaaaaaa-0000-4000-8000-000000000001', 'A');
 insert into class_ban (class_code, device_id) values ('stmg-autre', 'aaaaaaaa-0000-4000-8000-000000000001');
 set session_replication_role = default;
