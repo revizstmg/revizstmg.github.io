@@ -10,11 +10,21 @@ import AccueilProf from '../components/AccueilProf.jsx'
 import { useT, usePublicText } from '../i18n.js'
 
 import { readPosition } from '../data/readingPosition.js'
+import { useRef } from 'react'
+import livre from './accueil-livre.webp'
 import './Home.css'
 
 export default function Home() {
   const { state, derived } = useStore()
   const t = useT(), tr = usePublicText()
+  const relief = useRef(null)
+  // Le livre du bandeau suit à peine la souris. Une image, aucune 3D à charger ; rien ne bouge tout seul.
+  const incliner = (e) => {
+    if (e.pointerType !== 'mouse' || !relief.current) return
+    const r = e.currentTarget.getBoundingClientRect()
+    relief.current.style.setProperty('--x', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(2))
+    relief.current.style.setProperty('--y', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(2))
+  }
 
   // Pas encore de filière choisie → retour à l'écran d'entrée.
   if (!state.track) return <Navigate to="/" replace />
@@ -60,7 +70,8 @@ export default function Home() {
 
   return (
     <div className="home-page home-simple space-y-6">
-      <section className="home-hero" style={{ background: bannerBg }}>
+      <section className="home-hero" style={{ background: bannerBg }} onPointerMove={incliner}>
+        <img ref={relief} className="home-relief" src={livre} alt="" width="720" height="440" />
         <div className="home-hello">
           {(photo || mono) && <span className="monogram home-avatar" aria-hidden>{photo ? <img src={photo} alt="" /> : mono}</span>}
           <div className="min-w-0 flex-1">

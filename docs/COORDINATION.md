@@ -2177,3 +2177,10 @@ Prochaine action :
 - Fichiers : `app/src/labo/epreuve/` (expr, ensembles, courbe, corriger, epreuve, Courbe/Saisies/Question/Riche), `modules/Epreuve.jsx`, intégration dans `index.js`, `Labo.jsx`, `progression.js` (étape « Épreuve », critère ≥ 14/20 = 70 %), `suivi.js` (type d'erreur `epreuve`), `xp.js` (badge), `modules/Erreurs.jsx`, `CarteLabo.jsx`, `pages/Chapter.jsx`, `App.jsx` (route `/labo/:id/:onglet/:version`), `labo.css`. Schéma et exemples : `docs/LABO.md` § 13.
 - Vérifications : `tests/labo-epreuve.test.js`, `labo-epreuve-contenu.test.js`, parcours `tests/parcours/labo-epreuve.spec.js` (Labo de test `tests/fixtures/epreuve-test.js`).
 - Limites : aucune épreuve de production (à écrire par matière) ; le mode guidé ne compte pas pour la maîtrise ; chrono non compté hors page ; tableau de signes à plus de 5 colonnes : défilement interne.
+
+## SCÈNE-3D (28/12/2026)
+- Tâche : motion design 3D de la page d'arrivée (visiteur sans compte). Branche `claude/scene-3d`.
+- Fichiers : `app/src/vitrine/` (`Vitrine.jsx` récit et connexion, `scene3d.js` moteur, `livre.js`, `objets.js`, `textures.js`, `partition.js` positions par étape, `capacites.js` choix image fixe ou 3D), `components/Welcome.jsx` (la carte de connexion est inchangée, placée dans la vitrine pour un visiteur inconnu), `pages/Home.*` (image du livre, aucun code 3D), `scripts/images-scene.mjs` (refait les images fixes après un changement de scène), `pwa-postbuild.mjs` (`scene3d-*` hors du cache d'installation).
+- Choix : three.js seul, sans React Three Fiber, GSAP ni Motion ; fichier séparé chargé après l'affichage. Image fixe si mouvement réduit, économie de données, contraste renforcé, 2G, 2 cœurs ou moins, ou absence de carte graphique. La qualité baisse d'elle-même si l'appareil peine.
+- Vérifications : `tests/vitrine.test.js`, parcours `vitrine.spec.js` et `vitrine-scene.spec.js` (hook `window.__SCENE_TEST__`, lu seulement sur localhost).
+- Limites : les textes dessinés dans la scène sont en français (décor masqué aux lecteurs d'écran) ; fluidité non mesurée sur un vrai téléphone.

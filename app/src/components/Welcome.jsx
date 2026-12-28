@@ -9,6 +9,7 @@ import { LEVELS, subjectsForTrack } from '../data/tracks.js'
 import { useT } from '../i18n.js'
 import { SOURCES } from '../sources.js'
 import { destination } from '../destination.js'
+import Vitrine from '../vitrine/Vitrine.jsx'
 import { majMetadonnees, signUp, signIn, signOut, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem, ensureMember, lireCodeClasse } from '../classroom.js'
@@ -36,7 +37,7 @@ function shouldWelcome(state){
  try{const key='revizstmg-welcome:'+ (state.account?.id||'trial');return !sessionStorage.getItem(key)}catch{return true}
 }
 // Cadre de l'accueil : au clavier, on arrive directement dedans ; la page cachée derrière est inerte.
-function FenetreAccueil({ children, ...props }) {
+function FenetreAccueil({ children, className = '', ...props }) {
   const racine = useRef(null)
   useEffect(() => {
     const el = racine.current
@@ -45,7 +46,7 @@ function FenetreAccueil({ children, ...props }) {
     if (el && !el.contains(document.activeElement)) el.focus({ preventScroll: true })
     return () => voisins.forEach((v) => { v.inert = false })
   }, [])
-  return <div ref={racine} tabIndex={-1} className="welcome-root no-print outline-none" role="dialog" aria-modal="true" {...props}>{children}</div>
+  return <div ref={racine} tabIndex={-1} className={`welcome-root no-print outline-none ${className}`} role="dialog" aria-modal="true" {...props}>{children}</div>
 }
 
 export default function Welcome() {
@@ -103,6 +104,15 @@ export default function Welcome() {
   const [showPrivacy, setShowPrivacy] = useState(false)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
+  // La vitrine 3D n'accueille que les visiteurs inconnus. Dès qu'on ouvre un formulaire, ou qu'un compte existe ici, on reste sur la carte simple.
+  const [vitrine, setVitrine] = useState(() => !state.account?.id && !hasProfile && !hasOAuthRedirect())
+  const enVitrine = vitrine && !demande && authMode === 'login' && !essai && !recoverStep && !state.account?.id
+  useEffect(() => { if (vitrine && (demande || authMode !== 'login' || essai || recoverStep || state.account?.id)) setVitrine(false) }, [vitrine, demande, authMode, essai, recoverStep, state.account?.id])
+  const allerConnexion = () => {
+    const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('connexion')?.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'start' })
+    document.getElementById('w-email')?.focus({ preventScroll: true })
+  }
   const [info, setInfo] = useState('')
   // Champs déjà quittés une fois : leurs erreurs s'affichent (pas pendant la frappe).
   const [vu, setVu] = useState({})
@@ -526,12 +536,11 @@ export default function Welcome() {
     </div>
   )
 
-  return (
-    <FenetreAccueil aria-label={authMode === 'login' ? t('loginTab') : t('letsMeet')}>
+  const carte = (
       <div className="welcome-card">
-        <p className="welcome-brand">RévizSTMG</p>
-        <p className="mb-4 text-center text-sm"><a href="/cours/" className="underline">Lire les cours sans inscription</a></p>
-        {authMode === 'login' && !essai && !recoverStep && <div className="mb-5 space-y-3 text-center"><h2 className="font-display text-2xl">Comprends tes erreurs.<br />Prépare ton prochain contrôle.</h2><p className="text-sm">Pars de ton dernier devoir pour savoir quoi revoir et comment t’entraîner.</p><button type="button" className="welcome-cta" onClick={()=>setEssai(true)}>Commencer à réviser</button><p className="text-sm"><Link to="/exemple-bilan" className="underline">Voir un exemple de bilan</Link> · <Link to="/offres" className="underline">Comparer les offres</Link></p></div>}
+        {!enVitrine && <><p className="welcome-brand">RévizSTMG</p>
+        <p className="mb-4 text-center text-sm"><a href="/cours/" className="underline">Lire les cours sans inscription</a></p></>}
+        {!enVitrine && authMode === 'login' && !essai && !recoverStep && <div className="mb-5 space-y-3 text-center"><h2 className="font-display text-2xl">Comprends tes erreurs.<br />Prépare ton prochain contrôle.</h2><p className="text-sm">Pars de ton dernier devoir pour savoir quoi revoir et comment t’entraîner.</p><button type="button" className="welcome-cta" onClick={()=>setEssai(true)}>Commencer à réviser</button><p className="text-sm"><Link to="/exemple-bilan" className="underline">Voir un exemple de bilan</Link> · <Link to="/offres" className="underline">Comparer les offres</Link></p></div>}
 
         {/* ---------- Essai sans compte ---------- */}
         {essai ? (
@@ -742,6 +751,12 @@ export default function Welcome() {
           </>
         )}
       </div>
+  )
+  return enVitrine ? (
+    <FenetreAccueil key="vitrine" className="est-vitrine" aria-label={t('loginTab')}>
+      <Vitrine onCommencer={() => setEssai(true)} onConnexion={allerConnexion}>{carte}</Vitrine>
     </FenetreAccueil>
+  ) : (
+    <FenetreAccueil key="formulaire" aria-label={authMode === 'login' ? t('loginTab') : t('letsMeet')}>{carte}</FenetreAccueil>
   )
 }

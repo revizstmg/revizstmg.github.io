@@ -67,6 +67,7 @@ Consignes du propriétaire (24 octobre 2026) :
 - Aplats de couleur, sans dégradé ; boutons rectangulaires à coins discrets, sans forme de pilule ; émojis d’origine conservés (nouvelle instruction du 25 octobre).
 - Titres courts et aucun tiret long dans le texte affiché. Ne pas altérer les données pédagogiques pour un changement de présentation.
 - Au maximum une animation décorative par session ; respecter le mouvement réduit. Les minuteries fonctionnelles restent opérationnelles.
+- Exception demandée par le propriétaire le 28 décembre 2026 : la scène 3D de la page d’arrivée (`app/src/vitrine/`) est animée en continu et utilise lumière et dégradés, uniquement dans le canevas. Le reste du site garde les règles ci-dessus.
 - Aucun badge IA promotionnel. Conserver une information honnête sur les contenus automatiques, leurs limites et l’envoi de données.
 
 
