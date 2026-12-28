@@ -1,12 +1,46 @@
-// Menu administrateur : réservé à deux comptes. Ce fichier ne fait que montrer ou cacher le lien ; la vraie
-// protection est dans la base (fonctions revizstmg_admin_*, migration 20261123110000) : un autre compte, même
-// en tapant l'adresse /#/admin, reçoit « accès refusé » et ne voit aucune donnée.
+// Menu administrateur : la base décide qui y a droit (fonction revizstmg_est_admin, table privée des administrateurs).
+// Ce fichier ne fait que montrer ou cacher le lien : un autre compte, même en tapant l'adresse /#/admin, reçoit
+// « accès refusé » et ne voit aucune donnée.
+import { useEffect, useState } from 'react'
 import { authFetch, getSession } from './auth.js'
 import { SUPA_URL } from './supabase.js'
 
-export const ADMINS = ['donatmatys972@gmail.com', 'gabriel.merlin2872@icloud.com']
+// Réponse de la base gardée un jour sur l'appareil, pour ce compte seulement.
+const CLE = 'stmg_admin_v1'
+const UN_JOUR = 86400000
+const memoire = (session) => {
+  try {
+    const m = JSON.parse(localStorage.getItem(CLE) || 'null')
+    return m && session?.token && m.id === session.user?.id ? m : null
+  } catch { return null }
+}
+export const estAdminProbable = (session = getSession()) => memoire(session)?.oui === true
 
-export const estAdminProbable = (session = getSession()) => !!session?.token && ADMINS.includes(String(session.user?.email || '').trim().toLowerCase())
+// { oui, erreur } : interroge la base, sauf si la réponse du jour est connue (`relire` force la question).
+export async function verifierAdmin({ relire = false } = {}) {
+  const session = getSession()
+  if (!session?.token || !session.user?.id) return { oui: false }
+  const connu = memoire(session)
+  if (!relire && connu && Date.now() - connu.le < UN_JOUR) return { oui: connu.oui }
+  const r = await appelAdmin('revizstmg_est_admin')
+  if (!r.ok && !r.refuse) return { oui: false, erreur: true }
+  const oui = r.data === true
+  try { localStorage.setItem(CLE, JSON.stringify({ id: session.user.id, oui, le: Date.now() })) } catch { /* stockage plein */ }
+  return { oui }
+}
+
+// Pour les menus : vrai si ce compte est administrateur.
+export function useAdmin() {
+  const [oui, setOui] = useState(() => estAdminProbable())
+  useEffect(() => {
+    let vivant = true
+    const verifier = () => { setOui(estAdminProbable()); verifierAdmin().then((r) => { if (vivant && !r.erreur) setOui(r.oui) }) }
+    verifier()
+    window.addEventListener('stmg-session-change', verifier)
+    return () => { vivant = false; window.removeEventListener('stmg-session-change', verifier) }
+  }, [])
+  return oui
+}
 
 // Appelle une fonction de lecture. Renvoie { ok, data } ou { ok:false, refuse:true } si le compte n'est pas administrateur.
 export async function appelAdmin(fonction, args = {}) {

@@ -1,7 +1,7 @@
 import './Admin.css'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import Introuvable from './Introuvable.jsx'
-import { appelAdmin, duree, dateFr, estAdminProbable } from '../admin.js'
+import { appelAdmin, duree, dateFr, verifierAdmin } from '../admin.js'
 
 // Tableau de bord administrateur pour les deux comptes autorisés (lecture, et changement d'offre d'un compte).
 // Tout vient de fonctions de la base qui vérifient l'e-mail du compte : si l'appel est refusé, la page se comporte
@@ -364,8 +364,10 @@ export default function Admin() {
   const [apercu, setApercu] = useState(null)
   useEffect(() => {
     let vivant = true
-    if (!estAdminProbable()) { setAcces('non'); return undefined }
-    appelAdmin('revizstmg_admin_apercu').then((r) => {
+    verifierAdmin({ relire: true }).then(async (v) => {
+      if (!vivant) return
+      if (!v.oui) { setAcces(v.erreur ? 'erreur' : 'non'); return }
+      const r = await appelAdmin('revizstmg_admin_apercu')
       if (!vivant) return
       if (r.ok) { setApercu(r.data); setAcces('oui') } else setAcces(r.refuse ? 'non' : 'erreur')
     })

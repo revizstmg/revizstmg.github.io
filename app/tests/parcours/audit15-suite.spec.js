@@ -53,9 +53,10 @@ test('images : seules celles du site et de l’élève sont admises', async ({ p
 
 test('administration : une progression abîmée n’empêche pas d’ouvrir la fiche', async ({ page }) => {
   const erreurs = await preparer(page, etatEleve())
-  await page.addInitScript(() => localStorage.setItem('stmg_session', JSON.stringify({ token: 'jeton-fictif', refresh: 'r', user: { id: '00000000-0000-4000-8000-000000000001', email: 'gabriel.merlin2872@icloud.com' }, expires_at: 9999999999 })))
+  await page.addInitScript(() => localStorage.setItem('stmg_session', JSON.stringify({ token: 'jeton-fictif', refresh: 'r', user: { id: '00000000-0000-4000-8000-000000000001', email: 'admin@exemple.fr' }, expires_at: 9999999999 })))
   const compte = { id: 'c1', nom: 'Compte abîmé', email: 'x@exemple.fr', role: 'eleve', niveau: 'terminale-stmg', cree: '2026-11-19T10:00:00Z' }
   const rep = { revizstmg_admin_comptes: [compte], revizstmg_admin_compte: { ...compte, progression: { xp: { a: 1 }, badges: 'texte', favorites: { a: 1 }, studyLanguages: 3, history: 'x', themeTime: { t: { n: 1 } }, chapters: { c: { games: 4, quiz: 'a' } }, lastChapter: { chapterId: { a: 1 } } }, ia: 'x' } }
+  await page.route('**/rest/v1/rpc/revizstmg_est_admin', (r) => r.fulfill({ contentType: 'application/json', body: 'true' }))
   await page.route('**/rest/v1/rpc/revizstmg_admin_*', (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(rep[new URL(r.request().url()).pathname.split('/').pop()] ?? {}) }))
   await page.goto('./#/admin')
   await page.getByRole('button', { name: /Comptes/ }).first().click()

@@ -244,6 +244,11 @@ select public.refus('select count(*) from public.revizstmg_ia_usage', 'visiteur 
 reset role;
 
 -- Suppression du compte du professeur : ses classes sont vidées
+set session_replication_role = replica;
+insert into class_quiz (class_code, author_id, author_name, title, questions, status) values
+  ('stmg-dautrui', 'cccccccc-0000-4000-8000-000000000003', 'P', 'Accepté ailleurs', '[]', 'approved'),
+  ('stmg-dautrui', 'cccccccc-0000-4000-8000-000000000003', 'P', 'En attente ailleurs', '[]', 'pending');
+set session_replication_role = default;
 set role authenticated; set request.jwt.claims to :P;
 select revizstmg_supprimer_compte();
 reset role;
@@ -251,7 +256,8 @@ select ok from (values
   (((select count(*) from teacher_class) = 0), 'classes du prof supprimées'),
   (((select count(*) from class_member where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'membres de ses classes effacés'),
   (((select count(*) from class_wall where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'mur de ses classes effacé'),
-  (((select count(*) from class_quiz) = 0), 'QCM de ses classes effacés'),
+  (((select count(*) from class_quiz where class_code <> 'stmg-dautrui') = 0), 'QCM de ses classes effacés'),
+  (((select string_agg(title || '/' || coalesce(author_id::text, 'personne') || '/' || author_name, ',') from class_quiz) = 'Accepté ailleurs/personne/'), 'QCM accepté dans la classe d''un autre : gardé sans nom'),
   (((select count(*) from class_quiz_result) = 0), 'résultats de QCM effacés'),
   (((select count(*) from class_duel where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'duels de ses classes effacés'),
   (((select count(*) from leaderboard where class_code in ('stmg-abcdefgh','stmg-fghijkmn')) = 0), 'classement de ses classes effacé'),

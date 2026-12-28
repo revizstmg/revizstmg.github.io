@@ -1,14 +1,17 @@
 import { test, expect } from '@playwright/test'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 
-// Le menu administrateur n'apparaît que pour les deux e-mails autorisés ; pour tout autre compte, /#/admin
+// Le menu administrateur n'apparaît que si la base répond que le compte est administrateur ; pour tout autre compte, /#/admin
 // ressemble à une adresse inconnue. La vraie protection est dans la base (fonctions revizstmg_admin_*).
 const session = (email) => ({ token: 'jeton-fictif', refresh: 'r', user: { id: '00000000-0000-4000-8000-000000000001', email, created_at: '2020-01-01T00:00:00Z' }, expires_at: 9999999999 })
 const apercu = { genere: '2026-11-23T10:00:00Z', comptes: { total: 2, eleves: 2, profs: 0, terminale: 2, premiere: 0, nouveaux_7j: 2, actifs_7j: 2 }, specialites: [{ specialite: 'rh-communication', n: 2 }], inscriptions_par_jour: [{ jour: '2026-11-19', n: 2 }], visites_par_jour: [{ jour: '2026-11-19', vues: 61, visites: 12 }], pages_30j: [{ page: 'accueil', vues: 19, visites: 5 }] }
 
-async function ouvrir(page, email, reponse) {
+const repondre = (page, oui) => page.route('**/rest/v1/rpc/revizstmg_est_admin', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: String(oui) }))
+
+async function ouvrir(page, email, reponse, admin = email !== 'eleve@exemple.fr') {
   await preparer(page, etatEleve())
   await page.addInitScript((s) => localStorage.setItem('stmg_session', JSON.stringify(s)), session(email))
+  await repondre(page, admin)
   const appels = []
   await page.route('**/rest/v1/rpc/revizstmg_admin_*', (route) => {
     appels.push(route.request().url())
@@ -19,7 +22,7 @@ async function ouvrir(page, email, reponse) {
 }
 
 test('un compte administrateur voit le tableau de bord et le lien du menu', async ({ page }) => {
-  await ouvrir(page, 'gabriel.merlin2872@icloud.com', { status: 200, contentType: 'application/json', body: JSON.stringify(apercu) })
+  await ouvrir(page, 'admin@exemple.fr', { status: 200, contentType: 'application/json', body: JSON.stringify(apercu) })
   await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toBeVisible()
   await expect(page.getByText('Visites par jour (30 jours)')).toBeVisible()
   await page.getByRole('button', { name: /menu/i }).first().click()
@@ -35,15 +38,16 @@ test('un autre compte ne voit ni le lien ni la page, et ne déclenche aucun appe
   await expect(page.getByRole('link', { name: /Administration/ })).toHaveCount(0)
 })
 
-test('une adresse autorisée mais refusée par la base ne montre rien non plus', async ({ page }) => {
-  await ouvrir(page, 'donatmatys972@gmail.com', null)
+test('un compte annoncé administrateur mais refusé par la base ne montre rien non plus', async ({ page }) => {
+  await ouvrir(page, 'admin2@exemple.fr', null)
   await expect(page.getByRole('heading', { name: 'Tableau de bord' })).toHaveCount(0)
   await expect(page.getByText('Visites par jour (30 jours)')).toHaveCount(0)
 })
 
 test('un administrateur change l’offre d’un compte depuis sa fiche', async ({ page }) => {
   await preparer(page, etatEleve())
-  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('gabriel.merlin2872@icloud.com'))
+  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('admin@exemple.fr'))
+  await repondre(page, true)
   const corps = []
   const compte = { id: 'c1', role: 'eleve', nom: 'Élève Test', email: 'él***@x.fr', niveau: 'terminale-stmg', specialite: 'rh-communication', cree: '2026-11-19T10:00:00Z', maj: '2026-11-20T10:00:00Z', offre: 'gratuit', xp: 10, exercices: 1, chapitres: 1, jours_actifs: 1, temps_s: 60 }
   await page.route('**/rest/v1/rpc/revizstmg_admin_*', (route) => {
@@ -68,7 +72,8 @@ test('un administrateur change l’offre d’un compte depuis sa fiche', async (
 
 test('chaque chiffre de l’aperçu est cliquable et ouvre la liste filtrée', async ({ page }) => {
   await preparer(page, etatEleve())
-  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('gabriel.merlin2872@icloud.com'))
+  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('admin@exemple.fr'))
+  await repondre(page, true)
   const il = (j) => new Date(Date.now() - j * 86400000).toISOString()
   const comptes = [
     { id: 'n1', role: 'eleve', nom: 'Nouvelle Inscrite', email: 'no***@x.fr', niveau: 'terminale-stmg', specialite: 'rh-communication', cree: il(2), maj: il(1), offre: 'gratuit', xp: 5, exercices: 0, chapitres: 0, jours_actifs: 1, temps_s: 10 },
@@ -92,7 +97,8 @@ test('chaque chiffre de l’aperçu est cliquable et ouvre la liste filtrée', a
 
 test('un administrateur marque un signalement comme traité', async ({ page }) => {
   await preparer(page, etatEleve())
-  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('gabriel.merlin2872@icloud.com'))
+  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('admin@exemple.fr'))
+  await repondre(page, true)
   const corps = []
   await page.route('**/rest/v1/rpc/revizstmg_admin_*', (route) => {
     const fn = route.request().url().split('/rpc/')[1]
@@ -111,7 +117,7 @@ test('un administrateur marque un signalement comme traité', async ({ page }) =
 
 test('le vérificateur analyse un cours, propose des corrections sans rien modifier, garde l’historique et compare', async ({ page }) => {
   test.setTimeout(90000)
-  await ouvrir(page, 'gabriel.merlin2872@icloud.com', { status: 200, contentType: 'application/json', body: JSON.stringify(apercu) })
+  await ouvrir(page, 'admin@exemple.fr', { status: 200, contentType: 'application/json', body: JSON.stringify(apercu) })
   await page.getByRole('button', { name: 'Vérificateur' }).click()
   await expect(page.getByText('Aucun cours n’est modifié automatiquement')).toBeVisible()
   await page.getByLabel('Matière').selectOption('maths')

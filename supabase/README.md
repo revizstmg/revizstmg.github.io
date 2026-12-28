@@ -72,12 +72,12 @@ Les changements de genre, nom et anonymat d’un message sont réservés au prof
 
 `migrations/20261123110000_revizstmg_admin_lecture.sql` : fonctions de **lecture seule**
 `revizstmg_admin_apercu`, `_comptes`, `_compte(id)` et `_divers`, réservées aux deux comptes
-administrateurs (adresse confirmée, liste dans `revizstmg_est_admin`). Tout autre compte, et l'accès anonyme, reçoit l'erreur 42501. Les e-mails sont
+administrateurs (adresse confirmée, liste dans la table privée `revizstmg_prive.administrateurs`). Tout autre compte, et l'accès anonyme, reçoit l'erreur 42501. Les e-mails sont
 masqués et les notes de classe, le Grand Oral, l'étude de gestion et les fiches ne sont jamais renvoyés.
 Aucune table n'est modifiée. Le lien « Administration » du site (`src/admin.js`, `src/pages/Admin.jsx`,
 route `/admin`) n'est qu'un confort : la protection est dans la base. Test : `supabase/tests/admin.sql`.
-Pour changer les administrateurs, modifier la liste dans `revizstmg_est_admin` (nouvelle migration) et
-`ADMINS` dans `src/admin.js`.
+Pour changer les administrateurs, ajouter ou retirer l'identifiant du compte dans cette table (éditeur SQL de
+Supabase) ; aucune adresse n'est écrite dans le code. Le site relit la réponse de la base une fois par jour.
 
 ## Suppression complète du compte (appliquée le 19 octobre 2026)
 
@@ -86,8 +86,10 @@ Pour changer les administrateurs, modifier la liste dans `revizstmg_est_admin` (
 connecté, pour son seul compte). Elle efface tout ce que l'élève a publié ou
 envoyé : classe (membre, résultats, mur, duels lancés ou reçus, exclusions), direct,
 classement, amis et défis, suivi parent, signalements d'erreurs, abonnements aux
-rappels, jetons de connexion ; pour un professeur, ses QCM, sessions en direct et
-classes. Puis le profil (progression comprise) et le compte de connexion, e-mail
+rappels, jetons de connexion ; pour un professeur, ses sessions en direct et ses
+classes avec tout leur contenu (version du 28 décembre 2026,
+`20261228175646_revizstmg_admins_signalements_suppression.sql`, qui remplace les précédentes). Un QCM accepté
+dans la classe d'un autre professeur y reste, sans nom. Puis le profil (progression comprise) et le compte de connexion, e-mail
 compris. NAH étant supprimé, ce compte n'est plus partagé. L'application vide
 ensuite tout le stockage du navigateur et redémarre.
 
