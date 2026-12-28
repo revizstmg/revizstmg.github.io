@@ -525,12 +525,9 @@ function qcmFromPairs(pairs, id, title, exclut = null) {
   if (answers.length < 3) return null
   const questions = shuffle(pairs)
     .map((p) => {
-      const distractors = []
-      for (const a of shuffle(answers)) {
-        if (distractors.length >= 3) break
-        if (cleChoix(a) === cleChoix(p.a) || (exclut && exclut(p, a))) continue
-        distractors.push(a)
-      }
+      const autres = shuffle(answers).filter((a) => cleChoix(a) !== cleChoix(p.a))
+      const distractors = autres.filter((a) => !exclut?.(p, a)).slice(0, 3)
+      if (exclut && distractors.length < 2) for (const a of autres) if (distractors.length < 2 && !distractors.includes(a) && !exclut(p, a, true)) distractors.push(a)
       const choices = shuffle([p.a, ...distractors])
       return { q: p.q, choices, answer: choices.indexOf(p.a), explain: p.e || `${p.q} → ${p.a}`, drawSource: p.drawSource || p.q }
     })
@@ -546,11 +543,14 @@ const motsUtiles = (t) => [...new Set(sansAccent(t).replace(/[^a-z0-9]+/g, ' ').
 const suiteMots = (t) => ` ${sansAccent(String(t).replace(/\([^)]*\)/g, ' ')).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(racineMot).join(' ')} `
 const memoSens = new Map()
 const analyse = (t) => { let v = memoSens.get(t); if (!v) { v = { mots: motsUtiles(t), suite: suiteMots(t) }; memoSens.set(t, v) } return v }
-export function sensProches(p, o) {
+// « seulementLeSens » : tolère qu'une définition cite l'autre terme. Assez sûr quand toutes les paires sont affichées ensemble,
+// ou pour compléter un QCM qui n'aurait sinon plus assez de propositions.
+export function sensProches(p, o, seulementLeSens = false) {
   if (!p?.term || !o?.term || notionsLiees(p.term, o.term)) return true
   const pd = analyse(p.def || ''), od = analyse(o.def || ''), pt = analyse(p.term).suite, ot = analyse(o.term).suite
-  if (pt.trim().length > 2 && od.suite.includes(pt)) return true
-  if (ot.trim().length > 2 && pd.suite.includes(ot)) return true
+  // La définition d'une notion qui commence par l'autre terme en est un cas particulier : toujours écartée.
+  if (pt.trim().length > 2 && (seulementLeSens ? od.suite.slice(0, pt.length + 5).includes(pt) : od.suite.includes(pt))) return true
+  if (ot.trim().length > 2 && (seulementLeSens ? pd.suite.slice(0, ot.length + 5).includes(ot) : pd.suite.includes(ot))) return true
   const [court, long] = pd.mots.length <= od.mots.length ? [pd.mots, od.mots] : [od.mots, pd.mots]
   if (court.length < 2) return false
   const communs = court.filter((m) => long.includes(m)).length
@@ -909,8 +909,11 @@ const moitie = (liste, k) => liste.filter((_, i) => i % 2 === k)
 function sansNotionsLiees(liste) {
   // Choix fait dans l'ordre du cours, puis mélangé : au hasard, un même chapitre avait tantôt 3 paires, tantôt 2,
   // et le jeu apparaissait ou disparaissait d'une ouverture à l'autre.
+  // Les notions qui en gênent le moins d'autres passent d'abord : on en garde ainsi le plus possible.
+  const genent = (p, q) => sensProches(q, p, true) || String(q.def).toLowerCase() === String(p.def).toLowerCase()
+  const conflits = new Map(liste.map((p) => [p, liste.filter((q) => q !== p && genent(p, q)).length]))
   const gardees = []
-  for (const p of liste) if (!gardees.some((q) => sensProches(q, p) || String(q.def).toLowerCase() === String(p.def).toLowerCase())) gardees.push(p)
+  for (const p of [...liste].sort((x, y) => conflits.get(x) - conflits.get(y))) if (!gardees.some((q) => genent(p, q))) gardees.push(p)
   return shuffle(gardees)
 }
 
@@ -1039,8 +1042,8 @@ function sectionExercises(sec, theme, idx, complete = false) {
     // Une définition ne sert pas de distracteur à une notion liée (elle serait juste aussi).
     const termeDeDef = new Map(richDefs.map((p) => [p.def, p.term]))
     const defDe = new Map(richDefs.map((p) => [p.term, p.def]))
-    const exclutDef = (p, a) => !termeDeDef.has(a) || sensProches({ term: p.term, def: p.a }, { term: termeDeDef.get(a), def: a })
-    const exclutTerme = (p, a) => sensProches({ term: p.a, def: defDe.get(p.a) }, { term: a, def: defDe.get(a) })
+    const exclutDef = (p, a, souple) => !termeDeDef.has(a) || sensProches({ term: p.term, def: p.a }, { term: termeDeDef.get(a), def: a }, souple)
+    const exclutTerme = (p, a, souple) => sensProches({ term: p.a, def: defDe.get(p.a) }, { term: a, def: defDe.get(a) }, souple)
     if (defItems.length >= 10) {
       const half = Math.ceil(defItems.length / 2)
       const qa = qcmFromPairs(defItems.slice(0, half), `${base}::qdef0`, 'QCM — notions (série 1)', exclutDef)
