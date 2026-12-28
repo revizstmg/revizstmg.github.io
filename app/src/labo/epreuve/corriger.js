@@ -1,6 +1,7 @@
 // Correction des réponses d'une épreuve, question par question. Chaque correcteur renvoie
 // { points, max, statut: 'juste' | 'partiel' | 'faux' | 'vide', eleve, attendu, detail? } (texte lisible pour l'écran de correction).
 // Les points partiels sont arrondis au quart de point.
+import { T } from '../../localisation/phrase.js'
 import { lireNombre, fmtNombre } from '../saisie.js'
 import { evaluer } from './expr.js'
 import { lireEnsemble, formaterEnsemble, partEnsemble, memeEnsemble } from './ensembles.js'
@@ -74,7 +75,7 @@ function corrigerIntervalle(q, rep) {
   if (vide(rep)) return sansReponse(max, attendu)
   const e = lireEnsemble(rep)
   const a = lireEnsemble(q.reponse)
-  if (!e) return resultat(max, 0, { eleve: String(rep).trim(), attendu, detail: 'Écriture non reconnue.' })
+  if (!e) return resultat(max, 0, { eleve: String(rep).trim(), attendu, detail: T('Écriture non reconnue.') })
   return resultat(max, memeEnsemble(e, a) ? 1 : partEnsemble(e, a), { eleve: formaterEnsemble(e), attendu })
 }
 
@@ -95,8 +96,8 @@ function corrigerSignes(q, rep) {
     return { fixe, donne, attendu: normSigne(att), bon }
   }))
   const max = pointsDe(q)
-  if (!remplies) return { ...sansReponse(max, 'Tableau de signes'), cases }
-  return resultat(max, total ? bons / total : 0, { eleve: `${bons} case${bons > 1 ? 's' : ''} juste${bons > 1 ? 's' : ''} sur ${total}`, attendu: 'Tableau complet', cases })
+  if (!remplies) return { ...sansReponse(max, T('Tableau de signes')), cases }
+  return resultat(max, total ? bons / total : 0, { eleve: T('{v0} case{v1} juste{v2} sur {v3}', bons, bons > 1 ? 's' : '', bons > 1 ? 's' : '', total), attendu: T('Tableau complet'), cases })
 }
 
 // Lecture graphique : q.courbe, q.point { x, y, tolerance? } (facultatif), q.champs [{ label, reponse, tolerance?, groupes? }].
@@ -143,8 +144,8 @@ function corrigerTableau(q, rep) {
     if (bon) bons += 1
     return { fixe: false, donne: String(saisie ?? '').trim(), attendu: String(cel.reponse), bon }
   }))
-  if (!remplies) return { ...sansReponse(max, 'Tableau complet'), cases }
-  return resultat(max, total ? bons / total : 0, { eleve: `${bons} case${bons > 1 ? 's' : ''} juste${bons > 1 ? 's' : ''} sur ${total}`, attendu: 'Tableau complet', cases })
+  if (!remplies) return { ...sansReponse(max, T('Tableau complet')), cases }
+  return resultat(max, total ? bons / total : 0, { eleve: T('{v0} case{v1} juste{v2} sur {v3}', bons, bons > 1 ? 's' : '', bons > 1 ? 's' : '', total), attendu: T('Tableau complet'), cases })
 }
 
 // Écritures comptables : q.lignes [{ compte, debit?, credit? }] (comptes = numéros). Une ligne juste = bon compte, bon sens, bon montant.
@@ -162,10 +163,10 @@ function corrigerEcriture(q, rep) {
     if (j >= 0) { libres.splice(j, 1); somme += 0.5; return { ...a, etat: 'partiel' } }
     return { ...a, etat: 'faux' }
   })
-  const attendu = att.map((a) => `${a.compte} ${a.debit ? `débit ${fmtV(a.debit)}` : `crédit ${fmtV(a.credit)}`}`).join(' ; ')
+  const attendu = att.map((a) => `${a.compte} ${a.debit ? T('débit {v0}', fmtV(a.debit)) : T('crédit {v0}', fmtV(a.credit))}`).join(' ; ')
   if (!lignes.length) return { ...sansReponse(max, attendu), lignesAttendues: resultats }
   const part = Math.max(0, somme - 0.5 * libres.length) / (att.length || 1)
-  const eleve = lignes.map((l) => `${l.compte || '?'} ${l.debit ? `débit ${fmtV(l.debit)}` : l.credit ? `crédit ${fmtV(l.credit)}` : ''}`.trim()).join(' ; ')
+  const eleve = lignes.map((l) => `${l.compte || '?'} ${l.debit ? T('débit {v0}', fmtV(l.debit)) : l.credit ? T('crédit {v0}', fmtV(l.credit)) : ''}`.trim()).join(' ; ')
   return resultat(max, part, { eleve, attendu, lignesAttendues: resultats })
 }
 
@@ -186,9 +187,9 @@ function corrigerQcm(q, rep) {
 }
 function corrigerVf(q, rep) {
   const max = pointsDe(q)
-  const attendu = q.vrai ? 'Vrai' : 'Faux'
+  const attendu = q.vrai ? T('Vrai') : T('Faux')
   if (rep === undefined || rep === null) return sansReponse(max, attendu)
-  return resultat(max, rep === q.vrai ? 1 : 0, { eleve: rep ? 'Vrai' : 'Faux', attendu })
+  return resultat(max, rep === q.vrai ? 1 : 0, { eleve: rep ? T('Vrai') : T('Faux'), attendu })
 }
 
 // Variante QCM d'une question typée (mode guidé) : `q.qcm = { choix, bonne }` ; la réponse est { qcm: indice }.

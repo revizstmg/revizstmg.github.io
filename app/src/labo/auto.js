@@ -175,6 +175,8 @@ export function laboAuto(themeId, idx) {
     auto: true,
     titre: `Labo du chapitre : ${String(chapitre.title || '').replace(/^(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})[\u200d\ufe0f\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}]*\s*)+/u, '')}`,
     emoji: '🧪',
+    contient: [...(maths ? ['calculs'] : []), ...modules.map((m) => NOMS[m])],
+    duTheme,
     resume: `${[...(maths ? ['calculs'] : []), ...modules.map((m) => NOMS[m])].join(', ').replace(/^./, (c) => c.toUpperCase())} ${duTheme ? 'sur tout le thème : ce chapitre est court.' : 'tirés de ce chapitre.'}`,
     matiere: theme.subjectId,
     theme: themeId,

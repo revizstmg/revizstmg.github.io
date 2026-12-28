@@ -1,8 +1,10 @@
 // « + ou − ? » : on place chaque élément d'une formule (+, −, ou ✗ s'il n'en fait pas partie), puis on vérifie.
+import { Txt } from './bidi.jsx'
 import { useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { SEUIL_EXO } from '../exercices.js'
 import { melanger } from '../saisie.js'
+import { T } from '../../localisation/phrase.js'
 import { Suite } from './commun.jsx'
 
 const CYCLE = [null, '+', '-', 'x']
@@ -18,11 +20,11 @@ export default function PlusOuMoins() {
   const [, forcer] = useState(0)
   const formules = donnees.plusMoins
   return (
-    <section className="space-y-3" aria-labelledby="pm-titre" data-no-translate lang="fr">
+    <section className="space-y-3" aria-labelledby="pm-titre">
       <div className="card p-4">
         <h2 id="pm-titre" className="font-display text-xl font-medium">+ ou − ?</h2>
         <p className="mt-1 text-sm">Pour chaque élément, touche pour choisir : <strong>+</strong> (il s’ajoute), <strong>{'−'}</strong> (il se retire) ou <strong>✗</strong> (il n’est pas dans cette formule). Attention aux pièges.</p>
-        <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Choisir une formule">
+        <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label={T('Choisir une formule')}>
           {formules.map((f, i) => (
             <button key={f.id} type="button" className={`labo-choix ${i === courante ? 'labo-choix-actif' : ''}`} aria-pressed={i === courante} data-formule={f.id} onClick={() => { setCourante(i); setPartie((p) => p + 1) }}>
               {reussies.has(f.id) && <span aria-hidden>✓ </span>}{f.resultat}{reussies.has(f.id) && <span className="sr-only"> (réussie)</span>}
@@ -48,14 +50,14 @@ function Formule({ formule, total, reussies, onReussie, suivante, recommencer })
     noter('pm', formule.id, bien / elements.length >= SEUIL_EXO)
     if (bien === elements.length && !reussies.has(formule.id)) {
       reussies.add(formule.id)
-      gagner(XP_PARFAIT, 'formule parfaite')
+      gagner(XP_PARFAIT, T('formule parfaite'))
       resultat('plusMoins', 100)
       onReussie()
     }
   }
 
   return (
-    <div className="space-y-3" data-no-translate lang="fr">
+    <div className="space-y-3">
       <div className="card p-4">
         <p className="font-semibold">{formule.resultat} = …</p>
         <ElementsFormule formule={formule} elements={elements} choix={choix} setChoix={setChoix} verifie={verifie} />
@@ -64,7 +66,7 @@ function Formule({ formule, total, reussies, onReussie, suivante, recommencer })
 
       {verifie && (
         <div className="card p-4 space-y-2" data-resultat-pm>
-          <p className="font-semibold" role="status">{bien}/{elements.length} bien placés{bien === elements.length ? ` : parfait, +${XP_PARFAIT} XP la première fois` : ''}</p>
+          <p className="font-semibold" role="status">{`${bien}/${elements.length} bien placés`}{bien === elements.length ? ` : parfait, +${XP_PARFAIT} XP la première fois` : ''}</p>
           {corrigeFormule(formule, elements, choix)}
           <div className="grid grid-cols-2 gap-3 pt-1">
             <button type="button" className="btn-ghost" onClick={recommencer}>Recommencer</button>
@@ -85,7 +87,7 @@ export function ElementsFormule({ formule, elements, choix, setChoix, verifie })
     setChoix({ ...choix, [el.id]: CYCLE[(k + 1) % CYCLE.length] || '+' }) // + → − → ✗ → +
   }
   return (
-    <ul className="mt-3 space-y-2" aria-label={`Éléments de la formule : ${formule.resultat}`} data-no-translate lang="fr">
+    <ul className="mt-3 space-y-2" aria-label={`Éléments de la formule : ${formule.resultat}`}>
       {elements.map((el) => {
         const c = choix[el.id] || null
         const juste = verifie && c === el.signe
@@ -97,11 +99,11 @@ export function ElementsFormule({ formule, elements, choix, setChoix, verifie })
               className={`labo-pm ${juste ? 'labo-juste' : ''} ${faux ? 'labo-faux' : ''}`}
               data-element={el.id}
               disabled={verifie}
-              aria-label={`${el.texte} : ${c ? DIT[c] : 'pas encore placé'}${verifie ? (juste ? '. Bien placé.' : `. Mal placé, la bonne réponse est : ${DIT[el.signe]}.`) : '. Touche pour changer.'}`}
+              aria-label={`${el.texte} : ${c ? T(DIT[c]) : T('pas encore placé')}. ${verifie ? (juste ? T('Bien placé.') : T('Mal placé, la bonne réponse est : {v0}.', T(DIT[el.signe]))) : T('Touche pour changer.')}`}
               onClick={() => tourner(el)}
             >
               <span className="labo-signe" aria-hidden>{c ? SYMBOLE[c] : '?'}</span>
-              <span className="labo-pm-texte">{el.texte}</span>
+              <span className="labo-pm-texte"><Txt>{el.texte}</Txt></span>
               {verifie && <span className="labo-pm-etat" aria-hidden>{juste ? '✓' : `✗ ${SYMBOLE[el.signe]}`}</span>}
             </button>
           </li>
@@ -114,9 +116,9 @@ export function ElementsFormule({ formule, elements, choix, setChoix, verifie })
 export function corrigeFormule(formule, elements, choix) {
   return (
     <>
-      <p className="formula" data-formule-complete data-no-translate lang="fr">{formule.formule}</p>
-      {formule.piege && <p className="text-sm" data-no-translate lang="fr"><strong>Piège :</strong> {formule.piege}</p>}
-      <ul className="space-y-1 text-sm" data-no-translate lang="fr">
+      <p className="formula" data-formule-complete>{formule.formule}</p>
+      {formule.piege && <p className="text-sm"><strong>Piège :</strong> {formule.piege}</p>}
+      <ul className="space-y-1 text-sm">
         {elements.filter((el) => choix[el.id] !== el.signe && el.note).map((el) => <li key={el.id}><strong>{el.texte}</strong> : {el.note}</li>)}
       </ul>
     </>

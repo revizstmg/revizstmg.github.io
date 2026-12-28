@@ -4,6 +4,7 @@ import { useStore } from '../store.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
 import { lireProgression } from './progression.js'
 import { labosAvecErreurs, lireSuivi } from './suivi.js'
+import { T, usePhrases } from '../localisation/phrase.js'
 import { useUnivers } from './univers.js'
 
 // Icônes de la barre selon l'univers : carte, reprise, erreurs, badges, sortie.
@@ -17,6 +18,7 @@ const ICONES = {
 }
 
 export default function BarreLabo({ repli }) {
+  usePhrases()
   const { state } = useStore()
   const { pathname } = useLocation()
   const gratuit = useNiveauAcces() === 'gratuit'
@@ -32,16 +34,16 @@ export default function BarreLabo({ repli }) {
   } catch { /* données locales indisponibles : la barre reste utilisable */ }
   const surCarte = pathname === '/labo'
   const items = [
-    { id: 'carte', icone: ic[0], nom: 'Carte', label: 'Carte du Labo', to: '/labo', actif: surCarte },
+    { id: 'carte', icone: ic[0], nom: T('Carte'), label: T('Carte du Labo'), to: '/labo', actif: surCarte },
     dernier
-      ? { id: 'route', icone: ic[1], nom: 'Reprendre', label: 'Reprendre la route : dernier chapitre', to: dernier.adresse }
-      : { id: 'route', icone: ic[1], nom: 'Reprendre', label: 'Reprendre : aucun chapitre commencé', inactif: true },
-    !erreurs ? { id: 'erreurs', icone: ic[2], nom: 'Erreurs', label: 'Aucune erreur à revoir', inactif: true } : { id: 'erreurs', icone: ic[2], nom: 'Erreurs', label: erreurs ? `Mes erreurs à revoir (${erreurs})` : 'Mes erreurs à revoir', to: '/labo', ancre: 'labo-erreurs', pastille: erreurs },
-    { id: 'badges', icone: ic[3], nom: 'Badges', label: 'Mes badges', to: '/labo', ancre: 'labo-badges' },
-    { id: 'quitter', icone: ic[4], nom: 'Quitter', label: 'Quitter le Labo', to: '/accueil' },
+      ? { id: 'route', icone: ic[1], nom: T('Reprendre'), label: T('Reprendre la route : dernier chapitre'), to: dernier.adresse }
+      : { id: 'route', icone: ic[1], nom: T('Reprendre'), label: T('Reprendre : aucun chapitre commencé'), inactif: true },
+    !erreurs ? { id: 'erreurs', icone: ic[2], nom: T('Erreurs'), label: T('Aucune erreur à revoir'), inactif: true } : { id: 'erreurs', icone: ic[2], nom: T('Erreurs'), label: erreurs ? T('Mes erreurs à revoir ({v0})', erreurs) : T('Mes erreurs à revoir'), to: '/labo', ancre: 'labo-erreurs', pastille: erreurs },
+    { id: 'badges', icone: ic[3], nom: T('Badges'), label: T('Mes badges'), to: '/labo', ancre: 'labo-badges' },
+    { id: 'quitter', icone: ic[4], nom: T('Quitter'), label: T('Quitter le Labo'), to: '/accueil' },
   ]
   return (
-    <nav className="mobile-bottom-nav labo-instruments no-print fixed inset-x-0 bottom-0 z-40" aria-label="Instruments du Labo" data-labo-instruments data-univers={univers} data-no-translate lang="fr" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <nav className="mobile-bottom-nav labo-instruments no-print fixed inset-x-0 bottom-0 z-40" aria-label={T('Instruments du Labo')} data-labo-instruments data-univers={univers} style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
       <ul className="mx-auto flex max-w-lg items-stretch justify-around px-1">
         {items.map((it) => (
           <li key={it.id} className="min-w-0 flex-1">

@@ -11,6 +11,7 @@ import { exercicesDuChapitre, chapitresDuTheme } from '../data/scroll.js'
 import { CourseText } from '../components/Course.jsx'
 import Introuvable from './Introuvable.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
+import { T, usePhrases } from '../localisation/phrase.js'
 import { LIMITE_SCROLL_GRATUIT } from '../data/acces.js'
 
 // Scroll : les exercices d'un chapitre, un par écran, pour s'entraîner d'un pouce sur téléphone.
@@ -38,11 +39,12 @@ function premiereFois(compte, carte) {
 
 // Choix du thème à parcourir.
 export default function ModeScroll() {
+  usePhrases()
   const { state } = useStore()
   if (!state.track) return <Navigate to="/" replace />
   const matieres = subjectsForTrack(state.track).filter((s) => !s.comingSoon && !s.resourceOnly && (s.chapters || []).length && !['langues', 'p1-langues'].includes(s.id))
   return (
-    <div className="animate-lux mx-auto max-w-2xl space-y-4 py-2" lang="fr" data-no-translate>
+    <div className="animate-lux mx-auto max-w-2xl space-y-4 py-2">
       <header className="page-hero page-hero-compact text-center">
         <p className="kicker">📱 Scroll</p>
         <h1 className="mt-1 font-display text-[1.7rem] font-medium leading-tight">Des exercices en faisant défiler</h1>
@@ -53,8 +55,8 @@ export default function ModeScroll() {
           <details key={s.id} className="card p-3">
             <summary className="flex cursor-pointer items-center gap-3 font-semibold">
               <span className="grid h-9 w-9 place-items-center rounded-xl text-lg" style={{ backgroundColor: `${s.color}22` }} aria-hidden>{s.icon || '📘'}</span>
-              <span className="flex-1">{s.short || s.name}</span>
-              <span className="text-xs font-normal">{s.chapters.length} thèmes</span>
+              <span className="flex-1">{T(s.short || s.name)}</span>
+              <span className="text-xs font-normal">{`${s.chapters.length} thèmes`}</span>
             </summary>
             <ul className="mt-3 space-y-1.5">
               {s.chapters.map((th) => (
@@ -89,7 +91,7 @@ function Trou({ c, fini }) {
           <Fragment key={i}>{m}{i < morceaux.length - 1 && <span className="scroll-trou" data-etat={choisi === null ? 'vide' : ok ? 'bon' : 'faux'}>{choisi === null ? '' : c.choix[choisi]}</span>}</Fragment>
         ))}
       </p>
-      <div className="scroll-mots" role="group" aria-label="Mots proposés">
+      <div className="scroll-mots" role="group" aria-label={T('Mots proposés')}>
         {c.choix.map((m, i) => (
           <button key={i} type="button" disabled={choisi !== null} data-etat={choisi === null ? undefined : i === c.bonne ? 'bon' : i === choisi ? 'faux' : undefined} onClick={() => { setChoisi(i); fini(i === c.bonne) }}>{m}</button>
         ))}
@@ -118,8 +120,8 @@ function Calcul({ c, fini }) {
           autoComplete="off"
           autoCapitalize="off"
           autoCorrect="off"
-          aria-label="Ta réponse"
-          placeholder="Ta réponse"
+          aria-label={T('Ta réponse')}
+          placeholder={T('Ta réponse')}
           className="scroll-saisie"
           data-etat={verifie ? (ok ? 'bon' : 'faux') : undefined}
         />
@@ -136,9 +138,9 @@ function Tri({ c, fini }) {
   const ok = choisi === c.bonne
   return (
     <>
-      <p className="text-sm opacity-80">{c.consigne}</p>
+      <p className="text-sm opacity-80">{T(c.consigne)}</p>
       <p className="scroll-flash" style={{ minHeight: '28%' }}><span>{c.texte}</span></p>
-      <div className="scroll-tri-grille grid grid-cols-2 gap-3" role="group" aria-label="Catégories">
+      <div className="scroll-tri-grille grid grid-cols-2 gap-3" role="group" aria-label={T('Catégories')}>
         {c.categories.map((cat, i) => (
           <button key={cat.id} type="button" disabled={choisi !== null} className="scroll-tri" data-cote={i} data-etat={choisi === null ? undefined : cat.id === c.bonne ? 'bon' : cat.id === choisi ? 'faux' : undefined} onClick={() => { setChoisi(cat.id); fini(cat.id === c.bonne) }}>{cat.label}</button>
         ))}
@@ -163,9 +165,9 @@ function Ordre({ c, fini }) {
   }
   return (
     <>
-      <p className="text-sm opacity-80">{c.consigne} <b>Touche dans l’ordre.</b></p>
+      <p className="text-sm opacity-80">{T(c.consigne)} <b>Touche dans l’ordre.</b></p>
       <ol className="scroll-ordre">{pose.map((x) => <li key={x.rang} data-etat="bon">{x.texte}</li>)}</ol>
-      <div className="scroll-mots" role="group" aria-label="Étapes à placer">
+      <div className="scroll-mots" role="group" aria-label={T('Étapes à placer')}>
         {reste.map((x) => <button key={x.rang} type="button" data-secoue={secoue === x.rang ? '1' : undefined} onClick={() => choisir(x)}>{x.texte}</button>)}
       </div>
       {fin && <Feedback ok={erreurs === 0}>{erreurs ? `${erreurs} erreur${erreurs > 1 ? 's' : ''} en route. ` : ''}{c.explication}</Feedback>}
@@ -229,11 +231,11 @@ function Mot({ c, fini }) {
   return (
     <>
       <p className="scroll-texte">{c.indice}</p>
-      <p lang="fr" data-no-translate className="scroll-indice">Le mot compte {cible.length} lettres et commence par « {cible[0]} ».</p>
-      <div className="scroll-lettres" data-secoue={rate ? '1' : undefined} data-etat={gagne ? 'bon' : undefined} aria-label="Ta réponse" aria-live="polite">
+      <p className="scroll-indice">{`Le mot compte ${cible.length} lettres et commence par « ${cible[0]} ».`}</p>
+      <div className="scroll-lettres" data-secoue={rate ? '1' : undefined} data-etat={gagne ? 'bon' : undefined} aria-label={T('Ta réponse')} aria-live="polite">
         {revele ? cible.map((l, k) => <span key={k}>{l}</span>) : cible.map((_, k) => <span key={k}>{pose[k]?.l || ''}</span>)}
       </div>
-      <div className="scroll-mots" role="group" aria-label="Lettres">
+      <div className="scroll-mots" role="group" aria-label={T('Lettres')}>
         {lettres.map((x) => <button key={x.i} type="button" disabled={pose.includes(x) || gagne || revele} onClick={() => poser(x)}>{x.l}</button>)}
       </div>
       {!gagne && !revele && <div className="flex gap-3"><button type="button" className="btn-ghost" onClick={() => setPose((p) => p.slice(0, -1))}>Annuler</button><button type="button" className="btn-ghost" onClick={() => setPose([])}>Effacer</button><button type="button" className="btn-ghost" onClick={() => { setRevele(true); fini(false) }}>Je sèche</button></div>}
@@ -246,8 +248,8 @@ function Carte({ c, fini }) {
   const [retournee, setRetournee] = useState(false)
   const [choisi, setChoisi] = useState(null)
   return (
-    <section className="scroll-carte" data-genre={c.type} aria-label={PUCES[c.type]}>
-      <span className="scroll-puce">{PUCES[c.type]}</span>
+    <section className="scroll-carte" data-genre={c.type} aria-label={T(PUCES[c.type])}>
+      <span className="scroll-puce">{T(PUCES[c.type])}</span>
       <p className="text-xs opacity-70"><CourseText text={c.chapitre} /></p>
       {c.type === 'flash' && (
         <>
@@ -260,7 +262,7 @@ function Carte({ c, fini }) {
       {c.type === 'qcm' && (
         <>
           <p className="scroll-texte whitespace-pre-line"><CourseText text={c.q} /></p>
-          <div className="scroll-choix" role="group" aria-label="Réponses">
+          <div className="scroll-choix" role="group" aria-label={T('Réponses')}>
             {c.choix.map((ch, i) => (
               <button
                 key={i}
@@ -289,6 +291,7 @@ function Carte({ c, fini }) {
 
 // Choix du chapitre d'un thème.
 export function ChapitresScroll() {
+  usePhrases()
   const { sid, tid } = useParams()
   const { state } = useStore()
   const gratuit = useNiveauAcces() === 'gratuit'
@@ -297,14 +300,14 @@ export function ChapitresScroll() {
   if (!state.track) return <Navigate to="/" replace />
   if (!theme || theme.subjectId !== sid) return <Introuvable />
   return (
-    <div className="animate-lux mx-auto max-w-2xl space-y-4 py-2" lang="fr" data-no-translate>
+    <div className="animate-lux mx-auto max-w-2xl space-y-4 py-2">
       <Link to="/scroll" className="lien-retour">← Tous les thèmes</Link>
       <header className="page-hero page-hero-compact text-center">
         <p className="kicker">📱 Scroll</p>
         <h1 className="mt-1 font-display text-[1.5rem] font-medium leading-tight"><CourseText text={theme.short || theme.name} /></h1>
         <p className="mt-2 text-sm">Choisis ton chapitre.</p>
       </header>
-      {gratuit && <Link to="/offres" data-scroll-gratuit className="card block p-3 text-sm font-semibold">🔒 Offre gratuite : {LIMITE_SCROLL_GRATUIT} cartes par chapitre. Découvre Premium pour tout débloquer →</Link>}
+      {gratuit && <Link to="/offres" data-scroll-gratuit className="card block p-3 text-sm font-semibold">{`🔒 Offre gratuite : ${LIMITE_SCROLL_GRATUIT} cartes par chapitre. Découvre Premium pour tout débloquer →`}</Link>}
       <ul className="space-y-2">
         {chapitres.map((c) => (
           <li key={c.idx}>
@@ -321,6 +324,7 @@ export function ChapitresScroll() {
 
 // Les exercices d'un chapitre, un par écran.
 export function FluxScroll() {
+  usePhrases()
   const { sid, tid, cidx } = useParams()
   const { state, addXp, setLastChapter } = useStore()
   const navigate = useNavigate()
@@ -366,24 +370,24 @@ export function FluxScroll() {
   const suivant = chapitres.find((c) => c.idx === chapitre.idx + 1)
   const fermer = () => navigate(`/scroll/${sid}/${tid}`)
   return createPortal(
-    <div className="scroll-flux" role="region" aria-label="Mode Scroll" lang="fr" data-no-translate>
+    <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
       <h1 className="sr-only">Mode Scroll</h1>
       <div className="scroll-haut">
-        <button type="button" onClick={fermer} aria-label="Fermer le mode scroll" className="grid h-12 w-12 place-items-center rounded-full text-xl">✕</button>
-        <div className="scroll-barre" role="progressbar" aria-valuemin={0} aria-valuemax={cartes.length} aria-valuenow={Math.min(index + 1, cartes.length)} aria-label="Avancement"><span style={{ width: `${(Math.min(index + 1, cartes.length) / Math.max(1, cartes.length)) * 100}%` }} /></div>
-        {jeu.serie >= 2 && <span className="scroll-serie" aria-label={`Série de ${jeu.serie} bonnes réponses`}>🔥 ×{jeu.serie}</span>}
+        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="grid h-12 w-12 place-items-center rounded-full text-xl">✕</button>
+        <div className="scroll-barre" role="progressbar" aria-valuemin={0} aria-valuemax={cartes.length} aria-valuenow={Math.min(index + 1, cartes.length)} aria-label={T('Avancement')}><span style={{ width: `${(Math.min(index + 1, cartes.length) / Math.max(1, cartes.length)) * 100}%` }} /></div>
+        {jeu.serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', jeu.serie)}>🔥 ×{jeu.serie}</span>}
         <span className="text-xs tabular-nums">{Math.min(index + 1, cartes.length)} / {cartes.length}</span>
       </div>
       <div className="scroll-liste" ref={liste} onScroll={onScroll} tabIndex={0}>
         {cartes.map((c, i) => <Carte key={`${tour}-${i}`} c={c} fini={verdict(i, c.type)} />)}
-        <section className="scroll-carte items-center text-center" aria-label="Fin">
+        <section className="scroll-carte items-center text-center" aria-label={T('Fin')}>
           <p className="text-5xl" aria-hidden>{jeu.essais >= jouables * 0.6 && jeu.bonnes / Math.max(1, jeu.essais) >= 0.7 ? '🏆' : '🎉'}</p>
           <h2 className="font-display text-2xl font-semibold">Chapitre terminé</h2>
           <p className="text-sm"><CourseText text={chapitre.titre} /></p>
-          {jeu.essais > 0 && <p className="scroll-texte">{jeu.bonnes} bonne{jeu.bonnes > 1 ? 's' : ''} réponse{jeu.bonnes > 1 ? 's' : ''} sur {jeu.essais} jouée{jeu.essais > 1 ? 's' : ''}{jouables > jeu.essais ? ` · ${jouables - jeu.essais} passée${jouables - jeu.essais > 1 ? 's' : ''}` : ''} · meilleure série 🔥 ×{jeu.meilleure}</p>}
+          {jeu.essais > 0 && <p className="scroll-texte">{`${jeu.bonnes} bonne${jeu.bonnes > 1 ? 's' : ''} réponse${jeu.bonnes > 1 ? 's' : ''} sur ${jeu.essais} jouée${jeu.essais > 1 ? 's' : ''}`}{jouables > jeu.essais ? ` · ${jouables - jeu.essais} passée${jouables - jeu.essais > 1 ? 's' : ''}` : ''}{` · meilleure série 🔥 ×${jeu.meilleure}`}</p>}
           <div className="flex flex-wrap justify-center gap-3">
             <button type="button" className="btn-primary" onClick={() => { faits.current = new Set(); setJeu({ bonnes: 0, essais: 0, serie: 0, meilleure: 0 }); setTour((t) => t + 1); liste.current?.scrollTo({ top: 0 }) }}>Recommencer</button>
-            {gratuit && cartesTout.length > cartes.length && <Link to="/offres" data-scroll-limite className="btn-primary">🔒 Débloquer les {cartesTout.length - cartes.length} autres cartes</Link>}
+            {gratuit && cartesTout.length > cartes.length && <Link to="/offres" data-scroll-limite className="btn-primary">{`🔒 Débloquer les ${cartesTout.length - cartes.length} autres cartes`}</Link>}
             {suivant && <Link to={`/scroll/${sid}/${tid}/${suivant.idx}`} className="btn-primary">Chapitre suivant</Link>}
             <Link to={`/subject/${sid}/theme/${tid}/chapter/${chapitre.idx}`} className="btn-ghost">Voir le cours</Link>
             <Link to={`/scroll/${sid}/${tid}`} className="btn-ghost">Autre chapitre</Link>

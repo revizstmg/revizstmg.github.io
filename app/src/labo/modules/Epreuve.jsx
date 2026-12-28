@@ -9,6 +9,7 @@ import { adresseLabo } from '../index.js'
 import CarteQuestion from '../epreuve/Question.jsx'
 import { Donnees, Riche } from '../epreuve/Riche.jsx'
 import { estRepondue, pointsDe } from '../epreuve/corriger.js'
+import { T } from '../../localisation/phrase.js'
 import { MODES, NOTE_MAITRISE, NOTE_SUR, cleQuestion, duree as dureeDe, epreuveDeVersion, exercicesDuMode, formatDuree, formatNote, formatPoints, garderCopie, lireCopies, messageNote, noterCopie, pourcentage, reussie, versionSuivante, versionsDe, xpEpreuve } from '../epreuve/epreuve.js'
 
 const adresseVersion = (labo, vid, mode) => `${adresseLabo(labo, 'epreuve')}/${vid}${mode === MODES.guide ? '?mode=guide' : ''}`
@@ -17,7 +18,7 @@ const dateCourte = (ts) => { try { return new Date(ts).toLocaleDateString('fr-FR
 export default function Epreuve() {
   const { epreuves, version } = useLabo()
   const lieu = useLocation()
-  if (!epreuves) return <p className="card p-4" aria-busy="true" data-no-translate lang="fr">Chargement de l’épreuve…</p>
+  if (!epreuves) return <p className="card p-4" aria-busy="true">Chargement de l’épreuve…</p>
   if (!version) return <Accueil />
   const ep = epreuveDeVersion(epreuves, version)
   if (!ep) return <Introuvable />
@@ -27,7 +28,7 @@ export default function Epreuve() {
 function Introuvable() {
   const { labo } = useLabo()
   return (
-    <section className="card p-4 space-y-3" role="alert" data-no-translate lang="fr">
+    <section className="card p-4 space-y-3" role="alert">
       <p className="font-semibold">Cette version n’existe pas.</p>
       <Link className="btn-primary labo-petit" to={adresseLabo(labo, 'epreuve')}>Choisir une épreuve</Link>
     </section>
@@ -53,10 +54,10 @@ function Accueil() {
   const copiesEnCours = enCours.map((c) => ({ c, titre: epreuveDeVersion(epreuves, c.vid)?.titre })).filter((x) => x.titre)
   const lancer = (v) => navigate(adresseVersion(labo, v.genere ? `${v.id}~${Math.floor(Math.random() * 1e9) + 1}` : v.id, mode))
   return (
-    <section className="space-y-3" aria-labelledby="ep-accueil-titre" data-no-translate lang="fr" data-epreuve-accueil>
+    <section className="space-y-3" aria-labelledby="ep-accueil-titre" data-epreuve-accueil>
       <div className="card p-4 space-y-3">
         <h2 id="ep-accueil-titre" className="font-display text-xl font-medium">Épreuve du chapitre</h2>
-        <p className="text-sm">Une vraie épreuve, notée sur {NOTE_SUR}. À {NOTE_MAITRISE}/{NOTE_SUR}, le chapitre compte comme maîtrisé.</p>
+        <p className="text-sm">{`Une vraie épreuve, notée sur ${NOTE_SUR}. À ${NOTE_MAITRISE}/${NOTE_SUR}, le chapitre compte comme maîtrisé.`}</p>
         <fieldset className="ep-modes">
           <legend className="ep-etiquette">Mode</legend>
           <label className={`ep-mode ${mode === MODES.reel ? 'ep-mode-actif' : ''}`}>
@@ -72,7 +73,7 @@ function Accueil() {
 
       {copiesEnCours.map(({ c, titre }) => (
         <div key={c.vid} className="card p-4 space-y-2" data-ep-en-cours>
-          <p className="font-semibold">Copie en cours : {titre}</p>
+          <p className="font-semibold">{`Copie en cours : ${titre}`}</p>
           <p className="text-sm labo-doux">{c.repondues ?? 0} sur {c.total ?? '?'} répondues{c.mode === MODES.reel ? ` · ${formatDuree(c.ecoule || 0)}` : ' · mode guidé'}</p>
           <div className="flex flex-wrap gap-2">
             <Link className="btn-primary labo-petit" to={adresseVersion(labo, c.vid, c.mode)} data-ep-reprendre>Reprendre ma copie</Link>
@@ -81,7 +82,7 @@ function Accueil() {
         </div>
       ))}
 
-      <ul className="ep-versions" aria-label="Versions de l’épreuve">
+      <ul className="ep-versions" aria-label={T('Versions de l’épreuve')}>
         {versions.map((v) => {
           const ep = epreuveDeVersion(epreuves, v.id)
           const m = meilleure(v.id)
@@ -178,8 +179,8 @@ function Passage({ ep }) {
   const minutes = Math.floor(ecoule / 60)
   useEffect(() => {
     if (mode !== MODES.reel || pause || bilan) return
-    if (minutes > 0 && minutes % 5 === 0) setAnnonce(`Durée écoulée : ${minutes} minutes sur ${conseillee} conseillées.`)
-    if (minutes === conseillee) setAnnonce(`Durée conseillée atteinte : ${conseillee} minutes.`)
+    if (minutes > 0 && minutes % 5 === 0) setAnnonce(T('Durée écoulée : {v0} minutes sur {v1} conseillées.', minutes, conseillee))
+    if (minutes === conseillee) setAnnonce(T('Durée conseillée atteinte : {v0} minutes.', conseillee))
   }, [minutes, conseillee, mode, pause, bilan])
 
   const changer = (cle, v) => setReponses((r) => { const s = { ...r }; if (v === undefined) delete s[cle]; else s[cle] = v; return s })
@@ -194,7 +195,7 @@ function Passage({ ep }) {
     garderCopie(compte, labo.id, { vid: ep.vid, titre: ep.titre, mode, note: n.note, max: NOTE_SUR, duree: secondes, date: Date.now(), reponses })
     for (const { ex, q, cle } of questions) noter('epreuve', `${ep.vid}|${cle}`, n.resultats[cle].statut === 'juste')
     if (mode === MODES.reel) resultat('epreuve', pourcentage(n.note))
-    gagner(mode === MODES.reel ? xpEpreuve(n.note) : Math.round(xpEpreuve(n.note) / 2), 'Épreuve')
+    gagner(mode === MODES.reel ? xpEpreuve(n.note) : Math.round(xpEpreuve(n.note) / 2), T('Épreuve'))
     if (mode === MODES.reel && reussie(n.note)) badge('epreuve-reussie')
     setConfirmer(false)
     setBilan({ ...n, duree: secondes })
@@ -206,10 +207,10 @@ function Passage({ ep }) {
     return <Correction ep={ep} mode={mode} reponses={reponses} duree={bilan.duree} vid={ep.vid} fraiche />
   }
   return (
-    <div className="ep-copie" data-no-translate lang="fr" data-epreuve-copie data-mode={mode}>
+    <div className="ep-copie" data-epreuve-copie data-mode={mode}>
       <div className="ep-entete" data-ep-entete>
-        {mode === MODES.reel ? <p className="ep-chrono" role="timer" aria-live="off" aria-label={`Durée : ${formatDuree(ecoule)}`}>Durée : <span data-ep-chrono>{formatDuree(ecoule)}</span></p> : <p className="ep-chrono">Mode guidé</p>}
-        <p className="ep-compteur" data-ep-compteur>{repondues}/{questions.length} répondues</p>
+        {mode === MODES.reel ? <p className="ep-chrono" role="timer" aria-live="off" aria-label={T('Durée : {v0}', formatDuree(ecoule))}>Durée : <span data-ep-chrono>{formatDuree(ecoule)}</span></p> : <p className="ep-chrono">Mode guidé</p>}
+        <p className="ep-compteur" data-ep-compteur>{`${repondues}/${questions.length} répondues`}</p>
         <div className="ep-entete-actions">
           {mode === MODES.reel && <button type="button" className="btn-ghost labo-petit" onClick={() => setPause((p) => !p)} data-ep-pause>{pause ? 'Reprendre' : 'Pause'}</button>}
           <button type="button" className="btn-primary labo-petit" onClick={demanderRendre} data-ep-rendre>Rendre ma copie</button>
@@ -219,7 +220,7 @@ function Passage({ ep }) {
 
       {confirmer && (
         <div className="card p-4 space-y-2 ep-confirmation" role="alertdialog" aria-labelledby="ep-conf-titre" data-ep-confirmation>
-          <p id="ep-conf-titre" className="font-semibold">Il reste {questions.length - repondues} question{questions.length - repondues > 1 ? 's' : ''} sans réponse.</p>
+          <p id="ep-conf-titre" className="font-semibold">{`Il reste ${questions.length - repondues} question${questions.length - repondues > 1 ? 's' : ''} sans réponse.`}</p>
           <p className="text-sm">Une question vide rapporte 0 point.</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="btn-ghost labo-petit" onClick={() => setConfirmer(false)} autoFocus data-ep-continuer>Continuer l’épreuve</button>
@@ -244,7 +245,7 @@ function Passage({ ep }) {
           const pts = ex.questions.reduce((s, q) => s + pointsDe(q), 0)
           return (
             <section key={ex.id} className="ep-exercice" aria-labelledby={`ex-${ex.id}`} data-exercice={ex.id}>
-              <h2 id={`ex-${ex.id}`} className="ep-exercice-titre"><span>Exercice {i + 1} · {ex.titre}</span><span className="ep-points">{formatPoints(pts)}</span></h2>
+              <h2 id={`ex-${ex.id}`} className="ep-exercice-titre"><span>{`Exercice ${i + 1} · ${ex.titre}`}</span><span className="ep-points">{formatPoints(pts)}</span></h2>
               <div className="ep-enonce" data-ep-enonce><Riche texte={ex.enonce} /><Donnees donnees={ex.donnees} /></div>
               <div className="space-y-3">
                 {ex.questions.map((q, k) => {
@@ -284,27 +285,27 @@ export function Correction({ ep, mode, reponses, duree, vid, retour, fraiche = f
     navigate(adresseVersion(labo, suivante, mode))
   }
   return (
-    <div className="space-y-3" data-no-translate lang="fr" data-epreuve-correction>
+    <div className="space-y-3" data-epreuve-correction>
       <section className="card p-4 space-y-3" aria-labelledby="ep-note-titre">
-        <h2 id="ep-note-titre" ref={refTitre} tabIndex={-1} className="font-display text-xl font-medium">Correction · {ep.titre}</h2>
+        <h2 id="ep-note-titre" ref={refTitre} tabIndex={-1} className="font-display text-xl font-medium">{`Correction · ${ep.titre}`}</h2>
         <p className="ep-note" role="status" data-ep-note><span className="ep-note-valeur">{formatNote(n.note)}</span><span className="ep-note-sur">/{NOTE_SUR}</span></p>
         <p className="text-sm" data-ep-message>{messageNote(n.note)}</p>
         <p className="text-sm labo-doux">{mode === MODES.reel ? `Conditions réelles · durée ${formatDuree(duree || 0)}` : 'Mode guidé : cette note ne compte pas pour la maîtrise du chapitre.'}</p>
-        <ul className="ep-recap" aria-label="Récapitulatif par exercice">
+        <ul className="ep-recap" aria-label={T('Récapitulatif par exercice')}>
           {n.parExercice.map((x, i) => (
-            <li key={x.id}><span>Exercice {i + 1} · {x.titre}</span><strong data-ep-recap={x.id}>{String(x.obtenus).replace('.', ',')} / {String(x.max).replace('.', ',')}</strong></li>
+            <li key={x.id}><span>{`Exercice ${i + 1} · ${x.titre}`}</span><strong data-ep-recap={x.id}>{String(x.obtenus).replace('.', ',')} / {String(x.max).replace('.', ',')}</strong></li>
           ))}
         </ul>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-primary labo-petit" onClick={refaire} data-ep-refaire>Refaire une autre version</button>
-          {nbErreurs > 0 && <button type="button" className="btn-ghost labo-petit" onClick={() => aller('erreurs')} data-ep-erreurs>Revoir mes erreurs ({nbErreurs})</button>}
+          {nbErreurs > 0 && <button type="button" className="btn-ghost labo-petit" onClick={() => aller('erreurs')} data-ep-erreurs>{`Revoir mes erreurs (${nbErreurs})`}</button>}
           <button type="button" className="btn-ghost labo-petit" onClick={retour || (() => navigate(adresseLabo(labo, 'epreuve')))}>Mes épreuves</button>
           <button type="button" className="btn-ghost labo-petit" aria-pressed={seulementErreurs} onClick={() => setSeulementErreurs((s) => !s)} data-ep-seulement-erreurs>{seulementErreurs ? 'Tout afficher' : 'Seulement mes erreurs'}</button>
         </div>
       </section>
       {exercices.map((ex, i) => (
         <section key={ex.id} className="ep-exercice" aria-labelledby={`cx-${ex.id}`}>
-          <h2 id={`cx-${ex.id}`} className="ep-exercice-titre"><span>Exercice {i + 1} · {ex.titre}</span><span className="ep-points">{String(n.parExercice[i].obtenus).replace('.', ',')} / {String(n.parExercice[i].max).replace('.', ',')}</span></h2>
+          <h2 id={`cx-${ex.id}`} className="ep-exercice-titre"><span>{`Exercice ${i + 1} · ${ex.titre}`}</span><span className="ep-points">{String(n.parExercice[i].obtenus).replace('.', ',')} / {String(n.parExercice[i].max).replace('.', ',')}</span></h2>
           <div className="space-y-3">
             {ex.questions.map((q, k) => {
               const cle = cleQuestion(ex, q)

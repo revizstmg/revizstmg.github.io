@@ -7,6 +7,7 @@ import { adresseLabo } from '../index.js'
 import { NIVEAUX_EXO, TYPES_EXO, avancement, nomNiveau, tirerSeance } from '../exercices.js'
 import { exosFaits } from '../progression.js'
 import Exo from './Exo.jsx'
+import { T } from '../../localisation/phrase.js'
 import { Txt } from './bidi.jsx'
 
 // Une séance enregistrée n'est reprise que si tous ses exercices existent encore.
@@ -43,20 +44,20 @@ export default function Seance() {
     const relancer = (niveau) => { changerNiveau(niveau); const s = neuve(exos, niveau, p.taille, exosFaits(progression, labo.id)); reprise.ecrire('seance', s); setP(s); window.scrollTo(0, 0) }
     const rates = p.rates.map((c) => exos.find((e) => e.cle === c)).filter(Boolean)
     return (
-      <section className="card p-4 space-y-4" data-seance-fin data-no-translate lang="fr">
+      <section className="card p-4 space-y-4" data-seance-fin>
         <div className="text-center">
           <p className="labo-score" role="status"><strong>{bons}</strong> / {total}</p>
           <h2 ref={refFin} tabIndex={-1} className="font-display text-xl font-medium">{bons === total ? 'Sans faute, bravo !' : bons / total >= 0.7 ? 'Bien joué !' : bons / total >= 0.4 ? 'Tu progresses.' : 'Pas de panique, on recommence.'}</h2>
-          <p className="mt-1 text-sm labo-doux">{av.reussis} exercices réussis sur {av.total} dans ce chapitre.</p>
+          <p className="mt-1 text-sm labo-doux">{`${av.reussis} exercices réussis sur ${av.total} dans ce chapitre.`}</p>
         </div>
-        {monter && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={suivant.n} onClick={() => relancer(suivant.n)}>Passer au niveau {nomNiveau(suivant.n)}</button>}
-        {descendre && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={precedent.n} onClick={() => relancer(precedent.n)}>Essayer le niveau {nomNiveau(precedent.n)}</button>}
-        <button type="button" className={`${monter || descendre ? 'btn-ghost' : 'btn-primary labo-gros'} w-full`} data-seance-encore onClick={() => relancer(p.niveau)}>Continuer en {nomNiveau(p.niveau)}</button>
-        {nbErreurs > 0 && <button type="button" className="btn-ghost w-full" data-vers-erreurs onClick={() => aller('erreurs')}>Revoir mes erreurs ({nbErreurs})</button>}
+        {monter && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={suivant.n} onClick={() => relancer(suivant.n)}>{`Passer au niveau ${nomNiveau(suivant.n)}`}</button>}
+        {descendre && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={precedent.n} onClick={() => relancer(precedent.n)}>{`Essayer le niveau ${nomNiveau(precedent.n)}`}</button>}
+        <button type="button" className={`${monter || descendre ? 'btn-ghost' : 'btn-primary labo-gros'} w-full`} data-seance-encore onClick={() => relancer(p.niveau)}>{`Continuer en ${nomNiveau(p.niveau)}`}</button>
+        {nbErreurs > 0 && <button type="button" className="btn-ghost w-full" data-vers-erreurs onClick={() => aller('erreurs')}>{`Revoir mes erreurs (${nbErreurs})`}</button>}
         <button type="button" className="btn-ghost w-full" data-vers-parcours onClick={() => { reprise.effacer('seance'); aller('parcours') }}>Retour au chapitre</button>
         {rates.length > 0 && (
           <details>
-            <summary className="labo-resume">Les exercices ratés ({rates.length})</summary>
+            <summary className="labo-resume">{`Les exercices ratés (${rates.length})`}</summary>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">{rates.map((e) => <li key={e.cle}><Txt>{enonce(e)}</Txt></li>)}</ul>
           </details>
         )}
@@ -73,13 +74,13 @@ export default function Seance() {
     reprise.ecrire('seance', { ...p, rates, i: p.i + 1 }) // le bilan aussi survit au rechargement
   }
   return (
-    <div className="space-y-3" data-seance data-exo={exo.cle} data-exo-type={exo.type} data-no-translate lang="fr">
+    <div className="space-y-3" data-seance data-exo={exo.cle} data-exo-type={exo.type}>
       <div className="labo-seance-tete">
-        <div className="labo-xp" role="progressbar" aria-label="Avancement de la séance" aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
-        <h2 ref={refTitre} tabIndex={-1} className="labo-seance-titre" data-seance-compteur><span>Exercice {p.i + 1} sur {total}</span><span className="labo-niveau-badge" data-niveau={p.niveau}>{NIVEAUX_EXO.find((n) => n.n === p.niveau)?.nom}</span></h2>
+        <div className="labo-xp" role="progressbar" aria-label={T('Avancement de la séance')} aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
+        <h2 ref={refTitre} tabIndex={-1} className="labo-seance-titre" data-seance-compteur><span>{`Exercice ${p.i + 1} sur ${total}`}</span><span className="labo-niveau-badge" data-niveau={p.niveau}>{nomNiveau(p.niveau)}</span></h2>
       </div>
-      <p className="labo-consigne" data-consigne>{TYPES_EXO[exo.type].consigne}</p>
-      <Exo key={`${p.i}-${exo.cle}`} exo={exo} onFini={repondu} onSuite={() => setP((x) => ({ ...x, i: x.i + 1 }))} libelleSuite={p.i + 1 < total ? 'Suivant' : 'Voir mon score'} />
+      <p className="labo-consigne" data-consigne>{T(TYPES_EXO[exo.type].consigne)}</p>
+      <Exo key={`${p.i}-${exo.cle}`} exo={exo} onFini={repondu} onSuite={() => setP((x) => ({ ...x, i: x.i + 1 }))} libelleSuite={p.i + 1 < total ? T('Suivant') : T('Voir mon score')} />
     </div>
   )
 }

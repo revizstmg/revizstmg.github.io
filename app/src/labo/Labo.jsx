@@ -1,5 +1,6 @@
 // Moteur du Labo : onglets, XP, titres, badges, toasts. Il ne connaît aucun chapitre en particulier :
 // le contenu (JSON), le générateur d'entreprise et les liens de cours viennent du registre (index.js).
+import { Txt } from './modules/bidi.jsx'
 import './labo.css'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -22,6 +23,7 @@ import { toutesLesQuestions } from './lecture.js'
 import { astuceVue, ecrireSuivi, erreursDuLabo, garderReprise, lireSuivi, noterReponse, repriseDe, reprisesDe, retirerReprise, voirAstuce } from './suivi.js'
 import { getSubject } from '../data/index.js'
 import { Confettis, Horizon, Paillasse } from './Ambiance.jsx'
+import { T, usePhrases } from '../localisation/phrase.js'
 import { TOUS_LES_BADGES, debloquerBadge, ecrireLabo, gagnerXp, lireLabo, noterMeilleur, titreDe, titresPour, xpAutorise } from './xp.js'
 
 const Escalier = lazy(() => import('./modules/Escalier.jsx'))
@@ -82,6 +84,7 @@ export default function Labo() {
 }
 
 export function LaboMoteur({ labo, onglet, version }) {
+  usePhrases()
   // Onglet inconnu, ou que ce Labo ne déclare pas : on ouvre son premier onglet.
   const propre = ONGLETS_MOTEUR.includes(onglet)
   if (!ongletValide(onglet) || (!propre && !ongletsDeclares(labo).some((o) => o.id === onglet))) return <Navigate to={adresseLabo(labo, ongletParDefaut(labo))} replace />
@@ -173,22 +176,22 @@ function LaboOuvert({ labo, onglet, version }) {
     if (!(voulu > 0)) return
     const gain = xpAutorise(compte, voulu)
     if (!(gain > 0)) {
-      if (!plafondAnnonce.current) { plafondAnnonce.current = true; toast('Plafond d’XP du jour atteint : reviens demain pour en gagner encore.', 'niveau') }
+      if (!plafondAnnonce.current) { plafondAnnonce.current = true; toast(T('Plafond d’XP du jour atteint : reviens demain pour en gagner encore.'), 'plafond') }
       return
     }
     const r = gagnerXp(etatRef.current, gain, titres)
     garder(r.etat)
     try { ecrireProgression(compte, noterJour(lireProgression(compte))) } catch { /* la série est secondaire */ }
     try { addXp(gain) } catch { /* l'XP du site est secondaire */ }
-    toast(`+${gain} XP${motif ? ` · ${motif}` : ''}`)
-    if (r.nouveauTitre) toast(`Nouveau titre : ${r.nouveauTitre}`, 'niveau')
+    toast(T('+{v0} XP{v1}', gain, motif ? ` · ${motif}` : ''))
+    if (r.nouveauTitre) toast(T('Nouveau titre : {v0}', T(r.nouveauTitre)), 'niveau')
   }, [addXp, compte, garder, toast, titres])
 
   const badge = useCallback((badgeId) => {
     const r = debloquerBadge(etatRef.current, badgeId)
     if (!r.nouveau) return false
     garder(r.etat)
-    toast(`Badge obtenu : ${TOUS_LES_BADGES.find((b) => b.id === badgeId)?.nom}`, 'niveau')
+    toast(T('Badge obtenu : {v0}', T(TOUS_LES_BADGES.find((b) => b.id === badgeId)?.nom)), 'niveau')
     return true
   }, [garder, toast])
 
@@ -203,7 +206,7 @@ function LaboOuvert({ labo, onglet, version }) {
     const avant = lireProgression(compte)
     const apres = ecrireProgression(compte, enregistrerResultat(avant, labo.id, module, score))
     setProgression(apres)
-    if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast('Chapitre maîtrisé !', 'niveau')
+    if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast(T('Chapitre maîtrisé !'), 'niveau')
   }, [compte, labo, toast])
 
   // Compréhension écrite : le niveau choisi (modifiable à tout moment) et le résultat d'un texte (progression par niveau).
@@ -214,7 +217,7 @@ function LaboOuvert({ labo, onglet, version }) {
     const avant = lireProgression(compte)
     const apres = ecrireProgression(compte, enregistrerLecture(avant, labo.id, niveau, texteId, score))
     setProgression(apres)
-    if (!niveauxMaitrises(avant, labo.id).includes(niveau) && niveauxMaitrises(apres, labo.id).includes(niveau)) toast(`Niveau ${niveau} maîtrisé !`, 'niveau')
+    if (!niveauxMaitrises(avant, labo.id).includes(niveau) && niveauxMaitrises(apres, labo.id).includes(niveau)) toast(T('Niveau {v0} maîtrisé !', niveau), 'niveau')
   }, [compte, labo.id, toast])
 
   // Et dernier thème travaillé (« Reprendre » de l'accueil du site), sauf en langues, sans page de thème propre.
@@ -238,7 +241,7 @@ function LaboOuvert({ labo, onglet, version }) {
     const avant = lireProgression(compte)
     const apres = ecrireProgression(compte, noterExo(avant, labo.id, cleExo(type, id), juste))
     setProgression(apres)
-    if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast('Chapitre maîtrisé !', 'niveau')
+    if (etatLabo(avant, labo.id, labo.modules).etat !== 'maitrise' && etatLabo(apres, labo.id, labo.modules).etat === 'maitrise') toast(T('Chapitre maîtrisé !'), 'niveau')
   }, [compte, labo, majSuivi, toast])
   // Items à revoir encore présents dans le contenu (un item retiré du Labo ne compte plus).
   const itemsErreurs = useMemo(() => {
@@ -283,35 +286,35 @@ function LaboOuvert({ labo, onglet, version }) {
   if (donnees && onglets.length && !ONGLETS_MOTEUR.includes(onglet) && !onglets.some((o) => o.id === onglet)) return <Navigate to={adresseLabo(labo, ONGLET_PARCOURS.id)} replace />
 
   return (
-    <div className="labo space-y-3" data-labo data-page={onglet} data-univers={univers} data-labo-auto={labo.auto ? '' : undefined} data-no-translate lang="fr">
+    <div className="labo space-y-3" data-labo data-page={onglet} data-univers={univers} data-labo-auto={labo.auto ? '' : undefined}>
       <BarreHaut univers={univers} choisir={changerTheme} sons={sons} onSons={changerSons}>
         {accueil ? (
-          <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
+          <nav aria-label={T('Fil d’ariane du Labo')} data-labo-fil>
             <ol className="labo-fil">
               <li><Link to="/labo">Labo</Link></li>
-              {matiere && <li><Link to={`/labo/m/${labo.matiere}`}>{matiere.short || matiere.name}</Link></li>}
+              {matiere && <li><Link to={`/labo/m/${labo.matiere}`}>{T(matiere.short || matiere.name)}</Link></li>}
               <li aria-current="page" className="sr-only">{nom}</li>
             </ol>
           </nav>
         ) : (
-          <Link to={adresseLabo(labo, ONGLET_PARCOURS.id)} className="labo-retour" data-labo-retour><span aria-hidden>‹ </span><span className="sr-only">Retour au chapitre : </span><span className="truncate">{nom}</span></Link>
+          <Link to={adresseLabo(labo, ONGLET_PARCOURS.id)} className="labo-retour" data-labo-retour><span aria-hidden>‹ </span><span className="sr-only">Retour au chapitre : </span><span className="truncate"><Txt>{nom}</Txt></span></Link>
         )}
       </BarreHaut>
       {accueil ? (
         <header className="card labo-hero labo-hero-chapitre p-4" style={matiere?.color ? { '--labo-matiere': matiere.color } : undefined}>
           <Paillasse couleur={matiere?.color} univers={univers} />
-          <h1 className="font-display text-2xl font-medium leading-tight">{nom}</h1>
+          <h1 className="font-display text-2xl font-medium leading-tight"><Txt>{nom}</Txt></h1>
           <p className="labo-bilan">
             <Etoiles pct={jauge(progression, labo.id, labo.modules).pct} />
-            {av.total > 0 && <span data-labo-exos><strong>{av.reussis}</strong> / {av.total} exercices</span>}
+            {av.total > 0 && <span data-labo-exos><strong>{av.reussis}</strong>{` / ${av.total} exercices`}</span>}
             <span className="sr-only" data-parcours-pct>{jauge(progression, labo.id, labo.modules).pct} %</span>
-            <span className="labo-xp-texte" data-labo-niveau>{titre.nom} · {titre.xp} XP</span>
+            <span className="labo-xp-texte" data-labo-niveau>{`${T(titre.nom)} · ${titre.xp} XP`}</span>
           </p>
         </header>
       ) : (
         <>
-          <h1 className="sr-only">{labo.titre}</h1>
-          <p className="sr-only" data-labo-niveau>{titre.nom} · {titre.xp} XP</p>
+          <h1 className="sr-only"><Txt>{labo.titre}</Txt></h1>
+          <p className="sr-only" data-labo-niveau>{`${T(titre.nom)} · ${titre.xp} XP`}</p>
         </>
       )}
 
@@ -333,8 +336,8 @@ function LaboOuvert({ labo, onglet, version }) {
 
       {/* Rendu dans <body> : un ancêtre animé (transform) ferait « flotter » la pastille au milieu de la page, sur les réponses. */}
       {createPortal(
-        <div data-no-translate lang="fr" className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
-          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre === 'niveau' ? 'labo-toast-niveau' : ''}`}>{t.texte}{t.genre === 'niveau' && !t.texte.startsWith('Plafond') && univers !== 'sobre' && <Confettis />}</p>)}
+        <div className="labo-toasts" role="status" aria-live="polite" aria-atomic="false">
+          {toasts.map((t) => <p key={t.id} className={`labo-toast ${t.genre !== undefined && t.genre !== 'xp' ? 'labo-toast-niveau' : ''}`}>{t.texte}{t.genre === 'niveau' && univers !== 'sobre' && <Confettis />}</p>)}
         </div>,
         document.body,
       )}

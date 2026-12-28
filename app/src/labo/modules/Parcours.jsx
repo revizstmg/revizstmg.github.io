@@ -8,6 +8,7 @@ import { NIVEAUX_EXO, TAILLES_SEANCE, avancement, niveauConseille, nomNiveau } f
 import { MIN_TEXTES_MAITRISE } from '../lecture.js'
 import { etapeARejouer, exosFaits, nomDuModule, prochaineEtape, niveauLecture, reussisDuNiveau } from '../progression.js'
 import { badgesDuLabo } from '../xp.js'
+import { T } from '../../localisation/phrase.js'
 import { lireSeance, neuve } from './Seance.jsx'
 
 const ICONE = Object.fromEntries(ONGLETS.map((o) => [o.module, o.icone]))
@@ -16,13 +17,13 @@ const ONGLET = Object.fromEntries(ONGLETS.map((o) => [o.module, o.id]))
 // Où en est une partie enregistrée, en quelques mots.
 function resume(module, r) {
   if (!r) return null
-  if (module === 'qcm' && Array.isArray(r.questions)) return `question ${Number(r.i) + 1}/${r.questions.length}`
-  if (module === 'flashcards' && Array.isArray(r.ids)) return `carte ${Number(r.pos) + 1}/${r.ids.length}`
-  if (module === 'vraiFaux' && Array.isArray(r.ids)) return `phrase ${Number(r.i) + 1}/${r.ids.length}`
-  if (module === 'classer') return `exercice ${Number(r.courant) + 1}`
-  if (module === 'cas') return `cas ${Number(r.courant) + 1}`
-  if (module === 'epreuve' && r.vid) return `copie ${r.vid.split('~')[0]}, ${r.repondues ?? 0}/${r.total ?? '?'} répondues`
-  if (module === 'lecture' && Array.isArray(r.plan)) return `question ${Number(r.i) + 1}/${r.plan.length}`
+  if (module === 'qcm' && Array.isArray(r.questions)) return T('question {v0}/{v1}', Number(r.i) + 1, r.questions.length)
+  if (module === 'flashcards' && Array.isArray(r.ids)) return T('carte {v0}/{v1}', Number(r.pos) + 1, r.ids.length)
+  if (module === 'vraiFaux' && Array.isArray(r.ids)) return T('phrase {v0}/{v1}', Number(r.i) + 1, r.ids.length)
+  if (module === 'classer') return T('exercice {v0}', Number(r.courant) + 1)
+  if (module === 'cas') return T('cas {v0}', Number(r.courant) + 1)
+  if (module === 'epreuve' && r.vid) return T('copie {v0}, {v1}/{v2} répondues', r.vid.split('~')[0], r.repondues ?? 0, r.total ?? '?')
+  if (module === 'lecture' && Array.isArray(r.plan)) return T('question {v0}/{v1}', Number(r.i) + 1, r.plan.length)
   return null
 }
 
@@ -32,10 +33,10 @@ export default function Parcours() {
   const { labo, exos, etapes, nbErreurs } = useLabo()
   const melange = exos.length > 0
   return (
-    <section className="space-y-3" aria-label="Exercices du chapitre" data-no-translate lang="fr" data-parcours>
+    <section className="space-y-3" aria-label={T('Exercices du chapitre')} data-parcours>
       {melange ? <Depart /> : <Activites />}
       <div className="labo-liens">
-        {nbErreurs > 0 && <Link to={adresseLabo(labo, 'erreurs')} data-parcours-erreurs>Revoir mes erreurs ({nbErreurs})<span aria-hidden> ›</span></Link>}
+        {nbErreurs > 0 && <Link to={adresseLabo(labo, 'erreurs')} data-parcours-erreurs>{`Revoir mes erreurs (${nbErreurs})`}<span aria-hidden> ›</span></Link>}
         {melange && etapes.length > 0 && (
           <details data-parcours-types>
             <summary>Choisir un type d’exercice</summary>
@@ -62,7 +63,7 @@ function Depart() {
   const ouvrir = () => navigate(adresseLabo(labo, 'seance'))
   const commencer = () => { changerNiveau(niveau); reprise.ecrire('seance', neuve(exos, niveau, taille, fait)); ouvrir() }
   return (
-    <div className="card labo-depart" data-depart data-no-translate lang="fr">
+    <div className="card labo-depart" data-depart>
       <fieldset>
         <legend className="sr-only">Niveau des exercices</legend>
         <div className="labo-segments" style={{ '--n': av.niveaux.length }}>
@@ -74,7 +75,7 @@ function Depart() {
           ))}
         </div>
       </fieldset>
-      <p className="text-sm" data-niveau-info aria-live="polite">{infos.quoi}{niveau === conseil ? <strong> Conseillé pour toi.</strong> : ''}</p>
+      <p className="text-sm" data-niveau-info aria-live="polite">{T(infos.quoi)}{niveau === conseil ? <strong> Conseillé pour toi.</strong> : ''}</p>
       <fieldset className="labo-nombre">
         <legend>Nombre d’exercices</legend>
         <div className="labo-segments" style={{ '--n': 3 }}>
@@ -86,9 +87,9 @@ function Depart() {
           ))}
         </div>
       </fieldset>
-      {enCours && <button type="button" className="btn-primary labo-gros w-full" data-seance-reprendre onClick={ouvrir}>Reprendre ({enCours.i + 1}/{enCours.cles.length})</button>}
+      {enCours && <button type="button" className="btn-primary labo-gros w-full" data-seance-reprendre onClick={ouvrir}>{`Reprendre (${enCours.i + 1}/${enCours.cles.length})`}</button>}
       <button type="button" className={`${enCours ? 'btn-ghost' : 'btn-primary labo-gros'} w-full`} data-commencer onClick={commencer}>{enCours ? 'Nouvelle série' : 'Commencer'}</button>
-      {duNiveau < taille && <p className="text-xs labo-doux text-center">Ce niveau compte {duNiveau} exercice{duNiveau > 1 ? 's' : ''} pour l’instant.</p>}
+      {duNiveau < taille && <p className="text-xs labo-doux text-center">{`Ce niveau compte ${duNiveau} exercice${duNiveau > 1 ? 's' : ''} pour l’instant.`}</p>}
     </div>
   )
 }
@@ -99,7 +100,7 @@ function Activites() {
   const prochaine = prochaineEtape(etapes)
   const cible = prochaine || etapeARejouer(etapes)
   return (
-    <div className="card labo-depart" data-no-translate lang="fr">
+    <div className="card labo-depart">
       {cible && <Link to={adresseLabo(labo, ONGLET[cible.module])} className="btn-primary labo-gros-lien" data-continuer={cible.module}>{prochaine ? 'Commencer' : 'Rejouer'}</Link>}
       <Liste />
     </div>
@@ -111,7 +112,7 @@ function Liste() {
   const badges = badgesDuLabo(etapes.map((e) => e.module))
   return (
     <>
-      <ul className="labo-types" data-parcours-liste data-no-translate lang="fr">
+      <ul className="labo-types" data-parcours-liste>
         {etapes.map((e) => {
           const enCours = resume(e.module, reprise.lire(e.module))
           const score = e.meilleur !== null && !SANS_SCORE.includes(e.module) ? (e.module === 'epreuve' ? `${String(Math.round((e.meilleur / 5) * 2) / 2).replace('.', ',')}/20` : `${e.meilleur} %`) : null
@@ -122,7 +123,7 @@ function Liste() {
                 <span aria-hidden>{ICONE[e.module]}</span>
                 <span className="min-w-0 flex-1">
                   <b>{nomDuModule(e.module)}</b>
-                  <small data-parcours-phrase>{e.module === 'lecture' && niveauLec ? `Niveau ${niveauLec} · ${reussisDuNiveau(progression, labo.id, niveauLec)} sur ${MIN_TEXTES_MAITRISE} textes réussis` : enCours ? `Reprendre : ${enCours}` : PHRASES[e.module]}</small>
+                  <small data-parcours-phrase>{e.module === 'lecture' && niveauLec ? `Niveau ${niveauLec} · ${reussisDuNiveau(progression, labo.id, niveauLec)} sur ${MIN_TEXTES_MAITRISE} textes réussis` : enCours ? `Reprendre : ${enCours}` : T(PHRASES[e.module])}</small>
                 </span>
                 {(score || e.etat === 'maitrise') && <span className={e.etat === 'maitrise' ? 'labo-ok' : 'labo-doux'}>{e.etat === 'maitrise' && '✓ '}{score || <span className="sr-only">Fait</span>}</span>}
               </Link>
@@ -131,11 +132,11 @@ function Liste() {
         })}
       </ul>
       {badges.length > 0 && (
-        <details data-labo-badges data-no-translate lang="fr">
-          <summary>Mes badges ({badges.filter((b) => etat.badges[b.id]).length} sur {badges.length})</summary>
+        <details data-labo-badges>
+          <summary>{`Mes badges (${badges.filter((b) => etat.badges[b.id]).length} sur ${badges.length})`}</summary>
           <ul className="space-y-1.5 pb-2">
             {badges.map((b) => (
-              <li key={b.id} className="text-sm"><strong>{b.nom}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span><span className="block text-xs labo-doux">{b.quoi}</span></li>
+              <li key={b.id} className="text-sm"><strong>{T(b.nom)}</strong> <span className={etat.badges[b.id] ? 'labo-ok' : 'labo-doux'}>{etat.badges[b.id] ? '(obtenu)' : '(à gagner)'}</span><span className="block text-xs labo-doux">{T(b.quoi)}</span></li>
             ))}
           </ul>
         </details>

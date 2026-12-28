@@ -7,6 +7,7 @@ import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
 import { melanger } from '../saisie.js'
 import { Astuce, BarreAction, Suite, Touche, useRaccourcis } from './commun.jsx'
+import { T } from '../../localisation/phrase.js'
 import { Txt } from './bidi.jsx'
 
 const XP_ELEMENT = 2
@@ -38,7 +39,7 @@ export default function Classer() {
 }
 
 // `revue` : dans la banque « À revoir » (pas d'XP, pas de score de module, un seul bouton) ; `aVerifie(juste)` y annonce le résultat.
-export function Exercice({ exercice, numero, total, deja, suivant, depart, recommencer, revue, aVerifie, sansTete, libelleSuite = 'Suivant' }) {
+export function Exercice({ exercice, numero, total, deja, suivant, depart, recommencer, revue, aVerifie, sansTete, libelleSuite = T('Suivant') }) {
   const { gagner, badge, resultat, labo, reprise, noter } = useLabo()
   const [elements] = useState(() => (depart ? depart.ordre.map((id) => exercice.elements.find((e) => e.id === id)) : melanger(exercice.elements)))
   const [rangs, setRangs] = useState(depart?.rangs || {}) // id d'élément → id de catégorie
@@ -62,23 +63,23 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
     resultat('classer', (justes / elements.length) * 100)
     if (deja.has(exercice.id)) return
     deja.add(exercice.id)
-    if (justes > 0) gagner(justes * XP_ELEMENT, `${justes} bien rangé${justes > 1 ? 's' : ''}`)
-    if (justes === elements.length) { gagner(XP_PARFAIT, 'sans erreur'); badge('classer-parfait') }
+    if (justes > 0) gagner(justes * XP_ELEMENT, T('{v0} bien rangé{v1}', justes, justes > 1 ? 's' : ''))
+    if (justes === elements.length) { gagner(XP_PARFAIT, T('sans erreur')); badge('classer-parfait') }
   }
   useRaccourcis({
     Enter: () => { if (verifie) { suivant(); return } if (!complet) return false; verifier() },
   })
 
   return (
-    <section className="space-y-3" aria-labelledby="classer-titre" data-no-translate lang="fr">
+    <section className="space-y-3" aria-labelledby="classer-titre">
       <div className="card p-4">
         <div className={sansTete ? 'hidden' : 'flex items-center justify-between gap-3'}>
-          <h2 id="classer-titre" className="font-display text-xl font-medium">Classer{exercice.titre ? ` : ${exercice.titre}` : ''}</h2>
+          <h2 id="classer-titre" className="font-display text-xl font-medium">Classer{exercice.titre ? <> : <Txt>{exercice.titre}</Txt></> : ''}</h2>
           {!revue && !verifie && places > 0 && <button type="button" className="btn-ghost labo-petit" data-recommencer-debut onClick={() => recommencer()}>Effacer</button>}
         </div>
-        {!revue && <p className="mt-1 text-sm labo-doux" data-classer-compteur>Exercice {numero + 1} sur {total}</p>}
+        {!revue && <p className="mt-1 text-sm labo-doux" data-classer-compteur>{`Exercice ${numero + 1} sur ${total}`}</p>}
         <p className={sansTete ? 'font-semibold leading-snug' : 'mt-2 text-sm'} data-classer-consigne><Txt>{exercice.consigne}</Txt></p>
-        <p className="mt-2 text-sm labo-doux">{!sansTete && 'Touche la catégorie de chaque élément. '}{places} sur {elements.length} rangés.</p>
+        <p className="mt-2 text-sm labo-doux">{!sansTete && 'Touche la catégorie de chaque élément. '}{`${places} sur ${elements.length} rangés.`}</p>
       </div>
       {!sansTete && <Astuce cle="classer">Un élément, une catégorie.</Astuce>}
 
@@ -112,7 +113,7 @@ export function Exercice({ exercice, numero, total, deja, suivant, depart, recom
         </BarreAction>
       ) : (
         <div className="card p-4 space-y-3" data-classer-fin>
-          <p className="text-lg font-semibold" role="status" ref={refBilan} tabIndex={-1}>{justes} sur {elements.length} bien rangés{justes === elements.length ? ' : sans faute !' : ''}</p>
+          <p className="text-lg font-semibold" role="status" ref={refBilan} tabIndex={-1}>{`${justes} sur ${elements.length} bien rangés`}{justes === elements.length ? ' : sans faute !' : ''}</p>
           {exercice.explication && <p className="text-sm"><Txt>{exercice.explication}</Txt></p>}
           {exercice.section != null && <Link className="lien-retour" data-revoir-cours to={adresseCours(labo, exercice.section)}>Revoir dans le cours</Link>}
           {revue ? (

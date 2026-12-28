@@ -101,7 +101,7 @@ function MesNotesForm() {
             <label htmlFor="note-matiere" className="block text-sm font-medium">Matière</label>
             <select id="note-matiere" value={matiere} onChange={(e) => { setMatiere(e.target.value); setChapitre(''); setRevision(null) }} className={`${champ} mt-1`}>
               <option value="">— {t('chooseSubject')} —</option>
-              {matieres.map((s) => <option key={s.id} value={s.id}>{s.icon} {s.name}</option>)}
+              {matieres.map((s) => <option key={s.id} value={s.id}>{s.icon} {tr(s.name)}</option>)}
             </select>
           </div>
           <div>
@@ -171,7 +171,7 @@ function MesNotesForm() {
               <div key={g.matiere} className="card p-0">
                 <div className="flex items-center gap-2 border-b border-slate-100 p-4 dark:border-slate-800">
                   <h3 className="min-w-0 flex-1 truncate font-display font-semibold">{s?.icon} {s?.name || g.matiere}</h3>
-                  <span className="shrink-0 text-sm tabular-nums text-slate-500 dark:text-slate-400">Moyenne {note(g.moyenne)}</span>
+                  <span className="shrink-0 text-sm tabular-nums text-slate-500 dark:text-slate-400">{`Moyenne ${note(g.moyenne)}`}</span>
                 </div>
                 <ul className="divide-y divide-slate-100 dark:divide-slate-800">
                   {g.notes.map((n) => (
@@ -179,7 +179,7 @@ function MesNotesForm() {
                       <div className="min-w-0 flex-1">
                         <span className="block text-sm font-medium leading-snug">{n.chapitre === TOUTE_LA_MATIERE ? 'Toute la matière' : nomChapitre(n.matiere, n.chapitre)}</span>
                         <span className="block text-xs text-slate-500 dark:text-slate-400">{jour(n.date)}</span>
-                        {n.questionsManquees && <span className="mt-2 block whitespace-pre-wrap text-sm">Questions manquées : {n.questionsManquees}</span>}
+                        {n.questionsManquees && <span className="mt-2 block whitespace-pre-wrap text-sm">{`Questions manquées : ${n.questionsManquees}`}</span>}
                         <details className="mt-3 text-sm"><summary className="cursor-pointer">Mon bilan et mes exercices</summary><NoteRevision subject={n.matiere} chapter={n.chapitre} missed={n.questionsManquees || ''} owner={state.account?.id} result={n.revision} onResult={value => { if (value) ajouterNoteClasse({ ...n, revision: value, ajouteLe: Date.now() }) }} onBusy={() => {}} /></details>
                       </div>
                       <span className={`shrink-0 font-semibold tabular-nums ${n.note < SOUS_LA_MOYENNE ? 'text-rose-700 dark:text-rose-400' : ''}`}>{note(n.note)}</span>

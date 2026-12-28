@@ -1,5 +1,6 @@
 // Texte riche d'un énoncé : **gras**, ==surligné==, paragraphes (saut de ligne). Rien d'autre : pas de HTML dans le contenu.
 // Données d'un exercice (`donnees`) : un tableau { colonnes, lignes } et/ou une courbe, affichés sous le texte dans le cadre.
+import { T } from '../../localisation/phrase.js'
 import Courbe from './Courbe.jsx'
 
 function enLigne(t, cle) {
@@ -20,7 +21,7 @@ function enLigne(t, cle) {
 export function Riche({ texte, classe = '' }) {
   const paragraphes = String(texte ?? '').split(/\n+/).filter((p) => p.trim())
   return (
-    <div className={`ep-riche ${classe}`} data-no-translate lang="fr">
+    <div className={`ep-riche ${classe}`} lang="fr">
       {paragraphes.map((p, i) => <p key={i}>{enLigne(p, i)}</p>)}
     </div>
   )
@@ -30,10 +31,10 @@ export function Donnees({ donnees }) {
   if (!donnees) return null
   const t = donnees.tableau
   return (
-    <div className="space-y-2" data-no-translate lang="fr">
+    <div className="space-y-2">
       {t && (
-        <div className="ep-tableau-defil" tabIndex={0} role="group" aria-label="Tableau de données (défile horizontalement si besoin)">
-          <table className="ep-tableau ep-tableau-donnees">
+        <div className="ep-tableau-defil" tabIndex={0} role="group" aria-label={T('Tableau de données (défile horizontalement si besoin)')}>
+          <table className="ep-tableau ep-tableau-donnees" lang="fr">
             {t.titre && <caption>{t.titre}</caption>}
             <thead><tr>{(t.colonnes || []).map((c, i) => <th key={i} scope="col">{c}</th>)}</tr></thead>
             <tbody>
@@ -42,7 +43,7 @@ export function Donnees({ donnees }) {
           </table>
         </div>
       )}
-      {donnees.courbe && <Courbe courbe={donnees.courbe} nom={donnees.courbe.nom || 'Courbe'} />}
+      {donnees.courbe && <Courbe courbe={donnees.courbe} nom={donnees.courbe.nom || T('Courbe')} />}
     </div>
   )
 }

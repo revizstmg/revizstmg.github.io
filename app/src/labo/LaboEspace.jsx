@@ -1,6 +1,7 @@
 // L'espace Labo : /labo (accueil : niveau, reprise, choix de la matière) et /labo/m/:matiere (les chapitres de la matière).
 // Réservé aux abonnés (préfixe /labo de PAGES_PAYANTES : l'écran « Réservé aux abonnés » est rendu par GardeAcces).
 // Progression propre au Labo : progression.js ; XP et titres : xp.js. Le contenu d'une matière se charge à la demande.
+import { Txt } from './modules/bidi.jsx'
 import './labo.css'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
@@ -18,9 +19,10 @@ import { Medaillon, Paillasse } from './Ambiance.jsx'
 import { useUnivers } from './univers.js'
 import BarreHaut, { Etoiles } from './BarreHaut.jsx'
 import { ecrireSons, lireSons, jouerSon } from './sons.js'
+import { T, usePhrases } from '../localisation/phrase.js'
 import CarteMatieres from './Carte.jsx'
 
-const pluriel = (n, un, plus) => `${n} ${n > 1 ? plus : un}`
+const pluriel = (n, un, plus) => `${n} ${T(n > 1 ? plus : un)}`
 
 function useProgression() {
   const { state } = useStore()
@@ -36,6 +38,7 @@ function useMatieres() {
 }
 
 export default function LaboEspace() {
+  usePhrases()
   const { state } = useStore()
   const matieres = useMatieres()
   const { compte, prog, suivi, xp } = useProgression()
@@ -89,33 +92,33 @@ export default function LaboEspace() {
   const totalErreurs = erreurs.reduce((n, x) => n + x.n, 0)
 
   return (
-    <div className="labo space-y-3" data-labo-espace data-univers={univers} data-no-translate lang="fr">
+    <div className="labo space-y-3" data-labo-espace data-univers={univers}>
       <BarreHaut univers={univers} choisir={choisir} sons={sons} onSons={changerSons}>
         <div className="labo-titre">
           <h1 className="font-display text-2xl font-medium">Labo</h1>
-          <span data-labo-niveau>{titre.nom} · {titre.xp} XP</span>
+          <span data-labo-niveau>{`${T(titre.nom)} · ${titre.xp} XP`}</span>
         </div>
       </BarreHaut>
 
       {dernier && (
         <Link to={dernier.adresse} data-labo-reprendre className="btn-primary labo-reprendre">
-          <span aria-hidden>▶</span><span className="min-w-0 truncate">Reprendre : {dernier.titre}</span>
+          <span aria-hidden>▶</span><span className="min-w-0 truncate">{`Reprendre : ${dernier.titre}`}</span>
         </Link>
       )}
 
-      <section aria-label="Choisis ta matière">
+      <section aria-label={T('Choisis ta matière')}>
         <CarteMatieres univers={univers} matieres={matieres} bilans={bilans} dernierMatiere={dernier?.matiere} />
       </section>
 
-      <section aria-label="Chercher un chapitre" data-labo-recherche>
-        <input type="search" value={requete} onChange={(e) => setRequete(e.target.value)} placeholder="Chercher un chapitre" aria-label="Chercher un chapitre dans le Labo" data-labo-recherche-champ autoComplete="off" className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:border-slate-600 dark:bg-slate-900" />
+      <section aria-label={T('Chercher un chapitre')} data-labo-recherche>
+        <input type="search" value={requete} onChange={(e) => setRequete(e.target.value)} placeholder={T('Chercher un chapitre')} aria-label={T('Chercher un chapitre dans le Labo')} data-labo-recherche-champ autoComplete="off" className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-amber-700 dark:border-slate-600 dark:bg-slate-900" />
         {enRecherche && (
           <div className="mt-3" aria-live="polite" data-labo-recherche-resultats>
             {resultats.length === 0 ? (
               <p className="card p-4" data-labo-recherche-vide>Aucun chapitre trouvé. Essaie un autre mot.</p>
             ) : (
               <ul className="labo-chapitres card">
-                {resultats.map((r) => <Ligne key={r.ligne.cle} ligne={r.ligne} prog={prog} suivi={suivi} sous={r.matiere.short || r.matiere.name} />)}
+                {resultats.map((r) => <Ligne key={r.ligne.cle} ligne={r.ligne} prog={prog} suivi={suivi} sous={T(r.matiere.short || r.matiere.name)} />)}
               </ul>
             )}
           </div>
@@ -125,10 +128,10 @@ export default function LaboEspace() {
       <div className="labo-liens">
         {erreurs.length > 0 && (
           <details id="labo-erreurs" data-labo-erreurs>
-            <summary>Mes erreurs à revoir ({totalErreurs})</summary>
+            <summary>{`Mes erreurs à revoir (${totalErreurs})`}</summary>
             <ul className="labo-chapitres">
               {erreurs.map(({ n, ligne }) => (
-                <li key={ligne.labo.id}><Link to={adresseLabo(ligne.labo, 'erreurs')} data-labo-erreurs-ligne={ligne.labo.id}><span className="min-w-0 flex-1">{ligne.titre}</span><b>{n}</b></Link></li>
+                <li key={ligne.labo.id}><Link to={adresseLabo(ligne.labo, 'erreurs')} data-labo-erreurs-ligne={ligne.labo.id}><span className="min-w-0 flex-1"><Txt>{ligne.titre}</Txt></span><b>{n}</b></Link></li>
               ))}
             </ul>
           </details>
@@ -138,11 +141,11 @@ export default function LaboEspace() {
           <div className="space-y-3 pb-3 text-sm">
             <div className="flex items-center gap-3">
               <Medaillon pct={titre.pct} rang={Math.max(1, TITRES_GENERAUX.findIndex((t) => t.nom === titre.nom) + 1)} />
-              <p>{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${titre.suivant.nom}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
+              <p>{titre.suivant ? `Encore ${titre.reste} XP pour devenir ${T(titre.suivant.nom)}.` : 'Tu as atteint le plus haut titre du Labo.'}</p>
             </div>
             <p><span data-labo-serie><strong>{jours}</strong> {jours > 1 ? 'jours' : 'jour'} d’affilée</span> · <span data-labo-maitrises><strong>{maitrises}</strong> {maitrises > 1 ? 'chapitres maîtrisés' : 'chapitre maîtrisé'}</span></p>
             <ul className="space-y-1.5">
-              {badges.map((b) => <li key={b.id}><strong>{b.nom}</strong> <span className={b.obtenu ? 'labo-ok' : 'labo-doux'}>{b.obtenu ? '(obtenu)' : '(à gagner)'}</span></li>)}
+              {badges.map((b) => <li key={b.id}><strong>{T(b.nom)}</strong> <span className={b.obtenu ? 'labo-ok' : 'labo-doux'}>{b.obtenu ? '(obtenu)' : '(à gagner)'}</span></li>)}
             </ul>
           </div>
         </details>
@@ -162,6 +165,7 @@ export function LaboMatiere() {
 }
 
 function Chapitres({ matiere }) {
+  usePhrases()
   const { compte, prog, suivi } = useProgression()
   const { state } = useStore()
   const { univers, choisir } = useUnivers(compte)
@@ -169,7 +173,7 @@ function Chapitres({ matiere }) {
   const changerSons = (actif) => { setSons(actif); ecrireSons(compte, actif); if (actif) jouerSon('juste', true) }
   const themes = useMemo(() => plan(matiere.id, state.studyLanguages), [matiere.id, state.studyLanguages])
   const bilan = bilanMatiere(lignesDuPlan(themes), prog)
-  const nom = matiere.short || matiere.name
+  const nom = T(matiere.short || matiere.name)
   // Épreuves de la matière, et thème à ouvrir : celui du premier chapitre pas encore maîtrisé.
   const tests = useMemo(() => themes.flatMap((t) => t.groupes.flatMap((g) => g.lignes)).filter((l) => l.riche && l.labo.modules.includes('epreuve')), [themes])
   const ouvert = useMemo(() => {
@@ -177,16 +181,16 @@ function Chapitres({ matiere }) {
     return (t || themes[0])?.themeId
   }, [themes, prog])
   return (
-    <div className="labo space-y-3" data-labo-matiere-page data-univers={univers} data-no-translate lang="fr">
+    <div className="labo space-y-3" data-labo-matiere-page data-univers={univers}>
       <BarreHaut univers={univers} choisir={choisir} sons={sons} onSons={changerSons}>
-        <nav aria-label="Fil d’ariane du Labo" data-labo-fil>
+        <nav aria-label={T('Fil d’ariane du Labo')} data-labo-fil>
           <ol className="labo-fil"><li><Link to="/labo">Labo</Link></li><li aria-current="page" className="sr-only">{nom}</li></ol>
         </nav>
       </BarreHaut>
       <header className="card labo-hero p-4" style={{ '--labo-matiere': matiere.color }}>
         <Paillasse couleur={matiere.color} univers={univers} />
         <h1 className="font-display text-2xl font-medium leading-tight"><span aria-hidden>{matiere.icon || '📘'} </span>{nom}</h1>
-        <p className="mt-1 text-sm labo-doux" data-labo-compte>{pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés')} sur {bilan.total}</p>
+        <p className="mt-1 text-sm labo-doux" data-labo-compte>{T('{v0} sur {v1}', pluriel(bilan.maitrises, 'maîtrisé', 'maîtrisés'), bilan.total)}</p>
       </header>
       {themes.length === 0 && <p className="card p-4">Pas encore de Labo pour cette matière.</p>}
       {themes.map((t) => {
@@ -196,10 +200,10 @@ function Chapitres({ matiere }) {
         const faits = lignes.filter((l) => etatLabo(prog, l.labo.id, l.labo.modules).etat === 'maitrise').length
         return (
           <details key={t.themeId} className="card labo-theme-bloc" open={t.themeId === ouvert} data-labo-theme-bloc={t.themeId}>
-            <summary data-labo-theme-titre><span className="min-w-0 flex-1">{t.titre}</span><small>{faits}/{lignes.length}<span className="sr-only"> maîtrisés</span></small></summary>
+            <summary data-labo-theme-titre><span className="min-w-0 flex-1"><Txt>{t.titre}</Txt></span><small>{faits}/{lignes.length}<span className="sr-only"> maîtrisés</span></small></summary>
             {t.groupes.map((g, k) => (
               <div key={k}>
-                {g.titre && g.lignes.length > 1 && <h2 className="labo-groupe">{g.titre}</h2>}
+                {g.titre && g.lignes.length > 1 && <h2 className="labo-groupe"><Txt>{g.titre}</Txt></h2>}
                 <ul className="labo-chapitres">{g.lignes.map((l) => <Ligne key={l.cle} ligne={l} prog={prog} suivi={suivi} />)}</ul>
               </div>
             ))}
@@ -210,7 +214,7 @@ function Chapitres({ matiere }) {
         <details className="card labo-theme-bloc" data-labo-se-tester>
           <summary><span className="min-w-0 flex-1">Épreuves sur 20</span></summary>
           <ul className="labo-chapitres">
-            {tests.map((l) => <li key={l.cle}><Link to={adresseLabo(l.labo, 'epreuve')} data-labo-test={l.labo.id}>{l.titre}</Link></li>)}
+            {tests.map((l) => <li key={l.cle}><Link to={adresseLabo(l.labo, 'epreuve')} data-labo-test={l.labo.id}><Txt>{l.titre}</Txt></Link></li>)}
             {matiere.id === 'management' && <li><Link to="/labo/outils/couts" data-labo-couts-lien>Feuille d’exercices : les coûts</Link></li>}
           </ul>
         </details>
@@ -228,11 +232,11 @@ function Ligne({ ligne, prog, suivi, sous }) {
   const niveau = labo.modules.includes('lecture') ? niveauLecture(prog, labo.id) : null
   return (
     <li data-labo-recherche-ligne={sous ? '' : undefined}>
-      <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-pct={pct} data-no-translate lang="fr">
-        <span className="min-w-0 flex-1">{ligne.titre}{sous && <small className="block labo-doux">{sous}</small>}</span>
+      <Link to={adresseLabo(labo)} data-labo-ligne={labo.id} data-labo-ligne-type={labo.auto ? 'auto' : 'riche'} data-etat={e.etat} data-pct={pct}>
+        <span className="min-w-0 flex-1"><Txt>{ligne.titre}</Txt>{sous && <small className="block labo-doux">{sous}</small>}</span>
         {niveau && <small data-labo-niveau-lecture>{niveau}</small>}
-        {revoir && <small className="labo-revoir" data-labo-a-revoir={revoir.raison}>{revoir.raison === 'erreurs' ? pluriel(revoir.n, 'erreur', 'erreurs') : 'À revoir'}</small>}
-        {e.etat !== 'pas-commence' && <><Etoiles pct={pct} /><span className="sr-only">{LIBELLES_ETAT[e.etat]}, {pct} %</span></>}
+        {revoir && <small className="labo-revoir" data-labo-a-revoir={revoir.raison}>{revoir.raison === 'erreurs' ? pluriel(revoir.n, 'erreur', 'erreurs') : T('À revoir')}</small>}
+        {e.etat !== 'pas-commence' && <><Etoiles pct={pct} /><span className="sr-only">{T(LIBELLES_ETAT[e.etat])}, {pct} %</span></>}
       </Link>
     </li>
   )

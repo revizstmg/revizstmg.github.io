@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom'
 import { useLabo } from '../contexte.js'
 import { adresseCours } from '../index.js'
 import { ordreDesChoix, ordreValide, tirer } from '../tirage.js'
+import { T } from '../../localisation/phrase.js'
 import { AVEC_CLAVIER, Astuce, ChoixNombre, Question, Suite } from './commun.jsx'
 
 const XP_SANS_INDICE = 10
@@ -37,12 +38,12 @@ export default function Qcm() {
   if (partie.phase === 'jeu') return <Partie liste={liste} depart={partie.p} rejouer={rejouer} />
   const r = partie.reprise
   return (
-    <section className="card p-4 space-y-4" aria-labelledby="qcm-titre" data-no-translate lang="fr" data-qcm-debut>
+    <section className="card p-4 space-y-4" aria-labelledby="qcm-titre" data-qcm-debut>
       <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
       {AVEC_CLAVIER && <Astuce cle="qcm">Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>}
       {r && (
         <div className="space-y-2">
-          <button type="button" className="btn-primary w-full" data-reprendre onClick={() => setPartie({ phase: 'jeu', p: r })}>Reprendre à la question {r.i + 1}/{r.questions.length}</button>
+          <button type="button" className="btn-primary w-full" data-reprendre onClick={() => setPartie({ phase: 'jeu', p: r })}>{`Reprendre à la question ${r.i + 1}/${r.questions.length}`}</button>
           <button type="button" className="btn-ghost w-full" data-recommencer onClick={() => setPartie({ phase: 'debut' })}>Recommencer</button>
         </div>
       )}
@@ -75,19 +76,19 @@ function Partie({ liste, depart, rejouer }) {
     if (p.reponse !== null) return
     const juste = k === q.bonne
     noter('qcm', q.id, juste)
-    if (juste) gagner(p.indice ? XP_AVEC_INDICE : XP_SANS_INDICE, p.indice ? 'avec indice' : 'sans indice')
+    if (juste) gagner(p.indice ? XP_AVEC_INDICE : XP_SANS_INDICE, p.indice ? T('avec indice') : T('sans indice'))
     setP({ ...p, reponse: k, score: p.score + (juste ? 1 : 0), ratees: juste ? p.ratees : [...p.ratees, q.id] })
   }
   const suite = () => { setAvance(true); setP({ ...p, i: p.i + 1, reponse: null, indice: false }) }
 
   if (fini) {
     const pct = Math.round((p.score / total) * 100)
-    const message = pct === 100 ? 'Sans faute : bravo !' : pct >= 70 ? 'Très bien, il reste quelques points à consolider.' : pct >= 40 ? 'Pas mal, relis les notions ci-dessous puis rejoue.' : 'Pas de panique : relis la fiche de cours puis rejoue.'
+    const message = pct === 100 ? T('Sans faute : bravo !') : pct >= 70 ? T('Très bien, il reste quelques points à consolider.') : pct >= 40 ? T('Pas mal, relis les notions ci-dessous puis rejoue.') : T('Pas de panique : relis la fiche de cours puis rejoue.')
     const ratees = p.ratees.map((id) => liste.find((x) => x.id === id)).filter(Boolean)
     return (
-      <section className="card p-4 space-y-3" data-no-translate lang="fr" data-qcm-fin>
+      <section className="card p-4 space-y-3" data-qcm-fin>
         <h2 className="font-display text-xl font-medium" tabIndex={-1}>Résultat du QCM</h2>
-        <p className="text-lg font-semibold" role="status">{p.score} sur {total}</p>
+        <p className="text-lg font-semibold" role="status">{`${p.score} sur ${total}`}</p>
         <p className="text-sm">{message}</p>
         {ratees.length > 0 && (
           <div>
@@ -116,15 +117,15 @@ function Partie({ liste, depart, rejouer }) {
       onRepondre={repondre}
       onIndice={() => setP({ ...p, indice: true })}
       onSuite={suite}
-      libelleSuite={p.i + 1 < total ? 'Question suivante' : 'Voir mon résultat'}
+      libelleSuite={p.i + 1 < total ? T('Question suivante') : T('Voir mon résultat')}
       avance={avance}
       attrQuestion={{ 'data-qcm-question': '' }}
-      xpIndice="10 XP sans, 5 avec"
+      xpIndice={T('10 XP sans, 5 avec')}
       enTete={(
-        <div className="card p-4" data-no-translate lang="fr">
+        <div className="card p-4">
           <h2 id="qcm-titre" className="font-display text-xl font-medium">QCM</h2>
-          <div className="labo-xp mt-2" role="progressbar" aria-label="Avancement du QCM" aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
-          <p className="mt-1 text-sm labo-doux" data-qcm-compteur>Question {p.i + 1} sur {total}</p>
+          <div className="labo-xp mt-2" role="progressbar" aria-label={T('Avancement du QCM')} aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
+          <p className="mt-1 text-sm labo-doux" data-qcm-compteur>{`Question ${p.i + 1} sur ${total}`}</p>
         </div>
       )}
     />

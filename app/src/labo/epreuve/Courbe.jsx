@@ -1,6 +1,7 @@
 // Courbe d'une épreuve en SVG : grille, axes gradués, courbe ; l'élève touche la courbe pour poser un point, avec pointillés vers les axes.
 // Clavier : flèches (pas fin), Maj + flèches (pas de graduation), Début/Fin. Boutons ◀ ▶ pour le doigt. Lecture seule en correction.
 import { useRef } from 'react'
+import { T } from '../../localisation/phrase.js'
 import { arrondi, fenetre, graduations, valeurCourbe } from './courbe.js'
 
 const L = 360
@@ -8,7 +9,7 @@ const H = 240
 const M = { g: 40, d: 12, h: 12, b: 28 }
 const fmt = (v) => String(arrondi(v, 2)).replace('-', '−').replace('.', ',')
 
-export default function Courbe({ courbe, point = null, cible = null, onX = null, nom = 'Courbe' }) {
+export default function Courbe({ courbe, point = null, cible = null, onX = null, nom = T('Courbe') }) {
   const fen = fenetre(courbe)
   const { xmin, xmax, ymin, ymax, pasX, pasY } = fen
   const px = (x) => M.g + ((x - xmin) / (xmax - xmin)) * (L - M.g - M.d)
@@ -52,14 +53,14 @@ export default function Courbe({ courbe, point = null, cible = null, onX = null,
   )
   const zeroX = xmin <= 0 && xmax >= 0 ? px(0) : null
   const zeroY = ymin <= 0 && ymax >= 0 ? py(0) : null
-  const texteLecture = point ? `x = ${fmt(point[0])} ; y = ${fmt(point[1])}` : 'Aucun point posé'
+  const texteLecture = point ? `x = ${fmt(point[0])} ; y = ${fmt(point[1])}` : T('Aucun point posé')
 
   return (
-    <div className="ep-courbe" data-no-translate lang="fr" data-courbe>
+    <div className="ep-courbe" data-courbe>
       <div
         role={onX ? 'slider' : 'img'}
         tabIndex={onX ? 0 : undefined}
-        aria-label={onX ? `${nom} : déplace le point avec les flèches` : `${nom}`}
+        aria-label={onX ? T('{v0} : déplace le point avec les flèches', nom) : `${nom}`}
         aria-valuemin={onX ? xmin : undefined}
         aria-valuemax={onX ? xmax : undefined}
         aria-valuenow={onX ? (point ? point[0] : xmin) : undefined}
@@ -83,9 +84,9 @@ export default function Courbe({ courbe, point = null, cible = null, onX = null,
       </div>
       {onX && (
         <div className="ep-courbe-barre">
-          <button type="button" className="btn-ghost labo-petit" aria-label="Déplacer le point vers la gauche" onClick={() => bouger(-pas)}>◀</button>
+          <button type="button" className="btn-ghost labo-petit" aria-label={T('Déplacer le point vers la gauche')} onClick={() => bouger(-pas)}>◀</button>
           <p className="ep-lecture" data-lecture>{texteLecture}</p>
-          <button type="button" className="btn-ghost labo-petit" aria-label="Déplacer le point vers la droite" onClick={() => bouger(pas)}>▶</button>
+          <button type="button" className="btn-ghost labo-petit" aria-label={T('Déplacer le point vers la droite')} onClick={() => bouger(pas)}>▶</button>
         </div>
       )}
     </div>

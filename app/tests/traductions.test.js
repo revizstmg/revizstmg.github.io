@@ -38,7 +38,11 @@ test('noms, descriptions, cadeaux et variables de la boutique sont traduits hors
       if (item.desc) expect(book[item.desc], item.desc).toBeTruthy()
     }
     for (const reward of SHOP_REWARDS) { expect(book[reward.name]).toBeTruthy(); expect(book[reward.gift]).toBeTruthy() }
-    for (const [text, translation] of Object.entries(book)) expect(variables(translation), text).toEqual(variables(text))
+    for (const [text, translation] of Object.entries(book)) {
+      // Une marque de pluriel collée à un mot (« exercice{v1} ») peut disparaître ; aucune autre variable, ni oubliée ni inventée.
+      const pluriels = text.match(/(?<=\p{L})\{v\d+\}/gu) || [], presentes = variables(translation)
+      expect(presentes, text).toEqual(variables(text).filter((v) => !pluriels.includes(v) || presentes.includes(v)))
+    }
   }
 })
 
