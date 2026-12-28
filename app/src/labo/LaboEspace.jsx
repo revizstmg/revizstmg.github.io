@@ -163,6 +163,7 @@ export function LaboMatiere() {
 
 function Chapitres({ matiere }) {
   const { compte, prog, suivi } = useProgression()
+  const { state } = useStore()
   const { univers, choisir } = useUnivers(compte)
   const [sons, setSons] = useState(() => lireSons(compte))
   const changerSons = (actif) => { setSons(actif); ecrireSons(compte, actif); if (actif) jouerSon('juste', true) }
