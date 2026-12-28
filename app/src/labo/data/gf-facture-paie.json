@@ -1007,9 +1007,9 @@
     },
     {
       "id": "v11",
-      "texte": "Pour une vente au comptant en espèces, on débite le compte 530 Caisse.",
-      "vrai": true,
-      "explication": "On crédite en même temps 707 Ventes (HT) et 44571 TVA collectée.",
+      "texte": "Pour une vente au comptant en espèces, on débite le compte 411 Clients.",
+      "vrai": false,
+      "explication": "Le client a déjà payé : on débite 530 Caisse, et on crédite 707 Ventes et 44571 TVA collectée.",
       "section": 11,
       "niveau": 1
     },

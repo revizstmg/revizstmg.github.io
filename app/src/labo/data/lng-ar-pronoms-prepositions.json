@@ -236,20 +236,20 @@
     },
     {
       "id": "q9",
-      "question": "Que signifie عِنْدَهَا سَيَّارَة ?",
+      "question": "Que signifie عِنْدَهُمْ بَيْت ?",
       "choix": [
-        "Elle a une voiture",
-        "Il a une voiture",
-        "J’ai une voiture",
-        "Nous avons une voiture"
+        "Ils ont une maison",
+        "Il a une maison",
+        "Vous avez une maison",
+        "Nous avons une maison"
       ],
       "bonne": 0,
-      "indice": "Suffixe ـهَا.",
-      "explication": "عِنْدَ + ـهَا : elle a.",
+      "indice": "Suffixe ـهُمْ.",
+      "explication": "عِنْدَ + ـهُمْ : ils ont.",
       "retours": [
         "",
-        "Non : le suffixe ـهَا désigne « elle ».",
-        "Non : « j’ai » se dit عِنْدِي.",
+        "Non : « il a » se dit عِنْدَهُ.",
+        "Non : « vous avez » se dit عِنْدَكُمْ.",
         "Non : « nous avons » se dit عِنْدَنَا."
       ],
       "notion": "Pronoms et prépositions"

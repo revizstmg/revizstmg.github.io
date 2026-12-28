@@ -1030,9 +1030,9 @@
     },
     {
       "id": "v19",
-      "texte": "Avec un FRNG de 50 k€ et un BFR de 65 k€, la trésorerie nette est de +15 k€.",
+      "texte": "Si le BFR augmente et que le FRNG ne change pas, la trésorerie nette augmente aussi.",
       "vrai": false,
-      "explication": "50 − 65 = −15 k€ : elle est négative.",
+      "explication": "Trésorerie nette = FRNG − BFR : elle diminue quand le BFR augmente.",
       "section": 1,
       "niveau": 3
     },

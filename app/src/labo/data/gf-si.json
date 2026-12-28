@@ -1116,9 +1116,9 @@
     },
     {
       "id": "v15",
-      "texte": "L’expert-comptable établit les comptes pour le compte de l’entreprise.",
-      "vrai": true,
-      "explication": "Le commissaire aux comptes, lui, les contrôle et les certifie.",
+      "texte": "La même personne peut établir les comptes d’une entreprise et les certifier.",
+      "vrai": false,
+      "explication": "Le commissaire aux comptes doit être indépendant : il ne certifie pas des comptes qu’il a lui-même établis.",
       "section": 24,
       "niveau": 1
     },
@@ -1132,9 +1132,9 @@
     },
     {
       "id": "v17",
-      "texte": "La piste d’audit permet de remonter d’un chiffre du bilan jusqu’à la pièce justificative.",
-      "vrai": true,
-      "explication": "C’est la traçabilité.",
+      "texte": "Jeter une facture après l’avoir saisie ne gêne pas la piste d’audit.",
+      "vrai": false,
+      "explication": "Sans la pièce justificative, on ne peut plus prouver d’où vient le chiffre.",
       "section": 24,
       "niveau": 1
     },
