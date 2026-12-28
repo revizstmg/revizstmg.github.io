@@ -57,6 +57,13 @@ function AbonnementCompte() {
     network: 'Connexion impossible. Réessaie dans un instant.',
   })[code] || 'Le paiement n’a pas pu démarrer. Réessaie plus tard.'
 
+  // Retour arrière depuis Stripe : la page peut revenir telle quelle, boutons encore bloqués.
+  useEffect(() => {
+    const revenu = (e) => { if (e.persisted) setOccupe(false) }
+    window.addEventListener('pageshow', revenu)
+    return () => window.removeEventListener('pageshow', revenu)
+  }, [])
+
   const payer = async (offre, periode) => {
     if (!belongs()) return
     setErreur(''); setOccupe(true)

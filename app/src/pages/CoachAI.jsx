@@ -1,3 +1,4 @@
+import DateBac from '../components/DateBac.jsx'
 import { TextePublic } from '../localisation/PublicText.jsx'
 import { useMemo, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
@@ -166,7 +167,7 @@ function CoachAIPage() {
               <h2 className="font-display text-lg font-semibold">🗓️ {t('aiPlanTitle')}</h2>
               <label className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                 <span>{a.daysToBac != null && a.daysToBac >= 0 ? t('aiBacIn').replace('{n}', a.daysToBac) : t('aiSetBac')}</span>
-                <input type="date" value={state.bacDate || ''} onChange={(e) => setBacDate(e.target.value)} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800" />
+                <DateBac aria-label={t('setBacDate')} value={state.bacDate} onChange={setBacDate} className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs dark:border-slate-700 dark:bg-slate-800" />
               </label>
             </div>
             <div className="mb-3 flex items-center gap-2 px-1">

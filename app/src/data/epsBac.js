@@ -77,6 +77,7 @@ export function lireValeur(ligne, texte) {
   if (!brut) return null
   if (ligne.type === 'temps') {
     const m = /^(\d+)\s*(?:[’'′:]|min)\s*(\d{1,2})(?:[,.](\d+))?\s*(?:s|"|’’)?$/.exec(brut)
+    if (m && Number(m[2]) > 59) return null
     if (m) return Number(m[1]) * 60 + Number(m[2]) + (m[3] ? Number(`0.${m[3]}`) : 0)
     const n = Number(brut.replace(/\s/g, '').replace(',', '.').replace(/(?:s|"|’’)$/, ''))
     return Number.isFinite(n) && n > 0 ? n : null

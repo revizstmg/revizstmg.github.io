@@ -291,13 +291,13 @@
   },
   {
    "intro": "Une pote signe son message.",
-   "prompt": "hab dich lieb, bis später!",
+   "prompt": "ich vermisse dich, bis später!",
    "options": [
-    "Je t'aime bien, à tout à l'heure !",
-    "J'ai ton lit, à plus tard !",
-    "Je t'aime d'amour, adieu pour toujours !"
+    "Tu me manques, à tout à l'heure !",
+    "Je t'ai confondu avec un autre, à plus tard !",
+    "Je t'ai raté, adieu pour toujours !"
    ],
-   "why": "« Hab dich lieb » = je t'aime bien. « Bis später » = à tout à l'heure."
+   "why": "« Ich vermisse dich » = tu me manques. « Bis später » = à tout à l'heure."
   },
   {
    "intro": "Un pote réagit à une nouvelle.",

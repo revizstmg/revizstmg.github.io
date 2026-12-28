@@ -9,7 +9,7 @@ import { Rich } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
 import {
   CHAMP, ETIQUETTE, LIEN, Pli, Detail, Onglets, OngletSources, OngletAnalyse, OngletArguments,
-  noteGlobale, virgule, analyseTexte, argumentsTexte, sourcesTexte, aDuContenu, telecharger,
+  noteGlobale, virgule, analyseTexte, argumentsTexte, sourcesTexte, aDuContenu, rempli, telecharger,
 } from '../components/DossierProjet.jsx'
 
 // Étude de gestion (Première STMG) : un espace qui accompagne le projet de bout en
@@ -84,7 +84,7 @@ function EtudeGestionPage() {
           )} />
       )}
 
-      {aDuContenu(eg) && (
+      {(aDuContenu(eg) || rempli(eg.problematique) || rempli(eg.organisation) || rempli(eg.theme)) && (
         <button onClick={() => telecharger('etude-de-gestion.txt', dossierTexte(eg))} className="btn-gold w-full !py-3">⬇️ {t('egDownload')}</button>
       )}
       </LevelToolNotice>

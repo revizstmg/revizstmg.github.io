@@ -2,6 +2,7 @@
 // À partir d'une section de cours, on tire les idées en une phrase, les mots à connaître
 // (gras du cours qui ont une définition au glossaire), les branches d'une carte mentale,
 // les pièges, astuces, exemples, formules et un auto-test.
+import { phrasesDe } from './phrases.js'
 import { trouverDefinition } from './termes.js'
 
 const sansGras = (s) => String(s ?? '').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim()
@@ -17,7 +18,7 @@ export function court(s, max) {
 
 export function premiereIdee(texte, max = 170) {
   const t = sansGras(texte)
-  const phrase = t.split(/(?<=[.!?])\s+/)[0] || t
+  const phrase = phrasesDe(t)[0] || t
   return court(phrase, max)
 }
 
@@ -57,7 +58,7 @@ export function construireFiche(section, glossaire = null) {
     if (b.t !== 'p' && b.t !== 'list') continue
     const textes = b.t === 'list' ? (Array.isArray(b.c) ? b.c : [b.c]) : [b.c]
     for (const texte of textes) {
-      for (const phrase of String(texte ?? '').split(/(?<=[.!?])\s+/)) candidates.push(phrase)
+      for (const phrase of phrasesDe(texte ?? '')) candidates.push(phrase)
     }
   }
   for (const phrase of candidates) {

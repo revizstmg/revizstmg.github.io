@@ -55,7 +55,7 @@ export default function SignalerErreur({ themeId, exercice, defaut = 'reponse', 
   if (!ouvert) {
     return (
       <button type="button" onClick={() => { setOuvert(true); setEtat('') }}
-        className="text-xs font-semibold text-slate-500 underline-offset-2 hover:text-rose-600 hover:underline dark:text-slate-400">
+        className="inline-flex min-h-[44px] items-center text-xs font-semibold text-slate-500 underline-offset-2 hover:text-rose-600 hover:underline dark:text-slate-400">
         ⚑ {libelle || tr('Signaler une erreur')}
       </button>
     )

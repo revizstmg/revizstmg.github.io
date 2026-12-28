@@ -47,10 +47,11 @@ export async function requestStudy({subject,chapter,missed,owner,subjectFiles,co
  const valider=reserverIA('etude');const r=await interrupted(signal,fetch(`${SUPA_URL}/functions/v1/examen-blanc`,{method:'POST',headers:{apikey:SUPA_ANON,Authorization:`Bearer ${token}`,'Content-Type':'application/json'},signal,body:JSON.stringify({action:'study',missed:missed.trim()||'Comparer les erreurs de la copie au sujet fourni.',courses,files,subjectFiles:subjectFiles.length})}))
  const data=await interrupted(signal,r.json().catch(()=>({})))
  if(!r.ok)throw Error(r.status===401?'login_required':r.status===429?'rate_limit':data.error||'server_error')
- valider()
  if(signal.aborted)throw new DOMException('Aborted','AbortError')
  if(getSession()?.user?.id!==owner)throw Error('login_required')
- return {...checkStudyResult(data.study,courses),origin:files.length?'files':'declared'}
+ const resultat=checkStudyResult(data.study,courses)
+ valider() // une réponse inutilisable ne compte pas dans le mois
+ return {...resultat,origin:files.length?'files':'declared'}
 }
 export function studyError(code){
  const messages={

@@ -1,3 +1,4 @@
+import { unSignal } from '../unSignal.js'
 import { withNetworkTimeout } from '../networkTimeout.js'
 import { checkGrade } from '../../../supabase/functions/examen-blanc/grading.js'
 import { reserverIA, verifierIA } from './ia.js'
@@ -23,7 +24,7 @@ export function toCourses(catalog, ids) {
 }
 export async function examReady(signal) {
   return withNetworkTimeout(async timeoutSignal => {
-    const combined = AbortSignal.any([timeoutSignal, ...(signal ? [signal] : [])])
+    const combined = unSignal([timeoutSignal, signal])
     const r = await fetch(`${SUPA_URL}/functions/v1/examen-blanc`, { headers: { apikey: SUPA_ANON, Authorization: `Bearer ${SUPA_ANON}` }, signal: combined })
     if (!r.ok) return false
     return (await r.json()).ready === true
@@ -39,9 +40,10 @@ export async function requestExam(body, accountId, signal) {
   const r = await fetch(`${SUPA_URL}/functions/v1/examen-blanc`, { method: 'POST', headers: { apikey: SUPA_ANON, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
   const data = await r.json().catch(() => ({}))
   if (!r.ok) throw new Error(data.error || (r.status === 401 ? 'login_required' : 'server_error'))
-  valider()
   if (getSession()?.user?.id !== accountId) throw new Error('login_required')
-  return body.action === 'plan' ? checkPlan(data.plan, body.catalog) : body.action === 'grade' ? checkGrade(data.grade, body.exam) : checkExam(data.exam, body.courses, body.duration)
+  const resultat = body.action === 'plan' ? checkPlan(data.plan, body.catalog) : body.action === 'grade' ? checkGrade(data.grade, body.exam) : checkExam(data.exam, body.courses, body.duration)
+  valider() // une réponse inutilisable ne compte pas dans le mois
+  return resultat
 }
 export const draftKey = id => `revizstmg_exam_v1_${id}`
 export function readDraft(id, storage) {

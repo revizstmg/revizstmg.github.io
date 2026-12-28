@@ -1101,9 +1101,9 @@
     },
     {
       "id": "v24",
-      "texte": "Avec 90 000 € de charges fixes et un taux de MCV de 30 %, le seuil est de 300 000 €.",
+      "texte": "À charges fixes égales, un taux de MCV plus élevé fait baisser le seuil de rentabilité.",
       "vrai": true,
-      "explication": "90 000 ÷ 0,30 = 300 000 € : on divise, on ne multiplie pas.",
+      "explication": "Seuil = charges fixes ÷ taux de MCV : plus le taux est grand, plus le résultat est petit.",
       "section": 5,
       "niveau": 3
     },

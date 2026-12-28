@@ -139,7 +139,7 @@ test('duel de classe joué sans réseau : retrouvé après un rechargement', asy
   await page.reload(); await attendreAccueil(page)
   await rubrique(page, /Quiz et travail/)
   await page.getByRole('button', { name: /Duels/ }).click()
-  await page.getByRole('status').filter({ hasText: 'Le contrat' }).getByRole('button').click()
+  await page.getByRole('status').filter({ hasText: 'Le contrat' }).getByRole('button', { name: 'Réessayer l’envoi' }).click()
   await page.locator('main').getByRole('button', { name: 'Réessayer', exact: true }).click()
   await expect.poll(() => s.db.class_duel?.length).toBe(1)
 })

@@ -33,8 +33,9 @@ describe('textes de données traduits hors ligne', () => {
     })
     it(`${l} : aucune phrase française recopiée telle quelle comme « traduction »`, () => {
       const b = livre(l)
+      // Les noms de diplômes français (« BUT Gestion des entreprises… ») ne se traduisent pas.
       const mots = /\b(le|la|les|des|du|une|pour|tu|ton|ta|tes|est|restent|dans|avec)\b/i
-      const copies = Object.entries(b).filter(([k, v]) => k === v && k.length > 14 && (k.match(new RegExp(mots.source, 'gi')) || []).length >= 2)
+      const copies = Object.entries(b).filter(([k, v]) => k === v && !/^(BUT|BTS|DCG|Licence|CPGE) /.test(k) && k.length > 14 && (k.match(new RegExp(mots.source, 'gi')) || []).length >= 2)
       expect(copies.map(([k]) => k.slice(0, 70))).toEqual([])
     })
   }

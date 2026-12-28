@@ -2,6 +2,8 @@ import { TextePublic } from '../localisation/PublicText.jsx'
 import { useId, useState } from 'react'
 import OUTILS_PROJET from '../../content/commun/outils-projet.json'
 import { Rich } from './ui.jsx'
+import { useStore } from '../store.jsx'
+import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
 
 // Briques communes aux projets accompagnés (étude de gestion en Première, Grand
 // Oral en Terminale) : blocs repliables, onglets Sources, Analyse (tableau de
@@ -80,6 +82,21 @@ export function sourcesTexte(sources) {
   return ['', 'SOURCES', ...sources.map((s, k) => `[${k + 1}] ${s.type ? `${s.type} — ` : ''}${citation(s)}`)]
 }
 
+export const rempli = (v) => typeof v === 'string' ? !!v.trim() : !!v && typeof v === 'object' && Object.values(v).some(rempli)
+// Texte en cours d'écriture, gardé quand on change d'onglet, qu'on replie le bloc ou qu'on recharge la page.
+function useBrouillon(nom, vide) {
+  const { state } = useStore()
+  const cle = `stmg_dossier:${state.account?.id || 'essai'}:${window.location.hash.split('?')[0]}:${nom}`
+  const [garde, setGarde] = useState(() => readSessionDraft(cle) || { valeurs: vide, edition: null })
+  const changer = (suite) => setGarde((g) => { const n = typeof suite === 'function' ? suite(g) : suite; writeSessionDraft(cle, n); return n })
+  return {
+    brouillon: { ...vide, ...garde.valeurs }, edition: garde.edition,
+    setBrouillon: (f) => changer((g) => ({ ...g, valeurs: typeof f === 'function' ? f({ ...vide, ...g.valeurs }) : f })),
+    setEdition: (edition) => changer((g) => ({ ...g, edition })),
+    entame: Object.keys(vide).some((k) => k !== 'question' && rempli(garde.valeurs?.[k])),
+  }
+}
+
 export function aDuContenu(d) {
   return !!((d.arguments || []).length || (d.sources || []).length || analyseTexte(d.analyse).length)
 }
@@ -156,9 +173,8 @@ const SOURCE_VIDE = { type: '', titre: '', auteur: '', date: '', lien: '', notes
 
 export function OngletSources({ d, maj }) {
   const sources = d.sources || []
-  const [brouillon, setBrouillon] = useState(SOURCE_VIDE)
-  const [edition, setEdition] = useState(null) // id de la source modifiée
-  const [formulaire, setFormulaire] = useState(sources.length === 0)
+  const { brouillon, setBrouillon, edition, setEdition, entame } = useBrouillon('source', SOURCE_VIDE) // edition : id de la source modifiée
+  const [formulaire, setFormulaire] = useState(sources.length === 0 || entame)
   const [erreur, setErreur] = useState('')
   const champ = (k) => (e) => setBrouillon((b) => ({ ...b, [k]: e.target.value }))
 
@@ -178,13 +194,14 @@ export function OngletSources({ d, maj }) {
   const modifier = (s) => { setBrouillon({ ...SOURCE_VIDE, ...s }); setEdition(s.id); setErreur(''); setFormulaire(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const supprimer = (id) => {
     if (!confirm('Supprimer cette source ? Les arguments qui l’utilisent n’y seront plus reliés.')) return
+    if (edition === id) fermer()
     maj((x) => ({ ...x, sources: (x.sources || []).filter((s) => s.id !== id), arguments: (x.arguments || []).map((a) => (a.sourceId === id ? { ...a, sourceId: '' } : a)) }))
   }
   const types = new Set(sources.map((s) => s.type).filter(Boolean))
 
   return (
     <div className="space-y-3">
-      <Pli icon={edition ? '✏️' : '➕'} titre={edition ? 'Modifier la source' : 'Ajouter une source'} ouvert={formulaire} basculer={() => (formulaire ? fermer() : setFormulaire(true))}>
+      <Pli icon={edition ? '✏️' : '➕'} titre={edition ? 'Modifier la source' : 'Ajouter une source'} ouvert={formulaire} basculer={() => setFormulaire((v) => !v)}>
         <div className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">
@@ -260,7 +277,7 @@ export function OngletSources({ d, maj }) {
 const CARAC = OUTILS.caracterisation
 const DIAG = OUTILS.diagnostic
 const PESTEL = OUTILS.pestel
-const rempli = (obj, liste) => liste.filter((x) => String(obj[x.id] || '').trim()).length
+const nbRemplis = (obj, liste) => liste.filter((x) => String(obj[x.id] || '').trim()).length
 
 export function OngletAnalyse({ d, maj }) {
   const base = useId()
@@ -286,7 +303,7 @@ export function OngletAnalyse({ d, maj }) {
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Trois outils du cours de management pour analyser ton organisation. Chaque tableau se déploie quand tu appuies dessus.</p>
       </section>
 
-      <Pli icon="🏢" titre="Tableau de caractérisation" sous={`${rempli(carac, CARAC.lignes)} / ${CARAC.lignes.length} lignes remplies`}>
+      <Pli icon="🏢" titre="Tableau de caractérisation" sous={`${nbRemplis(carac, CARAC.lignes)} / ${CARAC.lignes.length} lignes remplies`}>
         <p className="mb-2 text-sm text-slate-600 dark:text-slate-300"><TextePublic text={CARAC.intro} /></p>
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">Caractérisation de {d.organisation || 'l’organisation'}</caption>
@@ -312,7 +329,7 @@ export function OngletAnalyse({ d, maj }) {
         </table>
       </Pli>
 
-      <Pli icon="🔍" titre="Diagnostic interne et externe" sous={`${rempli(swot, DIAG.cases)} / ${DIAG.cases.length} cases remplies · forces, faiblesses, opportunités, menaces`}>
+      <Pli icon="🔍" titre="Diagnostic interne et externe" sous={`${nbRemplis(swot, DIAG.cases)} / ${DIAG.cases.length} cases remplies · forces, faiblesses, opportunités, menaces`}>
         <div className="space-y-2">
           {DIAG.methode.map((m) => <Detail key={m.h} titre={<TextePublic text={m.h} />}><Rich translate text={m.c} /></Detail>)}
         </div>
@@ -334,7 +351,7 @@ export function OngletAnalyse({ d, maj }) {
         </div>
       </Pli>
 
-      <Pli icon="🌍" titre="PESTEL" sous={`${rempli(pestel, PESTEL.facteurs)} / ${PESTEL.facteurs.length} facteurs analysés`}>
+      <Pli icon="🌍" titre="PESTEL" sous={`${nbRemplis(pestel, PESTEL.facteurs)} / ${PESTEL.facteurs.length} facteurs analysés`}>
         <p className="mb-3 text-sm text-slate-600 dark:text-slate-300"><TextePublic text={PESTEL.intro} /></p>
         <div className="space-y-3">
           {PESTEL.facteurs.map((f) => {
@@ -365,9 +382,8 @@ export function OngletArguments({ d, maj, grille, aei, entete, notion, questions
   const sources = d.sources || []
   const args = d.arguments || []
   const vide = { ...ARGUMENT_VIDE, ...(questions ? { question: questions[0].id } : {}) }
-  const [brouillon, setBrouillon] = useState(vide)
-  const [edition, setEdition] = useState(null)
-  const [formulaire, setFormulaire] = useState(args.length === 0)
+  const { brouillon, setBrouillon, edition, setEdition, entame } = useBrouillon('argument', vide)
+  const [formulaire, setFormulaire] = useState(args.length === 0 || entame)
   const [exemple, setExemple] = useState(false)
   const [erreur, setErreur] = useState('')
   const champ = (k) => (e) => setBrouillon((b) => ({ ...b, [k]: e.target.value }))
@@ -396,7 +412,7 @@ export function OngletArguments({ d, maj, grille, aei, entete, notion, questions
     ;[liste[k], liste[j]] = [liste[j], liste[k]]
     return { ...x, arguments: liste }
   })
-  const supprimer = (id) => { if (confirm('Supprimer cet argument ?')) maj((x) => ({ ...x, arguments: (x.arguments || []).filter((a) => a.id !== id) })) }
+  const supprimer = (id) => { if (confirm('Supprimer cet argument ?')) { if (edition === id) fermer(); maj((x) => ({ ...x, arguments: (x.arguments || []).filter((a) => a.id !== id) })) } }
   const modifier = (a) => { setBrouillon({ ...vide, ...a, ...(questions ? { question: groupe(a) } : {}) }); setEdition(a.id); setErreur(''); setFormulaire(true); window.scrollTo({ top: 0, behavior: 'smooth' }) }
 
   const groupes = questions
@@ -420,7 +436,7 @@ export function OngletArguments({ d, maj, grille, aei, entete, notion, questions
         <button onClick={() => setExemple((v) => !v)} className="mt-3 text-sm font-semibold underline" style={LIEN}>{exemple ? 'Masquer les exemples' : 'Ajouter un exemple à chaque étape'}</button>
       </Pli>
 
-      <Pli icon={edition ? '✏️' : '➕'} titre={edition ? 'Modifier l’argument' : 'Nouvel argument'} ouvert={formulaire} basculer={() => (formulaire ? fermer() : setFormulaire(true))}>
+      <Pli icon={edition ? '✏️' : '➕'} titre={edition ? 'Modifier l’argument' : 'Nouvel argument'} ouvert={formulaire} basculer={() => setFormulaire((v) => !v)}>
         <div className="space-y-3">
           {questions && (
             <label className="block">

@@ -316,7 +316,7 @@ html.dark .labo .labo-hero { background-color: #081428; --c-card: #081428; }
 .labo-hero-chapitre h1 { font-size: 1.35rem; }
 
 .labo-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #ffffff; }
-.labo-fiole { position: absolute; right: .9rem; top: .7rem; opacity: .22; transform: rotate(8deg); }
+.labo-fiole { position: absolute; right: .9rem; top: .7rem; opacity: .14; transform: rotate(8deg); }
 .labo-bulle { position: absolute; bottom: -14px; width: var(--g); height: var(--g); border-radius: 50%; border: 1.5px solid #ffffff66; background: transparent; opacity: 0; }
 @keyframes labo-monte { 0% { transform: translateY(0) translateX(0); opacity: 0; } 12% { opacity: .9; } 100% { transform: translateY(-150px) translateX(10px); opacity: 0; } }
 @keyframes labo-flamme { 0%, 100% { transform: scale(1) rotate(-3deg); } 50% { transform: scale(1.12) rotate(3deg); } }
@@ -414,7 +414,7 @@ html.dark .labo-brume { background: radial-gradient(closest-side, #b9d4ee99, #6f
 /* Barre d'instruments (instruments de bord en laiton) */
 .labo-instruments { background: #0b3446; border-top: 3px solid #b08d57; border-radius: 18px 18px 0 0; box-shadow: 0 -6px 20px -8px #0b3446; color: #f3f7ff; }
 html.dark .labo-instruments { background: #071a2a; border-top-color: #4d7aa3; }
-.labo-instruments ul { list-style: none; margin: 0; padding: 0 .25rem; }
+.labo-instruments ul { list-style: none; margin: 0 auto; padding: 0 .25rem; }
 .labo-instrument { position: relative; display: flex; min-height: 64px; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; color: #f3f7ff; font-size: .68rem; font-weight: 700; letter-spacing: .02em; }
 .labo-cadran { position: relative; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; font-size: 1.05rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #1d5a74, #0b3446); border: 2px solid #b08d57; box-shadow: inset 0 0 6px #000a; transition: transform .15s, box-shadow .15s; }
 .labo-instrument[aria-current='page'] .labo-cadran { box-shadow: 0 0 0 2px #ffd75e, 0 0 14px #ffd75ecc; transform: scale(1.1); }
@@ -603,6 +603,8 @@ html.dark .labo-panneau[data-labo-theme='sujet'] { --c-ink: #111; }
 .labo-depart { display: grid; gap: .9rem; padding: 1rem; }
 .labo-depart fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .labo-segments { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: .35rem; }
+/* En rem : avec « Grand texte », « Difficile » ne tient plus dans un quart d'écran. */
+@media (max-width: 21.9rem) { .labo-segments[style*='--n: 4'], .labo-segments[style*='--n:4'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .labo-segment { position: relative; display: block; cursor: pointer; }
 .labo-segment input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .labo-segment > span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; padding: .3rem .1rem; border: 1.5px solid var(--labo-trait); border-radius: 12px; color: var(--c-ink); background: var(--c-card); }

@@ -10,7 +10,7 @@
     <meta http-equiv="Expires" content="0" />
     <!-- Sécurité : toute ressource demandée en http:// passe en https:// ; les sites
          ouverts depuis l'app ne reçoivent que l'adresse du site, pas la page. -->
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; img-src 'self' data: blob:" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- Premier affichage : le texte de secours (moteurs de recherche, sans JavaScript)

@@ -3,7 +3,7 @@ import { useT } from '../i18n.js'
 import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
 import {
   deviceId, fetchActiveLive, fetchLive, createLive, updateLive, endLive,
-  joinLive, fetchPlayers, submitLiveAnswer, fetchQuizzes,
+  joinLive, fetchPlayers, fetchPlayerPhotos, submitLiveAnswer, fetchQuizzes,
 } from '../classroom.js'
 
 const QT = 25 // secondes indicatives par question
@@ -14,7 +14,7 @@ const medal = (i) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `
 
 // ===========================================================================
 // Point d'entrée : découvre / crée une session et bascule vers l'hôte ou le joueur.
-export default function LiveSection({ classCode, role, name, photo, t }) {
+export default function LiveSection({ classCode, role, name, photo, liveId, t }) {
   const myId = deviceId()
   const [session, setSession] = useState(null)
   const [status, setStatus] = useState('loading') // loading | none | ok | error
@@ -31,6 +31,13 @@ export default function LiveSection({ classCode, role, name, photo, t }) {
     return () => clearInterval(id)
   }, [poll, session])
 
+  // Le professeur a lancé une autre partie : l'élève resté sur le podium de la précédente y est amené.
+  const sessionId = session?.id
+  useEffect(() => {
+    if (role !== 'prof' && liveId && sessionId && liveId !== sessionId) poll()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveId])
+
   if (session && session.phase !== 'ended') {
     return session.host_device === myId
       ? <HostView session={session} t={t} onExit={() => { setSession(null); setStatus('none') }} />
@@ -45,8 +52,10 @@ export default function LiveSection({ classCode, role, name, photo, t }) {
         : (
           <div className="card p-6 text-center">
             <div className="mb-2 text-3xl">🔴</div>
-            <p className="font-display text-lg font-semibold">{t('noLiveYet')}</p>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('noLiveHint')}</p>
+            {status === 'loading' ? <p role="status" className="text-sm text-slate-500 dark:text-slate-400">{t('pleaseWait')}</p>
+              : status === 'error' ? <p role="alert" className="text-sm">{t('loadFailed')}</p>
+                : <><p className="font-display text-lg font-semibold">{t('noLiveYet')}</p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t('noLiveHint')}</p></>}
             <button onClick={poll} className="btn-ghost mt-3 !min-h-0 !py-2 text-sm">{t('retry')}</button>
           </div>
         )}
@@ -104,7 +113,10 @@ function useHautDuDirect(cle) {
 
 function HostView({ session: initial, t, onExit }) {
   const [session, setSession] = useState(initial)
-  const [players, setPlayers] = useState([])
+  const [listeJoueurs, setPlayers] = useState([])
+  const [photos, setPhotos] = useState({})
+  const photosLues = useRef(new Set())
+  const players = listeJoueurs.map((p) => ({ ...p, photo: photos[p.device_id] }))
   const [busy, setBusy] = useState(false)
   const [erreur, setErreur] = useState(false)
   const id = initial.id
@@ -113,7 +125,14 @@ function HostView({ session: initial, t, onExit }) {
   const refresh = useCallback(async () => {
     // Une lecture partie avant la dernière action montrerait l'ancienne question : elle est ignorée.
     const depart = action.current
-    try { const [s, p] = await Promise.all([fetchLive(id), fetchPlayers(id)]); if (s && depart === action.current) setSession(s); setPlayers(p) } catch { /* */ }
+    try { const [s, p] = await Promise.all([fetchLive(id), fetchPlayers(id)]); if (s && depart === action.current) setSession(s); setPlayers(p)
+      const nouveaux = p.filter((x) => !photosLues.current.has(x.device_id))
+      if (nouveaux.length) {
+        const lues = await fetchPlayerPhotos(id)
+        lues.forEach((x) => photosLues.current.add(x.device_id))
+        setPhotos(Object.fromEntries(lues.map((x) => [x.device_id, x.photo])))
+      }
+    } catch { /* */ }
   }, [id])
   useEffect(() => { refresh(); const iv = setInterval(refresh, 1800); return () => clearInterval(iv) }, [refresh])
 

@@ -162,7 +162,7 @@ export default function Customizer({ onClose }) {
   // est verrouillée et invite à installer.
   if (!isStandalone()) {
     return (
-      <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-16 backdrop-blur-sm no-print" onClick={onClose}>
+      <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 pt-16 backdrop-blur-sm no-print" onClick={onClose}>
         <div ref={fenetre} role="dialog" aria-modal="true" aria-label={t('customize')} className="w-full max-w-md animate-pop-in" onClick={(e) => e.stopPropagation()}>
           <div className="mb-2 flex justify-end">
             <button onClick={onClose} className="grid h-9 w-9 place-items-center rounded-full bg-white/90 text-slate-500 shadow hover:text-slate-800 dark:bg-slate-800/90 dark:text-slate-300" aria-label={t('quit')}>✕</button>
@@ -174,14 +174,14 @@ export default function Customizer({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-12 backdrop-blur-sm no-print" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 pt-12 backdrop-blur-sm no-print" onClick={onClose}>
       <div ref={fenetre} role="dialog" aria-modal="true" aria-label={t('customize')} className="card card-lux w-full max-w-md animate-pop-in overflow-hidden" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-5 pt-5">
           <div>
             <p className="kicker">RévizSTMG</p>
             <h2 className="font-display text-2xl font-medium leading-tight">{t('customize')}</h2>
           </div>
-          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label={t('quit')}>✕</button>
+          <button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label={t('quit')}>✕</button>
         </div>
 
         <div className="max-h-[70vh] space-y-5 overflow-y-auto px-5 pb-5 pt-3">

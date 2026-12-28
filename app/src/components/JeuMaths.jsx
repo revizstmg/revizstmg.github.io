@@ -1,5 +1,6 @@
 import './JeuMaths.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useFenetreClavier } from './clavier.js'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useStoreOptional } from '../store.jsx'
 import { CHAPITRES, partieDe } from '../data/jeuChapitres.js'
@@ -52,14 +53,11 @@ function Perso({ id }) {
 }
 
 function FicheAide({ fiche, mis, onFermer }) {
-  useEffect(() => {
-    const f = (e) => { if (e.key === 'Escape') onFermer() }
-    document.addEventListener('keydown', f)
-    return () => document.removeEventListener('keydown', f)
-  }, [onFermer])
+  const fenetre = useRef(null)
+  useFenetreClavier(fenetre, onFermer)
   // Rendue dans <body> : un ancêtre animé (transform) ferait « flotter » le tiroir au milieu de la page au lieu de le coller à l'écran.
   return createPortal(
-    <div data-no-translate lang="fr" className="jm-tiroir" role="dialog" aria-modal="true" aria-label="Fiche d’aide">
+    <div ref={fenetre} data-no-translate lang="fr" className="jm-tiroir" role="dialog" aria-modal="true" aria-label="Fiche d’aide">
       <div className="jm-tiroir-fond" onClick={onFermer} />
       <div className="jm-tiroir-corps">
         <div className="flex items-center justify-between gap-3">

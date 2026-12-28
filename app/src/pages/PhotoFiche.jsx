@@ -111,6 +111,7 @@ function PhotoFicheCompte() {
   const addPhotos = (files) => {
     if (!compteCourant()) return
     const images = [...files].filter((f) => f.type?.startsWith('image/'))
+    if (files.length && !images.length) { setPhotoError('Choisis une photo (JPEG ou PNG).'); return }
     if (photos.length + images.length > MAX_VISION_IMAGES) {
       setPhotoError('Tu peux sélectionner jusqu’à 4 pages. Ajoute les autres pages dans une nouvelle fiche.')
       return
@@ -196,8 +197,10 @@ function PhotoFicheCompte() {
     }
   }
 
+  const ficheGardee = useRef(null)
   const doSave = () => {
-    if (!compteCourant() || !fiche || fiche.empty) return
+    if (!compteCourant() || !fiche || fiche.empty || ficheGardee.current === fiche) return
+    ficheGardee.current = fiche // deux appuis : une seule fiche
     const id = 'fiche-' + Date.now()
     saveFiche({
       id, title: fiche.title, createdAt: Date.now(), source: ficheSource === 'ia' ? 'ia' : photos.length ? 'photo' : 'texte',
@@ -238,7 +241,7 @@ function PhotoFicheCompte() {
         <h2 className="mb-1 font-display text-lg font-semibold">1. Photographie ton cours 📷</h2>
         <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">Une ou plusieurs pages (jusqu’à 4). Cadre bien, à plat, avec de la lumière.</p>
         {photoError && <p role="alert" className="mb-3 text-sm">{tr(photoError)}</p>}
-        <input ref={fileRef} type="file" accept="image/*" capture="environment" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = '' }} />
+        <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => { addPhotos(e.target.files); e.target.value = '' }} />
         <button onClick={() => fileRef.current?.click()} className="btn-gold w-full !py-3.5 text-base">📷 Ajouter une photo</button>
         {photos.length > 0 && (
           <>

@@ -98,11 +98,11 @@ function CoachPage() {
   const allAnswered = Object.keys(answers).length === QUIZ.length
 
   const Stepper = ({ label, value, onChange, color }) => (
-    <div className="flex items-center justify-between gap-3 rounded-xl bg-slate-100 px-3 py-2.5 dark:bg-slate-800">
+    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl bg-slate-100 px-3 py-2.5 dark:bg-slate-800">
       <span className="text-sm font-semibold">{label}</span>
       <div className="flex items-center gap-2">
         <button onClick={() => onChange(value - 5)} disabled={!canEdit} className="grid h-8 w-8 place-items-center rounded-full bg-white text-lg font-bold shadow-sm disabled:opacity-40 dark:bg-slate-700" aria-label="-5">−</button>
-        <span className="w-16 text-center font-display text-lg font-semibold tabular-nums" style={{ color }}>{value} {t('minShort')}</span>
+        <span className="min-w-[4rem] text-center font-display text-lg font-semibold tabular-nums" style={{ color }}>{value} {t('minShort')}</span>
         <button onClick={() => onChange(value + 5)} disabled={!canEdit} className="grid h-8 w-8 place-items-center rounded-full bg-white text-lg font-bold shadow-sm disabled:opacity-40 dark:bg-slate-700" aria-label="+5">+</button>
       </div>
     </div>

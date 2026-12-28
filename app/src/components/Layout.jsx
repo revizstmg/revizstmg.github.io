@@ -189,10 +189,10 @@ export default function Layout({ children }) {
 
           {/* Contrôles complets : uniquement sur écran large. Sur mobile/app, tout
               est regroupé dans le menu burger (voir plus bas). */}
-          <button type="button" className="grid h-12 w-12 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 sm:hidden" onClick={() => setSearchOpen(true)} aria-label={t('search')} title={t('search')}>
+          <button type="button" className="grid h-12 w-12 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 lg:hidden" onClick={() => setSearchOpen(true)} aria-label={t('search')} title={t('search')}>
             <Icon.Search />
           </button>
-          <div className="desktop-header-tools hidden items-center gap-1 sm:flex">
+          <div className="desktop-header-tools hidden items-center gap-1 lg:flex">
           {!parentSeul && (
           <Link to="/coach" className="grid h-9 w-9 place-items-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800" aria-label={t('coach')} title={t('coach')}>
             <Icon.Timer />
@@ -319,7 +319,7 @@ export default function Layout({ children }) {
 
       <BandeauEssai />
       <SuiviClasses /><EtatSauvegarde /><QuizOutboxStatus />
-      <TranslationStatus />
+      <TranslationStatus page={pathname} />
       <main id="contenu-principal" tabIndex={-1} className="site-main mx-auto max-w-4xl px-4 pb-16 pt-4 outline-none">
         <div key={pathname} className="page-enter">{children}</div>
       </main>
@@ -448,8 +448,17 @@ function Breadcrumb() {
   useEffect(() => {
     document.title = cleanCopy(dernier ? `${dernier} - RévizSTMG` : 'Révision bac STMG | RévizSTMG')
   }, [dernier])
+  // Lecteurs d'écran : le nom de la nouvelle page est annoncé (le changement se fait sans recharger le site).
+  const [annonce, setAnnonce] = useState('')
+  const premiere = useRef(true)
+  useEffect(() => {
+    if (premiere.current) { premiere.current = false; return undefined }
+    const id = setTimeout(() => setAnnonce(document.title.replace(/ - RévizSTMG$/, '')), 400)
+    return () => clearTimeout(id)
+  }, [pathname])
+  const direPage = <p className="sr-only" role="status" aria-live="polite">{annonce}</p>
 
-  if (crumbs.length <= 1) return null
+  if (crumbs.length <= 1) return direPage
   return (
     <nav aria-label="Fil d'Ariane" className="mobile-breadcrumb no-print border-t border-slate-100 bg-slate-50/70 dark:border-slate-800/60 dark:bg-slate-900/40">
       <ol className="mx-auto flex max-w-4xl flex-wrap items-center gap-1 px-4 py-1.5 text-xs text-slate-500 dark:text-slate-400">
@@ -498,7 +507,7 @@ function SearchOverlay({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-20 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 pt-20 backdrop-blur-sm" onClick={onClose}>
       <div ref={fenetre} role="dialog" aria-modal="true" aria-label={t('search')} title={t('search')} className="card w-full max-w-lg animate-pop-in p-3" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-2 rounded-xl bg-slate-100 px-3 dark:bg-slate-800">
           <span aria-hidden>🔍</span>

@@ -16,7 +16,7 @@ export default function ClassOverview({classCode,accountId,role,m,t,onSelect,lan
  const quizzes=data.quizzes?.filter(quiz=>quiz.status!=='proposed')
  const unanswered=data.wall?.filter(post=>post.kind!=='announce'&&!post.resolved&&!post.answer)
  const teacher=role==='prof'
- const stats=[[students?.length,m.students],[students?.filter(member=>member.active_day===todayKey()).length,m.active],[quizzes?.length,m.quizzes],[unanswered?.length,m.questions]]
+ const stats=[[students?.length,m.students],[students?.filter(member=>member.active_day===todayKey()).length,m.active],[quizzes?.length,m.quizzes],[unanswered?.length>=100||(data.wall?.length>=100&&unanswered?.length)?`${unanswered.length}+`:unanswered?.length,m.questions]]
  const date=value=>{const d=value&&new Date(value);return d&&Number.isFinite(+d)?d.toLocaleDateString(lang || 'fr'):m.noDeadline}
  // Les devoirs à rendre bientôt d'abord, puis les QCM les plus récents.
  const urgent=quizzes&&[...quizzes].sort((a,b)=>{const e=q=>{const v=q.due_at?+new Date(q.due_at):NaN;return v>=Date.now()?v:Infinity};return (e(a)-e(b))||0})

@@ -1106,9 +1106,9 @@
     },
     {
       "id": "v25",
-      "texte": "Investir, c’est engager de l’argent aujourd’hui pour des gains futurs.",
+      "texte": "Pour juger un investissement, on compare son coût aux flux de trésorerie qu’il devrait rapporter.",
       "vrai": true,
-      "explication": "On compare le coût aux flux attendus.",
+      "explication": "C’est la base de la VAN et du délai de récupération.",
       "section": 14,
       "niveau": 1
     },

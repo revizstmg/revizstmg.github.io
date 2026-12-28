@@ -21,8 +21,9 @@ export async function correctExcellence(subjectId,answer,owner,signal){
  const valider=reserverIA('excellence');const r=await fetch(`${SUPA_URL}/functions/v1/examen-blanc`,{method:'POST',headers:{apikey:SUPA_ANON,Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({action:'excellence',subjectId,answer}),signal})
  const data=await r.json().catch(()=>({}))
  if(!r.ok)throw Error(data.error||(r.status===401?'login_required':'server_error'))
- valider()
  signal.throwIfAborted()
  if(getSession()?.user?.id!==owner)throw Error('login_required')
- return checkExcellenceResult(data.excellence,answer)
+ const resultat=checkExcellenceResult(data.excellence,answer)
+ valider() // une réponse inutilisable ne compte pas dans le mois
+ return resultat
 }

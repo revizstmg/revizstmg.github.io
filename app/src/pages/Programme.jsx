@@ -1,3 +1,4 @@
+import { bornesDateBac, dateBacValide } from '../components/DateBac.jsx'
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useStore } from '../store.jsx'
@@ -37,7 +38,7 @@ function ProgrammePage() {
   const masteredPct = themesTotal ? Math.round((mastered / themesTotal) * 100) : 0
   const doneToday = plan.filter((p) => p.done).length
 
-  const save = () => { if (draft) { setBacDate(draft); setEditing(false) } }
+  const save = () => { if (dateBacValide(draft)) { setBacDate(draft); setEditing(false) } }
 
   return (
     <div className="animate-lux space-y-6">
@@ -62,9 +63,9 @@ function ProgrammePage() {
         ) : (
           <>
             <p className="mb-2 text-sm">{t('setBacDate')}</p>
-            <input type="date" aria-label={t('setBacDate')} value={draft} onChange={(e) => setDraft(e.target.value)} className="rounded-xl border-0 bg-white px-3 py-2 text-slate-800 [color-scheme:light]" />
+            <input type="date" {...bornesDateBac()} aria-label={t('setBacDate')} value={draft} onChange={(e) => setDraft(e.target.value)} className="rounded-xl border-0 focus-visible:!outline focus-visible:!outline-4 focus-visible:!outline-offset-2 focus-visible:!outline-[#ffd75e] bg-white px-3 py-2 text-slate-800 [color-scheme:light]" />
             <p className="mt-2 text-xs text-[#d8cca8]">Date proposée : {draft ? new Date(draft + 'T00:00:00').toLocaleDateString(state.lang || 'fr', { calendar: 'gregory', numberingSystem: 'latn', day: 'numeric', month: 'long', year: 'numeric' }) : ''}. Modifie-la si ta date est différente.</p>
-            <button onClick={save} className="btn-gold mt-3 block w-full !py-2.5">{t('save')}</button>
+            <button onClick={save} disabled={!dateBacValide(draft)} className="btn-gold mt-3 block w-full !py-2.5 disabled:opacity-50">{t('save')}</button>
           </>
         )}
       </section>

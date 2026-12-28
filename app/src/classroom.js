@@ -99,11 +99,13 @@ export async function leaveStudentClass(classCode, accountId) {
 export async function fetchGroups(classCode) {
   return getJSON(rest(`class_group?select=id,name,color,emoji,created_at&class_code=eq.${enc(normalizeCode(classCode))}&order=created_at.asc&limit=50`))
 }
-export async function createGroup({ classCode, name, color, emoji }) {
-  const res = await send('POST', 'class_group', [{
-    class_code: normalizeCode(classCode), name: String(name || '').slice(0, 40),
+// `id` choisi par le navigateur et gardé entre deux essais : une réponse perdue ne crée pas un doublon.
+export async function createGroup({ id, classCode, name, color, emoji }) {
+  let res
+  try { res = await send('POST', 'class_group', [{
+    ...(id ? { id } : {}), class_code: normalizeCode(classCode), name: String(name || '').slice(0, 40),
     color: color || '', emoji: emoji || '',
-  }], 'return=representation')
+  }], 'return=representation') } catch (error) { if (id && error?.status === 409) return { id }; throw error }
   const rows = await res.json().catch(() => [])
   if(!rows[0]?.id)throw new Error('CLASS_GROUP_CREATE_FAILED')
   return rows[0]
@@ -193,14 +195,16 @@ export function validQuestion(qz) {
   return !!s.q && s.choices.length >= 2 && s.choices[s.answer] !== undefined
 }
 
-export async function createQuiz({ classCode, authorId, authorName, title, questions, status = 'approved', proposedBy = '' }) {
+export async function createQuiz({ id, classCode, authorId, authorName, title, questions, status = 'approved', proposedBy = '' }) {
   const row = {
+    ...(id ? { id } : {}),
     class_code: normalizeCode(classCode), author_id: authorId || null, author_name: String(authorName || '').slice(0, 60),
     title: String(title || '').slice(0, 120),
     questions: (Array.isArray(questions) ? questions : []).map(sanitizeQuestion).filter((q) => q.q && q.choices.length >= 2 && q.answer >= 0).slice(0, 30),
     status, proposed_by: String(proposedBy || '').slice(0, 60),
   }
-  const res = await send('POST', 'class_quiz', [row], 'return=representation')
+  let res
+  try { res = await send('POST', 'class_quiz', [row], 'return=representation') } catch (error) { if (id && error?.status === 409) return row; throw error }
   const rows = await res.json().catch(() => [])
   return rows[0] || row
 }
@@ -281,7 +285,8 @@ export async function acceptDuel({ id, name, score, total }) {
   if (rows?.length) return
   // Aucune ligne modifiée : soit ma réponse était déjà enregistrée (réessai), soit un camarade a relevé le duel avant moi.
   const [duel] = await getJSON(rest(`class_duel?select=opponent_device&id=eq.${enc(id)}&limit=1`))
-  if (duel?.opponent_device !== moi) throw new Error('duel_pris')
+  if (!duel) throw new Error('duel_retire') // annulé par celui qui l'avait lancé
+  if (duel.opponent_device !== moi) throw new Error('duel_pris')
 }
 export async function deleteDuel(id) { await send('DELETE', `class_duel?id=eq.${enc(id)}`) }
 
@@ -321,8 +326,12 @@ export async function joinLive({ sessionId, name, photo }) {
     photo: photo ? String(photo).slice(0, 40000) : null, updated_at: new Date().toISOString(),
   }], 'resolution=merge-duplicates,return=minimal')
 }
+// Lue toutes les deux secondes : les photos (plusieurs Ko par élève) sont chargées à part, une seule fois.
+export async function fetchPlayerPhotos(sessionId) {
+  return getJSON(rest(`live_player?select=device_id,photo&session_id=eq.${enc(sessionId)}&limit=200`))
+}
 export async function fetchPlayers(sessionId) {
-  return getJSON(rest(`live_player?select=device_id,name,photo,score,answers&session_id=eq.${enc(sessionId)}&order=score.desc&limit=200`))
+  return getJSON(rest(`live_player?select=device_id,name,score,answers&session_id=eq.${enc(sessionId)}&order=score.desc&limit=200`))
 }
 // Enregistre la réponse de l'élève à la question courante (+ points) — idempotent.
 export async function submitLiveAnswer({ sessionId, index, choice, correct, addScore }) {

@@ -27,11 +27,11 @@ export default function Accessibility({ onClose }) {
   const fenetre = useRef(null)
   useFenetreClavier(fenetre, onClose, true, { retour: true })
   return (
-    <div className="no-print fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-16 backdrop-blur-sm" onClick={onClose}>
+    <div className="no-print fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 pt-16 backdrop-blur-sm" onClick={onClose}>
       <div ref={fenetre} role="dialog" aria-modal="true" aria-label={t('accessibility')} className="card card-lux w-full max-w-md animate-pop-in p-5" onClick={(e) => e.stopPropagation()}>
         <div className="mb-1 flex items-center justify-between">
           <h2 className="font-display text-2xl font-medium">♿ {t('accessibility')}</h2>
-          <button onClick={onClose} className="grid h-8 w-8 place-items-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label={t('quit')}>✕</button>
+          <button onClick={onClose} className="grid h-11 w-11 place-items-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200" aria-label={t('quit')}>✕</button>
         </div>
         <p className="mb-3 text-sm text-slate-500 dark:text-slate-400">{t('accessibilitySub')}</p>
         <div className="space-y-1">

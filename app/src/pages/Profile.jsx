@@ -1,3 +1,4 @@
+import DateBac from '../components/DateBac.jsx'
 import PastillePremium from '../components/PastillePremium.jsx'
 import StudyLanguages from '../components/StudyLanguages.jsx'
 import { nombre } from '../format.js'
@@ -165,7 +166,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
             <h1 className="truncate font-display text-[1.7rem] font-medium leading-[1.15] text-[#faf3e1] sm:text-[2.15rem]">{`${first} ${last}`.trim() || t('mySpace')}</h1>
             {state.customTheme?.title && <p className="mt-2 text-sm font-semibold text-[#e8ce8d]">✦ {tr(state.customTheme.title)}</p>}
             {state.account?.email && <p className="mt-0.5 truncate text-xs text-[#b8a878]">{state.account.email}</p>}
-            <p className="mt-1 text-xs tracking-wide text-[#d8cca8]">{trackIcon(state.track)} {trackLabel(state.track)}{state.classCode ? ` · 👥 ${state.classCode}` : ''}</p>
+            <p className="mt-1 text-xs tracking-wide text-[#d8cca8]">{trackIcon(state.track)} {trackLabel(state.track).split(' · ').map((x) => tr(x)).join(' · ')}{state.classCode ? ` · 👥 ${state.classCode}` : ''}</p>
           </div>
           <div hidden={role==='prof'} className="hidden shrink-0 sm:block">
             <Ring value={derived.pct} color="var(--c-accent)" size={84} label={`${t('levelShort')} ${derived.level}`} />
@@ -344,7 +345,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
           <div className="flex items-center gap-3 p-4">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-lg dark:bg-slate-800" aria-hidden>📅</span>
             <span className="min-w-0 flex-1"><span className="block font-display font-semibold">{state.track?.level === 'premiere-stmg' ? tr('Date des épreuves anticipées') : t('prefBac')}</span><span className="block text-xs text-slate-500 dark:text-slate-400">{bacDays != null && bacDays >= 0 ? `J-${bacDays} · ${t('prefBacHint')}` : t('prefBacHint')}</span></span>
-            <input type="date" aria-label={state.track?.level === 'premiere-stmg' ? tr('Date des épreuves anticipées') : t('prefBac')} value={state.bacDate || ''} onChange={(e) => setBacDate(e.target.value)} className="shrink-0 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800" />
+            <DateBac aria-label={state.track?.level === 'premiere-stmg' ? tr('Date des épreuves anticipées') : t('prefBac')} value={state.bacDate} onChange={setBacDate} className="shrink-0 rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs dark:border-slate-700 dark:bg-slate-800" />
           </div>
         </div>
       </section>}
@@ -434,7 +435,7 @@ function ReminderCard({ t }) {
       {r.on && (
         <div className="flex items-center gap-3">
           <label className="text-sm font-semibold">{t('reminderTime')}</label>
-          <input type="time" aria-label={t('reminderTime')} value={r.time || '18:00'} onChange={(e) => changerHeure(e.target.value)} className="rounded-xl border border-slate-200 bg-transparent px-3 py-2 dark:border-slate-700" />
+          <input type="time" aria-label={t('reminderTime')} value={r.time || '18:00'} onChange={(e) => { if (e.target.value) changerHeure(e.target.value) }} className="rounded-xl border border-slate-200 bg-transparent px-3 py-2 dark:border-slate-700" />
           <button onClick={test} className="ml-auto rounded-xl px-3 py-2 text-sm font-semibold text-white" style={{ backgroundColor: 'var(--c-accent-fort)' }}>{t('testNotif')}</button>
         </div>
       )}

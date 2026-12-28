@@ -1,3 +1,4 @@
+import { phrasesDe } from './phrases.js'
 // Vérificateur pédagogique interne : un moteur de règles déterministes, sans IA externe ni coût.
 // Il lit un thème (cours assemblé par data/index.js) et produit un rapport : note sur 100, problèmes classés
 // critique / important / mineur, avec explication et correction PROPOSÉE. Il ne modifie jamais un cours.
@@ -115,7 +116,7 @@ function regles(theme) {
     if (ap && !langue) ajout('mineur', 'apostrophe', u, 'Apostrophe droite (\') alors que le site écrit avec l’apostrophe typographique (’).', 'Remplacer \' par ’.', extrait(t, ap.index))
     // C. Pédagogie : phrases trop longues
     if (!u.cellule && !langue) {
-      for (const ph of t.split(/(?<=[.!?])\s+/)) {
+      for (const ph of phrasesDe(t)) {
         const mots = ph.split(/\s+/).filter(Boolean).length
         if (mots > 50 && !/[•\n]/.test(ph)) { ajout('mineur', 'longueur', u, `Phrase très longue (${mots} mots) : difficile à suivre pour un élève.`, 'La couper en deux ou trois phrases courtes.', extrait(ph)); break }
       }

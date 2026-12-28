@@ -137,7 +137,7 @@ export default function Theme() {
             <button
               key={tb.id}
               onClick={() => setTab(tb.id)}
-              className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 border-b-2 px-1 py-2 text-xs font-semibold transition ${
+              className={`flex min-w-0 flex-auto flex-col items-center gap-0.5 border-b-2 px-0.5 py-2 text-xs font-semibold transition ${
                 tab === tb.id ? 'text-slate-900 dark:text-white' : 'border-transparent text-slate-400 hover:text-slate-600'
               }`}
               style={tab === tb.id ? { borderColor: color } : undefined}

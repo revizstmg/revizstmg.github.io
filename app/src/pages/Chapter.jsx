@@ -186,7 +186,7 @@ function ChapitreCours() {
             <button
               key={tb.id}
               onClick={() => setTab(tb.id)}
-              className={`flex-1 border-b-2 px-2 py-2.5 text-sm font-semibold transition ${tab === tb.id ? 'text-slate-900 dark:text-white' : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white'}`}
+              className={`min-w-0 flex-auto border-b-2 px-1 py-2.5 text-sm font-semibold transition ${tab === tb.id ? 'text-slate-900 dark:text-white' : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-300 dark:hover:text-white'}`}
               style={tab === tb.id ? { borderColor: color } : undefined}
               aria-current={tab === tb.id}
             >

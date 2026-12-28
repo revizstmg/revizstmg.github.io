@@ -15,7 +15,7 @@ export function TextePublic({ text, values, plain=false }) {
   if(plain)return plainCopy(interpolate(translated,values).join(''))
   const directional = lang === 'ar' ? translated.replace(/[←→↗↖‹›]/g, arrow => ({'←':'→','→':'←','↗':'↖','↖':'↗','‹':'›','›':'‹'}[arrow])) : translated
   const content = interpolate(directional, values).map((value, i) => lang === 'ar' ? <bdi key={i} dir="auto">{value}</bdi> : <Fragment key={i}>{value}</Fragment>)
-  return lang === 'ar' ? <bdi dir="auto">{content}</bdi> : content
+  return lang === 'ar' ? <bdi dir="rtl">{content}</bdi> : content
 }
 function Attribute({ model, children }) {
   const translated = useAutoTranslate(model.text)
@@ -28,7 +28,8 @@ export const ElementPublic = forwardRef(function ElementPublic({ as, __translati
     : <Attribute model={entries[index][1]}>{(value) => render(index + 1, { ...translated, [entries[index][0]]: value })}</Attribute>
   return render(0, {})
 })
-export function TranslationStatus() {
+// « page » : l'avis ne concerne que la page où un texte a manqué, il s'efface en la quittant.
+export function TranslationStatus({ page = '' }) {
   const lang = useLang()
   const t = useT()
   const [failed, setFailed] = useState(false)
@@ -37,7 +38,7 @@ export function TranslationStatus() {
     const onError = () => setFailed(true)
     window.addEventListener('stmg-translation-error', onError)
     return () => window.removeEventListener('stmg-translation-error', onError)
-  }, [lang])
+  }, [lang, page])
   if (lang === 'fr' || !failed) return null
   return <div role="status" className="mx-auto flex max-w-3xl items-center justify-between gap-3 rounded-xl bg-amber-50 px-4 py-2 text-xs text-amber-950"><span>{t('translationPartial')}</span><button className="font-semibold underline" onClick={() => { setFailed(false); window.dispatchEvent(new Event('stmg-translation-retry')) }}>{t('retry')}</button></div>
 }

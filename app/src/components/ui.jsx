@@ -61,12 +61,13 @@ export function Rich({ text, className = '', translate = false, termes = null })
 }
 
 export function ProgressBar({ value = 0, color = '#7c3aed', className = '', height = 8, label = 'Progression' }) {
+  const nom = useAutoTranslate(label)
   return (
     <div
       className={`w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800 ${className}`}
       style={{ height }}
       role="progressbar"
-      aria-label={label}
+      aria-label={nom}
       aria-valuenow={Math.round(value)}
       aria-valuemin={0}
       aria-valuemax={100}

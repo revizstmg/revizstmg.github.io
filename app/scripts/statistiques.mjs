@@ -90,7 +90,9 @@ function rediger(u, c, p, histo) {
 }
 
 // ---- Programme ----
-const [c, u, p] = await Promise.all([contenu(), utilisation(), publication(maintenant)])
+// Le réseau d'abord : compter le contenu occupe tout le processus plus de 15 s et ferait expirer les demandes.
+const [u, p] = await Promise.all([utilisation(), publication(maintenant)])
+const c = await contenu()
 mkdirSync(DOSSIER, { recursive: true })
 let histo = []
 try { if (existsSync(HISTORIQUE)) histo = JSON.parse(readFileSync(HISTORIQUE, 'utf8')) } catch { histo = [] }

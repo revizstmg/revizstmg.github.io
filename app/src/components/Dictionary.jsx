@@ -57,7 +57,7 @@ export default function Dictionary({ onClose }) {
           <button
             key={code}
             onClick={() => onChange(code)}
-            className={`min-w-[3.5rem] flex-1 rounded-lg px-2 py-1.5 text-xs font-semibold transition ${value === code ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400'}`}
+            className={`min-w-[3.5rem] flex-1 rounded-lg px-2 py-1.5 min-h-[44px] text-xs font-semibold transition ${value === code ? 'bg-violet-600 text-white' : 'bg-slate-100 text-slate-500 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-400'}`}
           >
             {name}
           </button>
@@ -67,17 +67,17 @@ export default function Dictionary({ onClose }) {
   )
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-slate-900/50 p-4 pt-16 backdrop-blur-sm" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 pt-16 backdrop-blur-sm" onClick={onClose}>
       <div ref={fenetre} role="dialog" aria-modal="true" aria-labelledby="titre-dictionnaire" className="card w-full max-w-lg animate-pop-in p-4" onClick={(e) => e.stopPropagation()}>
         <div className="mb-3 flex items-center gap-2">
           <Icon.Book size={18} />
           <h2 id="titre-dictionnaire" className="font-display text-lg font-semibold">Traducteur</h2>
-          <button onClick={onClose} className="ml-auto text-slate-400 hover:text-slate-600" aria-label="Fermer">✕</button>
+          <button onClick={onClose} className="ml-auto grid h-11 w-11 place-items-center rounded-full text-slate-400 hover:text-slate-600" aria-label="Fermer">✕</button>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
           <LangPicker value={source} onChange={setSource} label="De" />
-          <button onClick={swap} className="mb-0.5 grid h-9 w-9 shrink-0 place-items-center self-center sm:self-auto rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Inverser les langues" title="Inverser">
+          <button onClick={swap} className="mb-0.5 grid h-11 w-11 shrink-0 place-items-center self-center sm:self-auto rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Inverser les langues" title="Inverser">
             <Icon.Swap size={18} />
           </button>
           <LangPicker value={target} onChange={setTarget} label="Vers" />
