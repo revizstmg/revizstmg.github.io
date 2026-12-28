@@ -130,6 +130,8 @@ https://revizstmg.github.io/cours/terminale/droit/quel-est-le-role-du-contrat/le
 https://revizstmg.github.io/cours/terminale/droit/quel-est-le-role-du-contrat/le-contrat-electronique-double-clic-confirmation-signature/
 https://revizstmg.github.io/cours/terminale/droit/quel-est-le-role-du-contrat/methode-resoudre-un-cas-pratique-faits-qualification-probleme-de/
 https://revizstmg.github.io/cours/terminale/droit/quel-est-le-role-du-contrat/cas-pratique-guide-l-inexecution-resolution-dommages-interets/
+https://revizstmg.github.io/cours/terminale/droit/quel-est-le-role-du-contrat/obligation-de-moyens-ou-obligation-de-resultat/
+https://revizstmg.github.io/cours/terminale/droit/quel-est-le-role-du-contrat/nullite-relative-nullite-absolue-et-mise-en-demeure/
 https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/
 https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/la-responsabilite-civile-reparer-le-dommage-cause-a-autrui/
 https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/indemniser-la-victime-ou-punir-l-auteur-civil-ou-penal/
@@ -142,6 +144,8 @@ https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/
 https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/les-produits-defectueux-responsabilite-de-plein-droit-du-producteur/
 https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/methode-caracteriser-une-responsabilite-civile-regime-conditions/
 https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/cas-pratique-guide-responsabilite-de-l-employeur-du-fait-de-son/
+https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/les-regimes-speciaux-route-environnement-batiments/
+https://revizstmg.github.io/cours/terminale/droit/qu-est-ce-qu-etre-responsable/l-assurance-et-les-fonds-de-garantie-indemniser-les-victimes/
 https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/
 https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/salarie-ou-independant-le-lien-de-subordination-et-le-faisceau-d/
 https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/le-licenciement-cause-reelle-et-serieuse-et-procedure/
@@ -155,6 +159,10 @@ https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-
 https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/sante-et-securite-obligation-de-securite-prevention-droit-de-retrait/
 https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/methode-analyser-une-rupture-initiative-motif-fond-forme-sanction/
 https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/cas-pratique-guide-cdd-successifs-sur-un-poste-permanent-la/
+https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/les-pouvoirs-de-l-employeur-diriger-fixer-des-regles-sanctionner/
+https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/les-clauses-du-contrat-de-travail-essai-mobilite-non-concurrence/
+https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/quitter-l-entreprise-preavis-et-solde-de-tout-compte/
+https://revizstmg.github.io/cours/terminale/droit/comment-le-droit-encadre-t-il-le-travail-salarie/vie-privee-loyaute-et-representation-des-salaries/
 https://revizstmg.github.io/cours/terminale/droit/dans-quel-cadre-et-comment-entreprendre/
 https://revizstmg.github.io/cours/terminale/droit/dans-quel-cadre-et-comment-entreprendre/la-personnalite-juridique-et-le-statut-de-l-animal/
 https://revizstmg.github.io/cours/terminale/droit/dans-quel-cadre-et-comment-entreprendre/forme-juridique-et-patrimoine-personnel-la-responsabilite-limitee-aux/
@@ -187,6 +195,10 @@ https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/exemple-g
 https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/la-politique-monetaire-de-la-bce-taux-directeurs-et-stabilite-des-prix/
 https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/l-inflation-mesure-causes-et-effets-sur-le-pouvoir-d-achat/
 https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/methode-deficit-flux-et-dette-stock-en-du-pib/
+https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/etat-gendarme-ou-etat-providence-quelle-place-pour-l-etat/
+https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/biens-communs-et-defaillances-de-l-etat/
+https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/politique-contracyclique-et-politique-de-la-concurrence/
+https://revizstmg.github.io/cours/terminale/economie/le-role-de-l-etat/la-protection-sociale-assurance-assistance-et-redistribution/
 https://revizstmg.github.io/cours/terminale/economie/emploi-et-chomage/
 https://revizstmg.github.io/cours/terminale/economie/emploi-et-chomage/le-chomage-au-sens-du-bit-taux-de-chomage-et-halo/
 https://revizstmg.github.io/cours/terminale/economie/emploi-et-chomage/types-de-chomage-et-politiques-de-l-emploi-relance-ou-formation/
@@ -261,6 +273,7 @@ https://revizstmg.github.io/cours/terminale/mathematiques/fonctions-et-derivatio
 https://revizstmg.github.io/cours/terminale/mathematiques/fonctions-et-derivation/etudier-une-fonction-la-methode-complete/
 https://revizstmg.github.io/cours/terminale/mathematiques/fonctions-et-derivation/optimiser-un-benefice-ou-un-cout/
 https://revizstmg.github.io/cours/terminale/mathematiques/fonctions-et-derivation/lecture-graphique-signe-de-f-et-tangentes/
+https://revizstmg.github.io/cours/terminale/mathematiques/fonctions-et-derivation/la-fonction-inverse-courbe-variations-et-asymptotes/
 https://revizstmg.github.io/cours/terminale/mathematiques/statistiques-a-deux-variables/
 https://revizstmg.github.io/cours/terminale/mathematiques/statistiques-a-deux-variables/nuage-de-points-et-ajustement-affine/
 https://revizstmg.github.io/cours/terminale/mathematiques/statistiques-a-deux-variables/interpoler-extrapoler-et-interpreter/
@@ -849,6 +862,11 @@ https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-les-es
 https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-les-espaces-ruraux/une-multifonctionnalite-croissante/
 https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-les-espaces-ruraux/des-tensions-dans-l-usage-des-sols/
 https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-les-espaces-ruraux/l-essentiel-les-espaces-ruraux-multifonctionnels/
+https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-la-chine-des-recompositions-spatiales-multiples/
+https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-la-chine-des-recompositions-spatiales-multiples/un-developpement-rapide-mais-inegal/
+https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-la-chine-des-recompositions-spatiales-multiples/la-littoralisation-la-facade-maritime-moteur-du-pays/
+https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-la-chine-des-recompositions-spatiales-multiples/une-urbanisation-massive-megapoles-et-travailleurs-migrants/
+https://revizstmg.github.io/cours/premiere/histoire-geographie/geographie-la-chine-des-recompositions-spatiales-multiples/des-campagnes-en-mutation-et-un-environnement-sous-pression/
 https://revizstmg.github.io/a-propos/
 https://revizstmg.github.io/partager/
 https://revizstmg.github.io/cours/langues/
