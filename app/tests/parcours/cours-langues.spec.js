@@ -9,6 +9,9 @@ for(const [sid,track] of [['langues',{level:'terminale-stmg',specialty:'gestion-
   await page.goto(`./#/subject/${sid}`);await attendreAccueil(page)
   await expect(page.getByRole('heading',{name:'Ose prendre la parole.'})).toBeVisible()
   await expect(page.getByRole('button',{name:/Arabe/})).toHaveAttribute('aria-pressed','true')
+  // Les langues choisies d'abord ; les autres s'ouvrent d'un bouton.
+  await expect(page.getByRole('button',{name:/Anglais/})).toHaveCount(0)
+  await page.getByRole('button',{name:/Autres langues/i}).click()
   for(const [lang,name] of [['en','Anglais'],['es','Espagnol'],['it','Italien'],['de','Allemand'],['ar','Arabe']]) {
    await page.getByRole('button',{name:new RegExp(name)}).click()
    await page.locator('.language-guide-details').evaluate(e=>{e.open=true})

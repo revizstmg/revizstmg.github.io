@@ -1,7 +1,7 @@
 {
  "p1-droit": {
   "abusus": "Pouvoir de disposer d’un bien (le vendre, le donner, le détruire) : l’un des trois attributs du droit de propriété.",
-  "acte authentique": "Acte établi par un officier public (notaire, huissier…) : il a une force probante renforcée et peut être exécuté directement.",
+  "acte authentique": "Acte établi par un officier public (notaire, commissaire de justice…) : il a une force probante renforcée et peut être exécuté directement.",
   "acte de disposition": "Acte qui engage durablement le patrimoine, comme la vente d’un bien.",
   "acte juridique": "Manifestation de volonté destinée à produire des effets de droit (contrat, testament…).",
   "acte sous signature privée": "Acte rédigé et signé par les parties elles-mêmes, sans intervention d’un officier public.",
@@ -10,7 +10,7 @@
   "annulation|annuler|annulé": "Disparition rétroactive d’un contrat ou d’un acte pour cause de nullité.",
   "appel": "Voie de recours qui permet de faire rejuger l’affaire par une cour d’appel.",
   "arrêt": "Décision rendue par une cour d’appel ou par la Cour de cassation.",
-  "assignation": "Acte d’huissier par lequel le demandeur convoque le défendeur devant le tribunal.",
+  "assignation": "Acte remis par un commissaire de justice (ancien huissier) par lequel le demandeur convoque le défendeur devant le tribunal.",
   "audience": "Séance au cours de laquelle le tribunal entend les parties.",
   "brevet": "Titre de propriété industrielle qui protège une invention technique nouvelle pendant 20 ans, en échange de sa divulgation.",
   "capacité": "Aptitude d’une personne à avoir des droits (capacité de jouissance) et à les exercer elle-même (capacité d’exercice).",
@@ -23,7 +23,7 @@
   "constitution": "Texte fondamental qui organise les pouvoirs publics et garantit les droits fondamentaux ; il se situe au sommet de la hiérarchie des normes.",
   "contrat": "Accord de volontés entre deux personnes ou plus destiné à créer, modifier, transmettre ou éteindre des obligations.",
   "contrefaçon": "Atteinte à un droit de propriété intellectuelle (copier une œuvre, une marque ou une invention sans autorisation), sanctionnée civilement et pénalement.",
-  "corporel|corporels": "Trois types de dommages : atteinte au corps, perte ou dégradation d’un bien, atteinte à l’honneur, aux sentiments ou à la réputation.",
+  "bien corporel|corporel|corporels": "Bien matériel, que l’on peut toucher : un meuble, une voiture, un immeuble. Un bien incorporel, lui, n’a pas d’existence matérielle : créance, marque, brevet.",
   "cour de cassation": "Plus haute juridiction de l’ordre judiciaire : elle vérifie que les juges appliquent correctement le droit, sans rejuger les faits.",
   "coutume": "Règle non écrite née d’un usage répété et ressenti comme obligatoire.",
   "défendeur": "Partie contre laquelle une action en justice est engagée.",

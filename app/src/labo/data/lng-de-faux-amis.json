@@ -79,8 +79,8 @@
     },
     {
       "id": "f16",
-      "recto": "der Hut / die Wand",
-      "verso": "Le chapeau / le mur intérieur (et non le chat ni la paroi)."
+      "recto": "die Wand",
+      "verso": "Le mur, à l’intérieur d’une maison (le mur extérieur = die Mauer)."
     }
   ],
   "qcm": [

@@ -59,10 +59,11 @@ export default function LaboEspace() {
     return () => clearTimeout(t)
   }, [ancre])
 
+  const langues = state.studyLanguages
   // Charge les matières l'une après l'autre : les cartes sont là tout de suite, les nombres arrivent ensuite.
   useEffect(() => {
     let vivant = true
-    const calculer = (id) => { if (vivant && (matiereLangues(id) || matiereChargee(id))) { const p = plan(id); setLignes((l) => (l[id] ? l : { ...l, [id]: lignesDuPlan(p) })); setPlans((l) => (l[id] ? l : { ...l, [id]: p })) } }
+    const calculer = (id) => { if (vivant && (matiereLangues(id) || matiereChargee(id))) { const p = plan(id, langues); setLignes((l) => (l[id] ? l : { ...l, [id]: lignesDuPlan(p) })); setPlans((l) => (l[id] ? l : { ...l, [id]: p })) } }
     ;(async () => {
       for (const m of matieres) {
         if (matiereLangues(m.id)) { calculer(m.id); continue } // pas de contenu de matière à charger
@@ -162,10 +163,11 @@ export function LaboMatiere() {
 
 function Chapitres({ matiere }) {
   const { compte, prog, suivi } = useProgression()
+  const { state } = useStore()
   const { univers, choisir } = useUnivers(compte)
   const [sons, setSons] = useState(() => lireSons(compte))
   const changerSons = (actif) => { setSons(actif); ecrireSons(compte, actif); if (actif) jouerSon('juste', true) }
-  const themes = useMemo(() => plan(matiere.id), [matiere.id])
+  const themes = useMemo(() => plan(matiere.id, state.studyLanguages), [matiere.id, state.studyLanguages])
   const bilan = bilanMatiere(lignesDuPlan(themes), prog)
   const nom = matiere.short || matiere.name
   // Épreuves de la matière, et thème à ouvrir : celui du premier chapitre pas encore maîtrisé.

@@ -49,7 +49,8 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
       expect(labo.theme, nom).toBe(theme.id)
       expect(labo.matiere, nom).toBe(theme.subjectId)
       expect(labo.sections, nom).toEqual([ch.idx])
-      expect(labo.modules.length, nom).toBeGreaterThan(0)
+      // Un chapitre de maths peut n'avoir que des calculs (voir labo-questions-justes.test.js).
+      if (!['maths', 'p1-maths'].includes(theme.subjectId)) expect(labo.modules.length, nom).toBeGreaterThan(0)
       expect(labo.titre, nom).toContain(String(ch.title).replace(/^(?:(?:\p{Extended_Pictographic}|\p{Regional_Indicator}{2})[\u200d\ufe0f\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}]*\s*)+/u, ''))
       expect(labo.cours[0].idx, nom).toBe(ch.idx)
       expect(adresseLabo(labo, 'qcm'), nom).toBe(`/labo/auto/${theme.id}/${ch.idx}/qcm`)
@@ -96,7 +97,7 @@ describe('Labo léger automatique : tous les chapitres du site', () => {
       }
       // les onglets affichés sont exactement les modules garnis
       expect(ongletsDisponibles(labo, d, null).map((o) => o.module), nom).toEqual(labo.modules)
-      expect(premierOnglet(labo), nom).toBe(ongletsDisponibles(labo, d, null)[0].id)
+      if (labo.modules.length) expect(premierOnglet(labo), nom).toBe(ongletsDisponibles(labo, d, null)[0].id)
       expect(ongletParDefaut(labo), nom).toBe('parcours')
     }
   })

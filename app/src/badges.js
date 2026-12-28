@@ -1,4 +1,5 @@
 import { studySeconds } from './data/studyTime.js'
+import { lireProgression, partExercices, etatLabo } from './labo/progression.js'
 // Badges de gamification. Chaque badge a un test `check(state, derived)`
 // évalué après chaque partie (et après l'inscription / la mise en favori) ;
 // l'obtention déclenche une petite célébration.
@@ -9,6 +10,12 @@ import { studySeconds } from './data/studyTime.js'
 //  derived : global, bySubject[id], byChapter[id], chaptersMastered,
 //            subjectsPlayed, level
 const subjectBadgeScore = (state, derived, id) => derived.bySubject?.[state.track?.level === 'premiere-stmg' ? 'p1-' + id : id] || 0
+// Les Labos de langues ont remplacé les anciens chapitres : leur avancement est gardé par compte sur l'appareil (et synchronisé).
+const labosDeLangues = (s, debut = 'lng-') => {
+  const prog = lireProgression(s.account?.id || 'invite')
+  return Object.keys(prog.labos).filter((id) => id.startsWith(debut)).map((id) => ({ commence: etatLabo(prog, id, []).etat !== 'pas-commence', maitrise: partExercices(prog, id) >= 0.8 }))
+}
+const laboCommence = (s, debut) => labosDeLangues(s, debut).some((l) => l.commence)
 const perfectQuizzes = (s) => Object.values(s.chapters).filter((c) => (c.quiz || 0) >= 100).length
 const totalTime = (s) => Object.values(s.themeTime || {}).reduce((a, b) => a + studySeconds(b), 0)
 
@@ -369,17 +376,17 @@ export const BADGES = [
         const r = s.chapters[cid]
         return r && (r.quiz > 0 || Object.keys(r.games || {}).length > 0)
       }
-      const en = ['lng-en-gram', 'lng-en-voc'].some(played)
-      const es = ['lng-es-gram', 'lng-es-voc'].some(played)
-      return en && es
+      // Anciens chapitres de langues, ou Labos de ces langues (ils ont remplacé les chapitres).
+      const langue = (l) => [`lng-${l}-gram`, `lng-${l}-voc`].some(played) || laboCommence(s, `lng-${l}`)
+      return langue('en') && langue('es')
     },
   },
   {
     id: 'cosmopolite',
     name: 'Cosmopolite',
     icon: '🌐',
-    desc: 'Atteindre 80 % de progression en Langues.',
-    check: (s, d) => subjectBadgeScore(s, d, 'langues') >= 80,
+    desc: 'Maîtriser 10 Labos de langues.',
+    check: (s, d) => subjectBadgeScore(s, d, 'langues') >= 80 || labosDeLangues(s).filter((l) => l.maitrise).length >= 10,
   },
 
   // ----- Défis, régularité & objectifs -----

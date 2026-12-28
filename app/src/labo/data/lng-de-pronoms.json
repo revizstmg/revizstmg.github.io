@@ -146,7 +146,7 @@
     },
     {
       "id": "q4",
-      "question": "Anna und ___ Mutter wohnen in Wien.",
+      "question": "Anna und ___ Mutter wohnen in Wien. (sa mère à elle)",
       "choix": [
         "seine",
         "meine",
@@ -186,7 +186,7 @@
     },
     {
       "id": "q6",
-      "question": "Er wäscht ___ die Hände.",
+      "question": "Er wäscht ___ die Hände. (il se lave les mains)",
       "choix": [
         "sich",
         "ihn",
@@ -346,7 +346,7 @@
     },
     {
       "id": "q14",
-      "question": "Wir treffen ___ morgen am Bahnhof.",
+      "question": "Wir treffen ___ morgen am Bahnhof. (nous nous retrouvons)",
       "choix": [
         "uns",
         "wir",

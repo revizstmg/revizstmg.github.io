@@ -18,6 +18,7 @@ const LESSONS = COUCHES['cours-complets']
 const COURS_REELS = COUCHES['cours-reels']
 const ENRICH = COUCHES.enrichissements
 const LUDIQUES = COUCHES['cours-ludiques']
+const COMPLEMENTS = COUCHES.complements
 const PHILO_LONG = COUCHES['philo-longue-duree']
 const APPROF = COUCHES['approfondi-1']
 const APPROF2 = COUCHES['approfondi-2']
@@ -251,6 +252,9 @@ function assemblerTheme(c) {
     if (ludique.intro) c.intro = ludique.intro
     if (ludique.essentiel?.length) c.essentiel = ludique.essentiel
   }
+  // Notions du programme absentes des autres couches (content/<matière>/complements.json) : toujours ajoutées à la fin,
+  // déjà rédigées dans le style ludique, pour ne déplacer aucun numéro de chapitre (progression des élèves, Labo).
+  if (COMPLEMENTS[c.id]?.length) c.cours = [...(c.cours || []), ...COMPLEMENTS[c.id]]
   // Filet universel « cours clair » : toute page de thème s'ouvre sur une intro
   // et se referme sur un mémo « L'essentiel », même sans cours rédigé à la main.
   if (!c.intro) { const i = synthIntro(c); if (i) c.intro = i }
@@ -521,17 +525,36 @@ function qcmFromPairs(pairs, id, title, exclut = null) {
   if (answers.length < 3) return null
   const questions = shuffle(pairs)
     .map((p) => {
-      const distractors = []
-      for (const a of shuffle(answers)) {
-        if (distractors.length >= 3) break
-        if (cleChoix(a) === cleChoix(p.a) || (exclut && exclut(p, a))) continue
-        distractors.push(a)
-      }
+      const autres = shuffle(answers).filter((a) => cleChoix(a) !== cleChoix(p.a))
+      const distractors = autres.filter((a) => !exclut?.(p, a)).slice(0, 3)
+      if (exclut && distractors.length < 2) for (const a of autres) if (distractors.length < 2 && !distractors.includes(a) && !exclut(p, a, true)) distractors.push(a)
       const choices = shuffle([p.a, ...distractors])
       return { q: p.q, choices, answer: choices.indexOf(p.a), explain: p.e || `${p.q} → ${p.a}`, drawSource: p.drawSource || p.q }
     })
     .filter((q) => q.choices.length >= 3 && q.answer >= 0) // jamais de QCM à 2 propositions
   return questions.length ? { id, type: 'qcm', title, icon: '❓', questions } : null
+}
+
+// Deux notions dont l'une a une définition qui conviendrait aussi à l'autre : jamais l'une face à l'autre dans un QCM ou un
+// vrai/faux (« Suite géométrique » / « suite dont on multiplie… », « Congés payés » / « … les congés payés … »).
+const VIDES = new Set('avec dans pour sans sous vers chez entre cette leur leurs elle elles sont etre avoir plus moins comme autre autres tout tous toute toutes dont quand mais donc ainsi aussi chaque peut peuvent fait faire permet permettent meme ensemble'.split(' '))
+const racineMot = (m) => m.replace(/(?:aux|eaux)$/, 'al').replace(/(?:es|s|x|e)$/, '')
+const motsUtiles = (t) => [...new Set(sansAccent(t).replace(/[^a-z0-9]+/g, ' ').split(' ').filter((m) => m.length >= 4 && !VIDES.has(m)).map(racineMot))]
+const suiteMots = (t) => ` ${sansAccent(String(t).replace(/\([^)]*\)/g, ' ')).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(racineMot).join(' ')} `
+const memoSens = new Map()
+const analyse = (t) => { let v = memoSens.get(t); if (!v) { v = { mots: motsUtiles(t), suite: suiteMots(t) }; memoSens.set(t, v) } return v }
+// « seulementLeSens » : tolère qu'une définition cite l'autre terme. Assez sûr quand toutes les paires sont affichées ensemble,
+// ou pour compléter un QCM qui n'aurait sinon plus assez de propositions.
+export function sensProches(p, o, seulementLeSens = false) {
+  if (!p?.term || !o?.term || notionsLiees(p.term, o.term)) return true
+  const pd = analyse(p.def || ''), od = analyse(o.def || ''), pt = analyse(p.term).suite, ot = analyse(o.term).suite
+  // La définition d'une notion qui commence par l'autre terme en est un cas particulier : toujours écartée.
+  if (pt.trim().length > 2 && (seulementLeSens ? od.suite.slice(0, pt.length + 5).includes(pt) : od.suite.includes(pt))) return true
+  if (ot.trim().length > 2 && (seulementLeSens ? pd.suite.slice(0, ot.length + 5).includes(ot) : pd.suite.includes(ot))) return true
+  const [court, long] = pd.mots.length <= od.mots.length ? [pd.mots, od.mots] : [od.mots, pd.mots]
+  if (court.length < 2) return false
+  const communs = court.filter((m) => long.includes(m)).length
+  return communs >= 2 && communs / court.length >= 0.6
 }
 
 // Génère des « textes à trous » à partir des termes en gras des paragraphes /
@@ -832,16 +855,16 @@ function saisieFromItems(items, id, title, icon = '⌨️') {
 // moitié fausses (le terme est associé à une AUTRE définition de la section).
 function vraiFauxFromDefs(defPairs, id, title) {
   if (defPairs.length < 4) return null
-  const pool = shuffle(defPairs)
-  const qs = []
-  pool.slice(0, 8).forEach((p, k) => {
-    if (k % 2 === 0) {
-      qs.push({ statement: `« ${p.term} » : ${p.def}`, answer: true, explain: `Exact. ${p.term} → ${p.def}` })
-    } else {
-      // L'autre définition ne doit pas être vraie aussi pour ce terme (notion liée).
-      const other = pool.find((o) => o.term !== p.term && o.def !== p.def && !notionsLiees(o.term, p.term))
-      if (other) qs.push({ statement: `« ${p.term} » : ${other.def}`, answer: false, explain: `Faux. ${p.term} → ${p.def}` })
-    }
+  // Le nombre de phrases ne dépend pas du tirage : sinon le jeu apparaîtrait ou non selon l'ouverture.
+  // L'autre définition ne doit pas être vraie aussi pour ce terme (notion liée).
+  const autresDe = (p) => defPairs.filter((o) => o.term !== p.term && o.def !== p.def && !sensProches(p, o))
+  const pool = shuffle(defPairs).slice(0, 8)
+  if (defPairs.filter((p) => autresDe(p).length).length < defPairs.length - 2) return null
+  const fausses = new Set(pool.filter((p) => autresDe(p).length).slice(0, Math.floor(pool.length / 2)))
+  const qs = pool.map((p) => {
+    if (!fausses.has(p)) return { statement: `« ${p.term} » : ${p.def}`, answer: true, explain: `Exact. ${p.term} → ${p.def}` }
+    const autre = shuffle(autresDe(p))[0]
+    return { statement: `« ${p.term} » : ${autre.def}`, answer: false, explain: `Faux. ${p.term} → ${p.def}` }
   })
   return qs.length >= 4 ? { id, type: 'vraifaux', title, icon: '⚖️', questions: shuffle(qs) } : null
 }
@@ -884,10 +907,14 @@ const moitie = (liste, k) => liste.filter((_, i) => i % 2 === k)
 // Notions mélangées, sans deux notions liées ni deux définitions identiques :
 // dans une association ou un memory, chaque carte n'a qu'une seule paire.
 function sansNotionsLiees(liste) {
-  const vues = new Set()
-  return shuffle(liste)
-    .filter((p, i, tous) => !tous.slice(0, i).some((q) => notionsLiees(q.term, p.term)))
-    .filter((p) => { const k = String(p.def).toLowerCase(); if (vues.has(k)) return false; vues.add(k); return true })
+  // Choix fait dans l'ordre du cours, puis mélangé : au hasard, un même chapitre avait tantôt 3 paires, tantôt 2,
+  // et le jeu apparaissait ou disparaissait d'une ouverture à l'autre.
+  // Les notions qui en gênent le moins d'autres passent d'abord : on en garde ainsi le plus possible.
+  const genent = (p, q) => sensProches(q, p, true) || String(q.def).toLowerCase() === String(p.def).toLowerCase()
+  const conflits = new Map(liste.map((p) => [p, liste.filter((q) => q !== p && genent(p, q)).length]))
+  const gardees = []
+  for (const p of [...liste].sort((x, y) => conflits.get(x) - conflits.get(y))) if (!gardees.some((q) => genent(p, q))) gardees.push(p)
+  return shuffle(gardees)
 }
 
 // Vrai / Faux sur les dates : une affirmation sur deux associe l'événement à
@@ -908,12 +935,15 @@ function vraiFauxFromDates(datePairs, id, title) {
 // QCM « le mot manquant » à partir des textes à trous de la section : le bon mot
 // et trois autres mots de la même section. Sans assez de mots, on ne crée pas
 // ce QCM. Une notion liée au bon mot n'est jamais proposée.
+// Mots sans contenu : ni réponse à trouver, ni proposition crédible.
+const MOTS_VIDES = new Set('pas plus moins avant apres sans avec sous sur tous tout toute toutes pourrait peut commentaire reponse question exemple attention donc mais aussi ainsi aime ici'.split(' '))
 function qcmMotManquant(trou, id, distractorPool = trou) {
   if (trou.length < 3) return null
   const pool = []
-  for (const m of distractorPool.map((q) => q.answer)) if (!pool.some((x) => cleReponse(x) === cleReponse(m))) pool.push(m)
+  for (const m of distractorPool.map((q) => q.answer)) if (!MOTS_VIDES.has(cleReponse(m)) && !pool.some((x) => cleReponse(x) === cleReponse(m))) pool.push(m)
   const nbMots = (m) => String(m).trim().split(/\s+/).length
   const questions = shuffle(trou).map((q) => {
+    if (MOTS_VIDES.has(cleReponse(q.answer)) || String(q.text).split('____').length > 2) return null
     // « les deux », « tous », « aucun » : réponse qui dépend d'une liste, pas un mot à trouver.
     if (/^(?:les|tous|toutes)?\s*(?:deux|trois|quatre)$|^(?:tous|toutes|aucun|aucune|les deux)$|^(?:tous|toutes) les (?:deux|trois)$/.test(cleReponse(q.answer))) return null
     const dansLaPhrase = (m) => new RegExp(`(?<![\\p{L}\\d])${echapperRegExp(String(m))}(?![\\p{L}\\d])`, 'iu').test(q.text)
@@ -1011,7 +1041,9 @@ function sectionExercises(sec, theme, idx, complete = false) {
     const defItems = forwardDefs.map((p, i) => ({ q: QDEF_TEMPLATES[i % QDEF_TEMPLATES.length](p.term), a: p.def, e: `${p.term} → ${p.def}`, term: p.term, drawSource: `notion:${cleReponse(p.term)}` }))
     // Une définition ne sert pas de distracteur à une notion liée (elle serait juste aussi).
     const termeDeDef = new Map(richDefs.map((p) => [p.def, p.term]))
-    const exclutDef = (p, a) => notionsLiees(p.term, termeDeDef.get(a) || '')
+    const defDe = new Map(richDefs.map((p) => [p.term, p.def]))
+    const exclutDef = (p, a, souple) => !termeDeDef.has(a) || sensProches({ term: p.term, def: p.a }, { term: termeDeDef.get(a), def: a }, souple)
+    const exclutTerme = (p, a, souple) => sensProches({ term: p.a, def: defDe.get(p.a) }, { term: a, def: defDe.get(a) }, souple)
     if (defItems.length >= 10) {
       const half = Math.ceil(defItems.length / 2)
       const qa = qcmFromPairs(defItems.slice(0, half), `${base}::qdef0`, 'QCM — notions (série 1)', exclutDef)
@@ -1036,7 +1068,7 @@ function sectionExercises(sec, theme, idx, complete = false) {
     const casSeries = reverseDefs.length >= 8 ? [moitie(reverseDefs,0),moitie(reverseDefs,1)] : [reverseDefs]
     casSeries.forEach((liste, k) => {
       const casItems = liste.map((p) => ({ q: `Quelle notion correspond à cette définition ?\n« ${p.def} »`, a: p.term, e: `${p.term} : ${p.def}` }))
-      const qCas = qcmFromPairs(casItems, idSerie('qcas', k), serie('Retrouve la notion', k, casSeries.length), (p, a) => notionsLiees(p.a, a))
+      const qCas = qcmFromPairs(casItems, idSerie('qcas', k), serie('Retrouve la notion', k, casSeries.length), exclutTerme)
       if (qCas && qCas.questions.length >= 3) { qCas.icon = '🧩'; out.push(qCas) }
     })
 
@@ -1246,16 +1278,26 @@ export function qcmDesTermes(chapter, theme) {
   const principaux = termesPrincipaux(theme?.subjectId)
   const collecter = (source) => collecterTermes(glossaire, source, principaux)
   // Un chapitre très court n'a pas assez de termes : on complète avec ceux du thème (mieux que zéro exercice).
-  let items = collecter(chapter.section)
-  let duThemeEntier = false
-  if (items.length < 4) { items = collecter(theme.cours || []); duThemeEntier = true }
-  if (items.length < 4) return null
-  const questions = shuffle(items).slice(0, 8).map((it) => {
-    const autres = shuffle(items.filter((o) => o.def !== it.def)).slice(0, 3).map((o) => o.terme)
-    const choices = shuffle([it.terme, ...autres])
-    return { q: `De quoi parle-t-on ?\n${it.def}`, choices, answer: choices.indexOf(it.terme), explain: `${it.terme} : ${it.def}`, drawSource: it.terme }
+  const paire = (x) => ({ term: x.terme, def: x.def })
+  const propres = collecter(chapter.section)
+  const duTheme = propres.length < 4 ? collecter(theme.cours || []) : propres
+  // Un chapitre très court interroge ses propres notions, dans les deux sens ; seules les mauvaises réponses viennent du reste du thème.
+  const deuxSens = propres.length >= 2 && propres.length < 4 && duTheme.length >= 4
+  const duThemeEntier = propres.length < 4 && !deuxSens
+  // Une définition qui contient déjà le mot cherché donne la réponse.
+  const items = (duThemeEntier ? duTheme : propres).filter((it) => !analyse(it.def).suite.includes(analyse(it.terme).suite))
+  if (items.length < 4 && !deuxSens) return null
+  const questions = shuffle(items).slice(0, 8).flatMap((it) => {
+    const autres = shuffle(duTheme.filter((o) => o.terme !== it.terme && o.def !== it.def && !sensProches(paire(it), paire(o)))).slice(0, 3)
+    if (autres.length < 2) return []
+    const choices = shuffle([it.terme, ...autres.map((o) => o.terme)])
+    const q = { q: `De quoi parle-t-on ?\n${it.def}`, choices, answer: choices.indexOf(it.terme), explain: `${it.terme} : ${it.def}`, drawSource: it.terme }
+    if (!deuxSens) return [q]
+    const defs = shuffle([it.def, ...autres.map((o) => o.def)])
+    return [q, { q: `Que signifie : « ${it.terme} » ?`, choices: defs, answer: defs.indexOf(it.def), explain: q.explain, drawSource: `def:${it.terme}` }]
   })
-  return { id: `${theme.id}-termes-${chapter.idx}`, type: 'qcm', title: duThemeEntier ? 'QCM : de quoi parle-t-on ? (le thème)' : 'QCM : de quoi parle-t-on ?', icon: '📖', questions }
+  if (questions.length < 4) return null
+  return { id: `${theme.id}-termes-${chapter.idx}`, type: 'qcm', title: duThemeEntier ? 'QCM : de quoi parle-t-on ? (le thème)' : 'QCM : de quoi parle-t-on ?', icon: '📖', questions, ...(duThemeEntier ? { duTheme: true } : {}) }
 }
 
 export function jeuxDuChapitre(chapter, theme) {
@@ -1375,8 +1417,9 @@ export function sectionDefinitions(sec, themeId, subjectId, sectionIdx = 0, coun
     if (!t || !d || t.length > 48 || out.length >= count || out.some((o) => memeNotion(o.term, t))) return
     out.push({ term: t, def: d })
   }
-  // 1) Définitions propres à la section (les plus pertinentes).
-  for (const p of sectionPairs(sec).defPairs) add(p.term, p.def)
+  // 1) Définitions propres à la section (les plus pertinentes). Une fiche de méthode ou une question n'en est pas une.
+  if (sec.group === 'methode' || /\bm[ée]thode\b/i.test(sec.h || '')) return { skip: false, defs: [] }
+  for (const p of sectionPairs(sec).defPairs) if (!/\?/.test(p.term + p.def)) add(p.term, p.def)
   return { skip: false, defs: out }
 }
 

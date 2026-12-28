@@ -121,7 +121,7 @@
           "rows": [
             [
               "Suite croissante",
-              "Chaque terme est supérieur ou égal au précédent : uₙ₊₁ ≥ uₙ ; strictement croissante si >"
+              "Chaque terme est supérieur ou égal au précédent : uₙ₊₁ ≥ uₙ. Si uₙ₊₁ > uₙ pour tout n, la suite est strictement croissante."
             ],
             [
               "Suite arithmétique : sens de variation",

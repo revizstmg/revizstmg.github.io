@@ -102,8 +102,12 @@ function ChapitreCours() {
   if (!chapter) return <Introuvable retour={{ to: `/subject/${sid}/theme/${tid}`, label: theme.short || theme.name }} />
   const color = subject.color
   const i = chapter.idx
-  const prev = chapters[i - 1]
-  const next = chapters[i + 1]
+  // Même ordre que la page du thème : celui des chapitres du programme quand il existe.
+  const programme = (CHAPITRES_PROGRAMME[tid] || []).flatMap((g) => g.sections)
+  const ordre = programme.includes(i) ? programme.map((n) => chapters[n]).filter(Boolean) : chapters
+  const rang = ordre.indexOf(chapter)
+  const prev = ordre[rang - 1]
+  const next = ordre[rang + 1]
   const rec = state.chapters[tid]
   const defBox = sectionDefinitions(chapter.section, tid, sid, chapter.idx)
   const TABS = [
@@ -275,7 +279,7 @@ function ChapitreCours() {
             </section>
           )
         })()}
-        <details className="chapter-memorisation" open={memoryOpen} onToggle={e=>setMemoryOpen(e.currentTarget.open)}><summary>{games.length === 1 ? <TextePublic text="📖 Le jeu du chapitre : mémoriser les repères" /> : <TextePublic text="📖 Les {v0} jeux du chapitre : mémoriser les repères" values={[games.length]} />}</summary>
+        <details className="chapter-memorisation" hidden={games.length === 0} open={memoryOpen} onToggle={e=>setMemoryOpen(e.currentTarget.open)}><summary>{games.length === 1 ? <TextePublic text="📖 Le jeu du chapitre : mémoriser les repères" /> : <TextePublic text="📖 Les {v0} jeux du chapitre : mémoriser les repères" values={[games.length]} />}</summary>
         <div className="chapter-exercise-grid">{games.length > 0 ? games.map((g, gameIndex) => {
           const best = rec?.games?.[g.id]
           return (

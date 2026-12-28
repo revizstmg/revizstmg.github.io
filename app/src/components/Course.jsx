@@ -203,7 +203,7 @@ export function PaginatedCourse({ sec, color, prevLabel, onPrev, themeId, subjec
   }
   const goPrev = () => { if (page > 0) { setPage(page - 1); toTop(full ? fullRef : null) } else { setFull(false); onPrev?.() } }
   // La dernière fiche revient au début du même cours, y compris en plein écran.
-  const goNext = () => { setPage(page < last ? page + 1 : 0); toTop(full ? fullRef : null) }
+  const goNext = () => { if (last === 0) return; setPage(page < last ? page + 1 : 0); toTop(full ? fullRef : null) }
   const atStart = page === 0 && !onPrev
 
   // Le bouton Retour du téléphone ferme la feuille au lieu de quitter le chapitre.
@@ -265,6 +265,7 @@ export function PaginatedCourse({ sec, color, prevLabel, onPrev, themeId, subjec
       </div>
       <button
         onClick={goNext}
+        disabled={last === 0}
         aria-label={page === last ? t('firstCoursePage') : t('next')}
         className="grid h-12 w-12 shrink-0 place-items-center rounded-full text-xl text-white shadow-md transition hover:brightness-110"
         style={{ backgroundColor: color }}

@@ -346,12 +346,12 @@
     },
     {
       "id": "q14",
-      "question": "Wo steht ___ in « Ich kaufe das Buch nicht. » ?",
+      "question": "Où se place « nicht » dans « Ich kaufe das Buch nicht. » ?",
       "choix": [
-        "nicht à la fin",
-        "nicht avant le sujet",
-        "nicht avant le verbe",
-        "nicht au début"
+        "À la fin",
+        "Avant le sujet",
+        "Avant le verbe",
+        "Au début"
       ],
       "bonne": 0,
       "indice": "Négation du verbe.",

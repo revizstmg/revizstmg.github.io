@@ -1,6 +1,6 @@
 {
  "mercatique": {
-  "achat réfléchi|implication|Décision|évaluation post-achat": "Processus d’achat : reconnaissance du besoin, recherche d’informations, évaluation, décision, évaluation après l’achat.",
+  "processus d’achat|achat réfléchi|implication|Décision|évaluation post-achat": "Étapes suivies par le consommateur d’achat : reconnaissance du besoin, recherche d’informations, évaluation, décision, évaluation après l’achat.",
   "alignement": "Alignement : stratégie de prix qui consiste à fixer un prix proche de celui des concurrents (prix du marché), adaptée à un marché concurrentiel et à un produit peu différencié.",
   "attitude": "Disposition favorable ou défavorable d’une personne envers un produit ou une marque.",
   "auto-expression": "Mobile d’achat où le consommateur cherche à exprimer sa personnalité ou son style à travers un produit.",
@@ -101,8 +101,7 @@
   "routinier": "Type d’achat répétitif, décidé par habitude, sans réflexion particulière.",
   "satisfaction": "Jugement du client sur son achat, comparé à ses attentes.",
   "SCP": "SCP : démarche mercatique en trois temps : Segmenter le marché, Cibler un ou plusieurs segments, Positionner l’offre dans l’esprit du client (dans cet ordre). À ne pas confondre avec la CSP (catégorie socioprofessionnelle).",
-  "segmenter|segmentation": "Découper un marché en groupes homogènes de consommateurs qui ont des attentes ou des comportements proches.",
-  "segments|découper|découpe|groupes homogènes|homogènes": "Segmentation : découper le marché en groupes de consommateurs aux besoins homogènes.",
+  "segmentation|segmenter|segments|découper|découpe|groupes homogènes|homogènes": "Découper un marché en groupes homogènes de consommateurs qui ont des attentes ou des comportements proches.",
   "segments homogènes": "Groupes de consommateurs qui se ressemblent par leurs caractéristiques ou leurs comportements.",
   "service client|services": "Service rendu au client avant, pendant et après l’achat.",
   "socioculturels|sociologiques": "Facteurs liés au milieu social, aux valeurs et aux modes de vie qui influencent les achats.",

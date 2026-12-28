@@ -30,5 +30,10 @@ export function verifier(e, saisie) {
     const vocalise = (s) => String(s ?? '').normalize('NFC').replace(/\s+/g, ' ').trim()
     return [e.answer, ...(e.alternatives || [])].some((a) => vocalise(saisie) === vocalise(a))
   }
+  // « Donne le sens en français de… » : « famille » vaut « la famille ».
+  if (e.type === 'lexique' && /en français/i.test(e.prompt)) {
+    const nu = (s) => String(s ?? '').trim().replace(/^(?:l['’]\s*|(?:les?|la|une?|des|du)\s+)/i, '')
+    return answerMatchesLangue(nu(saisie), nu(e.answer), (e.alternatives || []).map(nu))
+  }
   return answerMatchesLangue(saisie, e.answer, e.alternatives || [])
 }

@@ -1953,7 +1953,10 @@
       "explanation": "Avec essere, le participe s’accorde avec le sujet ; un homme emploie ici andato.",
       "choices": [],
       "context": "",
-      "id": "it-ex-072"
+      "id": "it-ex-072",
+      "alternatives": [
+        "Io sono andato al lavoro."
+      ]
     },
     {
       "lessonId": "langues-lng-it-gram-0",
@@ -1977,7 +1980,10 @@
       "explanation": "Être d’accord se dit essere d’accordo, et non avere d’accordo.",
       "choices": [],
       "context": "",
-      "id": "it-ex-074"
+      "id": "it-ex-074",
+      "alternatives": [
+        "Io sono d’accordo."
+      ]
     },
     {
       "lessonId": "langues-lng-it-voc-2",
