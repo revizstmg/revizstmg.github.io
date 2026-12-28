@@ -36,7 +36,9 @@ const verif = option('verif') ? lireJson(resolve(option('verif'))) : null
 const maintenant = new Date()
 const jour = maintenant.toLocaleDateString('fr-CA', { timeZone: 'Europe/Paris' })
 
-const [c, p] = await Promise.all([contenu(), publication(maintenant)])
+// Le réseau d'abord : compter le contenu occupe tout le processus et ferait expirer les demandes.
+const p = await publication(maintenant)
+const c = await contenu()
 const rapport = construireRapport({
   jour,
   verif,
