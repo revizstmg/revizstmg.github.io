@@ -1,20 +1,26 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { ADMINS, estAdminProbable, duree } from '../src/admin.js'
+import { estAdminProbable, duree } from '../src/admin.js'
 
 describe('menu administrateur', () => {
-  it('ne reconnaît que les deux adresses (sans tenir compte de la casse), et seulement connecté', () => {
-    expect(ADMINS).toEqual(['donatmatys972@gmail.com', 'gabriel.merlin2872@icloud.com'])
-    const session = (email, token = 'jeton') => ({ token, user: { email } })
-    expect(estAdminProbable(session('gabriel.merlin2872@icloud.com'))).toBe(true)
-    expect(estAdminProbable(session(' Donatmatys972@Gmail.com '))).toBe(true)
-    expect(estAdminProbable(session('autre@gmail.com'))).toBe(false)
-    expect(estAdminProbable(session('gabriel.merlin2872@icloud.com', ''))).toBe(false)
+  it('suit la réponse gardée de la base, pour ce compte et seulement connecté', () => {
+    const cache = new Map([['stmg_admin_v1', JSON.stringify({ id: 'u1', oui: true, le: Date.now() })]])
+    vi.stubGlobal('localStorage', { getItem: (k) => cache.get(k) ?? null, setItem: (k, v) => cache.set(k, v) })
+    const session = (id, token = 'jeton') => ({ token, user: { id } })
+    expect(estAdminProbable(session('u1'))).toBe(true)
+    expect(estAdminProbable(session('u2'))).toBe(false)
+    expect(estAdminProbable(session('u1', ''))).toBe(false)
     expect(estAdminProbable(null)).toBe(false)
+    vi.unstubAllGlobals()
   })
-  it('la migration réserve les fonctions à ces deux e-mails confirmés et les retire à anon', () => {
+  it('aucune adresse d’administrateur dans le site : la liste est une table privée', () => {
+    expect(readFileSync(new URL('../src/admin.js', import.meta.url), 'utf8')).not.toMatch(/[\w.]+@[\w.]+\.\w+/)
+    const sql = readFileSync(new URL('../../supabase/migrations/20261228175646_revizstmg_admins_signalements_suppression.sql', import.meta.url), 'utf8')
+    expect(sql).toContain('revoke all on revizstmg_prive.administrateurs from public, anon, authenticated')
+    expect(sql).toContain('u.email_confirmed_at is not null')
+  })
+  it('la migration réserve les fonctions aux e-mails confirmés et les retire à anon', () => {
     const sql = readFileSync(new URL('../../supabase/migrations/20261123110000_revizstmg_admin_lecture.sql', import.meta.url), 'utf8')
-    for (const e of ADMINS) expect(sql).toContain(`'${e}'`)
     expect(sql).toContain('email_confirmed_at is not null')
     expect(sql).toMatch(/revoke all on function public\.revizstmg_admin_comptes\(\) from public, anon, authenticated/)
     expect(sql).not.toMatch(/grant execute[^;]*to anon/)

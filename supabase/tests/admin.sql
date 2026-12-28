@@ -1,10 +1,12 @@
--- Menu administrateur : seuls deux e-mails confirmés lisent ; les autres reçoivent « acces_refuse ».
+-- Menu administrateur : seuls les comptes de revizstmg_prive.administrateurs, e-mail confirmé, lisent ; les autres reçoivent « acces_refuse ».
 insert into auth.users (id, email, email_confirmed_at) values
- ('dddddddd-0000-4000-8000-000000000004','gabriel.merlin2872@icloud.com', now()),
- ('eeeeeeee-0000-4000-8000-000000000005','donatmatys972@gmail.com', null),
- ('ffffffff-0000-4000-8000-000000000006','Donatmatys972@gmail.com', now());
+ ('dddddddd-0000-4000-8000-000000000004','admin1@t.fr', now()),
+ ('eeeeeeee-0000-4000-8000-000000000005','admin2@t.fr', null),
+ ('ffffffff-0000-4000-8000-000000000006','Admin3@t.fr', now());
 insert into public.profiles (id, role, name, email) values
- ('dddddddd-0000-4000-8000-000000000004','eleve','Admin','gabriel.merlin2872@icloud.com');
+ ('dddddddd-0000-4000-8000-000000000004','eleve','Admin','admin1@t.fr');
+insert into revizstmg_prive.administrateurs (compte) values
+ ('dddddddd-0000-4000-8000-000000000004'), ('eeeeeeee-0000-4000-8000-000000000005'), ('ffffffff-0000-4000-8000-000000000006');
 create or replace function pg_temp.essai(nom text, role_sql text, sub text, appel text) returns text language plpgsql as $f$
 declare res text;
 begin
@@ -18,12 +20,12 @@ begin
   reset role;
   return nom || ' : ' || res;
 end $f$;
-select pg_temp.essai('admin icloud', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', 'select public.revizstmg_admin_apercu()');
-select pg_temp.essai('admin icloud (comptes)', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', 'select public.revizstmg_admin_comptes()');
-select pg_temp.essai('admin icloud (compte)', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', $$select public.revizstmg_admin_compte('dddddddd-0000-4000-8000-000000000004')$$);
-select pg_temp.essai('admin icloud (divers)', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', 'select public.revizstmg_admin_divers()');
-select pg_temp.essai('Matys, e-mail non confirmé', 'authenticated', 'eeeeeeee-0000-4000-8000-000000000005', 'select public.revizstmg_admin_apercu()');
-select pg_temp.essai('Matys, majuscule, confirmé', 'authenticated', 'ffffffff-0000-4000-8000-000000000006', 'select public.revizstmg_admin_apercu()');
+select pg_temp.essai('admin', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', 'select public.revizstmg_admin_apercu()');
+select pg_temp.essai('admin (comptes)', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', 'select public.revizstmg_admin_comptes()');
+select pg_temp.essai('admin (compte)', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', $$select public.revizstmg_admin_compte('dddddddd-0000-4000-8000-000000000004')$$);
+select pg_temp.essai('admin (divers)', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', 'select public.revizstmg_admin_divers()');
+select pg_temp.essai('admin, e-mail non confirmé', 'authenticated', 'eeeeeeee-0000-4000-8000-000000000005', 'select public.revizstmg_admin_apercu()');
+select pg_temp.essai('deuxième admin, confirmé', 'authenticated', 'ffffffff-0000-4000-8000-000000000006', 'select public.revizstmg_admin_apercu()');
 select pg_temp.essai('élève ordinaire', 'authenticated', 'aaaaaaaa-0000-4000-8000-000000000001', 'select public.revizstmg_admin_apercu()');
 select pg_temp.essai('élève ordinaire (comptes)', 'authenticated', 'aaaaaaaa-0000-4000-8000-000000000001', 'select public.revizstmg_admin_comptes()');
 select pg_temp.essai('anonyme', 'anon', '', 'select public.revizstmg_admin_apercu()');
@@ -50,3 +52,16 @@ select pg_temp.essai('anonyme : marquer traité', 'anon', '', $$select public.re
 select pg_temp.essai('admin : signalement inconnu', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', $$select public.revizstmg_admin_signalement_traite('99999999-0000-4000-8000-0000000000bb', true)$$);
 select pg_temp.essai('admin : marquer traité', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', $$select public.revizstmg_admin_signalement_traite('99999999-0000-4000-8000-0000000000aa', true)$$);
 select 'traité : ' || traite from public.revizstmg_signalements where id = '99999999-0000-4000-8000-0000000000aa';
+
+-- La liste des administrateurs ne se lit ni ne s'écrit par l'API.
+select pg_temp.essai('élève : lire la liste des administrateurs', 'authenticated', 'bbbbbbbb-0000-4000-8000-000000000002', 'select * from revizstmg_prive.administrateurs');
+select pg_temp.essai('élève : s''ajouter à la liste', 'authenticated', 'bbbbbbbb-0000-4000-8000-000000000002', $$insert into revizstmg_prive.administrateurs (compte) values ('bbbbbbbb-0000-4000-8000-000000000002')$$);
+
+-- Signalements : 10 par heure et par compte, même en se déclarant anonyme ; les envois sans compte ne bloquent pas les comptes.
+delete from public.revizstmg_signalements;
+select pg_temp.essai('élève : 10 signalements', 'authenticated', 'bbbbbbbb-0000-4000-8000-000000000002', $$do $b$ begin for i in 1..10 loop insert into public.revizstmg_signalements (page, message, auteur) values ('t', 'message', null); end loop; end $b$ $$);
+select 'signalements rattachés au compte : ' || count(*) from public.revizstmg_signalements where auteur = 'bbbbbbbb-0000-4000-8000-000000000002';
+select pg_temp.essai('élève : 11e signalement', 'authenticated', 'bbbbbbbb-0000-4000-8000-000000000002', $$insert into public.revizstmg_signalements (page, message, auteur) values ('t', 'message', null)$$);
+select pg_temp.essai('sans compte : 30 signalements', 'anon', '', $$do $b$ begin for i in 1..30 loop insert into public.revizstmg_signalements (page, message) values ('t', 'message'); end loop; end $b$ $$);
+select pg_temp.essai('sans compte : 31e signalement', 'anon', '', $$insert into public.revizstmg_signalements (page, message) values ('t', 'message')$$);
+select pg_temp.essai('admin : signaler malgré la rafale sans compte', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', $$insert into public.revizstmg_signalements (page, message) values ('t', 'message')$$);

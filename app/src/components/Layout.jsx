@@ -11,7 +11,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useStore, levelFromXp } from '../store.jsx'
 import { getSubject, getChapter, search, chargerMatieres } from '../data/index.js'
 import { subjectsForTrack, subjectsForProf } from '../data/tracks.js'
-import { estAdminProbable } from '../admin.js'
+import { useAdmin } from '../admin.js'
 import { ALL_TABS, resolveTabs } from '../navTabs.js'
 import { badgeById } from '../badges.js'
 import { Confetti, Icon } from './ui.jsx'
@@ -73,6 +73,7 @@ export default function Layout({ children }) {
   const { state, derived, setTheme, setLang, logout } = useStore()
   const t = useT()
   const trSkip = usePublicText()
+  const admin = useAdmin()
   const lang = useLang()
   const focus = useFocus()
   const { standalone } = useInstall() // masque le guide d'installation dans l'app installée
@@ -275,7 +276,7 @@ export default function Layout({ children }) {
                     <Link to="/parametres" onClick={() => setProfileOpen(false)} className="flex w-full items-center gap-2 px-3 py-2.5 text-start text-sm hover:bg-slate-100 dark:hover:bg-slate-800">
                       <span aria-hidden>⚙️</span> {t('meTab')}
                     </Link>
-                    {estAdminProbable() && (
+                    {admin && (
                       <Link to="/admin" onClick={() => setProfileOpen(false)} className="flex w-full items-center gap-2 px-3 py-2.5 text-start text-sm hover:bg-slate-100 dark:hover:bg-slate-800">
                         <span aria-hidden>🛠️</span> {trSkip('Administration')}
                       </Link>

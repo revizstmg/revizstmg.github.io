@@ -15,7 +15,7 @@ as $$
     select 1 from auth.users u
     where u.id = auth.uid()
       and u.email_confirmed_at is not null
-      and lower(u.email) in ('donatmatys972@gmail.com', 'gabriel.merlin2872@icloud.com')
+      and lower(u.email) in ('admin1@exemple.test', 'admin2@exemple.test')
   )
 $$;
 
