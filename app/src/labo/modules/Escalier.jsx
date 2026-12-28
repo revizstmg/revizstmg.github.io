@@ -1,6 +1,8 @@
 // Escalier des SIG : des barres proportionnelles du chiffre d'affaires au résultat net, puis la CAF (hors SIG).
+import { Txt } from './bidi.jsx'
 import { useEffect, useState } from 'react'
 import { useLabo } from '../contexte.js'
+import { T } from '../../localisation/phrase.js'
 import { fmtEuro } from '../saisie.js'
 
 export default function Escalier() {
@@ -16,17 +18,17 @@ export default function Escalier() {
   const detail = choix === 'caf' ? caf : barres.find((b) => b.id === choix) || null
 
   return (
-    <section className="space-y-3" aria-labelledby="escalier-titre" data-no-translate lang="fr">
+    <section className="space-y-3" aria-labelledby="escalier-titre">
       <div className="card p-4">
         <h2 id="escalier-titre" className="font-display text-xl font-medium">Escalier des soldes intermédiaires de gestion</h2>
-        <p className="mt-1 text-sm" data-entreprise><strong>{entreprise.nom}</strong>, entreprise fictive : {entreprise.activite}. Touche une barre pour voir sa formule et son montant.</p>
+        <p className="mt-1 text-sm" data-entreprise><strong><Txt>{entreprise.nom}</Txt></strong>{`, entreprise fictive : ${entreprise.activite}. Touche une barre pour voir sa formule et son montant.`}</p>
       </div>
 
-      <ul className="labo-escalier" aria-label="Soldes intermédiaires de gestion de l’entreprise">
+      <ul className="labo-escalier" aria-label={T('Soldes intermédiaires de gestion de l’entreprise')}>
         {barres.map((b) => (
           <li key={b.id}>
             <button type="button" className="labo-ligne-barre" aria-pressed={choix === b.id} data-barre={b.id} onClick={() => setChoix(choix === b.id ? null : b.id)}>
-              <span className="labo-barre-tete"><span>{b.label}</span><span className="labo-montant">{fmtEuro(b.montant)}</span></span>
+              <span className="labo-barre-tete"><span><Txt>{b.label}</Txt></span><span className="labo-montant">{fmtEuro(b.montant)}</span></span>
               <span className="labo-piste" aria-hidden><span className={`labo-barre ${b.montant < 0 ? 'labo-barre-neg' : ''}`} style={{ width: largeur(b.montant) }} /></span>
             </button>
           </li>
@@ -49,10 +51,10 @@ export default function Escalier() {
       <div className="card p-4" role="status" aria-live="polite" data-detail-barre>
         {detail ? (
           <>
-            <p className="font-semibold">{detail.label} : {fmtEuro(detail.montant)}</p>
+            <p className="font-semibold"><Txt>{detail.label}</Txt> : {fmtEuro(detail.montant)}</p>
             <p className="mt-2 text-sm">{detail.formule}</p>
-            <p className="mt-1 text-sm labo-doux">Avec les chiffres : {detail.calcul}</p>
-            {detail.formuleSous && <p className="mt-2 text-sm">Méthode soustractive : {detail.formuleSous}<span className="block labo-doux">Avec les chiffres : {detail.calculSous}</span></p>}
+            <p className="mt-1 text-sm labo-doux">{`Avec les chiffres : ${detail.calcul}`}</p>
+            {detail.formuleSous && <p className="mt-2 text-sm">{`Méthode soustractive : ${detail.formuleSous}`}<span className="block labo-doux">{`Avec les chiffres : ${detail.calculSous}`}</span></p>}
           </>
         ) : (
           <p className="text-sm labo-doux">Aucune barre choisie pour le moment.</p>

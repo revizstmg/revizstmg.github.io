@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { LANGUES, MIN_TEXTES_MAITRISE, NIVEAUX, NIVEAU_OK, PHRASE_NIVEAU, aChoix, decouper, evaluer, idQuestion, nbMots, niveauSuperieur, passageDe, phrasesJustes, planDuTexte, reprendreLecture, texteSuivant, textesDuNiveau } from '../lecture.js'
 import { niveauLecture, resultatTexte as resultatDuTexte, reussisDuNiveau } from '../progression.js'
+import { T } from '../../localisation/phrase.js'
 import { Astuce, BarreAction, Touche, texteRetour, useRaccourcis } from './commun.jsx'
 
 const XP_BONNE_REPONSE = 10
@@ -15,7 +16,7 @@ const CLE_TAILLE = 'stmg_labo_lecture_taille'
 const lireTaille = () => { try { const brut = localStorage.getItem(CLE_TAILLE); const v = brut === null ? NaN : Number(brut); return Number.isInteger(v) && v >= 0 && v < TAILLES.length ? v : 1 } catch { return 1 } }
 const garderTaille = (v) => { try { localStorage.setItem(CLE_TAILLE, String(v)) } catch { /* convenance : sans stockage, la taille revient au défaut */ } }
 
-const pluriel = (n, un, plus) => `${n} ${n > 1 ? plus : un}`
+const pluriel = (n, un, plus) => `${n} ${T(n > 1 ? plus : un)}`
 const aucunMouvement = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 // Langue et sens d'écriture du Labo.
@@ -51,7 +52,7 @@ function ChoixNiveau({ choisi, onChoix }) {
   const { donnees, labo, progression } = useLabo()
   const lg = LANGUES[useLangue().code]
   return (
-    <section className="card p-4 space-y-4" aria-labelledby="lec-niveau-titre" data-no-translate lang="fr" data-lecture-niveau>
+    <section className="card p-4 space-y-4" aria-labelledby="lec-niveau-titre" data-lecture-niveau>
       <div>
         <h2 id="lec-niveau-titre" className="font-display text-xl font-medium">{lg ? `${lg.drapeau} ` : ''}Quel est ton niveau ?</h2>
         <p className="mt-1 text-sm labo-doux">Tu peux en changer à tout moment.</p>
@@ -65,8 +66,8 @@ function ChoixNiveau({ choisi, onChoix }) {
               <button type="button" className="labo-lec-niveau" data-niveau={n} aria-pressed={choisi === n} disabled={!nb} onClick={() => onChoix(n)}>
                 <span className="labo-lec-niveau-nom">{n}</span>
                 <span className="min-w-0 flex-1 text-left">
-                  <span className="block font-semibold leading-snug">{PHRASE_NIVEAU[n]}</span>
-                  <span className="block text-sm labo-doux">{nb ? `${pluriel(nb, 'texte', 'textes')}${reussis ? ` · ${reussis} réussi${reussis > 1 ? 's' : ''}` : ''}` : 'Bientôt'}</span>
+                  <span className="block font-semibold leading-snug">{T(PHRASE_NIVEAU[n])}</span>
+                  <span className="block text-sm labo-doux">{nb ? `${pluriel(nb, 'texte', 'textes')}${reussis ? T(' · {v0} réussi{v1}', reussis, reussis > 1 ? 's' : '') : ''}` : T('Bientôt')}</span>
                 </span>
               </button>
             </li>
@@ -88,7 +89,7 @@ function Liste({ niveau, enCours, lire, changer }) {
   const maitrise = reussis >= MIN_TEXTES_MAITRISE
   const reprendre = enCours[0] ? { ...enCours[0], texte: textesDuNiveau(donnees, enCours[0].niveau).find((t) => t.id === enCours[0].texteId) } : null
   return (
-    <section className="space-y-3" aria-labelledby="lec-liste-titre" data-no-translate lang="fr" data-lecture-liste>
+    <section className="space-y-3" aria-labelledby="lec-liste-titre" data-lecture-liste>
       <div className="card p-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h2 id="lec-liste-titre" className="font-display text-xl font-medium">Niveau <span data-niveau-actuel>{niveau}</span></h2>
@@ -96,13 +97,12 @@ function Liste({ niveau, enCours, lire, changer }) {
         </div>
         <div>
           <p className="flex justify-between gap-3 text-sm font-semibold"><span>{maitrise ? 'Niveau maîtrisé ✓' : `${reussis} sur ${MIN_TEXTES_MAITRISE} textes réussis pour maîtriser le niveau`}</span><span className="labo-doux font-normal" data-lec-reussis>{reussis}/{textes.length}</span></p>
-          <div className="labo-xp mt-1" role="progressbar" aria-label="Textes réussis" aria-valuemin={0} aria-valuemax={MIN_TEXTES_MAITRISE} aria-valuenow={Math.min(reussis, MIN_TEXTES_MAITRISE)}><span style={{ width: `${Math.min(100, (reussis / MIN_TEXTES_MAITRISE) * 100)}%` }} /></div>
-          <p className="mt-1 text-xs labo-doux">Un texte est réussi à {NIVEAU_OK} % de bonnes réponses.</p>
+          <div className="labo-xp mt-1" role="progressbar" aria-label={T('Textes réussis')} aria-valuemin={0} aria-valuemax={MIN_TEXTES_MAITRISE} aria-valuenow={Math.min(reussis, MIN_TEXTES_MAITRISE)}><span style={{ width: `${Math.min(100, (reussis / MIN_TEXTES_MAITRISE) * 100)}%` }} /></div>
+          <p className="mt-1 text-xs labo-doux">{`Un texte est réussi à ${NIVEAU_OK} % de bonnes réponses.`}</p>
         </div>
         {reprendre?.texte && (
           <button type="button" className="btn-primary w-full" data-reprendre onClick={() => lire(reprendre.niveau, reprendre.texte, reprendre)}>
-            Reprendre : <span lang={code} dir="auto">{reprendre.texte.titre}</span> · question {reprendre.i + 1}/{reprendre.texte.questions.length}
-          </button>
+            Reprendre : <span lang={code} dir="auto">{reprendre.texte.titre}</span>{` · question ${reprendre.i + 1}/${reprendre.texte.questions.length}`}</button>
         )}
       </div>
       <ul className="space-y-2" data-lec-textes>
@@ -110,13 +110,13 @@ function Liste({ niveau, enCours, lire, changer }) {
           const r = resultatDuTexte(progression, labo.id, t.id)
           const encoursIci = enCours.find((c) => c.texteId === t.id && c.niveau === niveau)
           const etat = r && r.meilleur >= NIVEAU_OK ? 'reussi' : encoursIci || r ? 'en-cours' : 'a-lire'
-          const libelle = { reussi: '✓ Réussi', 'en-cours': 'En cours', 'a-lire': 'À lire' }[etat]
+          const libelle = { reussi: T('✓ Réussi'), 'en-cours': T('En cours'), 'a-lire': T('À lire') }[etat]
           return (
             <li key={t.id}>
               <button type="button" className="labo-lec-ligne" data-texte={t.id} data-etat={etat} onClick={() => lire(niveau, t, encoursIci || null)}>
                 <span className="min-w-0 flex-1 space-y-0.5 text-left">
                   <span className="block font-semibold leading-snug" lang={code} dir={dir}>{t.titre}</span>
-                  <span className="block text-sm labo-doux">{t.axe} · {nbMots(t)} mots</span>
+                  <span className="block text-sm labo-doux">{`${t.axe} · ${nbMots(t)} mots`}</span>
                 </span>
                 <span className="labo-lec-etat">
                   <span className={etat === 'reussi' ? 'labo-ok' : 'font-semibold'} data-lec-etat>{libelle}</span>
@@ -156,7 +156,7 @@ function Partie({ depart, versListe, lire, choisir }) {
     const apres = evaluer(texte, q, rep)
     if (avant.fini || !apres.fini) { setP({ ...p, rep }); return }
     noter('lecture', idQuestion(texte, p.i), apres.juste)
-    if (apres.juste) gagner(XP_BONNE_REPONSE, 'bonne réponse')
+    if (apres.juste) gagner(XP_BONNE_REPONSE, T('bonne réponse'))
     setP({ ...p, rep, score: p.score + (apres.juste ? 1 : 0), ratees: apres.juste ? p.ratees : [...p.ratees, p.i] })
   }
   const suite = () => { setAvance(true); setP({ ...p, i: p.i + 1, rep: null }) }
@@ -164,14 +164,14 @@ function Partie({ depart, versListe, lire, choisir }) {
   if (fini) return <Fin p={p} texte={texte} versListe={versListe} lire={lire} choisir={choisir} progression={progression} nbErreurs={nbErreurs} aller={aller} donnees={donnees} labo={labo} />
 
   return (
-    <div className="space-y-3" data-lecture-partie data-no-translate lang="fr">
+    <div className="space-y-3" data-lecture-partie>
       <Astuce cle="lecture">Le texte reste à côté de tes réponses. Touches 1 à 4 pour répondre, Entrée pour continuer.</Astuce>
       <div className="card p-3 space-y-2">
         <div className="flex items-center justify-between gap-3">
           <button type="button" className="lien-retour" data-vers-liste onClick={versListe}>← Textes</button>
-          <p className="text-sm font-semibold" data-lec-compteur>Question {p.i + 1} sur {total}</p>
+          <p className="text-sm font-semibold" data-lec-compteur>{`Question ${p.i + 1} sur ${total}`}</p>
         </div>
-        <div className="labo-xp" role="progressbar" aria-label="Avancement du texte" aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
+        <div className="labo-xp" role="progressbar" aria-label={T('Avancement du texte')} aria-valuemin={0} aria-valuemax={total} aria-valuenow={p.i}><span style={{ width: `${(p.i / total) * 100}%` }} /></div>
       </div>
       <Lecteur
         texte={texte}
@@ -181,7 +181,7 @@ function Partie({ depart, versListe, lire, choisir }) {
         rep={p.rep}
         onRep={surReponse}
         onSuite={suite}
-        libelleSuite={p.i + 1 < total ? 'Question suivante' : 'Voir mon résultat'}
+        libelleSuite={p.i + 1 < total ? T('Question suivante') : T('Voir mon résultat')}
         avance={avance}
       />
     </div>
@@ -196,18 +196,18 @@ function Fin({ p, texte, versListe, lire, choisir, progression, nbErreurs, aller
   useEffect(() => { refPrincipal.current?.focus({ preventScroll: true }) }, [])
   const suivant = texteSuivant(donnees, p.niveau, texte.id, (id) => (resultatDuTexte(progression, labo.id, id)?.meilleur || 0) >= NIVEAU_OK)
   const sup = niveauSuperieur(p.niveau)
-  const message = pct === 100 ? 'Sans faute : bravo !' : reussi ? 'Très bien, tu as compris l’essentiel.' : pct >= 50 ? 'Pas mal : relis le texte et tente-le à nouveau.' : 'Pas de panique : relis le texte tranquillement, puis réessaie.'
+  const message = pct === 100 ? T('Sans faute : bravo !') : reussi ? T('Très bien, tu as compris l’essentiel.') : pct >= 50 ? T('Pas mal : relis le texte et tente-le à nouveau.') : T('Pas de panique : relis le texte tranquillement, puis réessaie.')
   const refaire = () => lire(p.niveau, texte)
   return (
-    <section className="card p-4 space-y-3" data-no-translate lang="fr" data-lecture-fin>
+    <section className="card p-4 space-y-3" data-lecture-fin>
       <h2 className="font-display text-xl font-medium" tabIndex={-1}>Résultat</h2>
-      <p className="text-lg font-semibold" role="status"><span data-lec-score-final>{p.score} sur {total}</span> <span className="labo-doux font-normal">· {pct} %</span></p>
+      <p className="text-lg font-semibold" role="status"><span data-lec-score-final>{`${p.score} sur ${total}`}</span> <span className="labo-doux font-normal">· {pct} %</span></p>
       <p className="text-sm">{message}</p>
       {reussi && sup && textesDuNiveau(donnees, sup).length > 0 && (
         <div className="space-y-2 rounded-lg border p-3" style={{ borderColor: 'var(--labo-trait)' }} data-monter-niveau>
           <p className="font-semibold">Monter de niveau ?</p>
-          <p className="text-sm labo-doux">Tu as réussi ce texte à {pct} %. Tu peux tenter le niveau {sup}, ou rester en {p.niveau}.</p>
-          <button type="button" className="btn-ghost w-full" data-niveau-sup={sup} onClick={() => choisir(sup)}>Essayer le niveau {sup}</button>
+          <p className="text-sm labo-doux">{`Tu as réussi ce texte à ${pct} %. Tu peux tenter le niveau ${sup}, ou rester en ${p.niveau}.`}</p>
+          <button type="button" className="btn-ghost w-full" data-niveau-sup={sup} onClick={() => choisir(sup)}>{`Essayer le niveau ${sup}`}</button>
         </div>
       )}
       <div className="space-y-2">
@@ -218,7 +218,7 @@ function Fin({ p, texte, versListe, lire, choisir, progression, nbErreurs, aller
           <button type="button" className="btn-ghost" data-rejouer onClick={refaire}>Refaire ce texte</button>
           {suivant ? <button type="button" className="btn-ghost" data-vers-liste onClick={versListe}>Liste des textes</button> : <button type="button" className="btn-ghost" data-vers-parcours onClick={() => aller('parcours')}>Parcours</button>}
         </div>
-        {nbErreurs > 0 && <button type="button" className="btn-ghost w-full" data-vers-erreurs onClick={() => aller('erreurs')}>🔁 Revoir mes erreurs ({nbErreurs})</button>}
+        {nbErreurs > 0 && <button type="button" className="btn-ghost w-full" data-vers-erreurs onClick={() => aller('erreurs')}>{`🔁 Revoir mes erreurs (${nbErreurs})`}</button>}
       </div>
     </section>
   )
@@ -254,7 +254,7 @@ export function Lecteur({ texte, q, qi, planQ, rep, onRep, onSuite, libelleSuite
   const changerTaille = (d) => setTaille((t) => { const v = Math.max(0, Math.min(TAILLES.length - 1, t + d)); garderTaille(v); return v })
 
   return (
-    <section className="labo-lec" data-vue={vue} data-lecteur data-no-translate lang="fr">
+    <section className="labo-lec" data-vue={vue} data-lecteur>
       {entete}
       <div className="labo-lec-onglets" data-lec-onglets>
         <button type="button" className="labo-lec-onglet" aria-pressed={vue === 'texte'} data-lec-vue="texte" onClick={() => setVue('texte')}>📄 Texte</button>
@@ -265,8 +265,8 @@ export function Lecteur({ texte, q, qi, planQ, rep, onRep, onSuite, libelleSuite
           <div className="labo-lec-outils">
             <h2 id={`lec-titre-${texte.id}`} className="font-display text-lg font-medium leading-snug" lang={code} dir={dir}>{texte.titre}</h2>
             <div className="labo-lec-boutons">
-              <button type="button" className="btn-ghost labo-lec-bouton" data-taille="moins" aria-label="Réduire la taille du texte" disabled={taille === 0} onClick={() => changerTaille(-1)}>A−</button>
-              <button type="button" className="btn-ghost labo-lec-bouton" data-taille="plus" aria-label="Agrandir le texte" disabled={taille === TAILLES.length - 1} onClick={() => changerTaille(1)}>A+</button>
+              <button type="button" className="btn-ghost labo-lec-bouton" data-taille="moins" aria-label={T('Réduire la taille du texte')} disabled={taille === 0} onClick={() => changerTaille(-1)}>A−</button>
+              <button type="button" className="btn-ghost labo-lec-bouton" data-taille="plus" aria-label={T('Agrandir le texte')} disabled={taille === TAILLES.length - 1} onClick={() => changerTaille(1)}>A+</button>
               {texte.glossaire?.length > 0 && <button type="button" className="btn-ghost labo-lec-bouton labo-lec-glossaire-bouton" data-glossaire-bouton aria-expanded={glossaire} aria-controls={`lec-gloss-${texte.id}`} onClick={() => setGlossaire(!glossaire)}>Glossaire</button>}
             </div>
           </div>
@@ -351,7 +351,7 @@ function Choix({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
   useRaccourcis(raccourcis)
   return (
     <>
-      {q.type === 'vocab' && q.mot && <p className="text-sm labo-doux" data-no-translate lang="fr">Mot : <strong lang={code} dir={dir}>{q.mot}</strong></p>}
+      {q.type === 'vocab' && q.mot && <p className="text-sm labo-doux">Mot : <strong lang={code} dir={dir}>{q.mot}</strong></p>}
       <Enonce refTitre={refTitre} lang={code} dir={dir}>{q.q}</Enonce>
       <ul className="space-y-2">
         {choix.map((c, pos) => {
@@ -361,7 +361,7 @@ function Choix({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
             <li key={c.k}>
               <button type="button" className={`labo-reponse ${classe}`} data-choix={c.bonne ? 'bonne' : 'mauvaise'} disabled={repondu} onClick={() => onRep({ k: c.k })}>
                 <span className="labo-reponse-ligne"><Touche>{pos + 1}</Touche><span lang={code} dir={dir}>{c.texte}</span></span>
-                {repondu && (c.bonne || choisi) && <span className="labo-pm-etat" data-no-translate lang="fr">{c.bonne ? '✓ Bonne réponse' : '✗ Ta réponse'}</span>}
+                {repondu && (c.bonne || choisi) && <span className="labo-pm-etat">{c.bonne ? '✓ Bonne réponse' : '✗ Ta réponse'}</span>}
               </button>
             </li>
           )
@@ -397,7 +397,7 @@ function VraiFaux({ texte, q, planQ, rep, onRep, fini, code, dir, refTitre }) {
       </div>
       {phase2 && (
         <div className="space-y-2" data-vf-justification>
-          <p className="font-semibold" data-no-translate lang="fr">{choisiJ === null ? 'Bonne réponse. Quelle phrase du texte le prouve ?' : 'Phrase qui le prouve'}</p>
+          <p className="font-semibold">{choisiJ === null ? 'Bonne réponse. Quelle phrase du texte le prouve ?' : 'Phrase qui le prouve'}</p>
           <ul className="space-y-2">
             {planQ.cands.map((s, pos) => {
               const bonne = justes.includes(s)
@@ -407,7 +407,7 @@ function VraiFaux({ texte, q, planQ, rep, onRep, fini, code, dir, refTitre }) {
                 <li key={s}>
                   <button type="button" className={`labo-reponse ${classe}`} data-phrase-choix={bonne ? 'bonne' : 'mauvaise'} disabled={choisiJ !== null} onClick={() => onRep({ v, j: s })}>
                     <span className="labo-reponse-ligne"><Touche>{pos + 1}</Touche><span lang={code} dir={dir}>{phrases[s]?.texte}</span></span>
-                    {choisiJ !== null && (bonne || choisie) && <span className="labo-pm-etat" data-no-translate lang="fr">{bonne ? '✓ La bonne phrase' : '✗ Ta réponse'}</span>}
+                    {choisiJ !== null && (bonne || choisie) && <span className="labo-pm-etat">{bonne ? '✓ La bonne phrase' : '✗ Ta réponse'}</span>}
                   </button>
                 </li>
               )
@@ -443,7 +443,7 @@ function Ordre({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
   return (
     <>
       <Enonce refTitre={refTitre} lang={code} dir={dir}>{q.q}</Enonce>
-      <p className="text-sm labo-doux" data-no-translate lang="fr">Utilise les flèches pour mettre les éléments dans l’ordre.</p>
+      <p className="text-sm labo-doux">Utilise les flèches pour mettre les éléments dans l’ordre.</p>
       <ol className="space-y-2" data-lec-ordre>
         {ordre.map((el, pos) => {
           const classe = !verifie ? '' : el === pos ? 'labo-juste' : 'labo-faux'
@@ -452,11 +452,11 @@ function Ordre({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
               <span className="labo-lec-ordre-rang" aria-hidden>{pos + 1}</span>
               <span className="min-w-0 flex-1" lang={code} dir={dir}>{q.elements[el]}</span>
               {verifie
-                ? <span className="labo-pm-etat" data-no-translate lang="fr">{el === pos ? '✓' : '✗'}</span>
+                ? <span className="labo-pm-etat">{el === pos ? '✓' : '✗'}</span>
                 : (
                   <span className="labo-lec-fleches">
-                    <button type="button" className="btn-ghost labo-lec-fleche" data-monter={el} disabled={pos === 0} aria-label={`Monter « ${q.elements[el]} »`} onClick={() => bouger(pos, -1)}>▲</button>
-                    <button type="button" className="btn-ghost labo-lec-fleche" data-descendre={el} disabled={pos === ordre.length - 1} aria-label={`Descendre « ${q.elements[el]} »`} onClick={() => bouger(pos, 1)}>▼</button>
+                    <button type="button" className="btn-ghost labo-lec-fleche" data-monter={el} disabled={pos === 0} aria-label={T('Monter « {v0} »', q.elements[el])} onClick={() => bouger(pos, -1)}>▲</button>
+                    <button type="button" className="btn-ghost labo-lec-fleche" data-descendre={el} disabled={pos === ordre.length - 1} aria-label={T('Descendre « {v0} »', q.elements[el])} onClick={() => bouger(pos, 1)}>▼</button>
                   </span>
                 )}
             </li>
@@ -466,7 +466,7 @@ function Ordre({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
       {!verifie && <button type="button" className="btn-primary w-full" data-verifier onClick={() => onRep({ ordre, verifie: true })}>Vérifier l’ordre</button>}
       {verifie && ordre.some((el, pos) => el !== pos) && (
         <div className="text-sm" data-ordre-correct>
-          <p className="font-semibold" data-no-translate lang="fr">Ordre correct</p>
+          <p className="font-semibold">Ordre correct</p>
           <ol className="list-decimal space-y-1 pl-5">{q.elements.map((e) => <li key={e} lang={code} dir={dir}>{e}</li>)}</ol>
         </div>
       )}
@@ -476,11 +476,11 @@ function Ordre({ q, planQ, rep, onRep, fini, code, dir, refTitre }) {
 
 // Retour immédiat : explication en français, « Revoir dans le texte ».
 function Retour({ q, rep, juste, revoir }) {
-  let titre = juste ? 'Bien joué. ' : 'Pas tout à fait. '
-  if (q.type === 'vf' && rep?.v === q.vrai && !juste) titre = 'Bonne valeur, mais ce n’est pas la bonne phrase. '
+  let titre = juste ? T('Bien joué. ') : T('Pas tout à fait. ')
+  if (q.type === 'vf' && rep?.v === q.vrai && !juste) titre = T('Bonne valeur, mais ce n’est pas la bonne phrase. ')
   const detail = aChoix(q) ? texteRetour(q, juste, rep?.k) : q.explication || ''
   return (
-    <div className="space-y-2" data-explication data-no-translate lang="fr">
+    <div className="space-y-2" data-explication>
       <p className="text-sm"><strong>{titre}</strong>{detail}</p>
       {q.type === 'vf' && rep?.v !== q.vrai && <p className="text-sm">La phrase qui le montre est surlignée dans le texte.</p>}
       <button type="button" className="btn-ghost labo-petit" data-revoir-texte onClick={revoir}>Revoir dans le texte</button>

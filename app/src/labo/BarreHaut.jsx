@@ -1,5 +1,6 @@
 // La ligne du haut de toutes les pages du Labo : où l'on est (ou le retour), et la roue des réglages (ambiance, sons).
 import { useEffect, useRef, useState } from 'react'
+import { T } from '../localisation/phrase.js'
 import { THEMES } from './themes.js'
 
 export default function BarreHaut({ children, univers, choisir, sons, onSons }) {
@@ -15,18 +16,18 @@ export default function BarreHaut({ children, univers, choisir, sons, onSons }) 
     return () => { document.removeEventListener('pointerdown', dehors); document.removeEventListener('keydown', touche) }
   }, [ouvert])
   return (
-    <div className="labo-haut" ref={boite} data-no-translate lang="fr">
+    <div className="labo-haut" ref={boite}>
       <div className="min-w-0 flex-1">{children}</div>
-      <button ref={bouton} type="button" className="labo-roue" data-labo-reglages aria-label="Réglages du Labo : ambiance et sons" aria-expanded={ouvert} aria-controls="labo-ambiance" onClick={() => setOuvert(!ouvert)}><span aria-hidden>⚙</span></button>
+      <button ref={bouton} type="button" className="labo-roue" data-labo-reglages aria-label={T('Réglages du Labo : ambiance et sons')} aria-expanded={ouvert} aria-controls="labo-ambiance" onClick={() => setOuvert(!ouvert)}><span aria-hidden>⚙</span></button>
       {ouvert && (
-        <div id="labo-ambiance" className="card labo-reglages" data-labo-ambiance role="group" aria-label="Réglages du Labo">
+        <div id="labo-ambiance" className="card labo-reglages" data-labo-ambiance role="group" aria-label={T('Réglages du Labo')}>
           <p className="font-semibold">Ambiance</p>
           <ul className="labo-vignettes mt-2" role="list">
             {THEMES.map((t) => (
               <li key={t.id}>
                 <button type="button" className="labo-vignette" data-univers-vignette={t.id} aria-pressed={t.id === univers} onClick={() => choisir(t.id)}>
                   <span className="labo-vignette-apercu" data-apercu={t.id} aria-hidden>{t.emoji}</span>
-                  <span className="labo-vignette-nom">{t.nom}</span>
+                  <span className="labo-vignette-nom">{T(t.nom)}</span>
                 </button>
               </li>
             ))}

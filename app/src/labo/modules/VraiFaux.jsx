@@ -9,6 +9,7 @@ import { melanger } from '../saisie.js'
 import { tirer } from '../tirage.js'
 import { MIN_REPONSES_VF } from '../progression.js'
 import { Astuce, BarreAction, ChoixNombre, Retour, Suite, Touche, useRaccourcis } from './commun.jsx'
+import { T } from '../../localisation/phrase.js'
 import { Txt } from './bidi.jsx'
 
 const DUREE_MS = 60000
@@ -17,7 +18,7 @@ const XP_BONNE = 3
 const XP_LIBRE = 2
 const SEUIL_BADGE = 15
 
-const titreVF = (s) => (s.vrai ? 'C’était vrai. ' : 'C’était faux. ')
+const titreVF = (s) => (s.vrai ? T('C’était vrai. ') : T('C’était faux. '))
 
 export default function VraiFaux() {
   const { donnees, badge, meilleur, etat, resultat, reprise } = useLabo()
@@ -43,30 +44,30 @@ export default function VraiFaux() {
   if (phase === 'jeu') return <Manche key={partie} liste={liste} terminer={terminer} />
   if (phase === 'libre') return <Libre liste={liste} depart={libre} quitter={() => setPhase('accueil')} recommencer={() => { reprise.effacer('vraiFaux'); setPhase('taille') }} />
   return (
-    <section className="card p-4 space-y-3" aria-labelledby="vf-titre" data-no-translate lang="fr">
+    <section className="card p-4 space-y-3" aria-labelledby="vf-titre">
       <h2 id="vf-titre" className="font-display text-xl font-medium">Vrai/Faux</h2>
       {phase === 'fin' && bilan ? (
         <div className="space-y-3" data-vf-fin>
-          <p className="text-lg font-semibold" role="status">{bilan.bonnes} bonne{bilan.bonnes > 1 ? 's' : ''} réponse{bilan.bonnes > 1 ? 's' : ''} sur {bilan.total}{bilan.nouveau && bilan.bonnes > 0 ? ' : nouveau record !' : ''}</p>
+          <p className="text-lg font-semibold" role="status">{`${bilan.bonnes} bonne${bilan.bonnes > 1 ? 's' : ''} réponse${bilan.bonnes > 1 ? 's' : ''} sur ${bilan.total}`}{bilan.nouveau && bilan.bonnes > 0 ? ' : nouveau record !' : ''}</p>
           {bilan.bonnes >= SEUIL_BADGE && <p className="text-sm">Badge « 15+ en Vrai/Faux » obtenu.</p>}
           <ARetenir ratees={bilan.ratees} />
         </div>
       ) : phase === 'taille' ? (
-        <ChoixNombre total={liste.length} titre="Combien de phrases ?" onChoix={commencerLibre} />
+        <ChoixNombre total={liste.length} titre={T('Combien de phrases ?')} onChoix={commencerLibre} />
       ) : (
         <>
           <Astuce cle="vraiFaux">V pour vrai, F pour faux. 60 s en éclair, ou sans chrono.</Astuce>
-          <p className="text-sm">Éclair : 60 secondes, {XP_BONNE} XP par bonne réponse, chaque erreur coûte {PENALITE_MS / 1000} s.</p>
+          <p className="text-sm">{`Éclair : 60 secondes, ${XP_BONNE} XP par bonne réponse, chaque erreur coûte ${PENALITE_MS / 1000} s.`}</p>
         </>
       )}
-      <p className="text-sm labo-doux" data-vf-record>Meilleur score : {record} bonne{record > 1 ? 's' : ''} réponse{record > 1 ? 's' : ''}</p>
+      <p className="text-sm labo-doux" data-vf-record>{`Meilleur score : ${record} bonne${record > 1 ? 's' : ''} réponse${record > 1 ? 's' : ''}`}</p>
       {phase !== 'taille' && (
         <div className="space-y-2">
           {phase === 'fin' ? (
             <Suite module="vraiFaux" rejouer={lancer} attrRejouer={{ 'data-vf-start': '' }} />
           ) : (
             <>
-              {enCours && <button type="button" className="btn-primary w-full" data-reprendre onClick={() => { setLibre(enCours); setPhase('libre') }}>Reprendre sans chrono ({enCours.i + 1}/{enCours.ids.length})</button>}
+              {enCours && <button type="button" className="btn-primary w-full" data-reprendre onClick={() => { setLibre(enCours); setPhase('libre') }}>{`Reprendre sans chrono (${enCours.i + 1}/${enCours.ids.length})`}</button>}
               <button type="button" className={`${enCours ? 'btn-ghost' : 'btn-primary'} w-full`} data-vf-start onClick={lancer}>Manche éclair (60 s)</button>
               <button type="button" className="btn-ghost w-full" data-vf-libre onClick={() => { reprise.effacer('vraiFaux'); setPhase('taille') }}>{enCours ? 'Recommencer sans chrono' : 'Sans chrono'}</button>
             </>
@@ -81,7 +82,7 @@ function ARetenir({ ratees }) {
   const { labo } = useLabo()
   if (!ratees.length) return null
   return (
-    <div data-no-translate lang="fr">
+    <div>
       <h3 className="font-semibold">À retenir</h3>
       <ul className="mt-1 space-y-2 text-sm">
         {ratees.map((r) => (
@@ -110,7 +111,7 @@ export function CarteVF({ s, reponse, onRepondre, onSuite, libelleSuite, compteu
     Espace: () => { if (!repondu) return false; onSuite() },
   })
   return (
-    <section className="space-y-3" aria-label="Vrai ou faux" data-no-translate lang="fr">
+    <section className="space-y-3" aria-label={T('Vrai ou faux')}>
       {!sansTete && <div className="card p-4">
         <h2 id="vf-libre" className="font-display text-xl font-medium">Vrai ou faux ?</h2>
         {compteur}
@@ -118,13 +119,13 @@ export function CarteVF({ s, reponse, onRepondre, onSuite, libelleSuite, compteu
       <div className="card p-4 space-y-4">
         <p className="text-lg font-semibold leading-snug" ref={refEnonce} tabIndex={-1} data-vf-enonce><Txt>{s.texte}</Txt></p>
         <div className="grid grid-cols-2 gap-3">
-          {[[true, 'Vrai', 'V'], [false, 'Faux', 'F']].map(([v, nom, touche]) => {
+          {[[true, T('Vrai'), 'V'], [false, T('Faux'), 'F']].map(([v, nom, touche]) => {
             const classe = !repondu ? '' : s.vrai === v ? 'labo-juste' : reponse === v ? 'labo-faux' : ''
             return <button key={nom} type="button" className={`btn-primary labo-gros ${classe}`} data-vf-reponse={nom.toLowerCase()} disabled={repondu} onClick={() => onRepondre(v)}>{nom} <Touche>{touche}</Touche></button>
           })}
         </div>
         <div role="status" aria-live="polite">
-          {repondu && <Retour juste={reponse === s.vrai} q={s} choisi={null} labo={labo} titre={`${reponse === s.vrai ? 'Bien joué. ' : 'Raté. '}${titreVF(s)}`} />}
+          {repondu && <Retour juste={reponse === s.vrai} q={s} choisi={null} labo={labo} titre={`${reponse === s.vrai ? T('Bien joué. ') : T('Raté. ')}${titreVF(s)}`} />}
         </div>
       </div>
       {repondu && (
@@ -172,9 +173,9 @@ function Libre({ liste, depart, quitter, recommencer }) {
   if (fini) {
     const ratees = p.ratees.map((id) => liste.find((x) => x.id === id)).filter(Boolean)
     return (
-      <section className="card p-4 space-y-3" data-no-translate lang="fr" data-vf-fin data-vf-libre-fin>
+      <section className="card p-4 space-y-3" data-vf-fin data-vf-libre-fin>
         <h2 className="font-display text-xl font-medium">Résultat</h2>
-        <p className="text-lg font-semibold" role="status">{p.bonnes} bonne{p.bonnes > 1 ? 's' : ''} réponse{p.bonnes > 1 ? 's' : ''} sur {total}</p>
+        <p className="text-lg font-semibold" role="status">{`${p.bonnes} bonne${p.bonnes > 1 ? 's' : ''} réponse${p.bonnes > 1 ? 's' : ''} sur ${total}`}</p>
         <ARetenir ratees={ratees} />
         <Suite module="vraiFaux" rejouer={recommencer} />
       </section>
@@ -188,10 +189,10 @@ function Libre({ liste, depart, quitter, recommencer }) {
       onRepondre={repondre}
       onSuite={suite}
       avance={avance}
-      libelleSuite={p.i + 1 < total ? 'Phrase suivante' : 'Voir mon résultat'}
+      libelleSuite={p.i + 1 < total ? T('Phrase suivante') : T('Voir mon résultat')}
       compteur={(
-        <div className="mt-1 flex items-center justify-between gap-3" data-no-translate lang="fr">
-          <p className="text-sm labo-doux" data-vf-compteur>Phrase {p.i + 1} sur {total}</p>
+        <div className="mt-1 flex items-center justify-between gap-3">
+          <p className="text-sm labo-doux" data-vf-compteur>{`Phrase ${p.i + 1} sur ${total}`}</p>
           <button type="button" className="btn-ghost labo-petit" onClick={quitter}>Quitter</button>
         </div>
       )}
@@ -232,13 +233,13 @@ function Manche({ liste, terminer }) {
       setBonnes(bonnes + 1)
       gagner(XP_BONNE)
       noter('vf', s.id, true)
-      setRetour('Bonne réponse')
+      setRetour(T('Bonne réponse'))
     } else {
       setRatees([...ratees, s])
       noter('vf', s.id, false)
       fin.current -= PENALITE_MS
       setRestant(Math.max(0, fin.current - Date.now()))
-      setRetour(`Raté : moins ${PENALITE_MS / 1000} secondes`)
+      setRetour(T('Raté : moins {v0} secondes', PENALITE_MS / 1000))
     }
     setI(i + 1)
   }
@@ -246,11 +247,11 @@ function Manche({ liste, terminer }) {
 
   const pct = Math.max(0, Math.min(100, (restant / DUREE_MS) * 100))
   return (
-    <section className="space-y-3" aria-labelledby="vf-manche" data-no-translate lang="fr">
+    <section className="space-y-3" aria-labelledby="vf-manche">
       <div className="card p-4">
         <h2 id="vf-manche" className="font-display text-xl font-medium">Vrai ou faux ?</h2>
         <div className="labo-xp mt-2" aria-hidden><span className="labo-temps" style={{ width: `${pct}%` }} /></div>
-        <p className="mt-1 flex justify-between text-sm" role="timer" data-vf-temps><span>Temps : {Math.ceil(restant / 1000)} s</span><span data-vf-score>Score : {bonnes}</span></p>
+        <p className="mt-1 flex justify-between text-sm" role="timer" data-vf-temps><span>{`Temps : ${Math.ceil(restant / 1000)} s`}</span><span data-vf-score>{`Score : ${bonnes}`}</span></p>
       </div>
       {s && (
         <div className="card p-4 space-y-4">

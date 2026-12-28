@@ -9,6 +9,7 @@ import { SEUIL_EXO, cleExo } from '../exercices.js'
 import { exosFaits } from '../progression.js'
 import { ordreDesChoix, ordreValide } from '../tirage.js'
 import { Astuce, Question, Suite } from './commun.jsx'
+import { T } from '../../localisation/phrase.js'
 import { Txt } from './bidi.jsx'
 
 const XP_ETAPE = 6
@@ -56,22 +57,22 @@ function Partie({ cas, numero, total, suivant, depart }) {
     reprise.effacer('cas')
     resultat('cas', (p.score / nb) * 100)
     noter('cas', cas.id, p.score / nb >= SEUIL_EXO)
-    if (p.score === nb) { gagner(XP_PARFAIT, 'cas sans faute'); badge('cas-parfait') }
+    if (p.score === nb) { gagner(XP_PARFAIT, T('cas sans faute')); badge('cas-parfait') }
   }, [fini]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const repondre = (k) => {
     if (p.reponse !== null) return
     const juste = k === e.bonne
-    if (juste) gagner(XP_ETAPE, 'étape réussie')
+    if (juste) gagner(XP_ETAPE, T('étape réussie'))
     setP({ ...p, reponse: k, score: p.score + (juste ? 1 : 0), ratees: juste ? p.ratees : [...p.ratees, e.id] })
   }
   const suite = () => { setAvance(true); setP({ ...p, i: p.i + 1, reponse: null }) }
   const refaire = () => { setAvance(false); setP(neuf(cas, numero)) }
 
   const entete = (
-    <div className="card p-4 space-y-2" data-no-translate lang="fr">
-      <h2 id="cas-titre" className="font-display text-xl font-medium">Cas{cas.titre ? ` : ${cas.titre}` : ''}</h2>
-      <p className="text-sm labo-doux" data-cas-compteur>Cas {numero + 1} sur {total}</p>
+    <div className="card p-4 space-y-2">
+      <h2 id="cas-titre" className="font-display text-xl font-medium">Cas{cas.titre ? <> : <Txt>{cas.titre}</Txt></> : ''}</h2>
+      <p className="text-sm labo-doux" data-cas-compteur>{`Cas ${numero + 1} sur ${total}`}</p>
       <p className="text-sm whitespace-pre-line" data-cas-contexte><Txt>{cas.contexte}</Txt></p>
     </div>
   )
@@ -79,10 +80,10 @@ function Partie({ cas, numero, total, suivant, depart }) {
   if (fini) {
     const ratees = p.ratees.map((id) => cas.etapes.find((x) => x.id === id)).filter(Boolean)
     return (
-      <section className="space-y-3" aria-labelledby="cas-titre" data-no-translate lang="fr" data-cas-fin>
+      <section className="space-y-3" aria-labelledby="cas-titre" data-cas-fin>
         {entete}
         <div className="card p-4 space-y-3">
-          <p className="text-lg font-semibold" role="status" tabIndex={-1}>{p.score} étape{p.score > 1 ? 's' : ''} réussie{p.score > 1 ? 's' : ''} sur {nb}{p.score === nb ? ' : cas résolu sans faute !' : ''}</p>
+          <p className="text-lg font-semibold" role="status" tabIndex={-1}>{`${p.score} étape${p.score > 1 ? 's' : ''} réussie${p.score > 1 ? 's' : ''} sur ${nb}`}{p.score === nb ? ' : cas résolu sans faute !' : ''}</p>
           {ratees.length > 0 && (
             <div>
               <h3 className="font-semibold">À revoir</h3>
@@ -117,17 +118,17 @@ function Partie({ cas, numero, total, suivant, depart }) {
         reponse={p.reponse}
         onRepondre={repondre}
         onSuite={suite}
-        libelleSuite={p.i + 1 < nb ? 'Étape suivante' : 'Voir mon score'}
+        libelleSuite={p.i + 1 < nb ? T('Étape suivante') : T('Voir mon score')}
         avance={avance}
         attrQuestion={{ 'data-cas-question': '' }}
         enTete={(
           <>
             {entete}
-            <div className="card p-4 space-y-2" data-no-translate lang="fr">
-              <ol className="labo-etapes" aria-label="Étapes du cas">
-                {cas.etapes.map((x, k) => <li key={x.id} className="labo-etape-pastille" aria-current={k === p.i ? 'step' : undefined}>{k + 1}<span className="sr-only"> sur {nb}</span></li>)}
+            <div className="card p-4 space-y-2">
+              <ol className="labo-etapes" aria-label={T('Étapes du cas')}>
+                {cas.etapes.map((x, k) => <li key={x.id} className="labo-etape-pastille" aria-current={k === p.i ? 'step' : undefined}>{k + 1}<span className="sr-only">{` sur ${nb}`}</span></li>)}
               </ol>
-              <p className="text-sm labo-doux" data-cas-etape>Étape {p.i + 1} sur {nb}{e.titre ? ` : ${e.titre}` : ''}</p>
+              <p className="text-sm labo-doux" data-cas-etape>{`Étape ${p.i + 1} sur ${nb}`}{e.titre ? <> : <Txt>{e.titre}</Txt></> : ''}</p>
             </div>
           </>
         )}

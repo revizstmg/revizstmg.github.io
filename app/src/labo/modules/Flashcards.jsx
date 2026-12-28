@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { melanger } from '../saisie.js'
 import { Txt } from './bidi.jsx'
+import { T } from '../../localisation/phrase.js'
 import { Astuce, BarreAction, Suite, Touche, useRaccourcis } from './commun.jsx'
 
 // Reprise valable : toutes les cartes existent encore et la position est dans le paquet.
@@ -33,7 +34,7 @@ function Paquet({ cartes, depart, deja, rejouer }) {
   useEffect(() => { if (!carte) { reprise.effacer('flashcards'); resultat('flashcards', 100) } }, [carte]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const retourner = () => {
-    if (!p.verso && !deja.has(carte.id)) { deja.add(carte.id); gagner(2, 'carte retournée') }
+    if (!p.verso && !deja.has(carte.id)) { deja.add(carte.id); gagner(2, T('carte retournée')) }
     setP({ ...p, verso: !p.verso, vu: true })
   }
   const suivante = (sue) => {
@@ -48,21 +49,21 @@ function Paquet({ cartes, depart, deja, rejouer }) {
 
   if (!carte) {
     return (
-      <section className="card p-4 space-y-3" data-no-translate lang="fr" data-flash-fin>
+      <section className="card p-4 space-y-3" data-flash-fin>
         <h2 className="font-display text-xl font-medium">Paquet terminé</h2>
-        <p className="text-sm" role="status">Tu as vu les {cartes.length} cartes{p.ratees ? ` et revu ${p.ratees} fois une carte ratée` : ' sans aucune erreur'}.</p>
-        <Suite module="flashcards" rejouer={rejouer} libelleRejouer="Rejouer le paquet" />
+        <p className="text-sm" role="status">{`Tu as vu les ${cartes.length} cartes`}{p.ratees ? ` et revu ${p.ratees} fois une carte ratée` : ' sans aucune erreur'}.</p>
+        <Suite module="flashcards" rejouer={rejouer} libelleRejouer={T('Rejouer le paquet')} />
       </section>
     )
   }
   return (
-    <section className="space-y-3" aria-labelledby="flash-titre" data-no-translate lang="fr">
+    <section className="space-y-3" aria-labelledby="flash-titre">
       <div className="card p-4">
         <div className="flex items-center justify-between gap-3">
           <h2 id="flash-titre" className="font-display text-xl font-medium">Flashcards</h2>
           {p.pos > 0 && <button type="button" className="btn-ghost labo-petit" data-recommencer onClick={rejouer}>Recommencer</button>}
         </div>
-        <p className="mt-1 text-sm labo-doux" data-flash-compteur>Carte {p.pos + 1} sur {p.ids.length}{p.ratees ? ` (dont ${p.ratees} à revoir)` : ''}</p>
+        <p className="mt-1 text-sm labo-doux" data-flash-compteur>{`Carte ${p.pos + 1} sur ${p.ids.length}`}{p.ratees ? ` (dont ${p.ratees} à revoir)` : ''}</p>
       </div>
       <Astuce cle="flashcards">Espace pour retourner, ← je ne savais pas, → je savais.</Astuce>
       <button type="button" className="labo-carte" data-flash-carte onClick={retourner} aria-label={p.verso ? 'Réponse affichée. Touche pour revenir à la question.' : 'Question affichée. Touche pour retourner la carte.'}>

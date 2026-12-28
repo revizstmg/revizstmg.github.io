@@ -13,8 +13,9 @@ for (const l of ['en', 'es', 'it', 'de', 'ar']) {
       expect(anormales.slice(0, 5)).toEqual([])
       expect(Object.entries(d).filter(([, v]) => typeof v !== 'string' || !v.trim()).map(([k]) => k).slice(0, 5)).toEqual([])
     })
+    // Exception : une marque de pluriel collée à un mot (« exercice{v1} ») n'a pas forcément d'équivalent dans l'autre langue.
     it('les marqueurs {vN} de chaque clé figurent dans sa traduction', () => {
-      const fautes = Object.entries(d).filter(([k, v]) => (k.match(/\{v\d+\}/g) || []).some((m) => !String(v).includes(m)))
+      const fautes = Object.entries(d).filter(([k, v]) => (k.match(/(?<!\p{L})\{v\d+\}/gu) || []).some((m) => !String(v).includes(m)))
       expect(fautes.map(([k]) => k.slice(0, 60)).slice(0, 5)).toEqual([])
     })
   })

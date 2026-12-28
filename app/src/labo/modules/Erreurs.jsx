@@ -14,6 +14,7 @@ import { evaluer, planDuTexte, trouverQuestion } from '../lecture.js'
 import CarteQuestion from '../epreuve/Question.jsx'
 import { Riche } from '../epreuve/Riche.jsx'
 import { epreuveDeVersion } from '../epreuve/epreuve.js'
+import { T } from '../../localisation/phrase.js'
 import { corrigerQuestion } from '../epreuve/corriger.js'
 
 const PASSAGES = 3
@@ -46,28 +47,28 @@ export default function Erreurs() {
 
   if (!courant) {
     return (
-      <section className="card p-4 space-y-3" data-no-translate lang="fr" data-erreurs-fin>
+      <section className="card p-4 space-y-3" data-erreurs-fin>
         <h2 className="font-display text-xl font-medium">À revoir</h2>
         <p className="text-lg font-semibold" role="status">{bilan.vus === 0 ? 'Rien à revoir.' : bilan.sortis > 0 ? `${bilan.sortis} erreur${bilan.sortis > 1 ? 's' : ''} réglée${bilan.sortis > 1 ? 's' : ''}.` : 'Séance terminée.'}</p>
-        {nbErreurs > 0 && <p className="text-sm">Il en reste {nbErreurs}.</p>}
-        <Suite module="erreurs" sansErreurs rejouer={nbErreurs > 0 ? recommencer : undefined} libelleRejouer={`Revoir (${nbErreurs})`} />
+        {nbErreurs > 0 && <p className="text-sm">{`Il en reste ${nbErreurs}.`}</p>}
+        <Suite module="erreurs" sansErreurs rejouer={nbErreurs > 0 ? recommencer : undefined} libelleRejouer={T('Revoir ({v0})', nbErreurs)} />
       </section>
     )
   }
 
   const compteur = (
-    <p className="mt-1 text-sm labo-doux" data-erreurs-compteur data-no-translate lang="fr">{NOMS[courant.type]} · il en reste {nbErreurs}</p>
+    <p className="mt-1 text-sm labo-doux" data-erreurs-compteur>{`${T(NOMS[courant.type])} · il en reste ${nbErreurs}`}</p>
   )
   const cle = `${seance}-${bilan.vus}-${courant.type}-${courant.id}`
   return (
-    <div className="space-y-3" data-erreurs data-no-translate lang="fr">
+    <div className="space-y-3" data-erreurs>
       <Astuce cle="erreurs">Juste deux fois de suite : l’erreur sort de la liste.</Astuce>
       {courant.type === 'qcm' && <RevueQcm key={cle} q={donnees.qcm.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'vf' && <RevueVF key={cle} s={donnees.vraiFaux.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'flash' && <RevueFlash key={cle} carte={donnees.flashcards.find((x) => x.id === courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'lecture' && <RevueLecture key={cle} item={trouverQuestion(donnees, courant.id)} compteur={compteur} repondu={repondu} suivant={suivant} />}
       {courant.type === 'epreuve' && <RevueEpreuve key={cle} item={courant.id} epreuves={epreuves} labo={labo} compteur={compteur} repondu={repondu} suivant={suivant} />}
-      {['saisie', 'cas', 'pm'].includes(courant.type) && <div key={cle} className="space-y-3"><Entete compteur={compteur} /><p className="labo-consigne">{TYPES_EXO[courant.type].consigne}</p><Exo revue exo={exos.find((e) => e.cle === cleExo(courant.type, courant.id))} onFini={repondu} onSuite={suivant} libelleSuite="Suivant" /></div>}
+      {['saisie', 'cas', 'pm'].includes(courant.type) && <div key={cle} className="space-y-3"><Entete compteur={compteur} /><p className="labo-consigne">{T(TYPES_EXO[courant.type].consigne)}</p><Exo revue exo={exos.find((e) => e.cle === cleExo(courant.type, courant.id))} onFini={repondu} onSuite={suivant} libelleSuite={T('Suivant')} /></div>}
       {courant.type === 'classer' && (() => { const k = donnees.classer.findIndex((x) => x.id === courant.id); return <Exercice key={cle} exercice={donnees.classer[k]} numero={k} total={donnees.classer.length} revue suivant={suivant} aVerifie={repondu} /> })()}
     </div>
   )
@@ -75,7 +76,7 @@ export default function Erreurs() {
 
 function Entete({ compteur }) {
   return (
-    <div className="card p-4" data-no-translate lang="fr">
+    <div className="card p-4">
       <h2 className="font-display text-xl font-medium">À revoir</h2>
       {compteur}
     </div>
@@ -93,7 +94,7 @@ function RevueQcm({ q, compteur, repondu, suivant }) {
       reponse={reponse}
       onRepondre={(k) => { if (reponse !== null) return; setReponse(k); repondu(k === q.bonne) }}
       onSuite={suivant}
-      libelleSuite="Suivant"
+      libelleSuite={T('Suivant')}
       attrQuestion={{ 'data-qcm-question': '' }}
       enTete={<Entete compteur={compteur} />}
     />
@@ -102,7 +103,7 @@ function RevueQcm({ q, compteur, repondu, suivant }) {
 
 function RevueVF({ s, compteur, repondu, suivant }) {
   const [reponse, setReponse] = useState(null)
-  return <CarteVF s={s} reponse={reponse} onRepondre={(v) => { if (reponse !== null) return; setReponse(v); repondu(v === s.vrai) }} onSuite={suivant} libelleSuite="Suivant" compteur={compteur} />
+  return <CarteVF s={s} reponse={reponse} onRepondre={(v) => { if (reponse !== null) return; setReponse(v); repondu(v === s.vrai) }} onSuite={suivant} libelleSuite={T('Suivant')} compteur={compteur} />
 }
 
 function RevueFlash({ carte, compteur, repondu, suivant }) {
@@ -117,7 +118,7 @@ function RevueFlash({ carte, compteur, repondu, suivant }) {
     ArrowLeft: () => { if (!vu) return false; juger(false) },
   })
   return (
-    <section className="space-y-3" data-no-translate lang="fr">
+    <section className="space-y-3">
       <Entete compteur={compteur} />
       <button type="button" className="labo-carte" data-flash-carte onClick={retourner} aria-label={verso ? 'Réponse affichée. Touche pour revenir à la question.' : 'Question affichée. Touche pour retourner la carte.'}>
         <span key={verso} className="labo-carte-face">
@@ -149,7 +150,7 @@ function RevueLecture({ item, compteur, repondu, suivant }) {
     setRep(r)
     if (!avant.fini && apres.fini) repondu(apres.juste)
   }
-  return <Lecteur texte={item.texte} q={item.question} qi={item.rang} planQ={plan} rep={rep} onRep={surReponse} onSuite={suivant} libelleSuite="Suivant" entete={<Entete compteur={compteur} />} />
+  return <Lecteur texte={item.texte} q={item.question} qi={item.rang} planQ={plan} rep={rep} onRep={surReponse} onSuite={suivant} libelleSuite={T('Suivant')} entete={<Entete compteur={compteur} />} />
 }
 
 // Une question d'épreuve à revoir : la même carte qu'en mode guidé (indice, vérifier, correction tout de suite).
@@ -164,7 +165,7 @@ function RevueEpreuve({ item, epreuves, labo, compteur, repondu, suivant }) {
   const res = verifie ? corrigerQuestion(q, valeur) : null
   const verifier = () => { if (verifie) return; setVerifie(true); repondu(corrigerQuestion(q, valeur).statut === 'juste') }
   return (
-    <div className="space-y-3" data-no-translate lang="fr">
+    <div className="space-y-3">
       <Entete compteur={compteur} />
       <div className="ep-enonce"><p className="ep-riche"><strong>{ex.titre}</strong></p><Riche texte={ex.enonce} /></div>
       <CarteQuestion idQ={`r-${cle.replace('.', '-')}`} q={q} ex={ex} numero={ex.questions.indexOf(q) + 1} mode="guide" valeur={valeur} onChange={setValeur} labo={labo} graine={vid} verifie={verifie} res={res} onVerifier={verifier} indice={indice} onIndice={() => setIndice((i) => !i)} />

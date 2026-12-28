@@ -236,7 +236,7 @@ test('Langues : plusieurs Labos d’exercices par langue, ouverture d’un Labo 
   expect(await page.locator('[data-labo-ligne^="lng-ar-"]').count()).toBeGreaterThan(10)
   for (const id of ['lng-en-business', 'lng-ar-travail']) {
     await page.goto(`./#/labo/${id}/qcm`); await attendreAccueil(page)
-    await expect(page.locator('[data-no-translate]').first()).toBeVisible()
+    await expect(page.locator('#labo-panneau')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false)
     const axe = await new AxeBuilder({ page }).analyze()
     expect(axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')).toEqual([])

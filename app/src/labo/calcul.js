@@ -5,6 +5,7 @@
 //     analyse?: { consigne?, propositions: [{ id, texte, vraie }], modele: { titre, texte } } }
 // Les anciens noms du Labo de Gestion-Finance restent compris : label, attendu, pieges ({ valeur, message, tol }),
 // chiffres (la formule avec les vrais chiffres) et calcul (la solution rédigée).
+import { T } from '../localisation/phrase.js'
 import { estJuste } from './saisie.js'
 
 // Tolérance par défaut : ±1 pour un montant en euros, ±0,05 pour un pourcentage, ±0,01 sinon.
@@ -46,7 +47,7 @@ export function corrigerLigne(ligne, valeur) {
 }
 
 // Texte de l'unité à côté de la consigne : (en €), (en %), (en km)…
-export const libelleUnite = (unite) => (unite === '€' ? ' (en €)' : unite === '%' ? ' (en %)' : unite ? ` (en ${unite})` : '')
+export const libelleUnite = (unite) => (unite ? T(' (en {v0})', unite) : '')
 
 // Vérifie le contrat d'un résultat de générateur : liste de problèmes (vide si tout va bien). Utilisé par les tests.
 export function verifierCalcul(e) {

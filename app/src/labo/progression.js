@@ -11,6 +11,7 @@
 //  - ou bien, quel que soit le Labo : 80 % de ses exercices (tous types, tous niveaux) réussis au moins une fois ;
 //  - sinon (flashcards, + ou −, escalier seulement) : avoir fait au moins un de ses modules.
 import { todayKey, addDays, daysBetween } from '../data/srs.js'
+import { T } from '../localisation/phrase.js'
 import { MIN_TEXTES_MAITRISE, NIVEAUX, NIVEAU_OK } from './lecture.js'
 
 export const CLE_PROGRESSION = 'stmg_labo_prog_v1'
@@ -133,15 +134,15 @@ export function serie(jours, aujourdhui = todayKey()) {
 export function criteres(modules) {
   const m = modules || []
   const c = []
-  if (m.includes('qcm')) c.push({ id: 'qcm', libelle: 'QCM à 80 % ou plus', modules: ['qcm'] })
-  if (m.includes('vraiFaux')) c.push({ id: 'vraiFaux', libelle: 'Vrai/faux à 80 % ou plus', modules: ['vraiFaux'] })
-  if (m.includes('lecture')) c.push({ id: 'comprehension', libelle: `Un niveau maîtrisé : ${MIN_TEXTES_MAITRISE} textes à ${NIVEAU_OK} % ou plus`, modules: ['lecture'], lecture: true })
-  if (m.includes('epreuve')) c.push({ id: 'epreuve', libelle: 'Une épreuve à 14/20 ou plus', modules: ['epreuve'], seuil: SEUIL_EPREUVE })
+  if (m.includes('qcm')) c.push({ id: 'qcm', libelle: T('QCM à 80 % ou plus'), modules: ['qcm'] })
+  if (m.includes('vraiFaux')) c.push({ id: 'vraiFaux', libelle: T('Vrai/faux à 80 % ou plus'), modules: ['vraiFaux'] })
+  if (m.includes('lecture')) c.push({ id: 'comprehension', libelle: T('Un niveau maîtrisé : {v0} textes à {v1} % ou plus', MIN_TEXTES_MAITRISE, NIVEAU_OK), modules: ['lecture'], lecture: true })
+  if (m.includes('epreuve')) c.push({ id: 'epreuve', libelle: T('Une épreuve à 14/20 ou plus'), modules: ['epreuve'], seuil: SEUIL_EPREUVE })
   const pratique = MODULES_PRATIQUE.filter((x) => m.includes(x))
-  if (pratique.length) c.push({ id: 'pratique', libelle: 'Un exercice réussi à 80 % ou plus', modules: pratique })
+  if (pratique.length) c.push({ id: 'pratique', libelle: T('Un exercice réussi à 80 % ou plus'), modules: pratique })
   if (!c.length) {
     const lecture = MODULES_LECTURE.filter((x) => m.includes(x))
-    if (lecture.length) c.push({ id: 'lecture', libelle: 'Un module fait', modules: lecture, sansSeuil: true })
+    if (lecture.length) c.push({ id: 'lecture', libelle: T('Un module fait'), modules: lecture, sansSeuil: true })
   }
   return c
 }
@@ -170,10 +171,10 @@ export const LIBELLES_ETAT = { 'pas-commence': 'Pas commencé', 'en-cours': 'En 
 // Badges de l'espace Labo : calculés à partir de la progression (rien à stocker).
 export function badgesEspace({ maitrises = 0, serieJours = 0 } = {}) {
   return [
-    { id: 'premier-chapitre', nom: 'Premier chapitre maîtrisé', quoi: 'Maîtriser un chapitre dans le Labo.', obtenu: maitrises >= 1 },
-    { id: 'cinq-chapitres', nom: 'Cinq chapitres maîtrisés', quoi: 'Maîtriser cinq chapitres dans le Labo.', obtenu: maitrises >= 5 },
-    { id: 'serie-3', nom: 'Série de 3 jours', quoi: 'Travailler dans le Labo trois jours de suite.', obtenu: serieJours >= 3 },
-    { id: 'serie-7', nom: 'Série de 7 jours', quoi: 'Travailler dans le Labo sept jours de suite.', obtenu: serieJours >= 7 },
+    { id: 'premier-chapitre', nom: T('Premier chapitre maîtrisé'), quoi: T('Maîtriser un chapitre dans le Labo.'), obtenu: maitrises >= 1 },
+    { id: 'cinq-chapitres', nom: T('Cinq chapitres maîtrisés'), quoi: T('Maîtriser cinq chapitres dans le Labo.'), obtenu: maitrises >= 5 },
+    { id: 'serie-3', nom: T('Série de 3 jours'), quoi: T('Travailler dans le Labo trois jours de suite.'), obtenu: serieJours >= 3 },
+    { id: 'serie-7', nom: T('Série de 7 jours'), quoi: T('Travailler dans le Labo sept jours de suite.'), obtenu: serieJours >= 7 },
   ]
 }
 
@@ -213,7 +214,7 @@ export function etapeARejouer(etapes) {
 }
 
 const NOMS_MODULES = { qcm: 'QCM', vraiFaux: 'Vrai/Faux', classer: 'Classer', cas: 'Cas', calcul: 'Calcul guidé', lecture: 'Lire et répondre', epreuve: 'Épreuve', flashcards: 'Flashcards', plusMoins: '+ ou −', escalier: 'Escalier' }
-export const nomDuModule = (m) => NOMS_MODULES[m] || m
+export const nomDuModule = (m) => T(NOMS_MODULES[m] || m)
 
 // Jauge de maîtrise d'un Labo (0 à 100) et ce qui manque, en phrases courtes. Chaque critère de la règle de maîtrise compte
 // pour sa part (score ÷ seuil, plafonné à 1) : 100 % seulement quand le chapitre est maîtrisé.
@@ -233,7 +234,7 @@ export function jauge(prog, laboId, modules) {
       const b = meilleurNiveauLecture(prog, laboId)
       const ok = b.reussis >= MIN_TEXTES_MAITRISE
       somme += ok ? 1 : Math.min(b.reussis / MIN_TEXTES_MAITRISE, 1)
-      if (!ok) manque.push(`${MIN_TEXTES_MAITRISE} textes à ${NIVEAU_OK} % dans un niveau${b.reussis ? ` (${b.niveau} : ${b.reussis} sur ${MIN_TEXTES_MAITRISE})` : ''}`)
+      if (!ok) manque.push(T('{v0} textes à {v1} % dans un niveau{v2}', MIN_TEXTES_MAITRISE, NIVEAU_OK, b.reussis ? T(' ({v0} : {v1} sur {v2})', b.niveau, b.reussis, MIN_TEXTES_MAITRISE) : ''))
       continue
     }
     const scores = c.modules.map((x) => l?.modules?.[x]).filter(Boolean)
@@ -243,12 +244,12 @@ export function jauge(prog, laboId, modules) {
     somme += ok ? 1 : meilleur === null || c.sansSeuil ? 0 : Math.min(meilleur / seuil, 1)
     if (ok) continue
     const noms = c.modules.map(nomDuModule)
-    const essai = meilleur === null ? '' : ` (meilleur : ${meilleur} %)`
-    if (c.id === 'qcm') manque.push(`le QCM à ${SEUIL_MAITRISE} %${essai}`)
-    else if (c.id === 'vraiFaux') manque.push(`le Vrai/Faux à ${SEUIL_MAITRISE} %${essai}`)
-    else if (c.id === 'epreuve') manque.push(`une épreuve à ${SEUIL_EPREUVE / 5}/20${meilleur === null ? '' : ` (meilleur : ${String(Math.round((meilleur / 5) * 2) / 2).replace('.', ',')}/20)`}`)
-    else if (c.id === 'pratique') manque.push(`${noms.length > 1 ? `un exercice (${noms.join(', ')})` : noms[0]} à ${SEUIL_MAITRISE} %${essai}`)
-    else manque.push(`un module (${noms.join(', ')})`)
+    const essai = meilleur === null ? '' : T(' (meilleur : {v0} %)', meilleur)
+    if (c.id === 'qcm') manque.push(T('le QCM à {v0} %{v1}', SEUIL_MAITRISE, essai))
+    else if (c.id === 'vraiFaux') manque.push(T('le Vrai/Faux à {v0} %{v1}', SEUIL_MAITRISE, essai))
+    else if (c.id === 'epreuve') manque.push(T('une épreuve à {v0}/20{v1}', SEUIL_EPREUVE / 5, meilleur === null ? '' : T(' (meilleur : {v0}/20)', String(Math.round((meilleur / 5) * 2) / 2).replace('.', ','))))
+    else if (c.id === 'pratique') manque.push(T('{v0} à {v1} %{v2}', noms.length > 1 ? T('un exercice ({v0})', noms.join(', ')) : noms[0], SEUIL_MAITRISE, essai))
+    else manque.push(T('un module ({v0})', noms.join(', ')))
   }
   const maitrise = manque.length === 0
   const pct = maitrise ? 100 : Math.min(99, Math.round(Math.max(somme / liste.length, part) * 100))

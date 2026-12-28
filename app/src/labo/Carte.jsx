@@ -1,6 +1,7 @@
 // La carte des matières : deux colonnes de tuiles dans le décor de l'univers (une île par matière sur la carte d'exploration). La maîtrise lève la brume,
 // fait pousser les arbres, plante le drapeau et allume le phare. Le bateau marque la dernière matière travaillée :
 // il navigue jusqu'à l'île choisie, puis la carte zoome dessus avant d'ouvrir la matière.
+import { T } from '../localisation/phrase.js'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Dossier, Flacon, Ile, Niveau, Planete } from './Ambiance.jsx'
@@ -80,9 +81,9 @@ export default function CarteMatieres({ matieres, bilans, dernierMatiere, univer
                   {(univers === 'carte' || univers === 'observatoire') && <span className="labo-brume" style={{ opacity: Math.max(0, 0.4 - pct / 100) }} />}
                   <span className="labo-ile-icone">{m.icon || '📘'}</span>
                 </span>
-                <span className="labo-ile-nom">{m.short || m.name}</span>
+                <span className="labo-ile-nom">{T(m.short || m.name)}</span>
                 <span className="labo-etoiles" aria-hidden>{[0, 1, 2].map((k) => <span key={k} className={k < n ? 'labo-etoile-pleine' : ''}>★</span>)}</span>
-                <span className="sr-only" data-labo-compte data-no-translate lang="fr">{b ? `${b.maitrises} sur ${b.total} maîtrisé${b.maitrises > 1 ? 's' : ''}, ${pct} %` : 'Chargement…'}</span>
+                <span className="sr-only" data-labo-compte>{b ? `${b.maitrises} sur ${b.total} maîtrisé${b.maitrises > 1 ? 's' : ''}, ${pct} %` : 'Chargement…'}</span>
               </Link>
             </li>
           )

@@ -10,6 +10,7 @@ import { BoutonMoins } from '../../games/common.jsx'
 import { CarteVF } from './VraiFaux.jsx'
 import { Exercice } from './Classer.jsx'
 import { ElementsFormule, corrigeFormule } from './PlusOuMoins.jsx'
+import { T } from '../../localisation/phrase.js'
 import { Txt } from './bidi.jsx'
 
 const XP = { qcm: 10, vf: 3, saisie: 10, classer: 10, pm: 10, cas: 6 }
@@ -50,9 +51,9 @@ function Formule({ item, xp, onFini, onSuite, libelleSuite }) {
   const complet = elements.every((e) => choix[e.id])
   const verifier = () => { setVerifie(true); const part = elements.filter((e) => choix[e.id] === e.signe).length / elements.length; const juste = part >= SEUIL_EXO; xp(juste, part); onFini(juste) }
   return (
-    <section className="space-y-3" data-no-translate lang="fr">
+    <section className="space-y-3">
       <div className="card p-4">
-        <p className="font-semibold">{item.resultat} = …</p>
+        <p className="font-semibold"><Txt>{item.resultat}</Txt> = …</p>
         <ElementsFormule formule={item} elements={elements} choix={choix} setChoix={setChoix} verifie={verifie} />
         {verifie && <div className="mt-3 space-y-2" data-resultat-pm>{corrigeFormule(item, elements, choix)}</div>}
       </div>
@@ -81,11 +82,11 @@ function Cas({ item, xp, onFini, onSuite, libelleSuite }) {
     if (derniere) onFini(total / nb >= SEUIL_EXO)
   }
   return (
-    <div className="space-y-3" data-no-translate lang="fr">
-      <div className="card p-4"><p className="font-semibold">{item.titre}</p><p className="mt-1 text-sm whitespace-pre-line" data-cas-contexte><Txt>{item.contexte}</Txt></p></div>
+    <div className="space-y-3">
+      <div className="card p-4"><p className="font-semibold"><Txt>{item.titre}</Txt></p><p className="mt-1 text-sm whitespace-pre-line" data-cas-contexte><Txt>{item.contexte}</Txt></p></div>
       <Question key={e.id} q={e} choix={ordres[i].map((k) => ({ texte: e.choix[k], bonne: k === e.bonne, k }))} reponse={reponse} onRepondre={repondre} avance={i > 0}
-        onSuite={() => { if (derniere) onSuite(); else { setI(i + 1); setReponse(null) } }} libelleSuite={derniere ? libelleSuite : 'Question suivante'} attrQuestion={{ 'data-cas-question': '' }}
-        enTete={<p className="text-sm font-semibold labo-doux" data-cas-etape>Question {i + 1} sur {nb}</p>} />
+        onSuite={() => { if (derniere) onSuite(); else { setI(i + 1); setReponse(null) } }} libelleSuite={derniere ? libelleSuite : T('Question suivante')} attrQuestion={{ 'data-cas-question': '' }}
+        enTete={<p className="text-sm font-semibold labo-doux" data-cas-etape>{`Question ${i + 1} sur ${nb}`}</p>} />
     </div>
   )
 }
@@ -103,16 +104,16 @@ function Saisie({ item, xp, onFini, onSuite, libelleSuite }) {
   const verifier = (ev) => {
     ev.preventDefault()
     if (statut) return
-    if (!valeur.trim()) { setMessage('Écris ta réponse avant de vérifier.'); return }
+    if (!valeur.trim()) { setMessage(T('Écris ta réponse avant de vérifier.')); return }
     const n = chiffre ? nombreSaisi(item, valeur, (v) => lireNombre(v, { entier: Number.isInteger(item.reponse) })) : null
-    if (chiffre && n === null) { setMessage('Écris seulement un nombre, par exemple 1 250 ou 12,5.'); return }
+    if (chiffre && n === null) { setMessage(T('Écris seulement un nombre, par exemple 1 250 ou 12,5.')); return }
     const s = corrigerSaisie(item, valeur, n, { langue: /^(p1-)?lng-/.test(labo?.id || '') })
     setMessage(''); setStatut(s); xp(s !== 'faux', indice ? 0.5 : 1); onFini(s !== 'faux')
   }
   const attendu = chiffre ? `${fmtNombre(item.reponse, Number.isInteger(item.reponse) ? 0 : (String(item.reponse).split('.')[1] || '').length)}${item.unite ? ` ${item.unite}` : ''}` : item.accepte[0]
   const id = `saisie-${item.id}`
   return (
-    <form className="space-y-3" onSubmit={verifier} data-no-translate lang="fr">
+    <form className="space-y-3" onSubmit={verifier}>
       <div className="card p-4 space-y-3">
         <label htmlFor={id} className="block font-semibold leading-snug whitespace-pre-line" data-saisie-question><Txt>{item.question}</Txt></label>
         <div className={`labo-saisie ${statut ? (statut === 'faux' ? 'labo-faux' : 'labo-juste') : ''}`}>

@@ -1,8 +1,10 @@
 // Calcul guidé : des données générées (contexte), puis un calcul par ligne, dans l'ordre du cours, et un commentaire final facultatif.
 // Générique : tout ce qui vient d'un générateur normalisé (calcul.js). Pour Gestion-Finance : l'entreprise, son compte de résultat.
+import { Txt } from './bidi.jsx'
 import { useEffect, useMemo, useState } from 'react'
 import { useLabo } from '../contexte.js'
 import { corrigerLigne, libelleUnite } from '../calcul.js'
+import { T } from '../../localisation/phrase.js'
 import { fmtEuro, fmtNombre, lireNombre, melanger, remplir } from '../saisie.js'
 
 const XP_SANS_INDICE = 5
@@ -37,22 +39,22 @@ function Calcul({ stock }) {
     const brut = saisies[l.id] ?? ''
     const n = lireNombre(brut, { entier: l.entier })
     if (n === null) {
-      maj(l.id, { message: brut.trim() ? 'Je ne comprends pas cette saisie : écris un nombre (espaces, virgule ou point acceptés).' : 'Écris ta réponse avant de vérifier.', ton: 'info' })
+      maj(l.id, { message: brut.trim() ? T('Je ne comprends pas cette saisie : écris un nombre (espaces, virgule ou point acceptés).') : T('Écris ta réponse avant de vérifier.'), ton: 'info' })
       return
     }
     const r = corrigerLigne(l, n)
     if (r.statut === 'juste') {
       const xp = e.indice ? XP_AVEC_INDICE : XP_SANS_INDICE
-      maj(l.id, { fini: 'juste', message: `Juste ! ${l.solution}`, ton: 'ok' })
-      gagner(xp, e.indice ? 'avec indice' : 'sans indice')
+      maj(l.id, { fini: 'juste', message: T('Juste ! {v0}', l.solution), ton: 'ok' })
+      gagner(xp, e.indice ? T('avec indice') : T('sans indice'))
     } else {
       const erreurs = e.erreurs + 1
-      const base = r.message || 'Ce n’est pas la bonne valeur. Vérifie ton calcul, ou touche « Indice ».'
-      maj(l.id, { erreurs, message: erreurs >= ERREURS_AVANT_SOLUTION ? `${base} Tu peux voir la solution.` : base, ton: 'ko' })
+      const base = r.message || T('Ce n’est pas la bonne valeur. Vérifie ton calcul, ou touche « Indice ».')
+      maj(l.id, { erreurs, message: erreurs >= ERREURS_AVANT_SOLUTION ? T('{v0} Tu peux voir la solution.', base) : base, ton: 'ko' })
     }
   }
   const indice = (l) => maj(l.id, { indice: true })
-  const solution = (l) => maj(l.id, { fini: 'solution', message: `Solution : ${l.solution}`, ton: 'info' })
+  const solution = (l) => maj(l.id, { fini: 'solution', message: T('Solution : {v0}', l.solution), ton: 'info' })
 
   // Entreprise bouclée : bonus d'XP, et badge si aucun indice ni solution n'a servi.
   useEffect(() => {
@@ -61,30 +63,30 @@ function Calcul({ stock }) {
     resultat('calcul', (lignes.filter((l) => etats[l.id]?.fini === 'juste').length / lignes.length) * 100)
     // Tout afficher sans rien calculer ne rapporte rien ; sinon le bonus suit la part de lignes trouvées.
     const trouvees = lignes.filter((l) => etats[l.id]?.fini === 'juste').length
-    if (trouvees) gagner(Math.max(1, Math.round((XP_ENTREPRISE * trouvees) / lignes.length)), 'entreprise bouclée')
+    if (trouvees) gagner(Math.max(1, Math.round((XP_ENTREPRISE * trouvees) / lignes.length)), T('entreprise bouclée'))
     if (lignes.every((l) => etats[l.id]?.fini === 'juste' && !etats[l.id]?.indice)) badge('entreprise-sans-indice')
   }, [tout]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <section className="space-y-3" aria-labelledby="calcul-titre" data-no-translate lang="fr">
+    <section className="space-y-3" aria-labelledby="calcul-titre">
       <div className="card p-4">
         <h2 id="calcul-titre" className="font-display text-xl font-medium">Calcul guidé</h2>
         {entreprise.nom
-          ? <p className="mt-1 text-sm" data-entreprise><strong>{entreprise.nom}</strong>, entreprise fictive : {entreprise.activite}. Calcule chaque ligne dans l’ordre. Montants en euros, taux en pourcentage à 0,1 point près.</p>
-          : <p className="mt-1 text-sm" data-entreprise><strong>{entreprise.titre}</strong>{entreprise.consigne ? <> {entreprise.consigne}</> : ' Calcule chaque ligne dans l’ordre.'}</p>}
-        <p className="mt-2 text-sm font-semibold" data-calcul-avancement>{termines} calcul{termines > 1 ? 's' : ''} terminé{termines > 1 ? 's' : ''} sur {lignes.length}</p>
+          ? <p className="mt-1 text-sm" data-entreprise><strong><Txt>{entreprise.nom}</Txt></strong>{`, entreprise fictive : ${entreprise.activite}. Calcule chaque ligne dans l’ordre. Montants en euros, taux en pourcentage à 0,1 point près.`}</p>
+          : <p className="mt-1 text-sm" data-entreprise><strong><Txt>{entreprise.titre}</Txt></strong>{entreprise.consigne ? <> <Txt>{entreprise.consigne}</Txt></> : ' Calcule chaque ligne dans l’ordre.'}</p>}
+        <p className="mt-2 text-sm font-semibold" data-calcul-avancement>{`${termines} calcul${termines > 1 ? 's' : ''} terminé${termines > 1 ? 's' : ''} sur ${lignes.length}`}</p>
       </div>
 
       {entreprise.compte ? (
       <details className="card p-4" open data-compte>
-        <summary className="labo-resume">Compte de résultat de {entreprise.nom}</summary>
+        <summary className="labo-resume">{`Compte de résultat de ${entreprise.nom}`}</summary>
         <div className="mt-3 space-y-4">
           {entreprise.compte.map((s) => (
             <table key={s.id} className="labo-table">
-              <caption>{s.titre}</caption>
+              <caption><Txt>{s.titre}</Txt></caption>
               <tbody>
                 {s.lignes.length ? s.lignes.map((l) => (
-                  <tr key={l.id}><th scope="row">{l.label}</th><td>{fmtEuro(l.montant)}</td></tr>
+                  <tr key={l.id}><th scope="row"><Txt>{l.label}</Txt></th><td>{fmtEuro(l.montant)}</td></tr>
                 )) : <tr><th scope="row">Aucune opération</th><td>0 €</td></tr>}
               </tbody>
             </table>
@@ -102,7 +104,7 @@ function Calcul({ stock }) {
             <caption className="sr-only">Données de l’énoncé</caption>
             <tbody>
               {entreprise.contexte.map((c) => (
-                <tr key={c.libelle}><th scope="row">{c.libelle}</th><td>{typeof c.valeur === 'number' ? (c.unite === '€' ? fmtEuro(c.valeur) : `${fmtNombre(c.valeur, Number.isInteger(c.valeur) ? 0 : 2)}${c.unite ? ` ${c.unite}` : ''}`) : `${c.valeur}${c.unite ? ` ${c.unite}` : ''}`}</td></tr>
+                <tr key={c.libelle}><th scope="row"><Txt>{c.libelle}</Txt></th><td>{typeof c.valeur === 'number' ? (c.unite === '€' ? fmtEuro(c.valeur) : `${fmtNombre(c.valeur, Number.isInteger(c.valeur) ? 0 : 2)}${c.unite ? ` ${c.unite}` : ''}`) : `${c.valeur}${c.unite ? ` ${c.unite}` : ''}`}</td></tr>
               ))}
             </tbody>
           </table>
@@ -116,7 +118,7 @@ function Calcul({ stock }) {
           return (
             <li key={l.id} className="card p-4" data-ligne={l.id}>
               <form onSubmit={(ev) => { ev.preventDefault(); if (!fini) verifier(l) }}>
-                <label htmlFor={`calc-${l.id}`} className="block font-semibold">{k + 1}. {l.libelle}<span className="font-normal labo-doux">{libelleUnite(l.unite)}</span></label>
+                <label htmlFor={`calc-${l.id}`} className="block font-semibold">{k + 1}. <Txt>{l.libelle}</Txt><span className="font-normal labo-doux">{libelleUnite(l.unite)}</span></label>
                 <div className="mt-2 flex gap-2">
                   <input
                     id={`calc-${l.id}`}
@@ -141,7 +143,7 @@ function Calcul({ stock }) {
                   </div>
                 )}
                 {e.indice && !fini && (
-                  <p className="mt-2 text-sm" data-indice-texte><strong>Formule :</strong> {l.formule}{l.chiffres && <span className="block labo-doux">Avec les chiffres : {l.chiffres}</span>}</p>
+                  <p className="mt-2 text-sm" data-indice-texte><strong>Formule :</strong> {l.formule}{l.chiffres && <span className="block labo-doux">{`Avec les chiffres : ${l.chiffres}`}</span>}</p>
                 )}
                 <p id={`calc-msg-${l.id}`} role="status" className={`mt-2 text-sm ${e.ton === 'ok' ? 'labo-ok' : e.ton === 'ko' ? 'labo-ko' : ''}`} data-message>
                   {e.message ? <>{e.ton === 'ok' ? '✓ ' : e.ton === 'ko' ? '✗ ' : ''}{e.message}</> : ''}
@@ -188,14 +190,14 @@ function Analyse({ stock }) {
 
   const bascule = (id) => { if (!valide) setChoix(choix.includes(id) ? choix.filter((c) => c !== id) : choix.length < vraies.length ? [...choix, id] : choix) }
   const trouvees = choix.filter((id) => vraies.some((p) => p.id === id)).length
-  const valider = () => { setValide(true); if (trouvees === vraies.length) gagner(XP_ANALYSE, 'analyse juste') }
-  const sujet = entreprise.nom || 'cette situation'
+  const valider = () => { setValide(true); if (trouvees === vraies.length) gagner(XP_ANALYSE, T('analyse juste')) }
+  const sujet = entreprise.nom || T('cette situation')
 
   return (
-    <div className="card p-4 space-y-3" data-analyse data-no-translate lang="fr">
+    <div className="card p-4 space-y-3" data-analyse>
       <h3 className="font-display text-lg font-medium">Ton commentaire d’analyse</h3>
       <fieldset>
-        <legend className="text-sm font-semibold">{analyse.consigne || `Choisis les ${vraies.length} phrases qui décrivent la situation de ${sujet}`} ({choix.length} sur {vraies.length})</legend>
+        <legend className="text-sm font-semibold">{analyse.consigne || `Choisis les ${vraies.length} phrases qui décrivent la situation de ${sujet}`}{` (${choix.length} sur ${vraies.length})`}</legend>
         <ul className="mt-2 space-y-2">
           {ordre.map((p) => {
             const coche = choix.includes(p.id)
@@ -204,7 +206,7 @@ function Analyse({ stock }) {
               <li key={p.id}>
                 <label className={`labo-case ${valide && coche ? (juste ? 'labo-juste' : 'labo-faux') : ''}`}>
                   <input type="checkbox" checked={coche} disabled={valide || (!coche && choix.length >= vraies.length)} onChange={() => bascule(p.id)} data-phrase={p.id} />
-                  <span>{p.texte}{valide && coche ? <strong>{juste ? ' ✓ Juste' : ' ✗ Ne correspond pas à cette situation'}</strong> : ''}{valide && !coche && juste ? <strong> (c’était une bonne phrase)</strong> : ''}</span>
+                  <span><Txt>{p.texte}</Txt>{valide && coche ? <strong>{juste ? ' ✓ Juste' : ' ✗ Ne correspond pas à cette situation'}</strong> : ''}{valide && !coche && juste ? <strong> (c’était une bonne phrase)</strong> : ''}</span>
                 </label>
               </li>
             )
@@ -214,8 +216,8 @@ function Analyse({ stock }) {
       {!valide && <button type="button" className="btn-primary w-full" data-valider-analyse disabled={choix.length !== vraies.length} onClick={valider}>Valider mon commentaire</button>}
       {valide && (
         <div className="space-y-2" data-analyse-modele>
-          <p className="font-semibold" role="status">{trouvees} sur {vraies.length} phrases justes</p>
-          <h4 className="font-semibold">{analyse.modele.titre}</h4>
+          <p className="font-semibold" role="status">{`${trouvees} sur ${vraies.length} phrases justes`}</p>
+          <h4 className="font-semibold"><Txt>{analyse.modele.titre}</Txt></h4>
           <p className="text-sm">{analyse.modele.texte || `${vraies.map((p) => p.texte).join(' ')} ${analyse.modele.suite}`}</p>
         </div>
       )}

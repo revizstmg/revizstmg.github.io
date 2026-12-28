@@ -2,6 +2,7 @@
 // Un exercice = une question de QCM, une phrase à juger, un classement, un cas, une formule + ou −, ou une réponse à écrire.
 // Les flashcards, l'escalier, le calcul guidé et l'épreuve n'en font pas partie : ils ont leur propre page.
 // Quatre niveaux : 1 Facile (reconnaître), 2 Moyen (appliquer), 3 Difficile (raisonner, éviter les pièges), 4 Bac (comme à l'examen).
+import { T } from '../localisation/phrase.js'
 import { melanger } from './saisie.js'
 
 export const NIVEAUX_EXO = [
@@ -10,7 +11,7 @@ export const NIVEAUX_EXO = [
   { n: 3, id: 'difficile', nom: 'Difficile', quoi: 'Raisonner et éviter les pièges.' },
   { n: 4, id: 'bac', nom: 'Bac', quoi: 'Des questions écrites comme à l’examen.' },
 ]
-export const nomNiveau = (n) => NIVEAUX_EXO.find((x) => x.n === n)?.nom || ''
+export const nomNiveau = (n) => T(NIVEAUX_EXO.find((x) => x.n === n)?.nom || '')
 export const TAILLES_SEANCE = [5, 10, 20]
 
 // Type d'exercice → clé du contenu, niveau quand l'exercice n'en porte pas, consigne affichée à l'élève.

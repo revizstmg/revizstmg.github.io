@@ -4,6 +4,7 @@ import { useId, useMemo, useRef } from 'react'
 import { melanger, creerRng } from '../saisie.js'
 import { arrondi, valeurCourbe } from './courbe.js'
 import { nbCasesSignes, signeLisible } from './corriger.js'
+import { T } from '../../localisation/phrase.js'
 import Courbe from './Courbe.jsx'
 
 const NOMS_CLAVIER = { '[': 'crochet ouvrant', ']': 'crochet fermant', ';': 'point-virgule', '−∞': 'moins l’infini', '+∞': 'plus l’infini', '∪': 'réunion', '−': 'signe moins', ',': 'virgule' }
@@ -27,15 +28,15 @@ export function Champ({ label, valeur, onChange, clavier = [], placeholder, inpu
     requestAnimationFrame(() => { if (el) { el.focus(); el.setSelectionRange(a + t.length, a + t.length) } })
   }
   return (
-    <div className={`ep-champ ${classe}`} data-no-translate lang="fr">
+    <div className={`ep-champ ${classe}`}>
       <label htmlFor={id} className="ep-etiquette">{label}</label>
       <div className="ep-champ-ligne">
         <input ref={ref} id={id} type="text" inputMode={inputMode} autoComplete="off" autoCapitalize="off" spellCheck={false} className="labo-champ" value={v} placeholder={placeholder} disabled={disabled} onChange={(e) => onChange(e.target.value)} data-champ={dataChamp} />
         {unite && <span className="ep-unite">{unite}</span>}
       </div>
       {clavier.length > 0 && !disabled && (
-        <div className="ep-clavier" role="group" aria-label="Touches d’aide à la saisie">
-          {clavier.map((t) => <button key={t} type="button" className="ep-touche" aria-label={NOMS_CLAVIER[t.trim()] || t} onClick={() => inserer(t)}>{t.trim()}</button>)}
+        <div className="ep-clavier" role="group" aria-label={T('Touches d’aide à la saisie')}>
+          {clavier.map((t) => <button key={t} type="button" className="ep-touche" aria-label={T(NOMS_CLAVIER[t.trim()] || t)} onClick={() => inserer(t)}>{t.trim()}</button>)}
         </div>
       )}
     </div>
@@ -45,10 +46,10 @@ export function Champ({ label, valeur, onChange, clavier = [], placeholder, inpu
 const classeRes = (res) => (res ? (res.statut === 'juste' ? 'labo-juste' : res.statut === 'partiel' ? 'ep-partiel' : 'labo-faux') : '')
 
 function SaisieNombre({ q, valeur, onChange, disabled }) {
-  return <Champ label={q.label || 'Réponse :'} valeur={valeur} onChange={onChange} clavier={CLAVIERS.nombre} inputMode="text" placeholder={q.placeholder || 'ex : 12,5'} disabled={disabled} unite={q.unite} />
+  return <Champ label={q.label || T('Réponse :')} valeur={valeur} onChange={onChange} clavier={CLAVIERS.nombre} inputMode="text" placeholder={q.placeholder || T('ex : 12,5')} disabled={disabled} unite={q.unite} />
 }
 function SaisieTexte({ q, valeur, onChange, disabled }) {
-  return <Champ label={q.label || 'Réponse :'} valeur={valeur} onChange={onChange} placeholder={q.placeholder || 'ta réponse'} disabled={disabled} />
+  return <Champ label={q.label || T('Réponse :')} valeur={valeur} onChange={onChange} placeholder={q.placeholder || T('ta réponse')} disabled={disabled} />
 }
 function SaisieIntervalle({ q, valeur, onChange, disabled }) {
   return <Champ label={q.label || 'S ='} valeur={valeur} onChange={onChange} clavier={CLAVIERS.intervalle} placeholder={EXEMPLE_INTERVALLE} disabled={disabled} />
@@ -66,8 +67,8 @@ function SaisieSignes({ q, valeur, onChange, disabled, res }) {
   }
   const cols = `minmax(4.5rem,6rem) repeat(${n}, minmax(2.75rem, 1fr))`
   return (
-    <div className="ep-signes-defil" tabIndex={0} role="group" aria-label="Tableau de signes (défile horizontalement si besoin)" data-no-translate lang="fr">
-      <div className="ep-signes" role="table" aria-label="Tableau de signes" style={{ '--ep-cols': cols }}>
+    <div className="ep-signes-defil" tabIndex={0} role="group" aria-label={T('Tableau de signes (défile horizontalement si besoin)')}>
+      <div className="ep-signes" role="table" aria-label={T('Tableau de signes')} style={{ '--ep-cols': cols }}>
         <div role="row" className="ep-signes-ligne">
           <div role="columnheader" className="ep-signes-nom">x</div>
           {Array.from({ length: n }, (_, c) => <div role="columnheader" key={c} className="ep-signes-x">{c % 2 === 0 ? q.valeurs[c / 2] : <span className="sr-only">intervalle</span>}</div>)}
@@ -79,8 +80,8 @@ function SaisieSignes({ q, valeur, onChange, disabled, res }) {
               const fixe = (l.fixes || []).includes(c) || !l.signes[c]
               const cas = res?.cases?.[r]?.[c]
               const v = fixe ? l.signes[c] : get(r, c)
-              const nature = c % 2 === 0 ? 'valeur' : 'intervalle'
-              const etiquette = `${l.nom}, ${nature} ${c % 2 === 0 ? q.valeurs[c / 2] : `entre ${q.valeurs[(c - 1) / 2]} et ${q.valeurs[(c + 1) / 2]}`} : ${v ? signeLisible(v) : 'vide'}`
+              const nature = T(c % 2 === 0 ? 'valeur' : 'intervalle')
+              const etiquette = `${l.nom}, ${nature} ${c % 2 === 0 ? q.valeurs[c / 2] : T('entre {v0} et {v1}', q.valeurs[(c - 1) / 2], q.valeurs[(c + 1) / 2])} : ${v ? signeLisible(v) : T('vide')}`
               return (
                 <div role="cell" key={c} className="ep-signes-case-cellule">
                   <button
@@ -93,7 +94,7 @@ function SaisieSignes({ q, valeur, onChange, disabled, res }) {
                   >
                     {v === '' ? '' : signeLisible(v)}
                   </button>
-                  {cas && !fixe && !cas.bon && <span className="ep-signes-att" aria-label={`attendu : ${cas.attendu ? signeLisible(cas.attendu) : 'vide'}`}>{cas.attendu ? signeLisible(cas.attendu) : '∅'}</span>}
+                  {cas && !fixe && !cas.bon && <span className="ep-signes-att" aria-label={T('attendu : {v0}', cas.attendu ? signeLisible(cas.attendu) : T('vide'))}>{cas.attendu ? signeLisible(cas.attendu) : '∅'}</span>}
                 </div>
               )
             })}
@@ -115,8 +116,8 @@ function SaisieLecture({ q, valeur, onChange, disabled, res }) {
   }
   const cible = res && q.point ? [q.point.x, q.point.y] : null
   return (
-    <div className="space-y-3" data-no-translate lang="fr">
-      <Courbe courbe={q.courbe} point={p} cible={cible} onX={disabled ? null : poserX} nom={q.courbe.nom || 'Courbe'} />
+    <div className="space-y-3">
+      <Courbe courbe={q.courbe} point={p} cible={cible} onX={disabled ? null : poserX} nom={q.courbe.nom || T('Courbe')} />
       {!disabled && <p className="ep-aide">{q.consigne || 'Touche la courbe pour placer un point et tracer les pointillés de lecture.'}</p>}
       {champs.map((ch, i) => (
         <Champ
@@ -142,7 +143,7 @@ function SaisieTableau({ q, valeur, onChange, disabled, res }) {
     onChange(lignes)
   }
   return (
-    <div className="ep-tableau-defil" tabIndex={0} role="group" aria-label="Tableau à compléter (défile horizontalement si besoin)" data-no-translate lang="fr">
+    <div className="ep-tableau-defil" tabIndex={0} role="group" aria-label={T('Tableau à compléter (défile horizontalement si besoin)')}>
       <table className="ep-tableau">
         <thead>
           <tr>{(q.colonnes || []).map((c, i) => <th key={i} scope="col">{c}</th>)}</tr>
@@ -158,7 +159,7 @@ function SaisieTableau({ q, valeur, onChange, disabled, res }) {
                   <td key={c} className={cas && saisie ? (cas.bon ? 'labo-juste' : 'labo-faux') : ''}>
                     {saisie ? (
                       <>
-                        <input type="text" className="labo-champ ep-cellule" inputMode="text" autoComplete="off" spellCheck={false} aria-label={`${l.entete ?? ''} ${q.colonnes?.[c + (l.entete !== undefined ? 1 : 0)] ?? ''}`.trim() || `Case ${r + 1}.${c + 1}`} value={valeur?.[r]?.[c] ?? ''} disabled={disabled} onChange={(e) => set(r, c, e.target.value)} />
+                        <input type="text" className="labo-champ ep-cellule" inputMode="text" autoComplete="off" spellCheck={false} aria-label={`${l.entete ?? ''} ${q.colonnes?.[c + (l.entete !== undefined ? 1 : 0)] ?? ''}`.trim() || T('Case {v0}.{v1}', r + 1, c + 1)} value={valeur?.[r]?.[c] ?? ''} disabled={disabled} onChange={(e) => set(r, c, e.target.value)} />
                         {cas && !cas.bon && <span className="ep-signes-att">{cas.attendu}</span>}
                       </>
                     ) : <span>{String(cel)}</span>}
@@ -179,12 +180,12 @@ function SaisieEcriture({ q, valeur, onChange, disabled, res }) {
   const lignes = Array.isArray(valeur) && valeur.length ? valeur : Array.from({ length: depart }, () => ({ c: '', d: '', k: '' }))
   const maj = (i, champ, t) => onChange(lignes.map((l, j) => (j === i ? { ...l, [champ]: t } : l)))
   return (
-    <div className="space-y-2" data-no-translate lang="fr">
+    <div className="space-y-2">
       {q.libelle && <p className="text-sm"><strong>{q.libelle}</strong></p>}
-      <ol className="ep-ecriture" aria-label="Lignes de l’écriture">
+      <ol className="ep-ecriture" aria-label={T('Lignes de l’écriture')}>
         {lignes.map((l, i) => (
           <li key={i} className="ep-ecriture-ligne">
-            <label className="ep-etiquette" htmlFor={`ec-${q.id}-${i}-c`}>Compte {i + 1}</label>
+            <label className="ep-etiquette" htmlFor={`ec-${q.id}-${i}-c`}>{`Compte ${i + 1}`}</label>
             <select id={`ec-${q.id}-${i}-c`} className="labo-champ" value={l.c} disabled={disabled} onChange={(e) => maj(i, 'c', e.target.value)}>
               <option value="">Choisir un compte</option>
               {q.comptes.map((c) => <option key={c.num} value={String(c.num)}>{c.num} {c.nom}</option>)}
@@ -204,7 +205,7 @@ function SaisieEcriture({ q, valeur, onChange, disabled, res }) {
         ))}
       </ol>
       {!disabled && lignes.length < 8 && <button type="button" className="btn-ghost labo-petit" onClick={() => onChange([...lignes, { c: '', d: '', k: '' }])}>Ajouter une ligne</button>}
-      {res?.lignesAttendues && <p className="text-sm labo-doux">{res.lignesAttendues.filter((l) => l.etat === 'juste').length} ligne(s) juste(s) sur {res.lignesAttendues.length}.</p>}
+      {res?.lignesAttendues && <p className="text-sm labo-doux">{`${res.lignesAttendues.filter((l) => l.etat === 'juste').length} ligne(s) juste(s) sur ${res.lignesAttendues.length}.`}</p>}
     </div>
   )
 }
@@ -220,8 +221,8 @@ function SaisieOrdre({ q, valeur, onChange, disabled, res, graine }) {
   const ordre = useMemo(() => (Array.isArray(valeur) && valeur.length === q.elements.length ? valeur : ordreDepart(q.elements.length, hash(`${graine}${q.id}`))), [valeur, q, graine])
   const deplacer = (i, d) => { const o = [...ordre]; const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; onChange(o) }
   return (
-    <div data-no-translate lang="fr">
-      <ol className="ep-ordre" aria-label="Éléments à ranger dans l’ordre">
+    <div>
+      <ol className="ep-ordre" aria-label={T('Éléments à ranger dans l’ordre')}>
         {ordre.map((k, i) => (
           <li key={k} className={`ep-ordre-ligne ${res ? (k === i ? 'labo-juste' : 'labo-faux') : ''}`}>
             <span className="ep-ordre-rang" aria-hidden>{i + 1}</span>
@@ -243,7 +244,7 @@ function SaisieOrdre({ q, valeur, onChange, disabled, res, graine }) {
 export function SaisieQcm({ q, valeur, onChange, disabled, res, choix = q.choix, bonne = q.bonne }) {
   const nom = useId()
   return (
-    <fieldset className="ep-choix" data-no-translate lang="fr">
+    <fieldset className="ep-choix">
       <legend className="sr-only">Choisis une réponse</legend>
       {choix.map((c, i) => (
         <label key={i} className={`ep-choix-ligne ${res ? (i === bonne ? 'labo-juste' : valeur === i ? 'labo-faux' : '') : ''}`}>
@@ -257,9 +258,9 @@ export function SaisieQcm({ q, valeur, onChange, disabled, res, choix = q.choix,
 function SaisieVf({ q, valeur, onChange, disabled, res }) {
   const nom = useId()
   return (
-    <fieldset className="ep-choix ep-choix-vf" data-no-translate lang="fr">
+    <fieldset className="ep-choix ep-choix-vf">
       <legend className="sr-only">Vrai ou faux</legend>
-      {[[true, 'Vrai'], [false, 'Faux']].map(([b, t]) => (
+      {[[true, T('Vrai')], [false, T('Faux')]].map(([b, t]) => (
         <label key={t} className={`ep-choix-ligne ${res ? (b === q.vrai ? 'labo-juste' : valeur === b ? 'labo-faux' : '') : ''}`}>
           <input type="radio" name={nom} checked={valeur === b} disabled={disabled} onChange={() => onChange(b)} />
           <span>{t}</span>

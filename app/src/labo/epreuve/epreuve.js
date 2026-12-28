@@ -1,5 +1,6 @@
 // Modèle d'une épreuve : versions (JSON ou générateur), questions du mode choisi, note sur 20, message, XP, copies conservées.
 // Schéma complet et exemples de chaque type : docs/LABO.md, § « Épreuves ».
+import { T } from '../../localisation/phrase.js'
 import { corrigerQuestion, estRepondue, pointsDe, TYPES, TYPES_GUIDE } from './corriger.js'
 import { creerRng } from '../saisie.js'
 import { getGenerateur } from '../generateurs/index.js'
@@ -97,10 +98,10 @@ export const pourcentage = (note) => Math.round((note / NOTE_SUR) * 100)
 export const xpEpreuve = (note) => Math.round(note * 2) + (reussie(note) ? 10 : 0)
 
 export function messageNote(note) {
-  if (note >= 18) return 'Excellent : tu maîtrises ce chapitre.'
-  if (note >= NOTE_MAITRISE) return 'Très bien : chapitre validé. Relis juste les erreurs.'
-  if (note >= 10) return 'Tu as la moyenne. Reprends les questions ratées, puis refais une version.'
-  return 'Ce n’est pas encore ça. Relis le cours, corrige tes erreurs, puis refais une version.'
+  if (note >= 18) return T('Excellent : tu maîtrises ce chapitre.')
+  if (note >= NOTE_MAITRISE) return T('Très bien : chapitre validé. Relis juste les erreurs.')
+  if (note >= 10) return T('Tu as la moyenne. Reprends les questions ratées, puis refais une version.')
+  return T('Ce n’est pas encore ça. Relis le cours, corrige tes erreurs, puis refais une version.')
 }
 
 export const formatNote = (n) => `${String(Number(n).toFixed(1)).replace('.', ',').replace(',0', '')}`
