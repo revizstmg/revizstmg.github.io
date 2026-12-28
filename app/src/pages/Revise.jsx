@@ -3,12 +3,14 @@ import { nextMissionTarget, missionUrl } from '../data/missions.js'
 import { missionMessages } from '../i18n/missions.js'
 import { chaptersForLanguages } from '../data/studyLanguages.js'
 import RevisionPath from '../components/RevisionPath.jsx'
+import ContinuerRevisions from '../components/ContinuerRevisions.jsx'
+import ErreursCartes from '../components/ErreursCartes.jsx'
 import './Revise.css'
 import { revisionMessages } from '../i18n/revision.js'
 import { createPortal } from 'react-dom'
 import { useFenetreClavier } from '../components/clavier.js'
 import { useMemo, useState, useRef } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { reviewQueue } from '../data/study.js'
 import { subjectsForTrack } from '../data/tracks.js'
@@ -31,7 +33,10 @@ function RevisePage() {
   const t = useT()
   const m = revisionMessages[state.lang] || revisionMessages.fr
   const navigate = useNavigate()
-  const [pathMode,setPathMode] = useState(null)
+  // La méthode ouverte est dans l'adresse : le bouton Retour du téléphone revient au choix des méthodes.
+  const [params,setParams] = useSearchParams()
+  const pathMode = ['follow','errors','acquired'].includes(params.get('methode')) ? params.get('methode') : null
+  const setPathMode = (methode) => setParams(methode ? { methode } : {})
   const [audio, setAudio] = useState(null)
   const [shareCode, setShareCode] = useState('')
   const [copyStatus, setCopyStatus] = useState('')
@@ -77,7 +82,10 @@ function RevisePage() {
   const matiereParDefaut = [first?.subjectId, readPosition(state.account?.id)?.subjectId].find((id) => id && subjects.some((s) => s.id === id)) || subjects[0]?.id || ''
   const aDesErreurs = (state.erreurs || []).length > 0
 
-  if (pathMode) return <RevisionPath key={`${state.account?.id || 'trial'}:${state.track.level}:${state.track.specialty || ''}`} mode={pathMode} subjects={subjects} matiereParDefaut={matiereParDefaut} onBack={()=>setPathMode(null)} />
+  const cle = `${state.account?.id || 'trial'}:${state.track.level}:${state.track.specialty || ''}`
+  if (pathMode === 'follow') return <ContinuerRevisions key={cle} subjects={subjects} onBack={()=>setPathMode(null)} />
+  if (pathMode === 'errors') return <ErreursCartes key={cle} subjects={subjects} onBack={()=>setPathMode(null)} />
+  if (pathMode) return <RevisionPath key={cle} subjects={subjects} matiereParDefaut={matiereParDefaut} onBack={()=>setPathMode(null)} />
 
   return (
     <div className="revision-page animate-lux space-y-9">

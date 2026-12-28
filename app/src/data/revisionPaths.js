@@ -1,6 +1,6 @@
 import { makeCalcSet, makeCalcMix } from '../calc.js'
-// Les trois parcours utilisent uniquement la matière choisie et son contenu chargé.
-import { ALL_CHAPTERS, themeChapters, jeuxDuChapitre, shuffle, choicesForGap } from './index.js'
+// Les parcours de « Réviser » : acquis, suite des révisions, erreurs en flashcards.
+import { ALL_CHAPTERS, themeChapters, jeuxDuChapitre, shuffle, choicesForGap, chapitreDuJeu, exercicesParChapitre } from './index.js'
 const prompt = q => String(q?.q || q?.text || q?.statement || q?.prompt || '')
 export const successKey = (type, q) => q?.sourceKey || `${type}|${prompt(q)}`
 export function updateSuccesses(previous = [], {themeId, type, reussies = []}, now = Date.now()) {
@@ -18,41 +18,12 @@ export function scopedThemes(subject, scope='') {
   const {themeId}=scopeParts(scope)
   return (subject?.chapters || []).map(t=>ALL_CHAPTERS[t.id]).filter(t=>t?.cours && (!themeId || t.id===themeId))
 }
-export function resumeInSubject(state,subject,scope='',position=null) {
-  const {index:selectedIndex}=scopeParts(scope)
-  let themes=scopedThemes(subject,scope)
-  const start=themes.findIndex(t=>t.id===(position?.themeId || (state.lastChapter?.subjectId===subject.id ? state.lastChapter.chapterId : '')))
-  if(start>0) themes=[...themes.slice(start),...themes.slice(0,start)]
-  for(const theme of themes) {
-    const chapters=themeChapters(theme).filter(ch=>selectedIndex===null || ch.idx===selectedIndex)
-    const scores=state.chapters?.[theme.id]?.games || {}
-    const first=selectedIndex===null && theme.id===position?.themeId ? Math.min(position.chapterIndex || 0,Math.max(0,chapters.length-1)) : 0
-    const ordered=[...chapters.slice(first),...chapters.slice(0,first)]
-    for(const chapter of ordered) {
-      const games=jeuxDuChapitre(chapter,theme)
-      const next=games.find(g=>(scores[g.id] || 0)<80)
-      if(next) return {themeId:theme.id,chapterIndex:chapter.idx,game:next,title:chapter.title}
-    }
-  }
-  return null
-}
 function inSection(entry,scope) {
   const {index}=scopeParts(scope)
   if(index===null) return true
   if(Number.isInteger(entry.q?.chapterIndex)) return entry.q.chapterIndex===index
   const theme=ALL_CHAPTERS[entry.themeId]
   return themeChapters(theme).some(ch=>ch.idx===index && ch.games.some(g=>g.type===entry.type && (g.questions || []).some(q=>successKey(g.type,q)===successKey(entry.type,entry.q))))
-}
-export function errorSteps(state,subject,themeId='') {
-  const allowed=new Set(scopedThemes(subject,themeId).map(t=>t.id)), groups=new Map()
-  // Les erreurs dues passent d’abord, mais l’élève peut retravailler toutes ses erreurs.
-  const errors=[...(state.erreurs || [])].filter(e=>allowed.has(e.themeId) && inSection(e,themeId)).sort((a,b)=>String(a.due || '').localeCompare(String(b.due || '')))
-  for(const e of errors.slice(0,12)) {
-    const key=`${e.themeId}|${e.type}`
-    if(!groups.has(key)) groups.set(key,{themeId:e.themeId,game:{id:`carnet-${e.type}`,type:e.type,title:'Revoir mes erreurs',questions:[]}})
-    groups.get(key).game.questions.push(e.q)
-  }
-  return [...groups.values()]
 }
 function asQcm(entry, chapter) {
   const {type,q,themeId}=entry
@@ -106,4 +77,66 @@ export function acquiredQuestions(state,subject,themeId='',limit=12) {
     if(queue.length) out.push(queue.shift())
   }
   return shuffle(out)
+}
+
+// ---- « Continuer mes révisions » ----
+const REUSSI = 80
+// Avancement de chaque chapitre d'un thème : exercices réussis sur ceux qui comptent. Se lit sans charger la matière.
+export function avancementTheme(state, themeId) {
+  const total=exercicesParChapitre(themeId), reussis=total.map(()=>0), touche=total.map(()=>false)
+  for(const [id,pct] of Object.entries(state.chapters?.[themeId]?.games || {})) {
+    const i=chapitreDuJeu(themeId,id)
+    if(i===null || i>=total.length) continue
+    touche[i]=true
+    if(Number(pct)>=REUSSI) reussis[i]++
+  }
+  return total.map((n,i)=>{const fait=Math.min(n,reussis[i]);return {total:n,fait,etat:n>0 && fait>=n?'maitrise':touche[i]?'encours':'neuf'}})
+}
+export function avancementMatiere(state, subject) {
+  const chapitres=(subject?.chapters || []).flatMap(t=>avancementTheme(state,t.id)).filter(c=>c.total>0)
+  return {faits:chapitres.filter(c=>c.etat==='maitrise').length,total:chapitres.length}
+}
+// Exercice à lancer dans un chapitre : le premier pas encore réussi (flashcards en dernier, QCM d'abord si le chapitre est neuf).
+// `sauf` : exercices déjà joués dans cette séance, pour ne pas reproposer tout de suite celui qu'on vient de rater.
+// Chapitre entièrement réussi : `refaire` redonne l'exercice le moins bien réussi.
+export function exerciceDuChapitre(state, themeId, idx, {sauf=[],refaire=false}={}) {
+  const theme=ALL_CHAPTERS[themeId], chapitre=theme && themeChapters(theme).find(c=>c.idx===idx)
+  if(!chapitre) return null
+  const scores=state.chapters?.[themeId]?.games || {}
+  const jeux=jeuxDuChapitre(chapitre,theme).filter(g=>!sauf.includes(g.id))
+  const neuf=!jeux.some(g=>scores[g.id]!=null)
+  const restants=jeux.filter(g=>(scores[g.id] || 0)<REUSSI)
+  const ordre=[...(restants.length || !refaire ? restants : jeux)].sort((a,b)=>(a.type==='flashcard')-(b.type==='flashcard') || (neuf ? (a.type!=='qcm')-(b.type!=='qcm') : 0) || (restants.length ? 0 : (scores[a.id] || 0)-(scores[b.id] || 0)))
+  return ordre[0] ? {themeId,chapterIndex:idx,title:chapitre.title,game:ordre[0]} : null
+}
+// Chapitre qui suit dans la matière (le thème suivant prend le relais), ou null au bout.
+export function chapitreSuivant(subject, themeId, idx) {
+  const suite=(subject?.chapters || []).flatMap(t=>exercicesParChapitre(t.id).map((n,i)=>({themeId:t.id,idx:i,n})))
+  const k=suite.findIndex(c=>c.themeId===themeId && c.idx===idx)
+  return k<0 ? null : suite.slice(k+1).find(c=>c.n>0) || null
+}
+
+// ---- « Revoir mes erreurs » en flashcards ----
+export const CARTES_PAR_SERIE = 20
+const estDue = (e,jour) => !e.due || e.due<=jour
+export function erreursDeMatiere(state, subject) {
+  const themes=new Set((subject?.chapters || []).map(t=>t.id))
+  return (state.erreurs || []).filter(e=>themes.has(e.themeId) && carteErreur(e))
+}
+export const nombreDues = (erreurs,jour) => erreurs.filter(e=>estDue(e,jour)).length
+// Une série : les cartes à revoir aujourd'hui d'abord, puis les autres, 20 au plus.
+export function serieErreurs(erreurs, jour) {
+  return [...erreurs].sort((a,b)=>estDue(b,jour)-estDue(a,jour) || String(a.due || '').localeCompare(String(b.due || ''))).slice(0,CARTES_PAR_SERIE).map(e=>({...carteErreur(e),entree:e,due:estDue(e,jour)}))
+}
+const nombreFr = n => n.toLocaleString('fr-FR',{maximumFractionDigits:6})
+// Recto et verso d'une question ratée, selon son type. null si la question enregistrée est incomplète.
+export function carteErreur({type,q}) {
+  if(!q) return null
+  const explication=String(q.explain || '').trim()
+  if(type==='qcm') return q.q && Array.isArray(q.choices) && q.choices[q.answer]!=null ? {question:q.q,choix:q.choices.map(String),fig:q.fig,reponse:String(q.choices[q.answer]),explication} : null
+  if(type==='vraifaux') return q.statement ? {question:q.statement,consigne:'Vrai ou faux ?',reponse:q.answer?'Vrai':'Faux',explication} : null
+  if(type==='trou') return q.text && q.answer ? {question:String(q.text).replace(/_{3,}/g,'…………'),consigne:'Quel mot manque ?',reponse:String(q.answer),explication:explication.replace(/\s*Le mot manquant\s*:\s*[«"][^»"]*[»"]\.?/i,'')} : null
+  if(type==='saisie') return q.prompt && q.answer ? {question:q.prompt,reponse:String(q.answer),explication} : null
+  if(type==='calcul') return q.prompt && Number.isFinite(q.answer) ? {question:String(q.prompt).replace(/(\d)\.(\d)/g,'$1,$2'),fig:q.figure || q.fig,reponse:`${nombreFr(q.answer)}${q.unit?' '+q.unit:''}`,explication} : null
+  return null
 }
