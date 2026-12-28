@@ -22,7 +22,8 @@ for (const [lang, a] of Object.entries(ATTENDUS)) {
     await page.locator('[data-commencer]').click()
     await expect(page.locator('[data-seance-compteur]')).toContainText(a.verifier)
     await expect(page.locator('[data-consigne]')).toHaveText(a.consigne)
-    const contenu = page.locator('#labo-panneau [lang="fr"]').first()
+    // L'exercice est tiré au hasard ; un classement garde un titre masqué avant son contenu.
+    const contenu = page.locator('#labo-panneau [lang="fr"]').filter({ visible: true }).first()
     await expect(contenu).toBeVisible()
     await expect(contenu).toHaveAttribute('dir', 'ltr')
     await page.goto('./#/scroll')
