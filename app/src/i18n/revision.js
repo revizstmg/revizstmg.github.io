@@ -23,3 +23,10 @@ revisionMessages.de = german
 
 Object.assign(revisionMessages.ar,{headline:'راجع كل يوم.',sessionTitle:'جلستك',chooseTitle:'اختر مراجعتك',libraryTitle:'أدواتك',bridge:'استعد للامتحان'})
 Object.assign(revisionMessages.de,{headline:'Täglich wiederholen.',sessionTitle:'Deine Sitzung',chooseTitle:'Wähle deine Übung',libraryTitle:'Deine Werkzeuge',bridge:'Prüfung üben'})
+
+Object.assign(revisionMessages.fr,{guidedHelp:'Reprends d’un toucher là où tu t’es arrêté, ou trouve vite un chapitre.',errorHelp:'Tes questions ratées deviennent des flashcards, matière par matière.'})
+Object.assign(revisionMessages.en,{guidedHelp:'Pick up where you left off in one tap, or quickly find a chapter.',errorHelp:'The questions you got wrong become flashcards, subject by subject.'})
+Object.assign(revisionMessages.es,{guidedHelp:'Retoma con un toque donde lo dejaste o encuentra rápido un capítulo.',errorHelp:'Las preguntas que fallaste se convierten en tarjetas, asignatura por asignatura.'})
+Object.assign(revisionMessages.it,{guidedHelp:'Riprendi con un tocco da dove ti sei fermato, o trova subito un capitolo.',errorHelp:'Le domande sbagliate diventano flashcard, materia per materia.'})
+Object.assign(revisionMessages.de,{guidedHelp:'Mach mit einem Tipp dort weiter, wo du aufgehört hast, oder finde schnell ein Kapitel.',errorHelp:'Deine falsch beantworteten Fragen werden zu Karteikarten, Fach für Fach.'})
+Object.assign(revisionMessages.ar,{guidedHelp:'تابع بلمسة واحدة من حيث توقفت، أو اعثر بسرعة على فصل.',errorHelp:'الأسئلة التي أخطأت فيها تصبح بطاقات مراجعة، مادة بمادة.'})

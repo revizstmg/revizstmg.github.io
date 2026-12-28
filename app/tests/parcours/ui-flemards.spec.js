@@ -59,10 +59,10 @@ test('défi : recharger en plein défi reprend à la même question, puis l’ac
   expect(erreurs).toEqual([])
 })
 
-test('révision : la matière est présélectionnée', async ({ page }) => {
+test('révision des acquis : la matière est présélectionnée', async ({ page }) => {
   const erreurs = await preparer(page, etatEleve({ track: PREMIERE }))
   await page.goto('./#/revision'); await attendreAccueil(page)
-  await page.getByRole('button', { name: 'Commencer la séance', exact: true }).click()
+  await page.getByRole('button', { name: 'Réviser mes acquis', exact: true }).click()
   await expect(page.getByLabel('Matière', { exact: true })).not.toHaveValue('')
   expect(erreurs).toEqual([])
 })

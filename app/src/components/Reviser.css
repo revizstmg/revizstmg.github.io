@@ -1,0 +1,39 @@
+.reviser-reprendre{display:flex;width:100%;align-items:center;gap:16px;padding:20px;border-radius:22px;background:#1c3932;color:#fff;text-align:start;transition:transform .15s}
+.reviser-reprendre:active{transform:scale(.985)}
+.reviser-lecture{display:grid;place-items:center;width:52px;height:52px;flex-shrink:0;border-radius:50%;background:#e9d7aa;color:#172d30;font-size:1.125rem}
+.reviser-etiquette{display:block;margin-bottom:3px;font-size:.8125rem;font-weight:700;color:#e9d7aa}
+.reviser-recherche{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 16px;border:1px solid color-mix(in srgb,var(--c-ink) 45%,var(--c-card));border-radius:14px;background:var(--c-card)}
+.reviser-recherche:focus-within{outline:3px solid var(--c-accent-texte);outline-offset:2px}
+.reviser-recherche input{flex:1;min-width:0;min-height:48px;background:transparent;font-size:1rem;color:var(--c-ink);outline:none}
+.reviser-recherche input::placeholder{color:color-mix(in srgb,var(--c-ink) 70%,var(--c-card));opacity:1}
+.reviser-matieres{display:grid;gap:10px}
+.reviser-matiere{display:flex;width:100%;min-height:68px;align-items:center;gap:14px;padding:12px 16px;text-align:start}
+.reviser-doux{font-size:.8125rem;color:color-mix(in srgb,var(--c-ink) 78%,var(--c-card))}
+.reviser-barre{display:block;height:5px;margin-top:7px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--c-ink) 12%,var(--c-card))}
+.reviser-barre>span{display:block;height:100%;border-radius:9px;background:var(--mc)}
+.reviser-fleche{font-size:1.375rem;opacity:.6}
+[dir=rtl] .reviser-fleche,[dir=rtl] .reviser-lecture{transform:scaleX(-1)}
+.reviser-theme{display:flex;width:100%;min-height:56px;align-items:center;gap:12px;padding:12px 16px;text-align:start}
+.reviser-chevron{font-size:1.375rem;transform:rotate(90deg);transition:transform .2s;opacity:.7}
+.reviser-chevron[data-ouvert=true]{transform:rotate(-90deg)}
+.reviser-chapitre{display:flex;width:100%;min-height:52px;align-items:center;gap:13px;padding:10px 16px;text-align:start}
+.reviser-chapitre:hover,.reviser-matiere:hover{background:color-mix(in srgb,var(--c-ink) 4%,var(--c-card))}
+.reviser-pastille{display:grid;place-items:center;width:22px;height:22px;flex-shrink:0;border:2px solid color-mix(in srgb,var(--c-ink) 45%,var(--c-card));border-radius:50%;font-size:.75rem;font-weight:800;color:#fff}
+.reviser-pastille[data-etat=encours]{border-color:#b07a1c;background:#b07a1c;box-shadow:inset 0 0 0 3px var(--c-card)}
+.reviser-pastille[data-etat=maitrise]{border-color:#1d6b4a;background:#1d6b4a}
+.reviser-lien{display:inline-flex;min-height:44px;align-items:center;font-size:.875rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--c-ink)}
+.reviser-paquets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));gap:20px 16px}
+.reviser-paquets>li{display:flex}
+.reviser-paquet{position:relative;display:flex;width:100%;min-height:150px;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 10px;border:1px solid color-mix(in srgb,var(--c-ink) 25%,var(--c-card));border-top:5px solid var(--mc);border-radius:18px;background:var(--c-card);text-align:center;box-shadow:0 5px 0 -1px var(--c-card),0 5px 0 0 color-mix(in srgb,var(--c-ink) 22%,var(--c-card)),0 10px 0 -2px var(--c-card),0 10px 0 -1px color-mix(in srgb,var(--c-ink) 18%,var(--c-card));transition:transform .15s}
+.reviser-paquet:active{transform:translateY(3px)}
+.reviser-dues{padding:2px 9px;border-radius:99px;background:#1c3932;color:#fff;font-size:.75rem;font-weight:700}
+.dark .reviser-dues{background:#e9d7aa;color:#172d30}
+.carte-erreur{display:flex;flex-direction:column;align-items:center;gap:14px;font-size:1.25rem;white-space:normal}
+.carte-erreur .font-display{font-size:1.375rem;white-space:pre-line}
+.carte-erreur .carte-longue{font-size:1.0625rem}
+.carte-consigne{font-size:.875rem;font-weight:700}
+.carte-choix{display:grid;width:100%;gap:7px;font-size:.9375rem;font-weight:400;line-height:1.4;text-align:start}
+.carte-choix>span{padding:7px 12px;border:1px solid #8b9a8a;border-radius:10px}
+.carte-reponse{font-size:1.375rem;font-weight:700;line-height:1.35}
+.carte-explication{font-size:1rem;font-weight:400;line-height:1.6}
+.reviser-cours{display:grid;place-items:center;width:52px;min-height:44px;flex-shrink:0;border-inline-start:1px solid color-mix(in srgb,var(--c-ink) 12%,var(--c-card))}

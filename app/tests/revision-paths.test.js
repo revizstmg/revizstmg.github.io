@@ -1,6 +1,6 @@
 import {beforeAll, test,expect,vi,afterEach} from 'vitest'
 import {ALL_CHAPTERS,SUBJECTS,chargerTout,themeChapters,jeuxDuChapitre} from '../src/data/index.js'
-import {acquiredQuestions,errorSteps,resumeInSubject,updateSuccesses} from '../src/data/revisionPaths.js'
+import {acquiredQuestions,avancementMatiere,avancementTheme,carteErreur,chapitreSuivant,erreursDeMatiere,exerciceDuChapitre,nombreDues,serieErreurs,updateSuccesses} from '../src/data/revisionPaths.js'
 import {readPosition,savePosition} from '../src/data/readingPosition.js'
 import {mergeProgress,chargeUtile} from '../src/progression.js'
 beforeAll(()=>chargerTout())
@@ -24,20 +24,44 @@ test('aucune réussite inventée à partir d’un ancien score partiel',()=>{
  expect(acquiredQuestions({chapters:{[theme.id]:{games:{[game.id]:80}}}},selected)).toEqual([])
  expect(acquiredQuestions({chapters:{[theme.id]:{games:{[game.id]:100}}}},selected).length).toBeGreaterThan(0)
 })
-test('les erreurs gardent leur type et leur thème, sans exclure les erreurs non encore dues',()=>{
- const errors=[{themeId:'math-c1',type:'trou',q:{text:'Un ____',answer:'mot'},due:'2099-01-01'},{themeId:'math-c2',type:'qcm',q:q('B')},{themeId:'droit-t5',type:'qcm',q:q('Hors matière')}]
- const steps=errorSteps({erreurs:errors},subject(),'math-c1')
- expect(steps).toHaveLength(1);expect(steps[0].game.type).toBe('trou');expect(steps[0].game.questions).toEqual([errors[0].q])
- expect(errorSteps({erreurs:[]},subject())).toEqual([])
+test('les erreurs d’une matière deviennent des cartes, celles du jour d’abord, 20 au plus',()=>{
+ const erreur=(n,themeId,due)=>({themeId,type:'qcm',q:q(`Q${n}`),due})
+ const erreurs=[erreur(1,'math-c1','2099-01-01'),erreur(2,'math-c2','2026-01-01'),erreur(3,'droit-t5','2026-01-01'),{themeId:'math-c1',type:'qcm',q:{}}]
+ const maths=erreursDeMatiere({erreurs},subject())
+ expect(maths).toHaveLength(2) // ni l’autre matière, ni une question incomplète
+ expect(nombreDues(maths,'2026-02-01')).toBe(1)
+ expect(serieErreurs(maths,'2026-02-01').map(c=>[c.question,c.due])).toEqual([['Q2',true],['Q1',false]])
+ expect(serieErreurs(Array.from({length:30},(_,i)=>erreur(i,'math-c1')),'2026-02-01')).toHaveLength(20)
+ expect(erreursDeMatiere({},subject())).toEqual([])
 })
-test('suivre le fil reste dans la matière et saute les exercices déjà réussis',()=>{
- const s=subject(),first=resumeInSubject({chapters:{}},s,'math-c2')
- expect(first.themeId).toBe('math-c2')
- const next=resumeInSubject({chapters:{'math-c2':{games:{[first.game.id]:100}}}},s,'math-c2')
- expect(next.themeId).toBe('math-c2');expect(next.game.id).not.toBe(first.game.id)
- const done={}
- for(const t of s.chapters) done[t.id]={games:Object.fromEntries(themeChapters(ALL_CHAPTERS[t.id]).flatMap(ch=>jeuxDuChapitre(ch,ALL_CHAPTERS[t.id])).map(g=>[g.id,100]))}
- expect(resumeInSubject({chapters:done},s)).toBeNull()
+test('chaque type de question a un recto sans la réponse et un verso avec elle',()=>{
+ expect(carteErreur({type:'vraifaux',q:{statement:'S',answer:false,explain:'E'}})).toMatchObject({question:'S',reponse:'Faux',explication:'E'})
+ expect(carteErreur({type:'trou',q:{text:'Un ____ ici',answer:'mot',explain:'Règle. Le mot manquant : « mot ».'}})).toMatchObject({question:'Un ………… ici',reponse:'mot',explication:'Règle.'})
+ expect(carteErreur({type:'saisie',q:{prompt:'P',answer:'R'}})).toMatchObject({question:'P',reponse:'R'})
+ expect(carteErreur({type:'calcul',q:{prompt:'2.5 × 2 ?',answer:5,unit:'€'}})).toMatchObject({question:'2,5 × 2 ?',reponse:'5 €'})
+ expect(carteErreur({type:'calcul',q:{prompt:'P'}})).toBeNull()
+ expect(carteErreur({type:'inconnu',q:q('A')})).toBeNull()
+})
+test('toucher un chapitre donne son prochain exercice, puis le suivant, puis le chapitre d’après',()=>{
+ const premier=exerciceDuChapitre({chapters:{}},'math-c2',0)
+ expect(premier).toMatchObject({themeId:'math-c2',chapterIndex:0})
+ expect(premier.game.type).not.toBe('flashcard')
+ const suite=exerciceDuChapitre({chapters:{'math-c2':{games:{[premier.game.id]:100}}}},'math-c2',0)
+ expect(suite.game.id).not.toBe(premier.game.id)
+ // Un exercice raté à l’instant n’est pas reproposé tout de suite.
+ expect(exerciceDuChapitre({chapters:{'math-c2':{games:{[premier.game.id]:10}}}},'math-c2',0,{sauf:[premier.game.id]}).game.id).not.toBe(premier.game.id)
+ const theme=ALL_CHAPTERS['math-c2'],jeux=jeuxDuChapitre(themeChapters(theme)[0],theme)
+ const tout={chapters:{'math-c2':{games:Object.fromEntries(jeux.map((g,i)=>[g.id,i?100:85]))}}}
+ expect(exerciceDuChapitre(tout,'math-c2',0)).toBeNull()
+ expect(exerciceDuChapitre(tout,'math-c2',0,{refaire:true}).game.id).toBe(jeux[0].id)
+ expect(avancementTheme(tout,'math-c2')[0].etat).toBe('maitrise')
+ expect(avancementTheme({},'math-c2')[0]).toMatchObject({fait:0,etat:'neuf'})
+ expect(avancementMatiere(tout,subject()).faits).toBe(1)
+ expect(chapitreSuivant(subject(),'math-c2',0)).toMatchObject({themeId:'math-c2',idx:1})
+ const themes=subject().chapters,fin=ALL_CHAPTERS[themes[0].id].cours.length-1
+ expect(chapitreSuivant(subject(),themes[0].id,fin).themeId).toBe(themes[1].id)
+ const dernier=themes.at(-1).id
+ expect(chapitreSuivant(subject(),dernier,ALL_CHAPTERS[dernier].cours.length-1)).toBeNull()
 })
 test('chaque matière garde sa position, sans fuite entre comptes et sans casser l’ancien repère',()=>{
  const cache=new Map();vi.stubGlobal('localStorage',{getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)})
@@ -58,8 +82,6 @@ test('un chapitre précis filtre aussi la section du cours, pas seulement le th�
  const qs=[{...q('Section un','math-c1'),chapterIndex:0},{...q('Section deux','math-c1'),chapterIndex:1}]
  const reussites=updateSuccesses([],{type:'qcm',reussies:qs})
  expect(acquiredQuestions({reussites},subject(),'math-c1::1').map(q=>q.q)).toEqual(['Section deux'])
- expect(errorSteps({erreurs:qs.map(q=>({themeId:q.themeId,type:'qcm',q}))},subject(),'math-c1::0')[0].game.questions).toEqual([qs[0]])
- expect(resumeInSubject({chapters:{}},subject(),'math-c1::1').chapterIndex).toBe(1)
 })
 
 test('les calculs réussis deviennent des QCM avec des choix numériques distincts et leur figure',()=>{
