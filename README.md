@@ -168,6 +168,10 @@ assets/, index.html…   compilation publiée automatiquement, ne pas éditer à
 - `app/dist/` est un résultat de compilation non versionné. Le workflow validé en copie le contenu à la racine via `app/scripts/publier.mjs`, en conservant les ressources nécessaires à la version précédente.
 - Documentation d’architecture complémentaire : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Les nombres de fichiers et anciennes pages cités dans des rapports historiques ne remplacent pas les routes courantes de `App.jsx`.
 
+### Scène 3D de la page d’arrivée
+
+Un visiteur sans compte arrive sur un récit en quatre temps devant une scène 3D (`app/src/vitrine/`), suivi de la connexion. Le texte s’affiche tout de suite. three.js (environ 157 Ko compressés) est dans un fichier à part, chargé ensuite et jamais mis en cache à l’installation. Les appareils modestes, le mouvement réduit et l’économie de données gardent une image fixe. Après un changement de la scène, refaire ces images avec `node scripts/images-scene.mjs` depuis `app/`.
+
 ## Contenu pédagogique
 
 ### Périmètre et inventaire

@@ -5486,5 +5486,17 @@
   "textes": "Texte",
   "maîtrisé": "gemeistert",
   "erreur": "Fehler",
-  "erreurs": "Fehler"
+  "erreurs": "Fehler",
+  "J’ai déjà un compte": "Ich habe schon ein Konto",
+  "Première et Terminale STMG": "Première und Terminale STMG",
+  "L’entraînement": "Das Training",
+  "Les progrès": "Die Fortschritte",
+  "Un cours clair, page après page.": "Klare Lektionen, Seite für Seite.",
+  "Première et Terminale STMG : chaque chapitre va à l’essentiel, avec sa fiche et ses définitions.": "Première und Terminale STMG: Jedes Kapitel kommt auf den Punkt, mit Übersichtsblatt und Definitionen.",
+  "Retiens en te testant.": "Behalte mehr, indem du dich testest.",
+  "Flashcards, QCM et exercices corrigés. Retrouve ensuite ce que tu as raté.": "Karteikarten, Multiple-Choice-Fragen und Übungen mit Lösungen. Danach findest du wieder, was dir schwerfiel.",
+  "Vois ce que tu maîtrises.": "Sieh, was du beherrschst.",
+  "XP, niveaux et badges suivent ton travail. Un coup d’œil suffit pour savoir quoi revoir.": "XP, Level und Abzeichen begleiten deine Arbeit. Ein Blick genügt, um zu wissen, was du wiederholen solltest.",
+  "Mettre l’animation en pause": "Animation anhalten",
+  "Relancer l’animation": "Animation fortsetzen"
 }
