@@ -1,0 +1,1 @@
+function s(n,t=0){const a=n.filter(Boolean),e=new AbortController,r=o=>{e.signal.aborted||e.abort(o)};for(const o of a){if(o.aborted){r(o.reason);break}o.addEventListener("abort",()=>r(o.reason),{once:!0})}return t&&setTimeout(()=>r(new DOMException("Délai dépassé","TimeoutError")),t),e.signal}export{s as u};
