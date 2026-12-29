@@ -101,7 +101,7 @@ function MiniQuiz({ onChange, onCommencer }) {
     <p className="vitrine-texte">Il te reste tout un programme à conquérir.</p>
     <button type="button" className="vitrine-action" onClick={onCommencer}>Continuer sur un vrai chapitre</button>
   </div>
-  return <div className="vitrine-quiz">
+  return <div key={n} className="vitrine-quiz">
     <p className="vitrine-rang"><span style={{ background: q.couleur }}>{tr(q.matiere)}</span> {n + 1} / {QUIZ.length}</p>
     <p ref={titre} tabIndex={-1} className="vitrine-question">{tr(q.question)}</p>
     <div className="vitrine-choix">
