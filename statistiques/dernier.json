@@ -1,47 +1,47 @@
 {
- "date": "2026-12-28",
- "heure": "2026-12-28T13:53:40.024Z",
+ "date": "2026-12-29",
+ "heure": "2026-12-29T13:19:20.532Z",
  "utilisation": {
   "profs": 4,
-  "eleves": 36,
+  "eleves": 37,
   "classes": 3,
-  "comptes": 40,
+  "comptes": 41,
   "niveaux": {
    "premiere-stmg": 8,
-   "terminale-stmg": 28
+   "terminale-stmg": 29
   },
-  "vues_7j": 245,
-  "actifs_1j": 4,
-  "actifs_7j": 9,
+  "vues_7j": 254,
+  "actifs_1j": 3,
+  "actifs_7j": 10,
   "ecrans_7j": {
    "cgu": 1,
    "amis": 1,
    "defi": 1,
-   "guide": 10,
-   "theme": 25,
-   "classe": 2,
-   "entree": 38,
-   "accueil": 33,
-   "matiere": 29,
-   "chapitre": 50,
-   "revision": 48,
-   "introuvable": 7
+   "guide": 5,
+   "theme": 28,
+   "classe": 3,
+   "entree": 54,
+   "accueil": 29,
+   "matiere": 34,
+   "chapitre": 54,
+   "revision": 40,
+   "introuvable": 4
   },
-  "vues_hier": 39,
-  "actifs_30j": 23,
+  "vues_hier": 53,
+  "actifs_30j": 24,
   "defis_amis": 0,
-  "visites_7j": 71,
-  "nouveaux_7j": 6,
+  "visites_7j": 83,
+  "nouveaux_7j": 7,
   "specialites": {
    "sig": 1,
-   "mercatique": 9,
+   "mercatique": 10,
    "gestion-finance": 14,
    "rh-communication": 4
   },
   "joueurs_amis": 2,
   "nouveaux_30j": 21,
   "rappels_push": 0,
-  "visites_hier": 8,
+  "visites_hier": 22,
   "defis_amis_7j": 0,
   "sessions_live": 0,
   "quiz_de_classe": 0,
@@ -64,17 +64,17 @@
  "publication": {
   "ci": {
    "etat": "success",
-   "date": "2026-12-28T11:48:26Z"
+   "date": "2026-12-29T01:36:19Z"
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-12-28T11:49:09Z"
+   "date": "2026-12-29T01:37:07Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-12-28T11:49:09Z"
+   "date": "2026-12-29T01:37:07Z"
   },
-  "modifications7j": 21
+  "modifications7j": 23
  },
  "tests": "success"
 }
