@@ -5,16 +5,11 @@ import { Link } from 'react-router-dom'
 import { usePublicText } from '../i18n.js'
 import { garderPause, lireAppareil, pauseDemandee, sceneAdaptee, sceneForcee, webglRapide } from './capacites.js'
 import { doux, etapeLue } from './partition.js'
+import { QUIZ } from './quiz.js'
 import imageLarge from './scene-large.webp'
 import imageMoyenne from './scene-moyenne.webp'
 import imageEtroite from './scene-etroite.webp'
 import './vitrine.css'
-
-const RECIT = [
-  ['Le cours', 'Un cours clair, page après page.', 'Première et Terminale STMG : chaque chapitre va à l’essentiel, avec sa fiche et ses définitions.'],
-  ['L’entraînement', 'Retiens en te testant.', 'Flashcards, QCM et exercices corrigés. Retrouve ensuite ce que tu as raté.'],
-  ['Les progrès', 'Vois ce que tu maîtrises.', 'XP, niveaux et badges suivent ton travail. Un coup d’œil suffit pour savoir quoi revoir.'],
-]
 
 // Position de lecture dans le récit, d'après la hauteur réelle des sections.
 const etapeDe = (racine) => etapeLue(racine.scrollTop, [...racine.querySelectorAll('.vitrine-etape')].map((e) => ({ haut: e.offsetTop, hauteur: e.offsetHeight })), racine.querySelector('.vitrine-scene').clientHeight || 1)
@@ -23,7 +18,7 @@ function useScene(toile, racine) {
   // attente : décor seul ; anime : scène en marche ; fixe : image, sans 3D.
   const [etat, setEtat] = useState(() => (sceneForcee() || sceneAdaptee(lireAppareil()) ? 'attente' : 'fixe'))
   const [pause, setPause] = useState(pauseDemandee)
-  const scene = useRef(null), pauseRef = useRef(pause)
+  const scene = useRef(null), pauseRef = useRef(pause), quiz = useRef({ question: 0, repondues: [] })
   pauseRef.current = pause
 
   useEffect(() => {
@@ -52,33 +47,77 @@ function useScene(toile, racine) {
         if (quitte) { s.detruire(); return }
         scene.current = s
         if (forcee) window.__SCENE__ = s
-        lire()
+        lire(); s.quiz({ ...quiz.current, fete: false })
         if (pauseRef.current) s.pause(true)
       } catch { if (!quitte) setEtat('fixe') }
     }
+    // Toucher un objet le fait bondir (les boutons et les liens gardent leur rôle).
+    const appuyer = (e) => { if (!e.target.closest('button,a,input,.vitrine-feuille')) scene.current?.toucher((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1) }
     // Après le premier affichage, quand le navigateur est libre.
     const libre = window.requestIdleCallback ? window.requestIdleCallback(demarrer, { timeout: 1500 }) : setTimeout(demarrer, 400)
     // Réseau lent : l'image fixe prend la place, la scène la remplacera sans rejouer son entrée.
     const secours = setTimeout(() => { if (!scene.current && !quitte) { tard = true; setEtat((e) => (e === 'attente' ? 'retard' : e)) } }, 5000)
     defileur.addEventListener('scroll', lire, { passive: true })
     window.addEventListener('pointermove', bouger, { passive: true })
+    defileur.addEventListener('click', appuyer)
     return () => {
       quitte = true; clearTimeout(secours)
       if (window.cancelIdleCallback) window.cancelIdleCallback(libre); else clearTimeout(libre)
-      defileur.removeEventListener('scroll', lire); window.removeEventListener('pointermove', bouger)
+      defileur.removeEventListener('scroll', lire); window.removeEventListener('pointermove', bouger); defileur.removeEventListener('click', appuyer)
       scene.current?.detruire(); scene.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [etat === 'fixe'])
 
   const basculer = () => { const p = !pause; setPause(p); garderPause(p); scene.current?.pause(p) }
-  return { etat, pause, basculer }
+  const suivreQuiz = (q) => { quiz.current = q; scene.current?.quiz(q) }
+  return { etat, pause, basculer, suivreQuiz }
+}
+
+// Trois questions, sans compte et sans rien enregistrer. La scène suit : carte au centre, retournée, confettis.
+function MiniQuiz({ onChange, onCommencer }) {
+  const tr = usePublicText()
+  const [n, setN] = useState(0), [choix, setChoix] = useState(null), [justes, setJustes] = useState(0)
+  const suite = useRef(null), titre = useRef(null)
+  const q = QUIZ[n], juste = choix === q?.bon
+  const repondre = (i) => {
+    if (choix !== null) return
+    setChoix(i); if (i === q.bon) setJustes(justes + 1)
+    onChange({ question: n, repondues: QUIZ.map((_, k) => k).filter((k) => k <= n), fete: i === q.bon })
+  }
+  const suivante = () => {
+    setN(n + 1); setChoix(null)
+    onChange({ question: n + 1, repondues: QUIZ.map((_, k) => k).filter((k) => k <= n), fete: n + 1 === QUIZ.length })
+    requestAnimationFrame(() => {
+      // Sur un petit écran l'élève a descendu jusqu'au bouton : la question suivante revient en haut.
+      const section = titre.current?.closest('.vitrine-etape')
+      if (section?.getBoundingClientRect().top < -8) section.scrollIntoView({ block: 'start' })
+      titre.current?.focus({ preventScroll: true })
+    })
+  }
+  useEffect(() => { if (choix !== null) suite.current?.focus({ preventScroll: true }) }, [choix])
+  if (!q) return <div className="vitrine-quiz">
+    <p ref={titre} tabIndex={-1} className="vitrine-question">{tr(justes === 3 ? 'Trois sur trois. Tu es déjà dedans !' : justes ? 'Bien joué, tu as déjà des bases.' : 'Tu viens d’apprendre trois notions.')}</p>
+    <p className="vitrine-texte">Il te reste tout un programme à conquérir.</p>
+    <button type="button" className="vitrine-action" onClick={onCommencer}>Continuer sur un vrai chapitre</button>
+  </div>
+  return <div className="vitrine-quiz">
+    <p className="vitrine-rang"><span style={{ background: q.couleur }}>{tr(q.matiere)}</span> {n + 1} / {QUIZ.length}</p>
+    <p ref={titre} tabIndex={-1} className="vitrine-question">{tr(q.question)}</p>
+    <div className="vitrine-choix">
+      {q.choix.map((c, i) => <button key={c} type="button" onClick={() => repondre(i)} aria-disabled={choix !== null} className={choix === null ? '' : i === q.bon ? 'est-bon' : i === choix ? 'est-faux' : 'est-passe'}>
+        <span>{tr(c)}</span>{choix !== null && i === q.bon && <span aria-hidden="true">✓</span>}{choix === i && i !== q.bon && <span aria-hidden="true">✕</span>}
+      </button>)}
+    </div>
+    <div aria-live="polite">{choix !== null && <p className="vitrine-retour"><strong>{tr(juste ? 'Exact !' : 'Presque.')}</strong> {tr(q.retour)}</p>}</div>
+    {choix !== null && <button ref={suite} type="button" className="vitrine-action" onClick={suivante}>{tr(n + 1 < QUIZ.length ? 'Question suivante' : 'Voir mon résultat')}</button>}
+  </div>
 }
 
 export default function Vitrine({ onCommencer, onConnexion, children }) {
   const tr = usePublicText()
   const base = useRef(null), toile = useRef(null)
-  const { etat, pause, basculer } = useScene(toile, () => base.current.closest('.welcome-root'))
+  const { etat, pause, basculer, suivreQuiz } = useScene(toile, () => base.current.closest('.welcome-root'))
 
   // Chaque texte arrive, reste, puis s'efface avant de croiser les objets : --v va de 0 à 1 selon le défilement.
   const anime = etat !== 'fixe'
@@ -107,21 +146,34 @@ export default function Vitrine({ onCommencer, onConnexion, children }) {
         <section className="vitrine-etape vitrine-ouverture">
           <div>
             <p className="vitrine-rubrique">Première et Terminale STMG</p>
-            <h2>Comprends tes erreurs.<br />Prépare ton prochain contrôle.</h2>
-            <p className="vitrine-texte">Pars de ton dernier devoir pour savoir quoi revoir et comment t’entraîner.</p>
+            <h2>Va chercher ton bac STMG.</h2>
+            <p className="vitrine-texte">Comprends tes erreurs. Prépare ton prochain contrôle.</p>
             <button type="button" className="vitrine-action" onClick={onCommencer}>Commencer à réviser</button>
             <p className="vitrine-liens"><a href="/cours/">Lire les cours sans inscription</a><Link to="/exemple-bilan">Voir un exemple de bilan</Link><Link to="/offres">Comparer les offres</Link></p>
           </div>
         </section>
-        {RECIT.map(([rubrique, titre, texte], i) => (
-          <section key={rubrique} className={`vitrine-etape ${i % 2 ? '' : 'a-droite'}`}>
-            <div>
-              <p className="vitrine-rubrique">{tr(rubrique)}</p>
-              <h2>{tr(titre)}</h2>
-              <p className="vitrine-texte">{tr(texte)}</p>
-            </div>
-          </section>
-        ))}
+        <section className="vitrine-etape a-droite">
+          <div>
+            <p className="vitrine-rubrique">Le cours</p>
+            <h2>Comprends enfin tes cours.</h2>
+            <p className="vitrine-texte">Chaque chapitre va à l’essentiel, avec sa fiche et ses définitions. Tu lis, tu retiens, tu passes à la suite.</p>
+          </div>
+        </section>
+        <section className="vitrine-etape vitrine-jeu">
+          <div>
+            <p className="vitrine-rubrique">Trois questions, tout de suite</p>
+            <h2>À toi de jouer.</h2>
+            <MiniQuiz onChange={suivreQuiz} onCommencer={onCommencer} />
+          </div>
+        </section>
+        <section className="vitrine-etape a-droite">
+          <div>
+            <p className="vitrine-rubrique">Les progrès</p>
+            <h2>Regarde-toi progresser.</h2>
+            <p className="vitrine-texte">Gagne des XP, garde ta série, monte de niveau et débloque des badges.</p>
+            <button type="button" className="vitrine-action" onClick={onCommencer}>Je me lance</button>
+          </div>
+        </section>
         <div className="vitrine-feuille" id="connexion">{children}</div>
       </div>
       {etat === 'anime' && <button type="button" className="vitrine-pause" onClick={basculer} aria-pressed={pause} aria-label={pause ? tr('Relancer l’animation') : tr('Mettre l’animation en pause')}>

@@ -170,7 +170,7 @@ assets/, index.html…   compilation publiée automatiquement, ne pas éditer à
 
 ### Scène 3D de la page d’arrivée
 
-Un visiteur sans compte arrive sur un récit en quatre temps devant une scène 3D (`app/src/vitrine/`), suivi de la connexion. Le texte s’affiche tout de suite. three.js (environ 157 Ko compressés) est dans un fichier à part, chargé ensuite et jamais mis en cache à l’installation. Les appareils modestes, le mouvement réduit et l’économie de données gardent une image fixe. Après un changement de la scène, refaire ces images avec `node scripts/images-scene.mjs` depuis `app/`.
+Un visiteur sans compte arrive sur un récit en quatre temps devant une scène 3D (`app/src/vitrine/`), suivi de la connexion. La troisième étape est un mini-quiz de trois questions (`quiz.js`), jouable sans compte et sans rien enregistrer ; la scène y répond (carte retournée, confettis). Le texte s’affiche tout de suite. three.js (environ 157 Ko compressés) est dans un fichier à part, chargé ensuite et jamais mis en cache à l’installation. Les appareils modestes, le mouvement réduit et l’économie de données gardent une image fixe. Après un changement de la scène, refaire ces images avec `node scripts/images-scene.mjs` depuis `app/`.
 
 ## Contenu pédagogique
 

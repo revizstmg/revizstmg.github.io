@@ -5,6 +5,8 @@ export const ETAPES = 4
 
 export const borner = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 export const doux = (x) => { const t = borner(x); return t * t * (3 - 2 * t) }
+// Arrivée avec un léger rebond : l'objet dépasse un peu sa place avant de s'y poser.
+export const rebond = (x) => { const t = borner(x) - 1; return 1 + 2.4 * t * t * t + 1.4 * t * t }
 // Arrivée « cinéma » : rapide puis très amortie.
 export const arrivee = (x) => 1 - Math.pow(1 - borner(x), 4)
 
@@ -27,6 +29,14 @@ export const CADRES = {
 }
 // En « étroit », la hauteur dépend de l'écran : le moteur la calcule.
 
+// À l'étape 2, les cartes du quiz tournent sur trois places : à gauche, au centre (la question en cours), à droite.
+export const PLACES = [
+  { p: [-1.55, 0.3, -0.2], r: [-0.04, 0.34, 0.16], s: 0.86 },
+  { p: [0.02, 0.52, 1.25], r: [-0.03, 0, 0], s: 1.24 },
+  { p: [1.6, 0.3, -0.2], r: [-0.04, -0.34, -0.16], s: 0.86 },
+]
+export const placeCarte = (carte, question) => ((carte - question + 1) % 3 + 3) % 3
+
 // Pour chaque objet : une pose par étape. p position, r rotation, s échelle.
 // ordre : rang d'entrée en scène (secondes). mobile:false = absent de la version allégée.
 export const OBJETS = {
@@ -36,23 +46,29 @@ export const OBJETS = {
     { p: [0.1, -1.55, -1.6], r: [-1.08, 0.12, -0.04], s: 0.98 },
     { p: [0, -1.6, -1.2], r: [-1.12, -0.1, 0.02], s: 0.9 },
   ] },
-  carte0: { ordre: 0.75, poses: [
-    { p: [-1.45, 1.3, 0.5], r: [-0.05, 0.42, 0.14], s: 0.86 },
+  carte0: { ordre: 0.6, poses: [
+    { p: [-1.32, 1.2, 0.35], r: [-0.05, 0.38, 0.16], s: 0.9 },
     { p: [-2.25, 1.75, -1.6], r: [0, 0.6, 0.2], s: 0.7 },
-    { p: [-1.62, 0.28, 0.5], r: [-0.06, 0.26, 0.2], s: 1.06 },
+    { p: [0, 0.6, 0.6], r: [0, 0, 0], s: 1 },
     { p: [-2.6, 1.7, -2.2], r: [0, 0.6, 0.2], s: 0.62 },
   ] },
-  carte1: { ordre: 0.9, poses: [
-    { p: [0.1, 1.72, -0.35], r: [0.04, -0.12, -0.05], s: 0.86 },
-    { p: [0.2, 2.35, -2.2], r: [0.1, -0.1, -0.06], s: 0.7 },
-    { p: [0.02, 0.55, 1.15], r: [-0.04, 0, 0], s: 1.22 },
+  carte1: { ordre: 0.72, poses: [
+    { p: [0.12, 1.02, -0.75], r: [0.02, -0.06, 0.02], s: 0.92 },
+    { p: [0.2, 2.2, -2.6], r: [0.1, -0.1, -0.06], s: 0.6 },
+    { p: [0, 0.6, 0.6], r: [0, 0, 0], s: 1 },
     { p: [0.2, 2.9, -4], r: [0, 0, -0.05], s: 0.001 },
   ] },
-  carte2: { ordre: 1.05, poses: [
-    { p: [1.6, 1.18, 0.35], r: [-0.05, -0.45, -0.16], s: 0.86 },
+  carte2: { ordre: 0.84, poses: [
+    { p: [1.55, 1.1, 0.3], r: [-0.05, -0.42, -0.17], s: 0.9 },
     { p: [2.35, 1.6, -1.5], r: [0, -0.6, -0.2], s: 0.7 },
-    { p: [1.66, 0.28, 0.5], r: [-0.06, -0.26, -0.2], s: 1.06 },
+    { p: [0, 0.6, 0.6], r: [0, 0, 0], s: 1 },
     { p: [2.6, 1.8, -2.4], r: [0, -0.6, -0.2], s: 0.62 },
+  ] },
+  toque: { ordre: 1.15, poses: [
+    { p: [0.16, 2.12, 0.1], r: [0.42, 0.5, -0.1], s: 0.86 },
+    { p: [0.2, 2.1, -1.2], r: [0.4, 0.7, 0.08], s: 0.74 },
+    { p: [0.05, 2.3, -0.8], r: [0.4, 0.4, 0], s: 0.66 },
+    { p: [0, 2.12, 0.5], r: [0.34, 0.78, -0.1], s: 0.86 },
   ] },
   balance: { ordre: 1.2, poses: [
     { p: [-2.25, -0.45, 0.35], r: [0.08, 0.35, 0.03], s: 0.86 },
@@ -78,7 +94,7 @@ export const OBJETS = {
     { p: [-2.6, 1.7, -1.4], r: [0.1, 0, 0.12], s: 0.74 },
     { p: [-2.55, 0.15, -0.8], r: [0.1, 0, 0.12], s: 0.68 },
   ] },
-  reseau: { ordre: 1.68, mobile: false, poses: [
+  flamme: { ordre: 1.68, mobile: false, poses: [
     { p: [2.45, 0.42, -0.9], r: [0.2, -0.2, 0], s: 0.82 },
     { p: [2.55, -0.1, -2.2], r: [0.2, -0.2, 0], s: 0.74 },
     { p: [2.45, 1.8, -1.4], r: [0.2, -0.2, 0], s: 0.74 },
