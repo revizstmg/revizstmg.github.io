@@ -30,7 +30,8 @@
 .vitrine-texte { max-width:27rem; font-size:1.0625rem; line-height:1.65; color:#dbe5dd; }
 .vitrine-action { margin-top:28px; min-height:54px; padding:0 28px; background:#ead39b; color:#172d30; font-size:1rem; font-weight:700; box-shadow:0 14px 34px #0a181a66; transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .25s; }
 .vitrine-action:hover { background:#f3e0b3; transform:translateY(-2px); box-shadow:0 20px 44px #0a181a80; }
-.vitrine-quiz { margin-top:4px; }
+/* La place de la réponse est réservée : rien ne bouge quand l'élève répond. */
+.vitrine-quiz { margin-top:4px; min-height:25rem; }
 .vitrine-rang { display:flex; align-items:center; gap:10px; font-size:.875rem; font-weight:650; color:#dbe5dd; }
 .vitrine-rang span { padding:4px 10px; border-radius:6px; color:#fff; font-size:.8125rem; }
 .vitrine-question { margin:12px 0 14px; font-size:1.2rem; font-weight:650; line-height:1.4; color:#fff; outline:none; }
@@ -46,9 +47,12 @@
 .vitrine-retour strong { color:#ead39b; }
 .vitrine-jeu .vitrine-action { margin-top:16px; min-height:48px; }
 @media(prefers-reduced-motion:no-preference) {
+ .vitrine-quiz { animation:vitrine-entre .4s ease-out; }
+ .vitrine-retour,.vitrine-choix ~ .vitrine-action { animation:vitrine-entre .45s .12s ease-out backwards; }
  .vitrine-choix .est-bon { animation:vitrine-bon .45s cubic-bezier(.2,1.5,.4,1); }
  .vitrine-choix .est-faux { animation:vitrine-faux .35s ease-in-out; }
 }
+@keyframes vitrine-entre { from { opacity:0; transform:translateY(10px); } }
 @keyframes vitrine-bon { from { transform:scale(.96); } 50% { transform:scale(1.025); } to { transform:none; } }
 @keyframes vitrine-faux { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
 .vitrine-liens { display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:20px; font-size:.875rem; }
@@ -83,7 +87,8 @@
  .vitrine-liens { margin-top:8px; gap:0 18px; padding-inline-end:52px; font-size:.8125rem; }
  .vitrine-liens a { min-height:32px; }
  .vitrine-barre { padding:14px 20px; }
- .vitrine-etape.vitrine-jeu { padding-bottom:26px; }
+ .vitrine-etape.vitrine-jeu { align-items:flex-start; padding-bottom:26px; }
+ .vitrine-quiz { min-height:0; }
  .vitrine-pause { bottom:auto; top:calc(var(--vh) * .46 - 20px); }
  .vitrine-question { margin:8px 0 10px; font-size:1.08rem; }
  .vitrine-choix { gap:7px; }
@@ -115,6 +120,8 @@
 @media(max-aspect-ratio:19/20) and (max-height:600px) { .vitrine-ouverture .vitrine-rubrique { display:none; } }
 /* Téléphone couché. */
 @media(min-aspect-ratio:19/20) and (max-height:560px) {
+ .vitrine-etape.vitrine-jeu { align-items:flex-start; }
+ .vitrine-quiz { min-height:0; }
  .vitrine-jeu .vitrine-rubrique { display:none; }
  .vitrine-question { margin:6px 0 8px; font-size:1rem; }
  .vitrine-choix { gap:6px; }

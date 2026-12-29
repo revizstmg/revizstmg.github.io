@@ -23,8 +23,13 @@ test('elle se dessine, suit le défilement, se met en pause et se libère', asyn
     const b = await c.boundingBox()
     expect(b.y >= pause.y + pause.height || b.y + b.height <= pause.y || b.x + b.width <= pause.x).toBe(true)
   }
+  // Répondre ne déplace pas la question.
+  const haut = () => page.locator('.vitrine-question').evaluate((e) => Math.round(e.offsetTop + e.offsetParent.offsetTop))
+  await page.waitForTimeout(600)
+  const avant = await haut()
   await page.getByRole('button', { name: 'nul' }).click()
   await expect(page.getByText('Exact !')).toBeVisible()
+  expect(Math.abs(await haut() - avant)).toBeLessThanOrEqual(1)
   await page.getByRole('button', { name: 'Mettre l’animation en pause' }).click()
   await expect(page.getByRole('button', { name: 'Relancer l’animation' })).toHaveAttribute('aria-pressed', 'true')
   await defiler(page, 2)
