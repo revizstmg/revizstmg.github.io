@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { CADRES, ETAPES, OBJETS, arrivee, doux, etapeLue, poseA } from '../src/vitrine/partition.js'
+import { CADRES, ETAPES, OBJETS, arrivee, doux, etapeLue, placeCarte, poseA, rebond } from '../src/vitrine/partition.js'
+import { QUIZ } from '../src/vitrine/quiz.js'
 import { sceneAdaptee } from '../src/vitrine/capacites.js'
 
 const lire = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')
@@ -19,6 +20,21 @@ describe('scène 3D de l’accueil', () => {
   })
   it('adoucit sans jamais dépasser', () => {
     for (const f of [doux, arrivee]) { expect(f(-1)).toBe(0); expect(f(2)).toBe(1); expect(f(0.5)).toBeGreaterThan(0); expect(f(0.5)).toBeLessThan(1) }
+  })
+  it('rebondit un peu puis se pose exactement', () => {
+    expect(rebond(0)).toBeCloseTo(0, 9); expect(rebond(1)).toBe(1); expect(rebond(3)).toBe(1)
+    const haut = Math.max(...Array.from({ length: 101 }, (_, i) => rebond(i / 100)))
+    expect(haut).toBeGreaterThan(1.02); expect(haut).toBeLessThan(1.2)
+  })
+  it('propose trois questions justes, traduites, chacune avec sa carte au centre à son tour', () => {
+    QUIZ.forEach((q, i) => {
+      expect(q.choix[q.bon]).toBeTruthy(); expect(new Set(q.choix).size).toBe(3)
+      expect([0, 1, 2].map((c) => placeCarte(c, i)).sort()).toEqual([0, 1, 2]); expect(placeCarte(i, i)).toBe(1)
+    })
+    for (const l of ['en', 'es', 'it', 'de', 'ar']) {
+      const livre = JSON.parse(lire(`src/localisation/public.${l}.json`))
+      for (const q of QUIZ) for (const t of [q.question, q.retour, ...q.choix]) expect(livre[t], `${l} : ${t}`).toBeTruthy()
+    }
   })
   it('attend la fin d’une section plus haute que l’écran avant de changer d’étape', () => {
     const s = [{ haut: 0, hauteur: 700 }, { haut: 700, hauteur: 600 }]

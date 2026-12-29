@@ -121,32 +121,23 @@ export function textureTranche() {
   return t
 }
 
-// ---- Les cartes de révision (420 × 580) ----
-export const CARTES = [
-  { matiere: 'Maths', question: 'Taux d’évolution\u00a0?', reponse: ['Valeur finale − valeur initiale', 'Valeur initiale'] },
-  { matiere: 'Droit', question: 'Qu’est-ce qu’un contrat\u00a0?', reponse: ['Un accord de volontés'] },
-  { matiere: 'Économie', question: 'Comment mesurer la croissance\u00a0?', reponse: ['Par la variation du PIB en volume'] },
-]
-export function texturesCarte(carte, echelle, anisotropie) {
-  const recto = toile(420, 580, echelle, (x, l, h) => {
-    x.fillStyle = '#fffdf8'; x.fillRect(0, 0, l, h)
-    x.strokeStyle = '#dcc78e'; x.lineWidth = 2; x.beginPath(); x.roundRect(22, 22, l - 44, h - 44, 22); x.stroke()
-    x.fillStyle = '#84671b'; x.font = `700 20px ${TEXTE}`; x.letterSpacing = '3px'; x.fillText(carte.matiere.toUpperCase(), 52, 82); x.letterSpacing = '0px'
-    x.fillStyle = TEINTES.vert; x.font = `600 58px ${TITRE}`; paragraphe(x, carte.question, 52, 200, l - 104, 60)
-    x.fillStyle = TEINTES.or; x.fillRect(52, h - 104, 70, 4)
-    x.fillStyle = TEINTES.doux; x.font = `500 19px ${TEXTE}`; x.fillText('Retourne la carte', 52, h - 62)
-  })
-  const verso = toile(420, 580, echelle, (x, l, h) => {
-    x.fillStyle = '#1f4038'; x.fillRect(0, 0, l, h)
-    x.strokeStyle = '#8c7a49'; x.lineWidth = 2; x.beginPath(); x.roundRect(22, 22, l - 44, h - 44, 22); x.stroke()
-    x.textAlign = 'center'; x.fillStyle = TEINTES.orClair; x.font = `600 42px ${TITRE}`
-    if (carte.reponse.length === 2) {
-      const fin = paragraphe(x, carte.reponse[0], l / 2, h / 2 - 78, l - 110, 46)
-      x.fillRect(l / 2 - 110, fin - 26, 220, 3); paragraphe(x, carte.reponse[1], l / 2, fin + 26, l - 110, 46)
-    } else paragraphe(x, carte.reponse[0], l / 2, h / 2 - 34, l - 110, 50)
-  })
-  return [texture(recto, anisotropie), texture(verso, anisotropie)]
+// ---- Les cartes du mini-quiz (420 × 580), dans la couleur de leur matière sur le site ----
+function carteTexture(carte, face, echelle, anisotropie) {
+  return texture(toile(420, 580, echelle, (x, l, h) => {
+    const recto = face === 'recto'
+    x.fillStyle = recto ? carte.couleur : '#fffaf0'; x.fillRect(0, 0, l, h)
+    if (recto) { // deux grands cercles, plus clairs, pour donner du relief à l'aplat
+      x.fillStyle = 'rgba(255,255,255,.10)'; x.beginPath(); x.arc(l * 0.95, h * 0.05, 210, 0, 7); x.fill(); x.beginPath(); x.arc(l * 0.95, h * 0.05, 120, 0, 7); x.fill()
+    }
+    x.fillStyle = recto ? '#ffffff' : carte.couleur; x.font = `700 24px ${TEXTE}`; x.fillText(carte.matiere, 46, 84)
+    x.font = `700 ${recto ? 60 : 56}px ${TITRE}`; x.fillStyle = recto ? '#ffffff' : TEINTES.vert
+    const fin = paragraphe(x, recto ? carte.recto : carte.verso, 46, recto ? 220 : 210, l - 86, 62)
+    if (!recto) { x.fillStyle = carte.couleur; x.fillRect(46, fin - 34, 84, 6) }
+    x.font = `600 22px ${TEXTE}`; x.fillStyle = recto ? 'rgba(255,255,255,.88)' : TEINTES.doux
+    x.fillText(recto ? 'À toi de jouer' : 'Retenu !', 46, h - 56)
+  }), anisotropie)
 }
+export const texturesCarte = (carte, echelle, anisotropie) => ['recto', 'verso'].map((f) => carteTexture(carte, f, echelle, anisotropie))
 
 /** Halo rond et doux : particules et ombres simplifiées du téléphone. */
 export function textureHalo(couleur) {
@@ -161,9 +152,9 @@ export function textureHalo(couleur) {
 export function textureFond(etroit) {
   const l = etroit ? 400 : 1024, h = etroit ? 800 : 600
   const c = toile(l, h, 1, (x) => {
-    x.fillStyle = '#152a2c'; x.fillRect(0, 0, l, h)
+    x.fillStyle = '#12312f'; x.fillRect(0, 0, l, h)
     const g = etroit ? x.createRadialGradient(l / 2, h * 0.27, 0, l / 2, h * 0.27, h * 0.44) : x.createRadialGradient(l / 2, h * 0.46, 0, l / 2, h * 0.46, l * 0.6)
-    g.addColorStop(0, '#3a685c'); g.addColorStop(0.4, '#27494a'); g.addColorStop(1, '#152a2c')
+    g.addColorStop(0, '#418a74'); g.addColorStop(0.4, '#215a4e'); g.addColorStop(1, '#12312f')
     // Halo aplati sur grand écran : le bas de l'image rejoint la couleur de la page.
     x.save(); if (!etroit) { x.translate(0, h * 0.13); x.scale(1, 0.72) }
     x.fillStyle = g; x.fillRect(0, -h, l, h * 3); x.restore()

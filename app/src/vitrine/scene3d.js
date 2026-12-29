@@ -2,8 +2,8 @@
 // Chargé seulement si l'appareil suit (capacites.js) et après l'affichage de la page.
 import { ACESFilmicToneMapping, AmbientLight, BackSide, Color, DirectionalLight, Group, Mesh, MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, ShadowMaterial, BoxGeometry, SphereGeometry, Raycaster, Vector2, Vector3, WebGLRenderer } from 'three'
 import { creerLivre } from './livre.js'
-import { creerCarte, creerMatieres, creerParticules, creerProgres, creerSymbole } from './objets.js'
-import { CADRES, OBJETS, arrivee, borner, doux, poseA } from './partition.js'
+import { creerCarte, creerConfettis, creerMatieres, creerParticules, creerProgres, creerSymbole } from './objets.js'
+import { CADRES, OBJETS, PLACES, arrivee, borner, doux, placeCarte, poseA, rebond } from './partition.js'
 import { policesPretes, textureFond, textureHalo } from './textures.js'
 
 const souffler = () => new Promise((ok) => setTimeout(ok))
@@ -31,8 +31,8 @@ export async function lancerScene(toile, { leger, forcee = false, sansEntree = f
   renderer.shadowMap.enabled = ombres; renderer.shadowMap.type = PCFShadowMap
 
   const scene = new Scene(), camera = new PerspectiveCamera(30, 1, 1, 60)
-  scene.environment = studio(renderer); scene.environmentIntensity = 0.8
-  scene.add(new AmbientLight('#dfe9e2', 0.35))
+  scene.environment = studio(renderer); scene.environmentIntensity = 0.88
+  scene.add(new AmbientLight('#eaf5ee', 0.5))
   const soleil = new DirectionalLight('#fff0d2', 2.5); soleil.position.set(-3.5, 6.5, 7)
   if (ombres) { soleil.castShadow = true; soleil.shadow.mapSize.set(1536, 1536); soleil.shadow.radius = 10; soleil.shadow.bias = -0.0006; soleil.shadow.normalBias = 0.03; Object.assign(soleil.shadow.camera, { left: -6, right: 6, top: 5, bottom: -5, near: 1, far: 22 }) }
   const contre = new DirectionalLight('#9fd0bd', 1.1); contre.position.set(6, 2, -5)
@@ -48,12 +48,13 @@ export async function lancerScene(toile, { leger, forcee = false, sansEntree = f
     if (leger && o.mobile === false) continue
     const f = id === 'livre' ? creerLivre(options) : id.startsWith('carte') ? creerCarte(+id.slice(5), options) : id === 'progres' ? creerProgres(matieres, leger) : creerSymbole(id, matieres)
     const socle = new Group(); socle.add(f.objet); cadre.add(socle)
-    acteurs.push({ id, ...o, ...f, socle, rang: acteurs.length, survol: 0 })
+    acteurs.push({ id, ...o, ...f, socle, rang: acteurs.length, survol: 0, elan: 0, f, place: PLACES[placeCarte(+id.slice(5) || 0, 0)] })
     await souffler()
   }
   // Sol : ombre portée réelle sur ordinateur, simple halo sombre sur téléphone.
   const sol = ombres ? new Mesh(new PlaneGeometry(26, 14), new ShadowMaterial({ color: '#04100f', opacity: 0.32 })) : new Mesh(new PlaneGeometry(6.4, 2.6), new MeshBasicMaterial({ map: textureHalo('rgba(3,12,11,.62)'), transparent: true, depthWrite: false }))
   sol.rotation.x = -Math.PI / 2 + 0.12; sol.position.set(0, -2.72, 0); sol.receiveShadow = ombres; cadre.add(sol)
+  const confettis = creerConfettis(leger ? 48 : 90); cadre.add(confettis.objet)
   const poussiere = creerParticules(leger ? 34 : 90); scene.add(poussiere)
 
   let etroit = false, dpr = Math.min(window.devicePixelRatio || 1, leger ? 1.6 : 1.75)
@@ -84,7 +85,7 @@ export async function lancerScene(toile, { leger, forcee = false, sansEntree = f
     for (const a of acteurs) {
       if (a.id === 'livre' || a.id === 'progres' || !a.socle.visible) continue
       a.socle.getWorldPosition(ici)
-      if (rayon.ray.distanceSqToPoint(ici) < (0.62 * a.socle.scale.x) ** 2) { const d = ici.distanceToSquared(camera.position); if (d < pres) { pres = d; choix = a } }
+      if (rayon.ray.distanceSqToPoint(ici) < (0.66 * a.socle.scale.x) ** 2) { const d = ici.distanceToSquared(camera.position); if (d < pres) { pres = d; choix = a } }
     }
     return choix
   }
@@ -106,16 +107,24 @@ export async function lancerScene(toile, { leger, forcee = false, sansEntree = f
     for (const a of acteurs) {
       a.survol += ((vu === a ? 1 : 0) - a.survol) * souris
       poseA(a.poses, e, pose)
-      const k = arrivee((t - a.ordre) / 1.7), o = a.socle, ph = a.rang * 1.7
+      if (a.id.startsWith('carte')) {
+        // La carte glisse vers sa place du quiz à mesure qu'on approche de l'étape 2.
+        const w = doux(1 - Math.abs(e - 2)), g = (a.glisse ||= { p: [...a.place.p], r: [...a.place.r], s: a.place.s }), v = dt ? 1 - Math.exp(-dt * 5) : 1
+        for (let n = 0; n < 3; n++) { g.p[n] += (a.place.p[n] - g.p[n]) * v; g.r[n] += (a.place.r[n] - g.r[n]) * v; pose.p[n] += (g.p[n] - pose.p[n]) * w; pose.r[n] += (g.r[n] - pose.r[n]) * w }
+        g.s += (a.place.s - g.s) * v; pose.s += (g.s - pose.s) * w
+      }
+      a.elan = Math.max(0, a.elan - dt / 0.95)
+      const saut = Math.sin(Math.PI * a.elan) * 0.42, tourne = doux(1 - a.elan) * (a.elan > 0 ? Math.PI * 2 : 0)
+      const k = arrivee((t - a.ordre) / 1.5), taille1 = rebond((t - a.ordre) / 1.1), o = a.socle, ph = a.rang * 1.7
       const flotte = a.id === 'livre' ? 0.035 : 0.075
       const prof = 1 + (pose.p[2] + 1) * 0.12 // plus l'objet est proche, plus il suit la souris
-      o.position.set(pose.p[0] + cur.x * 0.12 * prof, pose.p[1] + Math.sin(t * 0.62 + ph) * flotte - (1 - k) * 2.2 - cur.y * 0.07 * prof, pose.p[2] - (1 - k) * 2.4 + a.survol * 0.28)
-      o.rotation.set(pose.r[0] + Math.sin(t * 0.43 + ph) * 0.035, pose.r[1] + Math.sin(t * 0.37 + ph * 1.3) * (a.id === 'livre' ? 0.03 : 0.11) + (1 - k) * 1.1, pose.r[2] + Math.sin(t * 0.51 + ph) * 0.025)
-      o.scale.setScalar(Math.max(0.0001, pose.s * (a.id === 'progres' ? 1 : k) * (1 + a.survol * 0.06)))
+      o.position.set(pose.p[0] + cur.x * 0.12 * prof, pose.p[1] + Math.sin(t * 0.62 + ph) * flotte - (1 - k) * 2.2 - cur.y * 0.07 * prof + saut, pose.p[2] - (1 - k) * 2.4 + a.survol * 0.28)
+      o.rotation.set(pose.r[0] + Math.sin(t * 0.43 + ph) * 0.035, pose.r[1] + Math.sin(t * 0.37 + ph * 1.3) * (a.id === 'livre' ? 0.03 : 0.11) + (1 - k) * 1.6 + (a.id === 'livre' ? 0 : tourne), pose.r[2] + Math.sin(t * 0.51 + ph) * 0.025)
+      o.scale.setScalar(Math.max(0.0001, pose.s * (a.id === 'progres' ? 1 : Math.max(0, t > a.ordre ? taille1 : 0)) * (1 + a.survol * 0.06)))
       o.visible = o.scale.x > 0.01
-      if (o.visible) a.animer?.(t, e, a.objet)
-      if (a.id === 'reseau') a.objet.rotation.y = Math.sin(t * 0.35) * 0.5
+      if (o.visible) a.f.animer?.(t, e, dt)
     }
+    confettis.animer(dt)
     lueur.position.set(Math.sin(t * 0.31) * 4 + cadre.position.x, 1.4 + Math.cos(t * 0.23) * 1.6, 3.2)
     poussiere.material.opacity = 0.55 * doux((t - 0.6) / 2)
     poussiere.rotation.y = t * 0.012 + cur.x * 0.03; poussiere.position.y = Math.sin(t * 0.17) * 0.25 + e * 0.45
@@ -156,16 +165,37 @@ export async function lancerScene(toile, { leger, forcee = false, sansEntree = f
   const mesure = new ResizeObserver(() => { taille(); if (pause || fige) unePose() }); mesure.observe(toile)
   taille()
   // Prépare matériaux et textures avant la première image : pas d'à-coup à l'entrée.
-  acteurs.forEach((a) => a.animer?.(0, 0, a.objet))
+  acteurs.forEach((a) => a.f.animer?.(0, 0, 0))
+  confettis.objet.visible = true
   const images = new Set()
   scene.traverse((o) => { for (const m of [].concat(o.material || [])) if (m.map) images.add(m.map) })
   for (const x of images) { if (fini) break; renderer.initTexture(x); await souffler() }
   if (!fini) await renderer.compileAsync(scene, camera).catch(() => {})
+  confettis.objet.visible = false
   if (!fini) { reprendre(); surPret?.() }
 
   return {
     defiler(etape) { vise.etape = borner(etape, 0, 3); unePose() },
     souris(x, y) { pointeur = true; vise.x = borner(x, -1, 1); vise.y = borner(y, -1, 1) },
+    /** Un appui sur un objet le fait bondir. Renvoie vrai si quelque chose a été touché. */
+    toucher(x, y) {
+      if (pause || fige) return false
+      const garde = [vise.x, vise.y]; vise.x = x; vise.y = y
+      const a = sousLaSouris(); if (!pointeur) [vise.x, vise.y] = garde
+      if (!a || a.elan > 0) return false
+      a.elan = 1; return true
+    },
+    /** État du mini-quiz : question en cours, cartes déjà retournées ; fete = bonne réponse à l'instant. */
+    quiz({ question, repondues, fete }) {
+      for (const a of acteurs) {
+        if (!a.id.startsWith('carte')) continue
+        const i = +a.id.slice(5)
+        a.place = PLACES[placeCarte(i, Math.min(2, question))]; a.f.retournee = repondues.includes(i)
+        if (pause || fige) a.glisse = null
+      }
+      if (fete && !pause && !fige) { confettis.lancer(0, 0.6, 1); for (const a of acteurs) if (a.id === 'toque' || a.id === 'flamme') a.elan = 1 }
+      unePose()
+    },
     montrer(oui) { if (oui === visible) return; visible = oui; if (oui) { reprendre(); unePose() } else stopper() },
     pause(oui) { pause = oui; if (oui) { stopper(); if (t < 4) t = 4; unePose() } else reprendre() },
     // Tests et captures : une image précise, sans attendre.

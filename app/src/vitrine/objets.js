@@ -1,8 +1,9 @@
 // Les objets autour du livre : cartes de révision, symboles des matières, anneau de progression, particules.
-import { AdditiveBlending, BufferAttribute, BufferGeometry, CatmullRomCurve3, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Points, PointsMaterial, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3 } from 'three'
+import { AdditiveBlending, BoxGeometry, BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, ConeGeometry, CylinderGeometry, ExtrudeGeometry, Group, InstancedMesh, LatheGeometry, Mesh, MeshPhysicalMaterial, MeshStandardMaterial, Object3D, Points, PointsMaterial, Shape, ShapeGeometry, SphereGeometry, TorusGeometry, TubeGeometry, Vector2, Vector3 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
-import { CARTES, texturesCarte, textureHalo } from './textures.js'
+import { texturesCarte, textureHalo } from './textures.js'
+import { QUIZ } from './quiz.js'
 import { doux } from './partition.js'
 
 export function creerMatieres(leger) {
@@ -12,9 +13,16 @@ export function creerMatieres(leger) {
   return {
     or: new MeshStandardMaterial({ color: '#e2bb69', roughness: 0.24, metalness: 1 }),
     laiton: new MeshStandardMaterial({ color: '#c99f4e', roughness: 0.38, metalness: 1 }),
-    vert: new Laque({ color: '#2f6656', roughness: 0.34, metalness: 0.05, ...vernis }),
+    vert: new Laque({ color: '#159a74', roughness: 0.34, metalness: 0.05, ...vernis }),
     ivoire: new Laque({ color: '#f3ead6', roughness: 0.42, metalness: 0, ...vernis }),
-    verre: new Laque({ color: '#5f9482', roughness: 0.3, metalness: 0, transparent: true, opacity: 0.32, ...vernis }),
+    // Couleurs des matières sur le site, un peu éclaircies pour la lumière de la scène.
+    ambre: new Laque({ color: '#e07a1f', roughness: 0.32, ...vernis }),
+    bleu: new Laque({ color: '#2f6bea', roughness: 0.3, ...vernis }),
+    rouge: new Laque({ color: '#e5484d', roughness: 0.32, ...vernis }),
+    nuit: new Laque({ color: '#27408f', roughness: 0.4, ...vernis }),
+    feu: new MeshStandardMaterial({ color: '#ff7a1a', emissive: '#ff4d00', emissiveIntensity: 0.55, roughness: 0.35 }),
+    coeurFeu: new MeshStandardMaterial({ color: '#ffd35c', emissive: '#ffb020', emissiveIntensity: 0.9, roughness: 0.4 }),
+    verre: new Laque({ color: '#8fd3bb', roughness: 0.3, metalness: 0, transparent: true, opacity: 0.32, ...vernis }),
   }
 }
 
@@ -44,20 +52,16 @@ export function creerCarte(i, { leger, anisotropie, matieres }) {
   const face = new ShapeGeometry(rectangle(l, h, 0.09), 8)
   const p = face.attributes.position, uv = face.attributes.uv
   for (let k = 0; k < p.count; k++) uv.setXY(k, p.getX(k) / l + 0.5, p.getY(k) / h + 0.5)
-  const [r, v] = texturesCarte(CARTES[i], leger ? 0.8 : 1.2, anisotropie).map((map) => new MeshStandardMaterial({ map, roughness: 0.5, envMapIntensity: 0.6 }))
+  const [r, v] = texturesCarte(QUIZ[i], leger ? 0.8 : 1.2, anisotropie).map((map) => new MeshStandardMaterial({ map, roughness: 0.5, envMapIntensity: 0.6 }))
   const tranche = new Mesh(corps, matieres.or), recto = new Mesh(face, r), verso = new Mesh(face, v)
   tranche.castShadow = true; recto.receiveShadow = verso.receiveShadow = true
   recto.position.z = e / 2 + 0.0135; verso.position.z = -e / 2 - 0.0135; verso.rotation.y = Math.PI
   const pivot = groupe(tranche, recto, verso)
   return {
     objet: groupe(pivot),
-    // À l'étape « entraînement », les cartes se retournent l'une après l'autre pour montrer la réponse.
-    animer(t, etape) {
-      const pres = doux(1 - Math.abs(etape - 2) * 1.6)
-      const c = (t + 9 - i * 1.5) % 9
-      const tour = c < 1.3 ? doux(c / 1.3) : c < 4.6 ? 1 : c < 5.9 ? 1 - doux((c - 4.6) / 1.3) : 0
-      pivot.rotation.y = Math.PI * tour * pres
-    },
+    // La carte se retourne quand l'élève a répondu à sa question.
+    retournee: false, tour: 0,
+    animer(_t, _etape, dt = 0) { this.tour += ((this.retournee ? 1 : 0) - this.tour) * (dt ? 1 - Math.exp(-dt * 6) : 1); pivot.rotation.y = Math.PI * this.tour },
   }
 }
 
@@ -67,7 +71,7 @@ const SYMBOLES = {
   balance(m) {
     const fixe = piece(m.or, tourner([[0, -0.78], [0.4, -0.78], [0.4, -0.71], [0.3, -0.67], [0.1, -0.62], [0.05, -0.5], [0.045, 0.45], [0.08, 0.5], [0.045, 0.55], [0.03, 0.62], [0, 0.66]]))
     const f = piece(m.or, tige([-0.62, 0, 0], [0.62, 0, 0], 0.028), place(new SphereGeometry(0.05, 16, 12), -0.62), place(new SphereGeometry(0.05, 16, 12), 0.62))
-    const plateau = (x) => { const g = groupe(piece(m.laiton, tige([0, 0, 0], [-0.24, -0.62, 0], 0.008), tige([0, 0, 0], [0.24, -0.62, 0], 0.008), tige([0, 0, 0], [0, -0.62, 0.24], 0.008)), piece(m.vert, place(tourner([[0, -0.11], [0.12, -0.1], [0.22, -0.05], [0.27, 0], [0.25, 0], [0.2, -0.04], [0.1, -0.08], [0, -0.09]]), 0, -0.62))); g.position.x = x; return g }
+    const plateau = (x) => { const g = groupe(piece(m.laiton, tige([0, 0, 0], [-0.24, -0.62, 0], 0.008), tige([0, 0, 0], [0.24, -0.62, 0], 0.008), tige([0, 0, 0], [0, -0.62, 0.24], 0.008)), piece(m.ambre, place(tourner([[0, -0.11], [0.12, -0.1], [0.22, -0.05], [0.27, 0], [0.25, 0], [0.2, -0.04], [0.1, -0.08], [0, -0.09]]), 0, -0.62))); g.position.x = x; return g }
     const a = plateau(-0.62), b = plateau(0.62), fleau = groupe(f, a, b); fleau.position.y = 0.5
     return { objet: groupe(fixe, fleau), animer(t) { const k = Math.sin(t * 0.9) * 0.1; fleau.rotation.z = k; a.rotation.z = b.rotation.z = -k } }
   },
@@ -76,7 +80,7 @@ const SYMBOLES = {
     const b = [0.42, 0.68, 1.02].map((h, i) => place(new RoundedBoxGeometry(0.28, h, 0.28, 3, 0.05), (i - 1) * 0.38, h / 2 - 0.68))
     const c = new CatmullRomCurve3([[-0.62, -0.02, 0.05], [-0.2, 0.2, 0.05], [0.12, 0.34, 0.05], [0.56, 0.78, 0.05]].map((v) => new Vector3(...v)))
     const pointe = new ConeGeometry(0.1, 0.22, 20); pointe.rotateZ(-0.8); place(pointe, 0.62, 0.84, 0.05)
-    return { objet: groupe(piece(m.ivoire, b[0], b[1]), piece(m.vert, b[2]), piece(m.or, new TubeGeometry(c, 32, 0.034, 10), pointe)) }
+    return { objet: groupe(piece(m.ivoire, b[0]), piece(m.ambre, b[1]), piece(m.rouge, b[2]), piece(m.or, new TubeGeometry(c, 32, 0.034, 10), pointe)) }
   },
   // Gestion-finance : des pièces.
   pieces(m) {
@@ -93,21 +97,30 @@ const SYMBOLES = {
   globe(m) {
     const lignes = [0, Math.PI / 3, (2 * Math.PI) / 3].map((a) => { const g = new TorusGeometry(0.482, 0.007, 6, 56); g.rotateY(a); return g })
     for (const y of [-0.24, 0, 0.24]) { const g = new TorusGeometry(Math.sqrt(0.482 ** 2 - y * y), 0.007, 6, 56); g.rotateX(Math.PI / 2); lignes.push(place(g, 0, y)) }
-    const boule = groupe(piece(m.vert, new SphereGeometry(0.475, 40, 28)), piece(m.or, ...lignes))
+    const boule = groupe(piece(m.bleu, new SphereGeometry(0.475, 40, 28)), piece(m.or, ...lignes))
     const arc = new TorusGeometry(0.58, 0.024, 10, 48, Math.PI * 1.1); arc.rotateZ(-Math.PI * 0.55)
     const pied = place(tourner([[0, -0.82], [0.27, -0.82], [0.27, -0.77], [0.09, -0.73], [0.035, -0.66], [0.035, -0.56], [0, -0.56]]), 0, 0)
     return { objet: groupe(boule, piece(m.or, arc, pied)), animer(t) { boule.rotation.y = t * 0.28 } }
   },
-  // Management : une équipe reliée.
-  reseau(m) {
-    const n = [[-0.55, -0.35, 0.1], [0.55, -0.35, 0.1], [0, -0.42, -0.5], [0, 0.5, 0]]
-    return { objet: groupe(piece(m.or, ...n.map((p) => tige([0, 0, 0], p, 0.02)), new SphereGeometry(0.2, 28, 20)), piece(m.ivoire, ...n.slice(0, 3).map((p) => place(new SphereGeometry(0.14, 24, 18), ...p))), piece(m.vert, place(new SphereGeometry(0.17, 24, 18), ...n[3])))}
+  // La série de jours : une flamme qui danse.
+  flamme(m) {
+    const forme = (e, haut) => { const g = tourner([[0, -0.6], [0.2, -0.57], [0.36, -0.42], [0.42, -0.2], [0.36, 0.06], [0.22, 0.34], [0.1, 0.58], [0, 0.8]].map(([x, y]) => [x * e, y * e + haut]), 36), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setX(i, p.getX(i) + Math.sin(y * 2.6 + 0.6) * 0.1 * Math.max(0, y + 0.5)) } g.computeVertexNormals(); return g }
+    const dehors = piece(m.feu, forme(1, 0)), dedans = piece(m.coeurFeu, forme(0.6, -0.2)); dedans.position.z = 0.24
+    return { objet: groupe(dehors, dedans), animer(t) { dehors.scale.set(1 + Math.sin(t * 5.1) * 0.02, 1 + Math.sin(t * 6.3) * 0.04, 1); dedans.scale.set(1, 1 + Math.sin(t * 7.7 + 1) * 0.07, 1); dehors.rotation.z = Math.sin(t * 2.3) * 0.04 } }
+  },
+  // L'objectif : la toque du diplôme.
+  toque(m) {
+    const plateau = new RoundedBoxGeometry(1.5, 0.07, 1.5, 3, 0.03), lisere = new RoundedBoxGeometry(1.53, 0.022, 1.53, 2, 0.01)
+    const calotte = tourner([[0, -0.03], [0.5, -0.03], [0.53, -0.3], [0.5, -0.36], [0.46, -0.34], [0.44, -0.1], [0, -0.1]])
+    const cordon = new TubeGeometry(new CatmullRomCurve3([[0, 0.07, 0], [0.34, 0.08, 0.34], [0.68, 0.06, 0.68], [0.75, -0.1, 0.75], [0.75, -0.34, 0.75]].map((v) => new Vector3(...v))), 28, 0.018, 8)
+    const bouton = place(new SphereGeometry(0.06, 16, 12), 0, 0.06), gland = new Mesh(place(new CylinderGeometry(0.035, 0.075, 0.3, 16), 0, -0.15), m.or); gland.position.set(0.75, -0.32, 0.75); gland.castShadow = true
+    return { objet: groupe(piece(m.nuit, plateau, calotte), piece(m.or, lisere, cordon, bouton), gland), animer(t) { gland.rotation.set(Math.sin(t * 1.3) * 0.16, 0, Math.sin(t * 1.7) * 0.2) } }
   },
   // Mercatique : la cible.
   cible(m) {
     const disque = (r, z) => { const g = new CylinderGeometry(r, r, 0.07, 48); g.rotateX(Math.PI / 2); return place(g, 0, 0, z) }
     const f = tige([0, 0, 0.06], [0.42, 0.34, 0.62], 0.02), pointe = new SphereGeometry(0.045, 12, 10)
-    return { objet: groupe(piece(m.ivoire, disque(0.56, 0), disque(0.28, 0.04)), piece(m.vert, disque(0.42, 0.02)), piece(m.or, disque(0.12, 0.06), f, place(pointe, 0.42, 0.34, 0.62), new TorusGeometry(0.56, 0.03, 10, 56))) }
+    return { objet: groupe(piece(m.ivoire, disque(0.56, 0), disque(0.28, 0.04)), piece(m.rouge, disque(0.42, 0.02)), piece(m.or, disque(0.12, 0.06), f, place(pointe, 0.42, 0.34, 0.62), new TorusGeometry(0.56, 0.03, 10, 56))) }
   },
 }
 export const creerSymbole = (nom, matieres) => SYMBOLES[nom](matieres)
@@ -126,7 +139,7 @@ export function creerProgres(m, leger) {
   const badge = groupe(piece(m.vert, disque), piece(m.or, new TorusGeometry(0.62, 0.055, 12, leger ? 48 : 72), place(eg, 0, 0, 0.08)))
   badge.position.y = 0.16
   const barres = [0.34, 0.5, 0.44, 0.7, 0.92].map((h, i) => {
-    const b = new Mesh(place(new RoundedBoxGeometry(0.17, 1, 0.17, 3, 0.05), 0, 0.5), i === 4 ? m.or : i % 2 ? m.ivoire : m.vert)
+    const b = new Mesh(place(new RoundedBoxGeometry(0.17, 1, 0.17, 3, 0.05), 0, 0.5), [m.bleu, m.ambre, m.vert, m.rouge, m.or][i])
     b.position.set((i - 2) * 0.27, -1.02, 0.62); b.userData.h = h * 0.62; b.castShadow = true
     return b
   })
@@ -151,4 +164,25 @@ export function creerParticules(nombre) {
   const o = new Points(g, new PointsMaterial({ map: textureHalo('rgba(234,211,155,1)'), color: '#ead39b', size: 0.085, transparent: true, opacity: 0, depthWrite: false, blending: AdditiveBlending }))
   o.frustumCulled = false
   return o
+}
+
+/** Confettis d'une bonne réponse : une gerbe de deux secondes, un seul appel de dessin, rien à calculer le reste du temps. */
+export function creerConfettis(nombre) {
+  const o = new InstancedMesh(new BoxGeometry(0.09, 0.055, 0.006), new MeshStandardMaterial({ roughness: 0.45, emissiveIntensity: 0.2 }), nombre)
+  const teintes = ['#ffd35c', '#ff7a1a', '#4f8bff', '#35c79a', '#ff6b70', '#fffaf0'].map((c) => new Color(c)), d = new Object3D()
+  const v = Array.from({ length: nombre }, (_, i) => { o.setColorAt(i, teintes[i % teintes.length]); const a = i * 2.39996, r = 0.35 + ((i * 0.618) % 1) * 1.15; return [Math.cos(a) * r * 2.3, 2.9 + ((i * 0.7548) % 1) * 2.6, Math.sin(a) * r * 1.4 + 0.5, 3 + ((i * 0.5698) % 1) * 8] })
+  o.frustumCulled = false; o.visible = false
+  let age = 9
+  return {
+    objet: o,
+    lancer(x, y, z) { age = 0; o.position.set(x, y, z); o.visible = true },
+    animer(dt) {
+      if (!o.visible) return
+      age += dt
+      if (age > 2.3) { o.visible = false; return }
+      const frein = (1 - Math.exp(-age * 1.5)) / 1.5, fin = 1 - doux((age - 1.6) / 0.7)
+      v.forEach(([vx, vy, vz, w], i) => { d.position.set(vx * frein, vy * frein - 2.1 * age * age * 0.62, vz * frein); d.rotation.set(w * age, w * age * 0.7, i); d.scale.setScalar(Math.max(0.001, fin)); d.updateMatrix(); o.setMatrixAt(i, d.matrix) })
+      o.instanceMatrix.needsUpdate = true
+    },
+  }
 }
