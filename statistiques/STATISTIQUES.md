@@ -1,14 +1,14 @@
 # 📊 Statistiques de RévizSTMG
 
-Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mise à jour : **29 décembre 2026 à 14:19**.
+Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mise à jour : **30 décembre 2026 à 13:32**.
 
 ## 👥 Utilisation
 
 | | |
 |---|---|
 | Comptes | **41** — 37 élèves, 4 professeurs |
-| Nouveaux comptes | 7 cette semaine · 21 en 30 jours |
-| Comptes actifs | 3 en 24 h · 10 en 7 jours · 24 en 30 jours |
+| Nouveaux comptes | 6 cette semaine · 21 en 30 jours |
+| Comptes actifs | 2 en 24 h · 8 en 7 jours · 24 en 30 jours |
 | Élèves par niveau | Terminale 29 · Première 8 |
 | Élèves par spécialité | Gestion et Finance 14 · Mercatique (Marketing) 10 · Ressources humaines & Communication 4 · Systèmes d’information de gestion 1 |
 | Classes | 3 classes de professeurs · 2 élèves inscrits |
@@ -16,8 +16,8 @@ Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mi
 | Amis | 2 joueurs · 0 défis (0 cette semaine) |
 | Suivi des parents | 0 élèves suivis (0 actifs cette semaine) |
 | Erreurs signalées | 0 à traiter · 0 reçues cette semaine |
-| Visites | 22 hier (53 pages vues) · 83 en 7 jours (254 pages vues) |
-| Écrans les plus vus (7 jours) | entree 54 · chapitre 54 · revision 40 · matiere 34 · accueil 29 · theme 28 · guide 5 · introuvable 4 · classe 3 · cgu 1 · amis 1 · defi 1 |
+| Visites | 11 hier (64 pages vues) · 84 en 7 jours (296 pages vues) |
+| Écrans les plus vus (7 jours) | entree 69 · chapitre 59 · matiere 42 · revision 41 · accueil 40 · theme 30 · guide 5 · classe 3 · moi 2 · introuvable 2 · cgu 1 · amis 1 · defi 1 |
 
 > Un compte est « actif » quand sa progression a été synchronisée. Les visites sont comptées sans cookie ni identifiant (une visite = un onglet ouvert sur le site).
 
@@ -34,14 +34,15 @@ Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mi
 ## ✅ Qualité et mise en ligne
 
 - Tests du contenu et de la logique : ✅ réussis
-- Dernière CI sur main : ✅ 29 décembre 2026 à 02:36
-- Dernière mise en ligne réussie : ✅ 29 décembre 2026 à 02:37
-- Modifications de l'app ces 7 derniers jours : 23
+- Dernière CI sur main : ✅ 29 décembre 2026 à 17:55
+- Dernière mise en ligne réussie : ✅ 29 décembre 2026 à 17:55
+- Modifications de l'app ces 7 derniers jours : 18
 
 ## 📈 Évolution (14 derniers jours)
 
 | Date | Comptes | Actifs 7 j | Nouveaux 7 j | Visites la veille | Chapitres | Questions |
 |---|---|---|---|---|---|---|
+| 30 déc. | 41 | 8 | 6 | 11 | 879 | 25 264 |
 | 29 déc. | 41 | 10 | 7 | 22 | 879 | 25 264 |
 | 28 déc. | 40 | 9 | 6 | 8 | 879 | 25 264 |
 | 27 déc. | — | — | — | — | 862 | 25 343 |
@@ -55,5 +56,4 @@ Mises à jour automatiquement chaque matin à 6 h (heure de Paris). Dernière mi
 | 19 déc. | — | — | — | — | 862 | 25 347 |
 | 18 déc. | — | — | — | — | 862 | 25 347 |
 | 17 déc. | — | — | — | — | 862 | 25 347 |
-| 16 déc. | — | — | — | — | 862 | 25 347 |
 

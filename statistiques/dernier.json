@@ -1,6 +1,6 @@
 {
- "date": "2026-12-29",
- "heure": "2026-12-29T13:19:20.532Z",
+ "date": "2026-12-30",
+ "heure": "2026-12-30T12:32:49.595Z",
  "utilisation": {
   "profs": 4,
   "eleves": 37,
@@ -10,28 +10,29 @@
    "premiere-stmg": 8,
    "terminale-stmg": 29
   },
-  "vues_7j": 254,
-  "actifs_1j": 3,
-  "actifs_7j": 10,
+  "vues_7j": 296,
+  "actifs_1j": 2,
+  "actifs_7j": 8,
   "ecrans_7j": {
    "cgu": 1,
+   "moi": 2,
    "amis": 1,
    "defi": 1,
    "guide": 5,
-   "theme": 28,
+   "theme": 30,
    "classe": 3,
-   "entree": 54,
-   "accueil": 29,
-   "matiere": 34,
-   "chapitre": 54,
-   "revision": 40,
-   "introuvable": 4
+   "entree": 69,
+   "accueil": 40,
+   "matiere": 42,
+   "chapitre": 59,
+   "revision": 41,
+   "introuvable": 2
   },
-  "vues_hier": 53,
+  "vues_hier": 64,
   "actifs_30j": 24,
   "defis_amis": 0,
-  "visites_7j": 83,
-  "nouveaux_7j": 7,
+  "visites_7j": 84,
+  "nouveaux_7j": 6,
   "specialites": {
    "sig": 1,
    "mercatique": 10,
@@ -41,7 +42,7 @@
   "joueurs_amis": 2,
   "nouveaux_30j": 21,
   "rappels_push": 0,
-  "visites_hier": 22,
+  "visites_hier": 11,
   "defis_amis_7j": 0,
   "sessions_live": 0,
   "quiz_de_classe": 0,
@@ -64,17 +65,17 @@
  "publication": {
   "ci": {
    "etat": "success",
-   "date": "2026-12-29T01:36:19Z"
+   "date": "2026-12-29T16:55:14Z"
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-12-29T01:37:07Z"
+   "date": "2026-12-29T16:55:58Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-12-29T01:37:07Z"
+   "date": "2026-12-29T16:55:58Z"
   },
-  "modifications7j": 23
+  "modifications7j": 18
  },
  "tests": "success"
 }
