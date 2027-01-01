@@ -44,18 +44,6 @@ function premiereFois(compte, carte) {
   return true
 }
 
-// Le fil : on ouvre, ça défile. Des points de cours et des exercices au hasard, toutes matières mélangées.
-// Une matière suffit pour commencer ; les autres se chargent pendant la lecture des premières cartes.
-const AVANCE = 6 // cartes prêtes sous celle qu'on lit
-export default function ModeScroll() {
-  usePhrases()
-  const { state } = useStore()
-  const matieres = state.track ? subjectsForTrack(state.track).filter((s) => !s.comingSoon && !s.resourceOnly && (s.chapters || []).length && !['langues', 'p1-langues'].includes(s.id)) : []
-  const [premiere] = useState(() => { const pretes = matieres.filter((s) => matiereChargee(s.id)); return melange(pretes.length ? pretes : matieres)[0]?.id })
-  if (!premiere) return <Navigate to="/" replace />
-  return <Contenu matieres={[premiere]}><FilAuHasard matieres={matieres} /></Contenu>
-}
-
 // Cartes envoyées par des amis, avec leur prénom. Sans compte ou sans réseau, il n'y en a simplement pas.
 function useRecues(compte, bloques) {
   const [liste, setListe] = useState([])
@@ -75,6 +63,18 @@ function useRecues(compte, bloques) {
   const lue = (r) => { setListe((l) => l.map((x) => (x.id === r.id ? { ...x, lu: true } : x))); if (!r.lu) marquerLue(r.id).catch(() => {}) }
   const retirer = (r) => { setListe((l) => l.filter((x) => x.id !== r.id)); retirerRecue(r.id).catch(() => setListe((l) => [r, ...l])) }
   return { recues: liste.filter((x) => !bloques.includes(x.de)), lue, retirer }
+}
+
+// Le fil : on ouvre, ça défile. Des points de cours et des exercices au hasard, toutes matières mélangées.
+// Une matière suffit pour commencer ; les autres se chargent pendant la lecture des premières cartes.
+const AVANCE = 6 // cartes prêtes sous celle qu'on lit
+export default function ModeScroll() {
+  usePhrases()
+  const { state } = useStore()
+  const matieres = state.track ? subjectsForTrack(state.track).filter((s) => !s.comingSoon && !s.resourceOnly && (s.chapters || []).length && !['langues', 'p1-langues'].includes(s.id)) : []
+  const [premiere] = useState(() => { const pretes = matieres.filter((s) => matiereChargee(s.id)); return melange(pretes.length ? pretes : matieres)[0]?.id })
+  if (!premiere) return <Navigate to="/" replace />
+  return <Contenu matieres={[premiere]}><FilAuHasard matieres={matieres} /></Contenu>
 }
 
 // Mini-cours d'un sujet cherché, carte aimée ou carte reçue : quelques cartes à faire défiler, puis on revient au fil.

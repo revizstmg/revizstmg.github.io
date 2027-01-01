@@ -3,7 +3,8 @@
 import { COUCHES, MATIERES } from '../content/contenu.js'
 import { ALL_CHAPTERS, chargerMatiere, matiereChargee } from './index.js'
 import { cleTerme } from './termes.js'
-import { exercicesDuChapitre, pointsDuCours, refDeCarte, titreDeCarte } from './scroll.js'
+import { definitionEnMots, estMaths, methodePour, tropDeSymboles } from './methodesMaths.js'
+import { exercicesDuChapitre, exercicesLisibles, pointsDuCours, refDeCarte, titreDeCarte } from './scroll.js'
 
 const sansMd = (t) => String(t || '').replace(/\*+/g, '')
 const norm = (s) => sansMd(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'")
@@ -26,6 +27,7 @@ export function sujetsDe(sid) {
     const titre = majuscule(sansMd(nom).trim())
     const cle = cleTerme(titre)
     if (!cle || cle.length < 2 || titre.length > 70 || typeof def !== 'string' || def.trim().length < 12) return
+    if (estMaths(sid)) def = definitionEnMots(titre, def)
     const deja = par.get(cle)
     if (deja) { deja.formes.push(...formes); deja.tid ||= tid; if (def.length > deja.def.length) deja.def = def.trim(); return }
     par.set(cle, { ref: `mot:${sid}:${slug(titre)}`, sid, tid, titre, def: def.trim(), formes: [...formes] })
@@ -115,18 +117,19 @@ export function miniCours(ref) {
   const [, sid] = String(ref).split(':')
   const sujet = sujetsDe(sid).find((s) => s.ref === ref)
   if (!sujet) return null
+  const maths = estMaths(sid)
   const lieux = chapitresSur(sujet)
   const ou = lieux[0] ? { tid: lieux[0].tid, idx: lieux[0].idx } : {}
   const carte = (c, l = lieux[0]) => ({ type: 'cours', propre: true, sid, chapitre: sujet.titre, ...(l ? { tid: l.tid, idx: l.idx } : {}), ref, ...c })
   const cartes = [carte({ puce: '📖 C’est quoi ?', titre: sujet.titre, texte: sujet.def })]
   // Le premier bloc de ce genre qui parle du sujet ; à défaut, celui du chapitre qui porte son nom.
   const bloc = (genres, max, ok = () => true) => {
-    const convient = (b) => genres.includes(b.t) && b.c.length <= max && ok(b)
+    const convient = (b) => genres.includes(b.t) && !(maths && b.t !== 'formula' && tropDeSymboles(b.c)) && b.c.length <= max && ok(b)
     for (const l of lieux) { const b = l.utiles.find(convient); if (b) return [b, l] }
     for (const l of lieux.filter((x) => x.titre)) { const b = l.blocs.find(convient); if (b) return [b, l] }
     return null
   }
-  const idee = (() => { for (const l of lieux) { const b = l.utiles.find((x) => x.t === 'p' && x.c.length >= 80 && x.c.length <= 520 && !/[:;]\s*$/.test(x.c) && !ENONCE.test(x.c) && /\*\*/.test(x.c)); if (b) return [b, l] } return null })()
+  const idee = (() => { for (const l of lieux) { const b = l.utiles.find((x) => x.t === 'p' && x.c.length >= 80 && x.c.length <= 520 && !/[:;]\s*$/.test(x.c) && !ENONCE.test(x.c) && !(maths && tropDeSymboles(x.c)) && /\*\*/.test(x.c)); if (b) return [b, l] } return null })()
   const ajouter = (trouve, puce, titre) => { if (trouve) cartes.push(carte({ puce, titre: trouve[0].h && trouve[0].t !== 'p' ? trouve[0].h : titre, propre: !!trouve[0].h && trouve[0].t !== 'p', texte: trouve[0].c }, trouve[1])) }
   ajouter(idee, '💡 L’idée', 'L’idée')
   // « Arithmétique : uₙ = u₀ + n × r » est bien la formule de la suite arithmétique.
@@ -138,7 +141,20 @@ export function miniCours(ref) {
     }
     return null
   })()
-  ajouter(etiquetee || bloc(['formula'], 240), '📐 La formule', 'La formule')
+  // La méthode qui porte le nom du sujet (« Trouver un taux moyen ») passe avant celle du chapitre.
+  const nommee = (() => {
+    if (!maths) return null
+    for (const th of MATIERES.find((m) => m.id === sid).chapters) for (const [idx, sec] of (ALL_CHAPTERS[th.id]?.cours || []).entries()) for (const b of sec.blocks || []) {
+      const titre = b.t === 'formula' && racines(methodePour(b.c)?.titre || '')
+      if (titre && sujet.r.length && sujet.r.every((m) => titre.some((x) => x.startsWith(m)))) return [b, { tid: th.id, idx }]
+    }
+    return null
+  })()
+  const formule = etiquetee || nommee || bloc(['formula'], 240)
+  const methode = maths && formule && methodePour(formule[0].c)
+  // En maths, la marche à suivre avec des mots remplace la formule.
+  if (methode) cartes.push(carte({ puce: '🪜 Comment faire', propre: true, ...methode }, formule[1]))
+  else ajouter(formule, '📐 La formule', 'La formule')
   ajouter(bloc(['example'], 520, (b) => !ENONCE.test(`${b.h || ''}\n${b.c}`)), '🔎 Un exemple', 'Un exemple')
   ajouter(bloc(['warning'], 520) || bloc(['tip'], 520), '⚠️ À ne pas oublier', 'À retenir')
   cartes.push({ ...quiz(sujet, lieux), sid, ...ou, chapitre: sujet.titre, puce: '⚡ Mini-quiz', ref })
@@ -150,7 +166,7 @@ export function miniCours(ref) {
 function quiz(sujet, lieux) {
   const l = lieux.find((x) => x.titre)
   if (l) {
-    const jeux = exercicesDuChapitre(l.tid, l.idx).filter((c) => (c.type === 'trou' || (c.type === 'qcm' && c.choix.length > 2)) && (() => { const t = new Set(racines(`${c.q || ''} ${c.texte || ''} ${(c.choix || []).join(' ')}`)); return sujet.r.every((m) => t.has(m)) })())
+    const jeux = exercicesLisibles(sujet.sid, l.tid, l.idx).filter((c) => (c.type === 'trou' || (c.type === 'qcm' && c.choix.length > 2)) && (() => { const t = new Set(racines(`${c.q || ''} ${c.texte || ''} ${c.choix[c.bonne]}`)); return sujet.r.every((m) => t.has(m)) })())
     if (jeux.length) return melange(jeux)[0]
   }
   const autres = sujetsDe(sujet.sid).filter((s) => s !== sujet && !s.r.some((m) => sujet.r.includes(m)) && s.titre.length <= 45)

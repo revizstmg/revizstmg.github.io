@@ -4,6 +4,7 @@
 // reprendre la même notion sous des formes différentes, ce qui aide à la retenir.
 // Les exercices fabriqués automatiquement passent par des filtres de qualité : pièges de même forme que la
 // bonne réponse, jamais déjà présents dans la phrase, définitions complètes et distinctes, pas de doublon.
+import { carteLisible, estMaths, methodePour, tropDeSymboles } from './methodesMaths.js'
 import { phrasesDe } from './phrases.js'
 import { ALL_CHAPTERS, themeChapters, flashcardsForSection, termesDuChapitre, masquerMot, melangerPropositions } from './index.js'
 import { cleTerme, termesPrincipaux } from './termes.js'
@@ -368,9 +369,12 @@ const CORRIGE = /^\**(?:énoncé|étape|commentaire|corrigé|correction|question
 export function pointsDuCours(themeId, idx) {
   const ch = chapitresDe(ALL_CHAPTERS[themeId])[Number(idx)]
   const blocs = ch?.section?.blocks || []
-  return blocs.flatMap((b, i) => {
+  const maths = estMaths(ALL_CHAPTERS[themeId]?.subjectId)
+  const points = blocs.flatMap((b, i) => {
     const point = (texte, titre) => [{ type: 'cours', titre: titre || TITRES_POINT[b.t], propre: !!titre, texte, chapitre: ch.title }]
     if ((b.t === 'tip' || b.t === 'warning') && typeof b.c === 'string' && b.c.length <= LONGUEUR_POINT) return point(b.c, b.h)
+    const methode = maths && ['formula', 'p'].includes(b.t) && methodePour(b.c)
+    if (methode) return [{ type: 'cours', puce: '🪜 Comment faire', titre: methode.titre, propre: true, texte: methode.texte, chapitre: ch.title }]
     if (b.t === 'formula' && typeof b.c === 'string' && b.c.length <= 200) return point(b.c)
     if (b.t === 'p' && typeof b.c === 'string' && /\*\*/.test(b.c) && b.c.length >= 80 && b.c.length <= LONGUEUR_POINT && !SUITE.test(b.c.replace(/^\W*\*\*/, '')) && !CORRIGE.test(b.c) && !/[:;]\s*$/.test(b.c)) return point(b.c)
     // Une liste garde la phrase qui l'annonce.
@@ -381,6 +385,15 @@ export function pointsDuCours(themeId, idx) {
     }
     return []
   })
+  const lisibles = maths ? points.filter((p) => !tropDeSymboles(p.texte)) : points
+  return lisibles.length ? lisibles : points
+}
+
+// En maths, les questions écrites en symboles restent dans les exercices du chapitre, pas dans le fil.
+export function exercicesLisibles(sid, tid, idx) {
+  const tous = exercicesDuChapitre(tid, idx)
+  const lisibles = estMaths(sid) ? tous.filter(carteLisible) : tous
+  return lisibles.length ? lisibles : tous
 }
 
 // Tire les cartes une paire à la fois : un point de cours, puis un exercice du même chapitre. Les matières
@@ -418,14 +431,14 @@ export function creerTirage() {
       tour.shift()
       derniere = sid
       const cle = `${ou.tid}/${ou.idx}`
-      return [auHasard(points, cle), exercices && auHasard(exercicesDuChapitre(ou.tid, ou.idx), cle)].filter(Boolean)
+      return [auHasard(points, cle), exercices && auHasard(exercicesLisibles(sid, ou.tid, ou.idx), cle)].filter(Boolean)
         .map((c) => { const id = `${cle}/${empreinteCarte(c)}`; vus.add(`${cle}|${empreinteCarte(c)}`); numero += 1; return { ...c, ...ou, sid, cle: `${numero}`, id, ref: refDeCarte({ ...c, ...ou }) } })
     }
     return []
   }
 }
 // De quoi reconnaître une carte d'une visite à l'autre (l'ordre des exercices change à chaque chargement).
-const empreinteCarte = (c) => `${c.type}:${norm(c.recto || c.q || c.prompt || c.mot || c.texte || c.paires?.[0]?.g || c.etapes?.[0] || c.consigne).slice(0, 60)}`
+const empreinteCarte = (c) => `${c.type}:${norm(c.recto || c.q || c.prompt || c.mot || c.texte || c.paires?.[0]?.g || c.etapes?.[0] || c.consigne).slice(0, 240)}`
 
 // Référence courte d'une carte (like, lien, envoi à un ami) : le chapitre et une empreinte, jamais le texte.
 function court(texte) { let h = 5381; for (let i = 0; i < texte.length; i++) h = (Math.imul(h, 33) ^ texte.charCodeAt(i)) >>> 0; return h.toString(36) }
