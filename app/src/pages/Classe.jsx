@@ -354,10 +354,10 @@ export default function Classe() {
       <hr className="rule-gold" />
 
       <ClassNavigation key={'class-nav:'+accountId+':'+classCode} tab={tab} profSection={profSection} role={role} pastilles={pastilles} live={!!live} m={m} t={t} onSelect={selectTab}/>
+      <div className="class-section-heading no-print"><h2 ref={sectionHeading} tabIndex={-1} className="class-section-title font-display">{tab==='prof'&&profSection!=='board'?(profSection==='groups'?t('profGroups'):m.settings):TABS.find(tb=>tb.id===tab)?.label}</h2>{tab==='overview'&&<button type="button" className="btn-ghost" onClick={refreshClass}>{m.refresh}</button>}</div>
       {role === 'prof' && tab === 'overview' && (
         <TeacherBar key={'teacher-bar:'+accountId+':'+classCode} m={m} onRename={renameClass} classes={teacherClasses} active={classCode} onSwitch={switchClass} onCreate={createClass} creating={creating} t={t} />
       )}
-      <div className="class-section-heading no-print"><h2 ref={sectionHeading} tabIndex={-1} className="class-section-title font-display">{tab==='prof'&&profSection!=='board'?(profSection==='groups'?t('profGroups'):m.settings):TABS.find(tb=>tb.id===tab)?.label}</h2>{tab==='overview'&&<button type="button" className="btn-ghost" onClick={refreshClass}>{m.refresh}</button>}</div>
       <div key={'class-content:'+accountId+':'+classCode}>
       {tab==='overview'&&<ClassOverview refreshKey={overviewVersion} lang={state.lang} classCode={classCode} accountId={accountId} role={role} m={m} t={t} meta={meta} live={!!live} onPastilles={setPastilles} onSelect={selectTab}/>}
       {tab === 'rank' && <RankTab classCode={classCode} track={state.track} t={t} />}
