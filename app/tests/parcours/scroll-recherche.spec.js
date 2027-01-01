@@ -171,5 +171,9 @@ test('tout est aligné : une marge à gauche, une colonne à droite, et rien sou
   expect(m.droite).toHaveLength(3)
   expect(new Set(m.droite).size).toBe(1)
   expect(m.haut).toBeGreaterThanOrEqual(84)
+  // aucune barre de défilement à droite, et le fil défile toujours
+  expect(await page.locator('.scroll-liste, .scroll-carte').evaluateAll((l) => l.every((e) => getComputedStyle(e).scrollbarWidth === 'none' && e.offsetWidth === e.clientWidth))).toBe(true)
+  await page.locator('.scroll-liste').evaluate((l) => l.scrollTo({ top: l.clientHeight }))
+  await expect.poll(() => page.locator('.scroll-liste').evaluate((l) => Math.round(l.scrollTop / l.clientHeight))).toBe(1)
   if (process.env.OUT) await page.screenshot({ path: `${process.env.OUT}/aligne.png` })
 })

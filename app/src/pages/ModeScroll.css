@@ -88,3 +88,6 @@
 .scroll-carte.items-center { padding-inline: var(--bord); }
 @media (max-width: 359px) { .scroll-flux { --bord: .9rem; } .scroll-carte { padding-inline-end: calc(var(--bord) + 3.4rem); } }
 @media (prefers-reduced-motion: reduce) { .scroll-actions button[aria-pressed="true"] svg { animation: none; } }
+/* Pas de barre de défilement qui descend à droite : on fait glisser, comme sur TikTok. */
+.scroll-liste, .scroll-carte, .scroll-contenu, .scroll-feuille { scrollbar-width: none; }
+.scroll-liste::-webkit-scrollbar, .scroll-carte::-webkit-scrollbar, .scroll-contenu::-webkit-scrollbar, .scroll-feuille::-webkit-scrollbar { display: none; }
