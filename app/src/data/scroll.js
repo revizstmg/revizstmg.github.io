@@ -392,13 +392,20 @@ export function creerTirage() {
   let numero = 0
   const vus = new Set()
   const auHasard = (cartes, cle) => { const neuves = cartes.filter((c) => !vus.has(`${cle}|${empreinteCarte(c)}`)); return melange(neuves.length ? neuves : cartes)[0] }
-  return function tirer(matieres, { exercices = true } = {}) {
+  return function tirer(matieres, { exercices = true, aimees = {} } = {}) {
     // Un chapitre sans point court est passé ; la borne évite de chercher sans fin.
     for (let essai = 0; essai < 60 && matieres.length; essai++) {
       tour = tour.filter((id) => matieres.some((s) => s.id === id))
       if (!tour.length) {
         tour = melange(matieres.map((s) => s.id))
-        if (tour.length > 1 && tour[0] === derniere) tour.push(tour.shift())
+        // Une matière aimée revient une fois de plus par tour, jamais deux fois de suite : le hasard reste majoritaire.
+        const urne = tour.flatMap((id) => Array(Math.min(20, aimees[id] || 0)).fill(id))
+        if (urne.length && tour.length > 3) {
+          const aimee = urne[Math.floor(Math.random() * urne.length)]
+          const place = tour.indexOf(aimee)
+          tour.splice(place < tour.length / 2 ? tour.length : 0, 0, aimee)
+        }
+        if (tour.length > 1 && tour[0] === derniere) [tour[0], tour[1]] = [tour[1], tour[0]]
       }
       const sid = tour[0]
       if (!files.get(sid)?.length) {
@@ -412,10 +419,19 @@ export function creerTirage() {
       derniere = sid
       const cle = `${ou.tid}/${ou.idx}`
       return [auHasard(points, cle), exercices && auHasard(exercicesDuChapitre(ou.tid, ou.idx), cle)].filter(Boolean)
-        .map((c) => { const id = `${cle}/${empreinteCarte(c)}`; vus.add(`${cle}|${empreinteCarte(c)}`); numero += 1; return { ...c, ...ou, sid, cle: `${numero}`, id } })
+        .map((c) => { const id = `${cle}/${empreinteCarte(c)}`; vus.add(`${cle}|${empreinteCarte(c)}`); numero += 1; return { ...c, ...ou, sid, cle: `${numero}`, id, ref: refDeCarte({ ...c, ...ou }) } })
     }
     return []
   }
 }
 // De quoi reconnaître une carte d'une visite à l'autre (l'ordre des exercices change à chaque chargement).
 const empreinteCarte = (c) => `${c.type}:${norm(c.recto || c.q || c.prompt || c.mot || c.texte || c.paires?.[0]?.g || c.etapes?.[0] || c.consigne).slice(0, 60)}`
+
+// Référence courte d'une carte (like, lien, envoi à un ami) : le chapitre et une empreinte, jamais le texte.
+function court(texte) { let h = 5381; for (let i = 0; i < texte.length; i++) h = (Math.imul(h, 33) ^ texte.charCodeAt(i)) >>> 0; return h.toString(36) }
+export const refDeCarte = (c) => `carte:${c.tid}/${c.idx}/${court(empreinteCarte(c))}`
+// Ce qu'on lit dans « Mes likes » : le chapitre pour un point de cours, l'énoncé pour un exercice.
+export const titreDeCarte = (c) => {
+  const t = sansMd(c.type === 'cours' ? c.chapitre : c.recto || c.q || c.prompt || c.texte || c.consigne || c.indice || c.chapitre).replace(/\s+/g, ' ').trim()
+  return t.length > 90 ? `${t.slice(0, 88)}…` : t
+}

@@ -93,6 +93,13 @@ dans la classe d'un autre professeur y reste, sans nom. Puis le profil (progress
 compris. NAH étant supprimé, ce compte n'est plus partagé. L'application vide
 ensuite tout le stockage du navigateur et redémarre.
 
+
+**Cartes de Scroll envoyées entre amis** (`20270101210000_revizstmg_partages.sql`) : table
+`revizstmg_partages` (de, a, carte, lu, le). Seule la référence d'une carte du site est gardée, jamais
+de texte libre. On n'écrit qu'à un ami accepté (`est_ami`), 40 envois par heure au plus ; l'expéditeur et la date
+viennent du serveur ; le destinataire ne peut changer que `lu`. Les lignes partent avec le compte
+(cascade sur `auth.users`), et après 60 jours au prochain envoi reçu.
+
 ## Rappels sur le téléphone (appliqué le 13 octobre 2026)
 
 `migrations/20261013175723_revizstmg_notifications.sql` et `functions/revizstmg-rappels/` :

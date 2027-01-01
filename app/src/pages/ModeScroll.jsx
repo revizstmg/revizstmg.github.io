@@ -2,17 +2,23 @@ import './ModeScroll.css'
 import { todayKey } from '../data/srs.js'
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { parseNombre, BoutonMoins } from '../games/common.jsx'
 import { subjectsForTrack } from '../data/tracks.js'
 import { getChapter, chargerMatieres, matiereChargee } from '../data/index.js'
 import Contenu, { Chargement } from '../content/Contenu.jsx'
-import { creerTirage, exercicesDuChapitre, chapitresDuTheme } from '../data/scroll.js'
+import { creerTirage, exercicesDuChapitre, chapitresDuTheme, refDeCarte, titreDeCarte } from '../data/scroll.js'
 import { CourseText } from '../components/Course.jsx'
 import Introuvable from './Introuvable.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
 import { T, usePhrases } from '../localisation/phrase.js'
+import { ActionsScroll, CartesGardees, PartageScroll, RechercheScroll } from '../components/ScrollOutils.jsx'
+import { useFenetreClavier } from '../components/clavier.js'
+import { ouvrirReference } from '../data/encyclopedie.js'
+import { cartesRecues, marquerLue, retirerRecue } from '../partages.js'
+import { fetchFriends } from '../friends.js'
+import { isSignedIn } from '../auth.js'
 import { LIMITE_SCROLL_GRATUIT } from '../data/acces.js'
 
 // Scroll : on appuie et ça défile. Une carte par écran, des points de cours et des exercices tirés au hasard.
@@ -50,19 +56,108 @@ export default function ModeScroll() {
   return <Contenu matieres={[premiere]}><FilAuHasard matieres={matieres} /></Contenu>
 }
 
+// Cartes envoyées par des amis, avec leur prénom. Sans compte ou sans réseau, il n'y en a simplement pas.
+function useRecues(compte, bloques) {
+  const [liste, setListe] = useState([])
+  useEffect(() => {
+    if (!compte || !isSignedIn()) return undefined
+    let vivant = true
+    ;(async () => {
+      try {
+        const cartes = await cartesRecues(true)
+        if (!cartes.length) return
+        const noms = new Map((await fetchFriends()).map((a) => [a.device_id, a.name]))
+        if (vivant) setListe(cartes.map((c) => ({ ...c, nom: noms.get(c.de) || T('Un ami') })))
+      } catch { /* hors ligne */ }
+    })()
+    return () => { vivant = false }
+  }, [compte])
+  const lue = (r) => { setListe((l) => l.map((x) => (x.id === r.id ? { ...x, lu: true } : x))); if (!r.lu) marquerLue(r.id).catch(() => {}) }
+  const retirer = (r) => { setListe((l) => l.filter((x) => x.id !== r.id)); retirerRecue(r.id).catch(() => setListe((l) => [r, ...l])) }
+  return { recues: liste.filter((x) => !bloques.includes(x.de)), lue, retirer }
+}
+
+// Mini-cours d'un sujet cherché, carte aimée ou carte reçue : quelques cartes à faire défiler, puis on revient au fil.
+function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
+  usePhrases()
+  const { state, addXp } = useStore()
+  const fenetre = useRef(null), liste = useRef(null), faits = useRef(new Set())
+  const [cours, setCours] = useState(undefined)
+  const [index, setIndex] = useState(0)
+  const [partage, setPartage] = useState(null)
+  useFenetreClavier(fenetre, () => (partage ? setPartage(null) : onFermer()), true, { retour: true, focusSurRacine: true })
+  useEffect(() => {
+    let vivant = true
+    setCours(undefined); setIndex(0); faits.current = new Set()
+    ouvrirReference(reference).then((c) => { if (vivant) { setCours(c?.cartes.length ? c : null); liste.current?.scrollTo({ top: 0 }) } }, () => vivant && setCours(null))
+    return () => { vivant = false }
+  }, [reference])
+  const cartes = cours?.cartes || []
+  const verdict = (i, c) => (ok) => {
+    if (faits.current.has(c.cle)) return
+    faits.current.add(c.cle)
+    vibrer(ok)
+    if (ok && premiereFois(state.account?.id || 'essai', c.id)) addXp(XP_PAR_TYPE[c.type] || XP_BONNE_REPONSE)
+    if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
+  }
+  return (
+    <div ref={fenetre} className="scroll-flux scroll-dessus" role="dialog" aria-modal="true" aria-label={T('Mini-cours')} data-mini-cours={reference}>
+      <div className="scroll-haut">
+        <button type="button" className="scroll-champ" aria-label={T('Chercher un sujet')} onClick={onChercher}><span aria-hidden>🔍</span><span className="truncate">{cours?.titre || '…'}</span></button>
+        <button type="button" onClick={onFermer} aria-label={T('Retour au fil')} className="scroll-rond">✕</button>
+      </div>
+      {de && <p className="px-4 pb-1 text-sm font-semibold">📬 {T('{v0} t’a envoyé cette carte', de)}</p>}
+      {cartes.length > 1 && <div className="scroll-points" aria-hidden>{cartes.map((c, i) => <span key={c.cle} data-ici={i === index ? '1' : undefined} />)}</div>}
+      <div className="scroll-liste" ref={liste} tabIndex={0} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
+        {cours === undefined && <Chargement />}
+        {cours === null && <section className="scroll-carte items-center text-center"><p className="text-5xl" aria-hidden>🧭</p><h2 className="font-display text-2xl font-semibold">Cette carte n’est pas disponible</h2><p className="text-sm">Le cours a changé, ou tu es hors ligne.</p><button type="button" className="btn-primary" onClick={onChercher}>Chercher un sujet</button></section>}
+        {cartes.map((c, i) => <Carte key={c.cle} c={c} fini={verdict(i, c)} />)}
+        {cours && (
+          <section className="scroll-carte" aria-label={T('Fin')}>
+            <p className="text-5xl" aria-hidden>🎉</p>
+            <h2 className="font-display text-2xl font-semibold">L’essentiel est vu</h2>
+            {cours.voisins.length > 0 && <><p>Dans le même thème :</p><div className="scroll-mots">{cours.voisins.map((v) => <button key={v.ref} type="button" onClick={() => onOuvrir(v.ref)}>{v.titre}</button>)}</div></>}
+            <div className="flex flex-wrap gap-3">
+              <button type="button" className="btn-primary" onClick={onFermer}>Retour au fil</button>
+              {cours.tid && <Link to={`/subject/${cours.sid}/theme/${cours.tid}/chapter/${cours.idx}`} className="btn-ghost">Voir le cours</Link>}
+            </div>
+          </section>
+        )}
+      </div>
+      <ActionsScroll carte={cours && cartes[Math.min(index, cartes.length - 1)] && aGarder(cartes[Math.min(index, cartes.length - 1)], cours)} onPartager={setPartage} />
+      {partage && <PartageScroll carte={partage} retour={false} onFermer={() => setPartage(null)} />}
+    </div>
+  )
+}
+// Ce qu'on aime ou partage : le sujet entier pour un mini-cours, la carte elle-même sinon.
+const aGarder = (c, cours) => (c.ref.startsWith('mot:') ? { ref: c.ref, sid: c.sid, titre: cours.titre } : { ref: c.ref, sid: c.sid, titre: titreDeCarte(c) })
+
 function FilAuHasard({ matieres }) {
   usePhrases()
   const { state, addXp } = useStore()
   const navigate = useNavigate()
   const gratuit = useNiveauAcces() === 'gratuit'
   const [tirer] = useState(creerTirage)
+  const [adresse, setAdresse] = useSearchParams()
+  const voir = adresse.get('voir')
+  // Une seule fenêtre à la fois : { type: 'recherche', q } | { type: 'cartes' } | { type: 'mini', ref, de, q }
+  const [vue, setVue] = useState(() => (voir ? { type: 'mini', ref: voir } : null))
+  useEffect(() => { if (voir) { setVue({ type: 'mini', ref: voir }); setAdresse({}, { replace: true }) } }, [voir, setAdresse])
+  const [partage, setPartage] = useState(null)
+  const { recues, lue, retirer } = useRecues(state.account?.id, (state.amisBloques || []).map((x) => x.id))
+  const nouvelles = recues.filter((r) => !r.lu)
+  const [pretes, setPretes] = useState(() => matieres.filter((s) => matiereChargee(s.id)))
+  const [complet, setComplet] = useState(false)
+  const aimees = {}
+  for (const x of state.likes || []) aimees[x.sid] = (aimees[x.sid] || 0) + 1
+  const ouvrir = (r) => { if (r.id) lue(r); setVue({ type: 'mini', ref: r.carte, de: r.id ? r.nom : null }) }
   const exercices = useRef(0) // exercices déjà servis (offre gratuite : quelques-uns par visite, puis les cours seuls)
   const suite = (n) => {
-    const pretes = matieres.filter((s) => matiereChargee(s.id))
+    const chargees = matieres.filter((s) => matiereChargee(s.id))
     const ajout = []
     while (ajout.length < n) {
       const libre = !gratuit || exercices.current < LIMITE_SCROLL_GRATUIT
-      const cartes = tirer(pretes, { exercices: libre })
+      const cartes = tirer(chargees, { exercices: libre, aimees })
       if (!cartes.length) break
       ajout.push(...cartes)
       if (cartes.some((c) => c.type !== 'cours')) exercices.current += 1
@@ -89,7 +184,7 @@ function FilAuHasard({ matieres }) {
     document.body.style.overflow = 'hidden'
     // Une matière après l'autre ; hors ligne, celles qui manquent sont simplement absentes du fil.
     let actif = true
-    ;(async () => { for (const s of melange(matieres)) { if (!actif) return; try { await chargerMatieres([s.id]) } catch { /* pas de réseau */ } } })()
+    ;(async () => { for (const s of melange(matieres)) { if (!actif) return; try { await chargerMatieres([s.id]); if (actif) setPretes(matieres.filter((m) => matiereChargee(m.id))) } catch { /* pas de réseau */ } } if (actif) setComplet(true) })()
     return () => { actif = false; document.body.style.overflow = avant }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -107,10 +202,15 @@ function FilAuHasard({ matieres }) {
     <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
       <h1 className="sr-only">Mode Scroll</h1>
       <div className="scroll-haut">
-        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="grid h-12 w-12 place-items-center rounded-full text-xl">✕</button>
+        <button type="button" className="scroll-champ" onClick={() => setVue({ type: 'recherche', q: '' })}><span aria-hidden>🔍</span><span className="truncate">Chercher un sujet</span></button>
+        <button type="button" onClick={() => setVue({ type: 'cartes' })} aria-label={T('Mes likes')} className="scroll-rond">♥</button>
+        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
+      </div>
+      <div className="flex min-h-6 items-center gap-3 px-4">
         <p className="min-w-0 flex-1 truncate text-sm font-semibold" data-scroll-matiere>{matiere && <><span aria-hidden>{matiere.icon || '📘'}</span> {T(matiere.short || matiere.name)}</>}</p>
         {serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', serie)}>🔥 ×{serie}</span>}
       </div>
+      {nouvelles.length > 0 && <button type="button" className="scroll-recu" onClick={() => (nouvelles.length === 1 ? ouvrir(nouvelles[0]) : setVue({ type: 'cartes' }))}>📬 {nouvelles.length === 1 ? T('{v0} t’a envoyé une carte', nouvelles[0].nom) : new Set(nouvelles.map((r) => r.de)).size === 1 ? T('{v0} t’a envoyé {v1} cartes', nouvelles[0].nom, nouvelles.length) : T('Tes amis t’ont envoyé {v0} cartes', nouvelles.length)}</button>}
       <div className="scroll-liste" ref={liste} tabIndex={0} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
         {!cartes.length && <Chargement />}
         {cartes.map((c, i) => (c.type === 'offre'
@@ -124,6 +224,11 @@ function FilAuHasard({ matieres }) {
           )
           : <Carte key={c.cle} c={c} fini={verdict(i, c)} />))}
       </div>
+      <ActionsScroll carte={cartes[index]?.ref && { ref: cartes[index].ref, sid: cartes[index].sid, titre: titreDeCarte(cartes[index]) }} onPartager={setPartage} />
+      {partage && <PartageScroll carte={partage} retour onFermer={() => setPartage(null)} />}
+      {vue?.type === 'recherche' && <RechercheScroll matieres={pretes} complet={complet} depart={vue.q} onFermer={() => setVue(null)} onOuvrir={(ref, q) => setVue({ type: 'mini', ref, q })} />}
+      {vue?.type === 'cartes' && <CartesGardees recues={recues} onOuvrir={ouvrir} onRetirer={retirer} onFermer={() => setVue(null)} />}
+      {vue?.type === 'mini' && <MiniCours reference={vue.ref} de={vue.de} onFermer={() => setVue(null)} onChercher={() => setVue({ type: 'recherche', q: vue.q || '' })} onOuvrir={(ref) => setVue({ type: 'mini', ref })} />}
     </div>,
     document.body,
   )
@@ -308,9 +413,9 @@ function Carte({ c, fini }) {
   const [retournee, setRetournee] = useState(false)
   const [choisi, setChoisi] = useState(null)
   return (
-    <section className="scroll-carte" data-genre={c.type} aria-label={T(PUCES[c.type])}>
-      <span className="scroll-puce">{T(PUCES[c.type])}</span>
-      {(c.type !== 'cours' || c.propre || c.titre !== 'Le cours') && <p className="text-xs opacity-70"><CourseText text={c.chapitre} /></p>}
+    <section className="scroll-carte" data-genre={c.type} aria-label={T(c.puce || PUCES[c.type])}>
+      <span className="scroll-puce">{T(c.puce || PUCES[c.type])}</span>
+      {c.titre !== c.chapitre && (c.type !== 'cours' || c.propre || c.titre !== 'Le cours') && <p className="text-xs opacity-70"><CourseText text={c.chapitre} /></p>}
       {c.type === 'flash' && (
         <>
           <button type="button" className="scroll-flash" aria-pressed={retournee} onClick={() => setRetournee((v) => !v)}>
@@ -342,7 +447,7 @@ function Carte({ c, fini }) {
         <>
           <h2 className="font-display text-2xl font-semibold">{c.propre ? <CourseText text={c.titre} /> : c.titre === 'Le cours' ? <CourseText text={c.chapitre} /> : T(c.titre)}</h2>
           <p className="scroll-cours whitespace-pre-line"><CourseText text={c.texte} /></p>
-          <Link to={`/subject/${c.sid}/theme/${c.tid}/chapter/${c.idx}`} className="lien-retour self-start">Voir le cours</Link>
+          {c.tid && <Link to={`/subject/${c.sid}/theme/${c.tid}/chapter/${c.idx}`} className="lien-retour self-start">Voir le cours</Link>}
         </>
       )}
       {c.type === 'trou' && <Trou c={c} fini={fini} />}
@@ -374,6 +479,7 @@ export function FluxScroll() {
   const [index, setIndex] = useState(0)
   const [jeu, setJeu] = useState({ bonnes: 0, essais: 0, serie: 0, meilleure: 0 })
   const [tour, setTour] = useState(0)
+  const [partage, setPartage] = useState(null)
   const liste = useRef(null)
   const faits = useRef(new Set())
   useEffect(() => {
@@ -427,6 +533,8 @@ export function FluxScroll() {
           </div>
         </section>
       </div>
+      <ActionsScroll carte={cartes[index] && { ref: refDeCarte({ ...cartes[index], tid, idx: chapitre.idx }), sid, titre: titreDeCarte(cartes[index]) }} onPartager={setPartage} />
+      {partage && <PartageScroll carte={partage} retour onFermer={() => setPartage(null)} />}
     </div>,
     document.body,
   )
