@@ -106,7 +106,7 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
         <button type="button" className="scroll-champ" aria-label={T('Chercher un sujet')} onClick={onChercher}><span aria-hidden>🔍</span><span className="truncate">{cours?.titre || '…'}</span></button>
         <button type="button" onClick={onFermer} aria-label={T('Retour au fil')} className="scroll-rond">✕</button>
       </div>
-      {de && <p className="px-4 pb-1 text-sm font-semibold">📬 {T('{v0} t’a envoyé cette carte', de)}</p>}
+      {de && <p className="scroll-ligne-haut pb-1 text-sm font-semibold">📬 {T('{v0} t’a envoyé cette carte', de)}</p>}
       {cartes.length > 1 && <div className="scroll-points" aria-hidden>{cartes.map((c, i) => <span key={c.cle} data-ici={i === index ? '1' : undefined} />)}</div>}
       <div className="scroll-liste" ref={liste} tabIndex={0} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
         {cours === undefined && <Chargement />}
@@ -206,7 +206,7 @@ function FilAuHasard({ matieres }) {
         <button type="button" onClick={() => setVue({ type: 'cartes' })} aria-label={T('Mes likes')} className="scroll-rond">♥</button>
         <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
       </div>
-      <div className="flex min-h-6 items-center gap-3 px-4">
+      <div className="scroll-ligne-haut flex min-h-8 items-center gap-3">
         <p className="min-w-0 flex-1 truncate text-sm font-semibold" data-scroll-matiere>{matiere && <><span aria-hidden>{matiere.icon || '📘'}</span> {T(matiere.short || matiere.name)}</>}</p>
         {serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', serie)}>🔥 ×{serie}</span>}
       </div>
@@ -456,7 +456,7 @@ function Carte({ c, fini }) {
       {c.type === 'ordre' && <Ordre c={c} fini={fini} />}
       {c.type === 'paires' && <Paires c={c} fini={fini} />}
       {c.type === 'mot' && <Mot c={c} fini={fini} />}
-      <p className="scroll-indice" aria-hidden>↑ Fais glisser pour continuer</p>
+      <p className="scroll-indice scroll-glisse" aria-hidden>↑ Fais glisser pour continuer</p>
     </section>
   )
 }
@@ -512,7 +512,7 @@ export function FluxScroll() {
     <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
       <h1 className="sr-only">Mode Scroll</h1>
       <div className="scroll-haut">
-        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="grid h-12 w-12 place-items-center rounded-full text-xl">✕</button>
+        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
         <div className="scroll-barre" role="progressbar" aria-valuemin={0} aria-valuemax={cartes.length} aria-valuenow={Math.min(index + 1, cartes.length)} aria-label={T('Avancement')}><span style={{ width: `${(Math.min(index + 1, cartes.length) / Math.max(1, cartes.length)) * 100}%` }} /></div>
         {jeu.serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', jeu.serie)}>🔥 ×{jeu.serie}</span>}
         <span className="text-xs tabular-nums">{Math.min(index + 1, cartes.length)} / {cartes.length}</span>
