@@ -1,35 +1,38 @@
 import { test, expect } from '@playwright/test'
 import { preparer, etatEleve } from './eleve.js'
 
-// Mode Scroll : un contenu par écran, ouvert à tous (aucun abonnement requis).
-test('choisir un thème, faire défiler, retourner une flashcard et répondre à une question', async ({ page }) => {
+// Mode Scroll : on appuie, des cours et des exercices au hasard défilent. Aucun chapitre à choisir.
+test('Scroll s’ouvre directement sur un cours au hasard, puis un exercice, et la suite arrive en défilant', async ({ page }) => {
   const erreurs = await preparer(page, etatEleve())
-  await page.goto('./#/scroll')
-  await expect(page.getByRole('heading', { name: 'Des exercices en faisant défiler' })).toBeVisible()
-  await page.locator('summary', { hasText: 'Gestion' }).first().click()
-  await page.locator('a[href^="#/scroll/gestion-finance/"]').first().click()
-  // l'élève choisit son chapitre
-  await expect(page.getByText('Choisis ton chapitre.')).toBeVisible()
-  await page.locator('a[href^="#/scroll/gestion-finance/"][href$="/2"]').first().click()
+  await page.goto('./#/accueil')
+  await page.locator('.home-tuile[href="#/scroll"]').click()
   const flux = page.getByRole('region', { name: 'Mode Scroll' })
-  await expect(flux).toBeVisible()
-  await expect(flux.locator('.scroll-carte[data-genre="cours"]')).toHaveCount(0)
   const cartes = flux.locator('.scroll-carte')
-  expect(await cartes.count()).toBeGreaterThan(20)
-  // défiler jusqu'à la première flashcard et la retourner
-  const flash = flux.locator('button.scroll-flash').first()
-  await flash.scrollIntoViewIfNeeded()
-  await flash.click()
-  await expect(flash).toHaveAttribute('aria-pressed', 'true')
-  // défiler jusqu'à la première question, y répondre
-  const choix = flux.locator('.scroll-choix button').first()
-  await choix.scrollIntoViewIfNeeded()
-  await choix.click()
-  await expect(flux.getByRole('status').first()).toBeVisible()
-  await page.screenshot({ path: '/tmp/claude-0/-home-user-NAH/b00c6cf6-33b6-5d76-a12d-45338d0a337c/scratchpad/scroll-qcm.png' })
+  await expect(cartes.first()).toHaveAttribute('data-genre', 'cours')
+  await expect(cartes.first().locator('.scroll-cours')).not.toBeEmpty()
+  await expect(cartes.first().getByRole('link', { name: 'Voir le cours' })).toHaveAttribute('href', /#\/subject\/.+\/theme\/.+\/chapter\/\d+/)
+  await expect(cartes.nth(1)).not.toHaveAttribute('data-genre', 'cours')
+  await expect(page.getByText(/Choisis (un|ton) chapitre/)).toHaveCount(0)
+  // le fil ne s'arrête pas : on descend de quinze cartes, il y en a toujours devant
+  for (let i = 1; i <= 15; i++) {
+    await expect.poll(() => cartes.count()).toBeGreaterThan(i + 1)
+    await flux.locator('.scroll-liste').evaluate((l, n) => l.scrollTo({ top: n * l.clientHeight }), i)
+  }
+  await expect.poll(() => cartes.count()).toBeGreaterThan(17)
+  // plusieurs matières se mélangent
+  await expect(flux.locator('[data-scroll-matiere]')).not.toBeEmpty()
+  const matieres = await cartes.locator('a[href*="/subject/"]').evaluateAll((l) => new Set(l.map((a) => a.getAttribute('href').split('/')[2])).size)
+  expect(matieres).toBeGreaterThan(2)
   await flux.getByRole('button', { name: 'Fermer le mode scroll' }).click()
-  await expect(page.getByText('Choisis ton chapitre.')).toBeVisible()
+  await expect(page).toHaveURL(/#\/accueil/)
   expect(erreurs).toEqual([])
+})
+
+test('un ancien lien vers le choix des chapitres ouvre le fil au hasard', async ({ page }) => {
+  await preparer(page, etatEleve())
+  await page.goto('./#/scroll/gestion-finance/gf-t1')
+  await expect(page).toHaveURL(/#\/scroll$/)
+  await expect(page.locator('.scroll-carte').first()).toHaveAttribute('data-genre', 'cours')
 })
 
 test('formats ludiques : compléter le cours, A ou B, remettre dans l’ordre, associer, mot mélangé', async ({ page }) => {
@@ -73,17 +76,19 @@ test('calcul : une saisie chiffrée est corrigée avec l’explication', async (
   expect(erreurs).toEqual([])
 })
 
-// Offre gratuite : un mode Scroll très limité (6 cartes par chapitre), avec le chemin vers Premium.
-test('offre gratuite : 6 cartes par chapitre puis une invitation à passer à Premium', async ({ page }) => {
+// Offre gratuite : six exercices par visite, puis les cours seuls, avec le chemin vers Premium.
+test('offre gratuite : six exercices, une invitation, puis des cours à volonté', async ({ page }) => {
   const erreurs = await preparer(page, etatEleve(), { abonnement: null })
-  await page.goto('./#/scroll/gestion-finance/gf-t1')
-  await expect(page.locator('[data-scroll-gratuit]')).toBeVisible()
-  await page.locator('a[href^="#/scroll/gestion-finance/"][href$="/2"]').first().click()
+  await page.goto('./#/scroll')
   const flux = page.getByRole('region', { name: 'Mode Scroll' })
-  await expect(flux).toBeVisible()
-  // 6 cartes d'exercice + la carte de fin
-  await expect(flux.locator('.scroll-carte')).toHaveCount(7)
+  const cartes = flux.locator('.scroll-carte')
+  await expect(cartes.first()).toBeVisible()
+  for (let i = 1; i <= 16; i++) {
+    await expect.poll(() => cartes.count()).toBeGreaterThan(i + 1)
+    await flux.locator('.scroll-liste').evaluate((l, n) => l.scrollTo({ top: n * l.clientHeight }), i)
+  }
   await expect(flux.locator('[data-scroll-limite]')).toHaveCount(1)
+  await expect(flux.locator('.scroll-carte[data-genre]:not([data-genre="cours"])')).toHaveCount(6)
   expect(erreurs).toEqual([])
 })
 

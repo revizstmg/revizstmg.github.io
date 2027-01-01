@@ -1,5 +1,5 @@
-// Scroll : les exercices d'UN chapitre, un par écran, qu'on fait défiler vers le haut. Pas de cours ici :
-// uniquement des jeux (phrase à compléter, mot mélangé, A ou B, remise en ordre, association, questions,
+// Scroll : une carte par écran, qu'on fait défiler vers le haut. La page /scroll mélange toutes les matières
+// (voir « Fil au hasard », en bas). Les exercices d'un chapitre sont des jeux (phrase à compléter, mot mélangé, A ou B, remise en ordre, association, questions,
 // flashcards). Tout vient du cours et des exercices du chapitre, rien n'est inventé ; plusieurs jeux peuvent
 // reprendre la même notion sous des formes différentes, ce qui aide à la retenir.
 // Les exercices fabriqués automatiquement passent par des filtres de qualité : pièges de même forme que la
@@ -343,15 +343,79 @@ export function construireFlux(themeId, idx, { max = MAX_CARTES, souple = false 
   return cartes.length < PLANCHER && !souple ? (() => { const r = construireFlux(themeId, idx, { max, souple: true }); return r.length > cartes.length ? r : cartes })() : cartes
 }
 
-// Chapitres d'un thème, pour la page de choix.
+// Chapitres d'un thème.
 export function chapitresDuTheme(themeId) {
   return chapitresDe(ALL_CHAPTERS[themeId]).map((c) => ({ idx: c.idx, titre: c.title }))
 }
 
-// Les exercices d'un chapitre sont tirés une fois par visite : le nombre annoncé sur la page de choix est celui qu'on trouve.
+// Les exercices d'un chapitre sont tirés une fois par visite.
 const MEMO = new Map()
 export function exercicesDuChapitre(themeId, idx) {
   const k = `${themeId}::${idx}`
   if (!MEMO.has(k)) MEMO.set(k, construireFlux(themeId, idx))
   return MEMO.get(k)
 }
+
+// ---- Fil au hasard : des points de cours et des exercices, sans rien choisir ----
+// Un point de cours tient sur un écran et se comprend seul : une idée clé, un piège, une formule,
+// ou un paragraphe qui définit une notion (terme en gras). Le texte est celui du cours, sans changement.
+const TITRES_POINT = { tip: 'À retenir', warning: 'Attention au piège', formula: 'La formule', p: 'Le cours', list: 'Le cours' }
+const LONGUEUR_POINT = 520
+// Un paragraphe qui commence ainsi s'appuie sur la phrase d'avant : isolé, il ne voudrait rien dire.
+const SUITE = /^(?:il|elle|ils|elles|on|ce|cet|cette|ces|cela|ça|c’est|c'est|mais|donc|or|ainsi|ici|mieux|en effet|de plus|enfin|puis|ensuite|alors|autrement|résultat|à l’inverse|au contraire|en revanche|cependant|toutefois|l’autre|le second|la seconde|d’où|voici|celui|celle|ceux|lui|leur|dans ce|dans cet|même|aussi|sa|son|ses)(?=[\s,:’'])/iu
+// Les morceaux d'un exercice corrigé (énoncé, étapes, commentaire) ne sont pas des points de cours.
+const CORRIGE = /^\**(?:énoncé|étape|commentaire|corrigé|correction|question|réponse|consigne|solution|thèse|calcul|données|travail|sujet|plan)(?!\p{L})/iu
+export function pointsDuCours(themeId, idx) {
+  const ch = chapitresDe(ALL_CHAPTERS[themeId])[Number(idx)]
+  const blocs = ch?.section?.blocks || []
+  return blocs.flatMap((b, i) => {
+    const point = (texte, titre) => [{ type: 'cours', titre: titre || TITRES_POINT[b.t], propre: !!titre, texte, chapitre: ch.title }]
+    if ((b.t === 'tip' || b.t === 'warning') && typeof b.c === 'string' && b.c.length <= LONGUEUR_POINT) return point(b.c, b.h)
+    if (b.t === 'formula' && typeof b.c === 'string' && b.c.length <= 200) return point(b.c)
+    if (b.t === 'p' && typeof b.c === 'string' && /\*\*/.test(b.c) && b.c.length >= 80 && b.c.length <= LONGUEUR_POINT && !SUITE.test(b.c.replace(/^\W*\*\*/, '')) && !CORRIGE.test(b.c) && !/[:;]\s*$/.test(b.c)) return point(b.c)
+    // Une liste garde la phrase qui l'annonce.
+    const avant = blocs[i - 1]
+    if (b.t === 'list' && Array.isArray(b.c) && avant?.t === 'p' && typeof avant.c === 'string' && /:\s*$/.test(avant.c) && !SUITE.test(avant.c) && !CORRIGE.test(avant.c)) {
+      const texte = `${avant.c}\n${b.c.map((x) => `• ${x}`).join('\n')}`
+      if (b.c.every((x) => typeof x === 'string') && texte.length <= LONGUEUR_POINT) return point(texte)
+    }
+    return []
+  })
+}
+
+// Tire les cartes une paire à la fois : un point de cours, puis un exercice du même chapitre. Les matières
+// alternent, et un chapitre ne revient qu'après tous les autres de sa matière.
+export function creerTirage() {
+  const files = new Map()
+  let tour = []
+  let derniere = null
+  let numero = 0
+  const vus = new Set()
+  const auHasard = (cartes, cle) => { const neuves = cartes.filter((c) => !vus.has(`${cle}|${empreinteCarte(c)}`)); return melange(neuves.length ? neuves : cartes)[0] }
+  return function tirer(matieres, { exercices = true } = {}) {
+    // Un chapitre sans point court est passé ; la borne évite de chercher sans fin.
+    for (let essai = 0; essai < 60 && matieres.length; essai++) {
+      tour = tour.filter((id) => matieres.some((s) => s.id === id))
+      if (!tour.length) {
+        tour = melange(matieres.map((s) => s.id))
+        if (tour.length > 1 && tour[0] === derniere) tour.push(tour.shift())
+      }
+      const sid = tour[0]
+      if (!files.get(sid)?.length) {
+        const themes = matieres.find((s) => s.id === sid).chapters
+        files.set(sid, melange(themes.flatMap((th) => chapitresDuTheme(th.id).map((c) => ({ tid: th.id, idx: c.idx })))))
+      }
+      const ou = files.get(sid).pop()
+      const points = ou ? pointsDuCours(ou.tid, ou.idx) : []
+      if (!points.length) { if (!files.get(sid).length) tour.shift(); continue }
+      tour.shift()
+      derniere = sid
+      const cle = `${ou.tid}/${ou.idx}`
+      return [auHasard(points, cle), exercices && auHasard(exercicesDuChapitre(ou.tid, ou.idx), cle)].filter(Boolean)
+        .map((c) => { const id = `${cle}/${empreinteCarte(c)}`; vus.add(`${cle}|${empreinteCarte(c)}`); numero += 1; return { ...c, ...ou, sid, cle: `${numero}`, id } })
+    }
+    return []
+  }
+}
+// De quoi reconnaître une carte d'une visite à l'autre (l'ordre des exercices change à chaque chargement).
+const empreinteCarte = (c) => `${c.type}:${norm(c.recto || c.q || c.prompt || c.mot || c.texte || c.paires?.[0]?.g || c.etapes?.[0] || c.consigne).slice(0, 60)}`

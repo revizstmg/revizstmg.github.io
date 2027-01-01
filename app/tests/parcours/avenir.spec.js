@@ -27,7 +27,7 @@ test('inconnues : pas de fausse recommandation, effacement limité au questionna
 test('menu desktop : accès à Parcours Avenir',async({page})=>{
  await preparer(page,etatEleve(),{abonnement:null});await page.setViewportSize({width:1280,height:900});await page.goto('/#/accueil')
  await page.getByRole('button',{name:'Menu',exact:true}).click();const dialog=page.getByRole('dialog',{name:'Menu'})
- await dialog.locator('summary').filter({hasText:/outils/i}).click();await dialog.getByRole('link',{name:/Parcours Avenir/}).click()
+ await dialog.getByRole('link',{name:/Parcours Avenir/}).click()
  await expect(page.getByRole('heading',{name:'Parcours Avenir',exact:true})).toBeVisible()
 })
 test('questionnaire anglais utilisable avec les services externes bloqués',async({page})=>{

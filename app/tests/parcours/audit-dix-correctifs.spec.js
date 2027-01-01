@@ -16,7 +16,7 @@ async function micro(page){
   }
  })
  await page.goto('./#/grand-oral');await attendreAccueil(page)
- await page.getByRole('button',{name:/M'entraîner à l'oral/}).click()
+ await page.getByRole('tab',{name:/M’entraîner/}).click()
 }
 test('micro : permission arrivée après départ, flux arrêté sans enregistrement',async({page})=>{
  await micro(page)

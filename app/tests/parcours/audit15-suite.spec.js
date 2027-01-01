@@ -4,10 +4,10 @@ import { preparer, attendreAccueil, etatEleve } from './eleve.js'
 test('Grand Oral : une source commencée est retrouvée après un rechargement', async ({ page }) => {
   await preparer(page)
   await page.goto('./#/grand-oral'); await attendreAccueil(page)
-  await page.getByRole('tab', { name: /Sources/ }).click()
+  await page.getByRole('tab', { name: /Mes sources/ }).click()
   await page.getByLabel('Titre *').fill('Les délais de paiement')
   await page.reload(); await attendreAccueil(page)
-  await page.getByRole('tab', { name: /Sources/ }).click()
+  await page.getByRole('tab', { name: /Mes sources/ }).click()
   await expect(page.getByLabel('Titre *')).toHaveValue('Les délais de paiement')
 })
 

@@ -9,7 +9,7 @@ test('« Ma séance du jour » : la première question est à l’écran', async
   const erreurs = await preparer(page)
   await page.goto('./#/accueil')
   await attendreAccueil(page)
-  await page.locator('.home-destinations a[href="#/revision"]').click()
+  await page.locator('.home-tuile[href="#/revision"]').click()
   await page.locator('a[href="#/seance"]').click()
   const exercice = page.locator('[data-exercice]')
   await expect(exercice).toContainText(/Étape 1\/1 · Avancer dans le cours/)

@@ -50,3 +50,6 @@
 .scroll-saisie[data-etat="faux"] { border-color: #dc2626; background: rgb(220 38 38 / .12); }
 .scroll-tri { min-width: 0; overflow-wrap: anywhere; white-space: normal; }
 .scroll-tri-grille > * { min-width: 0; }
+
+/* Point de cours : un texte un peu plus long qu'une question, lisible d'un coup d'œil. */
+.scroll-cours { font-size: clamp(1.05rem, 4.3vw, 1.3rem); line-height: 1.6; }

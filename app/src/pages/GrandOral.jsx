@@ -10,7 +10,7 @@ import { useT } from '../i18n.js'
 import { Rich, Ring } from '../components/ui.jsx'
 import AudioRecorder from '../components/AudioRecorder.jsx'
 import {
-  CHAMP, ETIQUETTE, LIEN, Pli, Detail, Onglets, OngletSources, OngletAnalyse, OngletArguments,
+  CHAMP, ETIQUETTE, LIEN, Pli, Detail, Etapes, OngletSources, OngletAnalyse, OngletArguments,
   noteGlobale, virgule, analyseTexte, argumentsTexte, sourcesTexte, aDuContenu, rempli, telecharger,
 } from '../components/DossierProjet.jsx'
 
@@ -24,12 +24,6 @@ import {
 // Tout est sauvegardé avec la progression (state.grandOral).
 const CONTENU = GRAND_ORAL
 const GRILLE = CONTENU.aei.grille
-const ONGLETS = [
-  { id: 'consignes', icon: '📋', labelKey: 'egTabRules' },
-  { id: 'sources', icon: '📚', labelKey: 'egTabSources' },
-  { id: 'analyse', icon: '🔍', labelKey: 'egTabAnalysis' },
-  { id: 'arguments', icon: '🧩', labelKey: 'egTabArguments' },
-]
 const QUESTIONS = [{ id: 'q1', label: 'Question 1' }, { id: 'q2', label: 'Question 2' }]
 const questionDe = (a) => (a.question === 'q2' ? 'q2' : 'q1')
 
@@ -73,9 +67,18 @@ export default function GrandOral() {
 function GrandOralPage() {
   const { state, setGrandOral } = useStore()
   const t = useT()
-  const [onglet, setOnglet] = useState('consignes')
+  const [onglet, setOnglet] = useState('questions')
   const go = { ...grandOralVide(), ...(state.grandOral || {}) }
-  const nb = { sources: go.sources.length, arguments: go.arguments.length }
+  const ecrites = QUESTIONS.filter((q) => String(go[q.id] || '').trim()).length
+  const aFaire = <span>À faire</span>
+  const etapes = [
+    { id: 'questions', titre: 'Mes 2 questions', action: 'écrire mes questions', fait: ecrites === 2, detail: `${ecrites} / 2` },
+    { id: 'sources', titre: 'Mes sources', action: 'ajouter une source', fait: go.sources.length > 0, detail: go.sources.length || aFaire },
+    { id: 'analyse', titre: 'Mon analyse', action: 'analyser l’organisation', fait: analyseTexte(go.analyse).length > 0, detail: analyseTexte(go.analyse).length ? <span>Commencée</span> : aFaire },
+    { id: 'arguments', titre: 'Mes arguments', action: 'écrire un argument', fait: go.arguments.length > 0, detail: go.arguments.length || aFaire },
+    { id: 'entrainement', titre: 'M’entraîner', action: 'm’entraîner à l’oral', fait: !!go.entraine, detail: <span>Chrono et micro</span> },
+    { id: 'note', titre: 'Me noter', action: 'me noter comme le jury', fait: go.autoNote != null, detail: go.autoNote != null ? `${virgule(go.autoNote)}/20` : <span>Grille du jury</span> },
+  ]
   const questions = QUESTIONS.map((q) => ({ ...q, texte: go[q.id] }))
 
   return (
@@ -96,11 +99,13 @@ function GrandOralPage() {
         ))}
       </div>
 
-      <Onglets onglets={ONGLETS.map((o) => ({ ...o, label: t(o.labelKey) }))} actif={onglet} choisir={setOnglet} label={t('grandOral')} nb={nb} />
+      <Etapes etapes={etapes} actif={onglet} choisir={setOnglet} label={t('grandOral')} />
 
-      {onglet === 'consignes' && <Consignes go={go} maj={setGrandOral} track={state.track} />}
+      {onglet === 'questions' && <Consignes go={go} maj={setGrandOral} track={state.track} />}
       {onglet === 'sources' && <OngletSources d={go} maj={setGrandOral} />}
       {onglet === 'analyse' && <OngletAnalyse d={go} maj={setGrandOral} />}
+      {onglet === 'entrainement' && <section className="card p-4"><h2 className="mb-2 font-display text-lg font-medium">M'entraîner à l'oral</h2><Entrainement demarre={() => { if (!go.entraine) setGrandOral({ entraine: true }) }} /></section>}
+      {onglet === 'note' && <section className="card p-4"><h2 className="mb-2 font-display text-lg font-medium">M'auto-évaluer comme le jury</h2><AutoEval noter={(autoNote) => setGrandOral({ autoNote })} /></section>}
       {onglet === 'arguments' && (
         <OngletArguments d={go} maj={setGrandOral} grille={GRILLE} aei={CONTENU.aei} questions={questions} versSources={() => setOnglet('sources')}
           notion={{ label: 'Notion de ta spécialité utilisée', exemple: 'Ex. : besoin en fonds de roulement, fidélisation…' }}
@@ -108,7 +113,7 @@ function GrandOralPage() {
             <section className="card space-y-2 p-4" style={{ boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 35%, transparent)' }}>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Mes questions</p>
               {questions.map((q) => (
-                <p key={q.id} className="font-display text-lg leading-snug"><span className="text-sm font-semibold" style={LIEN}><TextePublic text={q.label} /> · </span>{q.texte || 'À écrire dans l’onglet « Consignes ».'}</p>
+                <p key={q.id} className="font-display text-lg leading-snug"><span className="text-sm font-semibold" style={LIEN}><TextePublic text={q.label} /> · </span>{q.texte || 'À écrire à l’étape « Mes 2 questions ».'}</p>
               ))}
             </section>
           )} />
@@ -221,14 +226,6 @@ function Consignes({ go, maj, track }) {
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">★ Ta spécialité. Ce sont des exemples pour t’inspirer : tes deux questions se choisissent avec tes professeurs.</p>
       </Pli>
 
-      <Pli icon="⏱️" titre="M'entraîner à l'oral" sous="Chronomètre aux durées de l'épreuve, enregistrement">
-        <Entrainement />
-      </Pli>
-
-      <Pli icon="📝" titre="M'auto-évaluer comme le jury" sous={`${CONTENU.autoEval.length} critères, une note sur 20`}>
-        <AutoEval />
-      </Pli>
-
       {cours.length > 0 && (
         <Pli icon="📖" titre="Revoir le cours" sous="Pour préparer l'échange avec le jury">
           <div className="grid gap-2">
@@ -253,7 +250,7 @@ function Consignes({ go, maj, track }) {
 // ---- Entraînement : chronomètre aux durées de l'épreuve -------------------------
 const deux = (n) => String(n).padStart(2, '0')
 
-function Entrainement() {
+function Entrainement({ demarre }) {
   const PRATIQUE = CONTENU.pratique
   const [choix, setChoix] = useState(PRATIQUE[1].key)
   const [total, setTotal] = useState(PRATIQUE[1].min * 60)
@@ -308,7 +305,7 @@ function Entrainement() {
             </span>
           )} />
         <div className="mt-4 flex w-full max-w-xs gap-2">
-          <button onClick={() => { if (reste === 0) setReste(total); setEnCours((r) => !r) }}
+          <button onClick={() => { demarre(); if (reste === 0) setReste(total); setEnCours((r) => !r) }}
             className="flex-1 rounded-2xl px-4 py-3 text-base font-semibold text-white shadow-md transition hover:opacity-90" style={{ backgroundColor: 'var(--c-accent-fort)' }}>
             {enCours ? '⏸ Pause' : reste === 0 ? '↺ Recommencer' : '▶ Démarrer'}
           </button>
@@ -322,7 +319,7 @@ function Entrainement() {
 }
 
 // ---- Auto-évaluation sur les critères du jury -----------------------------------
-function AutoEval() {
+function AutoEval({ noter }) {
   const CRITERES = CONTENU.autoEval
   const [notes, setNotes] = useState({})
   const note = noteAutoEval(notes)
@@ -343,7 +340,7 @@ function AutoEval() {
             <span className="flex items-center gap-2 text-sm font-medium"><span aria-hidden>{c.icon}</span> <TextePublic text={c.label} /></span>
             <div className="flex gap-1.5">
               {[1, 2, 3, 4, 5].map((n) => (
-                <button key={n} onClick={() => setNotes((p) => ({ ...p, [c.key]: n }))} aria-label={`${c.label} : ${n} sur 5`} aria-pressed={notes[c.key] === n}
+                <button key={n} onClick={() => { const suite = { ...notes, [c.key]: n }; setNotes(suite); const total = noteAutoEval(suite); if (total != null) noter(total) }} aria-label={`${c.label} : ${n} sur 5`} aria-pressed={notes[c.key] === n}
                   className="grid h-8 w-8 place-items-center rounded-lg text-sm font-semibold transition"
                   style={(notes[c.key] || 0) >= n ? { backgroundColor: 'var(--c-accent-fort)', color: '#fff' } : { backgroundColor: 'color-mix(in srgb, var(--c-accent) 12%, transparent)', color: 'var(--c-accent-texte)' }}>
                   {n}

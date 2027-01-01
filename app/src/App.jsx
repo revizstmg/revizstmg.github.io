@@ -21,7 +21,6 @@ const JeuMathsPage = lazy(() => import('./pages/JeuMathsPage.jsx'))
 const RevisionMaths = lazy(() => import('./pages/RevisionMaths.jsx'))
 const ChoixModeMaths = lazy(() => import('./pages/RevisionMaths.jsx').then((m) => ({ default: m.ChoixModeMaths })))
 const ModeScroll = lazy(() => import('./pages/ModeScroll.jsx'))
-const ChapitresScroll = lazy(() => import('./pages/ModeScroll.jsx').then((m) => ({ default: m.ChapitresScroll })))
 const FluxScroll = lazy(() => import('./pages/ModeScroll.jsx').then((m) => ({ default: m.FluxScroll })))
 const Landing = lazy(() => import('./pages/Landing.jsx'))
 const Home = lazy(() => import('./pages/Home.jsx'))
@@ -173,7 +172,7 @@ export default function App() {
         <Route path="/parent" element={<Parent />} />
         <Route path="/admin" element={<Admin />} />
         <Route path="/scroll" element={<ModeScroll />} />
-        <Route path="/scroll/:sid/:tid" element={<ContenuMatiere><ChapitresScroll /></ContenuMatiere>} />
+        <Route path="/scroll/:sid/:tid" element={<Navigate to="/scroll" replace />} />
         <Route path="/scroll/:sid/:tid/:cidx" element={<ContenuMatiere><FluxScroll /></ContenuMatiere>} />
         <Route path="/excellence-economique" element={<Excellence />} />
         <Route path="/bac-blanc" element={<ContenuFiliere><BacBlanc /></ContenuFiliere>} />

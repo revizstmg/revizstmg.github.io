@@ -72,7 +72,6 @@ test('accueil : le menu garde l’accès au parcours',async({page})=>{
  const errors=await preparer(page,etatEleve(),{abonnement:'ultimate'})
  await page.goto('./#/accueil');await attendreAccueil(page)
  await page.getByRole('button',{name:'Menu',exact:true}).click()
- await page.getByRole('dialog',{name:'Menu',exact:true}).getByText('Plus d’outils',{exact:true}).click()
  await page.getByRole('dialog',{name:'Menu',exact:true}).getByRole('link',{name:'Mon parcours',exact:true}).click()
  await expect(page).toHaveURL(/#\/parcours/)
  await expect(page.getByRole('heading',{name:'Construisons ton parcours'})).toBeVisible()

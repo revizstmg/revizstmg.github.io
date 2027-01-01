@@ -8,7 +8,7 @@ import { SUBJECTS } from '../data/index.js'
 import { Rich } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
 import {
-  CHAMP, ETIQUETTE, LIEN, Pli, Detail, Onglets, OngletSources, OngletAnalyse, OngletArguments,
+  CHAMP, ETIQUETTE, LIEN, Pli, Detail, Etapes, OngletSources, OngletAnalyse, OngletArguments,
   noteGlobale, virgule, analyseTexte, argumentsTexte, sourcesTexte, aDuContenu, rempli, telecharger,
 } from '../components/DossierProjet.jsx'
 
@@ -22,13 +22,6 @@ import {
 // Oral (components/DossierProjet.jsx).
 const CONTENU = ETUDE_GESTION
 const GRILLE = CONTENU.aei.grille
-const ONGLETS = [
-  { id: 'consignes', icon: '📋', labelKey: 'egTabRules' },
-  { id: 'sources', icon: '📚', labelKey: 'egTabSources' },
-  { id: 'analyse', icon: '🔍', labelKey: 'egTabAnalysis' },
-  { id: 'arguments', icon: '🧩', labelKey: 'egTabArguments' },
-]
-
 // Le dossier en texte brut : problématique, analyse, arguments A-E-I et sources.
 export function dossierTexte(eg) {
   const sources = eg.sources || []
@@ -55,9 +48,17 @@ export default function EtudeGestion() {
 function EtudeGestionPage() {
   const { state, setEtudeGestion } = useStore()
   const t = useT()
-  const [onglet, setOnglet] = useState('consignes')
+  const [onglet, setOnglet] = useState('projet')
   const eg = state.etudeGestion || {}
   const nb = { sources: (eg.sources || []).length, arguments: (eg.arguments || []).length }
+  const analyse = analyseTexte(eg.analyse).length > 0
+  const aFaire = <span>À faire</span>
+  const etapes = [
+    { id: 'projet', titre: 'Mon projet', action: 'écrire ma problématique', fait: rempli(eg.problematique), detail: rempli(eg.problematique) ? <span>Écrit</span> : <span>Thème et problématique</span> },
+    { id: 'sources', titre: 'Mes sources', action: 'ajouter une source', fait: nb.sources > 0, detail: nb.sources || aFaire },
+    { id: 'analyse', titre: 'Mon analyse', action: 'analyser l’organisation', fait: analyse, detail: analyse ? <span>Commencée</span> : aFaire },
+    { id: 'arguments', titre: 'Mes arguments', action: 'écrire un argument', fait: nb.arguments > 0, detail: nb.arguments || aFaire },
+  ]
 
   return (
     <div className="animate-lux mx-auto max-w-2xl space-y-5">
@@ -68,9 +69,9 @@ function EtudeGestionPage() {
         <p className="mx-auto mt-2 max-w-lg text-sm text-slate-500 dark:text-slate-400"><TextePublic text={CONTENU.intro} /></p>
       </header>
 
-      <Onglets onglets={ONGLETS.map((o) => ({ ...o, label: t(o.labelKey) }))} actif={onglet} choisir={setOnglet} label={t('egTitle')} nb={nb} />
+      <Etapes etapes={etapes} actif={onglet} choisir={setOnglet} label={t('egTitle')} />
 
-      {onglet === 'consignes' && <Consignes eg={eg} maj={setEtudeGestion} />}
+      {onglet === 'projet' && <Consignes eg={eg} maj={setEtudeGestion} />}
       {onglet === 'sources' && <OngletSources d={eg} maj={setEtudeGestion} />}
       {onglet === 'analyse' && <OngletAnalyse d={eg} maj={setEtudeGestion} />}
       {onglet === 'arguments' && (
@@ -79,7 +80,7 @@ function EtudeGestionPage() {
           entete={(
             <section className="card p-4" style={{ boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 35%, transparent)' }}>
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Ma problématique</p>
-              <p className="mt-1 font-display text-lg">{eg.problematique || 'À écrire dans l’onglet « Consignes ».'}</p>
+              <p className="mt-1 font-display text-lg">{eg.problematique || 'À écrire à l’étape « Mon projet ».'}</p>
             </section>
           )} />
       )}

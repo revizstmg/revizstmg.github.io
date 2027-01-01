@@ -13,8 +13,7 @@ test('étude de gestion : catégories, source, analyse, argument A-E-I évalué,
   await attendreAccueil(page)
   // L’étude de gestion reste accessible depuis le menu.
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
-  await page.getByRole('dialog', { name: 'Menu', exact: true }).getByText('Plus d’outils', { exact: true }).click()
-  await page.getByRole('link', { name: /Étude de gestion/ }).first().click()
+  await page.getByRole('dialog', { name: 'Menu', exact: true }).getByRole('link', { name: /Étude de gestion/ }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Étude de gestion' })).toBeVisible()
 
   // Les règles sont repliées : rien n'est affiché avant d'appuyer.
@@ -31,7 +30,7 @@ test('étude de gestion : catégories, source, analyse, argument A-E-I évalué,
   await expect(page.getByRole('button', { name: /Mon dossier/ })).toContainText('1 / 5 parties prêtes')
 
   // Une source.
-  await page.getByRole('tab', { name: /Sources/ }).click()
+  await page.getByRole('tab', { name: /Mes sources/ }).click()
   await page.getByRole('button', { name: 'Ajouter la source' }).click()
   await expect(page.getByRole('alert')).toContainText('titre')
   await page.getByRole('combobox', { name: 'Type' }).selectOption('Entretien')
@@ -45,7 +44,7 @@ test('étude de gestion : catégories, source, analyse, argument A-E-I évalué,
   await expect(page.getByText('Mme Martin, « Entretien avec la gérante », mars 2026')).toBeVisible()
 
   // L'analyse : tableau de caractérisation, diagnostic interne et externe, PESTEL.
-  await page.getByRole('tab', { name: /Analyse/ }).click()
+  await page.getByRole('tab', { name: /Mon analyse/ }).click()
   await expect(page.getByLabel('Organisation étudiée')).toHaveValue('Boulangerie Martin')
   await page.getByRole('button', { name: /Tableau de caractérisation/ }).click()
   await expect(page.getByRole('table')).toBeVisible()
@@ -62,7 +61,7 @@ test('étude de gestion : catégories, source, analyse, argument A-E-I évalué,
   await expect(page.getByRole('button', { name: /^PESTEL/ })).toContainText('1 / 6 facteurs analysés')
 
   // Un argument A-E-I relié à la source.
-  await page.getByRole('tab', { name: /Arguments/ }).click()
+  await page.getByRole('tab', { name: /Mes arguments/ }).click()
   await expect(page.getByText('Comment la boulangerie mesure-t-elle sa performance ?')).toBeVisible()
   await page.getByLabel('A - Affirmation *').fill('La boulangerie suit sa marge chaque mois.')
   await page.getByLabel('E - Explication').fill('La marge mesure la valeur créée par chaque vente.')
@@ -84,7 +83,7 @@ test('étude de gestion : catégories, source, analyse, argument A-E-I évalué,
   await page.waitForTimeout(800)
   await page.reload()
   await page.goto('./#/etude-de-gestion')
-  await page.getByRole('tab', { name: /Arguments \(1\)/ }).click()
+  await page.getByRole('tab', { name: /Mes arguments/ }).click()
   await expect(page.getByRole('button', { name: /1\. La boulangerie suit sa marge/ })).toContainText('Note : 5/5')
 
   // Le dossier se télécharge, avec l'auto-évaluation.

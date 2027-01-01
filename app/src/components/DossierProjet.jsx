@@ -151,20 +151,37 @@ export function Detail({ repere, titre, children }) {
   )
 }
 
-export function Onglets({ onglets, actif, choisir, label, nb = {} }) {
+// Les étapes du projet, toutes visibles : ce qui est fait (✓), ce qui reste, et la prochaine à un toucher.
+// Chaque étape : { id, titre, detail, fait, action } (`action` : le texte du bouton « prochaine étape »).
+export function Etapes({ etapes, actif, choisir, label }) {
+  const faites = etapes.filter((e) => e.fait).length
+  const suivante = etapes.find((e) => !e.fait)
   return (
-    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label={label}>
-      {onglets.map((o) => {
-        const est = actif === o.id
-        return (
-          <button key={o.id} role="tab" aria-selected={est} onClick={() => choisir(o.id)}
-            className={`rounded-xl px-1.5 py-2.5 text-xs font-semibold transition sm:text-sm ${est ? 'text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300'}`}
-            style={est ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>
-            <span aria-hidden>{o.icon}</span> {o.label}{nb[o.id] ? ` (${nb[o.id]})` : ''}
-          </button>
-        )
-      })}
-    </div>
+    <section className="card space-y-3 p-3">
+      <p className="flex items-baseline justify-between gap-2 px-1 text-sm font-semibold"><span>Ma préparation</span><span className="text-xs font-normal">{`${faites} étapes faites sur ${etapes.length}`}</span></p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3" role="tablist" aria-label={label}>
+        {etapes.map((e, k) => {
+          const est = actif === e.id
+          return (
+            <button key={e.id} type="button" role="tab" aria-selected={est} data-etape={e.id} data-fait={e.fait ? '1' : undefined} onClick={() => choisir(e.id)}
+              className={`flex min-h-[52px] items-center gap-2 rounded-xl px-2 py-1.5 text-start transition ${est ? 'text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200'}`}
+              style={est ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>
+              <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${e.fait ? 'bg-emerald-700 text-white' : 'border border-current'}`} aria-hidden>{e.fait ? '✓' : k + 1}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold leading-tight"><TextePublic text={e.titre} /></span>
+                <span className="block text-xs">{e.detail}</span>
+              </span>
+              {e.fait && <span className="sr-only">Étape faite</span>}
+            </button>
+          )
+        })}
+      </div>
+      {suivante && suivante.id !== actif && (
+        <button type="button" data-etape-suivante onClick={() => choisir(suivante.id)} className="btn-primary w-full">
+          <span><span>Prochaine étape :</span> <TextePublic text={suivante.action} /></span>
+        </button>
+      )}
+    </section>
   )
 }
 
