@@ -4,9 +4,8 @@ import { preparer, attendreAccueil, etat, etatEleve, AUJOURDHUI } from './eleve.
 
 const ID = '00000000-0000-4000-8000-000000000001'
 async function rubrique(page,name){
- await page.locator('.class-menu-trigger').click()
- await page.getByRole('dialog').getByRole('button',{name,exact:true}).click()
- await expect(page.getByRole('dialog')).not.toBeVisible()
+ const bouton=page.locator('.class-navigation').getByRole('button',{name,exact:true})
+ await bouton.click();await expect(bouton).toHaveAttribute('aria-current','page')
 }
 
 async function ouvrir(page, role,extra={}) {
@@ -166,9 +165,8 @@ for(const [role,theme] of [['prof','light'],['eleve','dark']])test('espace class
  await page.evaluate(theme=>{const s=JSON.parse(localStorage.getItem('stmg_progress_v2'));s.theme=theme;localStorage.setItem('stmg_progress_v2',JSON.stringify(s))},theme)
  await page.reload();await attendreAccueil(page)
  const cookie=page.getByRole('button',{name:'OK',exact:true});if(await cookie.isVisible())await cookie.click()
- await expect(page.locator('.class-stat-grid')).toBeVisible()
- await expect(page.locator('.class-menu-trigger')).toBeVisible()
- await expect(page.locator('.class-desktop-navigation')).not.toBeVisible()
+ await expect(page.locator('.class-tiles')).toBeVisible()
+ await expect(page.locator('.class-navigation')).toBeVisible()
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false)
  await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'||a.effect?.getComputedTiming().iterations===Infinity))
  expect((await new AxeBuilder({page}).include('main').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([])
@@ -197,10 +195,9 @@ for(const theme of ['light','dark'])test('professeur : suivi, groupes et réglag
  const subjects=Object.fromEntries(['gestion-finance','management','droit','economie','maths','philosophie','histoire-geo','langues'].map(key=>[key,100]))
  server.memberRows=[{device_id:'student-a',name:'Inès Test',role:'eleve',xp:10,streak:1,courses_week:0,active_day:AUJOURDHUI,subjects:{}},{device_id:'student-b',name:'Tom Test',role:'eleve',xp:200,streak:5,courses_week:3,active_day:AUJOURDHUI,subjects}]
  const cookie=page.getByRole('button',{name:'OK',exact:true});if(await cookie.isVisible())await cookie.click()
- await rubrique(page,'Suivi et gestion')
+ await rubrique(page,'Suivi')
  for(const name of ['Tableau','Groupes','Réglages']){
-  await rubrique(page,name==='Tableau'?'Suivi et gestion':name==='Réglages'?'Réglages de la classe':name)
-  await expect(page.locator('.class-prof-navigation')).not.toBeVisible()
+  await rubrique(page,name==='Tableau'?'Suivi':name)
   await page.waitForTimeout(300)
   await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'||a.effect?.getComputedTiming().iterations===Infinity))
   expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false)
@@ -209,16 +206,13 @@ for(const theme of ['light','dark'])test('professeur : suivi, groupes et réglag
  }
  expect(errors).toEqual([])
 })
-for(const [role,lang,label] of [['prof','de','Übersicht'],['eleve','ar','نظرة عامة']])test('classe traduite hors ligne : '+lang,async({page})=>{
+for(const [role,lang,label] of [['prof','de','Startseite'],['eleve','ar','الرئيسية']])test('classe traduite hors ligne : '+lang,async({page})=>{
  const {errors}=await ouvrir(page,role,{lang})
  if(role==='prof'){
   await page.locator('#class-new-name').fill('Droit Mme Martin · 1STMG04')
   await page.locator('.class-name-form button[type=submit]').click()
  }
- await expect(page.locator('.class-menu-trigger')).toContainText(label)
- await page.locator('.class-menu-trigger').click()
- await expect(page.getByRole('dialog').getByRole('button',{name:label,exact:true})).toHaveAttribute('aria-current','page')
- await page.keyboard.press('Escape')
+ await expect(page.locator('.class-navigation [aria-current=page]')).toContainText(label)
  await expect(page.locator('.class-hero h1')).toContainText('Droit Mme Martin · 1STMG04')
  if(lang==='ar')await expect(page.locator('html')).toHaveAttribute('dir','rtl')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false)
@@ -228,7 +222,7 @@ for(const [role,lang,label] of [['prof','de','Übersicht'],['eleve','ar','نظر
 test('professeur : groupe et annonce conservent la saisie après erreur, puis sont publiés',async({page})=>{
  const {errors,server}=await ouvrir(page,'prof')
  await page.getByRole('button',{name:/Générer.*code/}).click()
- await rubrique(page,'Suivi et gestion')
+ await rubrique(page,'Suivi')
  await rubrique(page,'Groupes')
  await page.getByLabel(/^Nom du groupe/).fill('Équipe contrat')
  server.failGroup=true
@@ -239,7 +233,7 @@ test('professeur : groupe et annonce conservent la saisie après erreur, puis so
  server.failGroup=false
  await page.getByRole('button',{name:/Créer un groupe/}).click()
  await expect(page.locator('.class-group-title')).toContainText('Équipe contrat')
- await rubrique(page,'Réglages de la classe')
+ await rubrique(page,'Réglages')
  await page.getByLabel('Annonce à la classe',{exact:true}).fill('Contrôle de droit vendredi : revoir le chapitre sur le contrat.')
  server.failMeta=true
  await page.getByRole('button',{name:'Publier l’annonce',exact:true}).click()
@@ -275,43 +269,27 @@ test('professeur : créer un quiz depuis la vue d’ensemble et conserver le bro
  expect(errors).toEqual([])
 })
 
-for(const [role,theme] of [['prof','light'],['eleve','dark']])test('menu de classe mobile complet, clavier et changement de taille : '+role,async({page},info)=>{
+for(const [role,theme] of [['prof','light'],['eleve','dark']])test('barre des rubriques toujours visible, à un appui : '+role,async({page},info)=>{
  const {errors}=await ouvrir(page,role,{theme})
  await page.setViewportSize({width:320,height:640})
  if(role==='prof')await page.getByRole('button',{name:/Générer.*code/}).click()
  const cookie=page.getByRole('button',{name:'OK',exact:true});if(await cookie.isVisible())await cookie.click()
- const trigger=page.locator('.class-menu-trigger')
- await expect(trigger).toBeVisible();await trigger.click()
- const menu=page.getByRole('dialog',{name:'Menu de la classe',exact:true})
- await expect(menu).toBeVisible()
- await expect(menu.getByRole('navigation').getByRole('button')).toHaveCount(role==='prof'?9:6)
- await expect(menu.locator('[aria-current=page]')).toContainText('Vue d’ensemble')
- expect(await page.evaluate(()=>document.body.style.overflow)).toBe('hidden')
- const close=menu.getByRole('button',{name:'Fermer',exact:true})
- await expect(close).toBeFocused()
- await page.keyboard.press('Shift+Tab');await expect(menu.getByRole('button').last()).toBeFocused()
- await page.keyboard.press('Tab');await expect(close).toBeFocused()
- await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'||a.effect?.getComputedTiming().iterations===Infinity))
- expect((await new AxeBuilder({page}).include('.class-mobile-dialog').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([])
- expect(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
- await menu.getByRole('button').last().scrollIntoViewIfNeeded()
- await expect(menu.getByRole('button').last()).toBeInViewport()
- await expect(close).toBeInViewport()
- await page.screenshot({path:info.outputPath('menu-'+role+'.png')})
- await page.keyboard.press('Escape');await expect(menu).not.toBeVisible();await expect(trigger).toBeFocused()
- await trigger.click();await close.click();await expect(menu).not.toBeVisible();await expect(trigger).toBeFocused()
- expect(await page.evaluate(()=>document.body.style.overflow)).not.toBe('hidden')
- if(role==='prof'){
-  await rubrique(page,'Groupes');await expect(page.getByLabel(/^Nom du groupe/)).toBeVisible()
-  await expect(trigger).toContainText('Groupes')
-  await rubrique(page,'Réglages de la classe');await expect(page.getByLabel('Annonce à la classe',{exact:true})).toBeVisible()
- }else{
-  await trigger.click();await expect(menu.getByRole('button',{name:'Groupes',exact:true})).toHaveCount(0)
-  await menu.getByRole('button',{name:'Objectif',exact:false}).click();await expect(menu).not.toBeVisible()
+ const barre=page.getByRole('navigation',{name:'Menu de la classe',exact:true})
+ await expect(barre.getByRole('button')).toHaveCount(role==='prof'?11:8)
+ await expect(barre.getByRole('link',{name:'Amis'})).toHaveAttribute('href',/amis/)
+ // Une seule ligne, et la page elle-même ne déborde pas.
+ expect((await barre.boundingBox()).height).toBeLessThan(80)
+ const sansDebord=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)
+ expect(await sansDebord()).toBe(true)
+ for(const nom of role==='prof'?['Suivi','QCM','Direct','Mur','Groupes','Classement','Objectif','Membres','Duels','Réglages','Accueil']:['QCM','Duels','Direct','Mur','Classement','Objectif','Membres','Accueil']){
+  await rubrique(page,nom)
+  await expect(barre.getByRole('button',{name:nom,exact:true})).toBeInViewport({ratio:.9})
+  expect(await sansDebord(),nom).toBe(true)
  }
- await trigger.click();await expect(menu).toBeVisible()
+ await expect(page.locator('.class-tiles')).toBeVisible()
+ expect((await new AxeBuilder({page}).include('.class-studio').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([])
+ await page.screenshot({path:info.outputPath('barre-'+role+'.png')})
  await page.setViewportSize({width:1280,height:900})
- await expect(menu).not.toBeVisible();await expect(trigger).not.toBeVisible();await expect(page.locator('.class-desktop-navigation')).toBeVisible()
- expect(await page.evaluate(()=>document.body.style.overflow)).not.toBe('hidden')
+ expect(await barre.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
  expect(errors).toEqual([])
 })

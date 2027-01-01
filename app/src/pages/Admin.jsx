@@ -1,14 +1,14 @@
 import './Admin.css'
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import Introuvable from './Introuvable.jsx'
-import { appelAdmin, duree, dateFr, verifierAdmin } from '../admin.js'
+import { appelAdmin, duree, dateFr, verifierAdmin, derniereVisite, ilYA, visitesRecentes } from '../admin.js'
 
 // Tableau de bord administrateur pour les deux comptes autorisés (lecture, et changement d'offre d'un compte).
 // Tout vient de fonctions de la base qui vérifient l'e-mail du compte : si l'appel est refusé, la page se comporte
 // comme une adresse inconnue. Présentation : fond blanc, texte noir, tout ce qui est chiffré est cliquable et ouvre
 // la liste des comptes concernés.
 const AdminVerificateur = lazy(() => import('./AdminVerificateur.jsx'))
-const ONGLETS = [['apercu', 'Aperçu'], ['comptes', 'Comptes'], ['abos', 'Abonnements et IA'], ['signalements', 'Signalements'], ['classes', 'Classes et vie sociale'], ['verif', 'Vérificateur']]
+const ONGLETS = [['apercu', 'Aperçu'], ['recents', 'Connexions récentes'], ['comptes', 'Comptes'], ['abos', 'Abonnements et IA'], ['signalements', 'Signalements'], ['classes', 'Classes et vie sociale'], ['verif', 'Vérificateur']]
 const OFFRES = [['gratuit', 'Gratuit'], ['premium', 'Premium'], ['ultimate', 'Ultimate']]
 const DUREES = [['30', '30 jours'], ['90', '3 mois'], ['365', '1 an'], ['', 'Sans date de fin']]
 const nomOffre = (o) => (OFFRES.find(([k]) => k === o) || [0, o || 'Gratuit'])[1]
@@ -187,6 +187,7 @@ function Detail({ id, onRetour, onOffre }) {
           <Ligne nom="Niveau" valeur={`${NIVEAUX[d.niveau] || d.niveau || '—'}${d.specialite ? ` · ${d.specialite}` : ''}`} />
           <Ligne nom="E-mail" valeur={d.email || '—'} />
           <Ligne nom="Inscrit le" valeur={dateFr(d.cree)} />
+          <Ligne nom="Dernière utilisation" valeur={dateFr(derniereVisite(d))} />
           <Ligne nom="Dernière synchronisation" valeur={dateFr(d.maj)} />
           <Ligne nom="Dernière connexion" valeur={dateFr(d.connexion)} />
           <Ligne nom="XP et pièces" valeur={`${nombreSur(p.xp)} XP · ${nombreSur(p.coins)} pièces`} />
@@ -282,6 +283,46 @@ function Comptes({ filtreInitial = {}, onFiltre }) {
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+// Qui a utilisé le site, du plus récent au plus ancien.
+function Recents() {
+  const [etat, setEtat] = useState({ charge: false })
+  const [voir, setVoir] = useState(null)
+  const [essai, setEssai] = useState(0)
+  useEffect(() => {
+    let vivant = true
+    appelAdmin('revizstmg_admin_comptes').then((r) => { if (vivant) setEtat({ charge: true, ...r }) })
+    return () => { vivant = false }
+  }, [essai])
+  const groupes = useMemo(() => visitesRecentes(etat.data), [etat.data])
+  if (voir) return <Detail id={voir} onRetour={() => setVoir(null)} />
+  if (!etat.charge) return <p role="status">Chargement…</p>
+  return (
+    <div lang="fr" data-no-translate>
+      <h2>Connexions récentes</h2>
+      <p className="adm-doux">Dernière fois que chaque compte a utilisé le site. Touche un nom pour voir sa fiche.</p>
+      {!etat.ok && <p role="alert" className="adm-erreur">Erreur : {etat.erreur}</p>}
+      <button type="button" className="adm-lien" onClick={() => setEssai((n) => n + 1)}>Actualiser</button>
+      {etat.ok && !groupes.length && <p>Aucune connexion enregistrée.</p>}
+      {groupes.map((g) => (
+        <section key={g.titre} className="adm-bloc">
+          <h3>{g.titre} <span className="adm-doux">({g.comptes.length})</span></h3>
+          <ul className="adm-liste">
+            {g.comptes.map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => setVoir(c.id)} className="adm-ligne">
+                  <span className="adm-nom">{c.nom || '(sans nom)'}</span>
+                  <span className="adm-meta"><b>{ilYA(c.vu)}</b> · {dateFr(c.vu)}</span>
+                  <span className="adm-meta">{c.role === 'prof' ? 'Professeur' : 'Élève'} · {NIVEAUX[c.niveau] || c.niveau || '—'} · {c.email}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   )
 }
@@ -392,6 +433,7 @@ export default function Admin() {
             ))}
           </nav>
           {nav.onglet === 'apercu' && apercu && <Apercu donnees={apercu} aller={aller} />}
+          {nav.onglet === 'recents' && <Recents />}
           {nav.onglet === 'comptes' && <Comptes key={nav.cle} filtreInitial={nav.filtre} />}
           {nav.onglet === 'abos' && <><h2>Comptes abonnés</h2><Comptes key={nav.cle} filtreInitial={{ offre: 'payant', ...nav.filtre }} /><div style={{ marginTop: 16 }}><Divers section="abos" /></div></>}
           {nav.onglet === 'verif' && <Suspense fallback={<p role="status">Chargement…</p>}><AdminVerificateur /></Suspense>}

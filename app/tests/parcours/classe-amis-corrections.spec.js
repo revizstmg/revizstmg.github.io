@@ -46,8 +46,7 @@ async function base(page, { role = 'eleve', tables = {}, rpc = {} } = {}) {
   return Object.assign(srv, { erreurs })
 }
 const rubrique = async (page, name) => {
-  await page.locator('.class-menu-trigger').click()
-  await page.getByRole('dialog').getByRole('button', { name }).click()
+  await page.locator('.class-navigation').getByRole('button', { name }).click()
 }
 const membre = (id, name, role = 'eleve') => ({ class_code: CODE, device_id: id, name, role, xp: 0, streak: 0, courses_week: 0, subjects: {}, active_day: '2026-01-01' })
 
@@ -71,7 +70,7 @@ test('un élève sorti de la classe n’y est pas réinscrit en ouvrant la page'
 test('mur : date, liens, message non doublé après une réponse perdue', async ({ page }) => {
   const s = await base(page, { tables: { class_member: [membre(MOI, 'Léa Test')], class_wall: [{ id: 'm1', class_code: CODE, kind: 'announce', name: 'M. Prof', text: 'Contrôle\nvoir https://exemple.fr/cours.', created_at: '2026-10-05T08:00:00Z', reactions: {} }] } })
   await page.goto('./#/classe'); await attendreAccueil(page)
-  await rubrique(page, /Échanges/)
+  await rubrique(page, /Mur/)
   await expect(page.getByText(/M\. Prof · 5 oct/)).toBeVisible()
   await expect(page.getByRole('link', { name: 'https://exemple.fr/cours' })).toHaveAttribute('rel', /nofollow/)
   await expect(page.getByRole('button', { name: /Signaler/ }).last()).toBeVisible()
@@ -128,8 +127,7 @@ test('duel de classe joué sans réseau : retrouvé après un rechargement', asy
   const s = await base(page, { tables: { class_member: [membre(MOI, 'Léa Test')], class_quiz: [{ id: 'q1', class_code: CODE, title: 'Le contrat', status: 'approved', questions: [Q('Question ?')] }] } })
   s.panne = (m, nom) => m === 'POST' && nom === 'class_duel'
   await page.goto('./#/classe'); await attendreAccueil(page)
-  await rubrique(page, /Quiz et travail/)
-  await page.getByRole('button', { name: /Duels/ }).click()
+  await rubrique(page, /Duels/)
   await page.getByRole('button', { name: /Lancer un duel/ }).click()
   await page.getByRole('button', { name: /Le contrat/ }).click()
   await page.getByRole('button', { name: /Bonne/ }).click()
@@ -137,8 +135,7 @@ test('duel de classe joué sans réseau : retrouvé après un rechargement', asy
   await expect(page.getByRole('alert')).toContainText('conservé')
   s.panne = null
   await page.reload(); await attendreAccueil(page)
-  await rubrique(page, /Quiz et travail/)
-  await page.getByRole('button', { name: /Duels/ }).click()
+  await rubrique(page, /Duels/)
   await page.getByRole('status').filter({ hasText: 'Le contrat' }).getByRole('button', { name: 'Réessayer l’envoi' }).click()
   await page.locator('main').getByRole('button', { name: 'Réessayer', exact: true }).click()
   await expect.poll(() => s.db.class_duel?.length).toBe(1)
@@ -170,5 +167,31 @@ test('amis : annuler une demande, demandes croisées, défi annulé et pastille'
   s.db.friend_duel = []
   await page.getByRole('button', { name: /Relever/ }).click()
   await expect(page.getByRole('alert')).toContainText('Le défi a été annulé')
+  expect(s.erreurs).toEqual([])
+})
+
+test('accueil de la classe : ce qui attend l’élève est visible et mène au bon endroit', async ({ page }) => {
+  const quiz = (id, title, x = {}) => ({ id, class_code: CODE, title, status: 'approved', questions: [{ q: 'Un plus un ?', choices: ['Deux', 'Trois'], answer: 0 }], created_at: '2026-10-05T08:00:00Z', due_at: null, ...x })
+  const s = await base(page, { tables: {
+    class_member: [{ ...membre(MOI, 'Léa Test'), courses_week: 2 }, { ...membre('b', 'Tom'), courses_week: 5 }, membre('p', 'M. Prof', 'prof')],
+    class_quiz: [quiz('q1', 'Déjà fait'), quiz('q2', 'Le contrat'), quiz('q3', 'Proposé', { status: 'proposed' })],
+    class_quiz_result: [{ quiz_id: 'q1', device_id: MOI, score: 1, total: 1 }],
+    class_duel: [{ id: 'd1', class_code: CODE, quiz_id: 'q1', quiz_title: 'Déjà fait', status: 'open', challenger_device: 'b', challenger_name: 'Tom', challenger_score: 1, challenger_total: 1, created_at: '2026-10-05T08:00:00Z' }],
+  } })
+  await page.goto('./#/classe'); await attendreAccueil(page)
+  const tour = page.locator('.class-turn')
+  await expect(tour).toContainText('Tom te défie')
+  await expect(tour).toContainText('Le contrat')
+  await expect(tour).not.toContainText('Proposé')
+  const tuile = (nom) => page.locator('.class-tile', { hasText: nom })
+  await expect(tuile('QCM')).toContainText('À faire : 1')
+  await expect(tuile('Duels')).toContainText('À relever : 1')
+  const barre = page.locator('.class-navigation')
+  await expect(barre.getByRole('button', { name: 'Duels 1' })).toBeVisible()
+  await tour.getByRole('button', { name: 'Jouer' }).first().click()
+  await expect(page.getByRole('button', { name: 'Relever le défi' })).toBeVisible()
+  await expect(page).toHaveURL(/vue=duel/)
+  await page.reload(); await attendreAccueil(page)
+  await expect(page.getByRole('button', { name: 'Relever le défi' })).toBeVisible()
   expect(s.erreurs).toEqual([])
 })

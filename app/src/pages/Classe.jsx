@@ -59,7 +59,7 @@ function ErrorBox({ t, onRetry }) {
 const Empty = ({ children }) => <div className="card p-6 text-center text-sm text-slate-500 dark:text-slate-400">{children}</div>
 
 // ===========================================================================
-const ONGLETS = ['overview', 'rank', 'goal', 'quiz', 'wall', 'members']
+const ONGLETS = ['overview', 'rank', 'goal', 'quiz', 'duel', 'direct', 'wall', 'members']
 
 export default function Classe() {
   const { state, derived, setClassCode, setCustomTheme, setTeacherClasses, addTeacherClass } = useStore()
@@ -83,7 +83,7 @@ export default function Classe() {
   const [meta, setMeta] = useState(null)
   const [metaError,setMetaError]=useState(false)
   const [live, setLive] = useState(null)
-  const [jumpLive, setJumpLive] = useState(0)
+  const [pastilles, setPastilles] = useState({}) // ce qui attend l'élève, par rubrique (relevé par la vue d'ensemble)
   const [creating, setCreating] = useState(false)
   const [loadingClasses, setLoadingClasses] = useState(role === 'prof')
   const [studentClasses, setStudentClasses] = useState([])
@@ -100,7 +100,7 @@ export default function Classe() {
   useEffect(() => {
     // Au premier rendu, l'onglet vient de l'adresse (?vue=suivi|quiz) : on ne le remet pas sur « Vue d'ensemble ».
     const initial = premierRendu.current; premierRendu.current = false
-    setStudentClasses([]);if (!initial) { setJoining(false); setTab('overview') };setCreating(false);setLeaving(false);setClassError('');setMetaError(false)
+    setStudentClasses([]);setPastilles({});if (!initial) { setJoining(false); setTab('overview') };setCreating(false);setLeaving(false);setClassError('');setMetaError(false)
   }, [accountId])
   const sameAccount = () => activeAccount.current === accountId && getSession()?.user?.id === accountId
   const join = (code) => {
@@ -214,7 +214,7 @@ export default function Classe() {
     if (chemin !== '#/classe') return
     window.history.replaceState(window.history.state, '', `${chemin}${tab === 'overview' ? '' : `?vue=${tab === 'prof' ? ({ groups: 'groupes', settings: 'reglages' })[profSection] || 'suivi' : tab}`}`)
   }, [tab, profSection])
-  const selectTab=(id,action)=>{setJumpLive(0);if(id===tab&&!action)return;if(id==='prof')setProfSection(['groups','settings'].includes(action)?action:'board');setQuizCreate(action==='create'&&role==='prof');setTab(id);requestAnimationFrame(()=>sectionHeading.current?.focus())}
+  const selectTab=(id,action)=>{if(id===tab&&!action)return;if(id==='prof')setProfSection(['groups','settings'].includes(action)?action:'board');setQuizCreate(action==='create'&&role==='prof');setTab(id);setPastilles(p=>p[id]?{...p,[id]:0}:p);requestAnimationFrame(()=>sectionHeading.current?.focus())}
 
   // Instantané du membre (pour classements, podium, heatmap, groupes).
   const subjectsKey = JSON.stringify(derived.bySubject)
@@ -298,10 +298,12 @@ export default function Classe() {
   const blason = identity?.label || teacherClasses.find(c=>c.code===classCode)?.label || meta?.blason_name
   const intro=role==='prof'?m.teacherIntro:m.studentIntro
   const TABS = [
-    {id:'overview',label:m.overview,icon:'◈'},
+    {id:'overview',label:m.overview,icon:'🏠'},
     { id: 'rank', label: t('tabRanking'), icon: '🏆' },
     { id: 'goal', label: t('tabGoal'), icon: '🎯' },
     { id: 'quiz', label: m.work, icon: '📝' },
+    { id: 'duel', label: t('segDuels'), icon: '⚔️' },
+    { id: 'direct', label: t('segLive'), icon: '🔴' },
     { id: 'wall', label: m.discussions, icon: '💬' },
     { id: 'members', label: t('tabMembers'), icon: '👥' },
     ...(role === 'prof' ? [{ id: 'prof', label: m.follow, icon: '🧑‍🏫' }] : []),
@@ -332,9 +334,6 @@ export default function Classe() {
         <button disabled={leaving} onClick={leave} className="btn-ghost w-full text-sm">{t('leaveCurrentClass')}</button>
         {joining && <ClassCodeForm id="classe-code-ajout" onJoin={join} t={t} />}
       </details>}
-      {role === 'prof' && (
-        <TeacherBar key={'teacher-bar:'+accountId+':'+classCode} m={m} onRename={renameClass} classes={teacherClasses} active={classCode} onSwitch={switchClass} onCreate={createClass} creating={creating} t={t} />
-      )}
 
       {metaError&&<div className="class-alert" role="alert"><p>{m.partial}</p><button type="button" className="btn-ghost" onClick={reloadMeta}>{t('retry')}</button></div>}
       {meta?.announcement && (
@@ -345,7 +344,7 @@ export default function Classe() {
       )}
 
       {live && (
-        <button onClick={() => { setTab('quiz'); setJumpLive((n) => n + 1) }} className="flex w-full items-center gap-3 rounded-2xl p-3.5 text-left text-white shadow-md" style={{ backgroundColor: '#c8102e' }}>
+        <button onClick={() => selectTab('direct')} className="flex w-full items-center gap-3 rounded-2xl p-3.5 text-left text-white shadow-md" style={{ backgroundColor: '#c8102e' }}>
           <span className="text-xl">🔴</span>
           <span className="min-w-0 flex-1"><span className="block font-display font-semibold">{t('liveNow')}</span><span className="block truncate text-xs opacity-90">{live.title || t('liveMode')} · {t('tapToJoin')}</span></span>
           <span aria-hidden>›</span>
@@ -354,16 +353,21 @@ export default function Classe() {
 
       <hr className="rule-gold" />
 
-      <ClassNavigation key={'class-nav:'+accountId+':'+classCode} tabs={TABS} tab={tab} profSection={profSection} role={role} className={blason || classCode} m={m} t={t} onSelect={selectTab}/>
-      <div className="class-section-heading no-print"><h2 ref={sectionHeading} tabIndex={-1} className="class-section-title font-display">{TABS.find(tb=>tb.id===tab)?.label}</h2>{tab==='overview'&&<button type="button" className="btn-ghost" onClick={refreshClass}>{m.refresh}</button>}</div>
+      <ClassNavigation key={'class-nav:'+accountId+':'+classCode} tab={tab} profSection={profSection} role={role} pastilles={pastilles} live={!!live} m={m} t={t} onSelect={selectTab}/>
+      <div className="class-section-heading no-print"><h2 ref={sectionHeading} tabIndex={-1} className="class-section-title font-display">{tab==='prof'&&profSection!=='board'?(profSection==='groups'?t('profGroups'):m.settings):TABS.find(tb=>tb.id===tab)?.label}</h2>{tab==='overview'&&<button type="button" className="btn-ghost" onClick={refreshClass}>{m.refresh}</button>}</div>
+      {role === 'prof' && tab === 'overview' && (
+        <TeacherBar key={'teacher-bar:'+accountId+':'+classCode} m={m} onRename={renameClass} classes={teacherClasses} active={classCode} onSwitch={switchClass} onCreate={createClass} creating={creating} t={t} />
+      )}
       <div key={'class-content:'+accountId+':'+classCode}>
-      {tab==='overview'&&<ClassOverview refreshKey={overviewVersion} lang={state.lang} classCode={classCode} accountId={accountId} role={role} m={m} t={t} onSelect={selectTab}/>}
+      {tab==='overview'&&<ClassOverview refreshKey={overviewVersion} lang={state.lang} classCode={classCode} accountId={accountId} role={role} m={m} t={t} meta={meta} live={!!live} onPastilles={setPastilles} onSelect={selectTab}/>}
       {tab === 'rank' && <RankTab classCode={classCode} track={state.track} t={t} />}
       {tab === 'goal' && <GoalTab classCode={classCode} meta={meta} state={state} derived={derived} setCustomTheme={setCustomTheme} t={t} />}
-      {tab === 'quiz' && <QuizTab key={classCode+':'+quizCreate} createInitially={quizCreate} classCode={classCode} role={role} name={myName} photo={photo} accountId={state.account?.id} jumpLive={jumpLive} liveId={live?.id} t={t} />}
+      {tab === 'quiz' && <QuizList key={classCode+':'+quizCreate} createInitially={quizCreate} classCode={classCode} role={role} name={myName} accountId={accountId} t={t} />}
+      {tab === 'duel' && <DuelList classCode={classCode} name={myName} t={t} />}
+      {tab === 'direct' && <LiveSection classCode={classCode} role={role} name={myName} photo={photo} liveId={live?.id} t={t} />}
       {tab === 'wall' && <WallTab classCode={classCode} role={role} name={myName} track={state.track} t={t} />}
       {tab === 'members' && <MembersTab classCode={classCode} track={state.track} t={t} />}
-      {tab === 'prof' && role === 'prof' && <ProfTab sub={profSection} setSub={setProfSection} classCode={classCode} name={myName} track={state.track} meta={meta} reloadMeta={reloadMeta} t={t} onDeleteClass={supprimerClasse} label={blason || classCode} />}
+      {tab === 'prof' && role === 'prof' && <ProfTab sub={profSection} classCode={classCode} name={myName} track={state.track} meta={meta} reloadMeta={reloadMeta} t={t} onDeleteClass={supprimerClasse} label={blason || classCode} />}
       </div>
     </div>
   )
@@ -669,26 +673,7 @@ function GoalTab({ classCode, meta, state, derived, setCustomTheme, t }) {
   )
 }
 
-// ----- Onglet QCM (+ devoirs, propositions, duels, direct) ------------------
-function QuizTab({ classCode, role, name, photo, accountId, jumpLive, liveId, t, createInitially=false }) {
-  const [seg, setSeg] = useState('quiz') // quiz | duel | direct
-  useEffect(() => { if (jumpLive) setSeg('direct') }, [jumpLive])
-  return (
-    <div className="space-y-3">
-      <div className="flex gap-1.5 overflow-x-auto text-xs">
-        {[{ id: 'quiz', label: t('segQuizzes') }, { id: 'duel', label: t('segDuels') }, { id: 'direct', label: `🔴 ${t('segLive')}` }].map((s) => (
-          <button key={s.id} onClick={() => setSeg(s.id)}
-            className={`whitespace-nowrap rounded-full px-3 py-1.5 font-semibold transition ${seg === s.id ? 'text-white' : 'text-slate-500 ring-1 ring-slate-200 dark:text-slate-400 dark:ring-slate-700'}`}
-            style={seg === s.id ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>{s.label}</button>
-        ))}
-      </div>
-      {seg === 'quiz' && <QuizList createInitially={createInitially} classCode={classCode} role={role} name={name} accountId={accountId} t={t} />}
-      {seg === 'duel' && <DuelList classCode={classCode} name={name} t={t} />}
-      {seg === 'direct' && <LiveSection classCode={classCode} role={role} name={name} photo={photo} liveId={liveId} t={t} />}
-    </div>
-  )
-}
-
+// ----- Onglet QCM (+ devoirs, propositions) ------------------
 function QuizList({ classCode, role, name, accountId, t, createInitially=false }) {
   const [view, setView] = useState(createInitially&&role==='prof'?'build':'list') // list | build | propose | take | results
   const [quizzes, setQuizzes] = useState(null)
@@ -1399,15 +1384,9 @@ function MemberRow({ m, group, t }) {
 }
 
 // ----- Onglet Professeur ----------------------------------------------------
-function ProfTab({ sub, setSub, classCode, name, track, meta, reloadMeta, t, onDeleteClass, label }) {
-  const SUBS = [{ id: 'board', label: t('profBoard') }, { id: 'groups', label: t('profGroups') }, { id: 'settings', label: t('profSettings') }]
+function ProfTab({ sub, classCode, name, track, meta, reloadMeta, t, onDeleteClass, label }) {
   return (
     <div className="space-y-3">
-      <div className="class-prof-navigation no-print flex gap-1.5 text-xs">
-        {SUBS.map((s) => (
-          <button key={s.id} onClick={() => setSub(s.id)} className={`whitespace-nowrap rounded-full px-3 py-1.5 font-semibold transition ${sub === s.id ? 'text-white' : 'text-slate-500 ring-1 ring-slate-200 dark:text-slate-400 dark:ring-slate-700'}`} style={sub === s.id ? { backgroundColor: 'var(--c-accent-fort)' } : undefined}>{s.label}</button>
-        ))}
-      </div>
       {sub === 'board' && <ProfDashboard classCode={classCode} track={track} t={t} />}
       {sub === 'groups' && <ProfGroups classCode={classCode} t={t} />}
       {sub === 'settings' && !meta && <Loading />}

@@ -132,3 +132,28 @@ test('le vérificateur analyse un cours, propose des corrections sans rien modif
   await expect(page.locator('[data-copier-claude]')).toBeVisible()
   await expect(page.locator('[data-bilan]')).toContainText(/Tout est propre|cours à revoir/)
 })
+
+test('connexions récentes : les derniers utilisateurs du site d’abord, rangés par jour', async ({ page }) => {
+  await preparer(page, etatEleve())
+  await page.addInitScript((x) => localStorage.setItem('stmg_session', JSON.stringify(x)), session('admin@exemple.fr'))
+  await repondre(page, true)
+  const maintenant = await page.evaluate(() => Date.now())
+  const il = (j) => new Date(maintenant - j * 86400000).toISOString()
+  const compte = (id, nom, maj, connexion) => ({ id, role: 'eleve', nom, email: 'x***@x.fr', niveau: 'terminale-stmg', cree: il(90), maj, connexion, offre: 'gratuit' })
+  const comptes = [compte('a', 'Ancien', il(45), il(60)), compte('b', 'Cette Semaine', il(50), il(4)), compte('c', 'Maintenant', il(0), il(20))]
+  await page.route('**/rest/v1/rpc/revizstmg_admin_*', (route) => {
+    const fn = route.request().url().split('/rpc/')[1]
+    const json = (b) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(b) })
+    if (fn === 'revizstmg_admin_apercu') return json(apercu)
+    if (fn === 'revizstmg_admin_comptes') return json(comptes)
+    if (fn === 'revizstmg_admin_compte') return json({ ...comptes[2], progression: {}, abonnement: null, ia: [] })
+    return json({})
+  })
+  await page.goto('./#/admin')
+  await page.getByRole('button', { name: 'Connexions récentes', exact: true }).click()
+  await expect(page.locator('.adm-ligne .adm-nom')).toHaveText(['Maintenant', 'Cette Semaine', 'Ancien'])
+  await expect(page.locator('.adm-bloc h3')).toHaveText([/Aujourd’hui/, /7 derniers jours/, /Plus ancien/])
+  await expect(page.locator('.adm-ligne').nth(1)).toContainText('il y a 4 jours')
+  await page.getByRole('button', { name: /Maintenant/ }).click()
+  await expect(page.getByText('Dernière utilisation')).toBeVisible()
+})
