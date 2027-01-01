@@ -13,7 +13,7 @@ async function setup(page){
    fail(){this.state='inactive';micEvents.push('native-error');this.onerror?.({error:new DOMException('device failure','UnknownError')});this.ondataavailable?.({data:new Blob([],{type:'audio/webm'})});this.onstop?.()}
   }
  })
- await page.goto('./#/grand-oral');await attendreAccueil(page);await page.getByRole('button',{name:/M'entraîner à l'oral/}).click()
+ await page.goto('./#/grand-oral');await attendreAccueil(page);await page.getByRole('tab',{name:/M’entraîner/}).click()
  await page.clock.install();await page.getByRole('button',{name:/^⏺ Enregistrer$/}).click();await expect(page.getByRole('button',{name:/^⏹ Arrêter$/})).toBeVisible()
 }
 test('panne native : arrêt réel de l’interface, message puis nouvel essai normal',async({page})=>{
@@ -48,7 +48,7 @@ for(const [finished,cached] of [[false,true],[true,true],[false,false],[true,fal
  await expect(page.getByRole('button',{name:/^⏹ Arrêter$/})).toHaveCount(0)
  if(cached){
   await expect(page.getByRole('heading',{name:'Grand Oral',exact:true})).toBeVisible()
-  await page.getByRole('button',{name:/M'entraîner à l'oral/}).click()
+  await page.getByRole('tab',{name:/M’entraîner/}).click()
   await expect(page.getByRole('button',{name:/^⏺ Enregistrer$/})).toBeVisible()
  }
 })

@@ -26,28 +26,35 @@ test('Grand Oral : règles 2027, questions, entraînement, sources, analyse, arg
   await expect(page.getByRole('button', { name: /Mes deux questions/ })).toContainText('2 / 2 questions écrites')
 
   // Chronomètre : les durées de l'épreuve.
-  await page.getByRole('button', { name: /M'entraîner à l'oral/ }).click()
+  const etape = (id) => page.locator(`[data-etape="${id}"]`)
+  await expect(page.locator('[data-etape]')).toHaveCount(6)
+  await expect(etape('questions')).toHaveAttribute('data-fait', '1')
+  await expect(page.locator('[data-etape-suivante]')).toContainText('ajouter une source')
+  await page.getByRole('tab', { name: /M’entraîner/ }).click()
   await page.getByRole('button', { name: /Préparation 20 min/ }).click()
   await expect(page.getByText('20:00')).toBeVisible()
   await page.getByRole('button', { name: /Échange 10 min/ }).click()
   await expect(page.getByText('10:00')).toBeVisible()
 
   // Auto-évaluation sur les 5 critères du jury.
-  await page.getByRole('button', { name: /M'auto-évaluer comme le jury/ }).click()
+  await page.getByRole('button', { name: '▶ Démarrer' }).click()
+  await expect(etape('entrainement')).toHaveAttribute('data-fait', '1')
+  await page.getByRole('tab', { name: /Me noter/ }).click()
   for (const critere of ['Qualité orale', 'Prise de parole en continu', 'Connaissances', 'Interaction avec le jury', 'Argumentation']) {
     await page.getByRole('button', { name: `${critere} : 4 sur 5` }).click()
   }
-  await expect(page.getByText('16/20')).toBeVisible()
+  await expect(page.getByText('16/20').first()).toBeVisible()
+  await expect(etape('note')).toContainText('16/20')
 
   // Une source.
-  await page.getByRole('tab', { name: /Sources/ }).click()
+  await page.locator('[data-etape-suivante]').click()
   await page.getByLabel('Titre *').fill('Les délais de paiement')
   await page.getByLabel('Auteur ou organisme', { exact: true }).fill('Banque de France')
   await page.getByRole('button', { name: 'Ajouter la source' }).click()
-  await expect(page.getByRole('tab', { name: /Sources \(1\)/ })).toBeVisible()
+  await expect(page.getByRole('tab', { name: /Mes sources/ })).toContainText('1')
 
   // L'analyse de l'organisation.
-  await page.getByRole('tab', { name: /Analyse/ }).click()
+  await page.getByRole('tab', { name: /Mon analyse/ }).click()
   await page.getByLabel('Organisation étudiée').fill('Boulangerie Martin')
   await page.getByRole('button', { name: /Tableau de caractérisation/ }).click()
   await page.getByLabel('Production', { exact: true }).fill('Marchande')
@@ -57,7 +64,7 @@ test('Grand Oral : règles 2027, questions, entraînement, sources, analyse, arg
   await page.getByLabel('Économique').fill('Inflation du prix de la farine')
 
   // Un argument rattaché à la question 2, évalué avec la grille du Grand Oral.
-  await page.getByRole('tab', { name: /Arguments/ }).click()
+  await page.getByRole('tab', { name: /Mes arguments/ }).click()
   await expect(page.getByText(/^Question 2 · Fidéliser coûte-t-il moins cher que conquérir \?/)).toBeVisible()
   await page.getByRole('combobox', { name: 'Pour quelle question ?' }).selectOption('q2')
   await page.getByLabel('A - Affirmation *').fill('Un client fidèle achète plus souvent.')
@@ -79,7 +86,7 @@ test('Grand Oral : règles 2027, questions, entraînement, sources, analyse, arg
   expect(go.maj).toBeGreaterThan(0)
   await page.reload()
   await page.goto('./#/grand-oral')
-  await page.getByRole('tab', { name: /Arguments \(1\)/ }).click()
+  await page.getByRole('tab', { name: /Mes arguments/ }).click()
   await expect(page.getByRole('button', { name: /1\. Un client fidèle/ })).toContainText('Note : 2/6')
 
   // La préparation se télécharge.

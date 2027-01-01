@@ -11,6 +11,7 @@ import { useT, usePublicText } from '../i18n.js'
 
 import { readPosition } from '../data/readingPosition.js'
 import { useRef } from 'react'
+import { ALL_TABS } from '../navTabs.js'
 import livre from './accueil-livre.webp'
 import './Home.css'
 
@@ -68,6 +69,15 @@ export default function Home() {
     ? `color-mix(in srgb, ${banner} 22%, #172d30)`
     : '#172d30'
 
+  // Tous les outils, en petites tuiles rangées par usage : rien n'est caché derrière un menu.
+  const premiere = state.track.level === 'premiere-stmg'
+  const tuile = (id) => ({ id, to: ALL_TABS[id].to, icon: ALL_TABS[id].icon, label: t(ALL_TABS[id].labelKey) })
+  const groupes = [
+    { titre: 'Préparer le bac', outils: [premiere ? 'etudegestion' : 'grandoral', 'bacblanc', 'methodo', 'sportbac'].map(tuile) },
+    { titre: 'S’entraîner', outils: [...['cours', 'revision', 'scroll', 'labo', 'defi'].map(tuile), { id: 'langues', to: premiere ? '/subject/p1-langues' : '/subject/langues', icon: '🗣️', label: tr('Langues') }, ...['formules', 'coachia'].map(tuile)] },
+    { titre: 'M’organiser', outils: ['classe', 'programme', 'favoris', 'coach', 'parcours', 'avenir'].map(tuile) },
+  ]
+
   return (
     <div className="home-page home-simple space-y-6">
       <section className="home-hero" style={{ background: bannerBg }} onPointerMove={incliner}>
@@ -91,35 +101,22 @@ export default function Home() {
 
       <PastilleAmis carte />
 
-      <section className="home-destinations" aria-label={t('planTitle')}>
-        <Link to="/cours" className="home-destination">
-          <span className="home-destination-icon" aria-hidden>📚</span>
-          <div><h2>{t('coursTab')}</h2><p>Voir tous les cours</p></div>
-          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
-        </Link>
-        <Link to="/defi" className="home-destination">
-          <span className="home-destination-icon" aria-hidden>🔥</span>
-          <div><h2>{t('dailyChallenge')}</h2><p>Quelques questions rapides, une série à garder.</p></div>
-          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
-        </Link>
-        <Link to={state.track.level === 'premiere-stmg' ? '/subject/p1-langues' : '/subject/langues'} className="home-destination">
-          <span className="home-destination-icon" aria-hidden>🗣️</span>
-          <div><h2>Réviser une langue</h2><p>Dix modes ludiques, sans cours à lire.</p></div>
-          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
-        </Link>
-        <Link to="/revision" className="home-destination">
-          <span className="home-destination-icon" aria-hidden>🧠</span>
-          <div><h2>{t('training')}<PastillePremium to="/revision" /></h2><p>{t('trainingDesc')}</p></div>
-          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
-        </Link>
-        <Link to="/classe" className="home-destination">
-          <span className="home-destination-icon" aria-hidden>🏫</span>
-          <div><h2>{t('myClass')}</h2><p>Retrouve ta classe et ses activités.</p></div>
-          <span className="home-destination-arrow rtl:-scale-x-100" aria-hidden>→</span>
-        </Link>
-      </section>
-
-      {state.account?.role !== 'prof' && <Link to="/labo" className="home-labo-lien"><span aria-hidden>🧪</span><span><strong>{t('laboTab')}<PastillePremium to="/labo" /></strong> <small>{tr('Exercices à part, chapitre par chapitre.')}</small></span><span aria-hidden className="rtl:-scale-x-100">→</span></Link>}
+      <nav className="home-outils" aria-label={tr('Tous les outils')}>
+        {groupes.map((g) => (
+          <section key={g.titre}>
+            <h2 className="home-eyebrow">{tr(g.titre)}</h2>
+            <div className="home-tuiles">
+              {g.outils.map(({ id, to, icon, label }) => (
+                <Link key={id} to={to} className="home-tuile">
+                  <span className="home-tuile-icone" aria-hidden>{icon}</span>
+                  <span className="home-tuile-nom">{label}</span>
+                  <PastillePremium to={to} court />
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
+      </nav>
 
       <section className="home-progress-card" aria-labelledby="home-progress-title">
         <div className="home-progress-heading"><div><p className="home-eyebrow">Tes efforts prennent forme</p><h2 id="home-progress-title">Chaque séance compte.</h2></div><Link to="/moi">Mes progrès <span aria-hidden>→</span></Link></div>

@@ -17,7 +17,6 @@ for(const [theme,width,height] of [['light',320,640],['dark',390,844],['light',8
  await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'||a.effect?.getComputedTiming().iterations===Infinity))
  expect((await new AxeBuilder({page}).include('.site-menu-panel').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()).violations).toEqual([])
  expect(await menu.evaluate(el=>el.scrollWidth<=el.clientWidth)).toBe(true)
- await menu.getByText('Plus d’outils',{exact:true}).click()
  await expect(menu.getByRole('link',{name:'Atelier de formules',exact:true})).toBeVisible()
  await menu.locator('.site-menu-scroll').evaluate(el=>el.scrollTop=el.scrollHeight)
  await expect(close).toBeInViewport()

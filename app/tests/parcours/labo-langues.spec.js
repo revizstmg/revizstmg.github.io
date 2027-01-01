@@ -4,8 +4,8 @@ import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 
 // Labo et Scroll dans une autre langue : l'interface est traduite, le contenu des exercices reste en français et le signale (lang="fr").
 const ATTENDUS = {
-  en: { labo: 'Lab', matiere: 'Law', niveaux: ['Easy', 'Medium', 'Hard', 'Bac'], commencer: 'Start', consigne: /true or false|correct answer|right category|Write your answer|Tap each item|Read the situation/, verifier: /Exercise 1 of 5/, scroll: 'Exercises as you scroll' },
-  ar: { labo: 'المختبر', matiere: 'القانون', niveaux: ['سهل', 'متوسط', 'صعب', 'الباكالوريا'], commencer: 'ابدأ', consigne: /[\u0600-\u06FF]/, verifier: /التمرين 1 من 5/, scroll: 'تمارين مع التمرير' },
+  en: { labo: 'Lab', matiere: 'Law', niveaux: ['Easy', 'Medium', 'Hard', 'Bac'], commencer: 'Start', consigne: /true or false|correct answer|right category|Write your answer|Tap each item|Read the situation/, verifier: /Exercise 1 of 5/, scroll: 'Scroll mode' },
+  ar: { labo: 'المختبر', matiere: 'القانون', niveaux: ['سهل', 'متوسط', 'صعب', 'الباكالوريا'], commencer: 'ابدأ', consigne: /[\u0600-\u06FF]/, verifier: /التمرين 1 من 5/, scroll: 'وضع التمرير' },
 }
 for (const [lang, a] of Object.entries(ATTENDUS)) {
   test(`Labo et Scroll traduits : ${lang}`, async ({ page }) => {

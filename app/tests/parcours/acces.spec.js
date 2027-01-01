@@ -106,8 +106,8 @@ test('compte gratuit : un repère « Premium » signale les pages réservées da
   await page.goto('./#/accueil')
   await page.getByRole('button', { name: 'Menu', exact: true }).click()
   const menu = page.getByRole('dialog')
-  await expect(menu.getByRole('link', { name: /Bac blanc/ })).toContainText('Premium')
-  await expect(menu.getByRole('link', { name: /Cours/ }).first()).not.toContainText('Premium')
+  await expect(menu.getByRole('link', { name: /Bac blanc/ })).toContainText('Réservé aux abonnés')
+  await expect(menu.getByRole('link', { name: /Cours/ }).first()).not.toContainText('Réservé aux abonnés')
   await expect(menu.getByRole('link', { name: 'Mon abonnement' })).toBeVisible()
 })
 

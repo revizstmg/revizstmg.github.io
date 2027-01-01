@@ -6,18 +6,19 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
 import { parseNombre, BoutonMoins } from '../games/common.jsx'
 import { subjectsForTrack } from '../data/tracks.js'
-import { getChapter } from '../data/index.js'
-import { exercicesDuChapitre, chapitresDuTheme } from '../data/scroll.js'
+import { getChapter, chargerMatieres, matiereChargee } from '../data/index.js'
+import Contenu, { Chargement } from '../content/Contenu.jsx'
+import { creerTirage, exercicesDuChapitre, chapitresDuTheme } from '../data/scroll.js'
 import { CourseText } from '../components/Course.jsx'
 import Introuvable from './Introuvable.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
 import { T, usePhrases } from '../localisation/phrase.js'
 import { LIMITE_SCROLL_GRATUIT } from '../data/acces.js'
 
-// Scroll : les exercices d'un chapitre, un par écran, pour s'entraîner d'un pouce sur téléphone.
+// Scroll : on appuie et ça défile. Une carte par écran, des points de cours et des exercices tirés au hasard.
 // Ouvert à tous, sans compte ni abonnement.
 const PUCES = {
-  flash: '🃏 Flashcard', qcm: '⚡ Question éclair', calcul: '🧮 Calcul', trou: '✏️ À compléter', tri: '🗂️ A ou B ?', ordre: '🔢 Remets dans l’ordre', paires: '🔗 Associe', mot: '🔤 Mot mélangé',
+  cours: '📖 Cours',  flash: '🃏 Flashcard', qcm: '⚡ Question éclair', calcul: '🧮 Calcul', trou: '✏️ À compléter', tri: '🗂️ A ou B ?', ordre: '🔢 Remets dans l’ordre', paires: '🔗 Associe', mot: '🔤 Mot mélangé',
 }
 const XP_BONNE_REPONSE = 3
 const XP_PAR_TYPE = { qcm: 3, trou: 3, tri: 3, mot: 4, ordre: 5, paires: 5, calcul: 5 }
@@ -37,41 +38,100 @@ function premiereFois(compte, carte) {
   return true
 }
 
-// Choix du thème à parcourir.
+// Le fil : on ouvre, ça défile. Des points de cours et des exercices au hasard, toutes matières mélangées.
+// Une matière suffit pour commencer ; les autres se chargent pendant la lecture des premières cartes.
+const AVANCE = 6 // cartes prêtes sous celle qu'on lit
 export default function ModeScroll() {
   usePhrases()
   const { state } = useStore()
-  if (!state.track) return <Navigate to="/" replace />
-  const matieres = subjectsForTrack(state.track).filter((s) => !s.comingSoon && !s.resourceOnly && (s.chapters || []).length && !['langues', 'p1-langues'].includes(s.id))
-  return (
-    <div className="animate-lux mx-auto max-w-2xl space-y-4 py-2">
-      <header className="page-hero page-hero-compact text-center">
-        <p className="kicker">📱 Scroll</p>
-        <h1 className="mt-1 font-display text-[1.7rem] font-medium leading-tight">Des exercices en faisant défiler</h1>
-        <p className="mt-2 text-sm">Choisis un chapitre : un exercice par écran, que tu fais d’un pouce. Compléter une phrase, remettre dans l’ordre, associer, mot mélangé, questions éclair…</p>
-      </header>
-      <div className="space-y-2">
-        {matieres.map((s) => (
-          <details key={s.id} className="card p-3">
-            <summary className="flex cursor-pointer items-center gap-3 font-semibold">
-              <span className="grid h-9 w-9 place-items-center rounded-xl text-lg" style={{ backgroundColor: `${s.color}22` }} aria-hidden>{s.icon || '📘'}</span>
-              <span className="flex-1">{T(s.short || s.name)}</span>
-              <span className="text-xs font-normal">{`${s.chapters.length} thèmes`}</span>
-            </summary>
-            <ul className="mt-3 space-y-1.5">
-              {s.chapters.map((th) => (
-                <li key={th.id}>
-                  <Link to={`/scroll/${s.id}/${th.id}`} className="block rounded-xl border border-slate-200 px-3 py-2.5 text-sm hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">
-                    <CourseText text={th.short || th.name} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))}
+  const matieres = state.track ? subjectsForTrack(state.track).filter((s) => !s.comingSoon && !s.resourceOnly && (s.chapters || []).length && !['langues', 'p1-langues'].includes(s.id)) : []
+  const [premiere] = useState(() => { const pretes = matieres.filter((s) => matiereChargee(s.id)); return melange(pretes.length ? pretes : matieres)[0]?.id })
+  if (!premiere) return <Navigate to="/" replace />
+  return <Contenu matieres={[premiere]}><FilAuHasard matieres={matieres} /></Contenu>
+}
+
+function FilAuHasard({ matieres }) {
+  usePhrases()
+  const { state, addXp } = useStore()
+  const navigate = useNavigate()
+  const gratuit = useNiveauAcces() === 'gratuit'
+  const [tirer] = useState(creerTirage)
+  const exercices = useRef(0) // exercices déjà servis (offre gratuite : quelques-uns par visite, puis les cours seuls)
+  const suite = (n) => {
+    const pretes = matieres.filter((s) => matiereChargee(s.id))
+    const ajout = []
+    while (ajout.length < n) {
+      const libre = !gratuit || exercices.current < LIMITE_SCROLL_GRATUIT
+      const cartes = tirer(pretes, { exercices: libre })
+      if (!cartes.length) break
+      ajout.push(...cartes)
+      if (cartes.some((c) => c.type !== 'cours')) exercices.current += 1
+      if (gratuit && libre && exercices.current === LIMITE_SCROLL_GRATUIT) ajout.push({ type: 'offre', cle: 'offre', id: 'offre' })
+    }
+    return ajout
+  }
+  const [cartes, setCartes] = useState([])
+  const [index, setIndex] = useState(0)
+  const [serie, setSerie] = useState(0)
+  const liste = useRef(null)
+  const faits = useRef(new Set())
+  // La première paire s'affiche tout de suite, les suivantes se préparent pendant la lecture.
+  const manque = cartes.length - index <= AVANCE
+  useEffect(() => {
+    if (!manque) return undefined
+    const m = setTimeout(() => { const ajout = suite(2); if (ajout.length) setCartes((l) => [...l, ...ajout]) }, cartes.length ? 120 : 0)
+    return () => clearTimeout(m)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [manque, cartes.length])
+  useEffect(() => {
+    liste.current?.focus()
+    const avant = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    // Une matière après l'autre ; hors ligne, celles qui manquent sont simplement absentes du fil.
+    let actif = true
+    ;(async () => { for (const s of melange(matieres)) { if (!actif) return; try { await chargerMatieres([s.id]) } catch { /* pas de réseau */ } } })()
+    return () => { actif = false; document.body.style.overflow = avant }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const verdict = (i, c) => (ok) => {
+    if (faits.current.has(c.cle)) return
+    faits.current.add(c.cle)
+    vibrer(ok)
+    if (ok && premiereFois(state.account?.id || 'essai', c.id)) addXp(XP_PAR_TYPE[c.type] || XP_BONNE_REPONSE)
+    setSerie((s) => (ok ? s + 1 : 0))
+    if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
+  }
+  const fermer = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/accueil'))
+  const matiere = matieres.find((s) => s.id === cartes[index]?.sid)
+  return createPortal(
+    <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
+      <h1 className="sr-only">Mode Scroll</h1>
+      <div className="scroll-haut">
+        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="grid h-12 w-12 place-items-center rounded-full text-xl">✕</button>
+        <p className="min-w-0 flex-1 truncate text-sm font-semibold" data-scroll-matiere>{matiere && <><span aria-hidden>{matiere.icon || '📘'}</span> {T(matiere.short || matiere.name)}</>}</p>
+        {serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', serie)}>🔥 ×{serie}</span>}
       </div>
-    </div>
+      <div className="scroll-liste" ref={liste} tabIndex={0} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
+        {!cartes.length && <Chargement />}
+        {cartes.map((c, i) => (c.type === 'offre'
+          ? (
+            <section key={c.cle} className="scroll-carte items-center text-center" aria-label={T('Offre gratuite')}>
+              <p className="text-5xl" aria-hidden>🔒</p>
+              <h2 className="font-display text-2xl font-semibold">{`Tes ${LIMITE_SCROLL_GRATUIT} exercices gratuits sont faits`}</h2>
+              <p className="text-sm">Continue à faire défiler : les cours restent gratuits. Avec Premium, les exercices sont illimités.</p>
+              <Link to="/offres" data-scroll-limite className="btn-primary">Découvrir Premium</Link>
+            </section>
+          )
+          : <Carte key={c.cle} c={c} fini={verdict(i, c)} />))}
+      </div>
+    </div>,
+    document.body,
   )
+}
+
+// Passage automatique à la carte suivante, sauf si l'élève a déjà fait défiler lui-même entre-temps.
+function passerApres(l, i) {
+  if (l && Math.round(l.scrollTop / (l.clientHeight || 1)) === i) l.scrollBy({ top: l.clientHeight, behavior: 'smooth' })
 }
 
 // Les jeux rendent leur verdict par `fini(ok)` : une seule fois par carte.
@@ -250,7 +310,7 @@ function Carte({ c, fini }) {
   return (
     <section className="scroll-carte" data-genre={c.type} aria-label={T(PUCES[c.type])}>
       <span className="scroll-puce">{T(PUCES[c.type])}</span>
-      <p className="text-xs opacity-70"><CourseText text={c.chapitre} /></p>
+      {(c.type !== 'cours' || c.propre || c.titre !== 'Le cours') && <p className="text-xs opacity-70"><CourseText text={c.chapitre} /></p>}
       {c.type === 'flash' && (
         <>
           <button type="button" className="scroll-flash" aria-pressed={retournee} onClick={() => setRetournee((v) => !v)}>
@@ -278,6 +338,13 @@ function Carte({ c, fini }) {
           {choisi !== null && <Feedback ok={choisi === c.bonne}>{c.explication && <CourseText text={c.explication} />}</Feedback>}
         </>
       )}
+      {c.type === 'cours' && (
+        <>
+          <h2 className="font-display text-2xl font-semibold">{c.propre ? <CourseText text={c.titre} /> : c.titre === 'Le cours' ? <CourseText text={c.chapitre} /> : T(c.titre)}</h2>
+          <p className="scroll-cours whitespace-pre-line"><CourseText text={c.texte} /></p>
+          <Link to={`/subject/${c.sid}/theme/${c.tid}/chapter/${c.idx}`} className="lien-retour self-start">Voir le cours</Link>
+        </>
+      )}
       {c.type === 'trou' && <Trou c={c} fini={fini} />}
       {c.type === 'calcul' && <Calcul c={c} fini={fini} />}
       {c.type === 'tri' && <Tri c={c} fini={fini} />}
@@ -289,40 +356,7 @@ function Carte({ c, fini }) {
   )
 }
 
-// Choix du chapitre d'un thème.
-export function ChapitresScroll() {
-  usePhrases()
-  const { sid, tid } = useParams()
-  const { state } = useStore()
-  const gratuit = useNiveauAcces() === 'gratuit'
-  const theme = getChapter(tid)
-  const chapitres = useMemo(() => (theme && theme.subjectId === sid ? chapitresDuTheme(tid).map((c) => ({ ...c, n: exercicesDuChapitre(tid, c.idx).length })) : []), [theme, sid, tid])
-  if (!state.track) return <Navigate to="/" replace />
-  if (!theme || theme.subjectId !== sid) return <Introuvable />
-  return (
-    <div className="animate-lux mx-auto max-w-2xl space-y-4 py-2">
-      <Link to="/scroll" className="lien-retour">← Tous les thèmes</Link>
-      <header className="page-hero page-hero-compact text-center">
-        <p className="kicker">📱 Scroll</p>
-        <h1 className="mt-1 font-display text-[1.5rem] font-medium leading-tight"><CourseText text={theme.short || theme.name} /></h1>
-        <p className="mt-2 text-sm">Choisis ton chapitre.</p>
-      </header>
-      {gratuit && <Link to="/offres" data-scroll-gratuit className="card block p-3 text-sm font-semibold">{`🔒 Offre gratuite : ${LIMITE_SCROLL_GRATUIT} cartes par chapitre. Découvre Premium pour tout débloquer →`}</Link>}
-      <ul className="space-y-2">
-        {chapitres.map((c) => (
-          <li key={c.idx}>
-            <Link to={`/scroll/${sid}/${tid}/${c.idx}`} className="card flex items-center gap-3 p-3 text-sm">
-              <span className="min-w-0 flex-1 font-semibold"><CourseText text={c.titre} /></span>
-              <span className="shrink-0 text-xs">{gratuit ? `${Math.min(c.n, LIMITE_SCROLL_GRATUIT)} sur ${c.n}` : `${c.n} exercice${c.n > 1 ? 's' : ''}`}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}
-
-// Les exercices d'un chapitre, un par écran.
+// Les exercices d'un seul chapitre, par lien direct (/scroll/matière/thème/chapitre).
 export function FluxScroll() {
   usePhrases()
   const { sid, tid, cidx } = useParams()
@@ -364,11 +398,10 @@ export function FluxScroll() {
     vibrer(ok)
     if (ok && premiereFois(state.account?.id || 'essai', `${tid}/${cidx}/${i}`)) addXp(XP_PAR_TYPE[type] || XP_BONNE_REPONSE)
     setJeu((j) => { const serie = ok ? j.serie + 1 : 0; return { bonnes: j.bonnes + (ok ? 1 : 0), essais: j.essais + 1, serie, meilleure: Math.max(j.meilleure, serie) } })
-    // Passage automatique à la carte suivante, sauf si l'élève a déjà fait défiler lui-même entre-temps.
-    if (ok) setTimeout(() => { const l = liste.current; if (l && Math.round(l.scrollTop / (l.clientHeight || 1)) === i) l.scrollBy({ top: l.clientHeight, behavior: 'smooth' }) }, 1300)
+    if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
   }
   const suivant = chapitres.find((c) => c.idx === chapitre.idx + 1)
-  const fermer = () => navigate(`/scroll/${sid}/${tid}`)
+  const fermer = () => navigate(`/subject/${sid}/theme/${tid}/chapter/${chapitre.idx}`)
   return createPortal(
     <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
       <h1 className="sr-only">Mode Scroll</h1>
@@ -390,7 +423,7 @@ export function FluxScroll() {
             {gratuit && cartesTout.length > cartes.length && <Link to="/offres" data-scroll-limite className="btn-primary">{`🔒 Débloquer les ${cartesTout.length - cartes.length} autres cartes`}</Link>}
             {suivant && <Link to={`/scroll/${sid}/${tid}/${suivant.idx}`} className="btn-primary">Chapitre suivant</Link>}
             <Link to={`/subject/${sid}/theme/${tid}/chapter/${chapitre.idx}`} className="btn-ghost">Voir le cours</Link>
-            <Link to={`/scroll/${sid}/${tid}`} className="btn-ghost">Autre chapitre</Link>
+            <Link to="/scroll" className="btn-ghost">Cours au hasard</Link>
           </div>
         </section>
       </div>

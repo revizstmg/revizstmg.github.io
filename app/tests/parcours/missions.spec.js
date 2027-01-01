@@ -13,6 +13,7 @@ for(const theme of ['light','dark'])test('mission lisible sur petit écran : '+t
  await expect(page.locator('.mission-path [data-state=locked]')).toHaveCount(2)
  await expect(page.locator('.mission-launch button')).toHaveCount(1)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)).toBe(false)
+ await page.waitForFunction(()=>document.getAnimations().every(a=>a.playState!=='running'||a.effect?.getComputedTiming().iterations===Infinity))
  expect((await new AxeBuilder({page}).include('main').withTags(['wcag2a','wcag2aa']).analyze()).violations).toEqual([])
  await page.screenshot({path:info.outputPath('mission-'+theme+'.png'),fullPage:true})
  await page.locator('.mission-picker summary').click()
