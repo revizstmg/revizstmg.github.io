@@ -32,7 +32,7 @@
 .scroll-tri[data-cote="1"] { border-color: #ea580c; }
 .scroll-ordre { display: grid; gap: .45rem; padding-inline-start: 1.6rem; min-height: 2rem; }
 .scroll-ordre li { border: 2px solid rgb(148 163 184 / .6); border-radius: .9rem; padding: .5rem .8rem; }
-.scroll-paires { display: grid; grid-template-columns: 1fr 1.4fr; gap: .6rem; }
+.scroll-paires { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .6rem; }
 .scroll-paires > div { display: grid; gap: .5rem; align-content: start; }
 .scroll-paires button { border-radius: 1rem; text-align: start; font-size: .95rem; }
 .scroll-paires button[data-etat="choisi"] { border-color: var(--c-accent); background: color-mix(in srgb, var(--c-accent) 18%, transparent); }
@@ -53,3 +53,34 @@
 
 /* Point de cours : un texte un peu plus long qu'une question, lisible d'un coup d'œil. */
 .scroll-cours { font-size: clamp(1.05rem, 4.3vw, 1.3rem); line-height: 1.6; }
+
+/* Recherche, likes et partage. Les boutons restent à droite ; les cartes leur laissent la place. */
+.scroll-champ { display: flex; flex: 1; min-width: 0; align-items: center; gap: .6rem; height: 2.9rem; padding: 0 1rem; border-radius: 9999px; background: rgb(148 163 184 / .2); text-align: start; font-size: 1rem; }
+.scroll-champ input { flex: 1; min-width: 0; height: 100%; background: transparent; outline: none; font-size: 1rem; }
+.scroll-champ:focus-within { box-shadow: 0 0 0 2px var(--c-accent); }
+.scroll-rond { display: grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; border-radius: 9999px; font-size: 1.25rem; }
+.scroll-haut:has(.scroll-rond) { gap: .35rem; }
+.scroll-carte { padding-inline-end: 4.4rem; overflow-wrap: anywhere; }
+.scroll-carte > *, .scroll-mots button, .scroll-choix button { max-width: 100%; min-width: 0; }
+.scroll-choix { grid-template-columns: minmax(0, 1fr); }
+.scroll-actions { position: absolute; inset-inline-end: .7rem; bottom: max(5rem, calc(env(safe-area-inset-bottom) + 4rem)); display: grid; gap: .8rem; }
+.scroll-actions button { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 9999px; background: #fff; color: #0f172a; box-shadow: 0 2px 10px rgb(15 23 42 / .22); }
+:root.dark .scroll-actions button { background: #1e293b; color: #fff; }
+.scroll-actions svg { width: 1.6rem; height: 1.6rem; }
+.scroll-actions button[aria-pressed="true"] svg { animation: scroll-pop .3s ease; }
+.scroll-panneau, .scroll-dessus { z-index: 71; }
+.scroll-contenu { flex: 1; min-height: 0; overflow-y: auto; padding: .8rem 1rem max(1.4rem, env(safe-area-inset-bottom)); width: 100%; max-width: 44rem; margin-inline: auto; }
+.scroll-resultat { display: grid; gap: .15rem; width: 100%; min-width: 0; text-align: start; border-radius: 1rem; border: 1px solid rgb(148 163 184 / .5); padding: .75rem 1rem; min-height: 2.9rem; overflow-wrap: anywhere; }
+.scroll-ligne { display: flex; align-items: center; gap: .3rem; }
+.scroll-neuf { margin-inline-start: .5rem; border-radius: 9999px; padding: .05rem .5rem; font-size: .7rem; font-weight: 700; background: #be123c; color: #fff; }
+.scroll-recu { align-self: center; max-width: calc(100% - 2rem); margin-top: .35rem; border-radius: 9999px; padding: .55rem 1.1rem; min-height: 2.75rem; font-size: .9rem; font-weight: 700; background: color-mix(in srgb, var(--c-accent) 18%, transparent); }
+.scroll-points { display: flex; justify-content: center; gap: .4rem; padding: .3rem; }
+.scroll-points span { width: .5rem; height: .5rem; border-radius: 9999px; background: rgb(148 163 184 / .5); }
+.scroll-points span[data-ici] { width: 1.2rem; background: var(--c-accent); }
+.scroll-voile { position: fixed; inset: 0; z-index: 72; display: flex; align-items: flex-end; justify-content: center; background: rgb(15 23 42 / .5); }
+.scroll-feuille { display: flex; flex-direction: column; gap: .8rem; width: 100%; max-width: 32rem; max-height: 85%; overflow-y: auto; border-radius: 1.5rem 1.5rem 0 0; padding: 1.1rem 1.2rem max(1.2rem, env(safe-area-inset-bottom)); background: #fff; }
+:root.dark .scroll-feuille { background: #0f172a; }
+.scroll-amis { display: grid; gap: .5rem; }
+.scroll-amis li { display: flex; align-items: center; gap: .8rem; }
+@media (max-width: 359px) { .scroll-carte { padding-inline: 1rem 3.9rem; } .scroll-actions { inset-inline-end: .4rem; } }
+@media (prefers-reduced-motion: reduce) { .scroll-actions button[aria-pressed="true"] svg { animation: none; } }
