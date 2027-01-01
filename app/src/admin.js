@@ -71,3 +71,26 @@ export const dateFr = (iso) => {
   const d = new Date(iso)
   return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('fr-FR', { timeZone: 'Europe/Paris', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 }
+
+// Dernière utilisation du site : la plus récente entre la connexion du compte et l'enregistrement de sa progression
+// (un élève reste connecté des semaines, la date de connexion seule serait trop ancienne).
+export const derniereVisite = (c) => [c?.maj, c?.connexion].filter((x) => x && Number.isFinite(+new Date(x))).sort((a, b) => new Date(b) - new Date(a))[0] || null
+
+export function ilYA(iso, maintenant = Date.now()) {
+  const min = Math.max(0, Math.floor((maintenant - new Date(iso).getTime()) / 60000))
+  if (min < 2) return 'à l’instant'
+  if (min < 60) return `il y a ${min} min`
+  if (min < 1440) return `il y a ${Math.floor(min / 60)} h`
+  const j = Math.floor(min / 1440)
+  return `il y a ${j} jour${j > 1 ? 's' : ''}`
+}
+
+const jourParis = (d) => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Europe/Paris' })
+// Comptes rangés du plus récent au plus ancien, par période (jours comptés à l'heure de Paris).
+export function visitesRecentes(comptes, maintenant = Date.now()) {
+  const ecart = (d) => Math.round((Date.parse(jourParis(maintenant)) - Date.parse(jourParis(d))) / 86400000)
+  const groupes = [['Aujourd’hui', 0], ['Hier', 1], ['7 derniers jours', 7], ['30 derniers jours', 30], ['Plus ancien', Infinity]].map(([titre, max]) => ({ titre, max, comptes: [] }))
+  const dates = (comptes || []).map((c) => ({ ...c, vu: derniereVisite(c) })).filter((c) => c.vu).sort((a, b) => new Date(b.vu) - new Date(a.vu))
+  for (const c of dates) groupes.find((g) => ecart(c.vu) <= g.max).comptes.push(c)
+  return groupes.filter((g) => g.comptes.length).map(({ titre, comptes: l }) => ({ titre, comptes: l }))
+}
