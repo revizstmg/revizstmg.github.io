@@ -1,6 +1,6 @@
 {
- "date": "2026-12-31",
- "heure": "2026-12-31T12:55:04.356Z",
+ "date": "2027-01-01",
+ "heure": "2027-01-01T13:26:12.133Z",
  "utilisation": {
   "profs": 4,
   "eleves": 37,
@@ -10,27 +10,27 @@
    "premiere-stmg": 8,
    "terminale-stmg": 29
   },
-  "vues_7j": 258,
-  "actifs_1j": 0,
-  "actifs_7j": 8,
+  "vues_7j": 247,
+  "actifs_1j": 1,
+  "actifs_7j": 7,
   "ecrans_7j": {
    "cgu": 1,
    "moi": 2,
    "amis": 1,
    "guide": 6,
-   "theme": 26,
+   "theme": 24,
    "classe": 3,
-   "entree": 62,
-   "accueil": 34,
-   "matiere": 47,
-   "chapitre": 42,
-   "revision": 32,
+   "entree": 63,
+   "accueil": 33,
+   "matiere": 46,
+   "chapitre": 40,
+   "revision": 26,
    "introuvable": 2
   },
-  "vues_hier": 23,
-  "actifs_30j": 24,
+  "vues_hier": 2,
+  "actifs_30j": 22,
   "defis_amis": 0,
-  "visites_7j": 71,
+  "visites_7j": 67,
   "nouveaux_7j": 5,
   "specialites": {
    "sig": 1,
@@ -39,7 +39,7 @@
    "rh-communication": 4
   },
   "joueurs_amis": 2,
-  "nouveaux_30j": 21,
+  "nouveaux_30j": 20,
   "rappels_push": 0,
   "visites_hier": 2,
   "defis_amis_7j": 0,
@@ -64,17 +64,17 @@
  "publication": {
   "ci": {
    "etat": "success",
-   "date": "2026-12-29T16:55:14Z"
+   "date": "2027-01-01T13:12:03Z"
   },
   "miseEnLigne": {
    "etat": "success",
-   "date": "2026-12-30T12:33:58Z"
+   "date": "2027-01-01T13:12:41Z"
   },
   "dernierePublication": {
    "etat": "success",
-   "date": "2026-12-30T12:33:58Z"
+   "date": "2027-01-01T13:12:41Z"
   },
-  "modifications7j": 15
+  "modifications7j": 14
  },
  "tests": "success"
 }
