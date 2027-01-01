@@ -150,3 +150,26 @@ for (const [nom, extra, largeur] of [['320 px', {}, 320], ['arabe', { lang: 'ar'
     await sansAxe(page, '.scroll-feuille')
   })
 }
+
+test('tout est aligné : une marge à gauche, une colonne à droite, et rien sous le flou d’iOS', async ({ page }) => {
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34 } })
+  await page.setViewportSize({ width: 402, height: 870 })
+  await preparer(page, etatEleve({ theme: 'dark' }))
+  await ouvrir(page)
+  await expect(page.locator('[data-scroll-matiere]')).not.toBeEmpty()
+  const m = await page.evaluate(() => {
+    const r = (q) => document.querySelector(q).getBoundingClientRect(), milieu = (b) => Math.round(b.left + b.width / 2)
+    const carte = document.querySelector('.scroll-carte')
+    return {
+      gauche: [r('.scroll-champ'), r('[data-scroll-matiere]'), ...[...carte.children].map((e) => e.getBoundingClientRect())].map((b) => Math.round(b.left)),
+      droite: [...document.querySelectorAll('.scroll-haut .scroll-rond:last-child, .scroll-actions button')].map((b) => milieu(b.getBoundingClientRect())),
+      haut: r('.scroll-champ').top,
+    }
+  })
+  expect([...new Set(m.gauche)]).toEqual([20])
+  expect(m.droite).toHaveLength(3)
+  expect(new Set(m.droite).size).toBe(1)
+  expect(m.haut).toBeGreaterThanOrEqual(84)
+  if (process.env.OUT) await page.screenshot({ path: `${process.env.OUT}/aligne.png` })
+})
