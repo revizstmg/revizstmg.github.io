@@ -16,6 +16,7 @@
 .vacances-decor i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.4;animation:vacances-neige 11s linear infinite}
 @keyframes vacances-neige{to{transform:translate(18px,420px)}}
 .vacances-vague{animation:vacances-houle 5s ease-in-out infinite alternate}@keyframes vacances-houle{to{transform:translateX(38px)}}
+.vacances-hero.vacances-entree{background:#245485}.vacances-hero.vacances-entree:has([data-saison=ete]){background:#a84a22}.vacances-entree .vacances-decor :is(i,.vacances-vague){animation:none}.vacances-entree .vacances-decor i{translate:0 var(--y,40px)}
 .vacances-entree{display:block;max-width:46rem;margin-inline:auto}.vacances-entree .vacances-cta{margin-top:1rem}.vacances-fin{padding-top:2.5rem}.vacances-fin .vacances-cta{margin-top:1rem}
 .vacances-cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:.8rem 1.8rem;border-radius:16px;background:#ffc94d;color:#2a1c00;font-weight:700;font-size:1.05rem;text-align:center;box-shadow:0 4px 0 #b57e0b}
 .vacances-cta:active{transform:translateY(3px);box-shadow:0 1px 0 #b57e0b}

@@ -20,7 +20,7 @@ export default function VacancesDecor() {
           <path d="M58 82q34-38 68 0z" fill="#ef6f53" /><path d="M80 82q12-34 24 0z" fill="#fff3dc" />
         </>}
       </svg>
-      {hiver && FLOCONS.map(([x, retard, duree]) => <i key={x} style={{ left: `${x}%`, animationDelay: `-${retard}s`, animationDuration: `${duree}s` }} />)}
+      {hiver && FLOCONS.map(([x, retard, duree]) => <i key={x} style={{ left: `${x}%`, '--y': `${20 + retard * 18}px`, animationDelay: `-${retard}s`, animationDuration: `${duree}s` }} />)}
     </div>
   )
 }
