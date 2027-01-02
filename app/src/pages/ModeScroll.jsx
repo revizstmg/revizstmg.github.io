@@ -6,16 +6,17 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { useStore } from '../store.jsx'
 import { parseNombre, BoutonMoins } from '../games/common.jsx'
 import { subjectsForTrack } from '../data/tracks.js'
-import { getChapter, chargerMatieres, matiereChargee } from '../data/index.js'
+import { getChapter, chargerMatieres, matiereChargee, SUBJECTS } from '../data/index.js'
 import Contenu, { Chargement } from '../content/Contenu.jsx'
 import { creerTirage, exercicesDuChapitre, chapitresDuTheme, refDeCarte, titreDeCarte } from '../data/scroll.js'
 import { CourseText } from '../components/Course.jsx'
 import Introuvable from './Introuvable.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
 import { T, usePhrases } from '../localisation/phrase.js'
-import { ActionsScroll, CartesGardees, PartageScroll, RechercheScroll } from '../components/ScrollOutils.jsx'
+import ScrollDecor from '../components/ScrollDecor.jsx'
+import { ActionsScroll, CartesAmis, CartesGardees, Loupe, NoteScroll, OngletsScroll, PartageScroll, PiedScroll, RechercheScroll, useReaction } from '../components/ScrollOutils.jsx'
 import { useFenetreClavier } from '../components/clavier.js'
-import { ouvrirReference } from '../data/encyclopedie.js'
+import { ouvrirReference, sujetLie } from '../data/encyclopedie.js'
 import { cartesRecues, marquerLue, retirerRecue } from '../partages.js'
 import { fetchFriends } from '../friends.js'
 import { isSignedIn } from '../auth.js'
@@ -43,6 +44,38 @@ function premiereFois(compte, carte) {
   } catch { /* stockage indisponible : la carte compte pour cette visite */ }
   return true
 }
+
+// Ce qui s'ouvre au-dessus d'une carte : partage ou note.
+function useFeuille(retour) {
+  const [feuille, setFeuille] = useState(null)
+  const Ecran = feuille?.type === 'note' ? NoteScroll : PartageScroll
+  return {
+    ouverte: !!feuille,
+    fermer: () => setFeuille(null),
+    actions: { onPartager: (carte) => setFeuille({ type: 'partage', carte }), onNote: (carte) => setFeuille({ type: 'note', carte }) },
+    rendu: feuille && <Ecran carte={feuille.carte} retour={retour} onFermer={() => setFeuille(null)} />,
+  }
+}
+// Toucher deux fois une carte l'aime, avec un cœur là où on a touché (jamais sur un bouton ou une réponse).
+function useDoubleToucher(carte) {
+  const { state } = useStore()
+  const reaction = useReaction()
+  const avant = useRef({ t: 0, x: 0, y: 0 })
+  const [coeur, setCoeur] = useState(null)
+  const onClick = (e) => {
+    const { t, x, y } = avant.current
+    avant.current = { t: e.timeStamp, x: e.clientX, y: e.clientY }
+    if (!carte?.ref || e.target.closest('button, a, input, textarea, label') || e.timeStamp - t > 400 || Math.hypot(e.clientX - x, e.clientY - y) > 45) return
+    avant.current.t = 0
+    window.getSelection?.()?.removeAllRanges()
+    vibrer(true)
+    setCoeur({ x: e.clientX, y: e.clientY, n: e.timeStamp })
+    if (!(state.likes || []).some((l) => l.ref === carte.ref)) reaction(carte, 'like')
+  }
+  return { onClick, coeur: coeur && <span key={coeur.n} className="scroll-coeur" style={{ left: coeur.x, top: coeur.y }} onAnimationEnd={() => setCoeur(null)} aria-hidden>❤️</span> }
+}
+const legende = (c) => (c ? (c.type === 'cours' && (c.titre === c.chapitre || c.titre === 'Le cours') ? getChapter(c.tid)?.name : c.chapitre) : '')
+const matiereDe = (track, sid) => (track ? subjectsForTrack(track) : []).find((s) => s.id === sid) || (sid ? SUBJECTS.find((s) => s.id === sid) : null)
 
 // Cartes envoyées par des amis, avec leur prénom. Sans compte ou sans réseau, il n'y en a simplement pas.
 function useRecues(compte, bloques) {
@@ -84,8 +117,8 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
   const fenetre = useRef(null), liste = useRef(null), faits = useRef(new Set())
   const [cours, setCours] = useState(undefined)
   const [index, setIndex] = useState(0)
-  const [partage, setPartage] = useState(null)
-  useFenetreClavier(fenetre, () => (partage ? setPartage(null) : onFermer()), true, { retour: true, focusSurRacine: true })
+  const feuille = useFeuille(false)
+  useFenetreClavier(fenetre, () => (feuille.ouverte ? feuille.fermer() : onFermer()), true, { retour: true, focusSurRacine: true })
   useEffect(() => {
     let vivant = true
     setCours(undefined); setIndex(0); faits.current = new Set()
@@ -93,6 +126,10 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
     return () => { vivant = false }
   }, [reference])
   const cartes = cours?.cartes || []
+  const lue = cartes[Math.min(index, cartes.length - 1)]
+  const carte = cours && lue ? aGarder(lue, cours) : null
+  const double = useDoubleToucher(carte)
+  const matiere = matiereDe(state.track, cours?.sid)
   const verdict = (i, c) => (ok) => {
     if (faits.current.has(c.cle)) return
     faits.current.add(c.cle)
@@ -102,13 +139,14 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
   }
   return (
     <div ref={fenetre} className="scroll-flux scroll-dessus" role="dialog" aria-modal="true" aria-label={T('Mini-cours')} data-mini-cours={reference}>
+      <ScrollDecor sid={cours?.sid || reference.match(/^mot:([^:]+)/)?.[1]} />
       <div className="scroll-haut">
-        <button type="button" className="scroll-champ" aria-label={T('Chercher un sujet')} onClick={onChercher}><span aria-hidden>🔍</span><span className="truncate">{cours?.titre || '…'}</span></button>
-        <button type="button" onClick={onFermer} aria-label={T('Retour au fil')} className="scroll-rond">✕</button>
+        <button type="button" onClick={onFermer} aria-label={T('Retour au fil')} className="scroll-rond rtl:-scale-x-100">‹</button>
+        <button type="button" className="scroll-champ" aria-label={T('Chercher un sujet')} onClick={onChercher}><Loupe /><span className="truncate">{cours?.titre || '…'}</span></button>
       </div>
       {de && <p className="scroll-ligne-haut pb-1 text-sm font-semibold">📬 {T('{v0} t’a envoyé cette carte', de)}</p>}
       {cartes.length > 1 && <div className="scroll-points" aria-hidden>{cartes.map((c, i) => <span key={c.cle} data-ici={i === index ? '1' : undefined} />)}</div>}
-      <div className="scroll-liste" ref={liste} tabIndex={0} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
+      <div className="scroll-liste" ref={liste} tabIndex={0} onClick={double.onClick} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
         {cours === undefined && <Chargement />}
         {cours === null && <section className="scroll-carte items-center text-center"><p className="text-5xl" aria-hidden>🧭</p><h2 className="font-display text-2xl font-semibold">Cette carte n’est pas disponible</h2><p className="text-sm">Le cours a changé, ou tu es hors ligne.</p><button type="button" className="btn-primary" onClick={onChercher}>Chercher un sujet</button></section>}
         {cartes.map((c, i) => <Carte key={c.cle} c={c} fini={verdict(i, c)} />)}
@@ -124,8 +162,10 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
           </section>
         )}
       </div>
-      <ActionsScroll carte={cours && cartes[Math.min(index, cartes.length - 1)] && aGarder(cartes[Math.min(index, cartes.length - 1)], cours)} onPartager={setPartage} />
-      {partage && <PartageScroll carte={partage} retour={false} onFermer={() => setPartage(null)} />}
+      {cours && <PiedScroll matiere={matiere} texte={index < cartes.length && lue.tid ? getChapter(lue.tid)?.name : cours.titre} />}
+      <ActionsScroll carte={carte} matiere={matiere} {...feuille.actions} />
+      {double.coeur}
+      {feuille.rendu}
     </div>
   )
 }
@@ -140,10 +180,11 @@ function FilAuHasard({ matieres }) {
   const [tirer] = useState(creerTirage)
   const [adresse, setAdresse] = useSearchParams()
   const voir = adresse.get('voir')
-  // Une seule fenêtre à la fois : { type: 'recherche', q } | { type: 'cartes' } | { type: 'mini', ref, de, q }
+  // Une seule fenêtre à la fois : { type: 'recherche', q } | { type: 'mini', ref, de, q }
   const [vue, setVue] = useState(() => (voir ? { type: 'mini', ref: voir } : null))
   useEffect(() => { if (voir) { setVue({ type: 'mini', ref: voir }); setAdresse({}, { replace: true }) } }, [voir, setAdresse])
-  const [partage, setPartage] = useState(null)
+  const feuille = useFeuille(!vue)
+  const [onglet, setOnglet] = useState('toi')
   const { recues, lue, retirer } = useRecues(state.account?.id, (state.amisBloques || []).map((x) => x.id))
   const nouvelles = recues.filter((r) => !r.lu)
   const [pretes, setPretes] = useState(() => matieres.filter((s) => matiereChargee(s.id)))
@@ -197,37 +238,52 @@ function FilAuHasard({ matieres }) {
     if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
   }
   const fermer = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/accueil'))
-  const matiere = matieres.find((s) => s.id === cartes[index]?.sid)
+  const enLecture = cartes[index]
+  const matiere = matieres.find((s) => s.id === enLecture?.sid)
+  const carte = enLecture?.ref ? { ref: enLecture.ref, sid: enLecture.sid, titre: titreDeCarte(enLecture) } : null
+  const lie = useMemo(() => sujetLie(enLecture), [enLecture])
+  const double = useDoubleToucher(carte)
+  const recherche = () => setVue({ type: 'recherche', q: '' })
+  // Glisser à gauche ou à droite change d'onglet, comme sur TikTok.
+  const doigt = useRef(null)
+  const auDoigt = {
+    onTouchStart: (e) => { doigt.current = e.touches.length === 1 && !vue && !feuille.ouverte ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null },
+    onTouchEnd: (e) => {
+      const d = doigt.current, f = e.changedTouches[0]
+      doigt.current = null
+      if (!d || Math.abs(f.clientX - d.x) < 80 || Math.abs(f.clientY - d.y) > 50) return
+      const ordre = ['amis', 'garde', 'toi'], pas = (f.clientX < d.x ? 1 : -1) * (document.documentElement.dir === 'rtl' ? -1 : 1)
+      setOnglet((o) => ordre[Math.max(0, Math.min(2, ordre.indexOf(o) + pas))])
+    },
+  }
   return createPortal(
-    <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
+    <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')} {...auDoigt}>
       <h1 className="sr-only">Mode Scroll</h1>
-      <div className="scroll-haut">
-        <button type="button" className="scroll-champ" onClick={() => setVue({ type: 'recherche', q: '' })}><span aria-hidden>🔍</span><span className="truncate">Chercher un sujet</span></button>
-        <button type="button" onClick={() => setVue({ type: 'cartes' })} aria-label={T('Mes likes')} className="scroll-rond">♥</button>
-        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
+      <ScrollDecor sid={onglet === 'toi' ? enLecture?.sid : ''} />
+      <OngletsScroll onglet={onglet} nouvelles={nouvelles.length} onOnglet={setOnglet} onFermer={fermer} onChercher={recherche} />
+      {onglet === 'amis' && <CartesAmis recues={recues} onOuvrir={ouvrir} onRetirer={retirer} />}
+      {onglet === 'garde' && <CartesGardees onOuvrir={ouvrir} />}
+      {/* Le fil reste en place sous les autres onglets : on le retrouve à la même carte. */}
+      <div className="scroll-fil" data-cache={onglet === 'toi' ? undefined : '1'}>
+        <div className="scroll-liste" ref={liste} tabIndex={0} onClick={double.onClick} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
+          {!cartes.length && <Chargement />}
+          {cartes.map((c, i) => (c.type === 'offre'
+            ? (
+              <section key={c.cle} className="scroll-carte items-center text-center" aria-label={T('Offre gratuite')}>
+                <p className="text-5xl" aria-hidden>🔒</p>
+                <h2 className="font-display text-2xl font-semibold">{`Tes ${LIMITE_SCROLL_GRATUIT} exercices gratuits sont faits`}</h2>
+                <p className="text-sm">Continue à faire défiler : les cours restent gratuits. Avec Premium, les exercices sont illimités.</p>
+                <Link to="/offres" data-scroll-limite className="btn-primary">Découvrir Premium</Link>
+              </section>
+            )
+            : <Carte key={c.cle} c={c} fini={verdict(i, c)} premiere={i === 0} />))}
+        </div>
+        <PiedScroll matiere={matiere} texte={legende(enLecture)} lie={lie} serie={serie} onOuvrir={(ref) => setVue({ type: 'mini', ref })} />
+        <ActionsScroll carte={carte} matiere={matiere} proches={cartes.slice(Math.max(0, index - 2), index + 6).map((c) => c.ref).filter(Boolean)} {...feuille.actions} />
       </div>
-      <div className="scroll-ligne-haut flex min-h-8 items-center gap-3">
-        <p className="min-w-0 flex-1 truncate text-sm font-semibold" data-scroll-matiere>{matiere && <><span aria-hidden>{matiere.icon || '📘'}</span> {T(matiere.short || matiere.name)}</>}</p>
-        {serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', serie)}>🔥 ×{serie}</span>}
-      </div>
-      {nouvelles.length > 0 && <button type="button" className="scroll-recu" onClick={() => (nouvelles.length === 1 ? ouvrir(nouvelles[0]) : setVue({ type: 'cartes' }))}>📬 {nouvelles.length === 1 ? T('{v0} t’a envoyé une carte', nouvelles[0].nom) : new Set(nouvelles.map((r) => r.de)).size === 1 ? T('{v0} t’a envoyé {v1} cartes', nouvelles[0].nom, nouvelles.length) : T('Tes amis t’ont envoyé {v0} cartes', nouvelles.length)}</button>}
-      <div className="scroll-liste" ref={liste} tabIndex={0} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
-        {!cartes.length && <Chargement />}
-        {cartes.map((c, i) => (c.type === 'offre'
-          ? (
-            <section key={c.cle} className="scroll-carte items-center text-center" aria-label={T('Offre gratuite')}>
-              <p className="text-5xl" aria-hidden>🔒</p>
-              <h2 className="font-display text-2xl font-semibold">{`Tes ${LIMITE_SCROLL_GRATUIT} exercices gratuits sont faits`}</h2>
-              <p className="text-sm">Continue à faire défiler : les cours restent gratuits. Avec Premium, les exercices sont illimités.</p>
-              <Link to="/offres" data-scroll-limite className="btn-primary">Découvrir Premium</Link>
-            </section>
-          )
-          : <Carte key={c.cle} c={c} fini={verdict(i, c)} />))}
-      </div>
-      <ActionsScroll carte={cartes[index]?.ref && { ref: cartes[index].ref, sid: cartes[index].sid, titre: titreDeCarte(cartes[index]) }} onPartager={setPartage} />
-      {partage && <PartageScroll carte={partage} retour onFermer={() => setPartage(null)} />}
+      {double.coeur}
+      {feuille.rendu}
       {vue?.type === 'recherche' && <RechercheScroll matieres={pretes} complet={complet} depart={vue.q} onFermer={() => setVue(null)} onOuvrir={(ref, q) => setVue({ type: 'mini', ref, q })} />}
-      {vue?.type === 'cartes' && <CartesGardees recues={recues} onOuvrir={ouvrir} onRetirer={retirer} onFermer={() => setVue(null)} />}
       {vue?.type === 'mini' && <MiniCours reference={vue.ref} de={vue.de} onFermer={() => setVue(null)} onChercher={() => setVue({ type: 'recherche', q: vue.q || '' })} onOuvrir={(ref) => setVue({ type: 'mini', ref })} />}
     </div>,
     document.body,
@@ -397,7 +453,7 @@ function Mot({ c, fini }) {
     <>
       <p className="scroll-texte">{c.indice}</p>
       <p className="scroll-indice">{`Le mot compte ${cible.length} lettres et commence par « ${cible[0]} ».`}</p>
-      <div className="scroll-lettres" data-secoue={rate ? '1' : undefined} data-etat={gagne ? 'bon' : undefined} aria-label={T('Ta réponse')} aria-live="polite">
+      <div className="scroll-lettres" role="group" data-secoue={rate ? '1' : undefined} data-etat={gagne ? 'bon' : undefined} aria-label={T('Ta réponse')} aria-live="polite">
         {revele ? cible.map((l, k) => <span key={k}>{l}</span>) : cible.map((_, k) => <span key={k}>{pose[k]?.l || ''}</span>)}
       </div>
       <div className="scroll-mots" role="group" aria-label={T('Lettres')}>
@@ -409,13 +465,12 @@ function Mot({ c, fini }) {
   )
 }
 
-function Carte({ c, fini }) {
+function Carte({ c, fini, premiere }) {
   const [retournee, setRetournee] = useState(false)
   const [choisi, setChoisi] = useState(null)
   return (
-    <section className="scroll-carte" data-genre={c.type} aria-label={T(c.puce || PUCES[c.type])}>
+    <article className="scroll-carte" data-genre={c.type} aria-label={T(c.puce || PUCES[c.type])}>
       <span className="scroll-puce">{T(c.puce || PUCES[c.type])}</span>
-      {c.titre !== c.chapitre && (c.type !== 'cours' || c.propre || c.titre !== 'Le cours') && <p className="text-xs opacity-70"><CourseText text={c.chapitre} /></p>}
       {c.type === 'flash' && (
         <>
           <button type="button" className="scroll-flash" aria-pressed={retournee} onClick={() => setRetournee((v) => !v)}>
@@ -456,8 +511,8 @@ function Carte({ c, fini }) {
       {c.type === 'ordre' && <Ordre c={c} fini={fini} />}
       {c.type === 'paires' && <Paires c={c} fini={fini} />}
       {c.type === 'mot' && <Mot c={c} fini={fini} />}
-      <p className="scroll-indice scroll-glisse" aria-hidden>↑ Fais glisser pour continuer</p>
-    </section>
+      {premiere && <p className="scroll-indice scroll-glisse" aria-hidden>↑ Fais glisser pour continuer</p>}
+    </article>
   )
 }
 
@@ -479,7 +534,10 @@ export function FluxScroll() {
   const [index, setIndex] = useState(0)
   const [jeu, setJeu] = useState({ bonnes: 0, essais: 0, serie: 0, meilleure: 0 })
   const [tour, setTour] = useState(0)
-  const [partage, setPartage] = useState(null)
+  const feuille = useFeuille(true)
+  const enLecture = chapitre && cartes[index]
+  const carte = enLecture ? { ref: refDeCarte({ ...enLecture, tid, idx: chapitre.idx }), sid, titre: titreDeCarte(enLecture) } : null
+  const double = useDoubleToucher(carte)
   const liste = useRef(null)
   const faits = useRef(new Set())
   useEffect(() => {
@@ -511,14 +569,15 @@ export function FluxScroll() {
   return createPortal(
     <div className="scroll-flux" role="region" aria-label={T('Mode Scroll')}>
       <h1 className="sr-only">Mode Scroll</h1>
+      <ScrollDecor sid={sid} />
       <div className="scroll-haut">
         <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
         <div className="scroll-barre" role="progressbar" aria-valuemin={0} aria-valuemax={cartes.length} aria-valuenow={Math.min(index + 1, cartes.length)} aria-label={T('Avancement')}><span style={{ width: `${(Math.min(index + 1, cartes.length) / Math.max(1, cartes.length)) * 100}%` }} /></div>
         {jeu.serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', jeu.serie)}>🔥 ×{jeu.serie}</span>}
         <span className="text-xs tabular-nums">{Math.min(index + 1, cartes.length)} / {cartes.length}</span>
       </div>
-      <div className="scroll-liste" ref={liste} onScroll={onScroll} tabIndex={0}>
-        {cartes.map((c, i) => <Carte key={`${tour}-${i}`} c={c} fini={verdict(i, c.type)} />)}
+      <div className="scroll-liste" ref={liste} onClick={double.onClick} onScroll={onScroll} tabIndex={0}>
+        {cartes.map((c, i) => <Carte key={`${tour}-${i}`} c={c} premiere={i === 0} fini={verdict(i, c.type)} />)}
         <section className="scroll-carte items-center text-center" aria-label={T('Fin')}>
           <p className="text-5xl" aria-hidden>{jeu.essais >= jouables * 0.6 && jeu.bonnes / Math.max(1, jeu.essais) >= 0.7 ? '🏆' : '🎉'}</p>
           <h2 className="font-display text-2xl font-semibold">Chapitre terminé</h2>
@@ -533,8 +592,10 @@ export function FluxScroll() {
           </div>
         </section>
       </div>
-      <ActionsScroll carte={cartes[index] && { ref: refDeCarte({ ...cartes[index], tid, idx: chapitre.idx }), sid, titre: titreDeCarte(cartes[index]) }} onPartager={setPartage} />
-      {partage && <PartageScroll carte={partage} retour onFermer={() => setPartage(null)} />}
+      <PiedScroll matiere={matiereDe(state.track, sid)} texte={chapitre.titre} />
+      <ActionsScroll carte={carte} matiere={matiereDe(state.track, sid)} {...feuille.actions} />
+      {double.coeur}
+      {feuille.rendu}
     </div>,
     document.body,
   )

@@ -197,3 +197,17 @@ export async function ouvrirReference(ref) {
   // Un exercice fabriqué au hasard peut ne plus être tiré : le chapitre, lui, est toujours là.
   return voulue ? finir([voulue], titreDeCarte({ ...voulue, ...ou })) : finir([melange(points)[0], melange(jeux)[0]])
 }
+
+// Le sujet de l'encyclopédie le plus proche d'une carte du fil : « Recherche · bien commun », en bas de l'écran.
+export function sujetLie(c) {
+  if (!c?.tid) return null
+  const mots = new Set(racines([c.titre, c.texte, c.q, c.recto, c.verso, c.prompt, c.explication, c.chapitre, ...(c.choix || [])].filter(Boolean).join(' ')))
+  let mieux = null, score = 0
+  for (const s of sujetsDe(c.sid)) {
+    if (s.titre.length > 34 || !s.r.length) continue
+    const dedans = s.r.every((m) => mots.has(m))
+    const n = (dedans ? 2 + s.r.length : 0) + (s.tid === c.tid ? 1.5 : 0)
+    if (n > score) { score = n; mieux = s }
+  }
+  return mieux && { ref: mieux.ref, titre: mieux.titre }
+}
