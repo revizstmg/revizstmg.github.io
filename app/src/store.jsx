@@ -97,6 +97,8 @@ const emptyState = () => ({
   badges: [], // ids de badges obtenus
   chapters: {}, // { [chapterId]: { games: { [gameId]: pct }, quiz: pct } }
   likes: [], // cartes de Scroll aimées : [{ ref, sid, titre }], la plus récente d'abord
+  gardes: [], // cartes de Scroll enregistrées, même forme
+  notesCartes: [], // notes personnelles sur une carte : [{ ref, sid, titre, texte }]
   favorites: [], // ids de chapitres marqués « à revoir »
   lastChapter: null, // { subjectId, chapterId }
   studyLanguages: null, // langues étudiées (pas la langue de l’interface)
@@ -954,7 +956,7 @@ export function StoreProvider({ children }) {
     const vide = emptyState()
     const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'reminder', 'parentShare', 'bacDate',
       // Ce que l'élève a écrit, et les personnes bloquées, ne sont pas de la « progression ».
-      'amisBloques', 'likes', 'notes', 'notesClasse', 'fiches', 'savedDecks', 'grandOral', 'etudeGestion']
+      'amisBloques', 'likes', 'gardes', 'notesCartes', 'notes', 'notesClasse', 'fiches', 'savedDecks', 'grandOral', 'etudeGestion']
     for (const k of garde) if (p[k] !== undefined) vide[k] = p[k]
     const suivant = noter(p, vide)
     // Date de la remise à zéro : la copie d'un autre appareil ne la défait pas (progression.js).
@@ -977,9 +979,15 @@ export function StoreProvider({ children }) {
 
   // Résolution depuis le catalogue : prix et conditions ne viennent pas du bouton.
   // Personne bloquée : ses demandes et ses défis ne s'affichent plus (Friends.jsx, PastilleAmis.jsx).
-  const basculerLike = useCallback(({ ref, sid, titre }) => setState((p) => {
-    const liste = p.likes || []
-    return { ...p, likes: liste.some((x) => x.ref === ref) ? liste.filter((x) => x.ref !== ref) : [{ ref, sid, titre: String(titre || '').slice(0, 90) }, ...liste].slice(0, 300) }
+  // `champ` : 'likes' ou 'gardes'.
+  const basculerCarte = useCallback((champ, { ref, sid, titre }) => setState((p) => {
+    const liste = p[champ] || []
+    return { ...p, [champ]: liste.some((x) => x.ref === ref) ? liste.filter((x) => x.ref !== ref) : [{ ref, sid, titre: String(titre || '').slice(0, 90) }, ...liste].slice(0, 300) }
+  }), [])
+  const noterCarte = useCallback(({ ref, sid, titre }, texte) => setState((p) => {
+    const reste = (p.notesCartes || []).filter((x) => x.ref !== ref)
+    const t = String(texte || '').trim().slice(0, 600)
+    return { ...p, notesCartes: t ? [{ ref, sid, titre: String(titre || '').slice(0, 90), texte: t }, ...reste].slice(0, 200) : reste }
   }), [])
   const bloquerAmi = useCallback((id, nom) => setState((p) => ({ ...p, amisBloques: [...(p.amisBloques || []).filter((x) => x.id !== id), { id, nom: String(nom || '').slice(0, 40) }].slice(-200) })), [])
   const debloquerAmi = useCallback((id) => setState((p) => ({ ...p, amisBloques: (p.amisBloques || []).filter((x) => x.id !== id) })), [])
@@ -1047,7 +1055,8 @@ export function StoreProvider({ children }) {
     setParcours,
     recordExamSeen,
     toggleFavorite,
-    basculerLike,
+    basculerCarte,
+    noterCarte,
     bloquerAmi,
     debloquerAmi,
     setLastChapter,

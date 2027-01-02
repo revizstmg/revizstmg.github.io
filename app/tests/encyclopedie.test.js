@@ -1,7 +1,7 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { describe, it, expect, beforeAll, vi } from 'vitest'
 import { ALL_CHAPTERS, chargerMatieres, SUBJECTS } from '../src/data/index.js'
-import { chercherSujets, ideesDeSujets, miniCours, ouvrirReference, sujetsDe } from '../src/data/encyclopedie.js'
-import { creerTirage, exercicesLisibles, pointsDuCours, refDeCarte, titreDeCarte } from '../src/data/scroll.js'
+import { chercherSujets, ideesDeSujets, miniCours, nomDeReference, ouvrirReference, sujetLie, sujetsDe } from '../src/data/encyclopedie.js'
+import { creerTirage, exercicesDuChapitre, exercicesLisibles, pointsDuCours, refDeCarte, titreDeCarte } from '../src/data/scroll.js'
 import { carteLisible, methodePour, tropDeSymboles } from '../src/data/methodesMaths.js'
 import { mergeProgress, noter } from '../src/progression.js'
 
@@ -22,7 +22,7 @@ describe('encyclopédie de Scroll', () => {
     expect(chercherSujets(' ', IDS)).toEqual([])
   })
   it('un mini-cours commence par la définition et finit par un mini-quiz jouable', () => {
-    for (const q of ['suite arithmétique', 'TVA', 'inflation', 'PESTEL', 'bonheur']) {
+    for (const q of ['suite arithmétique', 'TVA', 'inflation', 'PESTEL', 'liberté']) {
       const { ref } = chercherSujets(q, IDS)[0]
       const m = miniCours(ref)
       expect(m.cartes.length, q).toBeGreaterThanOrEqual(2)
@@ -65,6 +65,33 @@ describe('encyclopédie de Scroll', () => {
     }
     for (const mauvaise of ['', 'mot:inconnu:x', 'mot:maths:n-existe-pas', 'carte:zz/0/abc', 'carte:', 'autre:x:y']) expect(await ouvrirReference(mauvaise)).toBeNull()
   }, 60000)
+  it('un exercice gardé se retrouve mot pour mot après un nouveau chargement du site', async () => {
+    const gardes = SUBJECTS.filter((s) => IDS.includes(s.id)).flatMap((s) => s.chapters.slice(0, 4).flatMap((th) => [0, 1, 2, 3].flatMap((t) => exercicesDuChapitre(th.id, 0, t).slice(0, 12).map((c) => ({ c, ref: refDeCarte({ ...c, tid: th.id, idx: 0 }) })))))
+    expect(gardes.length).toBeGreaterThan(300)
+    vi.resetModules()
+    const neuf = await import('../src/data/encyclopedie.js')
+    for (const { c, ref } of gardes) {
+      const r = await neuf.ouvrirReference(ref)
+      expect(r.change, `${ref} ${titreDeCarte(c)}`).toBeUndefined()
+      expect(r.cartes[0].type).toBe(c.type)
+      expect(r.cartes[0].q || r.cartes[0].recto || '').toBe(c.q || c.recto || '')
+    }
+  }, 90000)
+  it('la recherche liée ne souffle jamais la réponse, et une carte reçue a un nom', () => {
+    for (const sid of IDS) for (const th of SUBJECTS.find((s) => s.id === sid).chapters) for (const c of exercicesDuChapitre(th.id, 0)) {
+      if (!['qcm', 'trou'].includes(c.type)) continue
+      const lie = sujetLie({ ...c, sid, tid: th.id, idx: 0 })
+      if (lie) expect(lie.titre.toLowerCase()).not.toBe(String(c.choix[c.bonne]).toLowerCase())
+    }
+    expect(nomDeReference('mot:maths:suite-arithmetique')).toBe('Suite arithmétique')
+    expect(nomDeReference('carte:gf-t1/0/tout').length).toBeGreaterThan(3)
+  }, 60000)
+  it('la recherche ne propose pas de mots qui se ressemblent par hasard', () => {
+    const titres = (q) => chercherSujets(q, IDS).map((r) => r.titre)
+    expect(titres('bonheur')).not.toContain('Heures supplémentaires')
+    expect(titres('vecteur')).not.toContain('Taux directeurs')
+    expect(titres('ue')[0]).toMatch(/Union européenne/)
+  })
   it('une matière aimée revient plus souvent, sans prendre toute la place', () => {
     const tirer = creerTirage()
     const matieres = SUBJECTS.filter((s) => IDS.includes(s.id))

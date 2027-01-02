@@ -100,6 +100,11 @@ de texte libre. On n'écrit qu'à un ami accepté (`est_ami`), 40 envois par heu
 viennent du serveur ; le destinataire ne peut changer que `lu`. Les lignes partent avec le compte
 (cascade sur `auth.users`), et après 60 jours au prochain envoi reçu.
 
+**Compteurs de Scroll** (`20270102000000_revizstmg_reactions.sql`) : `revizstmg_reactions` garde une ligne par compte,
+carte et genre (`like`, `garde`, `partage`), donc personne ne compte deux fois. Chacun ne lit, n'ajoute et ne retire que
+ses lignes (300 ajouts par heure). Les totaux passent par `revizstmg_compteurs(cartes)`, réservée aux comptes connectés :
+elle rend un nombre, jamais qui a réagi. Les notes personnelles sur une carte restent dans la progression de l'élève.
+
 ## Rappels sur le téléphone (appliqué le 13 octobre 2026)
 
 `migrations/20261013175723_revizstmg_notifications.sql` et `functions/revizstmg-rappels/` :

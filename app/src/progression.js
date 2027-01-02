@@ -20,7 +20,7 @@ import { fusionLabo } from './labo/sync.js'
 // les règles d'avant : le plus grand, le plus récent ou l'union.
 
 // Champs de progression synchronisés sur le compte (multi-appareil).
-export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'likes', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare', 'labo', 'achats', 'amisBloques']
+export const PROGRESS_KEYS = ['missions', 'xp', 'streak', 'badges', 'chapters', 'favorites', 'lastChapter', 'totalAnswers', 'correctAnswers', 'weekly', 'srs', 'bacDate', 'coins', 'owned', 'freezes', 'history', 'themeTime', 'themeTimeInvalid', 'studyLanguages', 'savedDecks', 'dailyChallenge', 'likes', 'gardes', 'notesCartes', 'notes', 'fiches', 'grandOral', 'erreurs', 'etudeGestion', 'reussites', 'shopRewards', 'shopWalletUpdatedAt', 'notesClasse', 'parcours', 'parentShare', 'labo', 'achats', 'amisBloques']
 // Carnet d'erreurs : au plus tant de questions ratées, les plus récentes d'abord.
 export const CARNET_MAX = 150
 
@@ -34,6 +34,8 @@ const COLLECTIONS = {
   erreurs: { cle: (e) => e?.id, ancienne: (x, y) => ((y.le || '') > (x.le || '') ? y : x) },
   notes: { carte: true, ancienne: (x, y) => (String(y).length > String(x).length ? y : x) },
   likes: { cle: (x) => x?.ref, ancienne: (x) => x },
+  gardes: { cle: (x) => x?.ref, ancienne: (x) => x },
+  notesCartes: { cle: (x) => x?.ref, ancienne: (x, y) => (String(y.texte || '').length > String(x.texte || '').length ? y : x) },
   amisBloques: { cle: (x) => x?.id, ancienne: (x) => x },
   notesClasse: { cle: (n) => n?.id, ancienne: (x, y) => ((y.ajouteLe || 0) > (x.ajouteLe || 0) ? y : x) },
 }
@@ -242,7 +244,7 @@ const apresRemiseAZero = (s, sien, autre) => (nombre(autre) > nombre(sien) ? { .
 // Une valeur abîmée (mauvais type, entrée vide) ferait planter toutes les pages : elle est retirée. Une série datée du
 // futur (horloge déréglée) bloquerait les jours suivants : elle est ramenée à aujourd'hui.
 const OBJETS = ['missions', 'chapters', 'srs', 'history', 'themeTime', 'themeTimeInvalid', 'notes', 'shopRewards', 'achats', 'streak', 'weekly', 'dailyChallenge']
-const LISTES = ['badges', 'favorites', 'owned', 'savedDecks', 'fiches', 'erreurs', 'reussites', 'notesClasse', 'amisBloques', 'likes']
+const LISTES = ['badges', 'favorites', 'owned', 'savedDecks', 'fiches', 'erreurs', 'reussites', 'notesClasse', 'amisBloques', 'likes', 'gardes', 'notesCartes']
 const LISTES_TEXTE = ['badges', 'favorites', 'owned']
 const estObjet = (v) => !!v && typeof v === 'object' && !Array.isArray(v)
 export function assainir(s, maintenant = Date.now()) {

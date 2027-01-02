@@ -4,7 +4,7 @@ import { COUCHES, MATIERES } from '../content/contenu.js'
 import { ALL_CHAPTERS, chargerMatiere, matiereChargee } from './index.js'
 import { cleTerme } from './termes.js'
 import { definitionEnMots, estMaths, methodePour, tropDeSymboles } from './methodesMaths.js'
-import { exercicesDuChapitre, exercicesLisibles, pointsDuCours, refDeCarte, titreDeCarte } from './scroll.js'
+import { exerciceDeReference, exercicesDuChapitre, exercicesLisibles, pointsDuCours, refDeCarte, titreDeCarte } from './scroll.js'
 
 const sansMd = (t) => String(t || '').replace(/\*+/g, '')
 const norm = (s) => sansMd(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/’/g, "'")
@@ -16,6 +16,10 @@ const racine = (m) => m.replace(/(?:aux|[sxe]+)$/, (f) => (f === 'aux' ? 'al' : 
 const racines = (s) => norm(s).split(/[^a-z0-9]+/).filter((m) => m && !VIDES.has(m) && (m.length > 2 || /\d/.test(m))).map((m) => (m.length > 4 ? racine(m) : m))
 const majuscule = (s) => s.charAt(0).toUpperCase() + s.slice(1)
 
+// Morceaux de cours qui ne sont pas des sujets qu'on chercherait.
+const HORS_SUJET = new Set(['relier au cours', 'mouvement par mouvement', 'trois tva', 'dette publics'])
+// Ce que les élèves tapent → ce que le cours écrit.
+const SYNONYMES = { ue: 'union europeenne', cdd: 'contrat a duree determinee', cdi: 'contrat a duree indeterminee', rh: 'ressources humaines', pib: 'produit interieur brut', onu: 'organisation des nations unies', ca: 'chiffre d\'affaires', fr: 'fonds de roulement' }
 // Sujets d'une matière chargée : les définitions clés de chaque thème, puis les mots-vedettes du glossaire.
 const INDEX = new Map()
 export function sujetsDe(sid) {
@@ -26,7 +30,7 @@ export function sujetsDe(sid) {
   const ajouter = (nom, def, formes = [], tid = null) => {
     const titre = majuscule(sansMd(nom).trim())
     const cle = cleTerme(titre)
-    if (!cle || cle.length < 2 || titre.length > 70 || typeof def !== 'string' || def.trim().length < 12) return
+    if (HORS_SUJET.has(norm(titre)) || !cle || cle.length < 2 || titre.length > 70 || typeof def !== 'string' || def.trim().length < 12) return
     if (estMaths(sid)) def = definitionEnMots(titre, def)
     const deja = par.get(cle)
     if (deja) { deja.formes.push(...formes); deja.tid ||= tid; if (def.length > deja.def.length) deja.def = def.trim(); return }
@@ -59,18 +63,22 @@ function note(s, q, rq) {
   if (rq.length && rq.every((m) => s.r.includes(m))) return 78 - Math.min(18, (s.r.length - rq.length) * 6)
   if (q.length >= 2 && s.n.startsWith(q)) return 74 - Math.min(20, (s.n.length - q.length) / 2)
   // Chaque mot demandé ressemble à un mot du sujet : faute de frappe.
-  if (rq.length && rq.every((m) => m.length < 4 ? s.r.includes(m) : s.r.some((x) => ressemblance(x, m) >= 0.6))) return 66 - Math.min(18, (s.r.length - rq.length) * 6)
+  if (rq.length && rq.every((m) => m.length < 4 ? s.r.includes(m) : s.r.some((x) => x[0] === m[0] && Math.abs(x.length - m.length) <= 2 && ressemblance(x, m) >= 0.6))) return 66 - Math.min(18, (s.r.length - rq.length) * 6)
   // Le sujet entier est dans la question (« c'est quoi une suite arithmétique croissante »).
   if (s.r.length && s.r.join('').length >= 4 && s.r.every((m) => rq.includes(m))) return 50 + Math.min(20, s.r.length * 6)
   if (rq.length && rq.every((m) => s.r.some((x) => x.startsWith(m)))) return 55 - Math.min(15, (s.r.length - rq.length) * 4)
   const proche = ressemblance(s.n, q)
-  return proche >= 0.62 ? proche * 52 : 0
+  return s.n[0] === q[0] && proche >= 0.72 ? proche * 52 : 0
 }
 
 // Recherche dans les matières données (chargées) : sujets de l'encyclopédie, puis chapitres de cours.
 export function chercherSujets(question, ids, max = 12) {
   const q = norm(question).replace(/\s+/g, ' ').trim()
   if (q.length < 2) return []
+  if (SYNONYMES[q]) { const trouves = chercherSujets(SYNONYMES[q], ids, max); const exacts = chercher(q, ids, max).filter((r) => r.n === 100); return [...exacts, ...trouves.filter((r) => !exacts.some((e) => e.ref === r.ref))].slice(0, max) }
+  return chercher(q, ids, max)
+}
+function chercher(q, ids, max) {
   const rq = racines(q)
   const res = []
   for (const sid of ids) {
@@ -80,6 +88,11 @@ export function chercherSujets(question, ids, max = 12) {
       (ALL_CHAPTERS[th.id]?.cours || []).forEach((sec, idx) => {
         const rt = racines(sec.h || '')
         if (rq.every((m) => rt.some((x) => x.startsWith(m)))) res.push({ ref: `carte:${th.id}/${idx}/tout`, sid, titre: sansMd(sec.h), def: sansMd(th.short || th.name), chapitre: true, n: 48 - Math.min(12, rt.length - rq.length) })
+        // Le mot n'est pas dans un titre, mais ce chapitre en parle vraiment.
+        else if (q.length >= 4) {
+          const fois = (sec.blocks || []).flatMap((b) => [b.h, b.c].flat()).filter((t) => typeof t === 'string' && norm(t).includes(q)).length
+          if (fois) res.push({ ref: `carte:${th.id}/${idx}/tout`, sid, titre: sansMd(sec.h), def: sansMd(th.short || th.name), chapitre: true, n: 24 + Math.min(10, fois) })
+        }
       })
     }
   }
@@ -193,7 +206,32 @@ export async function ouvrirReference(ref) {
   const points = pointsDuCours(tid, idx), jeux = exercicesDuChapitre(tid, idx)
   const finir = (liste, titre) => ({ ref, sid, tid, idx: Number(idx), titre: titre || sansMd(sec.h), voisins: [], cartes: liste.filter(Boolean).map((c, i) => ({ ...c, ...ou, cle: `${ref}#${i}`, id: `${ref}#${i}`, ref: refDeCarte({ ...c, ...ou }) })) })
   if (marque === 'tout') return finir([...points.slice(0, 5), ...melange(jeux).slice(0, 1)])
-  const voulue = [...points, ...jeux].find((c) => refDeCarte({ ...c, ...ou }) === ref)
-  // Un exercice fabriqué au hasard peut ne plus être tiré : le chapitre, lui, est toujours là.
-  return voulue ? finir([voulue], titreDeCarte({ ...voulue, ...ou })) : finir([melange(points)[0], melange(jeux)[0]])
+  const voulue = points.find((c) => refDeCarte({ ...c, ...ou }) === ref) || exerciceDeReference(ref, tid, Number(idx))
+  // Le cours a été réécrit depuis : on montre le chapitre, en le disant.
+  return voulue ? finir([voulue], titreDeCarte({ ...voulue, ...ou })) : { ...finir([melange(points)[0], melange(jeux)[0]]), change: true }
+}
+
+// Le sujet de l'encyclopédie le plus proche d'une carte du fil : « Recherche · bien commun », en bas de l'écran.
+export function sujetLie(c) {
+  if (!c?.tid) return null
+  // Jamais la réponse : on ne lit que ce que l'élève voit déjà, et un sujet qui nomme la bonne réponse est écarté.
+  const mots = new Set(racines([c.titre, c.texte, c.q, c.recto, c.prompt, c.chapitre].filter(Boolean).join(' ')))
+  const solution = c.type === 'cours' ? [] : [c.choix?.[c.bonne], c.mot, c.verso].filter((x) => typeof x === 'string').map((x) => new Set(racines(x)))
+  let mieux = null, score = 0
+  for (const s of sujetsDe(c.sid)) {
+    if (s.titre.length > 34 || !s.r.length) continue
+    const dedans = s.r.every((m) => mots.has(m))
+    if (solution.some((x) => s.r.every((m) => x.has(m)) || (x.size && [...x].every((m) => s.r.includes(m))))) continue
+    const n = (dedans ? 2 + s.r.length : 0) + (s.tid === c.tid ? 1.5 : 0)
+    if (n > score) { score = n; mieux = s }
+  }
+  return mieux && { ref: mieux.ref, titre: mieux.titre }
+}
+
+// Le nom d'une carte reçue : la base ne garde que sa référence, le nom vient du site.
+export function nomDeReference(ref) {
+  const [genre, reste = '', fin = ''] = String(ref || '').split(':')
+  if (genre === 'mot') return sujetsDe(reste).find((s) => s.ref === ref)?.titre || majuscule(fin.replace(/-/g, ' '))
+  const [tid, idx] = reste.split('/'), th = ALL_CHAPTERS[tid]
+  return sansMd(th?.cours?.[Number(idx)]?.h || th?.short || th?.name || '')
 }
