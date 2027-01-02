@@ -47,7 +47,9 @@ export const LABOS = Object.fromEntries(ENTREES.map((e) => [e.id, e]))
 const laboDeTest = (id) => (typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) ? globalThis.__LABOS_TEST__?.[id] : null)
 
 export const getLabo = (id) => LABOS[id] || laboDeTest(id) || null
-export const lesLabos = () => Object.values(LABOS)
+// Tests encore : window.__LABO_AUTO_TEST__ = 'philo-art' cache les Labos complets de ce thème, pour jouer son Labo automatique.
+const themeSansLabo = () => (typeof location !== 'undefined' && ['localhost', '127.0.0.1'].includes(location.hostname) ? globalThis.__LABO_AUTO_TEST__ : undefined)
+export const lesLabos = () => { const sans = themeSansLabo(); return sans ? Object.values(LABOS).filter((l) => l.theme !== sans) : Object.values(LABOS) }
 
 // Labos de compréhension écrite (module « lecture ») : ceux du registre, plus (localhost, tests) ceux que la page déclare.
 const estLecture = (l) => Array.isArray(l?.modules) && l.modules.includes('lecture')

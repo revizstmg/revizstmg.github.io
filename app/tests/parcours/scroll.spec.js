@@ -70,6 +70,7 @@ test('calcul : une saisie chiffrée est corrigée avec l’explication', async (
   const flux = page.getByRole('region', { name: 'Mode Scroll' })
   const carte = flux.locator('.scroll-carte[data-genre="calcul"]').first()
   await carte.scrollIntoViewIfNeeded()
+  await expect(flux.locator('.scroll-page[data-ici]', { has: page.locator('.scroll-carte[data-genre="calcul"]') })).toHaveCount(1) // l’écran quitté est inerte : on attend l’arrivée
   await carte.getByLabel('Ta réponse').fill('1')
   await carte.getByRole('button', { name: 'Valider' }).click()
   await expect(carte.getByRole('status')).toContainText('Il fallait trouver')
@@ -108,6 +109,7 @@ test('calcul : le bouton moins écrit et retire le signe', async ({ page }) => {
   const flux = page.getByRole('region', { name: 'Mode Scroll' })
   const carte = flux.locator('.scroll-carte[data-genre="calcul"]').first()
   await carte.scrollIntoViewIfNeeded()
+  await expect(flux.locator('.scroll-page[data-ici]', { has: page.locator('.scroll-carte[data-genre="calcul"]') })).toHaveCount(1) // l’écran quitté est inerte : on attend l’arrivée
   const champ = carte.getByLabel('Ta réponse')
   await champ.fill('4,5')
   await carte.getByRole('button', { name: 'Signe moins' }).click()

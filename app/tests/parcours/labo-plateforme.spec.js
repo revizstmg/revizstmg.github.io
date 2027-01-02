@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
-import { allerOnglet, installerLaboTest, LABO_TEST, DONNEES_TEST, ouvrirTypes, typesProposes as onglets } from './labo-fixture.js'
+import { allerOnglet, installerLaboTest, sansLaboComplet, LABO_TEST, DONNEES_TEST, ouvrirTypes, typesProposes as onglets } from './labo-fixture.js'
 
 // Plateforme des Labos : Labo léger automatique de chaque chapitre, modules génériques « classer », « cas » et « calcul »
 // (sur un Labo de test, hors registre de production), onglets pilotés par les données, accès Premium, 360 px, clair/sombre, clavier.
-// Chapitre sans Labo riche : sa page propose encore le Labo léger.
+// Chapitre joué sans son Labo complet (sansLaboComplet) : sa page propose alors le Labo léger.
 const CHAPITRE = './#/subject/philosophie/theme/philo-art/chapter/0'
 const AUTO = './#/labo/auto/droit-t5/0'
 const xpAffiche = (page) => page.locator('[data-labo-niveau]').innerText().then((t) => Number(/(\d+) XP/.exec(t)[1]))
@@ -14,6 +14,7 @@ const lancerQcm = async (page) => { await page.locator('[data-qcm-debut], [data-
 test.describe('Labo léger automatique', () => {
   test('Premium : la carte « Labo du chapitre » est dans l’onglet Exercices d’un chapitre hors Gestion-Finance et ouvre le Labo', async ({ page }) => {
     const erreurs = await preparer(page)
+    await sansLaboComplet(page)
     await page.goto(CHAPITRE); await attendreAccueil(page)
     await page.getByRole('button', { name: /Exercices/ }).first().click()
     const carte = page.locator('[data-labo-carte-type="auto"]')
@@ -74,6 +75,7 @@ test.describe('Labo léger automatique', () => {
 
   test('compte gratuit : verrou Premium sur la page et ligne vers les offres dans le chapitre', async ({ page }) => {
     const erreurs = await preparer(page, etatEleve(), { abonnement: null })
+    await sansLaboComplet(page)
     await page.goto(`${AUTO}/qcm`); await attendreAccueil(page)
     await expect(page.getByRole('heading', { name: 'Réservé aux abonnés' })).toBeVisible()
     await expect(page.locator('[data-labo]')).toHaveCount(0)
