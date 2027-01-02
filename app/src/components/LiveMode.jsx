@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useT } from '../i18n.js'
+import { medaille, rangs } from '../data/rangs.js'
 import { readSessionDraft, writeSessionDraft } from '../data/sessionDraft.js'
 import {
   deviceId, fetchActiveLive, fetchLive, createLive, updateLive, endLive,
@@ -10,7 +11,12 @@ const QT = 25 // secondes indicatives par question
 const CHOICE_COLORS = ['#d0153a', '#1368ce', '#8a6100', '#1f7a08', '#8e44ad', '#b4500b'] // texte blanc lisible (contraste ≥ 4,5)
 const CHOICE_SHAPES = ['▲', '◆', '●', '■', '★', '⬢']
 const initialsOf = (n) => { const p = String(n || '').trim().split(/\s+/); return ((p[0]?.[0] || '') + (p[1]?.[0] || '')).toUpperCase() || '·' }
-const medal = (i) => (i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}`)
+// Classement du direct : à score égal, même place (1, 1, 3), et ordre stable d'une lecture à l'autre.
+const classer = (players) => {
+  const l = [...players].sort((a, b) => (b.score || 0) - (a.score || 0) || String(a.name || '').localeCompare(String(b.name || ''), 'fr'))
+  const places = rangs(l.map((p) => p.score || 0))
+  return l.map((p, i) => ({ ...p, rang: places[i] }))
+}
 
 // ===========================================================================
 // Point d'entrée : découvre / crée une session et bascule vers l'hôte ou le joueur.
@@ -205,7 +211,7 @@ function HostView({ session: initial, t, onExit }) {
   if (session.phase === 'reveal' && q) {
     const dist = q.choices.map((_, i) => players.filter((p) => p.answers?.[idx]?.choice === i).length)
     const maxD = Math.max(1, ...dist)
-    const top = [...players].sort((a, b) => b.score - a.score).slice(0, 5)
+    const top = classer(players).slice(0, 5)
     return (
       <div className="space-y-3">
         {Header}
@@ -227,9 +233,9 @@ function HostView({ session: initial, t, onExit }) {
         </div>
         <div className="card p-4">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">🏆 {t('leaderboard')}</p>
-          {top.map((p, i) => (
+          {top.map((p) => (
             <div key={p.device_id} className="flex items-center gap-2 py-1">
-              <span className="w-6 text-center font-semibold">{medal(i)}</span>
+              <span className="w-6 text-center font-semibold">{medaille(p.rang, p.score)}</span>
               <span className="min-w-0 flex-1 truncate text-sm font-semibold">{p.name || '—'}</span>
               <span className="font-display font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{p.score}</span>
             </div>
@@ -242,7 +248,7 @@ function HostView({ session: initial, t, onExit }) {
   }
 
   // ended
-  const podium = [...players].sort((a, b) => b.score - a.score)
+  const podium = classer(players)
   return (
     <div className="space-y-3">
       {Header}
@@ -250,9 +256,9 @@ function HostView({ session: initial, t, onExit }) {
         <div className="text-3xl">🏁</div>
         <h2 className="mt-1 font-display text-2xl font-semibold">{t('finalPodium')}</h2>
       </div>
-      {podium.slice(0, 10).map((p, i) => (
-        <div key={p.device_id} className="card flex items-center gap-3 p-3" style={i < 3 ? { boxShadow: 'inset 0 0 0 2px var(--c-accent)' } : undefined}>
-          <span className="w-8 text-center font-display text-xl font-semibold">{medal(i)}</span>
+      {podium.slice(0, 10).map((p) => (
+        <div key={p.device_id} className="card flex items-center gap-3 p-3" style={p.rang <= 3 && p.score > 0 ? { boxShadow: 'inset 0 0 0 2px var(--c-accent)' } : undefined}>
+          <span className="w-8 text-center font-display text-xl font-semibold">{medaille(p.rang, p.score)}</span>
           <span className="monogram grid h-10 w-10 shrink-0 place-items-center overflow-hidden text-sm">{p.photo ? <img src={p.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(p.name)}</span>
           <span className="min-w-0 flex-1 truncate font-semibold">{p.name || '—'}</span>
           <span className="font-display text-xl font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{p.score}</span>
@@ -304,7 +310,7 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
         }
         if (changed) commit(next)
       }
-      setRank(players.findIndex((p) => p.device_id === deviceId()) + 1)
+      setRank(classer(players).find((p) => p.device_id === deviceId())?.rang || 0)
     } catch { /* */ }
   }, [id, commit])
   useEffect(() => { refresh(); const iv = setInterval(refresh, 1800); return () => clearInterval(iv) }, [refresh])
@@ -438,7 +444,7 @@ function PlayerView({ session: initial, name, photo, t, onExit }) {
         <div className="text-4xl">🏁</div>
         <h2 className="mt-2 font-display text-2xl font-semibold">{rank === 1 && myScore > 0 ? `🥇 ${t('youWon')}` : t('gameOver')}</h2>
         <p className="mt-2 font-display text-3xl font-bold" style={{ color: 'var(--c-accent-texte)' }}>{myScore} pts</p>
-        {rank ? <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{myScore > 0 ? medal(rank - 1) : `#${rank}`} {t('yourRank')}</p> : null}
+        {rank ? <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{medaille(rank, myScore)} {t('yourRank')}</p> : null}
       </div>
       <button onClick={onExit} className="btn-ghost w-full">{t('close')}</button>
     </div>

@@ -250,7 +250,7 @@ export default {
   "youLabel": "Du",
   "loadingContent": "Der Kurs wird geladen…",
   "loadingContentError": "Der Kurs kann nicht geladen werden. Überprüfe deine Verbindung.",
-  "noOneYet": "Diese Woche ist noch niemand dabei. Sei der Erste!",
+  "codeTooMany": "Zu viele Codes ausprobiert: Versuche es in einer Stunde erneut.", "leaveClassConfirm": "Die Klasse „{v0}“ verlassen? Du brauchst ihren Code, um zurückzukommen.", "noGoalYetProf": "Noch kein Ziel: Lege es im Reiter Einstellungen fest.", "noOneYetProf": "Diese Woche ist kein Schüler platziert.", "noOneYet": "Diese Woche ist noch niemand dabei. Sei der Erste!",
   "classLabel": "Klasse",
   "league": "Liga",
   "leagueHint": "Alle aktiven Klassen dieser Woche, geordnet nach der Gesamtzahl wiederholter Lektionen.",

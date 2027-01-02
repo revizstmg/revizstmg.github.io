@@ -145,8 +145,9 @@ export async function fetchWall(classCode) {
 }
 // `name` n'est pas relu : la base le masque pour les messages anonymes (migration revizstmg_mur_nom_masque).
 const COLONNES_MUR = 'id,class_code,kind,text,chapter_label,answer,answered_by,reactions,is_anon,resolved,created_at'
-// Au-delà des 100 derniers messages : lecture directe, où la base ne donne pas le nom de l'auteur.
+// Au-delà des 100 derniers messages : mêmes règles, auteur compris.
 export async function fetchWallAvant(classCode, avant) {
+  try { return (await rpc('revizstmg_mur_avant', { p_code: normalizeCode(classCode), p_avant: avant })) || [] } catch (error) { if (error?.status !== 404) throw error }
   return getJSON(rest(`class_wall?select=${COLONNES_MUR}&class_code=eq.${enc(normalizeCode(classCode))}&created_at=lt.${enc(avant)}&order=created_at.desc&limit=100`))
 }
 // `id` choisi par le navigateur : si la réponse se perd, un second essai ne publie pas le message deux fois.
@@ -419,12 +420,10 @@ export async function classCodeProblem(code) {
     return /patiente/i.test(e?.message || '') ? 'classCodeTooMany' : 'classCodeCheckFailed'
   }
 }
-// Supprime une classe et son contenu. Le contenu part d'abord : une fois la classe effacée, le professeur n'y a plus accès.
+// Supprime une classe. La base efface son contenu d'un seul bloc (déclencheur vider_classe) : une coupure ne peut
+// plus laisser une classe vidée mais toujours là.
 export async function deleteTeacherClass({ classCode, ownerId }) {
   const cc = enc(normalizeCode(classCode))
-  for (const table of ['class_quiz', 'live_session', 'class_wall', 'class_duel', 'class_member', 'class_group', 'class_ban']) {
-    await send('DELETE', `${table}?class_code=eq.${cc}`, null, 'return=minimal').catch((error) => { if (!error?.status) throw error })
-  }
   const res = await send('DELETE', `teacher_class?code=eq.${cc}&owner_id=eq.${enc(ownerId)}&select=code`, null, 'return=representation')
   if (!(await res.json().catch(() => []))?.length) throw new Error('class_not_deleted')
 }

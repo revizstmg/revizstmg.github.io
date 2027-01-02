@@ -109,11 +109,11 @@ select status = 'done' as "défi terminé" from friend_duel;
 
 -- Suivi parent
 reset role; set role authenticated; set request.jwt.claims to :A;
-insert into child_stats (device_id, code, name, xp) values (auth.uid()::text, 'PAAAAA', 'A', 120);
+insert into child_stats (device_id, code, name, xp) values (auth.uid()::text, 'PAAAAABBBB', 'A', 120);
 reset role; set role authenticated; set request.jwt.claims to :B;
 select compte($$select * from child_stats$$) = 0 as "B ne lit pas le suivi de A";
 reset role; set role anon; reset request.jwt.claims;
-select (select xp from revizstmg_stats_enfant('PAAAAA')) = 120 as "le parent (sans compte) lit par le code";
+select (select xp from revizstmg_stats_enfant('PAAAAABBBB')) = 120 as "le parent (sans compte) lit par le code";
 select refus($$select * from class_member$$, 'anon lit les membres');
 select refus($$select * from revizstmg_trouver_ami('AAAAAA')$$, 'anon cherche un ami');
 insert into revizstmg_signalements (page, message) values ('/test', 'Une erreur dans la correction');
@@ -128,17 +128,24 @@ set role authenticated; set request.jwt.claims to :B;
 select (select count(*) from revizstmg_mur('stmg-abcdefgh')) = 3 as "B lit le mur par la fonction";
 select (select device_id from revizstmg_mur('stmg-abcdefgh') where text = 'Question anonyme de A') is null as "B ne voit pas l'auteur du message anonyme";
 select (select device_id from revizstmg_mur('stmg-abcdefgh') where kind = 'announce') is not null as "B voit l'auteur d'un message non anonyme";
+select (select count(*) from revizstmg_mur_avant('stmg-abcdefgh', now() + interval '1 day')) = 3 as "B lit la suite du mur";
+select (select device_id from revizstmg_mur_avant('stmg-abcdefgh', now() + interval '1 day') where text = 'Question anonyme de A') is null as "suite du mur : l'auteur anonyme reste caché";
+select (select count(*) from revizstmg_mes_messages() where text = 'Question anonyme de A') = 0 as "B n'exporte pas les messages de A";
 select refus($$select device_id from class_wall$$, 'B lit device_id directement sur le mur');
 select compte($$select id, text, is_anon from class_wall$$) = 3 as "les autres colonnes du mur restent lisibles";
 reset role; set role authenticated; set request.jwt.claims to :A;
 select (select device_id from revizstmg_mur('stmg-abcdefgh') where text = 'Question anonyme de A') = 'aaaaaaaa-0000-4000-8000-000000000001' as "A retrouve son message anonyme";
+select (select count(*) from revizstmg_mes_messages() where text = 'Question anonyme de A') = 1 as "A exporte ses messages";
 select lignes($$delete from class_wall where text = 'Question anonyme de A'$$) = 1 as "A supprime son message anonyme";
 reset role; set role authenticated; set request.jwt.claims to :P;
 select (select count(*) from revizstmg_mur('stmg-abcdefgh')) = 2 as "le prof lit le mur";
 reset role; set role authenticated; set request.jwt.claims to :A;
+select compte($$select * from revizstmg_mur_avant('stmg-fghijkmn', now() + interval '1 day')$$) = 0 as "A ne lit pas la suite du mur d'une autre classe";
 select compte($$select * from revizstmg_mur('stmg-fghijkmn')$$) = 0 as "A ne lit pas le mur d'une autre classe";
 reset role; set role anon; reset request.jwt.claims;
 select refus($$select * from revizstmg_mur('stmg-abcdefgh')$$, 'anon lit le mur');
+select refus($$select * from revizstmg_mur_avant('stmg-abcdefgh', now())$$, 'anon lit la suite du mur');
+select refus($$select * from revizstmg_mes_messages()$$, 'anon exporte des messages');
 reset role; set role authenticated; set request.jwt.claims to :B;
 -- Duels et demandes forgés
 select refus($$insert into friend_duel (a_device, a_name, b_device, b_name, status) values (auth.uid()::text, 'B', 'aaaaaaaa-0000-4000-8000-000000000001', 'A', 'done')$$, 'B crée un duel ami déjà terminé');

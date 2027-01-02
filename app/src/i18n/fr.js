@@ -82,6 +82,8 @@ export default {
   classCodeHint: 'Entre le code partagé par ton prof / ton lycée (le même pour toute la classe).',
   rankOffline: 'Classement momentanément indisponible. Réessaie plus tard.', retry: 'Réessayer', youLabel: 'Toi',
   loadingContent: 'Chargement du cours…', loadingContentError: 'Impossible de charger le cours. Vérifie ta connexion.',
+  codeTooMany: 'Trop d’essais de codes : réessaie dans une heure.', leaveClassConfirm: 'Quitter la classe « {v0} » ? Il faudra son code pour revenir.',
+  noGoalYetProf: 'Pas encore d’objectif : fixe-le dans l’onglet Réglages.', noOneYetProf: 'Aucun élève classé cette semaine.',
   noOneYet: 'Personne cette semaine — sois le premier !', classLabel: 'Classe',
   league: 'Ligue', leagueHint: 'Toutes les classes actives cette semaine, classées par total de cours révisés.',
   noClassesYet: 'Aucune classe active cette semaine — lance le mouvement !',

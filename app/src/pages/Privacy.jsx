@@ -7,7 +7,7 @@ import { useLang, usePublicText } from '../i18n.js'
 
 // Politique de confidentialité & RGPD. Rédigée en français : l'outil s'adresse à
 // des lycées français. Accessible depuis « Mon espace », le pied de page et
-// l'inscription. Dernière mise à jour : décembre 2026.
+// l'inscription. Dernière mise à jour : janvier 2027.
 export default function Privacy() {
   const lang = useLang()
   const tr = usePublicText()
@@ -17,7 +17,7 @@ export default function Privacy() {
         <p className="kicker"><TexteRiche texte={"RévizSTMG"} /></p>
         <h1 className="font-display text-3xl font-medium leading-tight"><TexteRiche texte={"Confidentialité & protection des données"} /></h1>
         {lang !== 'fr' && <p role="note" className="mt-2 text-sm">{tr('Texte juridique : seule la version française de cette page fait foi.')}</p>}
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400"><TexteRiche texte={"Dernière mise à jour : décembre 2026 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »"} /></p>
+        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400"><TexteRiche texte={"Dernière mise à jour : janvier 2027 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »"} /></p>
       </header>
       <hr className="rule-gold" /><LegalContents />
 
@@ -36,6 +36,7 @@ export default function Privacy() {
           <li><TexteRiche texte={"**Comment tu nous as connus** : facultatif, une réponse parmi une liste (ami, professeur, réseau social…), pour savoir d'où viennent les inscriptions."} /></li>
           <li><TexteRiche texte={"**Progression pédagogique** : XP, scores, badges, favoris, séries, temps de révision, historique."} /></li>
           <li><TexteRiche texte={"**Notes de classe** que tu saisis dans « Mes notes de classe » (note, matière, chapitre, date, questions manquées et bilan de révision s’il y en a un) : sauvegardées avec ta progression, visibles par toi seul (ni ta classe, ni ton professeur, ni l'espace parent)."} /></li>
+          <li><TexteRiche texte={"**Scroll** : les cartes que tu aimes, enregistres ou partages (le lien avec ton compte sert à compter chaque personne une seule fois ; les autres élèves ne voient que des totaux) et tes notes personnelles sur les cartes, sauvegardées avec ta progression et visibles par toi seul."} /></li>
           <li><TexteRiche texte={"**Contributions** : QCM créés, messages de classe, réponses partagées avec ta classe."} /></li>
           <li><TexteRiche texte={"**Photos de cours** envoyées à la « fiche par photo » : analysées pour créer la fiche, elles ne sont **pas conservées** par RévizSTMG. Si tu enregistres la fiche, son contenu et le texte lu sont gardés avec ta progression."} /></li>
           <li><TexteRiche texte={"**Aides et exercices générés par IA dans les chapitres** (« Créer ma série », « Créer une question », « Questions type de contrôle », tuteur de cours « Envoyer au tuteur »), « Excellence économique » et « Demande de révision » : uniquement quand tu les demandes, le cours, tes questions, ton texte ou ta réponse sont envoyés à un fournisseur d’IA. Pour une demande de révision, cela inclut les fichiers ou photos que tu choisis. Le site n’ajoute pas ton identité à la demande : masque les données personnelles présentes dans tes fichiers. RévizSTMG ne conserve pas les fichiers envoyés ; le bilan d’une demande de révision est enregistré avec ta note, dans ta progression. Un plafond local de 60 demandes par jour et par appareil limite les clics répétés ; le serveur applique aussi ses propres limites."} /></li>
@@ -81,6 +82,7 @@ export default function Privacy() {
 
       <Section title="6. Visibilité au sein de ta classe">
         <p><TexteRiche texte={"Si tu rejoins une classe, un défi entre amis, le classement ou l'espace parent, ton **nom, ta photo et tes scores** sont partagés : nom complet dans ta classe, prénom et initiale du nom pour tes amis et le classement. Ton **adresse e-mail n'est jamais montrée**. Tu peux quitter une classe à tout moment. Le suivi parent n'est actif que si tu l'actives dans « Paramètres » ; le désactiver efface ce qui avait été partagé."} /></p>
+        <p><TexteRiche texte={"Si tu envoies une carte de Scroll à un ami, il voit cette carte et ton prénom. Seuls tes amis acceptés peuvent en recevoir."} /></p>
         <p><TexteRiche texte={"Les espaces partagés sont protégés par les règles d’accès de la base. Selon l’espace, l’accès dépend de ton compte, de ton rôle, de ta classe ou du code que tu partages. Utilise un prénom ou un surnom ; la photo est facultative."} /></p>
       </Section>
 
@@ -89,12 +91,13 @@ export default function Privacy() {
         <p><TexteRiche texte={"Quand tu supprimes ton compte (« Supprimer mon compte » dans [[Paramètres|/parametres]]), tout est **effacé aussitôt** : ton compte de connexion et ton **adresse e-mail**, ta progression, tes notes et tes notes de classe, ta classe et tes contributions, tes amis et tes duels, le suivi parent, tes signalements d'erreurs, ton abonnement au rappel téléphone, et tout ce que l'application gardait sur l'appareil où tu fais la suppression. Le code du site, publié sur GitHub, ne contient aucune donnée d'élève."} /></p>
         <p><TexteRiche texte={"Si tu as un abonnement, il est **résilié immédiatement** quand tu supprimes ton compte. Stripe conserve les données de paiement et les factures le temps exigé par la loi."} /></p>
         <p><TexteRiche texte={"Il ne reste, pour une durée limitée, que ce qui échappe à l'application : les journaux techniques et sauvegardes de l'hébergeur (Supabase), effacés à leur rotation ; les e-mails que tu nous aurais écrits, que nous supprimons sur demande ; et la copie locale gardée par un autre appareil où tu étais connecté, jusqu'à ce que tu t'y déconnectes ou effaces les données du site."} /></p>
+        <p><TexteRiche texte={"Une carte envoyée à un ami est oubliée après **60 jours**, au prochain envoi qu’il reçoit. Un « j’aime » ou un enregistrement est effacé dès que tu le retires."} /></p>
         <p><TexteRiche texte={"L'abonnement au rappel téléphone est aussi désactivé dès que tu arrêtes le rappel ou que tu te déconnectes. Les signalements d'erreurs sont gardés le temps de corriger le contenu."} /></p>
         {SUIVI_ERREURS && <p><TexteRiche texte={"Les rapports de plantage sont effacés automatiquement par Sentry, au plus tard après 90 jours."} /></p>}
       </Section>
 
       <Section title="8. Sécurité">
-        <p><TexteRiche texte={"Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6."} /></p>
+        <p><TexteRiche texte={"Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider ; ta fiche ne leur montre ni tes notes personnelles ni les personnes que tu as bloquées. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6."} /></p>
       </Section>
 
       <Section title="9. Tes droits">

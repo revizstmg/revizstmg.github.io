@@ -19,6 +19,7 @@ import { ProgressCurve, ThemeTimeBars } from '../components/StatsCharts.jsx'
 import { isStandalone } from '../pwa.js'
 import { ensurePermission, notify, notifSupported } from '../notify.js'
 import { parentCode, PARENT_READY, renouvelerCodeParent } from '../parent.js'
+import { mesEspacesPartages } from '../mesDonnees.js'
 import { daysUntil, todayKey } from '../data/srs.js'
 import { estEnEssai, creerMonCompte } from '../components/CompteRequis.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
@@ -41,6 +42,9 @@ async function telechargerMesDonnees(state) {
   // Données gardées côté serveur (abonnement, compteurs d'utilisation de l'IA) : ajoutées si le compte en a.
   if (state.account?.id) {
     try { const etat = await lireEtatPaiement(); donnees.abonnement = etat.abonnement || null; donnees.utilisation_ia = etat.usage || [] } catch { donnees.abonnement_indisponible = true /* paiements fermés ou hors ligne : le fichier le dit */ }
+    const { espaces, indisponibles } = await mesEspacesPartages(state.account.id)
+    donnees.espaces_partages = espaces
+    if (indisponibles.length) donnees.espaces_indisponibles = indisponibles
   }
   // Le reste de ce que l'application garde sur l'appareil (Labo, copies, notes, réglages), sauf les jetons de connexion.
   donnees.appareil = {}

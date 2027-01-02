@@ -110,7 +110,7 @@ test('professeur : rendus, retard, brouillon gardé et questions incomplètes re
   await expect(page.getByLabel('Titre du QCM')).toHaveValue('Brouillon à garder')
 })
 
-test('professeur : supprimer une classe demande son nom et vide son contenu', async ({ page }) => {
+test('professeur : supprimer une classe demande son nom, et la base vide son contenu', async ({ page }) => {
   const s = await base(page, { role: 'prof', tables: { class_member: [membre(MOI, 'M. Prof', 'prof'), membre(SAM, 'Sam Petit')], class_quiz: [{ id: 'q1', class_code: CODE, title: 'X', status: 'approved', questions: [Q('?')] }], class_meta: [{ class_code: CODE }] } })
   await page.goto('./#/classe?vue=suivi'); await attendreAccueil(page)
   await rubrique(page, /Réglages/)
@@ -120,7 +120,8 @@ test('professeur : supprimer une classe demande son nom et vide son contenu', as
   await page.getByLabel(/Écris « Droit T1 »/).fill('droit t1')
   await bouton.click()
   await expect(page.locator('#class-new-name')).toBeVisible()
-  expect([s.db.teacher_class.length, s.db.class_quiz.length, s.db.class_member.length]).toEqual([0, 0, 0])
+  // Une seule suppression part : le contenu est effacé par la base (déclencheur vider_classe), d'un seul bloc.
+  expect([s.db.teacher_class.length, s.db.class_quiz.length, s.db.class_member.length]).toEqual([0, 1, 2])
 })
 
 test('duel de classe joué sans réseau : retrouvé après un rechargement', async ({ page }) => {

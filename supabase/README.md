@@ -100,6 +100,9 @@ de texte libre. On n'écrit qu'à un ami accepté (`est_ami`), 40 envois par heu
 viennent du serveur ; le destinataire ne peut changer que `lu`. Les lignes partent avec le compte
 (cascade sur `auth.users`), et après 60 jours au prochain envoi reçu.
 
+**Fiche d'un compte, côté administrateur** (`20270102120000_revizstmg_admin_compte_liste.sql`) : `revizstmg_admin_compte` ne renvoie que les
+champs de progression affichés par la page (liste fermée). Un nouveau champ de la progression n'y apparaît donc jamais tout seul.
+
 **Compteurs de Scroll** (`20270102000000_revizstmg_reactions.sql`) : `revizstmg_reactions` garde une ligne par compte,
 carte et genre (`like`, `garde`, `partage`), donc personne ne compte deux fois. Chacun ne lit, n'ajoute et ne retire que
 ses lignes (300 ajouts par heure). Les totaux passent par `revizstmg_compteurs(cartes)`, réservée aux comptes connectés :

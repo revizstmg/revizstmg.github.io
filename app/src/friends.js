@@ -19,7 +19,10 @@ export function friendCode() {
   })
 }
 export function normFriendCode(s) {
-  return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)
+  // « Code : ABC234 » collé depuis un message : on garde le dernier groupe de 6 qui a la forme d'un code.
+  const texte = String(s || '').toUpperCase()
+  const codes = texte.match(/(?<![A-Z0-9])[A-HJ-NP-Z2-9]{6}(?![A-Z0-9])/g)
+  return codes?.length ? codes.find((c) => /\d/.test(c)) || codes.at(-1) : texte.replace(/[^A-Z0-9]/g, '').slice(0, 6)
 }
 
 // Publie / met à jour ma fiche pour que mes amis voient mes stats à jour.

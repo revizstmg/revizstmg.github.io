@@ -116,6 +116,12 @@ test('élève : rejoindre deux classes, changer, retrouver et quitter seulement 
   await page.reload(); await attendreAccueil(page)
   if(await page.locator('.class-membership').getAttribute('open')===null)await page.locator('.class-membership summary').click()
   await expect(page.getByLabel('Classe active',{exact:true}).locator('option[value="stmg-def45"]')).toHaveText('Management · 1STMG04')
+  // Un appui ne suffit pas : on confirme, avec le nom de la classe.
+  page.once('dialog', (d) => d.dismiss())
+  await page.getByRole('button', { name: 'Quitter cette classe', exact: true }).click()
+  expect(members.size).toBe(2)
+  const messages = []
+  page.on('dialog', (d) => { messages.push(d.message()); d.accept() })
   server.failLeave = true
   await page.getByRole('button', { name: 'Quitter cette classe', exact: true }).click()
   await expect(page.getByRole('alert')).toContainText('Impossible de mettre à jour')

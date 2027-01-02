@@ -112,6 +112,8 @@ export default function Classe() {
   const switchClass = (code) => { setExclu(''); setClassCode(code); setTab('overview'); setJoining(false); if (role !== 'prof') upsertProfile({ class_code: code }).catch(() => {}) }
   const leave = async () => {
     if (leaving) return
+    const nom = studentClasses.find((c) => c.code === classCode)?.label || classCode
+    if (!confirm(t('leaveClassConfirm').replace('{v0}', nom))) return
     setLeaving(true); setClassError(''); setExclu('')
     try {
       // Attendre l'instantané en cours pour ne pas réinscrire l'élève après le DELETE.
@@ -360,8 +362,8 @@ export default function Classe() {
       )}
       <div key={'class-content:'+accountId+':'+classCode}>
       {tab==='overview'&&<ClassOverview refreshKey={overviewVersion} lang={state.lang} classCode={classCode} accountId={accountId} role={role} m={m} t={t} meta={meta} live={!!live} onPastilles={setPastilles} onSelect={selectTab}/>}
-      {tab === 'rank' && <RankTab classCode={classCode} track={state.track} t={t} />}
-      {tab === 'goal' && <GoalTab classCode={classCode} meta={meta} state={state} derived={derived} setCustomTheme={setCustomTheme} t={t} />}
+      {tab === 'rank' && <RankTab classCode={classCode} role={role} track={state.track} t={t} />}
+      {tab === 'goal' && <GoalTab classCode={classCode} role={role} meta={meta} state={state} derived={derived} setCustomTheme={setCustomTheme} t={t} />}
       {tab === 'quiz' && <QuizList key={classCode+':'+quizCreate} createInitially={quizCreate} classCode={classCode} role={role} name={myName} accountId={accountId} t={t} />}
       {tab === 'duel' && <DuelList classCode={classCode} name={myName} t={t} />}
       {tab === 'direct' && <LiveSection classCode={classCode} role={role} name={myName} photo={photo} liveId={live?.id} t={t} />}
@@ -435,7 +437,7 @@ function TeacherStart({creating,onCreate,t,m}) {
 }
 
 // ----- Onglet Classement ----------------------------------------------------
-function RankTab({ classCode, track, t }) {
+function RankTab({ classCode, role, track, t }) {
   const myId = deviceId()
   const [seg, setSeg] = useState('week') // week | xp | subjects | groups | league
   const [members, setMembers] = useState(null)
@@ -447,12 +449,14 @@ function RankTab({ classCode, track, t }) {
     setStatus('loading')
     try {
       const [m, g] = await Promise.all([fetchMembers(classCode), fetchGroups(classCode)])
-      setMembers(m); setGroups(g)
-      if (seg === 'league') setLeague(await fetchLeague(classCode))
-      setStatus('ok')
+      setMembers(m); setGroups(g); setStatus('ok')
     } catch { setStatus('error') }
-  }, [classCode, seg])
+  }, [classCode])
   useEffect(() => { load() }, [load])
+  // La ligue se charge à part, à l'ouverture de son onglet : les membres et leurs photos ne sont lus qu'une fois.
+  const [ligueEnPanne, setLigueEnPanne] = useState(false)
+  const chargerLigue = useCallback(() => { setLigueEnPanne(false); fetchLeague(classCode).then(setLeague).catch(() => setLigueEnPanne(true)) }, [classCode])
+  useEffect(() => { if (seg === 'league') chargerLigue() }, [seg, chargerLigue])
 
   const SEGS = [
     { id: 'week', label: t('segWeek') }, { id: 'xp', label: t('segXp') },
@@ -477,11 +481,11 @@ function RankTab({ classCode, track, t }) {
 
       {status === 'ok' && seg === 'week' && (
         <RankList rows={[...students].sort((a, b) => b.courses_week - a.courses_week)} myId={myId} t={t}
-          value={(r) => r.courses_week} unit={t('coursesThisWeek')} empty={t('noOneYet')} />
+          value={(r) => r.courses_week} unit={t('coursesThisWeek')} empty={t(role === 'prof' ? 'noOneYetProf' : 'noOneYet')} />
       )}
       {status === 'ok' && seg === 'xp' && (
         <RankList rows={[...students].sort((a, b) => b.xp - a.xp)} myId={myId} t={t}
-          value={(r) => r.xp} unit="XP" empty={t('noOneYet')} />
+          value={(r) => r.xp} unit="XP" empty={t(role === 'prof' ? 'noOneYetProf' : 'noOneYet')} />
       )}
       {status === 'ok' && seg === 'subjects' && (
         <div className="space-y-2">
@@ -503,7 +507,9 @@ function RankTab({ classCode, track, t }) {
       {status === 'ok' && seg === 'groups' && (
         <GroupStandings groups={groups} students={students} t={t} />
       )}
-      {status === 'ok' && seg === 'league' && (
+      {seg === 'league' && ligueEnPanne && <ErrorBox t={t} onRetry={chargerLigue} />}
+      {seg === 'league' && !ligueEnPanne && !league && status !== 'loading' && <Loading />}
+      {status === 'ok' && seg === 'league' && league && !ligueEnPanne && (
         league && league.length > 0 ? (
           <div className="space-y-2">
             <p className="text-xs text-slate-400">{t('leagueClassHint')}</p>
@@ -572,7 +578,8 @@ function GroupStandings({ groups, students, t }) {
 }
 
 // ----- Onglet Objectif ------------------------------------------------------
-function GoalTab({ classCode, meta, state, derived, setCustomTheme, t }) {
+function GoalTab({ classCode, role, meta, state, derived, setCustomTheme, t }) {
+  const prof = role === 'prof'
   const [members, setMembers] = useState(null)
   const [status, setStatus] = useState('loading')
   const load = useCallback(async () => {
@@ -620,30 +627,30 @@ function GoalTab({ classCode, meta, state, derived, setCustomTheme, t }) {
       <div className="card card-lux p-5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-xl font-semibold">🎯 {t('collectiveGoal')}</h2>
-          {target > 0 && <span className="font-display text-lg font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{total}/{target}</span>}
+          {target > 0 && members && <span className="font-display text-lg font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{total}/{target}</span>}
         </div>
-        {target > 0 ? (
+        {target > 0 && !members ? null : target > 0 ? (
           <>
             <div className="mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div className="h-full rounded-full transition-all duration-700" style={{ width: `${pct}%`, backgroundColor: 'var(--c-accent)' }} />
             </div>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{reached ? t('goalReached') : `${t('goalRemaining')} ${Math.max(0, target - total)} ${t('coursesThisWeek')}`}</p>
-            {reached && (
+            {reached && !prof && (
               <button onClick={() => setCustomTheme({ bg: '#17130d', ink: '#f4ecd8', accent: '#d9bd77', card: '#221d15' })} className="btn-primary mt-3 w-full !min-h-0 !py-2.5 text-sm">🏅 {t('unlockGoldTheme')}</button>
             )}
           </>
-        ) : <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t('noGoalYet')}</p>}
+        ) : <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t(prof ? 'noGoalYetProf' : 'noGoalYet')}</p>}
       </div>
 
-      {/* Flamme collective */}
-      <div className="card p-5">
+      {/* Flamme collective : rien tant que les membres ne sont pas lus (un faux 0 % sous une panne). */}
+      {members && <div className="card p-5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-xl font-semibold">🔥 {t('collectiveStreak')}</h2>
           <span className={`font-display text-lg font-semibold ${streakOn ? '' : 'text-slate-400'}`} style={streakOn ? { color: 'var(--c-accent-texte)' } : undefined}>{streakPct}%</span>
         </div>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{streakOn ? t('streakOn') : t('streakOff')}</p>
         <p className="mt-1 text-xs text-slate-400">{activeToday}/{students.length || 0} {t('activeToday')}</p>
-      </div>
+      </div>}
 
       {/* Défi de la semaine */}
       {challenge && (
@@ -655,7 +662,7 @@ function GoalTab({ classCode, meta, state, derived, setCustomTheme, t }) {
       )}
 
       {/* Bingo de révision */}
-      <div className="card p-5">
+      {!prof && <div className="card p-5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-display text-xl font-semibold">🎟️ {t('reviewBingo')}</h2>
           <span className="font-display text-lg font-semibold" style={{ color: 'var(--c-accent-texte)' }}>{bingoDone}/9</span>
@@ -668,7 +675,7 @@ function GoalTab({ classCode, meta, state, derived, setCustomTheme, t }) {
             </div>
           ))}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }
@@ -1672,6 +1679,13 @@ function ProfGroups({ classCode, t }) {
   }, [classCode])
   useEffect(() => { load() }, [load])
   const students = (members || []).filter((m) => m.role !== 'prof')
+  // L'élève change de groupe à l'écran tout de suite, sans recharger la classe et ses photos ; un échec le remet à sa place.
+  const placer = (eleve, groupe) => setMembers((l) => (l || []).map((x) => (x.device_id === eleve.device_id ? { ...x, group_id: groupe } : x)))
+  const ranger = async (m, groupe) => {
+    const avant = m.group_id || null
+    placer(m, groupe)
+    try { await setMemberGroup({ classCode, deviceId: m.device_id, groupId: groupe }) } catch { placer(m, avant); alert(t('actionFailed')) }
+  }
   const create = async () => {
     if (!gname.trim()||posting) return
     setPosting(true);setActionError('')
@@ -1719,7 +1733,7 @@ function ProfGroups({ classCode, t }) {
               <div key={m.device_id} className="flex flex-wrap items-center gap-2">
                 <span className="monogram grid h-8 w-8 shrink-0 place-items-center overflow-hidden text-xs">{m.photo ? <img src={m.photo} alt="" className="h-full w-full rounded-full object-cover" /> : initialsOf(m.name)}</span>
                 <span className="min-w-0 flex-1 basis-[calc(100%-3rem)] break-words text-sm font-semibold sm:basis-0" dir="auto">{m.name || t('roleStudent')}</span>
-                <select aria-label={t('profGroups')+' · '+(m.name || t('roleStudent'))} value={m.group_id || ''} onChange={async (e) => { try { await setMemberGroup({ classCode, deviceId: m.device_id, groupId: e.target.value || null }) } catch { alert(t('actionFailed')); return } load() }}
+                <select aria-label={t('profGroups')+' · '+(m.name || t('roleStudent'))} value={m.group_id || ''} onChange={(e) => ranger(m, e.target.value || null)}
                   className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-transparent px-2 py-1.5 text-sm sm:max-w-[14rem] sm:flex-none dark:border-slate-700">
                   <option value="">— {t('noGroup')} —</option>
                   {groups.map((g) => <option key={g.id} value={g.id}>{g.emoji} {g.name}</option>)}

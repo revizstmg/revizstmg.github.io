@@ -44,7 +44,8 @@ async function lire(refs) {
 }
 
 // Totaux des cartes affichées. `a(ref, genre)` dit ce que l'élève a fait sur cet appareil : c'est lui qui fait foi,
-// le total de la base est corrigé d'autant, et un « j'aime » mis hors ligne est envoyé au passage.
+// le total de la base est corrigé d'autant, et un « j'aime » mis hors ligne est envoyé au passage. Rien n'est retiré ici :
+// cet appareil n'a peut-être pas encore reçu le « j'aime » fait sur un autre ; seul un geste de l'élève retire.
 export function useCompteurs(refs, a) {
   const [, redessiner] = useState(0)
   const cle = refs.join(' ')
@@ -57,7 +58,7 @@ export function useCompteurs(refs, a) {
     const liste = cle ? cle.split(' ') : []
     const m = setTimeout(() => lire(liste).then(() => {
       if (!vivant) return
-      for (const r of liste) for (const g of ['like', 'garde']) { const t = totaux.get(r); if (t && !!t[g]?.moi !== mien.current(r, g)) reagir(r, g, mien.current(r, g)) }
+      for (const r of liste) for (const g of ['like', 'garde']) { const t = totaux.get(r); if (t && !t[g]?.moi && mien.current(r, g)) reagir(r, g, true) }
       dessin()
     }), 250)
     return () => { vivant = false; clearTimeout(m); window.removeEventListener('stmg-reactions', dessin) }

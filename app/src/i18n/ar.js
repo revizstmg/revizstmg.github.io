@@ -118,7 +118,7 @@ export default {
   joinClass: 'الانضمام إلى قسم', classCodeField: 'رمز القسم', joinBtn: 'انضمام', leaveClass: 'تغيير القسم',
   classCodeHint: 'أدخل الرمز الذي شاركه أستاذك / ثانويتك (نفسه لكل القسم).',
   rankOffline: 'الترتيب غير متاح مؤقتًا. حاول لاحقًا.', retry: 'إعادة المحاولة', youLabel: 'أنت',
-  noOneYet: 'لا أحد هذا الأسبوع — كن الأول!', classLabel: 'القسم',
+  codeTooMany: "محاولات كثيرة للرموز: حاول مرة أخرى بعد ساعة.", leaveClassConfirm: "مغادرة القسم « {v0} »؟ ستحتاج إلى رمزه للعودة.", noGoalYetProf: "لا يوجد هدف بعد: حدده في تبويب الإعدادات.", noOneYetProf: "لا يوجد تلميذ مصنف هذا الأسبوع.", noOneYet: 'لا أحد هذا الأسبوع — كن الأول!', classLabel: 'القسم',
   league: 'الدوري', leagueHint: 'كل الأقسام النشطة هذا الأسبوع، مرتّبة حسب إجمالي الدروس المراجَعة.',
   noClassesYet: 'لا يوجد قسم نشط هذا الأسبوع — كن البادئ!',
   avgPerStudent: 'المعدل/تلميذ', totalCourses: 'إجمالي القسم', membersS: 'تلميذ نشط', membersP: 'تلاميذ نشطون',

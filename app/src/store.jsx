@@ -954,7 +954,7 @@ export function StoreProvider({ children }) {
   const resetAll = useCallback(() => { viderLabo(latestState.current.account?.id || 'invite'); setRaw((p) => {
     if (!p.account?.id) return emptyState()
     const vide = emptyState()
-    const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'reminder', 'parentShare', 'bacDate',
+    const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'tabs', 'reminder', 'parentShare', 'bacDate',
       // Ce que l'élève a écrit, et les personnes bloquées, ne sont pas de la « progression ».
       'amisBloques', 'likes', 'gardes', 'notesCartes', 'notes', 'notesClasse', 'fiches', 'savedDecks', 'grandOral', 'etudeGestion']
     for (const k of garde) if (p[k] !== undefined) vide[k] = p[k]

@@ -117,6 +117,8 @@ export default {
   classCodeHint: 'Enter the code shared by your teacher / school (the same for the whole class).',
   rankOffline: 'Ranking temporarily unavailable. Try again later.', retry: 'Retry', youLabel: 'You',
   loadingContent: 'Loading the course…', loadingContentError: 'Could not load the course. Check your connection.',
+  codeTooMany: 'Too many codes tried: try again in an hour.', leaveClassConfirm: 'Leave the class “{v0}”? You will need its code to come back.',
+  noGoalYetProf: 'No goal yet: set one in the Settings tab.', noOneYetProf: 'No student ranked this week.',
   noOneYet: 'No one yet this week — be the first!', classLabel: 'Class',
   league: 'League', leagueHint: 'Every active class this week, ranked by total lessons revised.',
   noClassesYet: 'No active class this week — get things started!',

@@ -117,6 +117,8 @@ export default {
   classCodeHint: 'Inserisci il codice condiviso dal tuo prof / liceo (lo stesso per tutta la classe).',
   rankOffline: 'Classifica momentaneamente non disponibile. Riprova più tardi.', retry: 'Riprova', youLabel: 'Tu',
   loadingContent: 'Caricamento del corso…', loadingContentError: 'Impossibile caricare il corso. Controlla la connessione.',
+  codeTooMany: 'Troppi codici provati: riprova tra un’ora.', leaveClassConfirm: 'Uscire dalla classe «{v0}»? Servirà il suo codice per tornare.',
+  noGoalYetProf: 'Ancora nessun obiettivo: impostalo nella scheda Impostazioni.', noOneYetProf: 'Nessuno studente in classifica questa settimana.',
   noOneYet: 'Nessuno questa settimana — sii il primo!', classLabel: 'Classe',
   league: 'Lega', leagueHint: 'Tutte le classi attive questa settimana, in ordine di lezioni ripassate.',
   noClassesYet: 'Nessuna classe attiva questa settimana — dai il via!',
