@@ -1,0 +1,2072 @@
+{
+  "id": "sig-systeme",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Système d'information (SI)",
+      "verso": "Ressources humaines, matérielles et logicielles qui collectent, stockent, traitent et diffusent l'information",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Les 4 fonctions du SI, dans l'ordre",
+      "verso": "Collecter, stocker, traiter, diffuser",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Donnée",
+      "verso": "Fait brut, sans contexte : « 42 »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Information",
+      "verso": "Donnée mise en contexte : « 42 ventes aujourd'hui »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Connaissance",
+      "verso": "Information interprétée pour décider",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "PGI ou ERP",
+      "verso": "Logiciel unique qui gère toutes les fonctions autour d'une base commune",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Avantage principal du PGI",
+      "verso": "Une seule saisie met à jour tous les services",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Limites du PGI",
+      "verso": "Coût et rigidité",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Processus",
+      "verso": "Suite d'activités qui transforme des entrées en sorties",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Données de qualité",
+      "verso": "Fiables, à jour, complètes et sécurisées",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Goulot d'étranglement",
+      "verso": "Étape trop lente qui freine tout le processus",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Tableau de bord",
+      "verso": "Indicateurs réunis pour aider à décider",
+      "section": 4,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle est la première fonction du système d'information ?",
+      "choix": [
+        "Collecter",
+        "Traiter",
+        "Stocker",
+        "Diffuser"
+      ],
+      "bonne": 0,
+      "indice": "Il faut d'abord faire entrer l'information.",
+      "explication": "On collecte avant de stocker, traiter et diffuser.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Scanner un article à la caisse, c'est…",
+      "choix": [
+        "décider",
+        "diffuser",
+        "archiver",
+        "collecter"
+      ],
+      "bonne": 3,
+      "indice": "L'information entre dans le système.",
+      "explication": "Le scan fait entrer l'information dans le SI.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Calculer le total d'une facture, c'est…",
+      "choix": [
+        "stocker",
+        "collecter",
+        "diffuser",
+        "traiter"
+      ],
+      "bonne": 3,
+      "indice": "On transforme des données.",
+      "explication": "Le traitement produit un résultat utile.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Envoyer le bon de préparation à l'entrepôt, c'est…",
+      "choix": [
+        "diffuser",
+        "collecter",
+        "stocker",
+        "traiter"
+      ],
+      "bonne": 0,
+      "indice": "L'information part vers un service.",
+      "explication": "La diffusion transmet l'information à qui en a besoin.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Enregistrer une commande dans la base, c'est…",
+      "choix": [
+        "diffuser",
+        "supprimer",
+        "stocker",
+        "collecter"
+      ],
+      "bonne": 2,
+      "indice": "On la conserve durablement.",
+      "explication": "Le stockage permet de la retrouver plus tard.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "« 17 », écrit seul sur un papier, est…",
+      "choix": [
+        "une donnée",
+        "une connaissance",
+        "une information",
+        "un processus"
+      ],
+      "bonne": 0,
+      "indice": "Aucun contexte n'est donné.",
+      "explication": "Un fait brut sans contexte est une donnée.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "« 17 élèves absents lundi » est…",
+      "choix": [
+        "une donnée brute",
+        "un logiciel",
+        "une information",
+        "un serveur"
+      ],
+      "bonne": 2,
+      "indice": "On sait de quoi il s'agit.",
+      "explication": "La donnée a été mise en contexte.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Que signifie PGI ?",
+      "choix": [
+        "Plan de gestion des impôts",
+        "Processus global informatisé",
+        "Programme général d'internet",
+        "Progiciel de gestion intégré"
+      ],
+      "bonne": 3,
+      "indice": "C'est l'équivalent français d'ERP.",
+      "explication": "Il intègre toutes les fonctions de gestion.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Un PGI s'appuie sur…",
+      "choix": [
+        "une base de données commune",
+        "des fiches papier",
+        "un tableur par service",
+        "une base par salarié"
+      ],
+      "bonne": 0,
+      "indice": "Tous lisent la même source.",
+      "explication": "La base unique évite les incohérences.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Un salarié qui saisit des commandes est, pour le SI, une ressource…",
+      "choix": [
+        "logicielle",
+        "humaine",
+        "financière",
+        "matérielle"
+      ],
+      "bonne": 1,
+      "indice": "Le SI n'est pas que des machines.",
+      "explication": "Les personnes font partie du système d'information.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Un serveur est une ressource…",
+      "choix": [
+        "humaine",
+        "juridique",
+        "matérielle",
+        "logicielle"
+      ],
+      "bonne": 2,
+      "indice": "On peut le toucher.",
+      "explication": "C'est un équipement physique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Dans un processus, la commande du client est…",
+      "choix": [
+        "une entrée",
+        "une connaissance",
+        "une sortie",
+        "un dysfonctionnement"
+      ],
+      "bonne": 0,
+      "indice": "C'est ce qui déclenche le travail.",
+      "explication": "Le processus transforme cette entrée en livraison.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Recopier la même information dans deux logiciels s'appelle…",
+      "choix": [
+        "une jointure",
+        "une sauvegarde",
+        "une ressaisie",
+        "une diffusion"
+      ],
+      "bonne": 2,
+      "indice": "On saisit à nouveau.",
+      "explication": "La ressaisie fait perdre du temps et crée des erreurs.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Avec un PGI, une vente en ligne met à jour…",
+      "choix": [
+        "seulement le site web",
+        "le salaire du vendeur uniquement",
+        "le stock, la comptabilité et la logistique",
+        "seulement la comptabilité"
+      ],
+      "bonne": 2,
+      "indice": "Une saisie pour tous les services.",
+      "explication": "La base commune est partagée par toutes les fonctions.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "« Le samedi soir, les ventes doublent : il faut un cuisinier de plus. » Cette phrase exprime…",
+      "choix": [
+        "une donnée",
+        "une ressource matérielle",
+        "une connaissance",
+        "un processus"
+      ],
+      "bonne": 2,
+      "indice": "On en tire une décision.",
+      "explication": "L'information analysée devient utile pour agir.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Suivre le stock de sandwichs heure par heure est une décision de niveau…",
+      "choix": [
+        "stratégique",
+        "juridique",
+        "opérationnel",
+        "international"
+      ],
+      "bonne": 2,
+      "indice": "C'est la gestion quotidienne.",
+      "explication": "Le niveau opérationnel concerne l'activité de tous les jours.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Décider d'ouvrir un magasin à l'étranger s'appuie sur des informations de niveau…",
+      "choix": [
+        "stratégique",
+        "technique",
+        "personnel",
+        "opérationnel"
+      ],
+      "bonne": 0,
+      "indice": "La décision engage le long terme.",
+      "explication": "Les dirigeants utilisent des tendances et des tableaux de bord.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "« Garbage in, garbage out » signifie que…",
+      "choix": [
+        "il faut vider la corbeille",
+        "l'ordinateur corrige les erreurs",
+        "les données coûtent cher",
+        "de mauvaises données donnent de mauvais résultats"
+      ],
+      "bonne": 3,
+      "indice": "Ce qui entre détermine ce qui sort.",
+      "explication": "La qualité des données conditionne la qualité des décisions.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Une adresse correcte, mais vieille de cinq ans, manque d'une qualité : laquelle ?",
+      "choix": [
+        "Être numérique",
+        "Être longue",
+        "Être brute",
+        "Être à jour"
+      ],
+      "bonne": 3,
+      "indice": "Le temps a passé.",
+      "explication": "Une donnée doit être actualisée pour rester utile.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "À quoi sert de dessiner un processus ?",
+      "choix": [
+        "À remplacer les salariés",
+        "À décorer le bureau",
+        "À calculer la TVA",
+        "À repérer les étapes inutiles et les blocages"
+      ],
+      "bonne": 3,
+      "indice": "On voit qui fait quoi, dans quel ordre.",
+      "explication": "Le schéma rend visibles les dysfonctionnements.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Dans « réception, vérification, préparation, facturation, expédition », quelle est la sortie ?",
+      "choix": [
+        "Le stock de départ",
+        "Le colis expédié et facturé",
+        "La commande du client",
+        "Le logiciel"
+      ],
+      "bonne": 1,
+      "indice": "C'est le résultat du processus.",
+      "explication": "La sortie est ce que le client reçoit.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Quel est l'inconvénient fréquent d'un PGI ?",
+      "choix": [
+        "Il supprime la comptabilité",
+        "Il multiplie les saisies",
+        "Il empêche de partager les données",
+        "Il impose d'adapter ses habitudes"
+      ],
+      "bonne": 3,
+      "indice": "Pense à la rigidité.",
+      "explication": "L'entreprise doit souvent s'aligner sur le fonctionnement du logiciel.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Trois services annoncent trois stocks différents pour le même produit. La cause probable est…",
+      "choix": [
+        "une base unique",
+        "un excès de diffusion",
+        "un PGI trop rapide",
+        "des données non partagées"
+      ],
+      "bonne": 3,
+      "indice": "Chacun tient son tableau.",
+      "explication": "Sans base commune, les versions divergent.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Une imprimante étiquette les colis grâce au fichier des commandes. Quelles ressources collaborent ?",
+      "choix": [
+        "Juridiques et financières",
+        "Matérielles et logicielles",
+        "Aucune",
+        "Humaines seulement"
+      ],
+      "bonne": 1,
+      "indice": "Une machine et un programme.",
+      "explication": "Le SI associe matériel, logiciels et personnes.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Mettre la donnée « 12,5 » en contexte consiste à écrire…",
+      "choix": [
+        "« 5,21 »",
+        "« 12,50 »",
+        "« douze virgule cinq »",
+        "« 12,5 sur 20 de moyenne en SIG »"
+      ],
+      "bonne": 3,
+      "indice": "Il faut dire de quoi on parle.",
+      "explication": "L'unité, le sujet et la période donnent du sens.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un commerçant installe un PGI, mais chacun garde « son » tableur en secret. Quel est le risque ?",
+      "choix": [
+        "Le retour des incohérences",
+        "Une base trop fiable",
+        "Un excès de sécurité",
+        "La disparition des ventes"
+      ],
+      "bonne": 0,
+      "indice": "Les données ne sont plus partagées.",
+      "explication": "Un outil commun suppose que tous l'utilisent.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Un processus compte une étape de 2 h entre deux étapes de 10 min. Où agir en premier ?",
+      "choix": [
+        "Sur l'étape de 2 h",
+        "Sur la dernière étape",
+        "Sur les deux courtes",
+        "Sur la première étape"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le goulot.",
+      "explication": "C'est l'étape la plus lente qui fixe le rythme.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Un directeur reçoit 40 pages de chiffres chaque matin. Quel défaut présente ce SI ?",
+      "choix": [
+        "Les données sont trop anciennes",
+        "L'information n'est pas stockée",
+        "L'information n'est pas exploitable",
+        "Il n'y a pas de collecte"
+      ],
+      "bonne": 2,
+      "indice": "La bonne forme compte aussi.",
+      "explication": "Un tableau de bord de quelques indicateurs serait plus utile.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Ventes de glaces : 300 le samedi, 80 le lundi. Quelle phrase est une connaissance pour décider ?",
+      "choix": [
+        "Il faut prévoir plus de stock le week-end",
+        "Les glaces sont des produits",
+        "300 glaces",
+        "80 glaces ont été vendues lundi"
+      ],
+      "bonne": 0,
+      "indice": "On doit pouvoir agir.",
+      "explication": "La comparaison débouche sur une décision.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un site vend un article en rupture. Quelle liaison manque dans le SI ?",
+      "choix": [
+        "Celle entre la paie et le site",
+        "Celle entre deux clients",
+        "Celle entre la publicité et la TVA",
+        "Celle entre le site et le stock"
+      ],
+      "bonne": 3,
+      "indice": "Le site ignore la quantité réelle.",
+      "explication": "Avec une base commune, l'article serait affiché indisponible.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Une entreprise de 3 personnes doit-elle acheter un PGI complet et coûteux ?",
+      "choix": [
+        "Oui, sinon elle ne peut pas vendre",
+        "Oui, la loi l'impose",
+        "Non, un petit commerce n'a pas de SI",
+        "Pas forcément : il faut comparer le coût au besoin"
+      ],
+      "bonne": 3,
+      "indice": "Pense coût et avantage.",
+      "explication": "Un outil simple et partagé peut suffire à une petite structure.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Pour raccourcir un processus, quelle modification est la plus sûre ?",
+      "choix": [
+        "Supprimer l'information au client",
+        "Supprimer la facture",
+        "Supprimer une validation faite deux fois",
+        "Supprimer le contrôle de sécurité"
+      ],
+      "bonne": 2,
+      "indice": "On enlève ce qui n'apporte rien.",
+      "explication": "Une double validation est une étape inutile.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Deux boutiques comptent leurs ventes, l'une avec la TVA, l'autre sans. Quel est le problème ?",
+      "choix": [
+        "Les données ne sont pas comparables",
+        "Les données sont trop nombreuses",
+        "Les données sont confidentielles",
+        "Les données ne sont pas numériques"
+      ],
+      "bonne": 0,
+      "indice": "Même mot, mais pas même calcul.",
+      "explication": "Une définition commune est nécessaire avant de décider.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Une erreur de prix est saisie dans un PGI. Que se passe-t-il ?",
+      "choix": [
+        "Elle se corrige seule",
+        "Elle n'a aucun effet",
+        "Elle se propage à tous les services",
+        "Elle reste dans un seul service"
+      ],
+      "bonne": 2,
+      "indice": "La base est partagée.",
+      "explication": "La saisie unique rend le contrôle à l'entrée essentiel.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un restaurant prend les commandes sur papier puis les retape le soir. Quel gain apporterait une tablette ?",
+      "choix": [
+        "Une cuisine sans salariés",
+        "Une hausse automatique des prix",
+        "Une collecte directe, sans ressaisie",
+        "Une suppression du stockage"
+      ],
+      "bonne": 2,
+      "indice": "Une seule saisie suffit.",
+      "explication": "L'information part aussitôt en cuisine et dans la base.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Document : « Ruptures : 14 % ; surstocks : 22 % ; chaque service saisit ses quantités dans son propre tableur. » Quel diagnostic poser ?",
+      "choix": [
+        "L'information n'est ni unique ni partagée",
+        "Les fournisseurs livrent trop vite",
+        "Les prix sont trop bas",
+        "Le personnel est trop peu nombreux pour saisir toutes les quantités"
+      ],
+      "bonne": 0,
+      "indice": "Regarde où sont les données.",
+      "explication": "Plusieurs versions du stock coexistent : c'est un défaut du SI.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « PGI : 60 000 €, puis 8 000 € par an. Gain attendu : 28 000 € par an. » Au bout de combien d'années l'achat est-il remboursé ?",
+      "choix": [
+        "Moins d'un an",
+        "Un peu plus de 2 ans",
+        "3 ans",
+        "7 ans et demi"
+      ],
+      "bonne": 2,
+      "indice": "Calcule le gain annuel net.",
+      "explication": "28 000 − 8 000 = 20 000 € ; 60 000 ÷ 20 000 = 3 ans.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Demande de remboursement : reçue, imprimée, signée, scannée, ressaisie, payée. Délai : 19 jours. » Quelle amélioration supprime le plus d'étapes ?",
+      "choix": [
+        "Un deuxième scanner",
+        "Une demande saisie et validée en ligne",
+        "Une imprimante beaucoup plus rapide dans chaque bureau",
+        "Une signature plus lisible"
+      ],
+      "bonne": 1,
+      "indice": "Cherche les allers-retours entre papier et écran.",
+      "explication": "On supprime impression, scan et ressaisie.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « Magasin A : 5 200. Magasin B : 4 100. » Quelle critique formuler avant toute décision ?",
+      "choix": [
+        "Le magasin B doit fermer",
+        "Les chiffres sont trop ronds",
+        "Le magasin A est forcément mieux géré que le magasin B",
+        "Ni l'unité ni la période ne sont indiquées"
+      ],
+      "bonne": 3,
+      "indice": "De quoi parle-t-on ?",
+      "explication": "Sans contexte, ce sont des données, pas des informations.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « 1 800 fiches clients ; 310 sans courriel ; 120 en double ; dernière mise à jour il y a 3 ans. » Quelles qualités manquent ?",
+      "choix": [
+        "Uniquement la sécurité des fiches, car le reste est correct",
+        "Aucune qualité ne manque",
+        "Complétude, unicité et actualité",
+        "Confidentialité, rapidité et prix"
+      ],
+      "bonne": 2,
+      "indice": "Associe un défaut à chaque chiffre.",
+      "explication": "Fiches incomplètes, doublons, données anciennes.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Au bac : « Le SI se réduit-il à l'informatique ? » Quelle réponse est la plus juste ?",
+      "choix": [
+        "Oui, c'est l'autre nom du serveur",
+        "Oui, car sans ordinateur aucune entreprise ne peut traiter d'information",
+        "Non, il réunit aussi des personnes et des règles d'organisation",
+        "Non, il ne comprend que du papier"
+      ],
+      "bonne": 2,
+      "indice": "Relis la définition.",
+      "explication": "Le SI réunit des ressources humaines, matérielles et logicielles.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : « Après l'installation du PGI : erreurs −70 %, mais 45 % des salariés jugent l'outil “difficile”. » Quelle recommandation est cohérente ?",
+      "choix": [
+        "Former et accompagner les utilisateurs",
+        "Acheter un second PGI",
+        "Masquer les résultats de l'enquête",
+        "Revenir aux anciens tableurs pour satisfaire les salariés concernés"
+      ],
+      "bonne": 0,
+      "indice": "Le gain existe, la difficulté aussi.",
+      "explication": "La conduite du changement fait partie du projet.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Un salarié reçoit une alerte « stock inférieur à 10 ». Quelles fonctions du SI viennent d'agir ?",
+      "choix": [
+        "Traiter puis diffuser",
+        "Collecter seulement",
+        "Stocker seulement",
+        "Aucune"
+      ],
+      "bonne": 0,
+      "indice": "Comparer au seuil, puis prévenir.",
+      "explication": "Le SI compare la quantité au seuil, puis transmet l'alerte.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q44",
+      "question": "Un tableau de bord sert à…",
+      "choix": [
+        "réparer un serveur",
+        "suivre des indicateurs pour décider",
+        "stocker des cartons",
+        "écrire des contrats"
+      ],
+      "bonne": 1,
+      "indice": "Pense à celui d'une voiture.",
+      "explication": "Il présente l'essentiel au décideur.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Une panne de réseau bloque les caisses pendant 2 h. Que montre cet incident ?",
+      "choix": [
+        "Le SI est inutile",
+        "Le stock est faux",
+        "L'activité dépend fortement du SI",
+        "Les clients sont impatients"
+      ],
+      "bonne": 2,
+      "indice": "Sans lui, on ne peut plus vendre.",
+      "explication": "Le SI est le « système nerveux » de l'organisation.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "Quel exemple montre une information disponible en temps réel ?",
+      "choix": [
+        "Le rapport arrive en fin de mois",
+        "Le stock affiché change à chaque vente",
+        "Le stock est compté une fois par an",
+        "La facture est archivée"
+      ],
+      "bonne": 1,
+      "indice": "« Temps réel » veut dire immédiatement.",
+      "explication": "La base est mise à jour à l'instant de la vente.",
+      "section": 0,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le SI diffuse l'information à ceux qui en ont besoin.",
+      "vrai": true,
+      "explication": "C'est sa quatrième fonction.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Un système d'information, c'est seulement un ordinateur.",
+      "vrai": false,
+      "explication": "Il comprend aussi des personnes et des logiciels.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Une donnée seule ne permet pas de décider.",
+      "vrai": true,
+      "explication": "Il faut la mettre en contexte puis l'analyser.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Avec un PGI, chaque service ressaisit la commande.",
+      "vrai": false,
+      "explication": "Une seule saisie suffit pour tous.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "ERP et PGI désignent la même chose.",
+      "vrai": true,
+      "explication": "ERP est le sigle anglais.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Un processus a des entrées et des sorties.",
+      "vrai": true,
+      "explication": "Il transforme les unes en autres.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Stocker, c'est envoyer l'information au client.",
+      "vrai": false,
+      "explication": "Stocker, c'est la conserver ; l'envoyer, c'est diffuser.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Le SI ne sert qu'aux dirigeants.",
+      "vrai": false,
+      "explication": "Il aide à décider à tous les niveaux, même au quotidien.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "La même donnée peut donner deux informations différentes selon le contexte.",
+      "vrai": true,
+      "explication": "« 38 » peut être une pointure ou une température.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Modéliser un processus montre qui fait quoi.",
+      "vrai": true,
+      "explication": "Le schéma indique les acteurs, l'ordre et les informations qui circulent.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Des tableurs séparés favorisent les incohérences.",
+      "vrai": true,
+      "explication": "Chaque version évolue de son côté.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Un PGI s'installe sans coût ni effort.",
+      "vrai": false,
+      "explication": "Il coûte cher et demande d'adapter l'organisation.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Un champ vide peut rendre une fiche inutilisable.",
+      "vrai": true,
+      "explication": "Sans adresse, pas de livraison.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Une commande en ligne ne concerne que le service commercial.",
+      "vrai": false,
+      "explication": "Stock, comptabilité et livraison sont aussi concernés.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Dans une base commune, une erreur touche tout le monde.",
+      "vrai": true,
+      "explication": "La saisie unique se propage à tous les services.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Ajouter des contrôles améliore toujours un processus.",
+      "vrai": false,
+      "explication": "Trop de contrôles allongent les délais sans apporter de valeur.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Trop d'informations peut nuire à la décision.",
+      "vrai": true,
+      "explication": "L'essentiel se perd : il faut trier et synthétiser.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Un petit commerce sans ordinateur n'a pas de SI.",
+      "vrai": false,
+      "explication": "Un cahier, une caisse et des habitudes forment déjà un SI.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Une information exacte mais trop tardive peut être inutile.",
+      "vrai": true,
+      "explication": "Elle doit arriver au bon moment.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Installer un PGI suffit à fiabiliser les données.",
+      "vrai": false,
+      "explication": "Il faut aussi nettoyer les anciennes données et former les utilisateurs.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Un même chiffre peut servir au niveau opérationnel et au niveau stratégique.",
+      "vrai": true,
+      "explication": "Les ventes du jour servent au stock ; cumulées, à la stratégie.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Un processus efficace pour l'entreprise peut mécontenter le client.",
+      "vrai": true,
+      "explication": "Il faut aussi tenir compte du délai et du service perçu.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Une décision fondée sur des chiffres est forcément bonne.",
+      "vrai": false,
+      "explication": "Les chiffres peuvent être faux, incomplets ou mal interprétés.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Une information bien stockée mais jamais diffusée ne sert à rien.",
+      "vrai": true,
+      "explication": "Elle n'arrive pas à celui qui doit décider.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v25",
+      "texte": "Une base unique supprime tout besoin de contrôle.",
+      "vrai": false,
+      "explication": "La qualité de la saisie devient au contraire décisive.",
+      "section": 2,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien de fonctions un système d'information remplit-il ?",
+      "reponse": 4,
+      "indice": "De la collecte à la diffusion.",
+      "explication": "Collecter, stocker, traiter, diffuser.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Une borne enregistre 3 menus à 11 €. Quel total le SI calcule-t-il, en euros ?",
+      "reponse": 33,
+      "unite": "€",
+      "indice": "Fais le traitement à la main.",
+      "explication": "3 × 11 = 33 €.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Les étapes durent 5, 15, 10 et 30 min. Calcule la durée totale du processus, en minutes.",
+      "reponse": 60,
+      "unite": "minutes",
+      "indice": "Additionne toutes les étapes.",
+      "explication": "5 + 15 + 10 + 30 = 60 min.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "2 000 fiches, 150 incomplètes. Calcule la part de fiches incomplètes, en %.",
+      "reponse": 7.5,
+      "unite": "%",
+      "tolerance": 0.01,
+      "indice": "Incomplètes ÷ total.",
+      "explication": "150 ÷ 2 000 × 100 = 7,5 %.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "120 commandes par jour, 3 min de ressaisie chacune. Combien d'heures par jour ?",
+      "reponse": 6,
+      "unite": "heures",
+      "indice": "Convertis les minutes en heures.",
+      "explication": "360 min ÷ 60 = 6 h.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Le délai passe de 20 jours à 13 jours. Calcule la baisse, en %.",
+      "reponse": 35,
+      "unite": "%",
+      "indice": "Écart ÷ délai de départ.",
+      "explication": "7 ÷ 20 × 100 = 35 %.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Le poste d'emballage traite 12 colis à l'heure, les autres postes 20. Combien de colis sortent en 7 heures ?",
+      "reponse": 84,
+      "indice": "Le poste le plus lent fixe le rythme.",
+      "explication": "12 × 7 = 84 colis.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "La ressaisie prend 2 h par jour à 22 € l'heure, 250 jours par an. Calcule son coût annuel, en euros.",
+      "reponse": 11000,
+      "unite": "€",
+      "indice": "Coût d'un jour × nombre de jours.",
+      "explication": "2 × 22 × 250 = 11 000 €.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : PGI à 45 000 €, maintenance de 5 000 € par an, économie de 20 000 € par an. En combien d'années est-il remboursé ?",
+      "reponse": 3,
+      "indice": "Calcule l'économie nette d'une année.",
+      "explication": "45 000 ÷ 15 000 = 3 ans.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : 8 000 commandes par an, 4 % d'erreurs à 25 € ; avec le PGI, 1 % d'erreurs. Calcule l'économie annuelle, en euros.",
+      "reponse": 6000,
+      "unite": "€",
+      "indice": "Compte les erreurs évitées.",
+      "explication": "8 000 × 3 % = 240 ; 240 × 25 = 6 000 €.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "450 commandes livrées sur 500. Calcule le taux de commandes livrées, en %.",
+      "reponse": 90,
+      "unite": "%",
+      "indice": "Livrées ÷ total.",
+      "explication": "450 ÷ 500 × 100 = 90 %.",
+      "section": 4,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Les quatre fonctions du SI",
+      "consigne": "Classe chaque action d'une billetterie en ligne.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Collecter"
+        },
+        {
+          "id": "c2",
+          "libelle": "Stocker"
+        },
+        {
+          "id": "c3",
+          "libelle": "Traiter"
+        },
+        {
+          "id": "c4",
+          "libelle": "Diffuser"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le billet part par courriel",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Le client remplit le formulaire",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le taux de remplissage est calculé",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "La réservation est enregistrée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Le prix total est calculé",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "L'agent scanne le billet",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Les ressources du SI",
+      "consigne": "Classe chaque ressource.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Humaine"
+        },
+        {
+          "id": "c2",
+          "libelle": "Matérielle"
+        },
+        {
+          "id": "c3",
+          "libelle": "Logicielle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Tableur",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Application de paie",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Hôtesse de caisse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Technicienne réseau",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Serveur",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Douchette",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Donnée, information ou connaissance ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Donnée"
+        },
+        {
+          "id": "c2",
+          "libelle": "Information"
+        },
+        {
+          "id": "c3",
+          "libelle": "Connaissance"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« 250 »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Il pleut : prévoir moins de terrasses »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "« rouge »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« 18 °C à midi »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "« 250 visiteurs dimanche »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Opérationnel ou stratégique ?",
+      "consigne": "Classe chaque décision aidée par le SI.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Opérationnel"
+        },
+        {
+          "id": "c2",
+          "libelle": "Stratégique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Commander 30 cartons",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Racheter un concurrent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Lancer une nouvelle gamme",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Établir le planning de demain",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Fermer une usine",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Entrée, activité, sortie",
+      "consigne": "Processus « préparer un devis ». Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Entrée"
+        },
+        {
+          "id": "c2",
+          "libelle": "Activité"
+        },
+        {
+          "id": "c3",
+          "libelle": "Sortie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Vérifier la faisabilité",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Calculer le prix",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Demande du client",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Tarifs en vigueur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Devis envoyé",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "PGI : avantage ou limite",
+      "consigne": "Classe chaque caractéristique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avantage"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Suivi en temps réel",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Données cohérentes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Logiciel rigide",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Prix élevé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Formation longue",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Saisie unique",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quelle qualité manque à la donnée ?",
+      "consigne": "Classe chaque défaut.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Exactitude"
+        },
+        {
+          "id": "c2",
+          "libelle": "Actualité"
+        },
+        {
+          "id": "c3",
+          "libelle": "Complétude"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Prix saisi 1,9 € au lieu de 19 €",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Nom sans prénom",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Ancienne adresse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Téléphone manquant",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Tarif de l'an dernier",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Quel dysfonctionnement ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Ressaisie"
+        },
+        {
+          "id": "c2",
+          "libelle": "Étape inutile"
+        },
+        {
+          "id": "c3",
+          "libelle": "Goulot"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une validation possible le jeudi seulement",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Faire signer un document jamais lu",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un seul poste de contrôle pour dix lignes",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Taper deux fois l'adresse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Recopier le bon papier dans le tableur",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Avant ou après la base commune ?",
+      "consigne": "Classe chaque situation d'un même magasin.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avant"
+        },
+        {
+          "id": "c2",
+          "libelle": "Après"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Rupture découverte en rayon",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Appels entre services",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Alerte automatique de réassort",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Trois chiffres de stock",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Un seul chiffre partagé",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "À diffuser à qui ?",
+      "consigne": "Associe chaque information à son destinataire le plus utile.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Entrepôt"
+        },
+        {
+          "id": "c2",
+          "libelle": "Comptabilité"
+        },
+        {
+          "id": "c3",
+          "libelle": "Direction"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Montant à encaisser",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Liste des articles à préparer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Numéro de facture",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Évolution du chiffre d'affaires sur un an",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Adresse de livraison",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Argument pour ou contre le changement",
+      "consigne": "Dossier : faut-il adopter le PGI ? Trie les éléments.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pour"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contre"
+        },
+        {
+          "id": "c3",
+          "libelle": "Hors sujet"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Trésorerie faible",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "2 h de ressaisie par jour",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Couleur du logo",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "14 % de ruptures de stock",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Âge de la fondatrice",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Salariés déjà débordés",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "c12",
+      "titre": "Problème de SI ou autre problème ?",
+      "consigne": "Classe chaque difficulté d'un magasin.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Problème de SI"
+        },
+        {
+          "id": "c2",
+          "libelle": "Autre problème"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Vitrine mal éclairée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Deux prix pour un même article",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Parking trop petit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Commande oubliée dans une boîte mail",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La boutique de sneakers",
+      "contexte": "Une paire est vendue en ligne à 14 h 02 et en magasin à 14 h 05. Il n'en restait qu'une. Le site est mis à jour chaque soir.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la cause de la double vente ?",
+          "choix": [
+            "Le prix est trop bas",
+            "Le client est trop rapide",
+            "Le stock n'est pas partagé en temps réel"
+          ],
+          "bonne": 2,
+          "explication": "Le site ignore la vente du magasin, et inversement.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quelle fonction du SI est défaillante ?",
+          "choix": [
+            "La collecte",
+            "La diffusion",
+            "Aucune"
+          ],
+          "bonne": 1,
+          "explication": "L'information n'arrive pas à temps.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Quelle solution convient ?",
+          "choix": [
+            "Un cahier à la caisse",
+            "Une mise à jour chaque semaine",
+            "Une base commune au site et à la caisse"
+          ],
+          "bonne": 2,
+          "explication": "Chaque vente modifie le même stock.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La piscine municipale",
+      "contexte": "Le responsable note : « 412 », puis « 412 entrées mercredi », puis « le mercredi, il faut deux maîtres-nageurs de plus ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "« 412 » est…",
+          "choix": [
+            "une information",
+            "une donnée",
+            "une connaissance"
+          ],
+          "bonne": 1,
+          "explication": "Sans contexte, c'est un fait brut.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "« 412 entrées mercredi » est…",
+          "choix": [
+            "un processus",
+            "une donnée",
+            "une information"
+          ],
+          "bonne": 2,
+          "explication": "Le contexte est donné.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "La dernière phrase est…",
+          "choix": [
+            "une ressource",
+            "une donnée",
+            "une connaissance"
+          ],
+          "bonne": 2,
+          "explication": "Elle sert à décider.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le retrait de colis",
+      "contexte": "Arrivée du client, recherche du colis (8 min), contrôle d'identité (1 min), signature (1 min).",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la durée du processus ?",
+          "choix": [
+            "2 min",
+            "8 min",
+            "10 min"
+          ],
+          "bonne": 2,
+          "explication": "8 + 1 + 1 = 10 min.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Où se trouve le goulot ?",
+          "choix": [
+            "À la recherche du colis",
+            "Au contrôle d'identité",
+            "À la signature"
+          ],
+          "bonne": 0,
+          "explication": "C'est l'étape la plus longue.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quelle idée l'améliore ?",
+          "choix": [
+            "Supprimer le contrôle d'identité",
+            "Ajouter une signature",
+            "Ranger les colis par numéro de casier"
+          ],
+          "bonne": 2,
+          "explication": "On réduit le temps de recherche sans perdre en sécurité.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le tableau de bord du camping",
+      "contexte": "La gérante reçoit chaque lundi : taux d'occupation, avis clients, recettes. Le taux d'occupation inclut des emplacements fermés pour travaux.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le défaut du tableau de bord ?",
+          "choix": [
+            "Il arrive trop souvent",
+            "Un indicateur est mal calculé",
+            "Il y a trop peu de couleurs"
+          ],
+          "bonne": 1,
+          "explication": "Les emplacements fermés ne peuvent pas être loués.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Dans quel sens le taux est-il faussé ?",
+          "choix": [
+            "Il est sous-estimé",
+            "Il est exact",
+            "Il est surestimé"
+          ],
+          "bonne": 0,
+          "explication": "On divise par un nombre trop grand.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Que risque la gérante ?",
+          "choix": [
+            "Baisser ses prix à tort",
+            "Embaucher trop de monde",
+            "Rien"
+          ],
+          "bonne": 0,
+          "explication": "Elle croit le camping plus vide qu'il ne l'est.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le cabinet dentaire",
+      "contexte": "L'agenda est sur papier, les dossiers sur un ordinateur, les factures sur un autre. Une patiente a donné trois fois son numéro de téléphone.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel symptôme révèle le problème ?",
+          "choix": [
+            "La même information est demandée trois fois",
+            "L'agenda est trop petit",
+            "La patiente a changé de dentiste"
+          ],
+          "bonne": 0,
+          "explication": "Les outils ne communiquent pas.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quelle solution proposer ?",
+          "choix": [
+            "Un répondeur",
+            "Un troisième ordinateur",
+            "Un logiciel unique avec un dossier partagé"
+          ],
+          "bonne": 2,
+          "explication": "Une seule saisie suffit.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle précaution est indispensable ?",
+          "choix": [
+            "Supprimer les factures",
+            "Publier l'agenda",
+            "Protéger les données de santé"
+          ],
+          "bonne": 2,
+          "explication": "Ce sont des données sensibles.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la coopérative Terres Vives",
+      "contexte": "Document : 42 producteurs envoient leurs quantités par SMS, courriel ou téléphone. Une salariée recopie tout : 3 h par jour. Erreurs : 6 % des 900 commandes mensuelles, 15 € par erreur.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien d'erreurs par mois ?",
+          "choix": [
+            "6",
+            "90",
+            "54"
+          ],
+          "bonne": 2,
+          "explication": "900 × 6 % = 54.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Combien coûtent-elles par mois ?",
+          "choix": [
+            "900 €",
+            "810 €",
+            "540 €"
+          ],
+          "bonne": 1,
+          "explication": "54 × 15 = 810 €.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quel dysfonctionnement explique ces erreurs ?",
+          "choix": [
+            "Une collecte dispersée, puis ressaisie",
+            "Un manque de producteurs",
+            "Un excès de diffusion"
+          ],
+          "bonne": 0,
+          "explication": "Trois canaux et une recopie à la main.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle solution est adaptée ?",
+          "choix": [
+            "Une interdiction des commandes",
+            "Une deuxième salariée qui recopie",
+            "Un formulaire en ligne relié à la base"
+          ],
+          "bonne": 2,
+          "explication": "La saisie se fait une seule fois, à la source.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : choisir un logiciel",
+      "contexte": "Document : offre A : PGI à 70 000 €, toutes fonctions, 6 mois d'installation. Offre B : deux logiciels reliés à 30 000 €, 2 mois. Besoin : stock et facturation, 12 salariés, budget 40 000 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle offre respecte le budget ?",
+          "choix": [
+            "A",
+            "B",
+            "Les deux"
+          ],
+          "bonne": 1,
+          "explication": "30 000 € ≤ 40 000 €.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le principal atout de A ?",
+          "choix": [
+            "Une base unique pour toutes les fonctions",
+            "Sa rapidité d'installation",
+            "Son prix"
+          ],
+          "bonne": 0,
+          "explication": "Le PGI intègre toute la gestion.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "L'offre B répond-elle au besoin ?",
+          "choix": [
+            "Oui, stock et facturation sont couverts",
+            "Non, elle est trop lente",
+            "Non, il manque la paie"
+          ],
+          "bonne": 0,
+          "explication": "Le besoin exprimé porte sur deux fonctions.",
+          "section": 4
+        },
+        {
+          "id": "s4",
+          "question": "Quel point vérifier avant de choisir B ?",
+          "choix": [
+            "Que le logo plaise",
+            "Que les deux logiciels échangent leurs données",
+            "Que A baisse son prix"
+          ],
+          "bonne": 1,
+          "explication": "Sinon la ressaisie revient.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : l'accueil des urgences vétérinaires",
+      "contexte": "Document : accueil 4 min, saisie papier 6 min, recopie informatique 6 min, attente 25 min, soin 20 min. 30 % des clients jugent l'attente trop longue.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la durée totale ?",
+          "choix": [
+            "55 min",
+            "36 min",
+            "61 min"
+          ],
+          "bonne": 2,
+          "explication": "4 + 6 + 6 + 25 + 20 = 61 min.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quelle étape supprimer sans risque ?",
+          "choix": [
+            "L'accueil",
+            "Le soin",
+            "La recopie informatique"
+          ],
+          "bonne": 2,
+          "explication": "Saisir directement évite la recopie.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel serait alors le nouveau total ?",
+          "choix": [
+            "55 min",
+            "49 min",
+            "61 min"
+          ],
+          "bonne": 0,
+          "explication": "61 − 6 = 55 min.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Que faut-il ajouter pour mieux trier les urgences ?",
+          "choix": [
+            "Une deuxième recopie",
+            "Un degré de gravité saisi à l'accueil",
+            "Une facture plus détaillée"
+          ],
+          "bonne": 1,
+          "explication": "L'information utile arrive plus tôt au soignant.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    }
+  ]
+}

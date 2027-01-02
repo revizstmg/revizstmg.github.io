@@ -1,0 +1,2063 @@
+{
+  "id": "mkg-distribution",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Circuit direct",
+      "verso": "Aucun intermédiaire entre le producteur et le client",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Circuit court",
+      "verso": "Un seul intermédiaire, en général un détaillant",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Circuit long",
+      "verso": "Plusieurs intermédiaires, par exemple grossiste puis détaillant",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Distribution sélective",
+      "verso": "Points de vente choisis, capables de conseiller",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Distribution exclusive",
+      "verso": "Très peu de distributeurs, souvent un par zone",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Franchise",
+      "verso": "Un indépendant exploite une marque et un savoir-faire contre rémunération",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Succursalisme",
+      "verso": "L'enseigne possède ses magasins et salarie les équipes",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Désintermédiation",
+      "verso": "Suppression d'intermédiaires entre producteur et client",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "ROPO",
+      "verso": "Recherche en ligne, achat en magasin",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Showrooming",
+      "verso": "Repérage en magasin, achat en ligne",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Omnicanal",
+      "verso": "Des canaux fondus en une seule expérience",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Pure player",
+      "verso": "Entreprise qui vend uniquement en ligne",
+      "section": 3,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Un maraîcher vend ses légumes à la ferme. Quel circuit ?",
+      "choix": [
+        "Exclusif",
+        "Direct",
+        "Long",
+        "Court"
+      ],
+      "bonne": 1,
+      "indice": "Personne entre lui et le client.",
+      "explication": "Aucun intermédiaire : le circuit est direct.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Producteur → grossiste → épicier → client : ce circuit est…",
+      "choix": [
+        "numérique",
+        "direct",
+        "long",
+        "court"
+      ],
+      "bonne": 2,
+      "indice": "Compte les intermédiaires.",
+      "explication": "Deux intermédiaires : le circuit est long.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Une marque de chewing-gum choisit une distribution…",
+      "choix": [
+        "directe uniquement",
+        "intensive",
+        "sélective",
+        "exclusive"
+      ],
+      "bonne": 1,
+      "indice": "On en trouve partout.",
+      "explication": "Un produit d'achat impulsif doit être présent partout.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Une voiture de prestige vendue par un seul concessionnaire par région illustre la distribution…",
+      "choix": [
+        "intensive",
+        "exclusive",
+        "collaborative",
+        "sélective"
+      ],
+      "bonne": 1,
+      "indice": "Un par zone.",
+      "explication": "Très peu de distributeurs : c'est l'exclusivité.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Qui apporte la marque et le savoir-faire dans une franchise ?",
+      "choix": [
+        "Le franchiseur",
+        "Le grossiste",
+        "Le client",
+        "Le franchisé"
+      ],
+      "bonne": 0,
+      "indice": "Il crée le réseau.",
+      "explication": "Le franchisé les exploite en échange de redevances.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Un magasin détenu par l'enseigne elle-même est…",
+      "choix": [
+        "une place de marché",
+        "une franchise",
+        "une succursale",
+        "une coopérative"
+      ],
+      "bonne": 2,
+      "indice": "L'enseigne en est propriétaire.",
+      "explication": "En succursalisme, les équipes sont salariées de l'enseigne.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Un site qui met en relation de nombreux vendeurs et acheteurs est…",
+      "choix": [
+        "un pure producteur",
+        "une succursale",
+        "un grossiste",
+        "une place de marché"
+      ],
+      "bonne": 3,
+      "indice": "En anglais : marketplace.",
+      "explication": "La place de marché est un intermédiaire numérique.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Je compare des vélos sur internet puis j'achète au magasin. C'est du…",
+      "choix": [
+        "showrooming",
+        "drive",
+        "m-commerce",
+        "ROPO"
+      ],
+      "bonne": 3,
+      "indice": "Research online, purchase offline.",
+      "explication": "Recherche en ligne, achat en magasin.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "J'essaie une veste en boutique, puis je la commande sur un site. C'est du…",
+      "choix": [
+        "ROPO",
+        "click and collect",
+        "showrooming",
+        "commerce associé"
+      ],
+      "bonne": 2,
+      "indice": "Le magasin sert de vitrine.",
+      "explication": "Repérage en magasin, achat en ligne.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Acheter depuis son téléphone s'appelle le…",
+      "choix": [
+        "commerce de gros",
+        "PESTEL",
+        "succursalisme",
+        "m-commerce"
+      ],
+      "bonne": 3,
+      "indice": "M comme mobile.",
+      "explication": "Le m-commerce est la vente en ligne sur mobile.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Une boutique ouverte trois semaines dans une gare est une boutique…",
+      "choix": [
+        "franchisée par nature",
+        "associée",
+        "intensive",
+        "éphémère"
+      ],
+      "bonne": 3,
+      "indice": "Pop-up store.",
+      "explication": "Elle ouvre pour une courte durée.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Commander en ligne et passer chercher ses courses en voiture, c'est…",
+      "choix": [
+        "le showrooming",
+        "l'écrémage",
+        "le circuit long",
+        "le drive"
+      ],
+      "bonne": 3,
+      "indice": "On ne fait que les charger.",
+      "explication": "Le drive associe commande en ligne et retrait.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "L'ensemble des étapes vécues par le client avec la marque est…",
+      "choix": [
+        "le circuit long",
+        "la redevance",
+        "la gamme",
+        "le parcours client"
+      ],
+      "bonne": 3,
+      "indice": "De l'idée d'achat à l'après-vente.",
+      "explication": "Il réunit tous les points de contact.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi un circuit long tend-il à augmenter le prix final ?",
+      "choix": [
+        "La loi impose un prix minimum",
+        "Le produit change de marque",
+        "Chaque intermédiaire ajoute sa marge",
+        "La TVA double à chaque étape"
+      ],
+      "bonne": 2,
+      "indice": "Chacun veut être payé.",
+      "explication": "Les marges successives s'additionnent.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Quel avantage garde un circuit long ?",
+      "choix": [
+        "Une marge maximale pour le producteur",
+        "Un contact direct avec chaque client",
+        "L'absence de stock",
+        "Une diffusion large du produit"
+      ],
+      "bonne": 3,
+      "indice": "Beaucoup de points de vente atteints.",
+      "explication": "Grossistes et détaillants couvrent un grand territoire.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Une marque de cosmétiques exige des vendeurs formés. Quelle intensité de distribution ?",
+      "choix": [
+        "Exclusive par pays",
+        "Intensive",
+        "Aucune",
+        "Sélective"
+      ],
+      "bonne": 3,
+      "indice": "Des points de vente choisis.",
+      "explication": "La capacité à conseiller justifie une sélection.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Que verse en général un franchisé au franchiseur ?",
+      "choix": [
+        "Un salaire mensuel fixe",
+        "La totalité de ses ventes",
+        "Une part de marché",
+        "Un droit d'entrée et des redevances"
+      ],
+      "bonne": 3,
+      "indice": "Il paie la marque et l'assistance.",
+      "explication": "La franchise est payante : entrée, puis redevances.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Des commerçants indépendants qui achètent ensemble forment…",
+      "choix": [
+        "une désintermédiation",
+        "un pure player",
+        "un commerce associé",
+        "un réseau de succursales"
+      ],
+      "bonne": 2,
+      "indice": "Union d'indépendants.",
+      "explication": "La coopérative permet d'acheter et de communiquer en commun.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Un hôtel reçoit la majorité de ses réservations par deux grands sites. Ce phénomène illustre…",
+      "choix": [
+        "la désintermédiation",
+        "le succursalisme",
+        "la distribution exclusive",
+        "la réintermédiation"
+      ],
+      "bonne": 3,
+      "indice": "De nouveaux intermédiaires sont apparus.",
+      "explication": "Les plateformes s'intercalent entre l'hôtel et le client.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un producteur supprime son détaillant. Quelle tâche doit-il reprendre ?",
+      "choix": [
+        "Conseiller et livrer les clients",
+        "Payer l'impôt du détaillant",
+        "Fabriquer le produit",
+        "Fixer le prix des concurrents"
+      ],
+      "bonne": 0,
+      "indice": "La fonction reste à remplir.",
+      "explication": "Supprimer l'intermédiaire ne supprime pas ses fonctions.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Le magasin ignore ce que le client a commandé sur le site de la même marque. C'est du…",
+      "choix": [
+        "multicanal",
+        "omnicanal",
+        "cross-canal",
+        "circuit direct"
+      ],
+      "bonne": 0,
+      "indice": "Les canaux ne se parlent pas.",
+      "explication": "Plusieurs canaux séparés : multicanal.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Réserver en ligne et retirer en boutique relève du…",
+      "choix": [
+        "multicanal",
+        "circuit long",
+        "cross-canal",
+        "showrooming"
+      ],
+      "bonne": 2,
+      "indice": "Deux canaux reliés.",
+      "explication": "Les canaux communiquent pour une même commande.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "« Click and mortar » désigne une entreprise qui…",
+      "choix": [
+        "vend seulement en ligne",
+        "fabrique du mortier",
+        "vend en ligne et en magasin",
+        "vend seulement au téléphone"
+      ],
+      "bonne": 2,
+      "indice": "Un clic et des murs.",
+      "explication": "Elle associe site et points de vente physiques.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Quel est un coût fréquent du e-commerce ?",
+      "choix": [
+        "La file d'attente en caisse",
+        "L'éclairage du rayon",
+        "Le traitement des retours",
+        "La location d'une vitrine"
+      ],
+      "bonne": 2,
+      "indice": "Les clients renvoient des articles.",
+      "explication": "Reprendre, contrôler et remettre en stock coûte cher.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "À quoi sert une tablette confiée au vendeur ?",
+      "choix": [
+        "Voir le stock et les avis pendant le conseil",
+        "Supprimer le client",
+        "Calculer la part de marché",
+        "Remplacer le produit"
+      ],
+      "bonne": 0,
+      "indice": "Elle aide à conseiller.",
+      "explication": "Le magasin connecté enrichit le rôle du vendeur.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un achat groupé entre voisins auprès d'un producteur relève…",
+      "choix": [
+        "du yield management",
+        "de la distribution collaborative",
+        "de la distribution exclusive",
+        "de la franchise"
+      ],
+      "bonne": 1,
+      "indice": "Les consommateurs s'organisent.",
+      "explication": "Ils se regroupent pour acheter ensemble.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q27",
+      "question": "Une marque de montres de luxe veut doubler ses points de vente en supermarché. Quel risque ?",
+      "choix": [
+        "Perdre son image d'exclusivité",
+        "Devenir un grossiste",
+        "Payer moins de transport",
+        "Manquer de clients de passage"
+      ],
+      "bonne": 0,
+      "indice": "Le luxe ne se vend pas partout.",
+      "explication": "Une distribution intensive contredit le positionnement.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Un commerçant veut une marque connue mais rester son propre patron. Quelle solution ?",
+      "choix": [
+        "Un emploi de vendeur",
+        "La succursale",
+        "La place de marché uniquement",
+        "La franchise"
+      ],
+      "bonne": 3,
+      "indice": "Indépendant, mais avec des règles.",
+      "explication": "Le franchisé est indépendant et profite d'une marque.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Pourquoi une enseigne préfère-t-elle parfois des succursales ?",
+      "choix": [
+        "Elle transfère tout le risque",
+        "Elle ne paie aucun salaire",
+        "Elle n'a rien à investir",
+        "Elle garde le contrôle total de ses magasins"
+      ],
+      "bonne": 3,
+      "indice": "Elle est propriétaire.",
+      "explication": "Le contrôle est plus fort, mais elle finance tout.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un franchisé change seul la recette et le décor. Que peut lui reprocher le réseau ?",
+      "choix": [
+        "D'ouvrir le matin",
+        "De payer des redevances",
+        "D'être un commerçant indépendant",
+        "De ne pas respecter le concept commun"
+      ],
+      "bonne": 3,
+      "indice": "Le client attend la même chose partout.",
+      "explication": "Le savoir-faire et les normes du réseau doivent être suivis.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un magasin subit beaucoup de showrooming. Quelle réponse est la plus efficace ?",
+      "choix": [
+        "Fermer le site internet",
+        "Interdire l'entrée aux curieux",
+        "Cacher les produits",
+        "S'aligner sur le prix en ligne et offrir un service immédiat"
+      ],
+      "bonne": 3,
+      "indice": "Donne une raison d'acheter sur place.",
+      "explication": "Prix comparable, conseil et produit emporté tout de suite retiennent le client.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "« Vos points fidélité, votre panier et vos tailles vous suivent partout. » Cette promesse est…",
+      "choix": [
+        "omnicanale",
+        "multicanale",
+        "réservée au B to B",
+        "monocanale"
+      ],
+      "bonne": 0,
+      "indice": "Une seule expérience.",
+      "explication": "Les canaux sont fondus autour du client.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Pourquoi un pure player ouvre-t-il une boutique éphémère ?",
+      "choix": [
+        "Éviter toute communication",
+        "Allonger son circuit",
+        "Remplacer définitivement son site",
+        "Rencontrer ses clients et faire essayer ses produits"
+      ],
+      "bonne": 3,
+      "indice": "Que manque-t-il en ligne ?",
+      "explication": "Le contact et l'essai lèvent des freins à l'achat.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Une boutique en ligne offre des retours illimités. Quel équilibre doit-elle surveiller ?",
+      "choix": [
+        "La profondeur du magasin",
+        "Le gain de ventes face au coût des retours",
+        "Le droit d'entrée du franchisé",
+        "Le nombre de grossistes"
+      ],
+      "bonne": 1,
+      "indice": "Un avantage client a un coût.",
+      "explication": "Les retours lèvent un frein mais pèsent sur la marge et l'environnement.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Une ferme vend 9 € en direct ou 6 € à une épicerie. Pourquoi garder l'épicerie ?",
+      "choix": [
+        "Elle est obligatoire",
+        "Elle supprime la concurrence",
+        "Elle rapporte plus par pot",
+        "Elle touche d'autres clients sans y passer du temps"
+      ],
+      "bonne": 3,
+      "indice": "La recette par pot n'est pas tout.",
+      "explication": "L'épicerie assure des volumes, du conseil et gagne du temps.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Quel circuit convient le mieux à une boisson vendue dans 30 000 points de vente ?",
+      "choix": [
+        "Un circuit long avec des grossistes",
+        "Un circuit direct à l'usine",
+        "Un seul magasin phare",
+        "Une distribution exclusive"
+      ],
+      "bonne": 0,
+      "indice": "Comment livrer 30 000 points ?",
+      "explication": "Les grossistes stockent et livrent une multitude de détaillants.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Prix producteur 10 €. Grossiste : +20 %. Détaillant : +50 %. » Quelle affirmation est exacte (hors TVA) ?",
+      "choix": [
+        "Le client paie 15 €",
+        "Le client paie 17 €",
+        "Le client paie 12 €",
+        "Le client paie 18 €"
+      ],
+      "bonne": 3,
+      "indice": "Applique les hausses l'une après l'autre.",
+      "explication": "10 × 1,20 = 12 € ; 12 × 1,50 = 18 €.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Vente directe : 9 €, 25 min de travail par client. Plateforme : 7,65 €, 5 min. » Que montre ce document ?",
+      "choix": [
+        "La plateforme rapporte moins par pot, mais bien plus par heure",
+        "La plateforme ne prend aucune commission",
+        "La vente directe est toujours la plus rentable, quel que soit le temps de travail",
+        "Le temps de travail n'a pas de coût"
+      ],
+      "bonne": 0,
+      "indice": "Rapporte la recette au temps passé.",
+      "explication": "Il faut compter le temps : il change le classement des circuits.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « Droit d'entrée 30 000 €, redevance 5 % du CA, formation de 6 semaines. Survie à 5 ans : réseau 85 %, indépendants 60 %. » Quel argument soutient la franchise ?",
+      "choix": [
+        "L'absence de tout versement",
+        "Un chiffre d'affaires garanti par le franchiseur",
+        "Un taux de survie supérieur de 25 points",
+        "La liberté totale du commerçant"
+      ],
+      "bonne": 2,
+      "indice": "Compare les deux taux.",
+      "explication": "85 − 60 = 25 points ; en échange, le franchisé paie et suit des règles.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « 78 % des acheteurs en magasin ont d'abord consulté le site. » Le directeur veut fermer le site, « qui vend peu ». Quelle réponse ?",
+      "choix": [
+        "Le site fait perdre 78 % des clients du magasin",
+        "Le site prépare les ventes du magasin",
+        "Le site ne sert qu'aux concurrents",
+        "Le magasin devrait fermer à la place"
+      ],
+      "bonne": 1,
+      "indice": "C'est du ROPO.",
+      "explication": "Juger le site sur ses seules ventes oublie son rôle dans le parcours.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Commandes : 1 000. Retours : 280. Coût d'un retour : 9 €. Marge par commande : 14 €. » Quelle conclusion tirer ?",
+      "choix": [
+        "Il faut augmenter les retours",
+        "Les retours ne coûtent presque rien",
+        "Chaque commande fait perdre de l'argent",
+        "Les retours absorbent une part importante de la marge"
+      ],
+      "bonne": 3,
+      "indice": "280 × 9, à comparer à 14 000.",
+      "explication": "2 520 € de retours sur 14 000 € de marge, soit 18 %.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : « Stock du magasin non visible en ligne ; prix différents selon le canal ; compte client unique. » Peut-on parler d'omnicanal ?",
+      "choix": [
+        "Non, le stock et les prix restent séparés",
+        "Non, car il faudrait un seul magasin",
+        "Oui, car il existe un site",
+        "Oui, car un compte client unique suffit toujours"
+      ],
+      "bonne": 0,
+      "indice": "L'expérience est-elle la même partout ?",
+      "explication": "L'omnicanal suppose une continuité complète entre les canaux.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Document : « Une librairie perd 15 % de ventes, mais ses soirées dédicace sont complètes. » Quelle orientation suit le mieux ce constat ?",
+      "choix": [
+        "Cesser tout contact avec les clients",
+        "Miser sur l'expérience et le conseil en magasin",
+        "Supprimer les événements",
+        "Ne vendre que des livres soldés"
+      ],
+      "bonne": 1,
+      "indice": "Qu'est-ce qu'un site ne peut pas offrir ?",
+      "explication": "Le rôle du magasin évolue vers la rencontre et l'expérience.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Dans un circuit court, l'intermédiaire est le plus souvent…",
+      "choix": [
+        "un détaillant",
+        "un publicitaire",
+        "un transporteur",
+        "une banque"
+      ],
+      "bonne": 0,
+      "indice": "Il vend au consommateur final.",
+      "explication": "Producteur, détaillant, client : un seul intermédiaire.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Une consigne automatique dans une gare permet surtout…",
+      "choix": [
+        "de négocier le prix",
+        "d'essayer le produit",
+        "de retirer son colis à l'heure voulue",
+        "de devenir franchisé"
+      ],
+      "bonne": 2,
+      "indice": "Pense à l'heure de fermeture des magasins.",
+      "explication": "Le retrait se fait quand le client passe.",
+      "section": 3,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Un circuit direct ne comporte aucun intermédiaire.",
+      "vrai": true,
+      "explication": "Le producteur vend lui-même au client.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "La distribution intensive réserve le produit à quelques boutiques.",
+      "vrai": false,
+      "explication": "Elle cherche au contraire le maximum de points de vente.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Le franchisé est un salarié du franchiseur.",
+      "vrai": false,
+      "explication": "C'est un commerçant indépendant.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Un intermédiaire rend un service en échange de sa marge.",
+      "vrai": true,
+      "explication": "Il stocke, transporte, conseille, regroupe l'offre.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Un site de vente peut être ouvert jour et nuit.",
+      "vrai": true,
+      "explication": "C'est un avantage du e-commerce.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le ROPO consiste à regarder en magasin puis à acheter en ligne.",
+      "vrai": false,
+      "explication": "C'est le showrooming ; le ROPO est l'inverse.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Un pure player possède un grand réseau de magasins.",
+      "vrai": false,
+      "explication": "Il vend uniquement en ligne.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Internet a fait disparaître tous les intermédiaires.",
+      "vrai": false,
+      "explication": "De nouveaux sont apparus : plateformes, comparateurs.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Le circuit court compte un intermédiaire au plus.",
+      "vrai": true,
+      "explication": "En général, un détaillant.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le retrait en magasin d'une commande en ligne relie deux canaux.",
+      "vrai": true,
+      "explication": "C'est un exemple de cross-canal.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Avoir un site et un magasin suffit à être omnicanal.",
+      "vrai": false,
+      "explication": "Sans lien entre eux, c'est du multicanal.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "La redevance rémunère la marque et l'assistance du réseau.",
+      "vrai": true,
+      "explication": "Elle est souvent calculée sur le chiffre d'affaires.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Le e-commerce n'a aucun impact sur l'environnement.",
+      "vrai": false,
+      "explication": "Livraisons rapides, emballages et retours en ont un.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Une étiquette électronique permet de changer un prix à distance.",
+      "vrai": true,
+      "explication": "Le point de vente se digitalise.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Un circuit direct est toujours le plus rentable.",
+      "vrai": false,
+      "explication": "Le producteur supporte alors seul le stockage, la livraison et le conseil.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "En franchise, le risque financier du magasin repose surtout sur le franchisé.",
+      "vrai": true,
+      "explication": "Il investit son argent et exploite à son compte.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Une même personne peut faire du ROPO pour un canapé et du showrooming pour une télévision.",
+      "vrai": true,
+      "explication": "Le parcours dépend du produit et du moment.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Le meilleur circuit est celui qui donne la recette la plus élevée par produit.",
+      "vrai": false,
+      "explication": "Il faut aussi comparer la clientèle touchée, le temps et l'image.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Le magasin peut servir de lieu de retrait pour les ventes en ligne.",
+      "vrai": true,
+      "explication": "Son rôle change sans disparaître.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Un réseau peut mêler succursales et franchises.",
+      "vrai": true,
+      "explication": "L'enseigne contrôle des magasins vitrines et s'étend grâce aux franchisés.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Un client qui achète en ligne après une visite en magasin est toujours perdu pour l'enseigne.",
+      "vrai": false,
+      "explication": "S'il achète sur le site de la même enseigne, la vente est gagnée.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une commission de 15 % peut être acceptable si elle apporte de nouveaux clients.",
+      "vrai": true,
+      "explication": "On compare la recette nette et les ventes supplémentaires.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Passer d'une distribution sélective à intensive ne change que les volumes.",
+      "vrai": false,
+      "explication": "Le conseil, le prix pratiqué et l'image changent aussi.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Le droit d'entrée est payé au début du contrat de franchise.",
+      "vrai": true,
+      "explication": "Il donne accès au réseau ; les redevances suivent chaque année.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v25",
+      "texte": "Un parfum de luxe vendu en station-service respecte une distribution sélective.",
+      "vrai": false,
+      "explication": "Ce lieu n'offre ni conseil ni image adaptée.",
+      "section": 0,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Un pot vendu 10 € sur une plateforme qui prend 15 % de commission. Quelle somme reçoit le vendeur, en euros ?",
+      "reponse": 8.5,
+      "unite": "€",
+      "tolerance": 0.01,
+      "indice": "Retire la commission.",
+      "explication": "10 − 1,50 = 8,50 €.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Producteur → centrale d'achat → supermarché → client. Combien d'intermédiaires ?",
+      "reponse": 2,
+      "indice": "Ne compte ni le producteur ni le client.",
+      "explication": "La centrale et le supermarché.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Un franchisé réalise 400 000 € de chiffre d'affaires. La redevance est de 5 %. Calcule son montant, en euros.",
+      "reponse": 20000,
+      "unite": "€",
+      "indice": "Applique le taux.",
+      "explication": "400 000 × 5 % = 20 000 €.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Un détaillant achète 8 € et vend 14 € HT. Calcule sa marge, en euros.",
+      "reponse": 6,
+      "unite": "€",
+      "indice": "Vente moins achat.",
+      "explication": "14 − 8 = 6 €.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Sur 2 500 commandes, 400 sont renvoyées. Calcule le taux de retour, en %.",
+      "reponse": 16,
+      "unite": "%",
+      "indice": "Retours ÷ commandes.",
+      "explication": "400 ÷ 2 500 × 100 = 16 %.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Prix producteur 20 €. Le grossiste ajoute 25 %, puis le détaillant 40 %. Calcule le prix final HT, en euros.",
+      "reponse": 35,
+      "unite": "€",
+      "indice": "Deux hausses successives.",
+      "explication": "20 × 1,25 = 25 ; 25 × 1,40 = 35 €.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Un fromager vend 300 pièces à 7 € en direct et 500 à 4,50 € à un détaillant. Calcule sa recette totale, en euros.",
+      "reponse": 4350,
+      "unite": "€",
+      "indice": "Additionne les deux recettes.",
+      "explication": "2 100 + 2 250 = 4 350 €.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Sur 900 acheteurs en magasin, 540 avaient consulté le site. Quelle part de ROPO, en % ?",
+      "reponse": 60,
+      "unite": "%",
+      "indice": "Divise par les acheteurs en magasin.",
+      "explication": "540 ÷ 900 × 100 = 60 %.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : CA 300 000 €, redevance 4 % et participation publicitaire 2 % du CA, droit d'entrée 15 000 €. Calcule le total versé au franchiseur la première année, en euros.",
+      "reponse": 33000,
+      "unite": "€",
+      "indice": "Droit d'entrée + pourcentages.",
+      "explication": "300 000 × 6 % = 18 000 ; + 15 000 = 33 000 €.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : 1 200 commandes, marge de 11 € chacune ; 25 % de retours à 6 € l'un. Calcule la marge après coût des retours, en euros.",
+      "reponse": 11400,
+      "unite": "€",
+      "indice": "Marge totale moins coût des retours.",
+      "explication": "13 200 − (300 × 6) = 13 200 − 1 800 = 11 400 €.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Un magasin reçoit 250 retraits de commandes par semaine ; 80 clients achètent un article de plus sur place. Calcule cette part, en %.",
+      "reponse": 32,
+      "unite": "%",
+      "indice": "Clients concernés ÷ retraits.",
+      "explication": "80 ÷ 250 × 100 = 32 %.",
+      "section": 2,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Direct, court ou long ?",
+      "consigne": "Classe chaque vente.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Direct"
+        },
+        {
+          "id": "c2",
+          "libelle": "Court"
+        },
+        {
+          "id": "c3",
+          "libelle": "Long"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Étal du producteur au marché",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Site internet du fabricant",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Importateur → centrale → supermarché → client",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Fabricant → boutique → client",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Usine → grossiste → épicerie → client",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Éditeur → librairie → lecteur",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Intensive, sélective, exclusive",
+      "consigne": "Classe chaque produit selon sa distribution habituelle.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Intensive"
+        },
+        {
+          "id": "c2",
+          "libelle": "Sélective"
+        },
+        {
+          "id": "c3",
+          "libelle": "Exclusive"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Parfum de marque",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Voiture de sport",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Eau en bouteille",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Gros électroménager",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Chewing-gum",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Haute joaillerie",
+          "categorie": "c3"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "ROPO ou showrooming ?",
+      "consigne": "Classe chaque comportement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "ROPO"
+        },
+        {
+          "id": "c2",
+          "libelle": "Showrooming"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Vérifier le stock sur le site avant de venir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Lire des avis en ligne puis aller en boutique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Essayer des chaussures puis commander sur son téléphone",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Photographier l'étiquette pour acheter ailleurs",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Franchise, succursale ou coopérative ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Franchise"
+        },
+        {
+          "id": "c2",
+          "libelle": "Succursale"
+        },
+        {
+          "id": "c3",
+          "libelle": "Commerce associé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La directrice est salariée de l'enseigne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Les adhérents achètent ensemble",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Il paie une redevance",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le magasin appartient au groupe",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Chacun possède une part du groupement",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Il exploite un concept sous contrat",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Multicanal, cross-canal, omnicanal",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Multicanal"
+        },
+        {
+          "id": "c2",
+          "libelle": "Cross-canal"
+        },
+        {
+          "id": "c3",
+          "libelle": "Omnicanal"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Commande en ligne, retrait en magasin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Site et magasin sans aucun lien",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Retour en boutique d'un achat du site",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Même panier sur mobile et en caisse",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Carte de fidélité valable seulement en boutique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Vendeur qui voit l'historique et tout le stock",
+          "categorie": "c3"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Intérêt ou limite du e-commerce",
+      "consigne": "Classe chaque point pour l'entreprise.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Intérêt"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Coût de livraison",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Clientèle élargie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Retours à traiter",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Données pour conseiller",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Ouverture permanente",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Concurrence mondiale",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Qui fait quoi dans la franchise ?",
+      "consigne": "Classe chaque engagement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Franchiseur"
+        },
+        {
+          "id": "c2",
+          "libelle": "Franchisé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Fournir la marque",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Former",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Investir dans le local",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Payer les redevances",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Respecter les normes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Transmettre le savoir-faire",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Les acteurs de la vente",
+      "consigne": "Classe chaque entreprise.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pure player"
+        },
+        {
+          "id": "c2",
+          "libelle": "Click and mortar"
+        },
+        {
+          "id": "c3",
+          "libelle": "Place de marché"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Chaîne de librairies avec site",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Opticien avec réservation en ligne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Plateforme de vendeurs tiers",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Site de créateurs indépendants",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Supermarché 100 % en ligne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Site de matelas sans magasin",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Les fonctions de l'intermédiaire",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Logistique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Commerciale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Assurer le service après-vente",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Stocker",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Fractionner les lots",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Conseiller",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Présenter un assortiment",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Transporter",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Cohérent ou non avec le circuit ?",
+      "consigne": "Une marque de chocolat artisanal. Classe chaque choix.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cohérent"
+        },
+        {
+          "id": "c2",
+          "libelle": "Incohérent"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Déstockage permanent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Site de la maison",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Atelier-boutique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Épicerie fine",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Distributeur automatique de gare",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Choisir un circuit : bons critères",
+      "consigne": "Sujet : « Quel circuit pour un fromage de chèvre fermier ? » Trie les critères.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pertinent"
+        },
+        {
+          "id": "c2",
+          "libelle": "Non pertinent"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Clientèle touchée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Couleur du camion",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Recette par unité",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Cohérence avec l'image locale",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Temps nécessaire",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Prénom du détaillant",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "c12",
+      "titre": "Désintermédiation ou réintermédiation ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Désintermédiation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Réintermédiation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un éleveur vend sur son propre site",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un comparateur s'intercale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une marque ferme son réseau de grossistes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une plateforme réserve la table du client",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les bougies Lueur",
+      "contexte": "Lueur vend ses bougies 24 € sur son site et 14 € à des boutiques de décoration, qui les revendent 24 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Le site de Lueur est un circuit…",
+          "choix": [
+            "long",
+            "court",
+            "direct"
+          ],
+          "bonne": 2,
+          "explication": "Aucun intermédiaire.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Et les boutiques ?",
+          "choix": [
+            "Long",
+            "Court",
+            "Direct"
+          ],
+          "bonne": 1,
+          "explication": "Un seul intermédiaire.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quelle marge prend la boutique par bougie ?",
+          "choix": [
+            "24 €",
+            "14 €",
+            "10 €"
+          ],
+          "bonne": 2,
+          "explication": "24 − 14 = 10 €.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Camille ouvre un salon de thé",
+      "contexte": "Camille signe avec « Théa » : 20 000 € à l'entrée, 6 % du chiffre d'affaires, recettes et décor imposés, formation d'un mois.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel contrat a été signé ?",
+          "choix": [
+            "Un contrat de travail",
+            "Une franchise",
+            "Une coopérative"
+          ],
+          "bonne": 1,
+          "explication": "Droit d'entrée, redevances et savoir-faire la caractérisent.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Camille est…",
+          "choix": [
+            "un salarié de Théa",
+            "un commerçant indépendant",
+            "le franchiseur"
+          ],
+          "bonne": 1,
+          "explication": "Camille exploite à son compte.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel est l'avantage principal ?",
+          "choix": [
+            "L'absence de dépense",
+            "Une marque connue et une formation",
+            "La liberté totale du décor"
+          ],
+          "bonne": 1,
+          "explication": "Le réseau apporte notoriété et assistance.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le parcours de Malo",
+      "contexte": "Malo voit une lampe dans une vidéo, la cherche sur le site, vérifie le stock du magasin, puis l'achète sur place.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel comportement reconnais-tu ?",
+          "choix": [
+            "Le drive",
+            "Le showrooming",
+            "Le ROPO"
+          ],
+          "bonne": 2,
+          "explication": "Recherche en ligne, achat en magasin.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quel service du site a déclenché la visite ?",
+          "choix": [
+            "Le prix barré",
+            "La vidéo",
+            "L'affichage du stock"
+          ],
+          "bonne": 2,
+          "explication": "Savoir que la lampe est disponible lève un frein.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Si le vendeur voit le panier en ligne de Malo, l'enseigne est…",
+          "choix": [
+            "omnicanale",
+            "multicanale",
+            "franchisée"
+          ],
+          "bonne": 0,
+          "explication": "Les canaux partagent les mêmes informations.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "La mode en ligne",
+      "contexte": "Un site de mode livre 10 000 colis par mois. 30 % reviennent, surtout pour un problème de taille. Chaque retour coûte 8 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien de colis reviennent ?",
+          "choix": [
+            "3 000",
+            "300",
+            "7 000"
+          ],
+          "bonne": 0,
+          "explication": "10 000 × 30 % = 3 000.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le coût mensuel des retours ?",
+          "choix": [
+            "80 000 €",
+            "2 400 €",
+            "24 000 €"
+          ],
+          "bonne": 2,
+          "explication": "3 000 × 8 = 24 000 €.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle action traite la cause ?",
+          "choix": [
+            "Une hausse du nombre de modèles",
+            "Un guide des tailles avec essayage virtuel",
+            "Un emballage plus joli"
+          ],
+          "bonne": 1,
+          "explication": "Les retours viennent surtout des tailles.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La boulangerie et la plateforme",
+      "contexte": "Une boulangerie est livrée par une plateforme qui prend 30 %. Un menu se vend 10 €, son coût est de 6 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien reçoit la boulangerie par menu livré ?",
+          "choix": [
+            "3 €",
+            "7 €",
+            "10 €"
+          ],
+          "bonne": 1,
+          "explication": "10 − 3 = 7 €.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quelle marge reste-t-il ?",
+          "choix": [
+            "7 €",
+            "4 €",
+            "1 €"
+          ],
+          "bonne": 2,
+          "explication": "7 − 6 = 1 €, contre 4 € en boutique.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quand la livraison reste-t-elle intéressante ?",
+          "choix": [
+            "Si elle remplace les clients de la boutique",
+            "Si elle apporte des clients qui ne seraient pas venus",
+            "Si la commission augmente"
+          ],
+          "bonne": 1,
+          "explication": "Une petite marge en plus vaut mieux qu'aucune vente.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la bière des Monts",
+      "contexte": "Document : 20 000 bouteilles par an. Vente à la brasserie : 3,50 €, 4 000 bouteilles au maximum. Bars de la région : 2,20 €. Supermarché : 1,60 €, volume illimité. Coût : 1,30 €. Positionnement : artisanal et local.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel circuit donne la meilleure marge unitaire ?",
+          "choix": [
+            "Le supermarché : 0,30 €",
+            "La brasserie : 2,20 €",
+            "Les bars : 0,90 €"
+          ],
+          "bonne": 1,
+          "explication": "3,50 − 1,30 = 2,20 €.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi ne suffit-il pas ?",
+          "choix": [
+            "Il abîme l'image",
+            "Il fait perdre de l'argent",
+            "Il n'absorbe que 4 000 bouteilles"
+          ],
+          "bonne": 2,
+          "explication": "Il en reste 16 000 à vendre.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quel circuit est le plus cohérent pour le reste ?",
+          "choix": [
+            "Une chaîne de hard-discount",
+            "Les bars de la région",
+            "Le supermarché"
+          ],
+          "bonne": 1,
+          "explication": "Marge correcte et image locale préservée.",
+          "section": 4
+        },
+        {
+          "id": "s4",
+          "question": "Quelle marge totale avec 4 000 bouteilles sur place et 16 000 dans les bars ?",
+          "choix": [
+            "8 800 €",
+            "44 000 €",
+            "23 200 €"
+          ],
+          "bonne": 2,
+          "explication": "4 000 × 2,20 + 16 000 × 0,90 = 8 800 + 14 400.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : la librairie Plume",
+      "contexte": "Document : ventes -10 % en deux ans. 64 % des clients comparent en ligne avant de venir ; 41 % repartent quand le livre est absent. Un confrère propose un stock partagé entre 12 librairies.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel comportement domine ?",
+          "choix": [
+            "L'achat impulsif",
+            "Le showrooming",
+            "Le ROPO"
+          ],
+          "bonne": 2,
+          "explication": "Les clients préparent leur visite en ligne.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quel problème fait perdre des ventes sur place ?",
+          "choix": [
+            "L'absence du livre en rayon",
+            "Le prix du livre",
+            "L'accueil"
+          ],
+          "bonne": 0,
+          "explication": "41 % repartent sans acheter.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "En quoi le stock partagé aide-t-il ?",
+          "choix": [
+            "Le livre peut être localisé et livré sous peu",
+            "Il supprime les libraires",
+            "Il baisse le prix des livres"
+          ],
+          "bonne": 0,
+          "explication": "Le client obtient une solution immédiate.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Ce regroupement d'indépendants s'apparente à…",
+          "choix": [
+            "un pure player",
+            "un commerce associé",
+            "une succursale"
+          ],
+          "bonne": 1,
+          "explication": "Des commerçants indépendants mettent des moyens en commun.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : croître par la franchise ?",
+      "contexte": "Document : Crêpéo possède 8 restaurants en propre. Ouvrir une succursale coûte 250 000 €. Un franchisé verse 25 000 € d'entrée et 6 % de ses ventes (500 000 € en moyenne). Budget : 300 000 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien de succursales Crêpéo peut-elle financer ?",
+          "choix": [
+            "Huit",
+            "Une seule",
+            "Trois"
+          ],
+          "bonne": 1,
+          "explication": "300 000 ÷ 250 000 : une, et il reste 50 000 €.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Combien rapporte un franchisé chaque année en redevances ?",
+          "choix": [
+            "30 000 €",
+            "25 000 €",
+            "6 000 €"
+          ],
+          "bonne": 0,
+          "explication": "500 000 × 6 % = 30 000 €.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel avantage offre la franchise ici ?",
+          "choix": [
+            "Grandir vite avec l'argent des franchisés",
+            "Supprimer la formation",
+            "Garder le contrôle total"
+          ],
+          "bonne": 0,
+          "explication": "Les franchisés financent leurs restaurants.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quel risque faut-il prévenir ?",
+          "choix": [
+            "Un manque de notoriété du franchiseur chez lui",
+            "Une hausse du prix des succursales",
+            "Une qualité inégale selon les restaurants"
+          ],
+          "bonne": 2,
+          "explication": "D'où l'importance du savoir-faire transmis et des contrôles.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    }
+  ]
+}

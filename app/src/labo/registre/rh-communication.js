@@ -1,4 +1,73 @@
 // Labos riches de la matière « rh-communication » : un tableau d'entrées (voir docs/LABO.md pour le schéma complet).
-// Vide pour l'instant. Un agent de contenu ajoute ici ses entrées et crée ses fichiers data/<id>.json,
-// sans toucher aux fichiers des autres matières.
-export default []
+const MODULES = ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas']
+
+export default [
+  {
+    id: 'rh-mobiliser',
+    titre: 'Labo : mobiliser les salariés',
+    emoji: '🔥',
+    resume: 'Motivation, compétences, GEPP, rémunération équitable et turnover.',
+    matiere: 'rh-communication',
+    theme: 'rh-t1',
+    sections: [0, 1, 2, 3, 4, 5, 6],
+    chapitre: 'Mobiliser les ressources humaines',
+    modules: MODULES,
+    donnees: () => import('../data/rh-mobiliser.json'),
+    cours: [
+      { libelle: 'Fiche : mobiliser les salariés', idx: 3 },
+      { libelle: 'Fiche : développer les compétences', idx: 4 },
+      { libelle: 'Fiche : la rémunération', idx: 5 },
+    ],
+  },
+  {
+    id: 'rh-cohesion',
+    titre: 'Labo : cohésion et conflits',
+    emoji: '🤝',
+    resume: 'Équipe, pensée de groupe, culture d’entreprise, types de conflits et modes de résolution.',
+    matiere: 'rh-communication',
+    theme: 'rh-t2',
+    sections: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    chapitre: 'Cohésion et conflits',
+    modules: MODULES,
+    donnees: () => import('../data/rh-cohesion.json'),
+    cours: [
+      { libelle: 'Fiche : groupe, équipe et cohésion', idx: 3 },
+      { libelle: 'Fiche : comprendre et gérer les conflits', idx: 4 },
+      { libelle: 'Fiche : la culture d’entreprise', idx: 5 },
+    ],
+  },
+  {
+    id: 'rh-communiquer',
+    titre: 'Labo : la communication',
+    emoji: '📣',
+    resume: 'Schéma de communication, bruit, communication interne et externe, communication de crise.',
+    matiere: 'rh-communication',
+    theme: 'rh-t3',
+    sections: [0, 1, 2, 3, 4, 5, 6, 7],
+    chapitre: 'La communication',
+    modules: MODULES,
+    donnees: () => import('../data/rh-communiquer.json'),
+    cours: [
+      { libelle: 'Fiche : les formes de communication', idx: 3 },
+      { libelle: 'Fiche : le processus de communication', idx: 4 },
+      { libelle: 'Fiche : la communication de crise', idx: 5 },
+    ],
+  },
+  {
+    id: 'rh-coordination',
+    titre: 'Labo : coordination et conditions de travail',
+    emoji: '⚙️',
+    resume: 'Mécanismes de Mintzberg, coût du travail, climat social et qualité de vie au travail.',
+    matiere: 'rh-communication',
+    theme: 'rh-t4',
+    sections: [0, 1, 2, 3, 4, 5, 6, 7],
+    chapitre: 'Coordination et conditions de travail',
+    modules: MODULES,
+    donnees: () => import('../data/rh-coordination.json'),
+    cours: [
+      { libelle: 'Fiche : coordonner le travail', idx: 3 },
+      { libelle: 'Fiche : conditions de travail', idx: 4 },
+      { libelle: 'Fiche : mesurer le climat social', idx: 5 },
+    ],
+  },
+]

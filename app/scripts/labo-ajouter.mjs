@@ -49,7 +49,7 @@ fs.readFileSync(source, 'utf8').split('\n').forEach((ligne, i) => {
     const r = /^([-−]?[\d  ]+(?:,\d+)?)\s*([^~\d]*?)\s*(?:~([\d,]+))?$/.exec(rep)
     if (!r) return erreur(n, `réponse illisible « ${rep} »`)
     const nb = (t) => Number(t.replace('−', '-').replace(/[  ]/g, '').replace(',', '.'))
-    poser('saisie', 's', { question, reponse: nb(r[1]), ...(r[2] ? { unite: r[2] } : {}), ...(r[3] ? { tolerance: nb(r[3]) } : {}), indice, explication })
+    poser('saisie', 's', { question, reponse: nb(r[1]), ...(r[2] ? { unite: r[2] } : {}), ...(r[3] ? { tolerance: nb(r[3]) } : r[1].includes(',') ? { tolerance: 0.01 } : {}), indice, explication })
   }
   if (m[1] === 'C') {
     const [titre, consigne, ...cats] = c, categories = [], elements = []
@@ -60,6 +60,9 @@ fs.readFileSync(source, 'utf8').split('\n').forEach((ligne, i) => {
 })
 for (const k of nouveaux.cas) if (k.etapes.length < 2 || k.etapes.length > 5) erreur(0, `${k.titre} : 2 à 5 questions`)
 const longues = nouveaux.qcm.filter((q) => q.choix.every((x, k) => k === q.bonne || x.length < q.choix[q.bonne].length)).length
+const bac = nouveaux.qcm.filter((q) => q.niveau === 4), trahies = bac.filter((q) => q.choix.every((x, k) => k === q.bonne || x.length < q.choix[q.bonne].length))
+if (trahies.length > bac.length * 0.6) console.log(`Bac : bonne réponse trop souvent la plus longue (${trahies.length}/${bac.length})\n${trahies.map((q) => `  ${q.question.slice(0, 60)}… → ${q.choix[q.bonne]}`).join('\n')}`)
+for (const q of [...nouveaux.qcm, ...nouveaux.saisie]) if (q.indice.length < 10) console.log(`indice trop court : ${q.question.slice(0, 50)} → ${q.indice}`)
 console.log(`${id} : +${Object.values(nouveaux).reduce((s, x) => s + x.length, 0)} (${Object.entries(nouveaux).map(([k, x]) => `${k} ${x.length}`).join(', ')}) ; bonne réponse la plus longue : ${longues}/${nouveaux.qcm.length}`)
 if (!process.exitCode && essai !== '--essai') {
   for (const [k, l] of Object.entries(nouveaux)) if (l.length) d[k] = [...(d[k] || []), ...l]
