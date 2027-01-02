@@ -1,6 +1,6 @@
 import './ModeScroll.css'
 import { todayKey } from '../data/srs.js'
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
@@ -8,13 +8,13 @@ import { parseNombre, BoutonMoins } from '../games/common.jsx'
 import { subjectsForTrack } from '../data/tracks.js'
 import { getChapter, chargerMatieres, matiereChargee, SUBJECTS } from '../data/index.js'
 import Contenu, { Chargement } from '../content/Contenu.jsx'
-import { creerTirage, exercicesDuChapitre, chapitresDuTheme, refDeCarte, titreDeCarte } from '../data/scroll.js'
+import { creerTirage, exercicesDuChapitre, traduisible, chapitresDuTheme, refDeCarte, titreDeCarte } from '../data/scroll.js'
 import { CourseText } from '../components/Course.jsx'
 import Introuvable from './Introuvable.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
-import { T, usePhrases } from '../localisation/phrase.js'
+import { langueCourante, T, usePhrases } from '../localisation/phrase.js'
 import ScrollDecor from '../components/ScrollDecor.jsx'
-import { ActionsScroll, CartesAmis, CartesGardees, Loupe, NoteScroll, OngletsScroll, PartageScroll, PiedScroll, RechercheScroll, useReaction } from '../components/ScrollOutils.jsx'
+import { ActionsScroll, CartesAmis, CartesGardees, Croix, Loupe, NoteScroll, OngletsScroll, PartageScroll, PiedScroll, RechercheScroll, useReaction } from '../components/ScrollOutils.jsx'
 import { useFenetreClavier } from '../components/clavier.js'
 import { ouvrirReference, sujetLie } from '../data/encyclopedie.js'
 import { cartesRecues, marquerLue, retirerRecue } from '../partages.js'
@@ -74,6 +74,50 @@ function useDoubleToucher(carte) {
   }
   return { onClick, coeur: coeur && <span key={coeur.n} className="scroll-coeur" style={{ left: coeur.x, top: coeur.y }} onAnimationEnd={() => setCoeur(null)} aria-hidden>❤️</span> }
 }
+// Un écran du fil : la carte, puis sa légende. Tout glisse ensemble, rien ne se superpose entre deux cartes.
+// Les écrans éloignés sont hors du parcours au clavier ; le suivant et le précédent restent atteignables.
+function Page({ i, index, c, matiere, texte, serie, onOuvrir, children }) {
+  const pres = Math.abs(i - index) <= 2
+  const lie = useMemo(() => (onOuvrir && pres && c?.ref ? sujetLie(c) : null), [onOuvrir, pres, c])
+  return (
+    <div className="scroll-page" data-ici={i === index ? '1' : undefined} inert={Math.abs(i - index) > 1 ? '' : undefined}>
+      {children}
+      <PiedScroll matiere={matiere} texte={texte} lie={lie} serie={i === index ? serie : 0} ici={i === index} onOuvrir={onOuvrir} />
+    </div>
+  )
+}
+// Un arrêt entre deux cartes (doigt posé puis relevé, cartes ajoutées pendant le geste : Safari ne recale pas toujours)
+// est rattrapé dès que le fil ne bouge plus. Si l'écran change de taille, on reste sur la même carte.
+function useCalage(liste, index, pret = true) {
+  const ou = useRef(index)
+  ou.current = index
+  useEffect(() => {
+    const l = liste.current
+    if (!l || !pret) return undefined
+    let minuteur = 0, doigt = false
+    const caler = () => {
+      const h = l.clientHeight
+      if (doigt || !h) return
+      const cible = Math.round(l.scrollTop / h) * h
+      if (Math.abs(l.scrollTop - cible) > 1) l.scrollTo({ top: cible, behavior: 'smooth' })
+    }
+    const plusTard = () => { clearTimeout(minuteur); minuteur = setTimeout(caler, 130) }
+    const poser = () => { doigt = true; clearTimeout(minuteur) }
+    const lever = (e) => { doigt = e.touches.length > 0; plusTard() }
+    let hauteur = l.clientHeight
+    const o = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(() => { if (l.clientHeight && l.clientHeight !== hauteur) { hauteur = l.clientHeight; l.scrollTop = ou.current * hauteur } })
+    o?.observe(l)
+    l.addEventListener('scroll', plusTard, { passive: true })
+    l.addEventListener('touchstart', poser, { passive: true })
+    l.addEventListener('touchend', lever, { passive: true })
+    l.addEventListener('touchcancel', lever, { passive: true })
+    return () => { clearTimeout(minuteur); o?.disconnect(); l.removeEventListener('scroll', plusTard); l.removeEventListener('touchstart', poser); l.removeEventListener('touchend', lever); l.removeEventListener('touchcancel', lever) }
+  }, [liste, pret])
+}
+// Scroll couvre tout l'écran : la page cachée derrière sort du parcours au clavier.
+function useSeul() {
+  useEffect(() => { const racine = document.getElementById('root'); racine?.setAttribute('inert', ''); return () => racine?.removeAttribute('inert') }, [])
+}
 const legende = (c) => (c ? (c.type === 'cours' && (c.titre === c.chapitre || c.titre === 'Le cours') ? getChapter(c.tid)?.name : c.chapitre) : '')
 const matiereDe = (track, sid) => (track ? subjectsForTrack(track) : []).find((s) => s.id === sid) || (sid ? SUBJECTS.find((s) => s.id === sid) : null)
 
@@ -132,6 +176,7 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
   const lue = cartes[Math.min(index, cartes.length - 1)]
   const carte = cours && lue && index < cartes.length ? aGarder(lue, cours) : null
   const double = useDoubleToucher(carte)
+  useCalage(liste, index)
   const matiere = matiereDe(state.track, cours?.sid)
   const verdict = (i, c) => (ok) => {
     if (faits.current.has(c.cle)) return
@@ -153,7 +198,7 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
       <div className="scroll-liste" ref={liste} tabIndex={0} onClick={double.onClick} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
         {cours === undefined && <Chargement />}
         {cours === null && <section className="scroll-carte items-center text-center"><p className="text-5xl" aria-hidden>🧭</p><h2 className="font-display text-2xl font-semibold">Cette carte n’est pas disponible</h2><p className="text-sm">Le cours a changé, ou tu es hors ligne.</p><button type="button" className="btn-primary" onClick={onChercher}>Chercher un sujet</button></section>}
-        {cartes.map((c, i) => <Carte key={c.cle} c={c} fini={verdict(i, c)} />)}
+        {cartes.map((c, i) => <Page key={c.cle} i={i} index={index} c={c} matiere={matiere} texte={c.tid ? getChapter(c.tid)?.name : cours.titre}><Carte c={c} fini={verdict(i, c)} /></Page>)}
         {cours && (
           <section className="scroll-carte" aria-label={T('Fin')}>
             <p className="text-5xl" aria-hidden>🎉</p>
@@ -166,7 +211,6 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
           </section>
         )}
       </div>
-      {cours && <PiedScroll matiere={matiere} texte={index < cartes.length && lue.tid ? getChapter(lue.tid)?.name : cours.titre} />}
       <ActionsScroll carte={carte} matiere={matiere} {...feuille.actions} />
       {double.coeur}
       {feuille.rendu}
@@ -203,7 +247,7 @@ function FilAuHasard({ matieres }) {
     const ajout = []
     while (ajout.length < n) {
       const libre = !gratuit || exercices.current < LIMITE_SCROLL_GRATUIT
-      const cartes = tirer(chargees, { exercices: libre, aimees })
+      const cartes = tirer(chargees, { exercices: libre, aimees, enFrancais: langueCourante() === 'fr' })
       if (!cartes.length) break
       ajout.push(...cartes)
       if (cartes.some((c) => c.type !== 'cours')) exercices.current += 1
@@ -248,8 +292,10 @@ function FilAuHasard({ matieres }) {
   const enLecture = cartes[index]
   const matiere = matieres.find((s) => s.id === enLecture?.sid)
   const carte = enLecture?.ref ? { ref: enLecture.ref, sid: enLecture.sid, titre: titreDeCarte(enLecture) } : null
-  const lie = useMemo(() => sujetLie(enLecture), [enLecture])
   const double = useDoubleToucher(carte)
+  useCalage(liste, index)
+  useSeul()
+  const ouvrirSujet = useCallback((ref) => setVue({ type: 'mini', ref }), [])
   const recherche = () => setVue({ type: 'recherche', q: '' })
   // Glisser à gauche ou à droite change d'onglet, comme sur TikTok.
   const doigt = useRef(null)
@@ -283,9 +329,8 @@ function FilAuHasard({ matieres }) {
                 <Link to="/offres" data-scroll-limite className="btn-primary">Découvrir Premium</Link>
               </section>
             )
-            : <Carte key={c.cle} c={c} fini={verdict(i, c)} premiere={i === 0} />))}
+            : <Page key={c.cle} i={i} index={index} c={c} matiere={matieres.find((s) => s.id === c.sid)} texte={legende(c)} serie={serie} onOuvrir={ouvrirSujet}><Carte c={c} fini={verdict(i, c)} premiere={i === 0} /></Page>))}
         </div>
-        <PiedScroll matiere={matiere} texte={legende(enLecture)} lie={lie} serie={serie} onOuvrir={(ref) => setVue({ type: 'mini', ref })} />
         <ActionsScroll carte={carte} matiere={matiere} proches={cartes.slice(Math.max(0, index - 2), index + 6).map((c) => c.ref).filter(Boolean)} {...feuille.actions} />
       </div>
       {double.coeur}
@@ -347,7 +392,7 @@ function Calcul({ c, fini }) {
   const valider = () => { if (verifie || !val.trim()) return; setVerifie(true); fini(num !== null && Math.abs(num - c.reponse) <= c.tolerance) }
   return (
     <>
-      <p className="scroll-texte whitespace-pre-line">{c.prompt}</p>
+      <p className="scroll-texte whitespace-pre-line"><CourseText text={c.prompt} /></p>
       <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); valider() }}>
         <BoutonMoins val={val} setVal={setVal} disabled={verifie} className="scroll-moins py-2" />
         <input
@@ -365,7 +410,7 @@ function Calcul({ c, fini }) {
         {c.unite && <span className="shrink-0 whitespace-nowrap text-lg font-semibold" aria-hidden>{c.unite}</span>}
         <button type="submit" className="btn-primary w-full" disabled={verifie || !val.trim()}>Valider</button>
       </form>
-      {verifie && <Feedback ok={ok}>{ok ? '' : <>Il fallait trouver <b>{String(c.reponse).replace('.', ',')}{c.unite ? ` ${c.unite}` : ''}</b>. </>}{c.explication}</Feedback>}
+      {verifie && <Feedback ok={ok}>{ok ? '' : <>Il fallait trouver <b>{String(c.reponse).replace('.', ',')}{c.unite ? ` ${c.unite}` : ''}</b>. </>}{c.explication && <CourseText text={c.explication} />}</Feedback>}
     </>
   )
 }
@@ -376,13 +421,13 @@ function Tri({ c, fini }) {
   return (
     <>
       <p className="text-sm opacity-80">{T(c.consigne)}</p>
-      <p className="scroll-flash" style={{ minHeight: '28%' }}><span>{c.texte}</span></p>
+      <p className="scroll-flash" style={{ minHeight: '28%' }}><span><CourseText text={c.texte} /></span></p>
       <div className="scroll-tri-grille grid grid-cols-2 gap-3" role="group" aria-label={T('Catégories')}>
         {c.categories.map((cat, i) => (
-          <button key={cat.id} type="button" disabled={choisi !== null} className="scroll-tri" data-cote={i} data-etat={choisi === null ? undefined : cat.id === c.bonne ? 'bon' : cat.id === choisi ? 'faux' : undefined} onClick={() => { setChoisi(cat.id); fini(cat.id === c.bonne) }}>{cat.label}</button>
+          <button key={cat.id} type="button" disabled={choisi !== null} className="scroll-tri" data-cote={i} data-etat={choisi === null ? undefined : cat.id === c.bonne ? 'bon' : cat.id === choisi ? 'faux' : undefined} onClick={() => { setChoisi(cat.id); fini(cat.id === c.bonne) }}><CourseText text={cat.label} /></button>
         ))}
       </div>
-      {choisi !== null && <Feedback ok={ok}>{ok ? '' : <>C’était : <b>{c.categories.find((x) => x.id === c.bonne)?.label}</b>.</>}</Feedback>}
+      {choisi !== null && <Feedback ok={ok}>{ok ? '' : <>C’était : <b><CourseText text={c.categories.find((x) => x.id === c.bonne)?.label || ''} /></b>.</>}</Feedback>}
     </>
   )
 }
@@ -403,11 +448,11 @@ function Ordre({ c, fini }) {
   return (
     <>
       <p className="text-sm opacity-80">{T(c.consigne)} <b>Touche dans l’ordre.</b></p>
-      <ol className="scroll-ordre">{pose.map((x) => <li key={x.rang} data-etat="bon">{x.texte}</li>)}</ol>
+      <ol className="scroll-ordre">{pose.map((x) => <li key={x.rang} data-etat="bon"><CourseText text={x.texte} /></li>)}</ol>
       <div className="scroll-mots" role="group" aria-label={T('Étapes à placer')}>
-        {reste.map((x) => <button key={x.rang} type="button" data-secoue={secoue === x.rang ? '1' : undefined} onClick={() => choisir(x)}>{x.texte}</button>)}
+        {reste.map((x) => <button key={x.rang} type="button" data-secoue={secoue === x.rang ? '1' : undefined} onClick={() => choisir(x)}><CourseText text={x.texte} /></button>)}
       </div>
-      {fin && <Feedback ok={erreurs === 0}>{erreurs ? `${erreurs} erreur${erreurs > 1 ? 's' : ''} en route. ` : ''}{c.explication}</Feedback>}
+      {fin && <Feedback ok={erreurs === 0}>{erreurs ? `${erreurs} erreur${erreurs > 1 ? 's' : ''} en route. ` : ''}{c.explication && <CourseText text={c.explication} />}</Feedback>}
     </>
   )
 }
@@ -431,8 +476,8 @@ function Paires({ c, fini }) {
     <>
       <p className="text-sm opacity-80">Touche un terme, puis sa définition.</p>
       <div className="scroll-paires">
-        <div>{c.paires.map((p, i) => <button key={i} type="button" disabled={trouvees.includes(i)} data-etat={trouvees.includes(i) ? 'bon' : gauche === i ? 'choisi' : undefined} onClick={() => setGauche(i)}>{p.g}</button>)}</div>
-        <div>{droite.map((d) => <button key={d.i} type="button" disabled={trouvees.includes(d.i)} data-etat={trouvees.includes(d.i) ? 'bon' : undefined} data-secoue={rate === d.i ? '1' : undefined} onClick={() => choisirDroite(d)}>{d.texte}</button>)}</div>
+        <div>{c.paires.map((p, i) => <button key={i} type="button" disabled={trouvees.includes(i)} data-etat={trouvees.includes(i) ? 'bon' : gauche === i ? 'choisi' : undefined} onClick={() => setGauche(i)}><CourseText text={p.g} /></button>)}</div>
+        <div>{droite.map((d) => <button key={d.i} type="button" disabled={trouvees.includes(d.i)} data-etat={trouvees.includes(d.i) ? 'bon' : undefined} data-secoue={rate === d.i ? '1' : undefined} onClick={() => choisirDroite(d)}><CourseText text={d.texte} /></button>)}</div>
       </div>
       {fin && <Feedback ok={erreurs <= 1}>{erreurs ? `${erreurs} erreur${erreurs > 1 ? 's' : ''}.` : 'Sans faute !'}</Feedback>}
     </>
@@ -563,7 +608,8 @@ export function FluxScroll() {
   const chapitre = chapitres.find((c) => String(c.idx) === String(cidx))
   const niveau = useNiveauAcces()
   const gratuit = niveau === 'gratuit'
-  const cartesTout = useMemo(() => (chapitre ? exercicesDuChapitre(tid, chapitre.idx) : []), [chapitre, tid])
+  const lang = langueCourante()
+  const cartesTout = useMemo(() => (chapitre ? exercicesDuChapitre(tid, chapitre.idx).filter((c) => lang === 'fr' || traduisible(c)) : []), [chapitre, tid, lang])
   // Offre gratuite : un mode Scroll très limité (quelques cartes par chapitre).
   const cartes = useMemo(() => (gratuit ? cartesTout.slice(0, LIMITE_SCROLL_GRATUIT) : cartesTout), [cartesTout, gratuit])
   const [index, setIndex] = useState(0)
@@ -582,6 +628,9 @@ export function FluxScroll() {
     document.body.style.overflow = 'hidden'
     return () => { document.body.style.overflow = avant }
   }, [])
+  const matiere = matiereDe(state.track, sid)
+  useCalage(liste, index, !!chapitre)
+  useSeul()
   if (!state.track) return <Navigate to="/" replace />
   if (!theme || theme.subjectId !== sid || !chapitre) return <Introuvable />
   const total = cartes.length + 1
@@ -606,13 +655,13 @@ export function FluxScroll() {
       <h1 className="sr-only">Mode Scroll</h1>
       <ScrollDecor sid={sid} />
       <div className="scroll-haut">
-        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
+        <button type="button" onClick={fermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond"><Croix /></button>
         <div className="scroll-barre" role="progressbar" aria-valuemin={0} aria-valuemax={cartes.length} aria-valuenow={Math.min(index + 1, cartes.length)} aria-label={T('Avancement')}><span style={{ width: `${(Math.min(index + 1, cartes.length) / Math.max(1, cartes.length)) * 100}%` }} /></div>
         {jeu.serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', jeu.serie)}>🔥 ×{jeu.serie}</span>}
         <span className="text-xs tabular-nums">{Math.min(index + 1, cartes.length)} / {cartes.length}</span>
       </div>
       <div className="scroll-liste" ref={liste} onClick={double.onClick} onScroll={onScroll} tabIndex={0}>
-        {cartes.map((c, i) => <Carte key={`${tour}-${i}`} c={c} premiere={i === 0} fini={verdict(i, c)} />)}
+        {cartes.map((c, i) => <Page key={`${tour}-${i}`} i={i} index={index} c={c} matiere={matiere} texte={chapitre.titre}><Carte c={c} premiere={i === 0} fini={verdict(i, c)} /></Page>)}
         <section className="scroll-carte items-center text-center" aria-label={T('Fin')}>
           <p className="text-5xl" aria-hidden>{jeu.essais >= jouables * 0.6 && jeu.bonnes / Math.max(1, jeu.essais) >= 0.7 ? '🏆' : '🎉'}</p>
           <h2 className="font-display text-2xl font-semibold">Chapitre terminé</h2>
@@ -627,8 +676,7 @@ export function FluxScroll() {
           </div>
         </section>
       </div>
-      <PiedScroll matiere={matiereDe(state.track, sid)} texte={chapitre.titre} />
-      <ActionsScroll carte={carte} matiere={matiereDe(state.track, sid)} {...feuille.actions} />
+      <ActionsScroll carte={carte} matiere={matiere} {...feuille.actions} />
       {double.coeur}
       {feuille.rendu}
     </div>,

@@ -938,20 +938,25 @@ function vraiFauxFromDates(datePairs, id, title) {
 // ce QCM. Une notion liée au bon mot n'est jamais proposée.
 // Mots sans contenu : ni réponse à trouver, ni proposition crédible.
 const MOTS_VIDES = new Set('pas plus moins avant apres sans avec sous sur tous tout toute toutes pourrait peut commentaire reponse question exemple attention donc mais aussi ainsi aime ici'.split(' '))
+const nbMotsDe = (m) => String(m).trim().split(/\s+/).length
 function qcmMotManquant(trou, id, distractorPool = trou) {
   if (trou.length < 3) return null
   const pool = []
-  for (const m of distractorPool.map((q) => q.answer)) if (!MOTS_VIDES.has(cleReponse(m)) && !pool.some((x) => cleReponse(x) === cleReponse(m))) pool.push(m)
-  const nbMots = (m) => String(m).trim().split(/\s+/).length
+  const cles = new Set(MOTS_VIDES)
+  for (const { answer: m } of distractorPool) { const cle = cleReponse(m); if (!cles.has(cle)) { cles.add(cle); pool.push({ m, cle, mots: nbMotsDe(m), bas: String(m).toLowerCase() }) } }
   const questions = shuffle(trou).map((q) => {
     if (MOTS_VIDES.has(cleReponse(q.answer)) || String(q.text).split('____').length > 2) return null
     // « les deux », « tous », « aucun » : réponse qui dépend d'une liste, pas un mot à trouver.
     if (/^(?:les|tous|toutes)?\s*(?:deux|trois|quatre)$|^(?:tous|toutes|aucun|aucune|les deux)$|^(?:tous|toutes) les (?:deux|trois)$/.test(cleReponse(q.answer))) return null
     const dansLaPhrase = (m) => new RegExp(`(?:^|[^\\p{L}\\d])${echapperRegExp(String(m))}(?![\\p{L}\\d])`, 'iu').test(q.text)
     // Même nature : un mot seul n'a que des mots seuls pour distracteurs ; un groupe, des mots ou des groupes à peine plus longs.
-    const memeForme = (m) => nbMots(q.answer) > 1 ? nbMots(m) <= nbMots(q.answer) + 1 : nbMots(m) === 1
-    const proches = shuffle(pool.filter((m) => cleReponse(m) !== cleReponse(q.answer) && !notionsLiees(m, q.answer) && !dansLaPhrase(m) && memeForme(m)))
-    const distracteurs = proches.slice(0, 3)
+    const n = nbMotsDe(q.answer), cle = cleReponse(q.answer), phrase = String(q.text).toLowerCase()
+    // On s'arrête au troisième piège valable, du contrôle le moins cher au plus cher : cette fabrique tourne à l'ouverture de Scroll.
+    const distracteurs = []
+    for (const x of shuffle(pool)) {
+      if (x.cle === cle || (n > 1 ? x.mots > n + 1 : x.mots !== 1) || (phrase.includes(x.bas) && dansLaPhrase(x.m)) || notionsLiees(x.m, q.answer)) continue
+      if (distracteurs.push(x.m) === 3) break
+    }
     if (distracteurs.length < 3) return null
     const choices = shuffle([q.answer, ...distracteurs])
     return { q: `Quel mot complète la phrase ?\n${q.text}`, choices, answer: choices.indexOf(q.answer), explain: q.explain, drawSource: q.drawSource, alt: q.alt }

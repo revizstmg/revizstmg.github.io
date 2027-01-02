@@ -114,7 +114,7 @@ test('les compteurs sont les vrais totaux, et ne comptent pas deux fois l’él�
 test('en bas, la recherche liée ouvre un mini-cours', async ({ page }) => {
   await preparer(page, etatEleve())
   const flux = await ouvrir(page)
-  const lie = flux.locator('.scroll-lie')
+  const lie = flux.locator('[data-ici] .scroll-lie')
   await expect(lie).toContainText('Recherche ·')
   const titre = (await lie.textContent()).split('· ')[1].replace('›', '')
   await lie.click()
@@ -204,15 +204,15 @@ test('tout est aligné : une marge à gauche, une colonne à droite, et rien sou
   await preparer(page, etatEleve({ theme: 'dark' }))
   await ouvrir(page)
   await expect(page.locator('[data-scroll-matiere]')).not.toBeEmpty()
-  await expect(page.locator('.scroll-lie')).toContainText('Recherche')
+  await expect(page.locator('[data-ici] .scroll-lie')).toContainText('Recherche')
   const m = await page.evaluate(() => {
     const r = (e) => e.getBoundingClientRect(), milieu = (b) => Math.round(b.left + b.width / 2), un = (q) => document.querySelector(q)
     return {
-      gauche: [un('[data-scroll-matiere]'), un('.scroll-lie svg'), ...un('.scroll-carte').children].map((e) => Math.round(r(e).left)),
+      gauche: [un('.scroll-haut .scroll-rond:first-child svg'), un('[data-scroll-matiere]'), un('[data-ici] .scroll-lie svg'), ...un('.scroll-carte').children].map((e) => Math.round(r(e).left)),
       droite: [un('.scroll-haut .scroll-rond:last-child'), ...document.querySelectorAll('.scroll-actions > *')].map((e) => milieu(r(e))),
       haut: r(un('.scroll-haut .scroll-rond')).top,
-      bas: [Math.round(r(un('.scroll-lie')).bottom), innerHeight],
-      dessous: r(un('.scroll-actions')).bottom <= r(un('.scroll-lie')).top && r(un('.scroll-actions')).top >= r(un('.scroll-haut')).bottom,
+      bas: [Math.round(r(un('[data-ici] .scroll-lie')).bottom), innerHeight],
+      dessous: r(un('.scroll-actions')).bottom <= r(un('[data-ici] .scroll-lie')).top && r(un('.scroll-actions')).top >= r(un('.scroll-haut')).bottom,
     }
   })
   expect([...new Set(m.gauche)]).toEqual([20])
@@ -238,7 +238,7 @@ test('site en clair : les mots en gras restent blancs sur le fond sombre', async
 test('Retour ferme une seule chose à la fois, et garde la note commencée', async ({ page }) => {
   const erreurs = await preparer(page, etatEleve())
   const flux = await ouvrir(page)
-  await flux.locator('.scroll-lie:not([disabled])').click()
+  await flux.locator('[data-ici] .scroll-lie:not([disabled])').click()
   const mini = page.getByRole('dialog', { name: 'Mini-cours' })
   await mini.getByRole('button', { name: 'Ma note' }).click()
   await page.getByRole('dialog', { name: 'Ma note' }).getByRole('textbox').fill('brouillon')
@@ -279,11 +279,31 @@ test('petit écran : la correction est visible, et une carte trop longue s’eff
   let suites = 0
   for (let i = 0; i < Math.min(5, await cartes.count()); i++) {
     const c = cartes.nth(i)
-    await c.evaluate((e) => e.parentElement.scrollTo({ top: e.offsetTop, behavior: 'instant' }))
+    await c.evaluate((e) => { const l = e.closest('.scroll-liste'); l.scrollTo({ top: e.parentElement.offsetTop - l.offsetTop, behavior: 'instant' }) })
     suites += await c.evaluate((e) => new Promise((f) => setTimeout(() => f(e.dataset.suite && getComputedStyle(e).maskImage.includes('gradient') ? 1 : 0), 150)))
     await c.locator('.scroll-choix button').first().evaluate((b) => b.click())
     await expect.poll(() => c.evaluate((e) => { const f = e.querySelector('[role=status]').getBoundingClientRect(), b = e.getBoundingClientRect(); return f.height > b.height || f.bottom <= b.bottom + 1 })).toBe(true)
   }
   expect(suites).toBeGreaterThan(0)
   if (process.env.OUT) await page.screenshot({ path: `${process.env.OUT}/petit.png` })
+})
+
+test('arrêté entre deux cartes, le fil se recale seul, et la légende suit sa carte', async ({ page }) => {
+  await preparer(page, etatEleve())
+  const flux = await ouvrir(page)
+  const liste = flux.locator('.scroll-liste')
+  await expect.poll(() => flux.locator('.scroll-page').count()).toBeGreaterThan(4)
+  // Safari peut oublier d'aimanter : on coupe l'aimant du navigateur pour ne tester que le nôtre.
+  await page.addStyleTag({ content: '.scroll-liste { scroll-snap-type: none !important; }' })
+  for (const part of [1.35, 2.6, 0.55]) {
+    await liste.evaluate((l, p) => l.scrollTo({ top: p * l.clientHeight }), part)
+    await expect.poll(() => liste.evaluate((l) => Math.abs(l.scrollTop / l.clientHeight - Math.round(l.scrollTop / l.clientHeight)) < 0.004 ? Math.round(l.scrollTop / l.clientHeight) : -1)).toBe(Math.round(part))
+  }
+  // chaque carte porte sa propre légende, en bas de son écran : jamais par-dessus la carte voisine
+  expect(await liste.evaluate((l) => [...l.children].every((e) => { const c = e.querySelector('.scroll-carte').getBoundingClientRect(), p = e.querySelector('.scroll-pied').getBoundingClientRect(), b = e.getBoundingClientRect(); return Math.abs(b.height - l.clientHeight) < 1 && c.bottom <= p.top + 1 && Math.abs(p.bottom - b.bottom) < 1 }))).toBe(true)
+  // le téléphone tourne : on reste sur la même carte
+  const avant = await flux.locator('[data-ici] .scroll-carte').innerText()
+  await page.setViewportSize({ width: 800, height: 380 })
+  await expect.poll(() => liste.evaluate((l) => Math.round((l.scrollTop / l.clientHeight) * 100) / 100)).toBe(1)
+  expect(await flux.locator('[data-ici] .scroll-carte').innerText()).toBe(avant)
 })
