@@ -35,6 +35,11 @@ const EPREUVE_DE = {
   'p1-francais': 'francais-ecrit', 'p1-maths': 'maths-anticipee',
 }
 
+// Poids au bac : à travail égal, les épreuves de spécialité (les plus gros coefficients) passent avant la philosophie,
+// elle-même avant les matières en contrôle continu. En Première, les deux épreuves anticipées passent devant.
+const POIDS = { specialites: 2, 'francais-ecrit': 2, 'maths-anticipee': 1.5, philo: 1.2 }
+const poidsMatiere = (id) => POIDS[EPREUVE_DE[id]] || 1
+
 // Échéance de chaque matière : la date choisie par l'élève (compte à rebours) l'emporte sinon l'épreuve de la matière.
 export function echeances(level, state, today) {
   const dates = epreuvesAVenir(level, today).filter((e) => e.debut)
@@ -161,7 +166,7 @@ function regrouper(taches, i) {
 /**
  * Plan complet. `themes` : [{ themeId, subjectId, subjectName, themeName, color, chapitres }].
  * Chaque semaine alterne les matières, en servant d'abord celle qui a le plus de travail par semaine restante
- * avant son épreuve ; chaque thème garde l'ordre découvrir → consolider, et le rappel n'arrive qu'à la fin.
+ * avant son épreuve, pondéré par son poids au bac ; chaque thème garde l'ordre découvrir → consolider, et le rappel n'arrive qu'à la fin.
  * Renvoie { semaines, faisable, minutesTotal, minutesPlacees, manque, heuresConseillees, cible, jours }.
  */
 export function construirePlan({ state, track, today, themes }) {
@@ -205,7 +210,7 @@ export function construirePlan({ state, track, today, themes }) {
         // Matières encore à servir cette semaine, la plus pressée d'abord.
         const candidates = matieres
           .filter((m) => i <= m.dernier && (m.file.length || (m.rappels.length && i >= m.dernier - (SEMAINES_RAPPEL - 1))))
-          .map((m) => ({ m, urgence: restant(m) / (m.dernier - i + 1) }))
+          .map((m) => ({ m, urgence: (poidsMatiere(m.id) * restant(m)) / (m.dernier - i + 1) }))
           .sort((a, b) => b.urgence - a.urgence)
         let place = false
         for (const { m } of candidates) {

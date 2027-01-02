@@ -22,7 +22,8 @@ function Alerte({ titreId, onClose, children }) {
 // Indicateur de l'en-tête (comptes connectés) : la progression est enregistrée
 // sur le compte, en attente d'envoi (modifications récentes, envoi en cours),
 // ou non enregistrée (hors ligne, échec : le bandeau en dessous explique).
-// Sur petit écran, seule l'icône reste visible ; le texte est lu à voix haute.
+// Sur petit écran, seule l'icône reste visible ; le texte est lu à voix haute. Sous 360 px,
+// elle passait sur le logo : le bandeau en dessous suffit.
 const ETATS_INDICATEUR = {
   ok: { icone: '✓', texte: 'Enregistré', titre: 'Ta progression est enregistrée sur ton compte.', cls: 'text-emerald-700 dark:text-emerald-400' },
   attente: { icone: '⏳', texte: 'En attente', titre: 'Tes derniers changements partent sur ton compte dans un instant.', cls: 'text-slate-500 dark:text-slate-400' },
@@ -39,7 +40,7 @@ export function IndicateurSauvegarde() {
   if (!state.account?.id || etatIndicateur(sauvegarde.etat) === 'ok') return null
   const v = ETATS_INDICATEUR[etatIndicateur(sauvegarde.etat)]
   return (
-    <span data-sauvegarde={etatIndicateur(sauvegarde.etat)} title={tr(v.titre)} className={`flex shrink-0 items-center gap-1 text-xs font-semibold ${v.cls}`}>
+    <span data-sauvegarde={etatIndicateur(sauvegarde.etat)} title={tr(v.titre)} className={`hidden shrink-0 items-center gap-1 text-xs min-[360px]:flex font-semibold ${v.cls}`}>
       <span aria-hidden>{v.icone}</span>
       <span className="hidden min-[420px]:inline">{tr(v.texte)}</span>
       <span className="sr-only min-[420px]:hidden">{tr(v.texte)}</span>

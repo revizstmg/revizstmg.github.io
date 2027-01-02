@@ -155,7 +155,7 @@ function RevisePage() {
               </button>
               <button onClick={() => setAudio(d)} title={t('audioReview')} aria-label={t('audioReview')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-600 transition hover:text-slate-700 dark:hover:text-slate-200">🔊</button>
               <button onClick={() => share(d)} title={t('shareDeck')} aria-label={t('shareDeck')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-600 transition hover:text-slate-700 dark:hover:text-slate-200">📤</button>
-              <button onClick={() => removeDeck(d.id)} title={t('remove')} aria-label={t('remove')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-300 transition hover:text-rose-500">🗑</button>
+              <button onClick={() => { if (window.confirm(t('removeDeckConfirm').replace('{v0}', d.title))) removeDeck(d.id) }} title={t('remove')} aria-label={t('remove')} className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-slate-300 transition hover:text-rose-500">🗑</button>
             </div>
           ))
         )}

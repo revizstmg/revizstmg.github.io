@@ -35,7 +35,7 @@ export default {
   aiBySubject: "Livello per materia",
   aiNotSeen: "Da iniziare",
   aiPlanTitle: "Il tuo piano fino all’esame",
-  aiPlanSub: "Basato sui tuoi risultati e sulla ripetizione dilazionata. Spunta mentre studi.",
+  removeDeckConfirm: 'Eliminare il mazzo «{v0}»? Le sue carte andranno perse.', aiPlanSub: "Basato sui tuoi risultati e sulla ripetizione dilazionata.",
   aiPlanEmpty: "Niente da pianificare per ora: fai alcuni esercizi per creare il piano.",
   aiToday: "Oggi",
   aiTomorrow: "Domani",

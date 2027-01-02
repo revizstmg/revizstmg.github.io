@@ -160,6 +160,8 @@ export default function RevisionMaths() {
   const { tid, cidx, sous } = useParams()
   const { state, setLastChapter } = useStore()
   useEffect(() => { const th = tid && getChapter(tid); if (th) setLastChapter(th.subjectId, tid) }, [tid, setLastChapter])
+  // « Reprendre » ramène au dernier mode utilisé.
+  useEffect(() => { if (tid) choisirModeMaths('reviser') }, [tid])
   const nav = useNavigate()
   if (!state.track) return <Navigate to="/" replace />
   if (tid && (!getChapter(tid) || !CHAPITRES[tid])) return <Introuvable />

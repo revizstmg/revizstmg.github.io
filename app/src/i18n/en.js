@@ -35,7 +35,7 @@ export default {
   aiBySubject: "Level by subject",
   aiNotSeen: "Not started",
   aiPlanTitle: "Your plan until the exam",
-  aiPlanSub: "Based on your results and spaced repetition. Tick items as you study.",
+  removeDeckConfirm: 'Delete the deck “{v0}”? Its cards will be lost.', aiPlanSub: "Based on your results and spaced repetition.",
   aiPlanEmpty: "Nothing to plan yet — complete a few exercises to build your plan.",
   aiToday: "Today",
   aiTomorrow: "Tomorrow",

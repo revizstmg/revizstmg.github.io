@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import PastilleAmis from '../components/PastilleAmis.jsx'
 import { getChapter } from '../data/index.js'
 import { subjectsForTrack, getLevel, getSpecialty } from '../data/tracks.js'
-import { useStore, subjectScore } from '../store.jsx'
+import { useStore } from '../store.jsx'
 import { ProgressBar } from '../components/ui.jsx'
 import { CourseText } from '../components/Course.jsx'
 import AccueilProf from '../components/AccueilProf.jsx'
@@ -34,11 +34,6 @@ export default function Home() {
 
   const subjects = subjectsForTrack(state.track)
   const realSubjects = subjects.filter((s) => !s.comingSoon)
-  const trackProgress =
-    realSubjects.length > 0
-      ? Math.round(realSubjects.reduce((a, s) => a + subjectScore(state, s.id), 0) / realSubjects.length)
-      : 0
-
   // Le dernier thème ouvert, où que ce soit (cours, maths, missions, Scroll) ; la page précise vient du repère de lecture.
   const repere = readPosition(state.account?.id)
   const position = !state.lastChapter || repere?.themeId === state.lastChapter.chapterId ? repere : [readPosition(state.account?.id, state.lastChapter.subjectId)].find((p) => p?.themeId === state.lastChapter.chapterId) || null
@@ -46,7 +41,7 @@ export default function Home() {
   const previous = state.lastChapter ? getChapter(state.lastChapter.chapterId) : null
   const last = recent || (previous && realSubjects.some((s) => s.id === previous.subjectId) ? previous : null)
   const resumeUrl = recent ? `/subject/${position.subjectId}/theme/${position.themeId}/chapter/${position.chapterIndex}` : last ? `/subject/${last.subjectId}/theme/${last.id}` : '/revision'
-  const progress = trackProgress
+  const progress = derived.global // sans les guides de langues, qui n'ont pas de score
   const mastered = realSubjects.flatMap((s) => s.chapters).filter((ch) => derived.byChapter[ch.id] >= 90).length
 
   // Salutation personnalisée selon l'heure et le prénom de l'élève.

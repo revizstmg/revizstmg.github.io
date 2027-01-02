@@ -35,7 +35,7 @@ export default {
   aiBySubject: "Nivel por materia",
   aiNotSeen: "Por empezar",
   aiPlanTitle: "Tu plan hasta el examen",
-  aiPlanSub: "Basado en tus resultados y la repetición espaciada. Marca lo que repases.",
+  removeDeckConfirm: '¿Eliminar el mazo «{v0}»? Se perderán sus tarjetas.', aiPlanSub: "Basado en tus resultados y la repetición espaciada.",
   aiPlanEmpty: "Aún no hay nada que planificar: haz algunos ejercicios para crear tu plan.",
   aiToday: "Hoy",
   aiTomorrow: "Mañana",

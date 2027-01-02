@@ -516,6 +516,8 @@ function SearchOverlay({ onClose }) {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && results[0]) { e.preventDefault(); go(results[0]) } }}
+            enterKeyHint="search"
             placeholder={t('search') + '…'}
             className="w-full bg-transparent py-3 text-base outline-none placeholder:text-slate-400"
             aria-label={t('search')} title={t('search')}

@@ -764,7 +764,7 @@ export default {
   "aiBySubject": "Niveau nach Fach",
   "aiNotSeen": "Noch nicht begonnen",
   "aiPlanTitle": "Dein Plan bis zum Abitur",
-  "aiPlanSub": "Aus deinen Ergebnissen und zeitlich verteilten Wiederholungen erstellt. Hake Erledigtes beim Lernen ab.",
+  "removeDeckConfirm": "Stapel „{v0}“ löschen? Seine Karten gehen verloren.", "aiPlanSub": "Aus deinen Ergebnissen und zeitlich verteilten Wiederholungen erstellt.",
   "aiPlanEmpty": "Es gibt noch nichts zu planen. Mache ein paar Übungen, dann erstellen wir deinen Lernplan.",
   "aiToday": "Heute",
   "aiTomorrow": "Morgen",

@@ -272,7 +272,7 @@ export default {
   aiDiagnostic: 'Diagnostic', aiCoverage: 'Programme couvert', aiThisWeek: 'Cette semaine', aiActiveDays: 'jours actifs cette semaine', aiAccuracy: 'Taux de réussite',
   aiMastery: 'Ta maîtrise du programme', aiMastered: 'Maîtrisés', aiSolid: 'Solides', aiFragile: 'Fragiles', aiUnseen: 'Non vus',
   aiBySubject: 'Niveau par matière', aiNotSeen: 'À commencer',
-  aiPlanTitle: 'Ton plan jusqu’au bac', aiPlanSub: 'Généré à partir de tes résultats et de la répétition espacée. Coche en révisant.', aiPlanEmpty: 'Rien à planifier pour l’instant — fais quelques exercices, je construirai ton plan.',
+  aiPlanTitle: 'Ton plan jusqu’au bac', removeDeckConfirm: 'Supprimer le paquet « {v0} » ? Ses cartes seront perdues.', aiPlanSub: 'Généré à partir de tes résultats et de la répétition espacée.', aiPlanEmpty: 'Rien à planifier pour l’instant — fais quelques exercices, je construirai ton plan.',
   aiToday: 'Aujourd’hui', aiTomorrow: 'Demain', aiDayIn: 'Dans {n} j', aiSetBac: 'Règle la date de ton bac pour un plan précis', aiBacIn: 'J-{n} avant le bac',
   aiAdviceTitle: 'Les conseils de ton coach', aiTargetSubject: 'Cibler une matière', aiAllSubjects: 'Toute la filière',
   aiLvlBeginner: 'Débutant', aiLvlProgress: 'En progrès', aiLvlConfirmed: 'Confirmé', aiLvlExpert: 'Expert', aiLevelTag: 'Ton niveau',

@@ -39,16 +39,16 @@ describe('scores', () => {
     expect(chapterScore(vide(), themeId)).toBe(0)
     expect(chapterScore(vide(), 'theme-inexistant')).toBe(0)
   })
-  it('les exercices des chapitres comptent : 3 réussis par chapitre pour le maîtriser', () => {
+  it('les exercices des chapitres comptent : 2 réussis par chapitre pour le maîtriser', () => {
     // Compte calculé d'avance : le cours n'est pas chargé ici.
     expect(theme.cours).toBeUndefined()
     const nb = exercicesParChapitre(themeId)
     const n = nb.filter(Boolean).length
-    expect(nb[0]).toBe(3)
+    expect(nb[0]).toBe(2)
     const s = vide()
     s.chapters[themeId] = { games: { [`${themeId}::0::qdef0`]: 100 }, quiz: 0 }
-    expect(chapterScore(s, themeId)).toBe(Math.round(100 / 3 / n))
-    s.chapters[themeId] = { games: { [`${themeId}::0::qdef0`]: 100, [`${themeId}::0::vf`]: 100, [`${themeId}::0::trou`]: 100, [`${themeId}::0::assoc`]: 40 }, quiz: 0 }
+    expect(chapterScore(s, themeId)).toBe(Math.round(100 / 2 / n))
+    s.chapters[themeId] = { games: { [`${themeId}::0::qdef0`]: 100, [`${themeId}::0::vf`]: 100, [`${themeId}::0::assoc`]: 40 }, quiz: 0 }
     expect(chapterScore(s, themeId)).toBe(Math.round(100 / n))
   })
   it('un chapitre de 1 ou 2 exercices est maîtrisé quand ils sont tous réussis', () => {
@@ -224,10 +224,10 @@ describe('répétition espacée', () => {
   })
   it('jamais plus de 60 jours, facilité bornée', () => {
     let s = null
-    for (let i = 0; i < 30; i++) s = srsUpdate(s, 100, j0)
+    for (let i = 0; i < 30; i++) s = srsUpdate(s, 100, addDays(j0, i))
     expect(s.interval).toBeLessThanOrEqual(60)
     expect(s.ease).toBeLessThanOrEqual(2.9)
-    for (let i = 0; i < 30; i++) s = srsUpdate(s, 0, j0)
+    for (let i = 0; i < 30; i++) s = srsUpdate(s, 0, addDays(j0, 30 + i))
     expect(s.ease).toBeGreaterThanOrEqual(1.3)
   })
   it('dates', () => {
@@ -334,7 +334,7 @@ describe('score d’un thème, cours chargé', () => {
     expect(jeu).toBeTruthy()
     const s = vide()
     s.chapters['gf-t1'] = { games: { [jeu.id]: 90, 'gf-t1-inconnu': 100 }, quiz: 0 }
-    expect(chapterScore(s, 'gf-t1')).toBe(Math.round(90 / 3 / n))
+    expect(chapterScore(s, 'gf-t1')).toBe(Math.round(90 / 2 / n))
   })
   it('« Pourquoi ? » : une proposition choisie à tort est rattachée à sa notion', async () => {
     await chargerPourTheme('gf-t1')

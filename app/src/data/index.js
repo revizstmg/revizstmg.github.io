@@ -1211,7 +1211,7 @@ export function chapitreDuJeu(themeId, gameId) {
 // calculé d'avance (content/commun/nombre-chapitres.json, « npm run
 // chapitres ») : la maîtrise s'affiche sur l'accueil sans charger la matière
 // ni refabriquer les exercices.
-export const EXERCICES_POUR_MAITRISER = 3
+export const EXERCICES_POUR_MAITRISER = 2 // pas plus que l'offre gratuite n'en ouvre (LIMITE_EXOS_GRATUIT)
 const EXERCICES_PAR_CHAPITRE = commun('nombre-chapitres').themes
 export function exercicesParChapitre(themeId) {
   return EXERCICES_PAR_CHAPITRE[themeId] || []

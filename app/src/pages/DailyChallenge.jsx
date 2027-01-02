@@ -5,7 +5,7 @@ import { buildDailyChallenge } from '../data/dailyChallenge.js'
 import Qcm from '../games/Qcm.jsx'
 import { Confetti, Stars } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
-import { todayKey } from '../data/srs.js'
+import { todayKey, daysBetween } from '../data/srs.js'
 
 // Un rechargement en plein défi reprend là où l'élève s'était arrêté : mêmes questions (tirage stable du jour), réponses déjà données conservées.
 const cleReprise = (id) => `stmg_defi_en_cours_v1:${id || 'essai'}`
@@ -27,6 +27,8 @@ export default function DailyChallenge() {
   const today = phase === 'run' || phase === 'result' ? debut : todayKey()
   const dc = state.dailyChallenge || {}
   const alreadyDone = dc.last === today
+  // Un jour manqué : la série est rompue, le prochain défi repart à 1.
+  const serie = dc.last && daysBetween(dc.last, today) <= 1 ? dc.streak || 0 : 0
 
   const questions = useMemo(() => (state.track ? buildDailyChallenge(state.track, today) : []), [state.track, today])
   const compteId = state.account?.id || null
@@ -45,7 +47,7 @@ export default function DailyChallenge() {
     const pct = total ? Math.round((correct / total) * 100) : 0
     ecrireReprise(compteId, today, null)
     noterReponses({ themeId: null, type: 'qcm', ratees, reussies })
-    completeDailyChallenge(pct, today)
+    completeDailyChallenge(pct, today, { correct, total })
     setResult({ correct, total, pct })
     setPhase('result')
   }
@@ -119,8 +121,8 @@ export default function DailyChallenge() {
         <div className="text-5xl">⚡</div>
         <h2 className="mt-2 font-display text-xl font-semibold">{t('challengeIntroTitle')}</h2>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{t('challengeIntroSub').replace('{n}', questions.length)}</p>
-        {(dc.streak || 0) > 0 && (
-          <p className="mt-3 text-sm font-semibold" style={{ color: 'var(--c-accent-texte)' }}>🔥 {t('challengeStreak')} : {dc.streak}</p>
+        {serie > 0 && (
+          <p className="mt-3 text-sm font-semibold" style={{ color: 'var(--c-accent-texte)' }}>🔥 {t('challengeStreak')} : {serie}</p>
         )}
         <button onClick={() => { setDebut(todayKey()); setPhase('run') }} className="btn-gold mt-5 w-full !py-3 text-base">▶ {t('challengeStart')}</button>
       </div>

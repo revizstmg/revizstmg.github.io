@@ -2,7 +2,7 @@ import { bornesDateBac, dateBacValide } from '../components/DateBac.jsx'
 import { useMemo, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useStore } from '../store.jsx'
-import { dailyPlan, programmeThemes } from '../data/study.js'
+import { objectifsDuJour, programmeThemes } from '../data/study.js'
 import { daysUntil, defaultBacDate } from '../data/srs.js'
 import { CALENDRIER, epreuvesAVenir, premiereEpreuve } from '../data/epreuves.js'
 import { useT, usePublicText } from '../i18n.js'
@@ -31,7 +31,7 @@ function ProgrammePage() {
   const epreuves = useMemo(() => epreuvesAVenir(state.track.level), [state.track.level])
   const dLeft = daysUntil(state.bacDate)
 
-  const plan = useMemo(() => dailyPlan(state, state.track, undefined, 4), [state])
+  const plan = useMemo(() => objectifsDuJour(state, state.track), [state])
   const themes = useMemo(() => programmeThemes(state.track), [state.track])
   const themesTotal = themes.length
   const mastered = themes.filter((theme) => derived.byChapter[theme.themeId] >= 90).length

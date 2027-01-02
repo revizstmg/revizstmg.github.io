@@ -5,8 +5,9 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import Introuvable from './Introuvable.jsx'
 import { getChapter, getSubject, themeChapters, casPratiquesDuTheme, deckForTheme, comptesDuChapitre } from '../data/index.js'
 import { buildThemeExam, themeExamSize } from '../data/study.js'
+import { avancementTheme } from '../data/revisionPaths.js'
 import { PIEGES } from '../data/pieges.js'
-import { useStore, useThemeTimer, chapterScore, starsFromScore } from '../store.jsx'
+import { useStore, useThemeTimer, chapterScore, scoresDesChapitres, starsFromScore } from '../store.jsx'
 import { ProgressBar, Stars } from '../components/ui.jsx'
 import { Rich } from '../components/ui.jsx'
 import { Essentiel, Resources, CourseText } from '../components/Course.jsx'
@@ -36,6 +37,9 @@ const TABS = [
 ]
 const ongletDemande = (p) => (TABS.some((tb) => tb.id === p) ? p : 'chapitres')
 
+const lireBac = (cle) => { try { const v = JSON.parse(sessionStorage.getItem(cle)); return v?.questions?.length && v.reprise ? v : null } catch { return null } }
+const ecrireBac = (cle, v) => { try { if (v) sessionStorage.setItem(cle, JSON.stringify(v)); else sessionStorage.removeItem(cle) } catch { /* stockage indisponible */ } }
+
 export default function Theme() {
   const { sid, tid } = useParams()
   const subject = getSubject(sid)
@@ -44,7 +48,8 @@ export default function Theme() {
   const t = useT()
   const [searchParams] = useSearchParams()
   const [tab, setTab] = useState(ongletDemande(searchParams.get('tab')))
-  const [themeExam, setThemeExam] = useState(null) // questions du bac blanc de thème
+  const cleBac = `stmg_bac_theme_v1:${state.account?.id || 'essai'}:${tid}`
+  const [themeExam, setThemeExam] = useState(() => lireBac(cleBac)) // { questions, reprise } du bac blanc de thème ; survit au rechargement (cet onglet)
   const [etude, setEtude] = useState(null) // étude de documents du thème en cours
   const [openCats, setOpenCats] = useState({}) // catégories de chapitres dépliées
   useEffect(() => { setOpenCats({}) }, [tid]) // on repart d'un état neuf par thème
@@ -63,14 +68,10 @@ export default function Theme() {
   const score = chapterScore(state, tid)
   const rec = state.chapters[tid]
   const fav = state.favorites.includes(tid)
-  // Progression d'un chapitre = moyenne des meilleurs scores de SES exercices
-  // (null si le chapitre est un pur cours sans exercice).
-  const chapterProgress = (c) => {
-    const gs = c.games || []
-    if (!gs.length) return null
-    const vals = gs.map((g) => rec?.games?.[g.id] || 0)
-    return Math.round(vals.reduce((a, b) => a + b, 0) / gs.length)
-  }
+  // Progression d'un chapitre : la même que pour la maîtrise du thème et « Continuer mes révisions ».
+  const scoresChapitres = scoresDesChapitres(state, tid), avancement = avancementTheme(state, tid)
+  const chapterProgress = (c) => (scoresChapitres[c.idx] == null ? null : Math.round(scoresChapitres[c.idx]))
+  const chapitreFait = (c) => avancement[c.idx]?.etat === 'maitrise'
 
   // L'étude de documents porte sur plusieurs chapitres du thème : elle se fait
   // depuis « Pour réviser tout le thème », pas depuis un chapitre.
@@ -86,7 +87,7 @@ export default function Theme() {
   if (themeExam) {
     return (
       <div className="space-y-4">
-        <Exam questions={themeExam} durationSec={Math.max(300, themeExam.length * 60)} color={color} onExit={() => setThemeExam(null)} />
+        <Exam questions={themeExam.questions} durationSec={Math.max(300, themeExam.questions.length * 60)} color={color} reprise={themeExam.reprise} onProgress={(p) => ecrireBac(cleBac, p && { questions: themeExam.questions, reprise: p })} onExit={() => { ecrireBac(cleBac, null); setThemeExam(null) }} />
       </div>
     )
   }
@@ -174,7 +175,7 @@ export default function Theme() {
 
             const renderChapter = (c, n) => {
               const prog = chapterProgress(c)
-              const done = prog != null && prog >= 90
+              const done = chapitreFait(c)
               return (
                 <li key={c.id}>
                   <Link
@@ -206,7 +207,7 @@ export default function Theme() {
             if (programme) {
               return programme.map((g, gi) => {
                 const items = g.sections.map((i) => chapters[i]).filter(Boolean)
-                const faits = items.filter((c) => { const p = chapterProgress(c); return p != null && p >= 90 }).length
+                const faits = items.filter(chapitreFait).length
                 return (
                   <section key={g.titre} className="space-y-2.5" data-chapitre-programme={gi + 1}>
                     <h2 className="flex items-baseline gap-2 px-1 pt-2 font-display text-lg font-semibold" data-no-translate lang="fr">
@@ -264,7 +265,7 @@ export default function Theme() {
             </button>
           )}
           {themeExamSize(tid) >= 4 && (
-            <OutilReserve icone="📝" titre={t('themeExam')}><button onClick={() => setThemeExam(buildThemeExam(tid))} className="card group flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
+            <OutilReserve icone="📝" titre={t('themeExam')}><button onClick={() => setThemeExam({ questions: buildThemeExam(tid) })} className="card group flex w-full items-center gap-3 p-4 text-left transition hover:-translate-y-0.5 hover:shadow-md">
               <span className="w-6 shrink-0 text-center text-lg" aria-hidden>📝</span>
               <span className="min-w-0 flex-1 font-semibold leading-snug">{t('themeExam')}</span>
               <span className="text-lg text-slate-300 transition group-hover:translate-x-0.5" aria-hidden>›</span>
