@@ -4338,6 +4338,7 @@
   "Sans faute, bravo !": "¡Sin errores, bravo!",
   "Tu progresses.": "Vas progresando.",
   "Pas de panique, on recommence.": "Que no cunda el pánico, volvemos a empezar.",
+  "{v0} exercice réussi sur {v1} dans ce chapitre.": "{v0} ejercicio superado de {v1} en este capítulo.",
   "{v0} exercices réussis sur {v1} dans ce chapitre.": "{v0} ejercicios superados de {v1} en este capítulo.",
   "Passer au niveau {v0}": "Pasar al nivel {v0}",
   "Continuer en {v0}": "Seguir en {v0}",
@@ -4765,5 +4766,7 @@
   "Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider ; ta fiche ne leur montre ni tes notes personnelles ni les personnes que tu as bloquées. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6.": "Los intercambios están **cifrados en tránsito (HTTPS)**. Tu cuenta y tu progreso guardado están protegidos por reglas de seguridad a nivel de fila (Row Level Security): los demás alumnos no tienen acceso. Los administradores del sitio pueden consultar las cuentas (perfil, progreso, suscripción) para gestionarlas y ayudarte; tu ficha no les muestra ni tus notas personales ni las personas que has bloqueado. Las contraseñas se almacenan **con hash**. Para los espacios compartidos, consulta el apartado 6.",
   "Dernière mise à jour : janvier 2027 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »": "Última actualización: enero de 2027 · Cumple con el RGPD (reglamento UE 2016/679) y la ley “Informatique et Libertés”",
   "Quitter le bac blanc ? Tes réponses seront perdues.": "¿Salir del examen de prueba? Perderás tus respuestas.",
-  "Quitter le test ? Tes réponses au QCM seront perdues.": "¿Salir del test? Perderás tus respuestas del cuestionario."
+  "Quitter le test ? Tes réponses au QCM seront perdues.": "¿Salir del test? Perderás tus respuestas del cuestionario.",
+  "Vérifie l’unité : la réponse attendue est en {v0}.": "Comprueba la unidad: la respuesta esperada va en {v0}.",
+  "bientôt": "pronto"
 }

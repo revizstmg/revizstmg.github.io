@@ -89,9 +89,20 @@ function memesMots(question, reponse, saisie, accents) {
   return [...s.slice(0, i), ...s.slice(i + r.length)].every((m) => PETITS.has(m) || donnes.has(sansAccent(m)))
 }
 // Le nombre écrit par l'élève, avec ou sans unité (« 112 k€ », « 5 ans », « 30 milliards ») : seule une unité attendue ou
-// nommée dans la question est acceptée, jamais une autre.
+// nommée dans la question est acceptée, jamais une autre (« 900 % » pour des euros : 'unite', à corriger par l'élève, rien
+// n'est compté faux). Sans unité attendue, « 4 % » vaut 0,04 et une probabilité peut s'écrire « 1/4 ».
 export function nombreSaisi(item, saisie, lire) {
-  const m = /^(\s*[-−–+(]?\s*\d[\d\s\u00a0\u202f.,']*\)?)\s*(.*)$/s.exec(String(saisie ?? ''))
+  const s = String(saisie ?? '')
+  const demande = (r) => r.test(item.unite || '') || (!item.unite && r.test(item.question || ''))
+  if (/%/.test(s) && !demande(/%/) && item.unite) return 'unite'
+  if (/€|euro/i.test(s) && item.unite && !/€|euro/i.test(item.unite)) return 'unite'
+  if (!item.unite && typeof item.reponse === 'number') {
+    if (/%\s*$/.test(s) && !/\b(?:en|combien de|quel) %|pourcent/i.test(item.question || '')) { const n = lire(s); return Number.isFinite(n) ? n / 100 : n }
+    const f = Math.abs(item.reponse) <= 1 && /^\s*(\d[\d\s]*)\/\s*(\d[\d\s]*)$/.exec(s)
+    if (f) { const a = lire(f[1]), b = lire(f[2]); return b ? a / b : null }
+  }
+  if (/\d\s*\/\s*\d/.test(s)) return null // une division à terminer
+  const m = /^(\s*[-−–+(]?\s*\d[\d\s\u00a0\u202f.,']*\)?)\s*(.*)$/s.exec(s)
   const reste = m && m[2].trim()
   if (!reste) return lire(saisie)
   const brut = (t) => sansAccent(t).replace(/\s/g, '')

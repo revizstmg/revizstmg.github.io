@@ -4339,6 +4339,7 @@
   "Sans faute, bravo !": "No mistakes, well done!",
   "Tu progresses.": "You are making progress.",
   "Pas de panique, on recommence.": "Don’t panic, let’s start again.",
+  "{v0} exercice réussi sur {v1} dans ce chapitre.": "{v0} of {v1} exercises passed in this chapter.",
   "{v0} exercices réussis sur {v1} dans ce chapitre.": "{v0} of {v1} exercises passed in this chapter.",
   "Passer au niveau {v0}": "Move on to level {v0}",
   "Continuer en {v0}": "Continue in {v0}",
@@ -4765,5 +4766,7 @@
   "Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider ; ta fiche ne leur montre ni tes notes personnelles ni les personnes que tu as bloquées. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6.": "Data exchanges are **encrypted in transit (HTTPS)**. Your account and your saved progress are protected by row-level security rules (Row Level Security): other students cannot access them. The site administrators can view accounts (profile, progress, subscription) to manage them and help you; your record shows them neither your personal notes nor the people you have blocked. Passwords are **hashed**. For shared spaces, see section 6.",
   "Dernière mise à jour : janvier 2027 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »": "Last updated: January 2027 · Complies with the GDPR (EU regulation 2016/679) and the “Informatique et Libertés” law",
   "Quitter le bac blanc ? Tes réponses seront perdues.": "Leave the mock exam? Your answers will be lost.",
-  "Quitter le test ? Tes réponses au QCM seront perdues.": "Leave the test? Your multiple-choice answers will be lost."
+  "Quitter le test ? Tes réponses au QCM seront perdues.": "Leave the test? Your multiple-choice answers will be lost.",
+  "Vérifie l’unité : la réponse attendue est en {v0}.": "Check the unit: the expected answer is in {v0}.",
+  "bientôt": "soon"
 }

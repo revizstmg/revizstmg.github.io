@@ -4338,6 +4338,7 @@
   "Sans faute, bravo !": "Senza errori, bravo!",
   "Tu progresses.": "Stai migliorando.",
   "Pas de panique, on recommence.": "Niente panico, si ricomincia.",
+  "{v0} exercice réussi sur {v1} dans ce chapitre.": "{v0} esercizio superato su {v1} in questo capitolo.",
   "{v0} exercices réussis sur {v1} dans ce chapitre.": "{v0} esercizi superati su {v1} in questo capitolo.",
   "Passer au niveau {v0}": "Passa al livello {v0}",
   "Continuer en {v0}": "Continua in {v0}",
@@ -4765,5 +4766,7 @@
   "Dernière mise à jour : janvier 2027 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »": "Ultimo aggiornamento: gennaio 2027 · Conforme al GDPR (regolamento UE 2016/679) e alla legge “Informatique et Libertés”",
   "Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider ; ta fiche ne leur montre ni tes notes personnelles ni les personnes que tu as bloquées. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6.": "Gli scambi sono **cifrati in transito (HTTPS)**. Il tuo account e i tuoi progressi salvati sono protetti da regole di sicurezza a livello di riga (Row Level Security): gli altri studenti non vi hanno accesso. Gli amministratori del sito possono consultare gli account (profilo, progressi, abbonamento) per gestirli e aiutarti; la tua scheda non mostra loro né le tue note personali né le persone che hai bloccato. Le password sono **sottoposte a hash**. Per gli spazi condivisi, vedi la parte 6.",
   "Quitter le bac blanc ? Tes réponses seront perdues.": "Uscire dalla simulazione? Le tue risposte andranno perse.",
-  "Quitter le test ? Tes réponses au QCM seront perdues.": "Uscire dal test? Le risposte al quiz andranno perse."
+  "Quitter le test ? Tes réponses au QCM seront perdues.": "Uscire dal test? Le risposte al quiz andranno perse.",
+  "Vérifie l’unité : la réponse attendue est en {v0}.": "Controlla l’unità: la risposta attesa è in {v0}.",
+  "bientôt": "presto"
 }

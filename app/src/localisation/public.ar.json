@@ -4338,6 +4338,7 @@
   "Sans faute, bravo !": "دون أي خطأ، أحسنت!",
   "Tu progresses.": "أنت تتقدم.",
   "Pas de panique, on recommence.": "لا داعي للقلق، لنبدأ من جديد.",
+  "{v0} exercice réussi sur {v1} dans ce chapitre.": "التمارين الناجحة في هذا الفصل: {v0} من {v1}.",
   "{v0} exercices réussis sur {v1} dans ce chapitre.": "التمارين الناجحة في هذا الفصل: {v0} من {v1}.",
   "Passer au niveau {v0}": "الانتقال إلى المستوى {v0}",
   "Continuer en {v0}": "المتابعة في {v0}",
@@ -4765,5 +4766,7 @@
   "Dernière mise à jour : janvier 2027 · Conforme au RGPD (règlement UE 2016/679) et à la loi « Informatique et Libertés »": "آخر تحديث: يناير 2027 · متوافق مع اللائحة العامة لحماية البيانات (اللائحة الأوروبية 2016/679) وقانون «المعلوماتية والحريات» الفرنسي",
   "Les échanges sont **chiffrés en transit (HTTPS)**. Ton compte et ta progression sauvegardée sont protégés par des règles de sécurité au niveau des lignes (Row Level Security) : les autres élèves n’y ont pas accès. Les administrateurs du site peuvent consulter les comptes (profil, progression, abonnement) pour les gérer et t’aider ; ta fiche ne leur montre ni tes notes personnelles ni les personnes que tu as bloquées. Les mots de passe sont **hachés**. Pour les espaces partagés, voir la partie 6.": "التبادلات **مشفّرة أثناء النقل (HTTPS)**. وحسابك وتقدّمك المحفوظ محميّان بقواعد أمان على مستوى الصفوف (Row Level Security): لا يمكن للتلاميذ الآخرين الوصول إليهما. ويمكن لمديري الموقع الاطلاع على الحسابات (الملف الشخصي والتقدم والاشتراك) لإدارتها ومساعدتك؛ ولا تُظهر لهم بطاقتك ملاحظاتك الشخصية ولا الأشخاص الذين حظرتهم. وكلمات المرور **مُجزَّأة بدالة تجزئة**. أما المساحات المشتركة فانظر الفقرة 6.",
   "Quitter le bac blanc ? Tes réponses seront perdues.": "هل تريد مغادرة الامتحان التجريبي؟ ستضيع إجاباتك.",
-  "Quitter le test ? Tes réponses au QCM seront perdues.": "هل تريد مغادرة الاختبار؟ ستضيع إجاباتك عن الأسئلة."
+  "Quitter le test ? Tes réponses au QCM seront perdues.": "هل تريد مغادرة الاختبار؟ ستضيع إجاباتك عن الأسئلة.",
+  "Vérifie l’unité : la réponse attendue est en {v0}.": "تحقّق من الوحدة: الإجابة المطلوبة بوحدة {v0}.",
+  "bientôt": "قريبًا"
 }

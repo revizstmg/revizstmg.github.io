@@ -106,6 +106,7 @@ html.dark .labo { --labo-ok: #86efac; --labo-ko: #fca5a5; --labo-ok-fond: #0b3d2
 /* Barre d'action collée en bas, au-dessus de la barre de navigation du site */
 .labo-barre-action { position: sticky; z-index: 30; bottom: .5rem; padding: .6rem; background: var(--c-card); border: 1px solid var(--labo-trait); border-radius: 10px; box-shadow: 0 -6px 14px color-mix(in srgb, var(--c-ink) 10%, transparent); }
 @media (max-width: 767px) { .labo-barre-action { bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); } }
+@media (max-width: 767px) { .cookies-visibles .labo-barre-action { bottom: calc(8.25rem + env(safe-area-inset-bottom, 0px)); } } /* au-dessus de l'information sur les cookies */
 .labo-barre-action .btn-primary, .labo-barre-action .btn-ghost { min-height: 48px; padding-inline: .5rem; line-height: 1.15; }
 
 /* Raccourcis clavier : visibles seulement avec un clavier */
@@ -612,6 +613,7 @@ html.dark .labo-panneau[data-labo-theme='sujet'] { --c-ink: #111; }
 .labo-segment input:checked + span { background: var(--c-ink); color: var(--c-card); border-color: var(--c-ink); }
 .labo-segment input:focus-visible + span { outline: 3px solid var(--c-accent-fort); outline-offset: 2px; }
 .labo-segment-petit > span { min-height: 44px; }
+.labo-segment-bientot { cursor: default; } .labo-segment-bientot > span { border-style: dashed; background: transparent; color: color-mix(in srgb, var(--c-ink) 68%, transparent); }
 .labo-nombre { display: grid; gap: .35rem; }
 .labo-nombre legend { margin-bottom: .35rem; font-size: .85rem; }
 .labo-liens > a, .labo-liens > details > summary { display: flex; align-items: center; gap: .3rem; min-height: 48px; padding: 0 .25rem; font-weight: 600; color: var(--c-ink); cursor: pointer; list-style: none; }

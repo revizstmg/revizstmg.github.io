@@ -121,7 +121,7 @@ export default {
       ] },
       { id: 'tableau', titre: 'Tester l’indépendance sur un tableau', modeles: [
         { aide: 'tableau', question: 'Sur {n} clients, {a} sont abonnés (A) et {b} paient en retard (R). Calcule P(A) × P(R).', params: { n: [100, 200, 500, 1000], a: [20, 40, 50], b: [10, 20, 40] }, reponse: '{a}/{n}*{b}/{n}', decimales: 4, indice: 'P(A) = {a} ÷ {n} et P(R) = {b} ÷ {n} : multiplie-les.', explication: 'P(A) × P(R) = ({a} ÷ {n}) × ({b} ÷ {n}) = {r}.' },
-        { aide: 'tableau', question: 'Sur {n} clients, {a} sont abonnés (A), {b} paient en retard (R) et {c} sont abonnés et en retard. Calcule P(A ∩ R) − P(A) × P(R).', params: { n: [100, 200, 500, 1000], a: [20, 40, 50], b: [10, 20, 40], c: [20, 30, 40] }, valide: '{c}/{n}-{a}/{n}*{b}/{n}', reponse: '{c}/{n}-{a}/{n}*{b}/{n}', decimales: 4, indice: 'P(A ∩ R) = {c} ÷ {n}. Soustrais P(A) × P(R).', explication: 'P(A ∩ R) − P(A) × P(R) = {r} : non nul, A et R ne sont pas indépendants.' },
+        { aide: 'tableau', question: 'Sur {n} clients, {a} sont abonnés (A), {b} paient en retard (R) et {c} sont abonnés et en retard. Calcule P(A ∩ R) − P(A) × P(R).', params: { n: [100, 200, 500, 1000], a: [20, 40, 50], b: [10, 20, 40], c: [5, 10, 15, 20, 30, 40] }, valide: ['{a}-{c}+1', '{b}-{c}+1', '{c}/{n}-{a}/{n}*{b}/{n}'], reponse: '{c}/{n}-{a}/{n}*{b}/{n}', decimales: 4, indice: 'P(A ∩ R) = {c} ÷ {n}. Soustrais P(A) × P(R).', explication: 'P(A ∩ R) − P(A) × P(R) = {r} : non nul, A et R ne sont pas indépendants.' },
       ] },
     ],
     exercices: [

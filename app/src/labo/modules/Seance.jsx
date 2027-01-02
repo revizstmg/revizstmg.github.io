@@ -48,7 +48,7 @@ export default function Seance() {
         <div className="text-center">
           <p className="labo-score" role="status"><strong>{bons}</strong> / {total}</p>
           <h2 ref={refFin} tabIndex={-1} className="font-display text-xl font-medium">{bons === total ? 'Sans faute, bravo !' : bons / total >= 0.7 ? 'Bien joué !' : bons / total >= 0.4 ? 'Tu progresses.' : 'Pas de panique, on recommence.'}</h2>
-          <p className="mt-1 text-sm labo-doux">{`${av.reussis} exercices réussis sur ${av.total} dans ce chapitre.`}</p>
+          <p className="mt-1 text-sm labo-doux">{av.reussis > 1 ? `${av.reussis} exercices réussis sur ${av.total} dans ce chapitre.` : `${av.reussis} exercice réussi sur ${av.total} dans ce chapitre.`}</p>
         </div>
         {monter && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={suivant.n} onClick={() => relancer(suivant.n)}>{`Passer au niveau ${nomNiveau(suivant.n)}`}</button>}
         {descendre && <button type="button" className="btn-primary labo-gros w-full" data-seance-niveau={precedent.n} onClick={() => relancer(precedent.n)}>{`Essayer le niveau ${nomNiveau(precedent.n)}`}</button>}

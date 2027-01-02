@@ -4,7 +4,7 @@
 //   { aide: 'taux',                       // id d'une entrée de fiche.aide du thème (la notion travaillée)
 //     question: 'Le chiffre d’affaires passe de {a} € à {b} €. Quel est le taux d’évolution, en % ?',
 //     params: { a: [80000, 90000, 100000], b: '{a}*1.15' },   // liste de valeurs, {min,max,pas}, ou expression sur les paramètres précédents
-//     valide: '{b}-{a}',                 // (facultatif) expression qui doit être > 0 pour que le tirage soit gardé
+//     valide: '{b}-{a}',                 // (facultatif) expression (ou liste) qui doit être > 0 pour que le tirage soit gardé
 //     reponse: '({b}-{a})/{a}*100',      // expression (opérateurs + - * / ^ et parenthèses, pas de fonctions)
 //     decimales: 1, unite: '%',          // arrondi de la réponse (défaut 2) et unité affichée
 //     indice: 'Taux = (valeur finale − valeur de départ) ÷ valeur de départ.',
@@ -15,17 +15,18 @@ const nbf = (n, d = 6) => (Number.isFinite(n) ? n.toLocaleString('fr-FR', { maxi
 
 // Remplace {nom} par la valeur d'un paramètre : en nombre « brut » dans une expression, en français dans un texte.
 const brut = (txt, v) => String(txt).replace(/\{(\w+)\}/g, (m, k) => (k in v ? `(${Number(v[k].toFixed(9))})` : m))
-const texte = (txt, v) => String(txt ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in v ? nbf(v[k]) : k === 'nom' ? 'ta boutique' : m))
+// {nom:code} : dans un programme Python, le nombre s'écrit 1.05 ou 2000, jamais « 1,05 » ou « 2 000 » (ce serait une erreur).
+const texte = (txt, v) => String(txt ?? '').replace(/\{(\w+)(:code)?\}/g, (m, k, code) => (k in v ? (code ? String(Number(v[k].toFixed(9))) : nbf(v[k])) : k === 'nom' ? 'ta boutique' : m))
 
 // Un indice ne doit pas donner la réponse : si, une fois les valeurs du tirage écrites, l'indice contient la réponse (racines déjà isolées, équation déjà posée,
 // calcul presque fait…), on garde la méthode mais avec les lettres du modèle à la place des valeurs (x − p = 0 ou x − q = 0).
 const nombresDe = (t) => (String(t).match(/\d+(?:[\u00a0\u202f]\d{3})*(?:[.,]\d+)?/g) || []).map((x) => Number(x.replace(/[\u00a0\u202f]/g, '').replace(',', '.')))
 export function indiceSobre(modele, w, reponse) {
   const complet = texte(modele.indice, w)
-  if (!/\{\w+\}/.test(String(modele.indice ?? ''))) return complet
+  if (!/\{\w+(:code)?\}/.test(String(modele.indice ?? ''))) return complet
   const r = Math.abs(reponse)
   if (!nombresDe(complet).some((x) => Math.abs(x - r) < 1e-9)) return complet
-  return String(modele.indice).replace(/\{(\w+)\}/g, (m, k) => (k === 'r' ? 'le résultat' : k === 'nom' ? 'ta boutique' : k))
+  return String(modele.indice).replace(/\{(\w+)(?::code)?\}/g, (m, k) => (k === 'r' ? 'le résultat' : k === 'nom' ? 'ta boutique' : k))
 }
 
 function tirer(spec, v, rnd) {
@@ -51,7 +52,7 @@ export function instancier(m, perso, rnd = Math.random) {
       v[k] = x
     }
     if (!ok) continue
-    if (m.valide) { const t = evalExpr(brut(m.valide, v)); if (t === null || !(t > 0)) continue }
+    if ([].concat(m.valide || []).some((c) => { const t = evalExpr(brut(c, v)); return t === null || !(t > 0) })) continue
     const brute = evalExpr(brut(m.reponse, v))
     if (brute === null || !Number.isFinite(brute)) continue
     const r = Number(brute.toFixed(d))
