@@ -2141,5 +2141,25 @@
   "chapitres": 879,
   "questions": 25264,
   "flashcards": 2488
+ },
+ {
+  "date": "2027-01-02",
+  "comptes": 41,
+  "eleves": 37,
+  "profs": 4,
+  "actifs_7j": 6,
+  "nouveaux_7j": 4,
+  "visites": 11,
+  "actifs_1j": 1,
+  "actifs_30j": 22,
+  "vues": 37,
+  "classes": 3,
+  "defis_amis": 0,
+  "suivis_parents": 0,
+  "signalements": 0,
+  "themes": 111,
+  "chapitres": 879,
+  "questions": 25264,
+  "flashcards": 2488
  }
 ]
