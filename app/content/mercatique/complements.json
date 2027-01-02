@@ -1,0 +1,425 @@
+{
+ "mkg-t1": [
+  {
+   "h": "🎢 L’expérience de consommation : servuction, valeur perçue, satisfaction",
+   "blocks": [
+    {
+     "t": "accroche",
+     "emoji": "🍿",
+     "h": "Deux cinémas",
+     "c": "Même film, même horaire. Dans l’un, fauteuils larges et accueil souriant ; dans l’autre, file d’attente et pop-corn froid. Le film est identique, pas l’**expérience**."
+    },
+    {
+     "t": "p",
+     "c": "L’**expérience de consommation** regroupe tout ce que le client vit **avant, pendant et après** l’achat : sensations, émotions, relations. Une marque peut la **mettre en scène** : décor, musique, odeur, animation du point de vente."
+    },
+    {
+     "t": "p",
+     "c": "Un service se fabrique **avec le client** : c’est la **servuction**. Elle réunit le **client**, le **personnel en contact** et le **support physique** (locaux, matériel, application). Le client participe : il commande sur une borne, choisit sa place, débarrasse son plateau."
+    },
+    {
+     "t": "p",
+     "c": "La **valeur perçue** compare ce que le client pense **gagner** (utilité, plaisir, image) et ce qu’il pense **donner** (prix, temps, effort). La **satisfaction** compare ce qu’il a **vécu** à ce qu’il **attendait**."
+    },
+    {
+     "t": "p",
+     "c": "Certaines offres ne vendent plus le bien mais son **usage** : c’est l’**économie de la fonctionnalité** (vélo en libre-service, location de matériel). L’**économie à la demande** fournit un service au moment voulu, souvent par une application (VTC, livraison de repas)."
+    },
+    {
+     "t": "example",
+     "h": "La salle d’escalade",
+     "c": "Le client paie l’accès, mais il vit surtout des voies renouvelées, des conseils et une ambiance. Support physique : murs et prises. Personnel : moniteurs. Client : il grimpe, et sa réussite dépend aussi de lui."
+    },
+    {
+     "t": "tip",
+     "h": "À retenir",
+     "c": "Servuction = client + personnel + support physique. Satisfaction = vécu comparé aux attentes."
+    },
+    {
+     "t": "table",
+     "h": "Notions et définitions",
+     "head": [
+      "Notion",
+      "Définition"
+     ],
+     "rows": [
+      [
+       "Expérience de consommation",
+       "Ce que le client vit avant, pendant et après l’achat"
+      ],
+      [
+       "Servuction",
+       "Fabrication d’un service avec la participation du client"
+      ],
+      [
+       "Valeur perçue",
+       "Bénéfices perçus comparés aux sacrifices perçus"
+      ],
+      [
+       "Satisfaction",
+       "Écart entre l’expérience vécue et les attentes"
+      ],
+      [
+       "Économie de la fonctionnalité",
+       "Vente de l’usage d’un bien plutôt que du bien"
+      ]
+     ]
+    },
+    {
+     "t": "defi",
+     "kind": "qcm",
+     "q": "Dans un restaurant, les tables et la cuisine ouverte font partie…\nA) du personnel en contact\nB) du support physique\nC) de la valeur perçue",
+     "a": "B : ce sont des éléments matériels qui servent à produire le service.",
+     "explain": "La servuction combine le client, le personnel en contact et le support physique."
+    }
+   ]
+  }
+ ],
+ "mkg-t2": [
+  {
+   "h": "🧵 Personnaliser l’offre : de la mercatique de masse au sur-mesure",
+   "blocks": [
+    {
+     "t": "accroche",
+     "emoji": "👟",
+     "h": "Mini-histoire",
+     "c": "Une marque vend la même basket à tous. Une autre laisse choisir la couleur, les lacets et le prénom brodé. Deux stratégies, deux coûts, deux relations au client."
+    },
+    {
+     "t": "p",
+     "c": "La **mercatique de masse** (indifférenciée) propose **une seule offre** à tout le marché. La **mercatique différenciée** propose **une offre par segment**. La **mercatique concentrée** vise **un seul segment**. La **mercatique individualisée** adapte l’offre à **chaque client**."
+    },
+    {
+     "t": "p",
+     "c": "La **personnalisation de masse** combine les deux mondes : une base standard, produite en série, plus des options au choix. Le client participe parfois à la création : c’est la **coproduction** (il dessine, configure, vote pour un modèle)."
+    },
+    {
+     "t": "p",
+     "c": "L’offre est **globale** : un **élément de base** (ce que le client vient chercher) et des **éléments associés** (livraison, garantie, conseil, application). Ce sont souvent les éléments associés qui font la différence."
+    },
+    {
+     "t": "p",
+     "c": "La clientèle compte aussi. **B to C** : l’entreprise vend à des particuliers. **B to B** : elle vend à des professionnels, avec moins de clients, des volumes plus grands et des prix négociés."
+    },
+    {
+     "t": "list",
+     "c": [
+      "**Intérêts** : satisfaction, fidélité, prix plus élevé accepté.",
+      "**Limites** : coût de production, délais, données personnelles à protéger."
+     ]
+    },
+    {
+     "t": "tip",
+     "h": "À retenir",
+     "c": "Masse = une offre pour tous ; différenciée = une par segment ; concentrée = un seul segment ; individualisée = une par client."
+    },
+    {
+     "t": "table",
+     "h": "Notions et définitions",
+     "head": [
+      "Notion",
+      "Définition"
+     ],
+     "rows": [
+      [
+       "Mercatique de masse",
+       "Une seule offre pour tout le marché"
+      ],
+      [
+       "Mercatique différenciée",
+       "Une offre adaptée à chaque segment"
+      ],
+      [
+       "Mercatique concentrée",
+       "Toute l’action sur un seul segment"
+      ],
+      [
+       "Mercatique individualisée",
+       "Une offre adaptée à chaque client"
+      ],
+      [
+       "Coproduction",
+       "Participation du client à la conception ou à la réalisation de l’offre"
+      ],
+      [
+       "Offre globale",
+       "Élément de base et éléments associés"
+      ]
+     ]
+    },
+    {
+     "t": "defi",
+     "kind": "qcm",
+     "q": "Un fabricant de vélos vend un modèle ville, un modèle route et un modèle enfant à trois publics distincts. Quelle mercatique ?\nA) de masse\nB) différenciée\nC) individualisée",
+     "a": "B : une offre adaptée à chaque segment.",
+     "explain": "Il y a trois offres pour trois segments, pas une offre par client."
+    }
+   ]
+  }
+ ],
+ "mkg-t3": [
+  {
+   "h": "🛫 Le prix vu par le client : yield management, freemium et prix psychologique",
+   "blocks": [
+    {
+     "t": "accroche",
+     "emoji": "✈️",
+     "h": "Même vol, deux prix",
+     "c": "Deux passagers côte à côte : l’un a payé 49 €, l’autre 180 €. Aucune erreur : le prix a changé selon la date d’achat et le remplissage."
+    },
+    {
+     "t": "p",
+     "c": "Le **yield management** (tarification en temps réel) fait **varier le prix selon la demande** et les places restantes. Il convient aux services à **capacité fixe** qui ne se stockent pas : avion, train, hôtel, spectacle."
+    },
+    {
+     "t": "p",
+     "c": "Le **prix psychologique** est celui que le plus grand nombre de clients juge acceptable : trop haut, c’est trop cher ; trop bas, la qualité semble douteuse. À ne pas confondre avec le **prix magique**, qui finit par 9 (9,99 €)."
+    },
+    {
+     "t": "p",
+     "c": "Le **freemium** offre une version de base gratuite et fait payer les options. La **gratuité** a toujours un financement : publicité, données, version payante. L’**abonnement** assure des recettes régulières."
+    },
+    {
+     "t": "p",
+     "c": "Les comparateurs en ligne rendent les prix **transparents**. Une entreprise garde la main sur son prix si son offre est **différenciée** : c’est son **pouvoir de marché**. La **revente à perte** reste en principe interdite, hors exceptions comme les soldes."
+    },
+    {
+     "t": "example",
+     "h": "Calcul : un hôtel de 50 chambres",
+     "c": "Un soir, 20 chambres sont louées à 90 €, soit 1 800 €. Avec un tarif de dernière minute à 60 €, l’hôtel en loue 15 de plus : 900 € de recettes supplémentaires, soit **2 700 €**. Une chambre vide, elle, ne rapporte rien et ne se stocke pas."
+    },
+    {
+     "t": "tip",
+     "h": "À retenir",
+     "c": "Yield = le prix suit la demande. Freemium = base gratuite, options payantes. Prix psychologique ≠ prix magique."
+    },
+    {
+     "t": "table",
+     "h": "Notions et définitions",
+     "head": [
+      "Notion",
+      "Définition"
+     ],
+     "rows": [
+      [
+       "Yield management",
+       "Variation du prix selon la demande et la capacité restante"
+      ],
+      [
+       "Prix psychologique",
+       "Prix accepté par le plus grand nombre de clients"
+      ],
+      [
+       "Prix magique",
+       "Prix finissant par 9, perçu comme plus bas"
+      ],
+      [
+       "Freemium",
+       "Base gratuite, options payantes"
+      ],
+      [
+       "Pouvoir de marché",
+       "Capacité à fixer son prix sans perdre ses clients"
+      ]
+     ]
+    },
+    {
+     "t": "defi",
+     "kind": "calcul",
+     "q": "Un train de 300 places vend 200 billets à 50 €, puis 60 billets de dernière minute à 30 €. Calcule la recette totale.",
+     "a": "200 × 50 + 60 × 30 = 10 000 + 1 800 = 11 800 €.",
+     "explain": "Les 60 places auraient été perdues : le yield management ajoute 1 800 €."
+    }
+   ]
+  }
+ ],
+ "mkg-t4": [
+  {
+   "h": "📣 La politique de communication : média et hors-média",
+   "blocks": [
+    {
+     "t": "accroche",
+     "emoji": "🎬",
+     "h": "Dialogue",
+     "c": "— TV ou influenceur ?\n— Les deux, mais pas les mêmes outils.\n— Lequel est média ?"
+    },
+    {
+     "t": "p",
+     "c": "La **communication** fait connaître et aimer le produit. **Média** : achat d’espace publicitaire (TV, radio, presse, affichage, internet payant). **Hors-média** : promotion des ventes, relations publiques, marketing direct, contenus sur les **réseaux sociaux**, **influence**."
+    },
+    {
+     "t": "p",
+     "c": "**Commerciale**, elle vise à vendre un produit. **Institutionnelle**, elle valorise l’image de l’entreprise."
+    },
+    {
+     "t": "tip",
+     "h": "Mnémo",
+     "c": "Média : espace acheté. Hors-média : actions sans achat d’espace. Pub payante sur un réseau social = média ; contenu d’un influenceur partenaire = hors-média."
+    },
+    {
+     "t": "defi",
+     "kind": "erreur",
+     "q": "Repère l’erreur : « Une publicité payante à la TV est du hors-média, car elle vise le grand public. »",
+     "a": "Erreur : la TV est un média, car on achète un espace publicitaire.",
+     "explain": "Le critère n’est pas la taille du public mais l’achat d’espace publicitaire."
+    }
+   ]
+  },
+  {
+   "h": "🎯 Bâtir une communication : cible, objectif, POEM, bouche-à-oreille",
+   "blocks": [
+    {
+     "t": "accroche",
+     "emoji": "📱",
+     "h": "Dialogue",
+     "c": "— On fait une vidéo ?\n— Pour qui, et pour obtenir quoi ?\n— …\n— Alors on ne fait pas encore la vidéo."
+    },
+    {
+     "t": "p",
+     "c": "Toute communication commerciale répond à trois questions : l’**objet** (de quoi parle-t-on ?), la **cible** (à qui ?) et l’**objectif** : **faire connaître** (cognitif), **faire aimer** (affectif) ou **faire agir** (conatif)."
+    },
+    {
+     "t": "p",
+     "c": "Le modèle **POEM** classe les supports. **Paid** : l’espace **payé** (publicité, lien sponsorisé). **Owned** : ce que la marque **possède** (site, boutique, compte). **Earned** : ce qu’elle **gagne** (avis, partages, articles de presse)."
+    },
+    {
+     "t": "p",
+     "c": "Le **bouche-à-oreille** est l’information transmise **entre consommateurs**. En ligne, il va plus vite : avis, commentaires, vidéos. Il inspire confiance, mais la marque ne le contrôle pas. Il construit son **e-réputation**."
+    },
+    {
+     "t": "p",
+     "c": "Un partenariat **rémunéré** avec un influenceur doit être **signalé clairement** comme publicité. Publier de faux avis est une pratique commerciale trompeuse."
+    },
+    {
+     "t": "example",
+     "h": "Une pâtisserie de quartier",
+     "c": "Cible : les lycéens à moins de 1 km. Objectif : faire agir. Owned : son compte avec la photo du jour. Paid : une publicité locale. Earned : les stories des clients."
+    },
+    {
+     "t": "tip",
+     "h": "Mnémo",
+     "c": "Paid = je paie. Owned = je possède. Earned = on parle de moi."
+    },
+    {
+     "t": "table",
+     "h": "Notions et définitions",
+     "head": [
+      "Notion",
+      "Définition"
+     ],
+     "rows": [
+      [
+       "Objectif cognitif / affectif / conatif",
+       "Faire connaître / faire aimer / faire agir"
+      ],
+      [
+       "Paid media",
+       "Espace payé par la marque"
+      ],
+      [
+       "Owned media",
+       "Supports que la marque possède"
+      ],
+      [
+       "Earned media",
+       "Visibilité gagnée grâce aux autres"
+      ],
+      [
+       "Bouche-à-oreille",
+       "Information transmise entre consommateurs"
+      ],
+      [
+       "E-réputation",
+       "Image de la marque en ligne"
+      ]
+     ]
+    },
+    {
+     "t": "defi",
+     "kind": "qcm",
+     "q": "Un client publie une vidéo élogieuse, sans être payé. C’est du…\nA) paid media\nB) owned media\nC) earned media",
+     "a": "C : la marque gagne cette visibilité, elle ne l’achète pas.",
+     "explain": "Paid = espace payé ; owned = supports de la marque ; earned = visibilité gagnée."
+    }
+   ]
+  },
+  {
+   "h": "🤝 Enrichir la relation client : fidélisation, CRM et indicateurs",
+   "blocks": [
+    {
+     "t": "accroche",
+     "emoji": "☕",
+     "h": "Scène de vie",
+     "c": "« Comme d’habitude ? » Le café du coin connaît ses clients. Une chaîne de 300 boutiques aussi, grâce à sa base de données."
+    },
+    {
+     "t": "p",
+     "c": "**Conquérir** un client coûte souvent plus cher que le **garder**. La **fidélisation** rassemble les actions qui encouragent à revenir : carte de points, avantages, service après-vente, offres ciblées."
+    },
+    {
+     "t": "p",
+     "c": "La **gestion de la relation client** (**GRC**, ou **CRM**) centralise les informations : achats, demandes, préférences. Elle permet un message adapté et un suivi sur tous les canaux. Ces données personnelles sont protégées par le **RGPD**."
+    },
+    {
+     "t": "p",
+     "c": "Le numérique ajoute le **service client en ligne**, l’agent conversationnel (**chatbot**) et la **communauté** de clients, qui s’entraident et donnent des idées à la marque."
+    },
+    {
+     "t": "p",
+     "c": "On mesure l’efficacité avec des **indicateurs** : taux de fidélité, taux de transformation, taux de clic, note moyenne des avis."
+    },
+    {
+     "t": "formula",
+     "c": "taux de transformation = nombre d’acheteurs ÷ nombre de visiteurs × 100"
+    },
+    {
+     "t": "example",
+     "h": "Calcul",
+     "c": "Un site reçoit 8 000 visiteurs et enregistre 240 acheteurs : 240 ÷ 8 000 × 100 = **3 %**. Après un message personnalisé, il passe à 320 acheteurs pour autant de visiteurs : **4 %**."
+    },
+    {
+     "t": "tip",
+     "h": "À retenir",
+     "c": "Fidéliser = faire revenir. CRM = mieux connaître pour mieux servir, dans le respect du RGPD."
+    },
+    {
+     "t": "table",
+     "h": "Notions et définitions",
+     "head": [
+      "Notion",
+      "Définition"
+     ],
+     "rows": [
+      [
+       "Fidélisation",
+       "Actions qui encouragent le client à racheter"
+      ],
+      [
+       "GRC / CRM",
+       "Gestion centralisée des informations et échanges avec les clients"
+      ],
+      [
+       "Chatbot",
+       "Agent conversationnel automatisé"
+      ],
+      [
+       "Communauté",
+       "Clients réunis autour d’une marque, qui échangent entre eux"
+      ],
+      [
+       "Taux de transformation",
+       "Part des visiteurs qui achètent, en %"
+      ]
+     ]
+    },
+    {
+     "t": "defi",
+     "kind": "calcul",
+     "q": "Une boutique accueille 500 visiteurs et 60 achètent. Calcule le taux de transformation.",
+     "a": "60 ÷ 500 × 100 = 12 %.",
+     "explain": "On divise les acheteurs par les visiteurs, puis on multiplie par 100."
+    }
+   ]
+  }
+ ]
+}

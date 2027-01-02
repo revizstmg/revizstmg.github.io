@@ -174,9 +174,9 @@
               "q": "Pour Platon, l’art est…",
               "choices": [
                 "une imitation trompeuse du réel",
-                "la plus haute vérité",
-                "une technique utile",
-                "un savoir démontré"
+                "le plus haut degré de vérité",
+                "une technique utile à la cité",
+                "un savoir démontré par la raison"
               ],
               "answer": 0,
               "explain": "L’art est une copie de copie, une illusion."
@@ -1312,9 +1312,9 @@
           "icon": "⚡",
           "questions": [
             {
-              "statement": "La technique est bonne ou mauvaise en elle-même.",
+              "statement": "Selon la thèse de la neutralité, la technique est bonne ou mauvaise en elle-même.",
               "answer": false,
-              "explain": "Faux : tout dépend de l’usage (moyen / fin)."
+              "explain": "Faux : selon cette thèse, tout dépend de l’usage (moyen / fin). Heidegger la conteste : la technique change notre façon de voir le monde."
             },
             {
               "statement": "Le progrès technique entraîne automatiquement le progrès moral.",

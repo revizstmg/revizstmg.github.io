@@ -854,10 +854,10 @@
                 "revenus primaires − prélèvements obligatoires + revenus de transfert",
                 "revenus primaires + prélèvements obligatoires versés à l’État",
                 "salaires − TVA payée sur les achats de l’année",
-                "consommation + épargne − impôts de l’année"
+                "consommation − épargne"
               ],
               "answer": 0,
-              "explain": "Revenu disponible = revenus primaires − prélèvements obligatoires (impôts, cotisations) + revenus de transfert (prestations)."
+              "explain": "Revenu disponible = revenus primaires − prélèvements obligatoires (impôts, cotisations) + revenus de transfert (prestations). Il se partage ensuite entre consommation et épargne : leur somme est égale au revenu disponible."
             },
             {
               "q": "Revenu disponible 2 500 €, consommation 2 100 €. Taux d’épargne ?",

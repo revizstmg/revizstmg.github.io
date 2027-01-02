@@ -231,9 +231,9 @@
               "q": "Un bon axe de commentaire est…",
               "choices": [
                 "une idée d’interprétation",
-                "un simple thème",
-                "une citation",
-                "un procédé isolé"
+                "un résumé du passage",
+                "une citation du texte",
+                "un procédé de style"
               ],
               "answer": 0,
               "explain": "Un axe est une grande idée qui répond à la problématique."

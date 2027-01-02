@@ -746,9 +746,9 @@
             {
               "q": "Après un modal, le verbe est :",
               "choices": [
-                "à la base verbale (sans to, sans -s)",
+                "à la base verbale",
                 "à l'infinitif avec to",
-                "en -ing",
+                "à la forme en -ing",
                 "au participe passé"
               ],
               "answer": 0,
@@ -1916,9 +1916,9 @@
               "q": "« turnover » =",
               "choices": [
                 "le chiffre d'affaires",
-                "le bénéfice",
-                "l'emprunt",
-                "la marque"
+                "le bénéfice net",
+                "l'emprunt bancaire",
+                "le taux de change"
               ],
               "answer": 0,
               "explain": "turnover = chiffre d’affaires."
@@ -1938,9 +1938,9 @@
               "q": "« break-even point » =",
               "choices": [
                 "le seuil de rentabilité",
-                "le bilan",
-                "la trésorerie",
-                "la croissance"
+                "le bilan de l'année",
+                "le taux de croissance",
+                "la trésorerie"
               ],
               "answer": 0,
               "explain": "break-even point = seuil de rentabilité."
@@ -2413,9 +2413,9 @@
             {
               "q": "Why does the writer love the weekend?",
               "choices": [
-                "To work",
+                "To work and earn some money",
                 "To relax and see loved ones",
-                "To travel"
+                "To travel and visit places"
               ],
               "answer": 1,
               "explain": "“I can relax and see the people I love.”"
@@ -2489,9 +2489,9 @@
             {
               "q": "Where did Emma work?",
               "choices": [
-                "In a shop",
+                "In a shop near the station",
                 "In a café by the sea",
-                "In an office"
+                "In an office in town"
               ],
               "answer": 1,
               "explain": "“a small café by the sea”."
@@ -2509,9 +2509,9 @@
             {
               "q": "Why did her English improve?",
               "choices": [
-                "She took a class",
+                "She took an evening class",
                 "Customers came from abroad",
-                "She read books"
+                "The owner was English"
               ],
               "answer": 1,
               "explain": "“many customers came from abroad”."
@@ -2648,9 +2648,9 @@
             {
               "q": "What did the candidate study?",
               "choices": [
-                "Law",
+                "International law",
                 "Business management",
-                "Engineering"
+                "Computer engineering"
               ],
               "answer": 1,
               "explain": "“I recently graduated in business management”."
@@ -2668,9 +2668,9 @@
             {
               "q": "Why does the candidate want the job?",
               "choices": [
-                "High salary",
-                "To reach younger customers with digital skills",
-                "Short hours"
+                "To earn a higher salary than today",
+                "To help reach younger customers",
+                "To work closer to home"
               ],
               "answer": 1,
               "explain": "“my digital skills could help you reach younger customers”."
@@ -2678,9 +2678,9 @@
             {
               "q": "What weakness does the candidate mention?",
               "choices": [
-                "Being late",
+                "Often arriving late to meetings",
                 "Focusing too much on details",
-                "Poor English"
+                "Not speaking English well"
               ],
               "answer": 1,
               "explain": "“I focus too much on details”."
@@ -4955,9 +4955,9 @@
             {
               "q": "¿Qué hace su madre?",
               "choices": [
-                "Es médica",
+                "Es médica en un hospital",
                 "Trabaja en un banco",
-                "Es profesora"
+                "Es profesora de español"
               ],
               "answer": 1,
               "explain": "“mi madre trabaja en un banco”."
@@ -5018,9 +5018,9 @@
             {
               "q": "¿Qué postre pide?",
               "choices": [
-                "Fruta",
-                "Helado de chocolate",
-                "Tarta"
+                "Una fruta de temporada",
+                "Un helado de chocolate",
+                "Una tarta de manzana"
               ],
               "answer": 1,
               "explain": "“un helado de chocolate”."
@@ -5071,9 +5071,9 @@
             {
               "q": "¿Qué decidió al volver?",
               "choices": [
-                "Dejar el español",
+                "Dejar de estudiar español",
                 "Seguir estudiando español",
-                "Vivir en España"
+                "Irse a vivir a España"
               ],
               "answer": 1,
               "explain": "“decidió seguir estudiando español”."
@@ -5147,9 +5147,9 @@
             {
               "q": "¿Por qué prefieren comprar por internet muchos clientes?",
               "choices": [
-                "Es más caro",
-                "Pueden comparar precios y recibir en casa",
-                "Es más lento"
+                "Los productos son siempre mejores",
+                "Comparan precios y reciben en casa",
+                "Las entregas contaminan menos"
               ],
               "answer": 1,
               "explain": "“pueden comparar precios y recibir los productos en casa”."
@@ -5167,9 +5167,9 @@
             {
               "q": "¿A quién hace competencia el comercio electrónico?",
               "choices": [
-                "A los bancos",
+                "A los bancos de la ciudad",
                 "A las pequeñas tiendas del centro",
-                "A los transportes"
+                "A las empresas de transporte"
               ],
               "answer": 1,
               "explain": "“la competencia para las pequeñas tiendas”."
@@ -5177,9 +5177,9 @@
             {
               "q": "¿Qué hacen los comercios locales para sobrevivir?",
               "choices": [
-                "Cerrar",
-                "Crear su web y ofrecer recogida en tienda",
-                "Bajar los sueldos"
+                "Cerrar los fines de semana",
+                "Crear su web y ofrecer recogida",
+                "Bajar los sueldos del personal"
               ],
               "answer": 1,
               "explain": "“han creado su propia página web y ofrecen la recogida en tienda”."
@@ -5230,9 +5230,9 @@
             {
               "q": "¿Cuál es su defecto?",
               "choices": [
-                "Llega tarde",
+                "Llega tarde al trabajo",
                 "Es demasiado perfeccionista",
-                "Habla poco"
+                "Habla poco con el equipo"
               ],
               "answer": 1,
               "explain": "“soy demasiado perfeccionista”."
@@ -6396,17 +6396,17 @@
                 "stazione"
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Tirocinio » (ou « stage ») = stage. « Biglietto » est un billet, « stazione » une gare."
             },
             {
               "q": "Quelle formule termine un courriel professionnel ?",
               "choices": [
                 "Cordiali saluti",
                 "Mi chiamo",
-                "Il treno"
+                "Vorrei sapere"
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Cordiali saluti » (cordialement) clôt le message. « Mi chiamo » sert à se présenter, « vorrei sapere » à demander."
             }
           ],
           "sectionOnly": true
@@ -6425,17 +6425,17 @@
                 "costo"
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Fatturato » = chiffre d’affaires. « Utile » est le bénéfice, « costo » un coût."
             },
             {
               "q": "Que peut-on conclure de ce cas ?",
               "choices": [
                 "Le chiffre d’affaires et les coûts augmentent.",
-                "Le bénéfice augmente nécessairement.",
-                "L’entreprise ne vend rien."
+                "Le bénéfice augmente forcément avec les ventes.",
+                "Les coûts baissent pendant que les ventes montent."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Il fatturato cresce, ma aumentano anche i costi » : les deux montent. On ne peut donc rien conclure sur le bénéfice."
             }
           ],
           "sectionOnly": true
@@ -6450,11 +6450,11 @@
               "q": "Que signifie i dati personali ?",
               "choices": [
                 "Les données personnelles.",
-                "Les déchets.",
-                "Les sources."
+                "Les sites personnels.",
+                "Les sources fiables."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« I dati » = les données ; « personali » = personnelles."
             },
             {
               "q": "Quelle expression signifie réduire les déchets ?",
@@ -6464,7 +6464,7 @@
                 "condividere una notizia"
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Ridurre » = réduire, « i rifiuti » = les déchets. « Verificare una fonte » = vérifier une source ; « condividere » = partager."
             }
           ],
           "sectionOnly": true
@@ -6611,20 +6611,20 @@
               "choices": [
                 "À l’université.",
                 "À la gare.",
-                "Dans le train."
+                "Dans le bus."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« أدرس في الجامعة » : j’étudie à l’université. La gare (المحطة) est l’endroit où elle va, le bus (الحافلة) son moyen de transport."
             },
             {
               "q": "Que signifie التذكرة ?",
               "choices": [
                 "Le billet.",
-                "La famille.",
-                "Le travail."
+                "La gare.",
+                "Le voyage."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "التذكرة = le billet. La gare se dit المحطة et le voyage السفر."
             }
           ],
           "sectionOnly": true
@@ -6643,17 +6643,17 @@
                 "السعر"
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "الربح = le bénéfice. التكلفة est le coût et السعر le prix."
             },
             {
               "q": "Que dit le cas sur les coûts ?",
               "choices": [
                 "Ils ont augmenté aussi.",
-                "Ils ont disparu.",
-                "Ils sont toujours inconnus dans le texte."
+                "Ils ont baissé un peu.",
+                "Ils sont restés stables."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« لكن التكاليف ارتفعت أيضا » : mais les coûts ont augmenté (ارتفعت) aussi (أيضا)."
             }
           ],
           "sectionOnly": true
@@ -6668,21 +6668,21 @@
               "q": "Que signifie البيانات الشخصية ?",
               "choices": [
                 "Les données personnelles.",
-                "Les déchets.",
-                "L’eau."
+                "Les réseaux sociaux.",
+                "Les sources officielles."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "البيانات = les données ; الشخصية = personnelles. L’adjectif suit le nom et s’accorde avec lui."
             },
             {
               "q": "Quel objectif exprime تقليل استهلاك الماء ?",
               "choices": [
                 "Réduire la consommation d’eau.",
-                "Augmenter le nombre de publications.",
-                "Vendre des déchets."
+                "Améliorer la qualité de l’eau.",
+                "Augmenter la production d’eau."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "تقليل = réduire, استهلاك = consommation, الماء = l’eau."
             }
           ],
           "sectionOnly": true
@@ -6781,31 +6781,31 @@
               "q": "Où Giulia a-t-elle effectué son stage ?",
               "choices": [
                 "Dans une librairie.",
-                "Dans une banque.",
-                "Dans une gare."
+                "Dans une bibliothèque.",
+                "Dans une agence web."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« In una piccola libreria » : « libreria » est un faux ami, c’est une librairie. Une bibliothèque se dit « biblioteca »."
             },
             {
               "q": "Quelle limite pose-t-elle à la publication des photos ?",
               "choices": [
-                "Obtenir le consentement des clients.",
-                "Publier toutes les photos.",
-                "Abandonner toute présence numérique."
+                "Avoir l’accord des clients photographiés.",
+                "Faire relire chaque photo par la gérante.",
+                "Ne publier les photos qu’en fin d’été."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Non fotografie dei clienti senza il loro consenso » : pas de photos des clients sans leur consentement."
             },
             {
               "q": "Que décrivent aiutavo et preparavo ?",
               "choices": [
                 "Des tâches habituelles pendant le stage.",
-                "Un projet futur.",
-                "Une interdiction."
+                "Une action unique et terminée.",
+                "Un projet pour l’été prochain."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "Ces verbes sont à l’imparfait, temps de l’habitude dans le passé : « la mattina aiutavo… e preparavo… ». L’action unique est au passato prossimo : « ho fatto »."
             }
           ],
           "sectionOnly": true
@@ -6819,32 +6819,32 @@
             {
               "q": "Quel est l’objectif annoncé du laboratoire ?",
               "choices": [
-                "Réparer pour réduire les déchets et transmettre des compétences.",
-                "Vendre seulement des objets neufs.",
-                "Supprimer les réunions."
+                "Réparer pour réduire les déchets et transmettre des savoir-faire.",
+                "Collecter des objets usagés pour les revendre au profit du quartier.",
+                "Former des salariés au recyclage des appareils électriques."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Riparare gli oggetti permette di ridurre i rifiuti e di trasmettere competenze. »"
             },
             {
               "q": "Quelle inquiétude certains habitants expriment-ils ?",
               "choices": [
                 "Le bruit.",
-                "Le prix du train.",
-                "Le manque de livres."
+                "Le coût.",
+                "Les horaires."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Altri temono il rumore » : d’autres craignent le bruit. « Rumore » est un faux ami : ce n’est pas une rumeur."
             },
             {
               "q": "Le projet est-il déjà approuvé ?",
               "choices": [
                 "Non, pas encore.",
-                "Oui, définitivement.",
-                "Le texte ne mentionne aucun projet."
+                "Oui, à l’unanimité.",
+                "Oui, pour les après-midi."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Il progetto non è ancora stato approvato » : « non… ancora » = pas encore. L’ouverture l’après-midi n’est qu’une proposition."
             }
           ],
           "sectionOnly": true
@@ -6943,31 +6943,31 @@
               "q": "Pourquoi مكتبة désigne-t-il ici une librairie ?",
               "choices": [
                 "Le texte précise qu’elle vend des livres.",
-                "Le mot signifie toujours université.",
-                "La ville impose ce sens."
+                "Le mot a toujours ce sens en arabe.",
+                "Le texte dit qu’elle prête des livres."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "مكتبة peut désigner une bibliothèque ou une librairie. « تبيع الكتب » (qui vend des livres) lève le doute."
             },
             {
               "q": "Que refuse Maryam ?",
               "choices": [
                 "Publier des photos sans l’accord des clients.",
-                "Donner des informations sur les livres.",
-                "Travailler dans la culture."
+                "Publier des informations sur les livres.",
+                "Créer une page internet pour la librairie."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« رفضت نشر صور الزبائن دون موافقتهم » : j’ai refusé de publier les photos des clients sans leur accord. Les informations sur les livres, elle les a proposées."
             },
             {
               "q": "À quelle période se déroule l’expérience racontée ?",
               "choices": [
                 "L’été dernier.",
-                "L’année prochaine.",
-                "Le texte parle uniquement du présent."
+                "L’été prochain.",
+                "L’hiver dernier."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« في الصيف الماضي » : الصيف = l’été, الماضي = passé, dernier."
             }
           ],
           "sectionOnly": true
@@ -6982,31 +6982,31 @@
               "q": "Quel est le projet de l’association ?",
               "choices": [
                 "Un atelier de réparation des appareils.",
-                "Une nouvelle gare.",
-                "Une librairie en ligne."
+                "Un magasin d’appareils neufs.",
+                "Une collecte de vieux livres."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« إنشاء ورشة لإصلاح الأجهزة » : créer un atelier (ورشة) de réparation (إصلاح) des appareils (الأجهزة)."
             },
             {
               "q": "Quelle inquiétude est mentionnée ?",
               "choices": [
                 "Le bruit.",
-                "La fermeture de l’école.",
-                "Le prix du train."
+                "Les déchets.",
+                "Le prix."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« آخرين يخافون من الضجيج » : d’autres craignent le bruit. Réduire les déchets (النفايات) est un avantage du projet, pas une crainte."
             },
             {
               "q": "La municipalité a-t-elle déjà donné son accord ?",
               "choices": [
                 "Non, pas encore.",
-                "Oui, le texte le dit.",
-                "Aucune municipalité n’est mentionnée."
+                "Oui, sans condition.",
+                "Oui, l’après-midi seulement."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« لم توافق البلدية على المشروع بعد » : لم … بعد = pas encore. L’ouverture l’après-midi est ce que propose l’association."
             }
           ],
           "sectionOnly": true
@@ -7835,9 +7835,9 @@
             {
               "q": "Le choix de l’arabe standard suffit-il à prouver la fiabilité ?",
               "choices": [
-                "Non, il faut aussi examiner les sources et les preuves.",
-                "Oui, quel que soit le message.",
-                "Oui, s’il s’agit d’une publicité."
+                "Non, il faut aussi examiner les sources.",
+                "Oui, car il est réservé aux médias officiels.",
+                "Oui, si le message est bien écrit."
               ],
               "answer": 0,
               "explain": "L’arabe standard est fréquent dans l’information écrite et dans de nombreuses situations formelles ; les usages dialectaux varient selon les lieux, les supports et les destinataires. Un choix de langue peut produire proximité ou distance, mais ne permet pas à lui seul de juger la fiabilité d’un message."
@@ -7865,8 +7865,8 @@
               "q": "Comment une photographie authentique peut-elle tromper ?",
               "choices": [
                 "Si elle est attribuée au mauvais événement.",
-                "Elle ne peut jamais tromper.",
-                "Sa date ne compte jamais."
+                "Si elle est prise avec un téléphone.",
+                "Si son auteur n’est pas journaliste."
               ],
               "answer": 0,
               "explain": "Les espaces numériques peuvent donner de la visibilité à une initiative citoyenne tout en exposant les personnes à la surveillance, au harcèlement ou à la désinformation. Étudie un cas situé plutôt que de parler de pratiques identiques dans tous les pays arabes. La liberté d’expression ne dispense pas de vérifier les faits et de respecter les personnes."

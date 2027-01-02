@@ -298,10 +298,10 @@
             {
               "q": "Depuis 1962, comment le président de la République est-il élu ?",
               "choices": [
-                "Par les députés",
-                "Par les maires",
+                "Par les députés et sénateurs",
+                "Par 80 000 grands électeurs",
                 "Au suffrage universel direct",
-                "Par tirage au sort"
+                "Au suffrage universel indirect"
               ],
               "answer": 2,
               "explain": "En 1962, un référendum instaure l’élection du président au suffrage universel direct."
@@ -653,9 +653,9 @@
               "q": "Kourou est un exemple de rayonnement français grâce à…",
               "choices": [
                 "son centre spatial",
-                "sa production de vin",
-                "son port pétrolier",
-                "sa station de ski"
+                "son port de conteneurs",
+                "ses gisements de pétrole",
+                "son pôle universitaire"
               ],
               "answer": 0,
               "explain": "Le centre spatial de Kourou (Guyane) illustre le rayonnement de la France."

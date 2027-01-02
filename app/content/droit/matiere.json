@@ -205,9 +205,9 @@
               "explain": "Vrai : c’est un principe, encadré par la loi et l’ordre public."
             },
             {
-              "statement": "Dans la plupart des cas, un contrat se forme par le seul accord des volontés, sans écrit obligatoire.",
-              "answer": true,
-              "explain": "Vrai : c’est le principe du consensualisme (certains contrats exigent toutefois un écrit)."
+              "statement": "Dans la plupart des cas, un contrat n’est valable que s’il est écrit.",
+              "answer": false,
+              "explain": "Faux : l’accord des volontés suffit en principe (consensualisme). Certains contrats exigent toutefois un écrit."
             },
             {
               "statement": "Le dol peut entraîner la nullité du contrat.",
@@ -220,9 +220,9 @@
               "explain": "Faux : la force obligatoire impose de respecter ses engagements."
             },
             {
-              "statement": "Le contenu du contrat doit être licite et certain.",
-              "answer": true,
-              "explain": "Vrai : c’est l’une des conditions de validité (art. 1128)."
+              "statement": "Un contrat dont le contenu est illicite reste valable si les deux parties sont d’accord.",
+              "answer": false,
+              "explain": "Faux : le contenu doit être licite et certain (art. 1128 du Code civil)."
             }
           ]
         }
@@ -449,9 +449,9 @@
               "explain": "Vrai : ce sont leurs finalités respectives."
             },
             {
-              "statement": "Un même fait peut engager à la fois la responsabilité civile et la responsabilité pénale.",
-              "answer": true,
-              "explain": "Vrai : ex. une agression (peine + dommages et intérêts)."
+              "statement": "Un même fait ne peut jamais engager à la fois la responsabilité civile et la responsabilité pénale.",
+              "answer": false,
+              "explain": "Faux : une agression peut entraîner une peine et des dommages et intérêts."
             },
             {
               "statement": "Sans lien de causalité entre le fait générateur et le dommage, la responsabilité civile n’est pas engagée.",
@@ -464,9 +464,9 @@
               "explain": "Faux : la délictuelle joue justement hors de tout contrat."
             },
             {
-              "statement": "Pour être réparable, le préjudice doit notamment être certain.",
-              "answer": true,
-              "explain": "Vrai : certain, direct et personnel."
+              "statement": "Un préjudice simplement possible suffit pour être indemnisé.",
+              "answer": false,
+              "explain": "Faux : le préjudice doit être certain, direct et personnel."
             }
           ]
         }
@@ -649,14 +649,14 @@
               "explain": "Vrai : c’est le critère déterminant."
             },
             {
-              "statement": "Un CDD doit obligatoirement être établi par écrit.",
-              "answer": true,
-              "explain": "Vrai : à défaut, il peut être requalifié en CDI."
+              "statement": "Un CDD peut être conclu oralement, comme un CDI à temps plein.",
+              "answer": false,
+              "explain": "Faux : le CDD doit être écrit ; à défaut, il peut être requalifié en CDI."
             },
             {
-              "statement": "Le CDI est la forme normale du contrat de travail.",
-              "answer": true,
-              "explain": "Vrai : CDD et intérim sont l’exception encadrée."
+              "statement": "Le CDD est la forme normale du contrat de travail.",
+              "answer": false,
+              "explain": "Faux : c’est le CDI ; le CDD et l’intérim sont des exceptions encadrées."
             },
             {
               "statement": "L’employeur peut licencier un salarié sans aucun motif.",

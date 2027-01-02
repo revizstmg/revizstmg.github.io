@@ -8,9 +8,9 @@
   "chapters": [
     {
       "id": "mkg-t1",
-      "name": "Thème 1 — Mercatique et consommateurs",
-      "short": "Le consommateur",
-      "keywords": "mercatique besoin motivation frein perception attitude apprentissage facteurs individuels sociologiques processus d’achat implication risque perçu expérience satisfaction fidélisation",
+      "name": "Thème 1 — Définir l’offre : clients et expérience",
+      "short": "Besoins, achat et expérience client",
+      "keywords": "mercatique besoin motivation frein perception attitude apprentissage facteurs individuels sociologiques processus d’achat implication risque perçu expérience satisfaction fidélisation servuction expérience de consommation valeur perçue satisfaction économie de la fonctionnalité à la demande",
       "intro": "On ne vend bien que ce que l’on comprend. Avant toute action commerciale, la mercatique cherche à savoir ce qui pousse — ou retient — le consommateur, et comment il prend sa décision d’achat.",
       "cours": [
         {
@@ -229,7 +229,8 @@
         "Besoins hiérarchisés (Maslow) ; motivations (hédoniste, oblative, auto-expression) vs freins (peur, inhibition).",
         "Facteurs individuels (perception, attitude, apprentissage) et sociologiques (culture, CSP, groupes).",
         "Processus : besoin → information → évaluation → décision → post-achat ; l’implication dépend du risque perçu.",
-        "Satisfaction → fidélisation → recommandation : fidéliser coûte moins cher que conquérir."
+        "Satisfaction → fidélisation → recommandation : fidéliser coûte moins cher que conquérir.",
+        "Servuction = client + personnel en contact + support physique ; satisfaction = vécu comparé aux attentes."
       ],
       "games": [
         {
@@ -285,10 +286,10 @@
             {
               "q": "Après l’achat, le consommateur passe par une étape…",
               "choices": [
-                "d’évaluation post-achat",
-                "de segmentation",
-                "de production",
-                "d’amortissement"
+                "d’évaluation de son achat",
+                "de recherche d’information",
+                "de reconnaissance du besoin",
+                "de comparaison des offres"
               ],
               "answer": 0,
               "explain": "L’évaluation post-achat conditionne satisfaction et fidélisation."
@@ -314,6 +315,28 @@
               ],
               "answer": 0,
               "explain": "L’attitude est une prédisposition (positive/négative) envers le produit."
+            },
+            {
+              "q": "La servuction réunit le client, le personnel en contact et…",
+              "choices": [
+                "le support physique",
+                "le prix psychologique",
+                "la part de marché",
+                "le circuit long"
+              ],
+              "answer": 0,
+              "explain": "Le support physique : locaux, matériel, application."
+            },
+            {
+              "q": "Louer un vélo à l’heure plutôt que l’acheter, c’est…",
+              "choices": [
+                "l’économie de la fonctionnalité",
+                "la mercatique de masse",
+                "le yield management",
+                "la distribution exclusive"
+              ],
+              "answer": 0,
+              "explain": "On vend l’usage du bien, pas le bien."
             }
           ]
         },
@@ -473,9 +496,9 @@
     },
     {
       "id": "mkg-t2",
-      "name": "Thème 2 — Mercatique et marchés",
-      "short": "Marché & ciblage",
-      "keywords": "marché demande offre prospect non-consommateur part de marché taux de pénétration veille PESTEL études quantitatives qualitatives segmentation ciblage positionnement mapping SCP",
+      "name": "Thème 1 — Définir l’offre : marché et personnalisation",
+      "short": "Segmenter, cibler, personnaliser",
+      "keywords": "marché demande offre prospect non-consommateur part de marché taux de pénétration veille PESTEL études quantitatives qualitatives segmentation ciblage positionnement mapping SCP mercatique de masse différenciée concentrée individualisée personnalisation coproduction offre globale B2B B2C",
       "intro": "Pour agir juste, l’entreprise doit d’abord mesurer son terrain de jeu : la taille du marché, sa position, ses concurrents. Elle découpe ensuite le marché pour choisir qui viser et comment se distinguer (démarche SCP).",
       "cours": [
         {
@@ -667,7 +690,8 @@
         "Part de marché = ventes entreprise ÷ ventes du marché × 100 ; demande en volume vs valeur.",
         "Environnement : micro (proche) et macro (PESTEL) ; la veille surveille en continu.",
         "Études quantitatives (chiffrer) vs qualitatives (comprendre) ; sources primaires vs secondaires.",
-        "Démarche SCP dans l’ordre : segmenter → cibler → positionner."
+        "Démarche SCP dans l’ordre : segmenter → cibler → positionner.",
+        "Mercatique de masse, différenciée, concentrée ou individualisée ; coproduction : le client participe à l’offre."
       ],
       "games": [
         {
@@ -743,15 +767,37 @@
               "explain": "Secondaires = déjà existantes ; primaires = recueillies pour l’étude."
             },
             {
-              "q": "PESTEL sert à analyser…",
+              "q": "En mercatique, la grille PESTEL aide à étudier…",
               "choices": [
-                "le macro-environnement",
-                "les seuls concurrents",
-                "la trésorerie",
-                "le bilan"
+                "l’environnement d’un marché",
+                "le comportement d’un client",
+                "les ventes d’un produit",
+                "le positionnement d’une marque"
               ],
               "answer": 0,
               "explain": "PESTEL décrit le macro-environnement (Pol., Éco., Socio., Techno., Écolo., Légal)."
+            },
+            {
+              "q": "Le client dessine lui-même le motif de son sac. C’est…",
+              "choices": [
+                "une coproduction",
+                "une étude qualitative",
+                "une veille",
+                "une distribution sélective"
+              ],
+              "answer": 0,
+              "explain": "Le client participe à la conception de l’offre."
+            },
+            {
+              "q": "Proposer une offre adaptée à chaque segment, c’est une mercatique…",
+              "choices": [
+                "différenciée",
+                "de masse",
+                "individualisée",
+                "concentrée"
+              ],
+              "answer": 0,
+              "explain": "Une offre par segment = différenciée ; un seul segment = concentrée."
             }
           ]
         },
@@ -908,9 +954,9 @@
     },
     {
       "id": "mkg-t3",
-      "name": "Thème 3 — La mercatique opérationnelle (le mix)",
-      "short": "Le plan de marchéage (4P)",
-      "keywords": "plan de marchéage mix produit gamme marque MDD packaging cycle de vie prix écrémage pénétration alignement prix psychologique élasticité distribution circuit direct court long omnicanal merchandising communication média hors-média",
+      "name": "Thème 1 — Définir l’offre : produit et prix",
+      "short": "Le mix (4P), le produit et le prix",
+      "keywords": "plan de marchéage mix produit gamme marque MDD packaging cycle de vie prix écrémage pénétration alignement prix psychologique élasticité distribution circuit direct court long omnicanal merchandising communication média hors-média yield management freemium gratuité prix magique abonnement pouvoir de marché",
       "intro": "Une fois la cible choisie, il faut agir. Le plan de marchéage (mix) met en musique quatre leviers cohérents — Produit, Prix, Distribution, Communication — pour transformer la stratégie en offre concrète.",
       "cours": [
         {
@@ -1133,7 +1179,8 @@
         "Produit : gamme (largeur/profondeur), marque (dont MDD), packaging (protéger/informer/séduire).",
         "Cycle de vie : lancement → croissance → maturité → déclin.",
         "Prix fixé par coûts / demande (prix psychologique, élasticité) / concurrence ; écrémage (haut) vs pénétration (bas).",
-        "Circuits direct/court/long ; omnicanal & merchandising ; communication média vs hors-média (cognitif→affectif→conatif)."
+        "Circuits direct/court/long ; omnicanal & merchandising ; communication média vs hors-média (cognitif→affectif→conatif).",
+        "Yield management : le prix suit la demande ; freemium : base gratuite, options payantes."
       ],
       "games": [
         {
@@ -1218,6 +1265,17 @@
               ],
               "answer": 0,
               "explain": "Cognitif (connaître) → affectif (aimer) → conatif (agir)."
+            },
+            {
+              "q": "Le prix d’une chambre d’hôtel varie selon les réservations. C’est…",
+              "choices": [
+                "le yield management",
+                "le freemium",
+                "l’alignement",
+                "le prix magique"
+              ],
+              "answer": 0,
+              "explain": "Le prix suit la demande et les places restantes."
             }
           ]
         },
@@ -1269,49 +1327,6 @@
           "explain": "Un produit naît, croît, atteint sa maturité, puis décline."
         },
         {
-          "id": "mkg-t3-tri",
-          "type": "tri",
-          "title": "Tri — Communication média ou hors-média ?",
-          "icon": "🗂️",
-          "instruction": "Classe chaque moyen de communication.",
-          "categories": [
-            {
-              "id": "media",
-              "label": "Média"
-            },
-            {
-              "id": "hors",
-              "label": "Hors-média"
-            }
-          ],
-          "items": [
-            {
-              "text": "Spot publicitaire à la télévision",
-              "cat": "media"
-            },
-            {
-              "text": "Affichage 4×3 dans la rue",
-              "cat": "media"
-            },
-            {
-              "text": "Promotion « 2 achetés = 1 offert »",
-              "cat": "hors"
-            },
-            {
-              "text": "Jeu-concours sur les réseaux sociaux",
-              "cat": "hors"
-            },
-            {
-              "text": "Encart dans un magazine",
-              "cat": "media"
-            },
-            {
-              "text": "Envoi d’un e-mailing ciblé",
-              "cat": "hors"
-            }
-          ]
-        },
-        {
           "id": "mkg-t3-assoc",
           "type": "association",
           "title": "Association — Stratégie de prix ↔ idée",
@@ -1338,10 +1353,508 @@
       ]
     },
     {
+      "id": "mkg-t5",
+      "name": "Thème 2 — La distribution de l’offre",
+      "short": "Circuits, parcours client, e-commerce",
+      "keywords": "distribution circuit canal direct court long intermédiaire désintermédiation réintermédiation franchise succursale coopérative intensive sélective exclusive parcours client ROPO showrooming multicanal cross-canal omnicanal e-commerce m-commerce drive place de marché marketplace pure player",
+      "intro": "Comment l’offre arrive-t-elle jusqu’au client ? Ce thème compare les circuits, suit le parcours d’achat et montre ce que le numérique change pour les magasins.",
+      "cours": [
+        {
+          "h": "🚚 La politique de distribution : circuits direct, court, long",
+          "blocks": [
+            {
+              "t": "p",
+              "c": "La **distribution** amène le produit au client via des **circuits** : **direct** (sans intermédiaire), **court** (un intermédiaire, en général un détaillant) ou **long** (plusieurs, typiquement un grossiste puis un détaillant)."
+            },
+            {
+              "t": "p",
+              "c": "Plus il y a d’intermédiaires, plus il y a de marges successives, donc plus le prix final tend à monter. En contrepartie, le produit peut être diffusé plus largement."
+            },
+            {
+              "t": "example",
+              "h": "Altitude",
+              "c": "Site propre = circuit direct. Épicerie fine = circuit court. Grossiste puis détaillant = circuit long."
+            },
+            {
+              "t": "p",
+              "c": "L’entreprise choisit aussi l’**intensité** de sa distribution. La **distribution intensive** consiste à être présent **partout** : boissons, snacks, achetés sans réfléchir."
+            },
+            {
+              "t": "p",
+              "c": "La **distribution sélective** limite la vente à des **points de vente choisis**, capables de conseiller (cosmétiques, électroménager). La **distribution exclusive** confie le produit à **très peu de distributeurs**, souvent un par zone : luxe, automobile haut de gamme."
+            },
+            {
+              "t": "tip",
+              "h": "Mnémo",
+              "c": "Intensive = Immense (partout). Sélective = Sur mesure (points choisis). Exclusive = Exceptionnelle (très peu). Le choix reste **cohérent** avec le positionnement : le luxe ne se vend pas partout."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Circuit direct / court / long",
+                  "Aucun / un / plusieurs intermédiaires entre producteur et consommateur"
+                ],
+                [
+                  "Distribution intensive",
+                  "Un maximum de points de vente (boissons, snacks)"
+                ],
+                [
+                  "Distribution sélective",
+                  "Points de vente choisis (cosmétiques, électroménager)"
+                ],
+                [
+                  "Distribution exclusive",
+                  "Très peu de distributeurs (luxe, automobile haut de gamme)"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "🏬 Peut-on se passer d’intermédiaires ? Désintermédiation et franchise",
+          "blocks": [
+            {
+              "t": "p",
+              "c": "Un **intermédiaire** achète, stocke, transporte, conseille et rapproche le produit du client. Il rend un service, et prend une **marge** en échange."
+            },
+            {
+              "t": "p",
+              "c": "Internet permet la **désintermédiation** : le producteur vend en direct, sur son propre site. Mais de nouveaux intermédiaires apparaissent, comme les **places de marché** (marketplaces) et les comparateurs : c’est la **réintermédiation**."
+            },
+            {
+              "t": "p",
+              "c": "Pour couvrir un territoire, une enseigne organise un **réseau**. En **succursalisme**, elle possède ses magasins et en salarie les équipes. En **franchise**, le **franchiseur** apporte sa marque, son savoir-faire et son assistance ; le **franchisé**, commerçant **indépendant**, verse un droit d’entrée et des **redevances**. En **commerce associé** (coopérative), des indépendants se regroupent pour acheter et communiquer ensemble."
+            },
+            {
+              "t": "example",
+              "h": "Ouvrir une boulangerie",
+              "c": "En franchise, Sami profite d’une marque connue et d’une formation. En échange, il paie des redevances et applique les règles du réseau : recettes, décor, prix conseillés."
+            },
+            {
+              "t": "tip",
+              "h": "À retenir",
+              "c": "Supprimer l’intermédiaire ne supprime pas ses fonctions : il faut alors stocker, livrer et conseiller soi-même."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Désintermédiation",
+                  "Suppression d’intermédiaires entre producteur et client"
+                ],
+                [
+                  "Réintermédiation",
+                  "Arrivée de nouveaux intermédiaires, souvent numériques"
+                ],
+                [
+                  "Franchise",
+                  "Contrat qui permet à un indépendant d’exploiter une marque et un savoir-faire contre rémunération"
+                ],
+                [
+                  "Succursalisme",
+                  "Magasins détenus par l’enseigne"
+                ],
+                [
+                  "Commerce associé",
+                  "Indépendants regroupés sous une enseigne commune"
+                ],
+                [
+                  "Place de marché",
+                  "Site qui met en relation vendeurs et acheteurs"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "🧭 Le parcours client : ROPO, showrooming et omnicanal",
+          "blocks": [
+            {
+              "t": "p",
+              "c": "Le **parcours client** est l’ensemble des **étapes et points de contact** entre le client et la marque, de l’idée d’achat jusqu’à l’après-vente."
+            },
+            {
+              "t": "p",
+              "c": "Deux comportements à connaître. **ROPO** (*research online, purchase offline*) : je cherche **en ligne**, j’achète **en magasin**. **Showrooming** : je regarde **en magasin**, j’achète **en ligne**, parfois chez un concurrent."
+            },
+            {
+              "t": "p",
+              "c": "L’entreprise s’adapte. **Multicanal** : plusieurs canaux, **séparés**. **Cross-canal** : des canaux **reliés** (commande en ligne, retrait en magasin). **Omnicanal** : des canaux **fondus** en une seule expérience, avec le même panier et le même compte partout."
+            },
+            {
+              "t": "p",
+              "c": "Les attentes changent aussi le choix du circuit : envie de local (**circuits courts**, avec un intermédiaire au plus), achats groupés ou entre particuliers (**distribution collaborative**), besoin de rapidité (drive, livraison)."
+            },
+            {
+              "t": "example",
+              "h": "Une librairie",
+              "c": "Multicanal : un site et un magasin sans lien. Cross-canal : réserver en ligne, retirer en boutique. Omnicanal : le libraire voit ta liste d’envies et le stock de tout le réseau."
+            },
+            {
+              "t": "tip",
+              "h": "Mnémo",
+              "c": "ROPO = je regarde en ligne, j’achète en magasin. Showrooming = l’inverse."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "Parcours client",
+                  "Étapes et points de contact, de l’idée d’achat à l’après-vente"
+                ],
+                [
+                  "ROPO",
+                  "Recherche en ligne, achat en magasin"
+                ],
+                [
+                  "Showrooming",
+                  "Repérage en magasin, achat en ligne"
+                ],
+                [
+                  "Multicanal",
+                  "Plusieurs canaux séparés"
+                ],
+                [
+                  "Cross-canal",
+                  "Canaux reliés entre eux"
+                ],
+                [
+                  "Omnicanal",
+                  "Canaux fondus en une seule expérience"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "💻 Le numérique et la distribution : e-commerce et magasin connecté",
+          "blocks": [
+            {
+              "t": "p",
+              "c": "Le **e-commerce** est la vente en ligne ; le **m-commerce**, la vente sur mobile. Les acteurs sont variés : **pure players** (uniquement en ligne), enseignes avec magasins (*click and mortar*) et **places de marché**."
+            },
+            {
+              "t": "p",
+              "c": "Le **point de vente se digitalise** : bornes, étiquettes électroniques, paiement mobile, vendeurs équipés de tablettes, réalité augmentée pour essayer une paire de lunettes."
+            },
+            {
+              "t": "p",
+              "c": "De nouveaux formats apparaissent : **drive**, **retrait en magasin**, **consigne automatique**, **boutique éphémère** (pop-up store)."
+            },
+            {
+              "t": "list",
+              "c": [
+                "**Intérêts** : zone de clientèle élargie, ouverture jour et nuit, données pour mieux conseiller.",
+                "**Limites** : coût de la livraison et des retours, impact écologique, concurrence forte, données à protéger."
+              ]
+            },
+            {
+              "t": "tip",
+              "h": "À retenir",
+              "c": "Le numérique ne remplace pas le magasin : il change son rôle (conseil, essai, retrait, expérience)."
+            },
+            {
+              "t": "table",
+              "h": "Notions et définitions",
+              "head": [
+                "Notion",
+                "Définition"
+              ],
+              "rows": [
+                [
+                  "E-commerce",
+                  "Vente de biens ou de services en ligne"
+                ],
+                [
+                  "M-commerce",
+                  "Vente en ligne sur mobile"
+                ],
+                [
+                  "Pure player",
+                  "Entreprise qui vend uniquement en ligne"
+                ],
+                [
+                  "Drive",
+                  "Commande en ligne, retrait en voiture ou à pied"
+                ],
+                [
+                  "Boutique éphémère",
+                  "Point de vente ouvert pour une courte durée"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "h": "🍯 Étude de cas guidée — distribuer le miel de la ferme des Tilleuls",
+          "blocks": [
+            {
+              "t": "p",
+              "c": "**Énoncé.** La ferme des Tilleuls (fictive) produit 2 000 pots de miel par an. Elle hésite entre la vente à la ferme (9 € le pot), une épicerie fine qui lui achète le pot 6 €, et une place de marché qui prend 15 % de commission sur un prix de 9 €."
+            },
+            {
+              "t": "list",
+              "c": [
+                "**Vente à la ferme** (circuit direct) : 9 € par pot.",
+                "**Épicerie fine** (circuit court) : 6 € par pot, le prix payé par le détaillant.",
+                "**Place de marché** : 9 − 9 × 0,15 = 7,65 € par pot."
+              ]
+            },
+            {
+              "t": "p",
+              "c": "**Analyse.** La vente directe rapporte le plus par pot, mais demande du temps et touche peu de monde. L’épicerie apporte du conseil et une image soignée. La place de marché élargit la clientèle, mais il faut emballer, expédier, et payer la commission."
+            },
+            {
+              "t": "p",
+              "c": "**Recommandation.** Combiner : vente à la ferme et épiceries choisies, avec une réservation en ligne et un retrait à la ferme (cross-canal). Cela reste **cohérent** avec un produit artisanal, de qualité et local."
+            },
+            {
+              "t": "tip",
+              "h": "Méthode",
+              "c": "Compare les circuits sur trois critères : recette par unité, clientèle touchée, cohérence avec le positionnement."
+            }
+          ]
+        }
+      ],
+      "essentiel": [
+        "Circuit direct (aucun intermédiaire), court (un), long (plusieurs).",
+        "Distribution intensive, sélective ou exclusive, en cohérence avec le positionnement.",
+        "Franchise : un indépendant exploite une marque et un savoir-faire contre rémunération.",
+        "ROPO : recherche en ligne, achat en magasin ; showrooming : l’inverse.",
+        "Multicanal (séparés), cross-canal (reliés), omnicanal (une seule expérience)."
+      ],
+      "games": [
+        {
+          "id": "mkg-t5-qcm",
+          "type": "qcm",
+          "title": "QCM — La distribution",
+          "icon": "❓",
+          "questions": [
+            {
+              "q": "Un producteur vend à un grossiste, qui vend à un détaillant. Le circuit est…",
+              "choices": [
+                "long",
+                "court",
+                "direct",
+                "exclusif"
+              ],
+              "answer": 0,
+              "explain": "Deux intermédiaires : circuit long."
+            },
+            {
+              "q": "Confier un parfum à des parfumeries agréées, c’est une distribution…",
+              "choices": [
+                "sélective",
+                "intensive",
+                "exclusive",
+                "directe"
+              ],
+              "answer": 0,
+              "explain": "Les points de vente sont choisis pour leur conseil et leur image."
+            },
+            {
+              "q": "Le franchisé est…",
+              "choices": [
+                "un commerçant indépendant",
+                "un salarié de l’enseigne",
+                "un fournisseur de la marque",
+                "un actionnaire du réseau"
+              ],
+              "answer": 0,
+              "explain": "Il exploite la marque et le savoir-faire grâce au contrat de franchise."
+            },
+            {
+              "q": "Essayer des chaussures en magasin, puis les acheter en ligne, c’est…",
+              "choices": [
+                "du showrooming",
+                "du ROPO",
+                "du drive",
+                "du freemium"
+              ],
+              "answer": 0,
+              "explain": "ROPO est l’inverse : recherche en ligne, achat en magasin."
+            },
+            {
+              "q": "Le même panier se retrouve sur l’application, le site et en caisse. Cette organisation est…",
+              "choices": [
+                "omnicanale",
+                "multicanale",
+                "monocanale",
+                "succursaliste"
+              ],
+              "answer": 0,
+              "explain": "Les canaux sont fondus en une seule expérience."
+            },
+            {
+              "q": "Une place de marché prélève 12 % sur une vente de 50 €. Le vendeur reçoit…",
+              "choices": [
+                "44 €",
+                "38 €",
+                "48,80 €",
+                "56 €"
+              ],
+              "answer": 0,
+              "explain": "50 × 0,12 = 6 € de commission ; 50 − 6 = 44 €."
+            },
+            {
+              "q": "Une entreprise qui vend uniquement en ligne est…",
+              "choices": [
+                "un pure player",
+                "un franchiseur",
+                "une succursale",
+                "un grossiste"
+              ],
+              "answer": 0,
+              "explain": "Pure player = présent seulement sur internet."
+            }
+          ]
+        },
+        {
+          "id": "mkg-t5-vf",
+          "type": "vraifaux",
+          "title": "Vrai / Faux rapide",
+          "icon": "⚡",
+          "questions": [
+            {
+              "statement": "La désintermédiation supprime aussi le besoin de stocker et de livrer.",
+              "answer": false,
+              "explain": "Faux : le producteur doit alors assurer lui-même ces fonctions."
+            },
+            {
+              "statement": "Un circuit court compte un intermédiaire au plus.",
+              "answer": true,
+              "explain": "Vrai : par exemple un producteur, une épicerie, puis le client."
+            },
+            {
+              "statement": "Le succursalisme réunit des commerçants indépendants.",
+              "answer": false,
+              "explain": "Faux : les succursales appartiennent à l’enseigne. Les indépendants se regroupent en commerce associé."
+            },
+            {
+              "statement": "Commander en ligne et retirer en magasin relie deux canaux.",
+              "answer": true,
+              "explain": "Vrai : c’est du cross-canal."
+            },
+            {
+              "statement": "Une distribution intensive convient à un produit de luxe.",
+              "answer": false,
+              "explain": "Faux : le luxe choisit une distribution exclusive ou très sélective."
+            }
+          ]
+        },
+        {
+          "id": "mkg-t5-ordre",
+          "type": "ordre",
+          "title": "Remise en ordre — Le parcours d’Inès",
+          "icon": "🔢",
+          "instruction": "Remets ces étapes d’un parcours client dans l’ordre.",
+          "steps": [
+            "Repérer un manteau en ligne",
+            "L’essayer en boutique",
+            "Le commander",
+            "Le recevoir",
+            "Donner son avis"
+          ],
+          "explain": "Le parcours va de l’idée d’achat à l’après-vente."
+        },
+        {
+          "id": "mkg-t5-tri",
+          "type": "tri",
+          "title": "Tri — Quelle intensité de distribution ?",
+          "icon": "🗂️",
+          "instruction": "Classe chaque produit.",
+          "categories": [
+            {
+              "id": "int",
+              "label": "Intensive"
+            },
+            {
+              "id": "sel",
+              "label": "Sélective"
+            },
+            {
+              "id": "exc",
+              "label": "Exclusive"
+            }
+          ],
+          "items": [
+            {
+              "text": "Bouteille d’eau",
+              "cat": "int"
+            },
+            {
+              "text": "Chewing-gum",
+              "cat": "int"
+            },
+            {
+              "text": "Parfum de marque",
+              "cat": "sel"
+            },
+            {
+              "text": "Cosmétique vendu avec conseil",
+              "cat": "sel"
+            },
+            {
+              "text": "Voiture de sport de luxe",
+              "cat": "exc"
+            },
+            {
+              "text": "Montre vendue chez un seul bijoutier par ville",
+              "cat": "exc"
+            }
+          ]
+        },
+        {
+          "id": "mkg-t5-assoc",
+          "type": "association",
+          "title": "Association — Vocabulaire de la distribution",
+          "icon": "🔗",
+          "pairs": [
+            {
+              "left": "ROPO",
+              "right": "Recherche en ligne, achat en magasin"
+            },
+            {
+              "left": "Showrooming",
+              "right": "Repérage en magasin, achat en ligne"
+            },
+            {
+              "left": "Franchise",
+              "right": "Un indépendant exploite une marque"
+            },
+            {
+              "left": "Succursale",
+              "right": "Magasin détenu par l’enseigne"
+            },
+            {
+              "left": "Place de marché",
+              "right": "Site reliant vendeurs et acheteurs"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "mkg-t4",
-      "name": "Thème 4 — Mercatique et société",
-      "short": "Numérique & mercatique responsable",
-      "keywords": "dérives surconsommation obsolescence programmée greenwashing publicité mensongère données personnelles RGPD réseaux sociaux e-réputation consommateur acteur avis mercatique responsable durable éthique éco-conception consommation responsable",
+      "name": "Thème 3 — La communication de l’offre",
+      "short": "Communiquer et fidéliser",
+      "keywords": "dérives surconsommation obsolescence programmée greenwashing publicité mensongère données personnelles RGPD réseaux sociaux e-réputation consommateur acteur avis mercatique responsable durable éthique éco-conception consommation responsable communication média hors-média objectif cognitif affectif conatif POEM paid owned earned bouche-à-oreille e-réputation fidélisation CRM GRC chatbot taux de transformation",
       "intro": "La mercatique a un pouvoir d’influence énorme. Le numérique le décuple — pour le meilleur (relation client, personnalisation) comme pour le pire (dérives, données). La mercatique responsable cherche l’équilibre entre performance, société et environnement.",
       "cours": [
         {
@@ -1486,7 +1999,9 @@
         "Le numérique rend le consommateur acteur : avis, réseaux sociaux, e-réputation, personnalisation.",
         "Les données personnelles sont encadrées par le RGPD (consentement, transparence).",
         "Mercatique responsable = concilier client, rentabilité, société et environnement.",
-        "Outils : transparence, RGPD, éco-conception, consommation responsable — un atout d’image, pas un frein."
+        "Outils : transparence, RGPD, éco-conception, consommation responsable — un atout d’image, pas un frein.",
+        "Communication : objet, cible, objectif (cognitif, affectif, conatif) ; POEM = paid, owned, earned.",
+        "Fidéliser grâce à la GRC (CRM), dans le respect du RGPD ; taux de transformation = acheteurs ÷ visiteurs × 100."
       ],
       "games": [
         {
@@ -1542,10 +2057,10 @@
             {
               "q": "Avec le numérique, le consommateur devient…",
               "choices": [
-                "acteur (avis, partages)",
-                "passif",
-                "invisible",
-                "un fournisseur"
+                "acteur de la marque",
+                "captif de la marque",
+                "fournisseur de la marque",
+                "salarié de la marque"
               ],
               "answer": 0,
               "explain": "Il commente, note, partage : il influence la réputation de la marque."
@@ -1560,6 +2075,28 @@
               ],
               "answer": 0,
               "explain": "L’e-réputation se surveille et se protège."
+            },
+            {
+              "q": "Le compte officiel d’une marque sur un réseau social est un média…",
+              "choices": [
+                "owned",
+                "paid",
+                "earned",
+                "hors ligne"
+              ],
+              "answer": 0,
+              "explain": "La marque possède ce support : owned media."
+            },
+            {
+              "q": "Un site reçoit 2 000 visiteurs et 50 achètent. Taux de transformation ?",
+              "choices": [
+                "2,5 %",
+                "25 %",
+                "4 %",
+                "0,25 %"
+              ],
+              "answer": 0,
+              "explain": "50 ÷ 2 000 × 100 = 2,5 %."
             }
           ]
         },
@@ -1660,6 +2197,49 @@
             {
               "left": "RGPD",
               "right": "Règlement européen qui protège les données personnelles"
+            }
+          ]
+        },
+        {
+          "id": "mkg-t4-tri-media",
+          "type": "tri",
+          "title": "Tri — Communication média ou hors-média ?",
+          "icon": "🗂️",
+          "instruction": "Classe chaque moyen de communication.",
+          "categories": [
+            {
+              "id": "media",
+              "label": "Média"
+            },
+            {
+              "id": "hors",
+              "label": "Hors-média"
+            }
+          ],
+          "items": [
+            {
+              "text": "Spot publicitaire à la télévision",
+              "cat": "media"
+            },
+            {
+              "text": "Affichage 4×3 dans la rue",
+              "cat": "media"
+            },
+            {
+              "text": "Promotion « 2 achetés = 1 offert »",
+              "cat": "hors"
+            },
+            {
+              "text": "Jeu-concours sur les réseaux sociaux",
+              "cat": "hors"
+            },
+            {
+              "text": "Encart dans un magazine",
+              "cat": "media"
+            },
+            {
+              "text": "Envoi d’un e-mailing ciblé",
+              "cat": "hors"
             }
           ]
         }

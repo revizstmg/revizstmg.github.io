@@ -400,9 +400,9 @@
               "q": "PESTEL sert à analyser…",
               "choices": [
                 "l’environnement externe",
-                "le bilan",
-                "les salariés",
-                "les stocks"
+                "les ressources internes",
+                "la chaîne de valeur",
+                "le portefeuille d’activités"
               ],
               "answer": 0,
               "explain": "PESTEL = Politique, Économique, Socioculturel, Technologique, Environnemental, Légal (diagnostic externe)."

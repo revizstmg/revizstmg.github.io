@@ -164,5 +164,15 @@
         "kind": "link"
       }
     ]
+  },
+  "mkg-t5": {
+    "sections": [],
+    "resources": [
+      {
+        "label": "economie.gouv.fr — franchise, e-commerce et vente en ligne",
+        "url": "https://www.economie.gouv.fr/",
+        "kind": "link"
+      }
+    ]
   }
 }
