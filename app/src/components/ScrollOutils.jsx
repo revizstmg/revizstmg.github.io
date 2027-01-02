@@ -55,17 +55,18 @@ export function ActionsScroll({ carte, matiere, proches = [], onPartager, onNote
 }
 
 // En bas, comme la légende d'une vidéo : la matière, le chapitre, et une recherche liée à la carte.
-export function PiedScroll({ matiere, texte, lie, serie, onOuvrir }) {
+export function PiedScroll({ matiere, texte, lie, serie, ici, onOuvrir }) {
   return (
     <div className="scroll-pied">
       <div className="scroll-legende">
-        <p className="flex items-center gap-2"><b className="truncate" data-scroll-matiere>{matiere ? T(matiere.short || matiere.name) : ''}</b>{serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', serie)}>🔥 ×{serie}</span>}</p>
+        <p className="flex items-center gap-2"><b className="truncate" data-scroll-matiere={ici ? '1' : undefined}>{matiere ? T(matiere.short || matiere.name) : ''}</b>{serie >= 2 && <span className="scroll-serie" aria-label={T('Série de {v0} bonnes réponses', serie)}>🔥 ×{serie}</span>}</p>
         <p className="line-clamp-2 text-sm"><CourseText text={texte || ''} /></p>
       </div>
       {onOuvrir && <button type="button" className="scroll-lie" disabled={!lie} onClick={() => onOuvrir(lie.ref)}><Loupe /><span className="min-w-0 flex-1 truncate">{lie ? T('Recherche · {v0}', lie.titre) : ''}</span><span aria-hidden className="rtl:-scale-x-100">›</span></button>}
     </div>
   )
 }
+export const Croix = () => <svg viewBox="3 3 18 18" aria-hidden className="scroll-loupe scroll-croix" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="m4.2 4.2 15.6 15.6m0-15.6L4.2 19.8" /></svg>
 export const Loupe = () => <svg viewBox="0 0 24 24" aria-hidden className="scroll-loupe" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5.5 5.5" /></svg>
 
 // Ma note : elle reste privée, et la carte se retrouve dans « Enregistrés ».
@@ -83,7 +84,7 @@ export function NoteScroll({ carte, retour, onFermer }) {
   return (
     <div className="scroll-voile" onClick={(e) => { if (e.target === e.currentTarget) onFermer() }}>
       <div ref={fenetre} className="scroll-feuille" role="dialog" aria-modal="true" aria-label={T('Ma note')}><form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); onFermer() }}>
-        <div className="flex items-center gap-2"><h2 className="min-w-0 flex-1 font-display text-xl font-semibold">Ma note</h2><button type="button" onClick={onFermer} aria-label={T('Fermer')} className="scroll-rond">✕</button></div>
+        <div className="flex items-center gap-2"><h2 className="min-w-0 flex-1 font-display text-xl font-semibold">Ma note</h2><button type="button" onClick={onFermer} aria-label={T('Fermer')} className="scroll-rond"><Croix /></button></div>
         <p className="line-clamp-2 text-sm">{carte.titre}</p>
         <textarea autoFocus rows={4} maxLength={600} value={texte} onChange={(e) => setTexte(e.target.value)} aria-label={T('Ma note')} placeholder={T('À revoir avant le contrôle…')} className="scroll-note" />
         <p className="text-sm">Tes amis et tes profs ne la voient pas.</p>
@@ -100,7 +101,7 @@ export function OngletsScroll({ onglet, nouvelles, onOnglet, onFermer, onCherche
   useEffect(() => { const n = nav.current, b = n?.querySelector('[aria-current]'); if (b) n.scrollLeft += b.getBoundingClientRect().left + b.offsetWidth / 2 - n.getBoundingClientRect().left - n.clientWidth / 2 }, [onglet])
   return (
     <div className="scroll-haut">
-      <button type="button" onClick={onFermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
+      <button type="button" onClick={onFermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond"><Croix /></button>
       <nav ref={nav} className="scroll-onglets" aria-label={T('Fils de Scroll')}>
         {[['amis', 'Amis'], ['garde', 'Enregistrés'], ['toi', 'Pour toi']].map(([k, nom]) => <button key={k} type="button" aria-current={onglet === k ? 'page' : undefined} onClick={() => onOnglet(k)}>{T(nom)}{k === 'amis' && nouvelles > 0 && <>{' '}<span className="scroll-neuf">{nouvelles}<span className="sr-only"> {nouvelles > 1 ? T('nouvelles cartes') : T('nouvelle carte')}</span></span></>}</button>)}
       </nav>
@@ -213,7 +214,7 @@ export function PartageScroll({ carte, retour, onFermer }) {
   return (
     <div className="scroll-voile" onClick={(e) => { if (e.target === e.currentTarget) onFermer() }}>
       <div ref={fenetre} className="scroll-feuille" role="dialog" aria-modal="true" aria-label={T('Envoyer cette carte')}>
-        <div className="flex items-center gap-2"><h2 className="min-w-0 flex-1 font-display text-xl font-semibold">Envoyer cette carte</h2><button type="button" onClick={onFermer} aria-label={T('Fermer')} className="scroll-rond">✕</button></div>
+        <div className="flex items-center gap-2"><h2 className="min-w-0 flex-1 font-display text-xl font-semibold">Envoyer cette carte</h2><button type="button" onClick={onFermer} aria-label={T('Fermer')} className="scroll-rond"><Croix /></button></div>
         <p className="line-clamp-2 text-sm">{carte.titre}</p>
         <h3 className="text-sm font-semibold">Mes amis</h3>
         {amis === null && <p className="text-sm">Chargement…</p>}

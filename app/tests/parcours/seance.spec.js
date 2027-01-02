@@ -32,7 +32,8 @@ test('fin de série : « Refaire mes erreurs » rejoue seulement les questions r
   await page.getByRole('button', { name: /Entraînement/ }).click()
   const exercice = page.locator('[data-exercice]')
   const xpAvant = (await etat(page)).xp || 0
-  // Ce tirage fixé et les réponses A produisent des erreurs, sans gain d’XP.
+  const total = Number((await exercice.getByText(/Question 1 \/ \d+/).innerText()).match(/\/ (\d+)/)[1])
+  // Toujours la première proposition : ce tirage fixé produit des erreurs.
   for (let i = 0; i < 40; i++) {
     const suite = page.getByRole('button', { name: /^(?![A-D] ).*(suivante|score|résultat)/i, disabled: false })
     const choix = page.getByRole('button', { name: /^[A-D] /, disabled: false })
@@ -42,8 +43,9 @@ test('fin de série : « Refaire mes erreurs » rejoue seulement les questions r
   }
   const refaire = page.getByRole('button', { name: /Refaire mes erreurs \((\d+)\)/ })
   await expect(refaire).toBeVisible()
-  expect((await etat(page)).xp || 0).toBe(xpAvant)
   const n = Number((await refaire.innerText()).match(/\((\d+)\)/)[1])
+  // 10 XP par bonne réponse, rien pour les ratées.
+  expect((await etat(page)).xp || 0).toBe(xpAvant + (total - n) * 10)
   const games = (await etat(page)).chapters['gf-t1'].games
   await refaire.click()
   await expect(exercice.getByText(`Question 1 / ${n}`, { exact: true })).toBeVisible()

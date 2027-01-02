@@ -92,6 +92,11 @@ describe('encyclopédie de Scroll', () => {
     expect(titres('vecteur')).not.toContain('Taux directeurs')
     expect(titres('ue')[0]).toMatch(/Union européenne/)
   })
+  it('hors du français, pas de mot à retrouver', () => {
+    const tirer = creerTirage()
+    const matieres = SUBJECTS.filter((s) => IDS.includes(s.id))
+    for (let i = 0; i < 40; i++) for (const c of tirer(matieres, { enFrancais: false })) expect(['trou', 'mot']).not.toContain(c.type)
+  }, 60000)
   it('une matière aimée revient plus souvent, sans prendre toute la place', () => {
     const tirer = creerTirage()
     const matieres = SUBJECTS.filter((s) => IDS.includes(s.id))

@@ -408,8 +408,10 @@ export function pointsDuCours(themeId, idx) {
 }
 
 // En maths, les questions écrites en symboles restent dans les exercices du chapitre, pas dans le fil.
-export function exercicesLisibles(sid, tid, idx) {
-  const tous = exercicesDuChapitre(tid, idx)
+// Retrouver un mot français dans une phrase ou des lettres n'a de sens qu'en français.
+export const traduisible = (c) => !['trou', 'mot'].includes(c.type)
+export function exercicesLisibles(sid, tid, idx, enFrancais = true) {
+  const tous = exercicesDuChapitre(tid, idx).filter((c) => enFrancais || traduisible(c))
   const lisibles = estMaths(sid) ? tous.filter(carteLisible) : tous
   return lisibles.length ? lisibles : tous
 }
@@ -423,7 +425,7 @@ export function creerTirage() {
   let numero = 0
   const vus = new Set()
   const auHasard = (cartes, cle) => { const neuves = cartes.filter((c) => !vus.has(`${cle}|${empreinteCarte(c)}`)); return melange(neuves.length ? neuves : cartes)[0] }
-  return function tirer(matieres, { exercices = true, aimees = {} } = {}) {
+  return function tirer(matieres, { exercices = true, aimees = {}, enFrancais = true } = {}) {
     // Un chapitre sans point court est passé ; la borne évite de chercher sans fin.
     for (let essai = 0; essai < 60 && matieres.length; essai++) {
       tour = tour.filter((id) => matieres.some((s) => s.id === id))
@@ -449,7 +451,7 @@ export function creerTirage() {
       tour.shift()
       derniere = sid
       const cle = `${ou.tid}/${ou.idx}`
-      return [auHasard(points, cle), exercices && auHasard(exercicesLisibles(sid, ou.tid, ou.idx), cle)].filter(Boolean)
+      return [auHasard(points, cle), exercices && auHasard(exercicesLisibles(sid, ou.tid, ou.idx, enFrancais), cle)].filter(Boolean)
         .map((c) => { const id = `${cle}/${empreinteCarte(c)}`; vus.add(`${cle}|${empreinteCarte(c)}`); numero += 1; return { ...c, ...ou, sid, cle: `${numero}`, id, ref: refDeCarte({ ...c, ...ou }) } })
     }
     return []
