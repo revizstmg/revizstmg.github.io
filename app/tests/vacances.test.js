@@ -1,6 +1,6 @@
 import { beforeAll, expect, it } from 'vitest'
 import { chargerMatieres } from '../src/data/index.js'
-import { vacancesSubjects, vacancesChapters, createVacances, prepareVacancesSession, answerVacances, vacancesScore, vacancesSessionDone } from '../src/data/vacances.js'
+import { vacancesSubjects, vacancesChapters, proposerVacances, createVacances, prepareVacancesSession, answerVacances, vacancesScore, vacancesSessionDone } from '../src/data/vacances.js'
 import { cleanVacancesSummary, vacancesSummary, mergeVacances } from '../src/data/vacancesState.js'
 import { mergeProgress, chargeUtile } from '../src/progression.js'
 import { buildChildSnapshot } from '../src/store.jsx'
@@ -26,6 +26,13 @@ it('les deux bilans et le travail sont disjoints et exclusivement liés aux chap
  for(const ch of chapters){const demo=ch.questions[0].q;expect(a.has(demo)).toBe(false);expect(b.has(demo)).toBe(false)}
  expect(p.sessions.map(s=>s.date)).toEqual(['2026-12-20','2026-12-22','2026-12-24','2026-12-26','2026-12-27','2026-12-29','2026-12-31','2027-01-02'])
  expect(make({rhythm:3}).sessions).toHaveLength(6)
+})
+it('propose trois chapitres directement utilisables, variés d’un essai à l’autre',()=>{
+ for(const t of [track,{level:'premiere-stmg'}])for(const s of vacancesSubjects(t)){
+  const propositions=[0,1,2,3,4].map(n=>proposerVacances(s,t,'2026-12-20',n))
+  for(const selection of propositions){expect(new Set(selection).size).toBe(Math.min(3,vacancesChapters(s).length));expect(()=>createVacances({subject:s,track:t,selection,startDate:'2026-12-20',id:'x'})).not.toThrow()}
+  expect(new Set(propositions.map(String)).size).toBeGreaterThan(1)
+ }
 })
 it('refuse les sélections invalides et les dates impossibles',()=>{
  for(const x of [{selection:[]},{selection:['bad']},{selection:[...chapters.map(c=>c.id),'bad']},{minutes:1},{rhythm:20},{startDate:'2026-02-31'},{subject:{...subject,id:'philosophie'}}])expect(()=>make(x)).toThrow()

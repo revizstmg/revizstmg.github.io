@@ -62,6 +62,19 @@ export function createVacances({ subject, selection, track, startDate, goal = 'b
     chapters: chapters.map(({ id, title, themeId, idx }) => ({ id, title, themeId, idx })), initialQuestions, finalQuestions, practice,
     initialAnswers: {}, finalAnswers: {}, sessions: days.map((day, i) => ({ index: i, date: addDays(startDate, day), questions: [], answers: {} })) }
 }
+// Trois chapitres proposés d'office (de thèmes différents si possible) : l'élève n'a plus qu'à accepter. `essai` change la proposition.
+export function proposerVacances(subject, track, startDate, essai = 0) {
+  const chapitres = vacancesChapters(subject)
+  for (let n = 0; n < 12; n++) {
+    const choix = []
+    for (const memeTheme of [false, true]) for (const ch of rotate(chapitres, `proposition:${essai}:${n}`)) {
+      if (choix.length < 3 && !choix.includes(ch) && (memeTheme || !choix.some(x => x.themeId === ch.themeId))) choix.push(ch)
+    }
+    const selection = choix.map(ch => ch.id)
+    try { createVacances({ subject, selection, track, startDate, id: 'proposition' }); return selection } catch { /* pas assez de questions : on en essaie d'autres */ }
+  }
+  return []
+}
 export function chapterMeasures(program) {
   return program.chapters.map(ch => {
     const evidence = [...program.initialQuestions.map(q => ({ q, a: program.initialAnswers[q.id] })), ...program.sessions.flatMap(s => s.questions.map(q => ({ q, a: s.answers[q.id] })))]
