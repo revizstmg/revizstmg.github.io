@@ -1,0 +1,2021 @@
+{
+  "id": "mkg-marche",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Les 3 étapes de la démarche SCP",
+      "verso": "Segmenter, cibler, positionner",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Segment",
+      "verso": "Groupe homogène de consommateurs",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Cible",
+      "verso": "Le ou les segments que l'entreprise décide de viser",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Positionnement",
+      "verso": "Place voulue dans l'esprit du client face aux concurrents",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Formule de la part de marché",
+      "verso": "Ventes de l'entreprise ÷ ventes totales du marché × 100",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Part de marché relative",
+      "verso": "Part de l'entreprise ÷ part du leader",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Non-consommateur relatif",
+      "verso": "Il n'achète pas encore, mais pourrait acheter",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Veille",
+      "verso": "Surveillance continue du marché, des concurrents et des techniques",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Mercatique concentrée",
+      "verso": "Toute l'action sur un seul segment",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Coproduction",
+      "verso": "Le client participe à la conception ou à la réalisation de l'offre",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "B to B",
+      "verso": "Vente entre professionnels",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Carte perceptuelle",
+      "verso": "Schéma à deux axes qui situe les marques telles qu'elles sont perçues",
+      "section": 8,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Que fait une entreprise quand elle segmente ?",
+      "choix": [
+        "Elle choisit une image de marque",
+        "Elle ouvre un magasin",
+        "Elle découpe le marché en groupes homogènes",
+        "Elle fixe son prix"
+      ],
+      "bonne": 2,
+      "indice": "Un segment est une part du tout.",
+      "explication": "La segmentation découpe ; le ciblage vient ensuite.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Dans quel ordre se déroule la démarche SCP ?",
+      "choix": [
+        "Cibler, positionner, segmenter",
+        "Positionner, segmenter, cibler",
+        "Segmenter, positionner, cibler",
+        "Segmenter, cibler, positionner"
+      ],
+      "bonne": 3,
+      "indice": "Suis les lettres.",
+      "explication": "On découpe, on choisit, puis on construit l'image.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Un marché est la rencontre…",
+      "choix": [
+        "d'une offre et d'une demande",
+        "de deux concurrents",
+        "d'un prix et d'une marque",
+        "d'un fournisseur et d'une banque"
+      ],
+      "bonne": 0,
+      "indice": "Vendeurs et acheteurs.",
+      "explication": "Les entreprises offrent, les clients demandent.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Une personne allergique qui n'achètera jamais de lait de vache est, pour ce marché, un…",
+      "choix": [
+        "non-consommateur relatif",
+        "concurrent indirect",
+        "non-consommateur absolu",
+        "client actuel"
+      ],
+      "bonne": 2,
+      "indice": "Le mot « jamais » est décisif.",
+      "explication": "Le non-consommateur absolu n'achètera pas, quoi que fasse la marque.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "La surveillance continue des concurrents s'appelle…",
+      "choix": [
+        "le ciblage",
+        "la coproduction",
+        "la veille",
+        "le référencement"
+      ],
+      "bonne": 2,
+      "indice": "Comme une vigie.",
+      "explication": "La veille alimente les décisions en continu.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Une étude de marché est en général…",
+      "choix": [
+        "ponctuelle, avant une décision",
+        "réservée aux grandes entreprises",
+        "permanente et sans but précis",
+        "faite après la fermeture"
+      ],
+      "bonne": 0,
+      "indice": "On la lance pour réduire un risque.",
+      "explication": "Elle précède un lancement ou une entrée sur un marché.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Proposer la même offre à tout le marché, c'est de la mercatique…",
+      "choix": [
+        "de masse",
+        "différenciée",
+        "individualisée",
+        "concentrée"
+      ],
+      "bonne": 0,
+      "indice": "Une seule offre pour tous.",
+      "explication": "La mercatique de masse est dite indifférenciée.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Une entreprise qui vend des photocopieurs à des lycées travaille en…",
+      "choix": [
+        "B to C",
+        "libre-service",
+        "C to C",
+        "B to B"
+      ],
+      "bonne": 3,
+      "indice": "L'acheteur est une organisation.",
+      "explication": "Le client est un professionnel : B to B.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Combien d'axes compte une carte perceptuelle classique ?",
+      "choix": [
+        "Deux",
+        "Quatre",
+        "Un",
+        "Dix"
+      ],
+      "bonne": 0,
+      "indice": "Par exemple prix et qualité.",
+      "explication": "On croise deux critères importants pour les clients.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "La part de marché relative compare l'entreprise…",
+      "choix": [
+        "au leader du marché",
+        "au nombre d'habitants",
+        "à l'année précédente",
+        "à ses fournisseurs"
+      ],
+      "bonne": 0,
+      "indice": "On divise par la part du numéro un.",
+      "explication": "Elle situe la position concurrentielle.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Un bon positionnement doit être clair, crédible et…",
+      "choix": [
+        "identique au leader",
+        "secret",
+        "distinctif",
+        "le moins cher"
+      ],
+      "bonne": 2,
+      "indice": "Il faut se différencier.",
+      "explication": "Sans différence, le client n'a pas de raison de choisir la marque.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Le bouchon de liège et la capsule à vis sont, pour une bouteille, des concurrents…",
+      "choix": [
+        "internes",
+        "indirects",
+        "directs",
+        "absolus"
+      ],
+      "bonne": 1,
+      "indice": "Deux solutions différentes au même besoin.",
+      "explication": "Des produits différents qui répondent au même besoin se font une concurrence indirecte.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Graver son prénom sur des écouteurs fabriqués en série, c'est…",
+      "choix": [
+        "de la personnalisation de masse",
+        "du yield management",
+        "une étude qualitative",
+        "de la mercatique de masse"
+      ],
+      "bonne": 0,
+      "indice": "Base standard et option.",
+      "explication": "La base est produite en série, l'option la rend unique.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Une hausse du prix du carburant qui freine les ventes de camping-cars relève du facteur PESTEL…",
+      "choix": [
+        "légal",
+        "politique",
+        "socioculturel",
+        "économique"
+      ],
+      "bonne": 3,
+      "indice": "Il s'agit de coût et de pouvoir d'achat.",
+      "explication": "Prix, revenus et croissance sont des facteurs économiques.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une loi qui interdit certains emballages plastiques est un facteur…",
+      "choix": [
+        "technologique",
+        "économique",
+        "démographique",
+        "légal"
+      ],
+      "bonne": 3,
+      "indice": "C'est un texte de loi.",
+      "explication": "La contrainte vient d'une règle de droit : facteur légal.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Lequel fait partie du microenvironnement de l'entreprise ?",
+      "choix": [
+        "Le taux d'inflation",
+        "Ses fournisseurs",
+        "La pyramide des âges",
+        "La politique de l'Union européenne"
+      ],
+      "bonne": 1,
+      "indice": "Un acteur proche, en relation directe.",
+      "explication": "Clients, concurrents et fournisseurs forment le microenvironnement.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "« Nous visons les étudiants qui vivent seuls. » Cette phrase décrit…",
+      "choix": [
+        "le positionnement",
+        "la segmentation",
+        "le ciblage",
+        "la veille"
+      ],
+      "bonne": 2,
+      "indice": "Un choix est déjà fait.",
+      "explication": "L'entreprise désigne le segment qu'elle veut conquérir.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "« La boisson naturelle des sportifs » exprime…",
+      "choix": [
+        "une part de marché",
+        "un positionnement",
+        "un circuit",
+        "un segment de prix"
+      ],
+      "bonne": 1,
+      "indice": "Une image dans l'esprit du client.",
+      "explication": "La phrase dit ce que la marque veut représenter.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Quel critère de segmentation est utilisé : « moins de 2 courses, 2 à 5, plus de 5 par mois » ?",
+      "choix": [
+        "L'âge",
+        "Le lieu d'habitation",
+        "Le revenu",
+        "La fréquence d'usage"
+      ],
+      "bonne": 3,
+      "indice": "On compte des utilisations.",
+      "explication": "C'est un critère de comportement d'achat.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Une part de marché relative égale à 1 signifie que l'entreprise est…",
+      "choix": [
+        "sortie du marché",
+        "le leader",
+        "à 1 % du marché",
+        "deux fois plus petite que le leader"
+      ],
+      "bonne": 1,
+      "indice": "Divise une part par elle-même.",
+      "explication": "Elle est comparée au leader, c'est-à-dire à elle-même.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Une entreprise détient 12 % du marché, le leader 48 %. Sa part relative est de…",
+      "choix": [
+        "0,25",
+        "4",
+        "0,36",
+        "0,60"
+      ],
+      "bonne": 0,
+      "indice": "Divise 12 par 48.",
+      "explication": "12 ÷ 48 = 0,25 : elle pèse un quart du leader.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Une marque propose un vélo enfant, un vélo de ville et un vélo de course. C'est une mercatique…",
+      "choix": [
+        "différenciée",
+        "de masse",
+        "concentrée",
+        "individualisée"
+      ],
+      "bonne": 0,
+      "indice": "Une offre par segment.",
+      "explication": "Chaque segment reçoit une offre adaptée.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Une librairie vend uniquement des bandes dessinées japonaises aux passionnés. C'est une mercatique…",
+      "choix": [
+        "de masse",
+        "concentrée",
+        "individualisée",
+        "différenciée"
+      ],
+      "bonne": 1,
+      "indice": "Un seul segment visé.",
+      "explication": "Toute l'action porte sur un segment.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Pour un vol en avion, quel est l'élément de base de l'offre globale ?",
+      "choix": [
+        "L'application mobile",
+        "Le transport jusqu'à destination",
+        "Le repas servi à bord",
+        "L'accès au salon"
+      ],
+      "bonne": 1,
+      "indice": "Ce que le client vient chercher.",
+      "explication": "Le reste est associé et peut faire la différence.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Quel est un trait typique du B to B ?",
+      "choix": [
+        "Un prix jamais négocié",
+        "Des achats surtout impulsifs",
+        "Des millions de clients anonymes",
+        "Peu de clients et des volumes importants"
+      ],
+      "bonne": 3,
+      "indice": "Pense à un fournisseur d'usine.",
+      "explication": "Les clients professionnels achètent beaucoup et négocient.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un fabricant reçoit une alerte dès qu'un rival dépose un brevet. C'est une veille…",
+      "choix": [
+        "commerciale",
+        "technologique",
+        "sociale",
+        "réglementaire"
+      ],
+      "bonne": 1,
+      "indice": "Un brevet protège une invention.",
+      "explication": "Surveiller les brevets renseigne sur les techniques à venir.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q27",
+      "question": "Sur une carte prix/qualité, une marque chère mais jugée de faible qualité a surtout un problème de…",
+      "choix": [
+        "segmentation géographique",
+        "part de marché relative",
+        "crédibilité du positionnement",
+        "circuit long"
+      ],
+      "bonne": 2,
+      "indice": "Le prix promet ce que la qualité ne tient pas.",
+      "explication": "L'image voulue n'est pas celle que perçoit le client.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q28",
+      "question": "Les ventes de Boréa passent de 2 M€ à 2,2 M€ pendant que le marché passe de 20 à 25 M€. Que peut-on dire ?",
+      "choix": [
+        "Ses ventes et sa part montent",
+        "Sa part reste stable à 10 %",
+        "Ses ventes montent mais sa part de marché baisse",
+        "Le marché recule"
+      ],
+      "bonne": 2,
+      "indice": "Calcule les deux parts.",
+      "explication": "2 ÷ 20 = 10 %, puis 2,2 ÷ 25 = 8,8 % : elle grandit moins vite que le marché.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Pourquoi éviter de viser « tout le monde » avec un petit budget ?",
+      "choix": [
+        "Le message se dilue et ne convainc personne vraiment",
+        "La loi l'interdit aux petites entreprises",
+        "Les clients refusent la publicité",
+        "La part de marché devient négative"
+      ],
+      "bonne": 0,
+      "indice": "Un message pour tous ne parle à personne.",
+      "explication": "Concentrer ses moyens sur un segment porteur est plus efficace.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un segment homogène de 200 personnes dans tout le pays est-il une bonne cible ?",
+      "choix": [
+        "Non, il est probablement trop petit pour être rentable",
+        "Non, car il faut toujours viser tout le marché",
+        "Oui, car il est homogène",
+        "Oui, car il n'a pas de concurrent"
+      ],
+      "bonne": 0,
+      "indice": "L'homogénéité ne suffit pas.",
+      "explication": "Une cible doit aussi être assez grande et accessible.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Sur la carte, la zone « prix bas, haute qualité » est vide. Que faut-il vérifier avant de s'y placer ?",
+      "choix": [
+        "Que le leader est d'accord",
+        "Que l'entreprise peut y être rentable",
+        "Que les axes sont de la même couleur",
+        "Que la zone est au centre"
+      ],
+      "bonne": 1,
+      "indice": "Une case vide l'est parfois pour une raison.",
+      "explication": "Une haute qualité coûte cher : le prix bas peut rendre l'offre non rentable.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Quelle est la principale limite d'une offre entièrement sur mesure ?",
+      "choix": [
+        "Des coûts et des délais plus élevés",
+        "Une absence de données clients",
+        "Une offre identique pour tous",
+        "Un prix forcément nul"
+      ],
+      "bonne": 0,
+      "indice": "Chaque produit est différent.",
+      "explication": "On perd les économies de la production en série.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Un site de meubles laisse choisir bois, taille et pieds. Le client…",
+      "choix": [
+        "coproduit son offre",
+        "segmente le marché",
+        "fait une étude de marché",
+        "devient concurrent"
+      ],
+      "bonne": 0,
+      "indice": "Il participe à la conception.",
+      "explication": "La configuration par le client est une coproduction.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Pour une salle de sport, qui sont les non-consommateurs relatifs ?",
+      "choix": [
+        "Les abonnés actuels",
+        "Les personnes qui aimeraient bouger mais n'osent pas",
+        "Les salles concurrentes",
+        "Les personnes qui refusent tout sport à vie"
+      ],
+      "bonne": 1,
+      "indice": "Ils pourraient devenir clients.",
+      "explication": "Une offre « débutants » peut les convaincre : c'est le potentiel de croissance.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Une start-up étudie les clients et oublie les concurrents. Que manque-t-il à son étude de marché ?",
+      "choix": [
+        "L'analyse de l'offre",
+        "La liste des salariés",
+        "L'analyse de la demande",
+        "La pyramide de Maslow"
+      ],
+      "bonne": 0,
+      "indice": "Une étude a trois volets.",
+      "explication": "Il faut croiser demande, offre et environnement.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Une marque de luxe ouvre une boutique d'usine permanente à -70 %. Quel risque ?",
+      "choix": [
+        "Brouiller son positionnement",
+        "Passer en B to B",
+        "Réduire la taille du marché",
+        "Supprimer la segmentation"
+      ],
+      "bonne": 0,
+      "indice": "Que dit ce prix au client ?",
+      "explication": "Le prix bas contredit l'image exclusive.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Une entreprise a 30 % du marché en nombre d'articles et 18 % en valeur. Elle vend donc…",
+      "choix": [
+        "des articles plus chers que la moyenne",
+        "des articles moins chers que la moyenne",
+        "uniquement en ligne",
+        "à perte"
+      ],
+      "bonne": 1,
+      "indice": "Beaucoup d'articles, peu d'euros.",
+      "explication": "Sa part en volume dépasse sa part en valeur : ses prix moyens sont plus bas.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Parts de marché : Alba 32 %, Brume 24 %, Cime 16 %, autres 28 %. » Quelle affirmation est exacte ?",
+      "choix": [
+        "Alba détient à elle seule la majorité absolue",
+        "Cime pèse la moitié du leader",
+        "Brume dépasse la part des autres marques",
+        "Cime pèse la moitié de Brume"
+      ],
+      "bonne": 1,
+      "indice": "Compare chaque part à celle d'Alba.",
+      "explication": "16 ÷ 32 = 0,5 : la part relative de Cime est de 0,5.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « Segment A : 500 000 clients, 12 concurrents. Segment B : 180 000 clients, 1 concurrent, panier moyen double. » Quel argument justifie le mieux de viser B ?",
+      "choix": [
+        "Le segment B est le plus grand",
+        "B permet de viser tout le marché",
+        "Moins de concurrence et un panier plus élevé",
+        "Le segment A n'a aucun client capable de payer"
+      ],
+      "bonne": 2,
+      "indice": "Compare taille, rivaux et panier.",
+      "explication": "Un segment plus petit peut être plus attractif s'il est peu disputé et dépense plus.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « 70 % des clients citent la marque Oly pour “pas cher”, 9 % pour “écologique”. » Oly se présente comme la marque verte. Quel constat ?",
+      "choix": [
+        "Les clients ignorent la marque",
+        "La segmentation par style de vie est parfaitement réussie",
+        "Le positionnement voulu n'est pas celui perçu",
+        "La part de marché est de 70 %"
+      ],
+      "bonne": 2,
+      "indice": "Compare ce qu'elle dit et ce qu'ils retiennent.",
+      "explication": "L'image perçue est le prix bas : la communication verte n'est pas passée.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Nouvelle taxe sur le sucre ; 48 % des jeunes lisent les étiquettes ; un édulcorant naturel est au point. » Dans l'ordre, quels facteurs PESTEL ?",
+      "choix": [
+        "Économique, technologique, légal",
+        "Écologique, légal, socioculturel",
+        "Politique, écologique, économique",
+        "Légal, socioculturel, technologique"
+      ],
+      "bonne": 3,
+      "indice": "Un texte, un comportement, une innovation.",
+      "explication": "La taxe naît d'une règle, la lecture des étiquettes est une habitude, l'édulcorant une technique.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : « Option gravure : +4 € de coût, +9 € de prix, choisie par 35 % des clients, délai +3 jours. » Quelle conclusion tirer ?",
+      "choix": [
+        "Il faut l'imposer à tous les clients pour supprimer le délai",
+        "Le délai prouve que l'option est inutile",
+        "L'option fait perdre 4 € par commande",
+        "L'option est rentable, à condition que le délai soit accepté"
+      ],
+      "bonne": 3,
+      "indice": "9 € de recette, 4 € de coût.",
+      "explication": "Elle rapporte 5 € par commande personnalisée ; le délai est le point à surveiller.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Document : « Étude : 82 % des sondés trouvent l'idée géniale ; 11 % se disent prêts à payer 15 €. » Que faut-il retenir pour décider ?",
+      "choix": [
+        "L'intérêt ne suffit pas : peu de clients achèteraient à ce prix",
+        "L'étude est inutilisable",
+        "Le succès est assuré par les 82 %",
+        "Le prix doit être augmenté"
+      ],
+      "bonne": 0,
+      "indice": "Aimer n'est pas acheter.",
+      "explication": "L'intention d'achat au prix prévu compte plus que l'avis général.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Au bac, un devoir écrit : « La cible de la marque est une image haut de gamme. » Quelle correction apporter ?",
+      "choix": [
+        "Il fallait écrire segment à la place d'image",
+        "La phrase est juste mais trop courte",
+        "La cible est le prix ; l'image est le produit",
+        "L'image est le positionnement ; la cible est un groupe de clients"
+      ],
+      "bonne": 3,
+      "indice": "Qui vise-t-on ? Quelle image donne-t-on ?",
+      "explication": "Ciblage = qui ; positionnement = quelle image.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q45",
+      "question": "Dans la démarche SCP, que désigne le P ?",
+      "choix": [
+        "Le produit",
+        "La publicité",
+        "Le prix",
+        "Le positionnement"
+      ],
+      "bonne": 3,
+      "indice": "C'est la dernière étape.",
+      "explication": "S = segmentation, C = ciblage, P = positionnement.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q46",
+      "question": "Une appli de covoiturage analyse les personnes qui pourraient s'y inscrire demain. Elle étudie…",
+      "choix": [
+        "la concurrence directe",
+        "les non-consommateurs relatifs",
+        "ses fournisseurs",
+        "les non-consommateurs absolus"
+      ],
+      "bonne": 1,
+      "indice": "Pas encore clients, mais possibles.",
+      "explication": "Ils forment le potentiel de croissance.",
+      "section": 1,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La cible est choisie parmi les segments.",
+      "vrai": true,
+      "explication": "On découpe d'abord, on choisit ensuite.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Positionner un produit, c'est choisir sa place dans le rayon.",
+      "vrai": false,
+      "explication": "C'est choisir sa place dans l'esprit du client.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Les concurrents font partie de l'offre du marché.",
+      "vrai": true,
+      "explication": "L'offre réunit toutes les entreprises qui vendent sur ce marché.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "La part de marché s'exprime en euros.",
+      "vrai": false,
+      "explication": "C'est un pourcentage des ventes totales.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "La mercatique individualisée adapte l'offre à chaque client.",
+      "vrai": true,
+      "explication": "C'est le sur-mesure.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "B to C désigne la vente entre deux entreprises.",
+      "vrai": false,
+      "explication": "B to C : de l'entreprise au consommateur ; entre entreprises, c'est B to B.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "La veille est continue, l'étude de marché ponctuelle.",
+      "vrai": true,
+      "explication": "La veille ne s'arrête pas ; l'étude répond à une question précise.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Un non-consommateur relatif n'achètera jamais.",
+      "vrai": false,
+      "explication": "C'est le non-consommateur absolu ; le relatif peut être convaincu.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Une part de marché relative de 0,8 indique que l'entreprise est derrière le leader.",
+      "vrai": true,
+      "explication": "Sous 1, elle pèse moins que lui.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Plus les clients d'un segment sont différents entre eux, meilleure est la segmentation.",
+      "vrai": false,
+      "explication": "Un segment doit au contraire être homogène.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "La livraison et la garantie peuvent être des éléments associés de l'offre.",
+      "vrai": true,
+      "explication": "Elles accompagnent l'élément de base.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Deux concurrents côte à côte sur la carte perceptuelle sont très différenciés.",
+      "vrai": false,
+      "explication": "Ils sont perçus de la même façon : la concurrence est frontale.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Le train peut être un concurrent indirect de l'avion.",
+      "vrai": true,
+      "explication": "Les deux répondent au besoin de voyager.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "La veille sert uniquement à copier les concurrents.",
+      "vrai": false,
+      "explication": "Elle sert à anticiper : tendances, techniques, lois, clients.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Une entreprise peut perdre des parts de marché tout en vendant davantage.",
+      "vrai": true,
+      "explication": "Il suffit que le marché grandisse plus vite qu'elle.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Changer de cible peut obliger à revoir le prix et les points de vente.",
+      "vrai": true,
+      "explication": "Le mix doit rester cohérent avec la cible et le positionnement.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La personnalisation ne pose aucune question juridique.",
+      "vrai": false,
+      "explication": "Elle utilise des données personnelles, qu'il faut protéger.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Une marque doit changer de positionnement chaque mois pour surprendre.",
+      "vrai": false,
+      "explication": "Une image se construit dans la durée ; en changer sans cesse la rend floue.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Si le leader perd des parts, la part relative de ses concurrents baisse.",
+      "vrai": false,
+      "explication": "À part égale, leur part relative augmente, car le diviseur diminue.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Un segment plus petit peut être une meilleure cible qu'un grand segment.",
+      "vrai": true,
+      "explication": "S'il est moins disputé, plus accessible ou plus dépensier.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une case vide sur la carte perceptuelle peut signaler qu'aucun client n'attend cette offre.",
+      "vrai": true,
+      "explication": "Il faut vérifier la demande avant de s'y installer.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une étude de marché favorable supprime le risque du lancement.",
+      "vrai": false,
+      "explication": "Elle le réduit, sans l'annuler : les concurrents et les clients peuvent changer.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "La mercatique de masse n'a plus aucun intérêt aujourd'hui.",
+      "vrai": false,
+      "explication": "Elle garde un coût unitaire bas quand les besoins sont proches.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Le ciblage vient avant la segmentation.",
+      "vrai": false,
+      "explication": "Il faut découper le marché avant de choisir un segment.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v25",
+      "texte": "La même entreprise peut vendre en B to B et en B to C.",
+      "vrai": true,
+      "explication": "Un torréfacteur livre des cafés et des particuliers.",
+      "section": 9,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Une entreprise vend pour 6 M€ sur un marché de 50 M€. Calcule sa part de marché, en %.",
+      "reponse": 12,
+      "unite": "%",
+      "indice": "Ventes ÷ marché × 100.",
+      "explication": "6 ÷ 50 × 100 = 12 %.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Ventes : 90 000 €. Marché : 600 000 €. Calcule la part de marché, en %.",
+      "reponse": 15,
+      "unite": "%",
+      "indice": "Divise puis multiplie par 100.",
+      "explication": "90 000 ÷ 600 000 × 100 = 15 %.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Une marque a 18 % du marché, le leader 45 %. Calcule sa part de marché relative (nombre décimal).",
+      "reponse": 0.4,
+      "tolerance": 0.001,
+      "indice": "Part de la marque ÷ part du leader.",
+      "explication": "18 ÷ 45 = 0,4.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une marque détient 8 % d'un marché de 250 M€. Calcule ses ventes, en millions d'euros.",
+      "reponse": 20,
+      "indice": "Applique le pourcentage au marché.",
+      "explication": "250 × 8 ÷ 100 = 20 M€.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Sur 60 000 clients, 24 000 achètent en ligne. Quelle part du marché représente ce segment, en % ?",
+      "reponse": 40,
+      "unite": "%",
+      "indice": "Segment ÷ total.",
+      "explication": "24 000 ÷ 60 000 × 100 = 40 %.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Les ventes de Lumo sont de 9 M€, soit 15 % du marché. Calcule la taille du marché, en millions d'euros.",
+      "reponse": 60,
+      "indice": "Divise les ventes par le taux.",
+      "explication": "9 ÷ 0,15 = 60 M€.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Une part de marché passe de 20 % à 23 %. De combien de points augmente-t-elle ?",
+      "reponse": 3,
+      "indice": "On soustrait deux pourcentages.",
+      "explication": "23 − 20 = 3 points (et non 3 %).",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Un mug coûte 5 € à produire, la personnalisation 2 € de plus. Il est vendu 12 €. Calcule la marge sur un mug personnalisé, en euros.",
+      "reponse": 5,
+      "unite": "€",
+      "indice": "Prix moins tous les coûts.",
+      "explication": "12 − (5 + 2) = 5 €.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : ventes de Nori : 14 M€ ; marché : 70 M€ ; leader : 28 M€. Calcule la part de marché relative de Nori.",
+      "reponse": 0.5,
+      "tolerance": 0.001,
+      "indice": "Tu peux comparer directement les ventes.",
+      "explication": "14 ÷ 70 = 20 % ; 28 ÷ 70 = 40 % ; 20 ÷ 40 = 0,5.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : segment de 80 000 personnes ; 5 % achèteraient, 3 fois par an, pour 20 € à chaque fois. Calcule le chiffre d'affaires annuel espéré, en euros.",
+      "reponse": 240000,
+      "unite": "€",
+      "indice": "Clients, puis achats, puis euros.",
+      "explication": "80 000 × 5 % = 4 000 clients ; 4 000 × 3 × 20 = 240 000 €.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Un marché passe de 80 M€ à 92 M€. Calcule sa croissance, en %.",
+      "reponse": 15,
+      "unite": "%",
+      "indice": "(arrivée − départ) ÷ départ.",
+      "explication": "(92 − 80) ÷ 80 × 100 = 15 %.",
+      "section": 3,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Segmentation, ciblage ou positionnement ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Segmentation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Ciblage"
+        },
+        {
+          "id": "c3",
+          "libelle": "Positionnement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "On veut être « la plus fiable »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "On laisse de côté les seniors",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "On découpe selon l'âge",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "On se distingue par le design",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "On forme des groupes homogènes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "On choisit les 18-25 ans",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Quelle mercatique ?",
+      "consigne": "Classe chaque offre.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "De masse"
+        },
+        {
+          "id": "c2",
+          "libelle": "Concentrée"
+        },
+        {
+          "id": "c3",
+          "libelle": "Individualisée"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un seul savon pour tous",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un programme écrit pour un client",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Un costume sur mesure",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Une offre unique dans tout le pays",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Uniquement des chaussures de danse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Un média réservé aux plongeurs",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "B to B ou B to C ?",
+      "consigne": "Classe chaque vente.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "B to B"
+        },
+        {
+          "id": "c2",
+          "libelle": "B to C"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Forfait mobile pour un lycéen",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Farine livrée à un boulanger",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Croissant vendu à un passant",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Logiciel de paie pour une PME",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Les acteurs et forces du marché",
+      "consigne": "Un fabricant de vélos. Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Demande"
+        },
+        {
+          "id": "c2",
+          "libelle": "Offre concurrente"
+        },
+        {
+          "id": "c3",
+          "libelle": "Environnement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Autre marque de vélos",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Météo et climat",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Parents qui équipent leurs enfants",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Nouvelles pistes cyclables",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Cyclistes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Fabricant de trottinettes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "Prime d'État",
+          "categorie": "c3"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "PESTEL en pratique",
+      "consigne": "Classe chaque fait dans le bon facteur.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Technologique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Socioculturel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Nouvelle batterie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Baisse des salaires réels",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Vieillissement de la population",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Mode du fait maison",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Paiement sans contact",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Inflation",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Critères de segmentation",
+      "consigne": "Classe chaque critère.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Sociodémographique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Géographique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Comportemental"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Région",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Ville ou campagne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Fréquence d'achat",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Taille du foyer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Fidélité à la marque",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Âge",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Revenu",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Élément de base ou éléments associés",
+      "consigne": "Un hôtel. Classe chaque élément de l'offre globale.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Base"
+        },
+        {
+          "id": "c2",
+          "libelle": "Associé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une chambre pour dormir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Conciergerie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Annulation gratuite",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Wifi",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Petit-déjeuner",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Veille ou étude de marché ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Veille"
+        },
+        {
+          "id": "c2",
+          "libelle": "Étude de marché"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Interroger 800 personnes avant d'ouvrir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Évaluer la demande d'un nouveau quartier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Lire chaque jour la presse du secteur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Suivre les nouveautés des rivaux toute l'année",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Positionnement solide ou fragile ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Solide"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fragile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Écologique », sans aucune preuve",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Livré en 2 h », tenu 98 fois sur 100",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Luxe », vendu en vrac à bas prix",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Le vélo réparable à vie », pièces garanties 20 ans",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "« Pour tous, pour tout »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Intérêt ou limite de la personnalisation",
+      "consigne": "Classe chaque effet pour l'entreprise.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Intérêt"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Prix plus élevé accepté",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Données à protéger",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Coût de production en hausse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Délai allongé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Client plus fidèle",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Bon ou mauvais argument pour choisir une cible",
+      "consigne": "Sujet : « Justifier le choix des jeunes parents. » Trie les arguments.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Recevable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Irrecevable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Panier moyen élevé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Ils sont sympathiques",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Aucun concurrent spécialisé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le directeur est jeune parent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Segment en croissance de 6 %",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les gourdes Kala",
+      "contexte": "Kala repère trois groupes : sportifs, écoliers, employés de bureau. Elle choisit les écoliers et promet « la gourde qui ne fuit jamais dans le cartable ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Repérer trois groupes, c'est…",
+          "choix": [
+            "cibler",
+            "segmenter",
+            "positionner"
+          ],
+          "bonne": 1,
+          "explication": "Le marché est découpé.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Choisir les écoliers, c'est…",
+          "choix": [
+            "faire de la veille",
+            "cibler",
+            "segmenter"
+          ],
+          "bonne": 1,
+          "explication": "Un segment est retenu.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "« Qui ne fuit jamais » est…",
+          "choix": [
+            "le positionnement",
+            "un segment",
+            "un prix psychologique"
+          ],
+          "bonne": 0,
+          "explication": "C'est l'image qui distingue la marque.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Les glaces du lac",
+      "contexte": "Le marché régional pèse 40 M€. La marque du lac vend pour 6 M€, le leader pour 12 M€.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la part de marché de la marque du lac ?",
+          "choix": [
+            "6 %",
+            "15 %",
+            "50 %"
+          ],
+          "bonne": 1,
+          "explication": "6 ÷ 40 × 100 = 15 %.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quelle est la part du leader ?",
+          "choix": [
+            "30 %",
+            "12 %",
+            "40 %"
+          ],
+          "bonne": 0,
+          "explication": "12 ÷ 40 × 100 = 30 %.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est la part relative de la marque ?",
+          "choix": [
+            "2",
+            "0,15",
+            "0,5"
+          ],
+          "bonne": 2,
+          "explication": "15 ÷ 30 = 0,5 : elle pèse la moitié du leader.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le torréfacteur",
+      "contexte": "Un torréfacteur livre des particuliers et des restaurants. Les restaurants commandent 50 kg par mois et négocient.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Les restaurants sont des clients…",
+          "choix": [
+            "non-consommateurs",
+            "B to B",
+            "B to C"
+          ],
+          "bonne": 1,
+          "explication": "Ce sont des professionnels.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi négocient-ils le prix ?",
+          "choix": [
+            "Ils achètent par impulsion",
+            "Ils n'ont pas de budget",
+            "Ils achètent de gros volumes"
+          ],
+          "bonne": 2,
+          "explication": "Le volume donne un pouvoir de négociation.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Proposer un mélange au nom du restaurant, c'est…",
+          "choix": [
+            "segmenter par l'âge",
+            "personnaliser l'offre",
+            "faire de la mercatique de masse"
+          ],
+          "bonne": 1,
+          "explication": "L'offre est adaptée à un client précis.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le vélo-cargo",
+      "contexte": "Un fabricant étudie une ville : 2 concurrents, prime municipale de 400 €, 9 000 familles avec jeunes enfants, 1 500 déjà équipées.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qui forme le potentiel de croissance ?",
+          "choix": [
+            "Les familles déjà équipées",
+            "Les familles non équipées qui pourraient acheter",
+            "Les deux concurrents"
+          ],
+          "bonne": 1,
+          "explication": "Ce sont des non-consommateurs relatifs.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "La prime municipale est un facteur…",
+          "choix": [
+            "socioculturel",
+            "politique",
+            "technologique"
+          ],
+          "bonne": 1,
+          "explication": "La décision vient d'une autorité publique locale.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Combien de familles ne sont pas équipées ?",
+          "choix": [
+            "10 500",
+            "9 000",
+            "7 500"
+          ],
+          "bonne": 2,
+          "explication": "9 000 − 1 500 = 7 500.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La carte des cafés",
+      "contexte": "Axes : prix et ambiance. « Express » : bas prix, ambiance froide. « Salon » : prix élevé, ambiance chaleureuse. « Pause » : bas prix, ambiance froide.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quels cafés se concurrencent le plus ?",
+          "choix": [
+            "Express et Salon",
+            "Express et Pause",
+            "Salon et Pause"
+          ],
+          "bonne": 1,
+          "explication": "Ils occupent la même place sur la carte.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quelle place est libre ?",
+          "choix": [
+            "Prix élevé, ambiance chaleureuse",
+            "Prix modéré, ambiance chaleureuse",
+            "Bas prix, ambiance froide"
+          ],
+          "bonne": 1,
+          "explication": "Aucun café ne l'occupe.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Avant de s'y installer, il faut…",
+          "choix": [
+            "copier Express",
+            "supprimer un axe",
+            "vérifier que des clients attendent cette offre"
+          ],
+          "bonne": 2,
+          "explication": "Une place libre n'est intéressante que si la demande existe.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : les cosmétiques Fleur de sel",
+      "contexte": "Document : trois segments. Ados : 300 000, panier 12 €, 20 marques. Actives urbaines : 150 000, panier 38 €, 6 marques. Hommes de plus de 50 ans : 90 000, panier 25 €, 1 marque. Budget de communication : 80 000 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel segment représente le plus gros potentiel en euros par achat ?",
+          "choix": [
+            "Les actives urbaines",
+            "Les ados",
+            "Les hommes de plus de 50 ans"
+          ],
+          "bonne": 0,
+          "explication": "150 000 × 38 = 5,7 M€, contre 3,6 M€ et 2,25 M€.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel segment est le moins disputé ?",
+          "choix": [
+            "Les actives urbaines",
+            "Les ados",
+            "Les hommes de plus de 50 ans"
+          ],
+          "bonne": 2,
+          "explication": "Une seule marque y est présente.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Pourquoi ne pas viser les trois ?",
+          "choix": [
+            "La loi l'interdit",
+            "Les trois segments sont identiques",
+            "Le budget serait dilué et le message flou"
+          ],
+          "bonne": 2,
+          "explication": "80 000 € répartis sur trois cibles auraient peu d'effet.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quel positionnement conviendrait aux hommes de plus de 50 ans ?",
+          "choix": [
+            "« 50 parfums à collectionner »",
+            "« Un seul soin, simple et efficace »",
+            "« La tendance des réseaux »"
+          ],
+          "bonne": 1,
+          "explication": "Il doit parler clairement à cette cible et se distinguer.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : Batavo perd-elle du terrain ?",
+      "contexte": "Document : ventes de Batavo : 5 M€ en 2024, 6 M€ en 2026. Marché : 25 M€ en 2024, 40 M€ en 2026. Le directeur annonce « une progression remarquable ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle était la part de marché en 2024 ?",
+          "choix": [
+            "5 %",
+            "20 %",
+            "25 %"
+          ],
+          "bonne": 1,
+          "explication": "5 ÷ 25 × 100 = 20 %.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Et en 2026 ?",
+          "choix": [
+            "15 %",
+            "6 %",
+            "24 %"
+          ],
+          "bonne": 0,
+          "explication": "6 ÷ 40 × 100 = 15 %.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Le directeur a-t-il raison ?",
+          "choix": [
+            "En partie : les ventes montent, mais la position recule",
+            "Non, les ventes baissent",
+            "Oui, totalement"
+          ],
+          "bonne": 0,
+          "explication": "La marque progresse moins vite que le marché.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quelle action aiderait à comprendre ?",
+          "choix": [
+            "Une étude sur les clients partis chez les concurrents",
+            "Un changement de directeur",
+            "Une nouvelle formule de part de marché"
+          ],
+          "bonne": 0,
+          "explication": "Il faut savoir pourquoi les nouveaux clients choisissent d'autres marques.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : les carnets Folio",
+      "contexte": "Document : carnet standard : coût 3 €, prix 8 €. Carnet personnalisé en ligne : coût 5 €, prix 14 €, délai 6 jours ; 30 % des clients abandonnent à cause du délai.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la marge d'un carnet personnalisé ?",
+          "choix": [
+            "9 €",
+            "5 €",
+            "14 €"
+          ],
+          "bonne": 0,
+          "explication": "14 − 5 = 9 €, contre 5 € pour le standard.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Le client qui dessine sa couverture…",
+          "choix": [
+            "fait de la veille",
+            "coproduit l'offre",
+            "devient fournisseur"
+          ],
+          "bonne": 1,
+          "explication": "Il participe à la conception.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le principal point à améliorer ?",
+          "choix": [
+            "Le nombre de pages",
+            "Le délai de fabrication",
+            "Le prix du standard"
+          ],
+          "bonne": 1,
+          "explication": "Il fait perdre 30 % des clients intéressés.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Faut-il abandonner le standard ?",
+          "choix": [
+            "Oui, la loi l'impose",
+            "Oui, sa marge est négative",
+            "Non, il répond à ceux qui veulent un achat rapide"
+          ],
+          "bonne": 2,
+          "explication": "Les deux offres servent deux attentes différentes.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    }
+  ]
+}

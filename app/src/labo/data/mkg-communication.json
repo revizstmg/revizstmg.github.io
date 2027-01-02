@@ -1,0 +1,2037 @@
+{
+  "id": "mkg-communication",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Communication média",
+      "verso": "Achat d'espace : TV, radio, presse, affichage, internet payant",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Communication hors-média",
+      "verso": "Actions sans achat d'espace : promotion, relations publiques, influence",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Les 3 objectifs de communication",
+      "verso": "Cognitif (faire connaître), affectif (faire aimer), conatif (faire agir)",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Paid, owned, earned",
+      "verso": "Espace payé, supports possédés, visibilité gagnée",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "SEO et SEA",
+      "verso": "SEO : référencement naturel ; SEA : annonces payantes",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "CRM ou GRC",
+      "verso": "Gestion centralisée des informations et des échanges avec les clients",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Taux de conversion",
+      "verso": "Acheteurs ÷ visiteurs × 100",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Panier moyen",
+      "verso": "Chiffre d'affaires ÷ nombre de commandes",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Les 4 questions du RGPD",
+      "verso": "Finalité, base légale, minimisation, droits",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Greenwashing",
+      "verso": "Discours écologique sans actes ni preuves",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "E-réputation",
+      "verso": "Image d'une marque sur internet",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Bouche-à-oreille",
+      "verso": "Information transmise entre consommateurs",
+      "section": 11,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Un spot de radio payé est une communication…",
+      "choix": [
+        "interne",
+        "hors-média",
+        "média",
+        "gagnée"
+      ],
+      "bonne": 2,
+      "indice": "L'espace est acheté.",
+      "explication": "La radio est un grand média, l'espace y est payant.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Offrir des échantillons en magasin est une action…",
+      "choix": [
+        "naturelle",
+        "hors-média",
+        "institutionnelle par nature",
+        "média"
+      ],
+      "bonne": 1,
+      "indice": "Aucun espace publicitaire acheté.",
+      "explication": "La promotion des ventes est du hors-média.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Une campagne « Notre entreprise fête ses 50 ans d'engagement » est une communication…",
+      "choix": [
+        "institutionnelle",
+        "conative",
+        "commerciale",
+        "sponsorisée"
+      ],
+      "bonne": 0,
+      "indice": "Aucun produit n'est mis en avant.",
+      "explication": "Elle valorise l'image de l'entreprise.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "« Faire connaître » est un objectif…",
+      "choix": [
+        "conatif",
+        "comptable",
+        "cognitif",
+        "affectif"
+      ],
+      "bonne": 2,
+      "indice": "Il touche la connaissance.",
+      "explication": "Cognitif = connaître, affectif = aimer, conatif = agir.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Le site de la marque est un média…",
+      "choix": [
+        "earned",
+        "paid",
+        "owned",
+        "shared uniquement"
+      ],
+      "bonne": 2,
+      "indice": "Elle le possède.",
+      "explication": "Owned = possédé : site, boutique, compte.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Un avis positif publié par un client est un média…",
+      "choix": [
+        "owned",
+        "SEA",
+        "earned",
+        "paid"
+      ],
+      "bonne": 2,
+      "indice": "On ne l'achète pas.",
+      "explication": "Earned = gagné grâce aux autres.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Apparaître en tête des résultats sans payer relève du…",
+      "choix": [
+        "SEA",
+        "CRM",
+        "SEO",
+        "RGPD"
+      ],
+      "bonne": 2,
+      "indice": "O comme organique.",
+      "explication": "Le référencement naturel se travaille par le contenu du site.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Une annonce payée à chaque clic sur un moteur relève du…",
+      "choix": [
+        "SEA",
+        "hors-média gagné",
+        "SEO",
+        "bouche-à-oreille"
+      ],
+      "bonne": 0,
+      "indice": "A comme advertising.",
+      "explication": "Le référencement payant achète sa place.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Quel texte européen protège les données personnelles ?",
+      "choix": [
+        "Le PESTEL",
+        "Le RGPD",
+        "Le SEO",
+        "Le CRM"
+      ],
+      "bonne": 1,
+      "indice": "Règlement général…",
+      "explication": "Le règlement général sur la protection des données encadre leur usage.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Vanter un emballage « vert » sans rien changer à ses pratiques, c'est du…",
+      "choix": [
+        "web-to-store",
+        "greenwashing",
+        "freemium",
+        "référencement"
+      ],
+      "bonne": 1,
+      "indice": "Un coup de peinture verte.",
+      "explication": "Le discours n'est suivi d'aucun acte.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Une carte de points sert d'abord à…",
+      "choix": [
+        "segmenter le marché mondial",
+        "fidéliser",
+        "fabriquer",
+        "conquérir un concurrent"
+      ],
+      "bonne": 1,
+      "indice": "Elle encourage à revenir.",
+      "explication": "Le client est récompensé de ses achats répétés.",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Un chatbot est…",
+      "choix": [
+        "un type d'affiche",
+        "un label écologique",
+        "un agent conversationnel automatisé",
+        "un vendeur en boutique"
+      ],
+      "bonne": 2,
+      "indice": "Il répond seul, par messages.",
+      "explication": "Il traite les questions simples à toute heure.",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Les commentaires et les avis en ligne forment…",
+      "choix": [
+        "la minimisation",
+        "l'e-réputation",
+        "le taux de marque",
+        "la gamme"
+      ],
+      "bonne": 1,
+      "indice": "Image sur internet.",
+      "explication": "Elle se surveille et se cultive.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "« Jusqu'à dimanche : essayez gratuitement ! » Quel objectif domine ?",
+      "choix": [
+        "Institutionnel",
+        "Cognitif",
+        "Affectif",
+        "Conatif"
+      ],
+      "bonne": 3,
+      "indice": "On pousse à l'action.",
+      "explication": "Faire agir : venir essayer avant une date.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une vidéo émouvante sur l'histoire de la marque vise surtout un objectif…",
+      "choix": [
+        "conatif",
+        "affectif",
+        "cognitif",
+        "logistique"
+      ],
+      "bonne": 1,
+      "indice": "On veut faire aimer.",
+      "explication": "L'émotion crée un attachement.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "La vidéo d'une créatrice partenaire, sur son propre compte, est classée…",
+      "choix": [
+        "presse",
+        "hors-média",
+        "affichage",
+        "média"
+      ],
+      "bonne": 1,
+      "indice": "La marque n'achète pas d'espace publicitaire.",
+      "explication": "L'influence relève du hors-média ; la publicité payante sur un réseau, du média.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Un partenariat rémunéré avec un influenceur doit…",
+      "choix": [
+        "être payé en produits uniquement",
+        "durer un an",
+        "être signalé comme publicité",
+        "rester secret"
+      ],
+      "bonne": 2,
+      "indice": "Le public doit savoir.",
+      "explication": "Ne pas l'indiquer trompe les abonnés.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Pour envoyer une publicité par e-mail à un particulier qui n'est pas client, il faut en principe…",
+      "choix": [
+        "une facture",
+        "l'accord du maire",
+        "rien du tout",
+        "son consentement préalable"
+      ],
+      "bonne": 3,
+      "indice": "Il n'a aucun lien avec la marque.",
+      "explication": "La prospection par e-mail d'un prospect particulier exige son accord.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Un client reçoit une offre sur des produits proches de son achat. Quel droit garde-t-il ?",
+      "choix": [
+        "S'opposer à ces envois",
+        "Recevoir un salaire",
+        "Modifier la marque",
+        "Fixer le prix"
+      ],
+      "bonne": 0,
+      "indice": "Il peut dire stop.",
+      "explication": "L'envoi est admis pour des produits analogues, avec un droit d'opposition simple.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un jeu-concours demande le numéro de Sécurité sociale. Quel principe est méconnu ?",
+      "choix": [
+        "La minimisation",
+        "L'omnicanal",
+        "La profondeur de gamme",
+        "L'alignement"
+      ],
+      "bonne": 0,
+      "indice": "Est-ce utile pour tirer au sort ?",
+      "explication": "On ne collecte que les données nécessaires au but annoncé.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "« Dans quel but précis ces données sont-elles collectées ? » Cette question vise…",
+      "choix": [
+        "la base légale",
+        "la minimisation",
+        "la portabilité",
+        "la finalité"
+      ],
+      "bonne": 3,
+      "indice": "On cherche le but de la collecte.",
+      "explication": "La finalité doit être déterminée avant la collecte.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "2 000 visiteurs, 50 acheteurs : le taux de conversion est de…",
+      "choix": [
+        "40 %",
+        "4 %",
+        "2,5 %",
+        "25 %"
+      ],
+      "bonne": 2,
+      "indice": "Divise 50 par 2 000.",
+      "explication": "50 ÷ 2 000 × 100 = 2,5 %.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Le panier moyen se calcule en divisant le chiffre d'affaires par…",
+      "choix": [
+        "le nombre de visiteurs",
+        "le nombre de commandes",
+        "le prix du produit phare",
+        "le nombre de produits en stock"
+      ],
+      "bonne": 1,
+      "indice": "On cherche la valeur d'un achat.",
+      "explication": "CA ÷ nombre de commandes.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Le « click and collect » est une forme de…",
+      "choix": [
+        "SEO",
+        "store-to-web",
+        "web-to-store",
+        "publicité média"
+      ],
+      "bonne": 2,
+      "indice": "On finit en magasin.",
+      "explication": "La commande en ligne amène le client au point de vente.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Quel signe montre une démarche durable sincère ?",
+      "choix": [
+        "Le mot « éco » en grand",
+        "Des résultats chiffrés et vérifiables",
+        "Un slogan plus long",
+        "Une photo de forêt"
+      ],
+      "bonne": 1,
+      "indice": "Peut-on le prouver ?",
+      "explication": "Preuves, transparence, cohérence.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "À quoi sert un logiciel de CRM ?",
+      "choix": [
+        "Fabriquer les produits",
+        "Réunir l'historique et les échanges avec chaque client",
+        "Acheter de l'espace télé",
+        "Calculer la TVA"
+      ],
+      "bonne": 1,
+      "indice": "Customer relationship management.",
+      "explication": "Il permet un suivi et un message adaptés.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "q27",
+      "question": "Une marque inconnue dépense tout son budget en coupons « -10 % ». Quelle erreur commet-elle ?",
+      "choix": [
+        "Elle veut faire agir avant de se faire connaître",
+        "Elle respecte trop le RGPD",
+        "Elle vise un objectif cognitif",
+        "Elle utilise du hors-média"
+      ],
+      "bonne": 0,
+      "indice": "Qui utiliserait le coupon d'une marque inconnue ?",
+      "explication": "L'objectif cognitif doit souvent précéder l'objectif conatif.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Une boutique a besoin de visites dès demain. Quel levier choisir ?",
+      "choix": [
+        "La refonte du logo",
+        "Le SEA, effet rapide mais payant",
+        "L'attente du bouche-à-oreille",
+        "Le SEO, effet immédiat et gratuit"
+      ],
+      "bonne": 1,
+      "indice": "Le naturel prend du temps.",
+      "explication": "L'annonce payante est visible tout de suite ; le SEO se construit en plusieurs mois.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un client publie un avis négatif justifié. Quelle est la meilleure réaction ?",
+      "choix": [
+        "Répondre publiquement et proposer une solution",
+        "Supprimer l'avis en silence",
+        "Insulter le client",
+        "Publier dix faux avis positifs"
+      ],
+      "bonne": 0,
+      "indice": "Les futurs clients lisent la réponse.",
+      "explication": "Une réponse honnête protège l'e-réputation.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Pourquoi l'earned media est-il à la fois précieux et risqué ?",
+      "choix": [
+        "Il est cher mais inutile",
+        "Il est gratuit et entièrement contrôlé",
+        "Il ne touche que les salariés",
+        "Il inspire confiance mais échappe au contrôle de la marque"
+      ],
+      "bonne": 3,
+      "indice": "Ce sont les autres qui parlent.",
+      "explication": "La marque ne choisit ni le message ni le ton.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Une appli de lampe torche demande l'accès aux contacts. Quelle critique RGPD est la plus juste ?",
+      "choix": [
+        "Les contacts ne sont pas des données",
+        "L'appli est trop simple",
+        "Cette donnée n'est pas nécessaire au service",
+        "Le RGPD ne s'applique pas aux applis"
+      ],
+      "bonne": 2,
+      "indice": "Une lampe a-t-elle besoin de ton répertoire ?",
+      "explication": "C'est contraire à la minimisation.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Quel est un risque de la personnalisation poussée à l'extrême ?",
+      "choix": [
+        "Le client se sent surveillé",
+        "Les données deviennent inutiles",
+        "Le site devient gratuit",
+        "Le client reçoit trop peu de publicité"
+      ],
+      "bonne": 0,
+      "indice": "« Comment savent-ils ça ? »",
+      "explication": "La confiance peut se perdre même quand la pratique est légale.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Le taux de fidélité baisse alors que les ventes montent. Que se passe-t-il sans doute ?",
+      "choix": [
+        "Les ventes viennent de nouveaux clients, les anciens partent",
+        "Le CRM est interdit",
+        "Le panier moyen est nul",
+        "Les clients rachètent davantage"
+      ],
+      "bonne": 0,
+      "indice": "D'où viennent ces ventes ?",
+      "explication": "La croissance est fragile, car conquérir coûte plus cher que garder.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Une marque de mode sort 2 articles recyclés sur 4 000 et se dit « responsable ». Quel signe de greenwashing ?",
+      "choix": [
+        "Un label indépendant",
+        "Une preuve chiffrée complète",
+        "Un excès de transparence",
+        "Une action isolée, sans cohérence d'ensemble"
+      ],
+      "bonne": 3,
+      "indice": "Compare 2 et 4 000.",
+      "explication": "La vitrine verte masque le reste de l'activité.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Pourquoi les avis de clients convainquent-ils souvent plus qu'une publicité ?",
+      "choix": [
+        "Ils sont plus longs",
+        "Ils sont toujours vrais",
+        "Ils sont imposés par la loi",
+        "Ils semblent plus sincères car non payés par la marque"
+      ],
+      "bonne": 3,
+      "indice": "Qui parle, et pourquoi ?",
+      "explication": "La source paraît indépendante : cela réduit le risque perçu.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Une campagne d'e-mails est ouverte par 30 % des destinataires mais seul 1 % clique. Que faut-il améliorer ?",
+      "choix": [
+        "L'objet du message",
+        "La taille du fichier client",
+        "Le contenu et l'appel à l'action du message",
+        "L'heure d'ouverture du magasin"
+      ],
+      "bonne": 2,
+      "indice": "Ils ouvrent, puis s'arrêtent.",
+      "explication": "L'objet a fonctionné ; c'est le contenu qui ne fait pas agir.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Campagne A : 10 000 visites, 200 ventes, 4 000 €. Campagne B : 3 000 visites, 150 ventes, 1 500 €. » Laquelle est la plus efficace par vente ?",
+      "choix": [
+        "A : elle apporte plus de ventes",
+        "Les deux se valent",
+        "B : 10 € par vente, contre 20 € pour A",
+        "A : elle apporte trois fois plus de visites sur le site"
+      ],
+      "bonne": 2,
+      "indice": "Divise le budget par les ventes.",
+      "explication": "4 000 ÷ 200 = 20 € ; 1 500 ÷ 150 = 10 €.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Notre eau est 100 % naturelle et neutre en carbone* (*hors transport et bouteille). » Quelle analyse est la plus juste ?",
+      "choix": [
+        "L'argument est prouvé par un label",
+        "La démarche est exemplaire car elle est chiffrée",
+        "L'astérisque cache l'essentiel de l'impact : greenwashing",
+        "Le message est purement institutionnel"
+      ],
+      "bonne": 2,
+      "indice": "Qu'est-ce qui pollue dans une bouteille d'eau ?",
+      "explication": "Transport et emballage pèsent le plus : les exclure trompe le lecteur.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : formulaire de newsletter : « ☑ J'accepte de recevoir les offres » (case déjà cochée). Que faut-il changer ?",
+      "choix": [
+        "Il faut ajouter dix questions sur les goûts",
+        "La case doit être décochée au départ",
+        "La newsletter doit être supprimée",
+        "Le texte doit être écrit en anglais"
+      ],
+      "bonne": 1,
+      "indice": "Qui agit : le site ou la personne ?",
+      "explication": "Le consentement exige un acte clair et positif de la personne.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Budget 5 000 €, food truck inconnu, cible : étudiants du campus. » Quel plan est le plus cohérent ?",
+      "choix": [
+        "Spot à la télévision nationale, à une heure de grande écoute le samedi soir",
+        "Affiches sur le campus, compte avec le menu du jour, stories de clients",
+        "Publicité dans un magazine pour retraités",
+        "Rapport annuel envoyé aux banques"
+      ],
+      "bonne": 1,
+      "indice": "Cible, budget, proximité.",
+      "explication": "Le plan combine paid, owned et earned près de la cible.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Coût pour conquérir un client : 45 €. Programme de fidélité : 8 € par client et par an, 20 points de fidélité en plus. » Que conclure ?",
+      "choix": [
+        "Il faut arrêter de fidéliser",
+        "La fidélité ne se mesure pas",
+        "Le coût de conquête d'un client est négligeable ici",
+        "Le programme de fidélité est un investissement intéressant"
+      ],
+      "bonne": 3,
+      "indice": "Compare 8 € et 45 €.",
+      "explication": "Garder un client coûte ici bien moins que d'en trouver un nouveau.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : « Une vidéo de colis maltraités : 3 millions de vues en 24 h. La marque se tait pendant 6 jours. » Quelle faute principale ?",
+      "choix": [
+        "L'absence de réponse rapide et transparente",
+        "L'excès de communication institutionnelle avant la vidéo",
+        "L'usage du SEO",
+        "Le manque de publicité média"
+      ],
+      "bonne": 0,
+      "indice": "Six jours, c'est long en ligne.",
+      "explication": "En ligne, le silence laisse les autres raconter l'histoire à sa place.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Au bac : « Les données clients sont-elles un atout pour l'entreprise ? » Quel plan est le mieux construit ?",
+      "choix": [
+        "L'histoire d'internet depuis ses débuts",
+        "Oui, sans discussion",
+        "Le RGPD article par article",
+        "Un atout pour personnaliser, mais sous conditions légales et éthiques"
+      ],
+      "bonne": 3,
+      "indice": "Un sujet appelle une nuance.",
+      "explication": "On pèse avantages et limites, puis on conclut sur un usage responsable.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "À qui s'adresse une campagne ? La réponse donne…",
+      "choix": [
+        "la cible",
+        "le budget",
+        "l'objectif",
+        "l'objet"
+      ],
+      "bonne": 0,
+      "indice": "On désigne des personnes.",
+      "explication": "Objet = de quoi, cible = à qui, objectif = pour quel effet.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Un communiqué envoyé aux journalistes relève…",
+      "choix": [
+        "de la promotion des ventes",
+        "du SEA",
+        "des relations publiques",
+        "de la publicité média"
+      ],
+      "bonne": 2,
+      "indice": "On informe sans acheter d'espace.",
+      "explication": "C'est une action hors-média.",
+      "section": 10,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "L'affichage dans le métro est un média.",
+      "vrai": true,
+      "explication": "L'espace publicitaire est acheté.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "La communication institutionnelle vise à vendre un produit précis.",
+      "vrai": false,
+      "explication": "Elle valorise l'image de l'entreprise.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "« Conatif » signifie faire connaître.",
+      "vrai": false,
+      "explication": "Conatif = faire agir ; faire connaître est cognitif.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Le SEO consiste à payer chaque clic.",
+      "vrai": false,
+      "explication": "C'est le SEA ; le SEO est le référencement naturel.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Une adresse e-mail nominative est une donnée personnelle.",
+      "vrai": true,
+      "explication": "Elle permet d'identifier une personne.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "La fidélisation cherche à faire revenir le client.",
+      "vrai": true,
+      "explication": "Carte, avantages, service après-vente, offres ciblées.",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Un argument écologique doit pouvoir être prouvé.",
+      "vrai": true,
+      "explication": "Sinon, c'est du greenwashing.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Publier de faux avis positifs est permis si le produit est bon.",
+      "vrai": false,
+      "explication": "C'est une pratique commerciale trompeuse.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Une publicité payée sur un réseau social est du paid media.",
+      "vrai": true,
+      "explication": "L'espace est acheté par la marque.",
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le RGPD interdit toute utilisation des données clients.",
+      "vrai": false,
+      "explication": "Il l'encadre : base légale, finalité, sécurité, droits.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Une personne peut demander à corriger une donnée fausse.",
+      "vrai": true,
+      "explication": "C'est le droit de rectification.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Le store-to-web consiste à chercher en ligne puis à acheter en magasin.",
+      "vrai": false,
+      "explication": "C'est l'inverse : on voit en magasin, on achète en ligne.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Le taux de clic peut être suivi en temps réel.",
+      "vrai": true,
+      "explication": "C'est un atout du numérique.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Un CRM remplace le consentement du client.",
+      "vrai": false,
+      "explication": "C'est un outil ; les règles du RGPD s'appliquent toujours.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Plus de visiteurs signifie toujours plus de ventes.",
+      "vrai": false,
+      "explication": "Si le taux de conversion chute, les ventes peuvent stagner.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Un même message peut être décliné en paid, owned et earned.",
+      "vrai": true,
+      "explication": "Publicité, compte de la marque, partages des clients.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Reconnaître ses limites peut renforcer la crédibilité d'une marque.",
+      "vrai": true,
+      "explication": "La transparence est un signe de sincérité.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Une entreprise doit effacer immédiatement toutes les factures d'un client qui le demande.",
+      "vrai": false,
+      "explication": "La loi impose de conserver certains documents comptables.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Un bon référencement naturel demande du temps.",
+      "vrai": true,
+      "explication": "Il dépend du contenu, de la structure et de la notoriété du site.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Une campagne avec moins de ventes peut être plus rentable.",
+      "vrai": true,
+      "explication": "Tout dépend de son coût et du panier moyen.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une pratique légale ne peut pas nuire à l'image d'une marque.",
+      "vrai": false,
+      "explication": "Un ciblage légal mais jugé intrusif peut choquer les clients.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Un taux de transformation peut monter parce que le nombre de visiteurs baisse.",
+      "vrai": true,
+      "explication": "Il faut toujours regarder aussi le nombre d'acheteurs.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Un seul produit recyclé suffit à rendre une marque responsable.",
+      "vrai": false,
+      "explication": "La démarche doit être cohérente sur toute l'activité.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Une story publiée par un client satisfait est du earned media.",
+      "vrai": true,
+      "explication": "La marque ne l'a ni payée ni publiée.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "v25",
+      "texte": "Le référencement payant continue à attirer des visiteurs quand on arrête de payer.",
+      "vrai": false,
+      "explication": "L'annonce disparaît dès que le budget s'arrête.",
+      "section": 7,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "400 visiteurs, 12 acheteurs. Calcule le taux de conversion, en %.",
+      "reponse": 3,
+      "unite": "%",
+      "indice": "Acheteurs ÷ visiteurs × 100.",
+      "explication": "12 ÷ 400 × 100 = 3 %.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Chiffre d'affaires : 9 000 € pour 150 commandes. Calcule le panier moyen, en euros.",
+      "reponse": 60,
+      "unite": "€",
+      "indice": "Divise par les commandes.",
+      "explication": "9 000 ÷ 150 = 60 €.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Un e-mail est envoyé à 20 000 personnes, 600 cliquent. Calcule le taux de clic, en %.",
+      "reponse": 3,
+      "unite": "%",
+      "indice": "Clics ÷ envois.",
+      "explication": "600 ÷ 20 000 × 100 = 3 %.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Sur 1 500 clients de l'an dernier, 1 050 ont racheté. Calcule le taux de fidélité, en %.",
+      "reponse": 70,
+      "unite": "%",
+      "indice": "Ceux qui reviennent ÷ tous.",
+      "explication": "1 050 ÷ 1 500 × 100 = 70 %.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Une campagne SEA coûte 900 € pour 1 800 clics. Calcule le coût d'un clic, en euros.",
+      "reponse": 0.5,
+      "unite": "€",
+      "tolerance": 0.01,
+      "indice": "Budget ÷ clics.",
+      "explication": "900 ÷ 1 800 = 0,50 €.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "12 000 visiteurs, 2,5 % de conversion, panier moyen de 40 €. Calcule le chiffre d'affaires, en euros.",
+      "reponse": 12000,
+      "unite": "€",
+      "indice": "Trouve d'abord les commandes.",
+      "explication": "12 000 × 2,5 % = 300 commandes ; 300 × 40 = 12 000 €.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Le taux de transformation passe de 2 % à 3 % pour 5 000 visiteurs. Combien d'acheteurs en plus ?",
+      "reponse": 50,
+      "indice": "Compare les deux nombres d'acheteurs.",
+      "explication": "150 − 100 = 50 acheteurs.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Une campagne de 2 400 € a apporté 80 nouveaux clients. Calcule le coût d'acquisition d'un client, en euros.",
+      "reponse": 30,
+      "unite": "€",
+      "indice": "Budget ÷ nouveaux clients.",
+      "explication": "2 400 ÷ 80 = 30 €.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : 1 000 € de publicité, 2 500 clics, 4 % de conversion, marge de 15 € par vente. Calcule le gain net de la campagne, en euros.",
+      "reponse": 500,
+      "unite": "€",
+      "indice": "Ventes, puis marge, puis coût.",
+      "explication": "2 500 × 4 % = 100 ventes ; 1 500 € de marge − 1 000 = 500 €.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : 4 000 clients, 60 % fidèles. Un programme porte la fidélité à 75 % et chaque fidèle rapporte 20 € de marge. Calcule la marge supplémentaire, en euros.",
+      "reponse": 12000,
+      "unite": "€",
+      "indice": "Combien de fidèles en plus ?",
+      "explication": "15 points de 4 000 = 600 clients ; 600 × 20 = 12 000 €.",
+      "section": 12,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Une fiche reçoit 90 avis positifs et 30 négatifs. Calcule la part d'avis positifs, en %.",
+      "reponse": 75,
+      "unite": "%",
+      "indice": "Total des avis d'abord.",
+      "explication": "90 ÷ 120 × 100 = 75 %.",
+      "section": 4,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Média ou hors-média ?",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Média"
+        },
+        {
+          "id": "c2",
+          "libelle": "Hors-média"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Bannière payante",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Spot télévisé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Page dans un magazine",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Salon professionnel",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Communiqué de presse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Échantillon gratuit",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Connaître, aimer, agir",
+      "consigne": "Classe chaque message.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cognitif"
+        },
+        {
+          "id": "c2",
+          "libelle": "Affectif"
+        },
+        {
+          "id": "c3",
+          "libelle": "Conatif"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« La marque qui prend soin de vous »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Commandez maintenant »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "« Nouveau : découvrez Oriza »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Plus que deux jours »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "« Ce goût qui vous rappelle l'enfance »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "« Nous ouvrons rue des Lilas »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Paid, owned ou earned ?",
+      "consigne": "Classe chaque support.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Paid"
+        },
+        {
+          "id": "c2",
+          "libelle": "Owned"
+        },
+        {
+          "id": "c3",
+          "libelle": "Earned"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Photo partagée par un client",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Vitrine du magasin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Lien sponsorisé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Newsletter de la marque",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Affiche louée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Article d'un journaliste",
+          "categorie": "c3"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "SEO ou SEA ?",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "SEO"
+        },
+        {
+          "id": "c2",
+          "libelle": "SEA"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Choisir de bons titres",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Accélérer le chargement du site",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Payer une annonce au clic",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Acheter un mot-clé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Écrire un guide utile",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Données et RGPD : permis ou non ?",
+      "consigne": "Classe chaque pratique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Admis"
+        },
+        {
+          "id": "c2",
+          "libelle": "À corriger"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Vendre le fichier sans informer",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Case à cocher vide pour les cookies publicitaires",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Collecter la religion pour livrer une pizza",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Case de consentement déjà cochée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Lien de désinscription visible",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Sincère ou greenwashing ?",
+      "consigne": "Classe chaque message.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Sincère"
+        },
+        {
+          "id": "c2",
+          "libelle": "Greenwashing"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Label vérifié par un tiers",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« -18 % d'eau en 2026, rapport en ligne »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Notre transport reste à améliorer »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Produit ami de la nature »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Feuille verte dessinée par la marque",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Dans quel sens va le client ?",
+      "consigne": "Classe chaque parcours.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Web-to-store"
+        },
+        {
+          "id": "c2",
+          "libelle": "Store-to-web"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Chercher les horaires puis venir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Essayer puis acheter sur l'appli",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Réserver en ligne, retirer en boutique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Scanner un code en rayon puis commander",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Finalité, base légale, minimisation, droits",
+      "consigne": "À quelle question du RGPD répond chaque phrase ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Finalité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Base légale"
+        },
+        {
+          "id": "c3",
+          "libelle": "Minimisation"
+        },
+        {
+          "id": "c4",
+          "libelle": "Droits"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Vous avez donné votre accord »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Le contrat l'exige »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Vous pouvez tout faire effacer »",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "« Pour livrer votre colis »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "« Vous pouvez accéder à vos données »",
+          "categorie": "c4"
+        },
+        {
+          "id": "e6",
+          "texte": "« Nous ne demandons pas votre âge »",
+          "categorie": "c3"
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Conquérir ou fidéliser ?",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Conquérir"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fidéliser"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Publicité auprès de non-clients",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Invitation réservée aux abonnés",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Offre de première commande",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Cadeau au 10e achat",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Suivi après réparation",
+          "categorie": "c2"
+        }
+      ],
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Quel indicateur regarder ?",
+      "consigne": "Associe la question au bon indicateur.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Taux de clic"
+        },
+        {
+          "id": "c2",
+          "libelle": "Taux de conversion"
+        },
+        {
+          "id": "c3",
+          "libelle": "Panier moyen"
+        },
+        {
+          "id": "c4",
+          "libelle": "Taux de fidélité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les clients reviennent-ils ?",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Combien dépense-t-on par commande ?",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Le message donne-t-il envie d'aller voir ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les visiteurs achètent-ils ?",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Preuve ou simple affirmation ?",
+      "consigne": "Sujet : « La marque Écru est-elle sincère ? » Trie les éléments du dossier.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Preuve utilisable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Simple affirmation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Une mode plus verte »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "62 % de coton certifié, contrôlé par un tiers",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "9 000 vêtements repris en 2026",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Logo vert",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "« Nous aimons la planète »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "c12",
+      "titre": "Commerciale ou institutionnelle ?",
+      "consigne": "Classe chaque message.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Commerciale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Institutionnelle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Nos chaises à 49 € »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Partenaire du musée depuis 10 ans »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« 200 emplois créés dans la région »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Deux pizzas achetées, une offerte »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le food truck Tajine & Cie",
+      "contexte": "Un food truck publie son menu chaque matin, paie une annonce locale et reçoit des photos de clients.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Le menu publié sur son compte est…",
+          "choix": [
+            "earned",
+            "owned",
+            "paid"
+          ],
+          "bonne": 1,
+          "explication": "Le compte lui appartient.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "L'annonce locale est…",
+          "choix": [
+            "paid",
+            "owned",
+            "earned"
+          ],
+          "bonne": 0,
+          "explication": "L'espace est payé.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Les photos des clients sont…",
+          "choix": [
+            "owned",
+            "earned",
+            "paid"
+          ],
+          "bonne": 1,
+          "explication": "Les clients en parlent d'eux-mêmes.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le formulaire de la salle de sport",
+      "contexte": "Pour un essai gratuit, une salle demande nom, e-mail, numéro de téléphone, religion et revenu.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelles données sont inutiles ?",
+          "choix": [
+            "Le nom et l'e-mail",
+            "Aucune",
+            "La religion et le revenu"
+          ],
+          "bonne": 2,
+          "explication": "Elles ne servent pas à organiser un essai.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quel principe est en jeu ?",
+          "choix": [
+            "Le référencement",
+            "L'alignement",
+            "La minimisation"
+          ],
+          "bonne": 2,
+          "explication": "On collecte seulement le nécessaire.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "La salle veut envoyer sa newsletter aux personnes non clientes. Il lui faut…",
+          "choix": [
+            "une remise",
+            "leur adresse postale",
+            "leur consentement"
+          ],
+          "bonne": 2,
+          "explication": "C'est de la prospection de particuliers.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le site Papeo",
+      "contexte": "Papeo reçoit 6 000 visiteurs, enregistre 180 commandes et 5 400 € de chiffre d'affaires.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le taux de conversion ?",
+          "choix": [
+            "3 %",
+            "1,8 %",
+            "30 %"
+          ],
+          "bonne": 0,
+          "explication": "180 ÷ 6 000 × 100 = 3 %.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le panier moyen ?",
+          "choix": [
+            "30 €",
+            "90 €",
+            "33 €"
+          ],
+          "bonne": 0,
+          "explication": "5 400 ÷ 180 = 30 €.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "« Livraison offerte dès 40 € » vise à augmenter…",
+          "choix": [
+            "le taux d'ouverture",
+            "le panier moyen",
+            "le nombre de visiteurs"
+          ],
+          "bonne": 1,
+          "explication": "Le client ajoute un article pour atteindre le seuil.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le bad buzz du traiteur",
+      "contexte": "Un client publie la photo d'un plat abîmé : 800 partages. Le traiteur supprime le commentaire ; la capture d'écran circule, 9 000 partages.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle a été l'erreur ?",
+          "choix": [
+            "Avoir un compte",
+            "Publier trop de photos",
+            "Supprimer au lieu de répondre"
+          ],
+          "bonne": 2,
+          "explication": "La suppression donne l'impression de cacher.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Que fallait-il répondre ?",
+          "choix": [
+            "Des excuses, une explication, un geste",
+            "Rien",
+            "« C'est faux »"
+          ],
+          "bonne": 0,
+          "explication": "Une réponse honnête montre du respect.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quel média est touché ?",
+          "choix": [
+            "La presse écrite payante",
+            "Le paid media",
+            "L'earned media"
+          ],
+          "bonne": 2,
+          "explication": "Ce sont les internautes qui parlent.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La librairie Marge",
+      "contexte": "1 200 clients au fichier, 480 ont racheté dans l'année. Une offre d'anniversaire est testée : 660 rachats l'année suivante.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel était le taux de fidélité ?",
+          "choix": [
+            "25 %",
+            "48 %",
+            "40 %"
+          ],
+          "bonne": 2,
+          "explication": "480 ÷ 1 200 × 100 = 40 %.",
+          "section": 12
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le nouveau taux ?",
+          "choix": [
+            "55 %",
+            "15 %",
+            "66 %"
+          ],
+          "bonne": 0,
+          "explication": "660 ÷ 1 200 × 100 = 55 %.",
+          "section": 12
+        },
+        {
+          "id": "s3",
+          "question": "Peut-on affirmer que l'offre explique toute la hausse ?",
+          "choix": [
+            "Non, le taux a baissé",
+            "Oui, sans aucun doute",
+            "Non, d'autres causes sont possibles"
+          ],
+          "bonne": 2,
+          "explication": "Il faudrait comparer avec des clients qui n'ont pas reçu l'offre.",
+          "section": 12
+        }
+      ],
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : le festival Ondes",
+      "contexte": "Document : festival étudiant, 1re édition, budget 6 000 €, 3 000 billets à vendre. Sondage : 82 % des étudiants n'en ont jamais entendu parler ; 70 % suivent des comptes locaux de sorties.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel objectif est prioritaire ?",
+          "choix": [
+            "Conatif",
+            "Affectif",
+            "Cognitif"
+          ],
+          "bonne": 2,
+          "explication": "82 % ne connaissent pas le festival.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "Quelle action suit le mieux le document ?",
+          "choix": [
+            "Un partenariat avec les comptes locaux",
+            "Une publicité télévisée nationale",
+            "Un courrier aux parents"
+          ],
+          "bonne": 0,
+          "explication": "70 % de la cible suit ces comptes.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Quelle obligation respecter avec ces comptes s'ils sont payés ?",
+          "choix": [
+            "Publier de faux avis",
+            "Afficher clairement le caractère publicitaire",
+            "Garder le paiement secret"
+          ],
+          "bonne": 1,
+          "explication": "Le partenariat rémunéré doit être signalé.",
+          "section": 11
+        },
+        {
+          "id": "s4",
+          "question": "Quel indicateur mesurera l'objectif conatif ensuite ?",
+          "choix": [
+            "Le nombre de billets vendus par lien",
+            "Le nombre d'affiches imprimées",
+            "La couleur du logo"
+          ],
+          "bonne": 0,
+          "explication": "Il mesure le passage à l'action.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : Denimo se met au vert",
+      "contexte": "Document : Denimo, jeans à bas prix, annonce « une collection responsable » : 3 modèles sur 500, sans label. Une ONG publie : « 97 % de la production inchangée ». Les avis passent de 4,1 à 2,9 sur 5.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle part des modèles est concernée ?",
+          "choix": [
+            "3 %",
+            "0,6 %",
+            "6 %"
+          ],
+          "bonne": 1,
+          "explication": "3 ÷ 500 × 100 = 0,6 %.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Comment qualifier cette communication ?",
+          "choix": [
+            "Du greenwashing",
+            "Du bouche-à-oreille",
+            "Une démarche prouvée"
+          ],
+          "bonne": 0,
+          "explication": "Action isolée, sans preuve.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Que traduit la chute des avis ?",
+          "choix": [
+            "Un meilleur référencement",
+            "Une hausse de la fidélité",
+            "Une e-réputation dégradée"
+          ],
+          "bonne": 2,
+          "explication": "L'image en ligne se détériore.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Quelle réponse serait crédible ?",
+          "choix": [
+            "Changer la couleur du logo",
+            "Attaquer l'ONG sans répondre sur le fond",
+            "Publier des objectifs chiffrés et un contrôle indépendant"
+          ],
+          "bonne": 2,
+          "explication": "Il faut des preuves, de la transparence et de la cohérence.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : l'enseigne Goûtéo et ses données",
+      "contexte": "Document : Goûtéo suit les achats de 200 000 porteurs de carte. Les offres ciblées sont utilisées 4 fois plus que les offres générales. 38 % des clients trouvent ce suivi « gênant » ; 12 % ont trouvé où le désactiver.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel avantage le document prouve-t-il ?",
+          "choix": [
+            "Des offres ciblées plus efficaces",
+            "Un coût nul du programme",
+            "Un consentement général"
+          ],
+          "bonne": 0,
+          "explication": "Elles sont utilisées 4 fois plus.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quelle limite montre-t-il ?",
+          "choix": [
+            "Une partie des clients se sent surveillée",
+            "Les données sont fausses",
+            "Les clients ignorent les offres"
+          ],
+          "bonne": 0,
+          "explication": "38 % jugent le suivi gênant.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Que révèle le chiffre de 12 % ?",
+          "choix": [
+            "Un excès d'information",
+            "Un manque de transparence sur les choix",
+            "Une forte opposition"
+          ],
+          "bonne": 1,
+          "explication": "Peu de clients savent comment exercer leurs droits.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle recommandation conclut le mieux ?",
+          "choix": [
+            "Supprimer la carte",
+            "Cacher davantage le réglage",
+            "Garder le ciblage en rendant les réglages clairs et simples"
+          ],
+          "bonne": 2,
+          "explication": "On concilie performance, droits et confiance.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    }
+  ]
+}
