@@ -1,0 +1,2060 @@
+{
+  "id": "hg-h1",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Totalitarisme",
+      "verso": "Régime qui veut contrôler toute la vie des individus",
+      "section": 19,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "30 janvier 1933",
+      "verso": "Hitler est nommé chancelier",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Octobre 1922",
+      "verso": "Marche sur Rome : Mussolini arrive au pouvoir",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Goulag",
+      "verso": "Camps de travail forcé en URSS",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Lois de Nuremberg (1935)",
+      "verso": "Privent les Juifs allemands de leurs droits",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "1er septembre 1939",
+      "verso": "L'Allemagne envahit la Pologne",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Génocide",
+      "verso": "Extermination programmée d'un groupe humain",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Conférence de Wannsee (janvier 1942)",
+      "verso": "Organise la « solution finale »",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "18 juin 1940",
+      "verso": "Appel du général de Gaulle depuis Londres",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Vichy",
+      "verso": "Régime autoritaire de Pétain, qui collabore avec l'Allemagne",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Jean Moulin",
+      "verso": "Unifie la Résistance ; premier CNR en mai 1943",
+      "section": 17,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "8 mai 1945",
+      "verso": "Capitulation allemande : fin de la guerre en Europe",
+      "section": 9,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "En quelle année Hitler devient-il chancelier ?",
+      "choix": [
+        "1945",
+        "1923",
+        "1933",
+        "1939"
+      ],
+      "bonne": 2,
+      "indice": "Quatre ans après le krach.",
+      "explication": "Il est nommé le 30 janvier 1933.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Quel titre porte Mussolini ?",
+      "choix": [
+        "Le Führer",
+        "Le maréchal",
+        "Le Duce",
+        "Le tsar"
+      ],
+      "bonne": 2,
+      "indice": "Cela veut dire « guide » en italien.",
+      "explication": "Hitler, lui, est le Führer.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Qui dirige l'URSS à partir de la fin des années 1920 ?",
+      "choix": [
+        "Goebbels",
+        "Staline",
+        "Trotski",
+        "Lénine"
+      ],
+      "bonne": 1,
+      "indice": "Son surnom signifie « homme d'acier ».",
+      "explication": "Il écarte ses rivaux après la mort de Lénine.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Quel traité humilie l'Allemagne en 1919 ?",
+      "choix": [
+        "Versailles",
+        "Munich",
+        "Rome",
+        "Maastricht"
+      ],
+      "bonne": 0,
+      "indice": "Les Allemands le nomment « Diktat ».",
+      "explication": "Il impose des réparations et la perte de territoires.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Quelle crise éclate en 1929 ?",
+      "choix": [
+        "La crise du pétrole",
+        "La crise de Suez",
+        "La crise de Cuba",
+        "La crise économique mondiale"
+      ],
+      "bonne": 3,
+      "indice": "Elle part de Wall Street.",
+      "explication": "Le krach du 24 octobre la déclenche.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Dans un régime totalitaire, combien de partis sont autorisés ?",
+      "choix": [
+        "Aucune limite",
+        "Deux",
+        "Un seul",
+        "Cinq"
+      ],
+      "bonne": 2,
+      "indice": "On parle de parti…",
+      "explication": "Le parti unique se confond avec l'État.",
+      "section": 19,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "La police politique nazie s'appelle…",
+      "choix": [
+        "la Gestapo",
+        "l'OVRA",
+        "le NKVD",
+        "le CNR"
+      ],
+      "bonne": 0,
+      "indice": "C'est un mot allemand.",
+      "explication": "Le NKVD est soviétique, l'OVRA italienne.",
+      "section": 19,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel pays est envahi le 1er septembre 1939 ?",
+      "choix": [
+        "La Grèce",
+        "La France",
+        "La Pologne",
+        "L'URSS"
+      ],
+      "bonne": 2,
+      "indice": "Il est à l'est de l'Allemagne.",
+      "explication": "La guerre commence en Europe.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Quel événement fait entrer les États-Unis en guerre ?",
+      "choix": [
+        "Pearl Harbor",
+        "Montoire",
+        "Stalingrad",
+        "Munich"
+      ],
+      "bonne": 0,
+      "indice": "Une base navale dans le Pacifique.",
+      "explication": "Le Japon l'attaque le 7 décembre 1941.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Que désigne la Shoah ?",
+      "choix": [
+        "La révolution russe",
+        "Le génocide des Juifs d'Europe",
+        "La défaite de 1940",
+        "La crise de 1929"
+      ],
+      "bonne": 1,
+      "indice": "Le mot hébreu signifie « catastrophe ».",
+      "explication": "Environ six millions de Juifs sont assassinés.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quelle est la devise de Vichy ?",
+      "choix": [
+        "Liberté, Égalité, Fraternité",
+        "Un peuple, un roi",
+        "Ordre et Progrès",
+        "Travail, Famille, Patrie"
+      ],
+      "bonne": 3,
+      "indice": "Trois mots remplacent la devise républicaine.",
+      "explication": "C'est le programme de la Révolution nationale.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Qui lance l'appel du 18 juin 1940 ?",
+      "choix": [
+        "Jean Moulin",
+        "Pétain",
+        "Laval",
+        "De Gaulle"
+      ],
+      "bonne": 3,
+      "indice": "Il parle depuis Londres.",
+      "explication": "Il refuse l'armistice et incarne la France libre.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Quand a lieu le débarquement de Normandie ?",
+      "choix": [
+        "Le 18 juin 1940",
+        "Le 6 juin 1944",
+        "Le 8 mai 1945",
+        "Le 22 juin 1941"
+      ],
+      "bonne": 1,
+      "indice": "On l'appelle le « Jour J ».",
+      "explication": "Il ouvre un front à l'Ouest.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi la République de Weimar est-elle fragile ?",
+      "choix": [
+        "Elle refuse le vote",
+        "Crises économiques et instabilité politique",
+        "Elle a gagné la guerre",
+        "Elle a trop de colonies"
+      ],
+      "bonne": 1,
+      "indice": "Pense à 1923 et à 1929.",
+      "explication": "Hyperinflation puis chômage de masse la minent.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Comment Hitler obtient-il le poste de chancelier ?",
+      "choix": [
+        "Par héritage",
+        "Il est nommé légalement par Hindenburg",
+        "Par un coup d'État militaire",
+        "Par une guerre civile"
+      ],
+      "bonne": 1,
+      "indice": "Le putsch de 1923 avait échoué.",
+      "explication": "Il détruit ensuite la démocratie de l'intérieur.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "À quoi sert l'incendie du Reichstag aux nazis ?",
+      "choix": [
+        "À suspendre les libertés",
+        "À détruire la Gestapo",
+        "À fêter la victoire",
+        "À signer la paix"
+      ],
+      "bonne": 0,
+      "indice": "Il a lieu en février 1933.",
+      "explication": "Il sert de prétexte à la répression.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Qu'est-ce que la collectivisation ?",
+      "choix": [
+        "Le retour des tsars",
+        "La vente des usines",
+        "Le partage volontaire des récoltes",
+        "La mise en commun forcée des terres"
+      ],
+      "bonne": 3,
+      "indice": "Elle crée les kolkhozes.",
+      "explication": "Les paysans qui résistent sont réprimés.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Un plan quinquennal fixe des objectifs sur…",
+      "choix": [
+        "vingt ans",
+        "cinq ans",
+        "dix ans",
+        "un an"
+      ],
+      "bonne": 1,
+      "indice": "« Quin » évoque le nombre cinq.",
+      "explication": "Il sert à industrialiser à marche forcée.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Que signifie « espace vital » dans l'idéologie nazie ?",
+      "choix": [
+        "Protéger la nature",
+        "Explorer l'espace",
+        "Conquérir des territoires à l'Est",
+        "Créer des parcs"
+      ],
+      "bonne": 2,
+      "indice": "En allemand : Lebensraum.",
+      "explication": "Il annonce la guerre contre la Pologne et l'URSS.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Que font les démocraties à Munich en 1938 ?",
+      "choix": [
+        "Elles cèdent devant Hitler",
+        "Elles signent l'armistice",
+        "Elles arrêtent Mussolini",
+        "Elles déclarent la guerre"
+      ],
+      "bonne": 0,
+      "indice": "Il s'agit de la Tchécoslovaquie.",
+      "explication": "On espère sauver la paix, en vain.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Pourquoi le pacte germano-soviétique surprend-il en 1939 ?",
+      "choix": [
+        "Il interdit la guerre partout",
+        "Il est signé par la France",
+        "Il crée l'ONU",
+        "Il unit deux régimes ennemis par idéologie"
+      ],
+      "bonne": 3,
+      "indice": "Nazisme et communisme se combattaient.",
+      "explication": "Il laisse à Hitler les mains libres à l'Ouest.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Pourquoi parle-t-on de guerre totale ?",
+      "choix": [
+        "Elle dure un seul jour",
+        "Elle ne touche que les soldats",
+        "Elle a lieu dans un seul pays",
+        "Toutes les ressources et la population sont mobilisées"
+      ],
+      "bonne": 3,
+      "indice": "Usines, propagande, science, civils…",
+      "explication": "La limite entre front et arrière disparaît.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Quelle différence sépare camp de concentration et centre d'extermination ?",
+      "choix": [
+        "Le premier est une ville",
+        "Le second est une prison légère",
+        "Aucune",
+        "Le second est conçu pour tuer immédiatement"
+      ],
+      "bonne": 3,
+      "indice": "Pense aux chambres à gaz.",
+      "explication": "Le premier enferme et exploite, souvent jusqu'à la mort.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Que font les Einsatzgruppen à partir de 1941 ?",
+      "choix": [
+        "Ils distribuent des vivres",
+        "Ils libèrent des camps",
+        "Ils défendent Stalingrad",
+        "Ils fusillent en masse des Juifs à l'Est"
+      ],
+      "bonne": 3,
+      "indice": "On parle de « Shoah par balles ».",
+      "explication": "Ces unités suivent l'armée allemande.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Que se passe-t-il le 10 juillet 1940 ?",
+      "choix": [
+        "De Gaulle entre dans Paris",
+        "Pétain reçoit les pleins pouvoirs",
+        "La France gagne la guerre",
+        "Le CNR est créé"
+      ],
+      "bonne": 1,
+      "indice": "C'est la fin de la IIIe République.",
+      "explication": "L'État français est installé à Vichy.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Quel rôle joue la police française lors de la rafle du Vél' d'Hiv ?",
+      "choix": [
+        "Elle s'y oppose",
+        "Elle est absente",
+        "Elle arrête les familles juives",
+        "Elle juge les Allemands"
+      ],
+      "bonne": 2,
+      "indice": "Juillet 1942, à Paris.",
+      "explication": "Plus de 13 000 personnes sont arrêtées.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q27",
+      "question": "Le parti nazi passe de 12 à 230 députés entre 1928 et 1932. Quel facteur explique le mieux ce bond ?",
+      "choix": [
+        "La victoire de Stalingrad",
+        "La fin de la guerre",
+        "La mort de Lénine",
+        "La crise et le chômage de masse"
+      ],
+      "bonne": 3,
+      "indice": "Que se passe-t-il en 1929 ?",
+      "explication": "La misère pousse des électeurs vers les extrêmes.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quel point distingue le plus nettement le nazisme du stalinisme ?",
+      "choix": [
+        "L'existence d'un chef",
+        "Un parti unique",
+        "La propagande",
+        "Une idéologie fondée sur la race"
+      ],
+      "bonne": 3,
+      "indice": "Les trois autres traits sont communs.",
+      "explication": "Le stalinisme parle de classes, le nazisme de « races ».",
+      "section": 20,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Pourquoi les régimes totalitaires encadrent-ils la jeunesse ?",
+      "choix": [
+        "Pour former un « homme nouveau » dévoué",
+        "Pour éviter le sport",
+        "Pour imiter les démocraties",
+        "Pour réduire l'école"
+      ],
+      "bonne": 0,
+      "indice": "On agit tôt sur les esprits.",
+      "explication": "L'embrigadement prépare l'obéissance.",
+      "section": 19,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Sur une affiche, le chef est immense et la foule minuscule. Que veut-on faire comprendre ?",
+      "choix": [
+        "Le chef est modeste",
+        "Le chef guide et domine une masse unie",
+        "Le peuple décide",
+        "La foule est libre"
+      ],
+      "bonne": 1,
+      "indice": "Observe la taille des personnages.",
+      "explication": "La composition met en scène le culte du chef.",
+      "section": 18,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Une affiche soviétique montre des paysans heureux en 1933. Que doit faire l'historien ?",
+      "choix": [
+        "La confronter à la réalité de la famine",
+        "La jeter",
+        "La croire, elle est d'époque",
+        "Changer sa date"
+      ],
+      "bonne": 0,
+      "indice": "Que se passe-t-il en Ukraine ?",
+      "explication": "La propagande cache la violence de la collectivisation.",
+      "section": 18,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Pourquoi 1942-1943 est-il un tournant ?",
+      "choix": [
+        "L'Axe subit ses premières grandes défaites",
+        "L'ONU est créée",
+        "La guerre commence",
+        "La France capitule"
+      ],
+      "bonne": 0,
+      "indice": "Stalingrad, El-Alamein, Midway.",
+      "explication": "L'initiative passe aux Alliés.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Pourquoi dit-on que la Shoah est « planifiée » ?",
+      "choix": [
+        "Elle est l'effet des bombardements",
+        "Elle est décidée, organisée et administrée par un État",
+        "Elle est due au hasard",
+        "Elle a duré un jour"
+      ],
+      "bonne": 1,
+      "indice": "Pense à Wannsee.",
+      "explication": "Transports, listes et camps supposent une organisation.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Le statut des Juifs d'octobre 1940 n'est pas exigé par l'occupant. Que prouve ce fait ?",
+      "choix": [
+        "Vichy a son propre antisémitisme",
+        "Vichy ignore la loi",
+        "Vichy est neutre",
+        "Vichy résiste"
+      ],
+      "bonne": 0,
+      "indice": "Qui en a pris l'initiative ?",
+      "explication": "Le régime est acteur, non simple exécutant.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Pourquoi l'unification de la Résistance est-elle décisive ?",
+      "choix": [
+        "Elle supprime les maquis",
+        "Elle met fin à la guerre",
+        "Elle crée Vichy",
+        "Elle la rend plus efficace et légitime de Gaulle"
+      ],
+      "bonne": 3,
+      "indice": "C'est la mission de Jean Moulin.",
+      "explication": "Le CNR rassemble mouvements, partis et syndicats.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Range du plus ancien au plus récent.",
+      "choix": [
+        "Pologne, Munich, Anschluss, Nuremberg",
+        "Nuremberg, Anschluss, Munich, invasion de la Pologne",
+        "Anschluss, Pologne, Nuremberg, Munich",
+        "Munich, Nuremberg, Pologne, Anschluss"
+      ],
+      "bonne": 1,
+      "indice": "1935, 1938, 1938, 1939.",
+      "explication": "La pression nazie augmente par étapes.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Quel lien existe entre collectivisation et industrialisation chez Staline ?",
+      "choix": [
+        "Les usines nourrissent les koulaks",
+        "Les deux sont abandonnées en 1930",
+        "Il n'y en a aucun",
+        "Les récoltes prises aux paysans financent l'industrie"
+      ],
+      "bonne": 3,
+      "indice": "À quoi sert le blé réquisitionné ?",
+      "explication": "Les campagnes paient le prix de l'effort industriel.",
+      "section": 13,
+      "niveau": 3
+    },
+    {
+      "id": "q38",
+      "question": "Document : discours de Goebbels à la radio, 1933. Quelle présentation est la meilleure ?",
+      "choix": [
+        "Une lettre privée",
+        "Un texte allemand assez long, qui date de l'époque du nazisme et qui parle de politique",
+        "Discours du ministre de la Propagande destiné à toute la population, source orientée",
+        "Un texte objectif sur l'Allemagne"
+      ],
+      "bonne": 2,
+      "indice": "Nature, auteur, destinataire, intérêt.",
+      "explication": "On signale d'emblée le but du document.",
+      "section": 18,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Sujet : « Des totalitarismes comparables ? » Quel plan convient ?",
+      "choix": [
+        "La vie de Hitler ; la vie de Staline ; la vie de Mussolini, de la naissance à la mort",
+        "Des méthodes communes ; des idéologies différentes ; des violences de nature distincte",
+        "1922 ; 1933 ; 1945",
+        "Italie ; Italie ; Italie"
+      ],
+      "bonne": 1,
+      "indice": "Comparer, c'est croiser par thèmes.",
+      "explication": "Un plan par pays empêche la comparaison.",
+      "section": 20,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : horaires de trains vers Auschwitz signés par des employés. Qu'apporte ce document ?",
+      "choix": [
+        "La preuve que personne ne savait rien de ce qui se passait à l'Est de l'Europe",
+        "La participation d'administrations ordinaires au crime",
+        "La date de la Libération",
+        "Le détail des combats"
+      ],
+      "bonne": 1,
+      "indice": "Qui signe ?",
+      "explication": "Le génocide mobilise une bureaucratie entière.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Un texte de 1940 dit : « J'entre aujourd'hui dans la voie de la collaboration. » Qui parle, et après quel événement ?",
+      "choix": [
+        "Hindenburg, après 1933",
+        "Jean Moulin, après Caluire",
+        "Pétain, après l'entrevue de Montoire",
+        "De Gaulle, après son arrivée à Londres et son premier discours à la BBC"
+      ],
+      "bonne": 2,
+      "indice": "Octobre 1940.",
+      "explication": "La poignée de main avec Hitler scelle ce choix.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Quelle relation de causes est la plus juste ?",
+      "choix": [
+        "Hitler cause la crise de 1929",
+        "Guerre et crises fragilisent les démocraties ; les partis extrêmes en profitent",
+        "La paix crée la prospérité",
+        "Le traité de Versailles provoque à lui seul, directement, le nazisme et la guerre de 1939"
+      ],
+      "bonne": 1,
+      "indice": "Méfie-toi de la cause unique.",
+      "explication": "Plusieurs facteurs se combinent.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Pourquoi la guerre à l'Est est-elle dite « d'anéantissement » ?",
+      "choix": [
+        "Elle se déroule en hiver",
+        "Les civils y sont visés au nom d'une idéologie raciale",
+        "Les armées allemandes et soviétiques y utilisent davantage de chars et d'avions qu'à l'Ouest",
+        "Elle dure moins longtemps"
+      ],
+      "bonne": 1,
+      "indice": "Qui meurt, et pourquoi ?",
+      "explication": "Juifs et Slaves sont traités en ennemis à éliminer.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Quelle phrase répond le mieux à « Une France ou deux France en 1940-1944 ? »",
+      "choix": [
+        "Tous ont collaboré",
+        "Tous les Français ont été résistants dès le premier jour, à Londres comme dans les maquis",
+        "La France n'existait plus",
+        "Vichy et la Résistance s'opposent, mais beaucoup de Français attendent ou s'adaptent"
+      ],
+      "bonne": 3,
+      "indice": "Évite les deux excès.",
+      "explication": "Les attitudes sont variées et évoluent.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "q45",
+      "question": "Quel livre Hitler publie-t-il en 1925 ?",
+      "choix": [
+        "Mein Kampf",
+        "Germinal",
+        "1984",
+        "Le Capital"
+      ],
+      "bonne": 0,
+      "indice": "Le titre signifie « Mon combat ».",
+      "explication": "Il y expose son programme raciste et antisémite.",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "q46",
+      "question": "Que sont les Grandes Purges ?",
+      "choix": [
+        "Une vague d'arrestations et d'exécutions en URSS",
+        "Une réforme des hôpitaux",
+        "Une alliance militaire",
+        "Une famine allemande"
+      ],
+      "bonne": 0,
+      "indice": "1936-1938.",
+      "explication": "Elles frappent aussi le Parti et l'armée.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q47",
+      "question": "Quel événement de 1945 concerne Pétain ?",
+      "choix": [
+        "Son élection",
+        "Son procès et sa condamnation",
+        "Son départ à Londres",
+        "Sa victoire à Verdun"
+      ],
+      "bonne": 1,
+      "indice": "La peine de mort est commuée.",
+      "explication": "Il finit ses jours à l'île d'Yeu.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "q48",
+      "question": "La guerre de 1939-1945 tue surtout des civils. Quel fait l'explique le mieux ?",
+      "choix": [
+        "Les soldats refusaient de combattre",
+        "Ils portaient des uniformes",
+        "Bombardements, famines et extermination les visent directement",
+        "Ils étaient mal assurés"
+      ],
+      "bonne": 2,
+      "indice": "Cherche ce que signifie « anéantissement ».",
+      "explication": "La guerre détruit des populations, pas seulement des armées.",
+      "section": 21,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La révolution russe a lieu en 1917.",
+      "vrai": true,
+      "explication": "Les bolcheviks de Lénine prennent le pouvoir.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Le fascisme italien arrive au pouvoir après le nazisme.",
+      "vrai": false,
+      "explication": "Mussolini gouverne dès 1922.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Le NSDAP est le parti nazi.",
+      "vrai": true,
+      "explication": "Il devient parti unique en 1933.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Le mot « génocide » existait déjà en 1900.",
+      "vrai": false,
+      "explication": "Il est forgé par Raphael Lemkin pendant la guerre.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "L'Axe réunit l'Allemagne, l'Italie et le Japon.",
+      "vrai": true,
+      "explication": "Il affronte les Alliés.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Vichy est le gouvernement de la Résistance.",
+      "vrai": false,
+      "explication": "C'est le régime de Pétain, qui collabore.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Jean Moulin est arrêté à Caluire en juin 1943.",
+      "vrai": true,
+      "explication": "Il meurt des suites de la torture.",
+      "section": 17,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Les lois de Nuremberg protègent toutes les minorités.",
+      "vrai": false,
+      "explication": "Elles excluent les Juifs de la citoyenneté.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Le goulag sert à la fois à punir et à exploiter.",
+      "vrai": true,
+      "explication": "Les détenus y travaillent de force.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "La guerre-éclair combine chars et avions.",
+      "vrai": true,
+      "explication": "Le Blitzkrieg donne les victoires de 1939-1941.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "L'Anschluss est l'annexion de la Pologne.",
+      "vrai": false,
+      "explication": "C'est celle de l'Autriche, en mars 1938.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Pétain est un héros de la Première Guerre mondiale.",
+      "vrai": true,
+      "explication": "Son prestige de Verdun explique sa popularité en 1940.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "L'URSS est créée du vivant de Lénine.",
+      "vrai": true,
+      "explication": "Elle naît en 1922 ; il meurt en 1924.",
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Les Tsiganes ont aussi été victimes d'un génocide.",
+      "vrai": true,
+      "explication": "Le cours le rappelle avec la Shoah.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Toute dictature est un régime totalitaire.",
+      "vrai": false,
+      "explication": "Une dictature peut laisser une part de vie privée ; le totalitarisme veut tout contrôler.",
+      "section": 19,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "La brutalisation des sociétés vient de l'expérience de 1914-1918.",
+      "vrai": true,
+      "explication": "La violence s'est banalisée.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La Shoah est un processus par étapes.",
+      "vrai": true,
+      "explication": "Exclusion, concentration, fusillades, extermination.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Un document de propagande est inutile pour l'historien.",
+      "vrai": false,
+      "explication": "Il révèle ce que le régime voulait faire croire.",
+      "section": 18,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Résister pouvait prendre des formes sans armes.",
+      "vrai": true,
+      "explication": "Tracts, renseignements, faux papiers, cachettes.",
+      "section": 11,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Hitler a pris le pouvoir parce que la majorité absolue des électeurs avait voté pour lui.",
+      "vrai": false,
+      "explication": "Le NSDAP était le premier parti, sans majorité absolue.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "La victoire de 1945 renforce le prestige de Staline.",
+      "vrai": true,
+      "explication": "L'URSS a joué un rôle majeur contre l'Allemagne.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Appliquer des ordres allemands suffit à expliquer toute la politique antisémite de Vichy.",
+      "vrai": false,
+      "explication": "Le statut de 1940 est une initiative du régime.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Comparer des régimes ne veut pas dire les déclarer identiques.",
+      "vrai": true,
+      "explication": "On relève ressemblances et différences.",
+      "section": 20,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "L'Italie envahit l'Éthiopie en 1945.",
+      "vrai": false,
+      "explication": "La conquête commence en 1935.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "La guerre ne finit pas partout le 8 mai 1945.",
+      "vrai": true,
+      "explication": "Le Japon capitule le 2 septembre 1945.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v26",
+      "texte": "Citer le document et l'expliquer avec le cours sont deux étapes liées.",
+      "vrai": true,
+      "explication": "Sans le cours, c'est de la paraphrase ; sans le document, du hors-sujet.",
+      "section": 22,
+      "niveau": 3
+    },
+    {
+      "id": "v27",
+      "texte": "Hitler avait tenté un putsch dix ans avant d'arriver au pouvoir.",
+      "vrai": true,
+      "explication": "Celui de Munich, en 1923, échoue.",
+      "section": 12,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "En quelle année a lieu la marche sur Rome ?",
+      "reponse": 1922,
+      "indice": "Onze ans avant Hitler chancelier.",
+      "explication": "Octobre 1922.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "En quelle année l'Allemagne nazie capitule-t-elle ?",
+      "reponse": 1945,
+      "indice": "C'est le 8 mai.",
+      "explication": "Le 8 mai 1945.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel événement de mars 1938 rattache l'Autriche à l'Allemagne ?",
+      "accepte": [
+        "Anschluss",
+        "l'Anschluss"
+      ],
+      "indice": "C'est un mot allemand.",
+      "explication": "Annexion de l'Autriche.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Dans quelle conférence de janvier 1942 la « solution finale » est-elle organisée ?",
+      "accepte": [
+        "Wannsee",
+        "conférence de Wannsee"
+      ],
+      "indice": "Elle porte le nom d'un lac de Berlin.",
+      "explication": "20 janvier 1942.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel mot désigne la famine de 1932-1933 en Ukraine ?",
+      "accepte": [
+        "Holodomor",
+        "l'Holodomor"
+      ],
+      "indice": "Il commence par un H.",
+      "explication": "Plusieurs millions de morts.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quelle philosophe a étudié les origines du totalitarisme ?",
+      "accepte": [
+        "Arendt",
+        "Hannah Arendt"
+      ],
+      "indice": "Son prénom est Hannah.",
+      "explication": "Son analyse fait référence.",
+      "section": 19,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Document : 12 députés nazis en 1928, 230 en 1932. Combien de sièges gagnés ?",
+      "reponse": 218,
+      "indice": "Fais la différence.",
+      "explication": "230 − 12 = 218 sièges.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "« Quoi qu'il arrive, la flamme de la résistance française ne doit pas s'éteindre. » Qui parle ?",
+      "accepte": [
+        "de Gaulle",
+        "Charles de Gaulle",
+        "général de Gaulle",
+        "le général de Gaulle"
+      ],
+      "indice": "18 juin 1940, à la radio.",
+      "explication": "C'est l'appel lancé depuis Londres.",
+      "section": 11,
+      "niveau": 4
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quel régime ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "URSS"
+        },
+        {
+          "id": "c2",
+          "libelle": "Allemagne nazie"
+        },
+        {
+          "id": "c3",
+          "libelle": "Italie fasciste"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Gestapo",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Duce",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Chemises noires",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Goulag",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "NKVD",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Lois de Nuremberg",
+          "categorie": "c2"
+        },
+        {
+          "id": "e7",
+          "texte": "Kolkhoze",
+          "categorie": "c1"
+        }
+      ],
+      "section": 20,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Axe ou Alliés ?",
+      "consigne": "Classe chaque pays, en 1942.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Axe"
+        },
+        {
+          "id": "c2",
+          "libelle": "Alliés"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Allemagne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "États-Unis",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Japon",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "URSS",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Italie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Royaume-Uni",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Vichy ou Résistance ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Vichy"
+        },
+        {
+          "id": "c2",
+          "libelle": "Résistance"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Maquis",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Appel du 18 juin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Pétain",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Jean Moulin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Travail, Famille, Patrie",
+          "categorie": "c1"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Caractéristiques du totalitarisme",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Propagande"
+        },
+        {
+          "id": "c2",
+          "libelle": "Terreur"
+        },
+        {
+          "id": "c3",
+          "libelle": "Embrigadement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Radio d'État",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Police politique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Organisations de jeunesse obligatoires",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Affiches géantes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Camps",
+          "categorie": "c2"
+        }
+      ],
+      "section": 19,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Les étapes de la Shoah",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Discrimination"
+        },
+        {
+          "id": "c2",
+          "libelle": "Concentration"
+        },
+        {
+          "id": "c3",
+          "libelle": "Shoah par balles"
+        },
+        {
+          "id": "c4",
+          "libelle": "Extermination industrielle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Einsatzgruppen",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Chambres à gaz",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Lois antijuives",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Ghetto de Varsovie",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Avant ou pendant la guerre ?",
+      "consigne": "Classe chaque événement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avant septembre 1939"
+        },
+        {
+          "id": "c2",
+          "libelle": "Pendant la guerre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Nuit de Cristal",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Accords de Munich",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Pearl Harbor",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Anschluss",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Barbarossa",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Les temps de l'analyse",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Présenter"
+        },
+        {
+          "id": "c2",
+          "libelle": "Décrire"
+        },
+        {
+          "id": "c3",
+          "libelle": "Expliquer"
+        },
+        {
+          "id": "c4",
+          "libelle": "Critiquer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Le culte du chef est un trait du régime »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "« Cette affiche est publiée par le parti en 1936 »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Cette image cache la répression »",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "« Au premier plan, le chef lève le bras »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 18,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Cause politique, économique ou morale ?",
+      "consigne": "La fragilité de l'Europe après 1918. Classe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Politique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Morale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Hyperinflation",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Banalisation de la violence",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Empires effondrés",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Frontières contestées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Dettes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Deuil de masse",
+          "categorie": "c3"
+        }
+      ],
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Idéologie ou moyen de pouvoir ?",
+      "consigne": "L'Allemagne nazie. Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Idéologie"
+        },
+        {
+          "id": "c2",
+          "libelle": "Moyen de pouvoir"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Espace vital",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Mythe de la race aryenne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Gestapo",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Interdiction des partis",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Radio contrôlée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Organiser une réponse",
+      "consigne": "« La France de 1940 à 1944 » : place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Défaite et Vichy"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Collaboration et persécution"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Résistance et Libération"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Statut des Juifs",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "CNR",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Montoire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Armistice du 22 juin",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Pleins pouvoirs à Pétain",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Débarquement de Normandie",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Trois hommes, trois parcours",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pétain"
+        },
+        {
+          "id": "c2",
+          "libelle": "De Gaulle"
+        },
+        {
+          "id": "c3",
+          "libelle": "Jean Moulin"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "France libre",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Arrestation à Caluire",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Premier CNR",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Vainqueur de Verdun",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Pleins pouvoirs en 1940",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Appel du 18 juin",
+          "categorie": "c2"
+        }
+      ],
+      "section": 16,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le panier de billets",
+      "contexte": "Berlin, 1923. Une femme achète son pain avec un panier plein de billets. Le soir, le prix a doublé.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel phénomène est décrit ?",
+          "choix": [
+            "La collectivisation",
+            "L'hyperinflation",
+            "Le krach de 1929"
+          ],
+          "bonne": 1,
+          "explication": "La monnaie perd toute valeur.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quel régime gouverne alors l'Allemagne ?",
+          "choix": [
+            "Le IIIe Reich",
+            "L'Empire",
+            "La République de Weimar"
+          ],
+          "bonne": 2,
+          "explication": "Elle dure de 1919 à 1933.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quelle conséquence politique craindre ?",
+          "choix": [
+            "Le retour à la paix",
+            "La fin des élections en France",
+            "La perte de confiance dans la démocratie"
+          ],
+          "bonne": 2,
+          "explication": "La misère nourrit les extrêmes.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Un village d'Ukraine",
+      "contexte": "Hiver 1932. Des agents emportent les dernières réserves de blé. Les routes sont gardées.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle politique explique la scène ?",
+          "choix": [
+            "Le Front populaire",
+            "La NEP",
+            "La collectivisation"
+          ],
+          "bonne": 2,
+          "explication": "Les récoltes sont réquisitionnées.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Comment nomme-t-on la famine qui suit ?",
+          "choix": [
+            "L'Holodomor",
+            "L'Anschluss",
+            "La Shoah"
+          ],
+          "bonne": 0,
+          "explication": "Elle fait des millions de morts.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Qui dirige alors l'URSS ?",
+          "choix": [
+            "Staline",
+            "Lénine",
+            "Gorbatchev"
+          ],
+          "bonne": 0,
+          "explication": "Lénine est mort en 1924.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La mission de « Max »",
+      "contexte": "Un ancien préfet est parachuté en France en 1942. Son ordre : rassembler les mouvements.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qui est-il ?",
+          "choix": [
+            "Pierre Laval",
+            "Pétain",
+            "Jean Moulin"
+          ],
+          "bonne": 2,
+          "explication": "« Max » est un de ses pseudonymes.",
+          "section": 17
+        },
+        {
+          "id": "s2",
+          "question": "Qui l'envoie ?",
+          "choix": [
+            "Vichy",
+            "De Gaulle",
+            "Staline"
+          ],
+          "bonne": 1,
+          "explication": "Il l'a rejoint à Londres en 1941.",
+          "section": 17
+        },
+        {
+          "id": "s3",
+          "question": "Quel organisme naît en mai 1943 ?",
+          "choix": [
+            "La Gestapo",
+            "Le STO",
+            "Le CNR"
+          ],
+          "bonne": 2,
+          "explication": "Conseil national de la Résistance.",
+          "section": 17
+        }
+      ],
+      "section": 17,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "L'affiche au coin de la rue",
+      "contexte": "Un visage de chef occupe toute l'affiche. En bas, des milliers de bras levés, sans visage.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que remarque-t-on sur la foule ?",
+          "choix": [
+            "Les individus ont disparu",
+            "Chacun est reconnaissable",
+            "Elle est en désordre"
+          ],
+          "bonne": 0,
+          "explication": "La masse efface la personne.",
+          "section": 18
+        },
+        {
+          "id": "s2",
+          "question": "Quelle caractéristique du régime est visible ?",
+          "choix": [
+            "Le culte du chef",
+            "Le multipartisme",
+            "La liberté de la presse"
+          ],
+          "bonne": 0,
+          "explication": "Le chef domine l'image.",
+          "section": 18
+        },
+        {
+          "id": "s3",
+          "question": "Quelle limite signaler ?",
+          "choix": [
+            "L'affiche est en papier",
+            "L'affiche est ancienne",
+            "L'affiche montre l'adhésion voulue, pas l'adhésion réelle"
+          ],
+          "bonne": 2,
+          "explication": "C'est une source de propagande.",
+          "section": 18
+        }
+      ],
+      "section": 18,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Deux télégrammes",
+      "contexte": "A : « Nous n'avons pas d'instruction allemande, mais le statut est prêt. » (1940) B : « 9 000 policiers français mobilisés pour l'opération. » (1942)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "À quel texte se rapporte A ?",
+          "choix": [
+            "L'armistice",
+            "Le statut des Juifs",
+            "Le traité de Versailles"
+          ],
+          "bonne": 1,
+          "explication": "Il est adopté en octobre 1940.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "À quel événement se rapporte B ?",
+          "choix": [
+            "La rafle du Vél' d'Hiv",
+            "Le débarquement",
+            "La libération de Paris"
+          ],
+          "bonne": 0,
+          "explication": "Juillet 1942.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle conclusion tirer des deux ?",
+          "choix": [
+            "Vichy n'existait plus",
+            "L'occupant a agi seul",
+            "L'État français a pris part à la persécution"
+          ],
+          "bonne": 2,
+          "explication": "Initiative et exécution sont françaises.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : deux discours",
+      "contexte": "A : « Nous devons liquider les ennemis du peuple, les koulaks et les saboteurs. » B : « Notre sang doit rester pur ; l'Est nous appartient. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "À quel régime attribuer A ?",
+          "choix": [
+            "Vichy",
+            "L'Italie fasciste",
+            "L'URSS de Staline"
+          ],
+          "bonne": 2,
+          "explication": "« Koulaks » est le mot clé.",
+          "section": 20
+        },
+        {
+          "id": "s2",
+          "question": "À quel régime attribuer B ?",
+          "choix": [
+            "L'URSS",
+            "L'Allemagne nazie",
+            "La République de Weimar"
+          ],
+          "bonne": 1,
+          "explication": "Race et espace vital.",
+          "section": 20
+        },
+        {
+          "id": "s3",
+          "question": "Quel point commun ont-ils ?",
+          "choix": [
+            "Défendre les élections",
+            "Refuser toute violence",
+            "Désigner un ennemi à éliminer"
+          ],
+          "bonne": 2,
+          "explication": "L'ennemi justifie la terreur.",
+          "section": 20
+        },
+        {
+          "id": "s4",
+          "question": "Quelle différence noter ?",
+          "choix": [
+            "L'un a un chef, l'autre non",
+            "L'un vise une classe, l'autre une « race »",
+            "L'un est court, l'autre long"
+          ],
+          "bonne": 1,
+          "explication": "Les idéologies sont distinctes.",
+          "section": 20
+        }
+      ],
+      "section": 20,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : témoignage d'un rescapé",
+      "contexte": "« En descendant du train, un officier nous a séparés d'un geste. Ma mère et ma sœur sont allées à gauche. Je ne les ai jamais revues. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la nature du document ?",
+          "choix": [
+            "Une loi",
+            "Un témoignage",
+            "Une affiche"
+          ],
+          "bonne": 1,
+          "explication": "La personne raconte ce qu'elle a vécu.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Que décrit la scène ?",
+          "choix": [
+            "Une libération",
+            "La sélection à l'arrivée au camp",
+            "Un départ en vacances"
+          ],
+          "bonne": 1,
+          "explication": "Elle décide qui est tué aussitôt.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Dans quel lieu une telle scène se produit-elle ?",
+          "choix": [
+            "Vichy",
+            "Auschwitz-Birkenau",
+            "Londres"
+          ],
+          "bonne": 1,
+          "explication": "C'est un centre d'extermination et un camp.",
+          "section": 10
+        },
+        {
+          "id": "s4",
+          "question": "Qu'apporte ce texte à l'historien ?",
+          "choix": [
+            "L'expérience humaine que les chiffres ne disent pas",
+            "Le texte de Wannsee",
+            "Le nombre exact de victimes"
+          ],
+          "bonne": 0,
+          "explication": "On le croise avec d'autres sources.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : la marche à la guerre",
+      "contexte": "Frise : 1936 Rhénanie ; mars 1938 Autriche ; septembre 1938 Munich ; mars 1939 Prague ; août 1939 pacte ; 1er septembre 1939 Pologne.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle logique suit Hitler ?",
+          "choix": [
+            "Un repli vers l'Ouest",
+            "Une série de traités de paix",
+            "Une expansion par coups de force successifs"
+          ],
+          "bonne": 2,
+          "explication": "Chaque succès en prépare un autre.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Comment réagissent les démocraties jusqu'à Munich ?",
+          "choix": [
+            "Elles cèdent",
+            "Elles s'allient à Hitler",
+            "Elles attaquent"
+          ],
+          "bonne": 0,
+          "explication": "Elles craignent une nouvelle guerre.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "À quoi sert le pacte d'août 1939 ?",
+          "choix": [
+            "À protéger la Pologne",
+            "À éviter une guerre sur deux fronts",
+            "À créer l'ONU"
+          ],
+          "bonne": 1,
+          "explication": "L'URSS reste d'abord à l'écart.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle phrase conclut le mieux ?",
+          "choix": [
+            "Hitler voulait la paix",
+            "La guerre est venue par surprise",
+            "En reculant, les démocraties n'ont pas empêché la guerre, elles l'ont repoussée"
+          ],
+          "bonne": 2,
+          "explication": "Le mot « repoussée » nuance le jugement.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    }
+  ]
+}

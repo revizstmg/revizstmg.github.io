@@ -1,0 +1,2009 @@
+{
+  "id": "hg-g2",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Métropolisation",
+      "verso": "Concentration des hommes, des activités et du pouvoir dans les grandes villes",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Fonctions de commandement",
+      "verso": "Sièges sociaux, bourses, universités, aéroports internationaux",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Archipel mondial",
+      "verso": "Réseau des grandes métropoles connectées entre elles",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Triade",
+      "verso": "Amérique du Nord, Europe, Asie de l'Est",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "BRICS",
+      "verso": "Brésil, Russie, Inde, Chine, Afrique du Sud, élargis depuis 2024",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "PMA",
+      "verso": "Pays les moins avancés, peu connectés aux flux",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "FTN",
+      "verso": "Firme transnationale, implantée dans plusieurs pays",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "DIT",
+      "verso": "Division internationale du travail : chaque pays produit selon ses atouts",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Causes de la mise en marge",
+      "verso": "Enclavement, manque d'infrastructures, faible qualification, instabilité",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Acteurs de la mondialisation",
+      "verso": "États, firmes, organisations internationales",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Arrière-pays",
+      "verso": "Territoire qui entoure une métropole ou un port",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Étudier plusieurs documents",
+      "verso": "Identifier, prélever, croiser",
+      "section": 5,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "La métropolisation concentre les activités dans…",
+      "choix": [
+        "les campagnes",
+        "les déserts",
+        "les grandes villes",
+        "les petites îles"
+      ],
+      "bonne": 2,
+      "indice": "Écoute le mot « métropole ».",
+      "explication": "Hommes, activités et pouvoirs s'y rassemblent.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Quels pôles forment la Triade ?",
+      "choix": [
+        "Afrique, Océanie, Arctique",
+        "Brésil, Inde, Russie",
+        "Nord, Sud, Est",
+        "Amérique du Nord, Europe, Asie de l'Est"
+      ],
+      "bonne": 3,
+      "indice": "Trois grands pôles de puissance.",
+      "explication": "Ils dominent la mondialisation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Lequel est un pays émergent ?",
+      "choix": [
+        "L'Inde",
+        "La France",
+        "Le Japon",
+        "La Suisse"
+      ],
+      "bonne": 0,
+      "indice": "Il fait partie des BRICS.",
+      "explication": "Il monte rapidement en puissance.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Que signifie le « C » de BRICS ?",
+      "choix": [
+        "Corée",
+        "Chine",
+        "Canada",
+        "Colombie"
+      ],
+      "bonne": 1,
+      "indice": "Le plus puissant des émergents.",
+      "explication": "Brésil, Russie, Inde, Chine, Afrique du Sud.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "PMA veut dire…",
+      "choix": [
+        "pôles mondiaux actifs",
+        "pays les moins avancés",
+        "pays du monde arabe",
+        "ports maritimes asiatiques"
+      ],
+      "bonne": 1,
+      "indice": "M comme « moins ».",
+      "explication": "Ils restent peu connectés aux flux.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Une firme transnationale est…",
+      "choix": [
+        "une organisation de l'ONU",
+        "implantée dans plusieurs pays",
+        "propriété d'un État",
+        "limitée à une ville"
+      ],
+      "bonne": 1,
+      "indice": "« Trans » signifie au-delà.",
+      "explication": "Elle choisit où s'implanter.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Laquelle est une métropole mondiale ?",
+      "choix": [
+        "New York",
+        "Bergen",
+        "Limoges",
+        "Pise"
+      ],
+      "bonne": 0,
+      "indice": "On y trouve une grande bourse.",
+      "explication": "Londres, Tokyo et Shanghai aussi.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Une bourse, un siège social, une grande université sont des fonctions…",
+      "choix": [
+        "militaires",
+        "de loisir",
+        "de commandement",
+        "agricoles"
+      ],
+      "bonne": 2,
+      "indice": "Elles servent à décider.",
+      "explication": "Elles donnent du pouvoir à la ville.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "L'« archipel mondial » est un réseau…",
+      "choix": [
+        "de villages",
+        "de ports de pêche",
+        "d'îles tropicales",
+        "de métropoles"
+      ],
+      "bonne": 3,
+      "indice": "C'est une image.",
+      "explication": "Les métropoles échangent surtout entre elles.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Une région industrielle en déclin est souvent un territoire…",
+      "choix": [
+        "en marge",
+        "émergent",
+        "de commandement",
+        "insulaire"
+      ],
+      "bonne": 0,
+      "indice": "Elle a perdu ses usines.",
+      "explication": "Elle est moins bien intégrée aux flux.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Un territoire bien connecté aux flux est dit…",
+      "choix": [
+        "enclavé",
+        "intégré",
+        "marginal",
+        "isolé"
+      ],
+      "bonne": 1,
+      "indice": "C'est le contraire de « en marge ».",
+      "explication": "Il participe pleinement à la mondialisation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Quelle information faut-il d'abord relever sur un document ?",
+      "choix": [
+        "Sa nature, sa source et sa date",
+        "Son nombre de mots",
+        "Sa couleur",
+        "Son prix"
+      ],
+      "bonne": 0,
+      "indice": "On l'identifie avant de le lire.",
+      "explication": "On sait alors ce qu'il vaut.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "« Enclavé » signifie…",
+      "choix": [
+        "très peuplé",
+        "difficile d'accès",
+        "au bord de la mer",
+        "très riche"
+      ],
+      "bonne": 1,
+      "indice": "Sans bonne liaison avec l'extérieur.",
+      "explication": "L'enclavement freine les échanges.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi parle-t-on d'archipel pour des villes ?",
+      "choix": [
+        "Elles sont entourées d'eau",
+        "Elles sont reliées entre elles plus qu'à leur arrière-pays",
+        "Elles sont très petites",
+        "Elles sont toutes sur des îles"
+      ],
+      "bonne": 1,
+      "indice": "Chaque ville est comme une île connectée.",
+      "explication": "Le réseau compte plus que le voisinage.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Quelle inégalité existe à l'intérieur même des métropoles ?",
+      "choix": [
+        "Nord et Sud de la planète",
+        "Mer et montagne",
+        "Quartiers riches et quartiers en difficulté",
+        "Jour et nuit"
+      ],
+      "bonne": 2,
+      "indice": "On change d'échelle.",
+      "explication": "La métropolisation accentue aussi les écarts internes.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "« Un territoire en marge est vide. » Pourquoi est-ce faux ?",
+      "choix": [
+        "Il n'existe pas",
+        "Il est toujours riche",
+        "Il est surpeuplé",
+        "Il a ses propres dynamiques"
+      ],
+      "bonne": 3,
+      "indice": "Tourisme, agriculture, industrie locale.",
+      "explication": "On évite la caricature.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Un avion est conçu dans un pays, ses pièces viennent de dix autres. Cela illustre…",
+      "choix": [
+        "la ZEE",
+        "la division internationale du travail",
+        "l'enclavement",
+        "la métropolisation"
+      ],
+      "bonne": 1,
+      "indice": "Chaque pays fait une partie du travail.",
+      "explication": "La production est répartie selon les atouts.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Quel acteur décide d'implanter une usine dans un pays ?",
+      "choix": [
+        "Une ONG",
+        "Un touriste",
+        "Un géographe",
+        "Une FTN"
+      ],
+      "bonne": 3,
+      "indice": "Elle compare les coûts et les atouts.",
+      "explication": "Ses choix créent des gagnants et des perdants.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Pourquoi un aéroport international est-il un atout de commandement ?",
+      "choix": [
+        "Il agrandit la campagne",
+        "Il relie la ville aux autres métropoles",
+        "Il réduit le bruit",
+        "Il remplace les universités"
+      ],
+      "bonne": 1,
+      "indice": "Pense aux décideurs qui voyagent.",
+      "explication": "La mise en réseau fait la puissance.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "« La mondialisation est sélective » signifie qu'elle…",
+      "choix": [
+        "ne concerne que l'Europe",
+        "refuse les pays riches",
+        "choisit les espaces les mieux connectés",
+        "touche tout également"
+      ],
+      "bonne": 2,
+      "indice": "Tous les territoires ne profitent pas de même.",
+      "explication": "Elle crée des gagnants et des perdants.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Depuis 2024, les BRICS élargis sont appelés…",
+      "choix": [
+        "BRICS+",
+        "les PMA",
+        "la Triade",
+        "le G7"
+      ],
+      "bonne": 0,
+      "indice": "On ajoute un signe.",
+      "explication": "De nouveaux pays ont rejoint le groupe.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Comment une région rurale d'un pays riche peut-elle être en marge ?",
+      "choix": [
+        "Elle a trop d'aéroports",
+        "Elle a une bourse",
+        "Elle est une capitale",
+        "Elle est mal reliée et perd ses services"
+      ],
+      "bonne": 3,
+      "indice": "La marge existe à toutes les échelles.",
+      "explication": "Les pays riches ont aussi des espaces délaissés.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "« Croiser » deux documents, c'est…",
+      "choix": [
+        "en choisir un seul",
+        "les recopier à la suite",
+        "les lire deux fois",
+        "mettre en relation leurs informations"
+      ],
+      "bonne": 3,
+      "indice": "Que disent-ils ensemble ?",
+      "explication": "Ils se complètent ou se nuancent.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Devant un graphique, que fait-on avant d'expliquer ?",
+      "choix": [
+        "On change l'échelle",
+        "On décrit la tendance et les écarts",
+        "On conclut",
+        "On donne son avis"
+      ],
+      "bonne": 1,
+      "indice": "Hausse, baisse, pic ?",
+      "explication": "On s'appuie sur des chiffres du document.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Comment nomme-t-on un grand aéroport de correspondance ?",
+      "choix": [
+        "Une marge",
+        "Un détroit",
+        "Un hub",
+        "Un câble"
+      ],
+      "bonne": 2,
+      "indice": "Le même mot existe pour les ports.",
+      "explication": "Il redistribue les voyageurs.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Une ville a 20 millions d'habitants mais peu de sièges sociaux. Est-elle forcément une métropole mondiale ?",
+      "choix": [
+        "Non, elle est trop peuplée",
+        "Oui, toutes les grandes villes le sont",
+        "Oui, la population suffit",
+        "Non, le rang dépend surtout des fonctions de commandement"
+      ],
+      "bonne": 3,
+      "indice": "Taille ou pouvoir ?",
+      "explication": "Une ville immense peut peu commander l'économie mondiale.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Une usine quitte une petite ville ; le siège, à Londres, annonce des profits records. Que montre ce cas ?",
+      "choix": [
+        "Londres est en marge",
+        "La petite ville commande",
+        "La mondialisation fait des gagnants et des perdants",
+        "La mondialisation profite à tous"
+      ],
+      "bonne": 2,
+      "indice": "Compare les deux lieux.",
+      "explication": "Un même choix a des effets opposés selon les territoires.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quelle mesure désenclave le mieux une région ?",
+      "choix": [
+        "Un nouveau drapeau",
+        "La fermeture d'une gare",
+        "Une taxe sur les visiteurs",
+        "Une route, le rail et l'Internet rapide"
+      ],
+      "bonne": 3,
+      "indice": "Il faut la relier.",
+      "explication": "Les infrastructures réduisent l'isolement.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Pourquoi la Chine est-elle un cas à part parmi les émergents ?",
+      "choix": [
+        "Elle refuse le commerce",
+        "Elle appartient aux PMA",
+        "Son intégration et sa puissance dépassent celles des autres",
+        "Elle n'a pas de métropole"
+      ],
+      "bonne": 2,
+      "indice": "« Surtout la Chine », dit le cours.",
+      "explication": "Shanghai est déjà une métropole et un hub mondial.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un pays émergent a des métropoles brillantes et des campagnes très pauvres. Quelle échelle révèle cet écart ?",
+      "choix": [
+        "Aucune échelle",
+        "L'échelle nationale",
+        "L'échelle d'un quartier seul",
+        "L'échelle mondiale"
+      ],
+      "bonne": 1,
+      "indice": "On regarde à l'intérieur du pays.",
+      "explication": "Les inégalités existent aussi au sein des États.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un fabricant dessine ses chaussures aux États-Unis et les fait coudre au Viêt Nam. Pourquoi ?",
+      "choix": [
+        "Chaque étape va là où elle est la plus avantageuse",
+        "Les pieds sont différents",
+        "Le transport est impossible",
+        "La loi l'y oblige"
+      ],
+      "bonne": 0,
+      "indice": "Conception d'un côté, main-d'œuvre de l'autre.",
+      "explication": "C'est la logique de la DIT.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Un lycéen vit à 30 km d'une métropole mais sans bus ni fibre. Est-il « intégré » ?",
+      "choix": [
+        "Non, car il est trop jeune",
+        "Oui, car il est lycéen",
+        "Oui, 30 km, c'est proche",
+        "Peu : la proximité ne suffit pas sans connexion"
+      ],
+      "bonne": 3,
+      "indice": "Distance ou accès ?",
+      "explication": "L'intégration dépend des réseaux.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Les Bourses de Londres, New York et Tokyo échangent jour et nuit. Quelle idée illustrent-elles ?",
+      "choix": [
+        "La surpêche",
+        "La fin des villes",
+        "La mise en réseau des métropoles",
+        "L'enclavement"
+      ],
+      "bonne": 2,
+      "indice": "Elles se relaient grâce au décalage horaire.",
+      "explication": "C'est l'archipel mondial en action.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Un graphique montre une hausse, un texte parle d'inégalités. Quelle phrase les croise ?",
+      "choix": [
+        "« Le graphique monte »",
+        "« Il y a deux documents »",
+        "« La richesse augmente, mais elle reste concentrée »",
+        "« Le texte est long »"
+      ],
+      "bonne": 2,
+      "indice": "Il faut les deux idées reliées.",
+      "explication": "Le texte nuance le graphique.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un émergent investit dans des ports à l'étranger. Que cherche-t-il ?",
+      "choix": [
+        "À devenir un PMA",
+        "À sortir de la mondialisation",
+        "À fermer ses usines",
+        "À peser davantage dans les flux mondiaux"
+      ],
+      "bonne": 3,
+      "indice": "Qui contrôle un port contrôle…",
+      "explication": "Sa puissance augmente avec ses réseaux.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Quelle est la conséquence probable de la métropolisation sur les loyers du centre ?",
+      "choix": [
+        "Ils disparaissent",
+        "Ils augmentent",
+        "Ils deviennent gratuits",
+        "Ils baissent partout"
+      ],
+      "bonne": 1,
+      "indice": "Beaucoup veulent y vivre ou y travailler.",
+      "explication": "La concentration exclut les plus modestes vers la périphérie.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « Une mondialisation qui intègre tous les territoires ? » Que signale le point d'interrogation ?",
+      "choix": [
+        "Il faut répondre oui et énumérer le plus possible de territoires intégrés",
+        "La question est facultative",
+        "Il faut discuter et nuancer l'affirmation",
+        "Le sujet est faux"
+      ],
+      "bonne": 2,
+      "indice": "« Tous » est le mot à tester.",
+      "explication": "Des espaces restent en marge.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Part du PIB mondial : Triade 58 %, Chine 17 %, 46 PMA environ 1 %. » Quelle analyse est correcte ?",
+      "choix": [
+        "La richesse est très concentrée ; la Chine monte, les PMA pèsent très peu",
+        "La Triade a disparu",
+        "Tous sont égaux",
+        "Les 46 pays les moins avancés produisent autant que la Chine et un peu moins que la Triade"
+      ],
+      "bonne": 0,
+      "indice": "Compare les ordres de grandeur.",
+      "explication": "Les chiffres montrent trois degrés d'intégration.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : une ancienne ville minière devient un centre d'art et attire des touristes. Quelle idée nuancée en tirer ?",
+      "choix": [
+        "Un espace en marge est condamné à le rester, quelles que soient les politiques",
+        "L'art remplace la route",
+        "Un espace en marge peut se reconvertir",
+        "La mine a rouvert"
+      ],
+      "bonne": 2,
+      "indice": "Son avenir était-il écrit ?",
+      "explication": "Les territoires ont des dynamiques propres.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Un élève écrit : « Les métropoles se développent grâce à leur arrière-pays. » Que nuancer ?",
+      "choix": [
+        "L'arrière-pays est en mer",
+        "Leurs liens principaux sont avec les autres métropoles",
+        "Rien du tout, car une métropole n'échange qu'avec les villages qui l'entourent",
+        "Elles n'ont pas d'habitants"
+      ],
+      "bonne": 1,
+      "indice": "Pense à l'archipel.",
+      "explication": "La mise en réseau mondiale compte davantage.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Quel exemple montre le rôle d'un État dans l'intégration d'un territoire ?",
+      "choix": [
+        "Créer une zone franche près d'un port",
+        "Une pluie abondante",
+        "Un touriste visite une île",
+        "Une entreprise privée décide seule de fermer son magasin et de licencier ses salariés"
+      ],
+      "bonne": 0,
+      "indice": "Cherche une décision publique.",
+      "explication": "L'État offre des avantages pour attirer les firmes.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Un graphique n'a pas de source. Que doit-on écrire dans l'analyse critique ?",
+      "choix": [
+        "Il est trop coloré",
+        "Sa fiabilité ne peut pas être vérifiée",
+        "Il est vrai par principe",
+        "Il est forcément faux et il ne faut surtout pas en parler dans la copie"
+      ],
+      "bonne": 1,
+      "indice": "L'absence de source est une limite.",
+      "explication": "On l'utilise avec prudence.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Quelle introduction convient à « Le rôle des métropoles dans la mondialisation » ?",
+      "choix": [
+        "Donner son avis sur la ville",
+        "Définir la métropolisation puis annoncer : commandement, réseau, inégalités",
+        "Raconter l'histoire de Londres depuis les Romains jusqu'à aujourd'hui, en détail",
+        "Citer dix villes"
+      ],
+      "bonne": 1,
+      "indice": "Définition, problème, plan.",
+      "explication": "Elle pose les mots et les axes du sujet.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Dans le mot « mise en réseau », réseau désigne…",
+      "choix": [
+        "un filet de pêche",
+        "une frontière",
+        "des liaisons entre villes",
+        "une seule ville"
+      ],
+      "bonne": 2,
+      "indice": "Transports et numérique en font partie.",
+      "explication": "Les métropoles sont connectées.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Pourquoi Londres attire-t-elle les banques ?",
+      "choix": [
+        "La campagne est proche",
+        "Elles y trouvent une grande place financière et des services",
+        "Il n'y a pas de concurrence",
+        "Le terrain y est gratuit"
+      ],
+      "bonne": 1,
+      "indice": "Les banques se regroupent.",
+      "explication": "La concentration attire la concentration.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "Quel est l'effet de la DIT sur un produit du quotidien ?",
+      "choix": [
+        "Il n'a plus de marque",
+        "Il ne voyage jamais",
+        "Il est souvent fait de pièces venues de plusieurs pays",
+        "Il est toujours fabriqué à la maison"
+      ],
+      "bonne": 2,
+      "indice": "Retourne un téléphone.",
+      "explication": "Chaque étape est localisée là où elle rapporte le plus.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q47",
+      "question": "Deux régions sont en marge : l'une par son relief, l'autre par la fermeture de ses mines. Quelle différence ?",
+      "choix": [
+        "L'une souffre d'un isolement, l'autre d'un déclin",
+        "Il n'y a aucune différence",
+        "L'une est réelle, l'autre imaginaire",
+        "L'une est riche, l'autre pauvre"
+      ],
+      "bonne": 0,
+      "indice": "Cherche la cause de chaque situation.",
+      "explication": "La mise en marge a plusieurs origines.",
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Les universités font partie des atouts des métropoles.",
+      "vrai": true,
+      "explication": "Elles attirent et forment des talents.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "L'Afrique subsaharienne fait partie de la Triade.",
+      "vrai": false,
+      "explication": "La Triade : Amérique du Nord, Europe, Asie de l'Est.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Tokyo est une métropole mondiale.",
+      "vrai": true,
+      "explication": "Elle a des fonctions de commandement.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "La mondialisation touche tous les territoires de la même façon.",
+      "vrai": false,
+      "explication": "Elle est sélective.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Le Brésil appartient aux BRICS.",
+      "vrai": true,
+      "explication": "C'est le B du sigle.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "L'instabilité politique peut freiner l'intégration.",
+      "vrai": true,
+      "explication": "Les firmes évitent les zones à risque.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Une FTN n'est présente que dans son pays d'origine.",
+      "vrai": false,
+      "explication": "Elle est implantée dans plusieurs pays.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "La métropolisation réduit toujours les inégalités.",
+      "vrai": false,
+      "explication": "Elle les accentue souvent.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Une métropole peut échanger plus avec une ville lointaine qu'avec la campagne voisine.",
+      "vrai": true,
+      "explication": "C'est l'idée d'archipel.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le rang d'une ville dépend de son pouvoir de décision.",
+      "vrai": true,
+      "explication": "Sièges, bourses et institutions comptent.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Il n'existe pas de région en difficulté dans les pays de la Triade.",
+      "vrai": false,
+      "explication": "On y trouve des espaces délaissés.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Tous les pays émergents ont le même niveau de richesse.",
+      "vrai": false,
+      "explication": "Leurs situations sont très différentes.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Un document peut nuancer un autre.",
+      "vrai": true,
+      "explication": "C'est l'intérêt de les confronter.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Les organisations internationales sont des acteurs de la mondialisation.",
+      "vrai": true,
+      "explication": "Avec les États et les firmes.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Être en marge veut dire n'avoir aucun échange avec l'extérieur.",
+      "vrai": false,
+      "explication": "C'est une question de degré.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Une firme peut déplacer une usine si les coûts changent.",
+      "vrai": true,
+      "explication": "La DIT évolue sans cesse.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La concentration des activités attire de nouvelles activités.",
+      "vrai": true,
+      "explication": "Les entreprises cherchent clients, services et talents.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Un pays émergent cesse d'avoir des pauvres.",
+      "vrai": false,
+      "explication": "La croissance n'efface pas les inégalités internes.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Un même quartier peut être proche du centre et mal intégré.",
+      "vrai": true,
+      "explication": "Les écarts existent à très courte distance.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Le mot « Sud » regroupe des situations très différentes.",
+      "vrai": true,
+      "explication": "Une grande puissance émergente n'est pas un PMA.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Les territoires perdants le sont par nature.",
+      "vrai": false,
+      "explication": "Leur situation vient de choix, de réseaux et d'une histoire.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Recopier tous les chiffres d'un tableau est une bonne analyse.",
+      "vrai": false,
+      "explication": "On sélectionne ceux qui répondent à la question.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Une panne des réseaux toucherait plus fortement les métropoles.",
+      "vrai": true,
+      "explication": "Leur pouvoir repose sur la connexion.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Le manque de routes est une cause de mise en marge.",
+      "vrai": true,
+      "explication": "C'est l'absence d'infrastructures.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Une capitale politique n'est pas toujours la première métropole économique du pays.",
+      "vrai": true,
+      "explication": "New York pèse plus que Washington dans l'économie.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v26",
+      "texte": "Appartenir aux BRICS signifie être un pays pauvre.",
+      "vrai": false,
+      "explication": "Le groupe réunit des puissances en forte croissance, aux niveaux de vie variés.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v27",
+      "texte": "Deux métropoles connectées ne sont jamais concurrentes.",
+      "vrai": false,
+      "explication": "Elles échangent, mais se disputent aussi entreprises et talents.",
+      "section": 6,
+      "niveau": 4
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien de pôles forment la Triade ?",
+      "reponse": 3,
+      "indice": "Le préfixe « tri » aide.",
+      "explication": "Amérique du Nord, Europe, Asie de l'Est.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Quel sigle désigne une firme transnationale ?",
+      "accepte": [
+        "FTN"
+      ],
+      "indice": "Trois lettres.",
+      "explication": "Firme transnationale.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Une ville passe de 8 à 10 millions d'habitants. Quel est le taux d'évolution en % ?",
+      "reponse": 25,
+      "unite": "%",
+      "indice": "Divise la hausse par 8.",
+      "explication": "2 ÷ 8 = 25 %.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une métropole compte 12 millions d'habitants sur 60 millions dans le pays. Quelle part en % ?",
+      "reponse": 20,
+      "unite": "%",
+      "indice": "Divise 12 par 60.",
+      "explication": "12 ÷ 60 = 20 %.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "La richesse par habitant est de 48 000 € dans un pays, de 1 200 € dans un autre. Combien de fois plus ?",
+      "reponse": 40,
+      "indice": "Divise les deux valeurs.",
+      "explication": "48 000 ÷ 1 200 = 40.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Une région perd 3 % de ses 200 000 habitants. Combien lui en reste-t-il ?",
+      "reponse": 194000,
+      "indice": "Retire 3 % de 200 000.",
+      "explication": "200 000 − 6 000 = 194 000.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Document : la région capitale produit 750 milliards d'euros sur 2 500 milliards. Quelle part en % ?",
+      "reponse": 30,
+      "unite": "%",
+      "indice": "Fais le rapport des deux montants.",
+      "explication": "750 ÷ 2 500 = 30 %.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Document : la part d'un émergent passe de 4 % à 18 % du PIB mondial. De combien de points ?",
+      "reponse": 14,
+      "unite": "points",
+      "indice": "Soustrais deux pourcentages.",
+      "explication": "18 − 4 = 14 points.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Une métropole compte 9 000 chercheurs sur les 30 000 du pays. Quelle part en % ?",
+      "reponse": 30,
+      "unite": "%",
+      "indice": "Divise 9 000 par 30 000.",
+      "explication": "9 000 ÷ 30 000 = 30 %.",
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Intégré, émergent ou en marge ?",
+      "consigne": "Classe chaque territoire.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Intégré"
+        },
+        {
+          "id": "c2",
+          "libelle": "Émergent"
+        },
+        {
+          "id": "c3",
+          "libelle": "En marge"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Brésil",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Japon",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "PMA enclavé",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Inde",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Europe de l'Ouest",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Région sans réseau",
+          "categorie": "c3"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Fonction de commandement ou non ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Commandement"
+        },
+        {
+          "id": "c2",
+          "libelle": "Autre fonction"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Aéroport international",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Siège social",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Jardin public",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Bourse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Petit commerce",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque sigle son sens",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "FTN"
+        },
+        {
+          "id": "c2",
+          "libelle": "DIT"
+        },
+        {
+          "id": "c3",
+          "libelle": "PMA"
+        },
+        {
+          "id": "c4",
+          "libelle": "BRICS"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Firme transnationale",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Pays les moins avancés",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Groupe de pays émergents",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Division internationale du travail",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quel acteur ?",
+      "consigne": "Classe chaque décision.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "État"
+        },
+        {
+          "id": "c2",
+          "libelle": "FTN"
+        },
+        {
+          "id": "c3",
+          "libelle": "Organisation internationale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Construire une voie ferrée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Fixer des règles de commerce",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Fermer un siège régional",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Baisser un impôt",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Ouvrir une usine",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Concentration, réseau ou inégalités ?",
+      "consigne": "La métropolisation. Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Concentration"
+        },
+        {
+          "id": "c2",
+          "libelle": "Réseau"
+        },
+        {
+          "id": "c3",
+          "libelle": "Inégalités"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "300 vols par jour entre métropoles",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Dix universités dans une ville",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Quartier sans transport",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Loyers impossibles pour les infirmières",
+          "categorie": "c3"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Identifier, prélever ou croiser ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Identifier"
+        },
+        {
+          "id": "c2",
+          "libelle": "Prélever"
+        },
+        {
+          "id": "c3",
+          "libelle": "Croiser"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« La valeur atteint 45 % »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Les deux documents se complètent »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "« Le texte explique la hausse visible sur la courbe »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "« Ce graphique de la Banque mondiale date de 2023 »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Cause ou conséquence de la marginalisation ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cause"
+        },
+        {
+          "id": "c2",
+          "libelle": "Conséquence"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Relief qui isole",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Fermeture de l'école",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Manque de routes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Départ des jeunes",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Quelle échelle ?",
+      "consigne": "Classe chaque inégalité.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Mondiale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Nationale"
+        },
+        {
+          "id": "c3",
+          "libelle": "Locale"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Deux quartiers d'une même ville",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Triade et PMA",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Centre rénové et cité voisine",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Métropole et campagne isolée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Signe de puissance ou de fragilité d'un émergent ?",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Puissance"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fragilité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Travail informel",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Campagnes sans eau courante",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Firmes présentes partout",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Programme spatial",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Organiser une réponse",
+      "consigne": "« Des territoires inégalement intégrés à la mondialisation » : place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Des pôles intégrés"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Des émergents"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Des marges"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Élargissement des BRICS",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "PMA enclavés",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Montée de la Chine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Métropoles de commandement",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Triade",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Régions industrielles en déclin",
+          "categorie": "c3"
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Quel atout de métropole ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pouvoir économique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Savoir"
+        },
+        {
+          "id": "c3",
+          "libelle": "Connexion"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Place boursière",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Siège d'une banque",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Université",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Laboratoire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Nœud de fibre optique",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Aéroport international",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Deux villes, une firme",
+      "contexte": "Une FTN installe son centre de recherche à Londres et ferme son usine dans une ville moyenne.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel territoire gagne ?",
+          "choix": [
+            "La ville moyenne",
+            "Londres",
+            "Aucun"
+          ],
+          "bonne": 1,
+          "explication": "La métropole attire les emplois qualifiés.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel phénomène est renforcé ?",
+          "choix": [
+            "La surpêche",
+            "La métropolisation",
+            "L'égalité"
+          ],
+          "bonne": 1,
+          "explication": "Les fonctions se concentrent.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel risque court la ville moyenne ?",
+          "choix": [
+            "Devenir un territoire en marge",
+            "Devenir un hub",
+            "Devenir une capitale"
+          ],
+          "bonne": 0,
+          "explication": "Elle perd emplois et habitants.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La vallée oubliée",
+      "contexte": "Une vallée n'a qu'une route, souvent coupée, pas de fibre et une école qui ferme.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel mot décrit sa situation ?",
+          "choix": [
+            "Commandement",
+            "Émergence",
+            "Enclavement"
+          ],
+          "bonne": 2,
+          "explication": "Elle est mal reliée.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quel investissement l'aiderait en premier ?",
+          "choix": [
+            "Un siège de FTN",
+            "Une bourse",
+            "Une liaison fiable et Internet"
+          ],
+          "bonne": 2,
+          "explication": "Les réseaux permettent l'activité.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel atout pourrait-elle valoriser ?",
+          "choix": [
+            "Un aéroport mondial",
+            "Le tourisme de nature",
+            "Un port maritime"
+          ],
+          "bonne": 1,
+          "explication": "Une marge a ses propres ressources.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La trottinette du monde",
+      "contexte": "Dessinée en Californie, batterie coréenne, assemblage chinois, vente à Paris.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle notion est illustrée ?",
+          "choix": [
+            "L'enclavement",
+            "La ZEE",
+            "La DIT"
+          ],
+          "bonne": 2,
+          "explication": "Le travail est réparti entre pays.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Où se trouve la conception ?",
+          "choix": [
+            "Aux États-Unis",
+            "En France",
+            "En Chine"
+          ],
+          "bonne": 0,
+          "explication": "La Californie garde la conception.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quel rôle joue Paris ici ?",
+          "choix": [
+            "Marché de consommation",
+            "Lieu d'assemblage",
+            "Fabricant de batteries"
+          ],
+          "bonne": 0,
+          "explication": "On y vend le produit.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Deux courbes",
+      "contexte": "La part de l'Europe dans le commerce mondial passe de 45 % à 35 %. Celle de la Chine passe de 4 % à 15 %. Le commerce mondial, lui, a triplé.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que montre la comparaison ?",
+          "choix": [
+            "La disparition de l'Europe",
+            "La fin du commerce",
+            "Un rééquilibrage vers les émergents"
+          ],
+          "bonne": 2,
+          "explication": "Les parts relatives changent.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "L'Europe exporte-t-elle forcément moins en valeur ?",
+          "choix": [
+            "Non, car le total a triplé",
+            "Oui, sa part baisse",
+            "On ne parle que de la Chine"
+          ],
+          "bonne": 0,
+          "explication": "35 % de 3 dépasse 45 % de 1.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Quelle erreur éviter ?",
+          "choix": [
+            "Citer les dates",
+            "Lire la légende",
+            "Confondre part et valeur"
+          ],
+          "bonne": 2,
+          "explication": "Une part peut baisser quand la valeur monte.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le grand projet du quartier",
+      "contexte": "Une métropole construit des tours de bureaux à la place d'un quartier populaire. Les habitants partent à 40 km.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel objectif poursuit la ville ?",
+          "choix": [
+            "Attirer des fonctions de commandement",
+            "Réduire ses emplois",
+            "Devenir une campagne"
+          ],
+          "bonne": 0,
+          "explication": "Elle veut renforcer son rang.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quelle conséquence sociale apparaît ?",
+          "choix": [
+            "L'égalité des logements",
+            "La fin des transports",
+            "L'éloignement des plus modestes"
+          ],
+          "bonne": 2,
+          "explication": "Les prix excluent.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Quel équilibre rechercher ?",
+          "choix": [
+            "Des bureaux seulement",
+            "Attractivité et logements accessibles",
+            "Aucun projet"
+          ],
+          "bonne": 1,
+          "explication": "Concilier puissance et justice sociale.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : trois pays, trois situations",
+      "contexte": "Exportations par habitant : pays A 18 000 $ ; B 2 500 $, +9 % par an ; C 60 $. A accueille 120 sièges mondiaux, B 35, C aucun.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel pays appartient probablement à la Triade ?",
+          "choix": [
+            "B",
+            "A",
+            "C"
+          ],
+          "bonne": 1,
+          "explication": "Exportations et sièges y sont très élevés.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quel indice montre que B est émergent ?",
+          "choix": [
+            "Son nom",
+            "Sa croissance de 9 % par an",
+            "Ses 2 500 $ seulement"
+          ],
+          "bonne": 1,
+          "explication": "Il rattrape rapidement.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Comment qualifier C ?",
+          "choix": [
+            "En marge",
+            "Émergent",
+            "Intégré"
+          ],
+          "bonne": 0,
+          "explication": "Il participe très peu aux flux.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite a ce tableau ?",
+          "choix": [
+            "Il compare trois pays",
+            "Il comporte des nombres",
+            "Il cache les inégalités à l'intérieur des pays"
+          ],
+          "bonne": 2,
+          "explication": "Une moyenne nationale masque les écarts.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : l'archipel des villes",
+      "contexte": "Doc. 1 : carte des vols, dix villes reliées par des flèches épaisses. Doc. 2 : « À 50 km de la capitale, la gare a fermé. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que montre le doc. 1 ?",
+          "choix": [
+            "Des frontières",
+            "Un réseau de métropoles",
+            "Des îles"
+          ],
+          "bonne": 1,
+          "explication": "Les villes sont connectées entre elles.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Que montre le doc. 2 ?",
+          "choix": [
+            "Un nouveau port",
+            "Un arrière-pays délaissé",
+            "Un hub"
+          ],
+          "bonne": 1,
+          "explication": "La proximité ne garantit pas l'intégration.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle phrase croise les deux ?",
+          "choix": [
+            "Les avions volent haut",
+            "Les métropoles se relient au monde plus qu'à leurs voisins",
+            "La gare est fermée"
+          ],
+          "bonne": 1,
+          "explication": "C'est l'idée d'archipel.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Quel mot du cours faut-il définir ?",
+          "choix": [
+            "Conteneur",
+            "Détroit",
+            "Archipel mondial"
+          ],
+          "bonne": 2,
+          "explication": "C'est la notion centrale.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : aménager une marge",
+      "contexte": "Un maire : « Nous voulons une ligne de train. » Une entreprise : « Il manque des techniciens. » Une jeune : « Je pars étudier et je ne reviendrai pas. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel manque signale le maire ?",
+          "choix": [
+            "Une bourse",
+            "Une infrastructure",
+            "Une frontière"
+          ],
+          "bonne": 1,
+          "explication": "Le train relie aux pôles.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quel manque signale l'entreprise ?",
+          "choix": [
+            "Le climat",
+            "Le relief",
+            "La qualification"
+          ],
+          "bonne": 2,
+          "explication": "Les techniciens formés font défaut.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle conséquence exprime la jeune ?",
+          "choix": [
+            "Le départ des habitants",
+            "Une forte immigration",
+            "Une hausse des loyers"
+          ],
+          "bonne": 0,
+          "explication": "La marge se vide de ses jeunes.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle politique répond aux trois ?",
+          "choix": [
+            "Une nouvelle taxe",
+            "Transport, formation et emplois sur place",
+            "Une campagne de publicité seule"
+          ],
+          "bonne": 1,
+          "explication": "Les causes étant liées, les réponses doivent l'être.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    }
+  ]
+}

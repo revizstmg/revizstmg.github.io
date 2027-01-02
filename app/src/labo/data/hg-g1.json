@@ -1,0 +1,2017 @@
+{
+  "id": "hg-g1",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Maritimisation",
+      "verso": "Poids croissant de la mer dans l'économie mondiale",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Conteneurisation",
+      "verso": "Transport dans des boîtes standard : massif et bon marché",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "ZEE",
+      "verso": "Jusqu'à 200 milles marins : l'État exploite les ressources",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Hub portuaire",
+      "verso": "Grand port de correspondance, comme Singapour",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Points de passage",
+      "verso": "Suez, Panama, Malacca, Ormuz, Gibraltar",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Façades maritimes majeures",
+      "verso": "Asie de l'Est, Northern Range, côtes américaines",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Part de la mer dans le commerce mondial",
+      "verso": "Environ 80 % en volume, 70 % en valeur",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Câbles sous-marins",
+      "verso": "Environ 99 % des données mondiales y passent",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Canal de Suez",
+      "verso": "Relie la Méditerranée à la mer Rouge, en Égypte",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Ever Given (mars 2021)",
+      "verso": "Porte-conteneurs échoué qui bloque le canal de Suez",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "R-C-T-E",
+      "verso": "Ressources, Câbles, Tensions, Environnement",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Lire une carte",
+      "verso": "Titre, légende, échelle, source ; puis localiser, décrire, expliquer",
+      "section": 6,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle part du commerce mondial passe par la mer, en volume ?",
+      "choix": [
+        "Environ 5 %",
+        "Environ 80 %",
+        "Environ 20 %",
+        "Environ 40 %"
+      ],
+      "bonne": 1,
+      "indice": "C'est la très grande majorité.",
+      "explication": "En valeur, c'est environ 70 %.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Une boîte standard qui sert à transporter des marchandises s'appelle…",
+      "choix": [
+        "un conteneur",
+        "un hub",
+        "un câble",
+        "un détroit"
+      ],
+      "bonne": 0,
+      "indice": "Elle passe du navire au camion.",
+      "explication": "La conteneurisation a fait baisser les coûts.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Dans quel pays se trouve le canal de Suez ?",
+      "choix": [
+        "Le Panama",
+        "Singapour",
+        "La Grèce",
+        "L'Égypte"
+      ],
+      "bonne": 3,
+      "indice": "C'est un pays du nord-est de l'Afrique.",
+      "explication": "Il relie la Méditerranée à la mer Rouge.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Quel navire a bloqué le canal de Suez en 2021 ?",
+      "choix": [
+        "Le Titanic",
+        "L'Exxon",
+        "Le Rotterdam",
+        "L'Ever Given"
+      ],
+      "bonne": 3,
+      "indice": "C'est un porte-conteneurs géant.",
+      "explication": "Le blocage a duré plusieurs jours.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Que signifie ZEE ?",
+      "choix": [
+        "Zone économique exclusive",
+        "Zone d'échange européen",
+        "Zone d'énergie électrique",
+        "Zone extérieure de l'État"
+      ],
+      "bonne": 0,
+      "indice": "E comme économique.",
+      "explication": "L'État y exploite les ressources.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Jusqu'où s'étend une ZEE ?",
+      "choix": [
+        "2 000 milles marins",
+        "200 milles marins",
+        "2 milles marins",
+        "20 milles marins"
+      ],
+      "bonne": 1,
+      "indice": "Un nombre à trois chiffres.",
+      "explication": "C'est environ 370 kilomètres.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Lequel de ces ports est un hub mondial ?",
+      "choix": [
+        "Shanghai",
+        "Lyon",
+        "Berlin",
+        "Madrid"
+      ],
+      "bonne": 0,
+      "indice": "C'est une ville chinoise sur la côte.",
+      "explication": "Singapour et Rotterdam en sont aussi.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Les ressources halieutiques viennent…",
+      "choix": [
+        "du vent",
+        "de la pêche",
+        "du pétrole",
+        "du sable"
+      ],
+      "bonne": 1,
+      "indice": "On les trouve dans un filet.",
+      "explication": "Le mot désigne les ressources de la pêche.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Quelle part de la planète est couverte par les mers et océans ?",
+      "choix": [
+        "31 %",
+        "91 %",
+        "71 %",
+        "51 %"
+      ],
+      "bonne": 2,
+      "indice": "Un peu moins des trois quarts.",
+      "explication": "On dit « planète bleue ».",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Par où passe l'essentiel des données d'Internet ?",
+      "choix": [
+        "Les satellites",
+        "Les porte-conteneurs",
+        "Les canaux",
+        "Les câbles sous-marins"
+      ],
+      "bonne": 3,
+      "indice": "Ils sont posés au fond des mers.",
+      "explication": "Environ 99 % des données mondiales.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quel danger menace les océans ?",
+      "choix": [
+        "La conteneurisation",
+        "La façade",
+        "La surpêche",
+        "La légende"
+      ],
+      "bonne": 2,
+      "indice": "On prélève trop de poissons.",
+      "explication": "Pollution et réchauffement s'y ajoutent.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Sur un croquis, quel figuré convient à un flux ?",
+      "choix": [
+        "Une flèche",
+        "Un point",
+        "Un aplat de couleur",
+        "Un titre"
+      ],
+      "bonne": 0,
+      "indice": "Il montre un déplacement.",
+      "explication": "Les points servent aux villes, les aplats aux zones.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Le Northern Range se situe…",
+      "choix": [
+        "en Afrique australe",
+        "en Amérique du Sud",
+        "en Europe du Nord-Ouest",
+        "en Océanie"
+      ],
+      "bonne": 2,
+      "indice": "Rotterdam en fait partie.",
+      "explication": "C'est une façade maritime majeure.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Quel est l'avantage du canal de Suez ?",
+      "choix": [
+        "Il protège les poissons",
+        "Il relie l'Atlantique au Pacifique",
+        "Il supprime les conteneurs",
+        "Il évite le contournement de l'Afrique"
+      ],
+      "bonne": 3,
+      "indice": "Regarde la route Asie-Europe.",
+      "explication": "Gain de temps et de coûts.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Que révèle le blocage de 2021 ?",
+      "choix": [
+        "La vulnérabilité du commerce mondial",
+        "La fin de la mondialisation",
+        "La baisse de la pêche",
+        "L'inutilité des ports"
+      ],
+      "bonne": 0,
+      "indice": "Un seul incident a suffi.",
+      "explication": "La mondialisation dépend de quelques passages.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Pourquoi le trafic de Suez a-t-il baissé depuis fin 2023 ?",
+      "choix": [
+        "À cause d'une sécheresse en Égypte",
+        "À cause d'attaques en mer Rouge",
+        "À cause de la fonte des glaces",
+        "À cause de l'euro"
+      ],
+      "bonne": 1,
+      "indice": "Il s'agit de sécurité.",
+      "explication": "Des navires préfèrent contourner l'Afrique.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pourquoi le conteneur a-t-il changé le commerce ?",
+      "choix": [
+        "Il a accéléré les avions",
+        "Il a supprimé les ports",
+        "Il a abaissé le coût du transport",
+        "Il a remplacé la monnaie"
+      ],
+      "bonne": 2,
+      "indice": "Il est standard, donc facile à manipuler.",
+      "explication": "Le transport devient massif et bon marché.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Pourquoi l'Arctique devient-il convoité ?",
+      "choix": [
+        "La fonte des glaces ouvre des routes et des ressources",
+        "Il est très peuplé",
+        "Il possède les plus grands ports",
+        "Il n'appartient à aucun océan"
+      ],
+      "bonne": 0,
+      "indice": "Un effet du réchauffement.",
+      "explication": "De nouvelles routes y sont envisagées.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Pourquoi est-il difficile de protéger la haute mer ?",
+      "choix": [
+        "Elle est trop petite",
+        "Elle est trop chaude",
+        "Elle est vide",
+        "Aucun État n'y est souverain"
+      ],
+      "bonne": 3,
+      "indice": "On est au-delà des ZEE.",
+      "explication": "Les règles y sont difficiles à faire respecter.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Qu'est-ce qu'un armateur ?",
+      "choix": [
+        "Un fabricant d'armes",
+        "Une compagnie maritime",
+        "Un douanier",
+        "Un port"
+      ],
+      "bonne": 1,
+      "indice": "Il possède ou exploite des navires.",
+      "explication": "C'est un grand acteur de la maritimisation.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Singapour est un hub car…",
+      "choix": [
+        "c'est une île sans port",
+        "les marchandises y changent de navire",
+        "on y pêche beaucoup",
+        "c'est la capitale de la Chine"
+      ],
+      "bonne": 1,
+      "indice": "Pense à une correspondance.",
+      "explication": "Elles sont ensuite redistribuées.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Dans quelle mer les rivalités sont-elles fortes en Asie ?",
+      "choix": [
+        "La mer de Chine méridionale",
+        "La mer Baltique",
+        "La mer du Nord",
+        "La mer Morte"
+      ],
+      "bonne": 0,
+      "indice": "Plusieurs États la revendiquent.",
+      "explication": "Ressources et routes y sont convoitées.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Pourquoi parle-t-on de « verrou stratégique » ?",
+      "choix": [
+        "Il est en métal",
+        "Il appartient à l'ONU",
+        "Le bloquer arrête une partie des flux",
+        "Il est fermé la nuit"
+      ],
+      "bonne": 2,
+      "indice": "Pense à un passage étroit.",
+      "explication": "Suez, Ormuz ou Malacca concentrent les navires.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Après avoir localisé et décrit un phénomène sur une carte, il faut…",
+      "choix": [
+        "l'expliquer",
+        "le recopier",
+        "le dessiner",
+        "le traduire"
+      ],
+      "bonne": 0,
+      "indice": "On répond à « pourquoi ici ? ».",
+      "explication": "On utilise alors le cours.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Le commerce maritime représente 80 % en volume mais 70 % en valeur. Pourquoi cet écart ?",
+      "choix": [
+        "L'avion transporte des biens chers et légers",
+        "La mer est plus chère",
+        "Le volume est mal mesuré",
+        "Les bateaux sont lents"
+      ],
+      "bonne": 0,
+      "indice": "Compare un avion et un vraquier.",
+      "explication": "Les biens de grande valeur prennent plus souvent l'avion.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Une entreprise française attend des pièces d'Asie pendant un blocage de Suez. Quelle conséquence craindre ?",
+      "choix": [
+        "Une rupture d'approvisionnement",
+        "Une baisse des câbles",
+        "Une hausse de la pêche",
+        "Un nouveau détroit"
+      ],
+      "bonne": 0,
+      "indice": "La pièce n'arrive pas.",
+      "explication": "Les chaînes de production dépendent des flux maritimes.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Quel détroit serait le plus sensible pour le pétrole du golfe Persique ?",
+      "choix": [
+        "Panama",
+        "Ormuz",
+        "Malacca",
+        "Gibraltar"
+      ],
+      "bonne": 1,
+      "indice": "Il ferme le golfe.",
+      "explication": "Les hydrocarbures du Golfe y passent.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Un État installe une base sur un îlot contesté. Quel objectif est le plus probable ?",
+      "choix": [
+        "Revendiquer la ZEE autour",
+        "Loger des touristes",
+        "Créer une plage",
+        "Réduire la pollution"
+      ],
+      "bonne": 0,
+      "indice": "Que donne la possession d'une côte ?",
+      "explication": "La ZEE ouvre des droits sur les ressources.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un séisme coupe trois câbles sous-marins. Quel est l'effet le plus direct ?",
+      "choix": [
+        "Une marée noire",
+        "Une hausse des salaires",
+        "Un blocage de Suez",
+        "Un ralentissement des communications"
+      ],
+      "bonne": 3,
+      "indice": "Que transportent ces câbles ?",
+      "explication": "Les données mondiales dépendent d'eux.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Quel trio explique la maritimisation ?",
+      "choix": [
+        "Douanes, guerres, frontières",
+        "Conteneurs, grands navires, ports géants",
+        "Avions, satellites, autoroutes",
+        "Rivières, lacs, montagnes"
+      ],
+      "bonne": 1,
+      "indice": "Cherche ce qui abaisse les coûts.",
+      "explication": "Ils permettent des échanges massifs.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Pourquoi dit-on que les océans sont « au cœur » et non « autour » de la mondialisation ?",
+      "choix": [
+        "Ils séparent les continents",
+        "Ils sont au centre des cartes",
+        "Ils sont plus profonds",
+        "Ils portent marchandises, énergie et données"
+      ],
+      "bonne": 3,
+      "indice": "Énumère ce qui y circule.",
+      "explication": "Ils ne séparent plus, ils relient.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Classe ces acteurs : Maersk, Rotterdam, la marine nationale, un fabricant de téléphones. Qui est l'armateur ?",
+      "choix": [
+        "La marine nationale",
+        "Le fabricant",
+        "Maersk",
+        "Rotterdam"
+      ],
+      "bonne": 2,
+      "indice": "Il exploite des porte-conteneurs.",
+      "explication": "Un port, un État et une firme complètent la liste.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Une carte montre des flèches plus ou moins épaisses. Que signifie l'épaisseur ?",
+      "choix": [
+        "La profondeur de la mer",
+        "L'âge du port",
+        "L'importance du flux",
+        "La vitesse du vent"
+      ],
+      "bonne": 2,
+      "indice": "Une flèche épaisse vaut plus.",
+      "explication": "On vérifie dans la légende.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Quel exemple illustre le mieux « stratégique et vulnérable » ?",
+      "choix": [
+        "Une plage touristique",
+        "Une île sans habitants",
+        "Un canal où passe 12 % du commerce et qu'un navire peut bloquer",
+        "Un port abandonné"
+      ],
+      "bonne": 2,
+      "indice": "Il faut les deux idées à la fois.",
+      "explication": "Suez concentre les flux, donc les risques.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Comment une aire marine protégée répond-elle à la surpêche ?",
+      "choix": [
+        "Elle augmente les ports",
+        "Elle déplace les câbles",
+        "Elle limite les prélèvements",
+        "Elle creuse un canal"
+      ],
+      "bonne": 2,
+      "indice": "On interdit ou on réduit certaines activités.",
+      "explication": "Les ressources peuvent se renouveler.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Quel risque écologique menace directement les villes portuaires ?",
+      "choix": [
+        "La surpêche",
+        "La montée des eaux",
+        "La piraterie",
+        "La conteneurisation"
+      ],
+      "bonne": 1,
+      "indice": "Il est lié au réchauffement.",
+      "explication": "Les littoraux bas sont exposés.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Document : « 2021 : plus de 400 navires attendent devant le canal ; les prix du transport montent. » Quelle notion introduire ?",
+      "choix": [
+        "La division du travail",
+        "La vulnérabilité des points de passage stratégiques",
+        "La métropolisation",
+        "La fin de la maritimisation, puisque les navires ne circulent plus"
+      ],
+      "bonne": 1,
+      "indice": "Le blocage a des effets partout.",
+      "explication": "La concentration des flux crée une fragilité.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Question : « Montrez que les océans sont au cœur de la mondialisation. » Quel plan convient ?",
+      "choix": [
+        "Suez ; Suez ; Suez",
+        "Les poissons ; les bateaux ; les plages",
+        "Les océans dans l'Antiquité, au Moyen Âge, puis à l'époque contemporaine",
+        "Des flux massifs ; des ressources ; des tensions"
+      ],
+      "bonne": 3,
+      "indice": "Trois aspects géographiques actuels.",
+      "explication": "Chaque partie porte une idée illustrée d'un exemple.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « 14 pays signent un accord pour créer une aire protégée ; deux puissances refusent. » Quelle conclusion ?",
+      "choix": [
+        "La pêche a cessé",
+        "La ZEE n'existe plus",
+        "Les océans sont désormais entièrement protégés grâce à un accord mondial unanime",
+        "La gouvernance des océans est difficile à construire"
+      ],
+      "bonne": 3,
+      "indice": "Certains refusent.",
+      "explication": "Sans accord de tous, la protection reste partielle.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Un élève écrit : « Dans sa ZEE, un État peut interdire le passage de tous les navires. » Que corriger ?",
+      "choix": [
+        "C'est exact : la ZEE est un territoire national complet, comme une région terrestre",
+        "La ZEE ne dépasse pas 2 milles",
+        "La ZEE donne des droits sur les ressources, non la pleine souveraineté",
+        "La ZEE concerne le ciel"
+      ],
+      "bonne": 2,
+      "indice": "Relis la définition : des droits d'exploitation…",
+      "explication": "La navigation y reste libre.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Un croquis a un titre et des flèches rouges, mais pas de légende. Quelle critique est la plus grave ?",
+      "choix": [
+        "Il manque une photo",
+        "Le titre est inutile",
+        "On ne peut pas savoir ce que représentent les flèches",
+        "Le rouge est une couleur interdite en géographie dans les examens officiels"
+      ],
+      "bonne": 2,
+      "indice": "À quoi sert une légende ?",
+      "explication": "Sans elle, les figurés n'ont pas de sens.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : deux routes Shanghai-Rotterdam, par Suez 19 500 km, par le Cap 25 500 km. Quel est le calcul utile ?",
+      "choix": [
+        "19 500 km de plus",
+        "45 000 km, c'est-à-dire la somme des deux routes maritimes possibles",
+        "1 000 km seulement",
+        "6 000 km d'économie, soit environ un quart du trajet"
+      ],
+      "bonne": 3,
+      "indice": "Soustrais, puis compare à la route la plus longue.",
+      "explication": "6 000 ÷ 25 500 ≈ 24 %.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Quelle phrase conclut le mieux une réponse sur les océans ?",
+      "choix": [
+        "Espaces de liens et de richesses, ils sont aussi des espaces de rivalités et de fragilité",
+        "Le commerce est important",
+        "Les océans couvrent 71 % de la planète, et Suez se trouve en Égypte depuis longtemps",
+        "Il faut les protéger"
+      ],
+      "bonne": 0,
+      "indice": "Elle doit réunir les idées du devoir.",
+      "explication": "Une conclusion fait le bilan et nuance.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Le canal de Suez débouche au sud sur…",
+      "choix": [
+        "la mer du Nord",
+        "la mer Baltique",
+        "l'océan Pacifique",
+        "la mer Rouge"
+      ],
+      "bonne": 3,
+      "indice": "Elle porte un nom de couleur.",
+      "explication": "Au nord, il débouche sur la Méditerranée.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "« Transpacifique » désigne une route entre…",
+      "choix": [
+        "l'Asie et l'Amérique",
+        "la France et l'Angleterre",
+        "l'Égypte et la Grèce",
+        "l'Europe et l'Afrique"
+      ],
+      "bonne": 0,
+      "indice": "Elle traverse le plus grand océan.",
+      "explication": "C'est un axe majeur du commerce.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "Pourquoi la France a-t-elle une immense ZEE ?",
+      "choix": [
+        "Grâce à Paris",
+        "Grâce à ses îles et territoires d'outre-mer",
+        "Grâce à la Loire",
+        "Grâce à ses montagnes"
+      ],
+      "bonne": 1,
+      "indice": "Pense à l'océan Pacifique.",
+      "explication": "Chaque territoire ouvre des droits sur 200 milles.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q47",
+      "question": "Une usine ferme en France car le transport depuis l'Asie ne coûte presque rien. Quel lien montre ce cas ?",
+      "choix": [
+        "Le transport cher protège l'Asie",
+        "La mer empêche les échanges",
+        "Les ports ferment les usines",
+        "Le transport bon marché favorise la production lointaine"
+      ],
+      "bonne": 3,
+      "indice": "Relie le prix du conteneur et le lieu de production.",
+      "explication": "La baisse des coûts a permis la division mondiale du travail.",
+      "section": 0,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La majorité des marchandises voyage par bateau.",
+      "vrai": true,
+      "explication": "Environ 80 % en volume.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Le canal de Suez relie l'Atlantique au Pacifique.",
+      "vrai": false,
+      "explication": "C'est le rôle du canal de Panama.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Malacca est un détroit asiatique très fréquenté.",
+      "vrai": true,
+      "explication": "C'est un point de passage stratégique.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Un hub est une zone interdite aux navires.",
+      "vrai": false,
+      "explication": "C'est un grand port de correspondance.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "La pollution plastique menace les océans.",
+      "vrai": true,
+      "explication": "Avec la surpêche et le réchauffement.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Les câbles sous-marins transportent du pétrole.",
+      "vrai": false,
+      "explication": "Ils transportent des données.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Une carte doit avoir une légende.",
+      "vrai": true,
+      "explication": "Elle donne le sens des figurés.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Une ZEE donne à l'État la propriété de tous les navires qui y passent.",
+      "vrai": false,
+      "explication": "Elle donne des droits sur les ressources.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Contourner l'Afrique allonge le trajet entre l'Asie et l'Europe.",
+      "vrai": true,
+      "explication": "C'est pourquoi Suez est si utile.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "La piraterie est une tension liée à la mer.",
+      "vrai": true,
+      "explication": "Elle touche certaines routes et certains détroits.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Les hydrocarbures offshore sont extraits à terre.",
+      "vrai": false,
+      "explication": "« Offshore » veut dire en mer.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Rotterdam est un grand port européen.",
+      "vrai": true,
+      "explication": "Il appartient au Northern Range.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Les États n'ont aucun rôle dans la maritimisation.",
+      "vrai": false,
+      "explication": "Ils gèrent les ZEE et ont des marines militaires.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "L'acidification touche les océans.",
+      "vrai": true,
+      "explication": "C'est une des menaces environnementales.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Plus un passage concentre de flux, plus son blocage coûte cher.",
+      "vrai": true,
+      "explication": "L'importance crée la vulnérabilité.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "La conteneurisation ne concerne que les marchandises rares.",
+      "vrai": false,
+      "explication": "Elle sert surtout aux produits manufacturés échangés en masse.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Exploiter et protéger les océans peuvent entrer en conflit.",
+      "vrai": true,
+      "explication": "C'est le grand défi actuel.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "La part de la mer est plus forte en valeur qu'en volume.",
+      "vrai": false,
+      "explication": "C'est l'inverse : 70 % en valeur, 80 % en volume.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Une guerre près d'un détroit peut faire monter les prix loin de là.",
+      "vrai": true,
+      "explication": "Les routes et les assurances coûtent plus cher.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Depuis les attaques en mer Rouge, le commerce maritime mondial s'est arrêté.",
+      "vrai": false,
+      "explication": "Une partie des navires a changé de route.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une même information peut être juste et inutile si elle ne répond pas à la question posée.",
+      "vrai": true,
+      "explication": "On prélève ce qui sert la consigne.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Un territoire peu peuplé peut ouvrir une immense ZEE.",
+      "vrai": true,
+      "explication": "C'est le cas de nombreuses îles.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Les firmes qui organisent les chaînes logistiques ne sont pas des acteurs de la maritimisation.",
+      "vrai": false,
+      "explication": "Elles décident des lieux de production et donc des flux.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Le conteneur passe facilement du navire au train ou au camion.",
+      "vrai": true,
+      "explication": "Il est standard.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Un câble sous-marin est un enjeu de sécurité pour un État.",
+      "vrai": true,
+      "explication": "Ses communications en dépendent.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v26",
+      "texte": "Le détroit d'Ormuz est un lieu stratégique.",
+      "vrai": true,
+      "explication": "C'est un point de passage clé pour l'énergie.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v27",
+      "texte": "Un hub vit surtout de la consommation de ses habitants.",
+      "vrai": false,
+      "explication": "Il vit surtout du passage et de la redistribution des marchandises.",
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Quel pourcentage du commerce mondial passe par la mer, en volume ?",
+      "reponse": 80,
+      "unite": "%",
+      "tolerance": 2,
+      "indice": "Quatre cinquièmes environ.",
+      "explication": "Environ 80 %.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Jusqu'à combien de milles marins s'étend une ZEE ?",
+      "reponse": 200,
+      "indice": "C'est un nombre rond à trois chiffres.",
+      "explication": "200 milles, soit environ 370 km.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Un mille marin vaut 1,852 km. Combien de kilomètres font 200 milles ? (arrondir à l'unité)",
+      "reponse": 370,
+      "unite": "km",
+      "tolerance": 1,
+      "indice": "Multiplie 200 par 1,852.",
+      "explication": "200 × 1,852 = 370,4 km.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une route passe de 25 000 km à 19 000 km grâce au canal. Combien de kilomètres sont économisés ?",
+      "reponse": 6000,
+      "unite": "km",
+      "indice": "Fais une soustraction simple.",
+      "explication": "25 000 − 19 000 = 6 000 km.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Un navire parcourt 6 000 km de plus à 30 km/h. Combien d'heures de plus ?",
+      "reponse": 200,
+      "unite": "h",
+      "indice": "Divise la distance par la vitesse.",
+      "explication": "6 000 ÷ 30 = 200 h, soit plus de 8 jours.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "10 milliards de tonnes sont échangées ; 80 % passent par la mer. Combien de milliards de tonnes ?",
+      "reponse": 8,
+      "indice": "Calcule 80 % de 10.",
+      "explication": "10 × 0,8 = 8 milliards de tonnes.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Un port traite 12 millions de conteneurs, puis 15 millions. Quel est le taux d'évolution en % ?",
+      "reponse": 25,
+      "unite": "%",
+      "indice": "Divise la hausse par la valeur de départ.",
+      "explication": "(15 − 12) ÷ 12 = 25 %.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Document : 40 navires par jour pendant 6 jours de blocage. Combien de navires retardés ?",
+      "reponse": 240,
+      "indice": "Multiplie les deux nombres du document.",
+      "explication": "40 × 6 = 240 navires.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quel pourcentage de la planète les mers et océans couvrent-ils ?",
+      "reponse": 71,
+      "unite": "%",
+      "tolerance": 1,
+      "indice": "Un peu moins de trois quarts.",
+      "explication": "71 % de la surface.",
+      "section": 4,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Ressource, tension ou menace ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Ressource"
+        },
+        {
+          "id": "c2",
+          "libelle": "Tension"
+        },
+        {
+          "id": "c3",
+          "libelle": "Menace pour l'océan"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Poissons",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Surpêche",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Pollution plastique",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Piraterie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Rivalité entre États",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Hydrocarbures",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Port ou point de passage ?",
+      "consigne": "Classe chaque lieu.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Port mondial"
+        },
+        {
+          "id": "c2",
+          "libelle": "Point de passage"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Shanghai",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Singapour",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Panama",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Ormuz",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Suez",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Rotterdam",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque mot sa définition",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "ZEE"
+        },
+        {
+          "id": "c2",
+          "libelle": "Point de passage"
+        },
+        {
+          "id": "c3",
+          "libelle": "Hub"
+        },
+        {
+          "id": "c4",
+          "libelle": "Route maritime"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Axe majeur de circulation des navires",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Droits sur les ressources jusqu'à 200 milles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Port de correspondance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Détroit ou canal très fréquenté",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quel acteur agit ?",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Armateur"
+        },
+        {
+          "id": "c2",
+          "libelle": "État"
+        },
+        {
+          "id": "c3",
+          "libelle": "Firme"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Surveiller sa ZEE",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Commander des navires géants",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Envoyer sa marine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Choisir où assembler ses produits",
+          "categorie": "c3"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quel figuré ?",
+      "consigne": "Choisis le figuré adapté.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Point"
+        },
+        {
+          "id": "c2",
+          "libelle": "Flèche"
+        },
+        {
+          "id": "c3",
+          "libelle": "Aplat"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un flux de pétrole",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Une zone de pêche",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Une métropole",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une route maritime",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un port",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Une ZEE",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Localiser, décrire ou expliquer ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Localiser"
+        },
+        {
+          "id": "c2",
+          "libelle": "Décrire"
+        },
+        {
+          "id": "c3",
+          "libelle": "Expliquer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Le flux est deux fois plus épais »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Car les usines y sont nombreuses »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "« En Asie de l'Est »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Sur la façade atlantique »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Canal ou détroit ?",
+      "consigne": "Classe chaque lieu.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Canal creusé par l'homme"
+        },
+        {
+          "id": "c2",
+          "libelle": "Détroit naturel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ormuz",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Panama",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Malacca",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Suez",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Gibraltar",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Atout ou fragilité ?",
+      "consigne": "Le canal de Suez. Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Atout"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fragilité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Trajet raccourci",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Recettes pour l'Égypte",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Conflits dans la région",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un navire peut le bloquer",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Convoités ou menacés ?",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Convoités"
+        },
+        {
+          "id": "c2",
+          "libelle": "Menacés"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Coraux qui blanchissent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Forage en mer profonde",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Stocks de poissons en baisse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Base construite sur un îlot",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Organiser une réponse",
+      "consigne": "« Les océans au cœur de la mondialisation » : place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Des flux"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Des ressources"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Des tensions"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Énergies en mer",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Mer de Chine méridionale",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Pêche",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "80 % du commerce en volume",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Câbles et données",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Piraterie",
+          "categorie": "c3"
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Effet de la mer : marchandises, énergie ou données ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Marchandises"
+        },
+        {
+          "id": "c2",
+          "libelle": "Énergie"
+        },
+        {
+          "id": "c3",
+          "libelle": "Données"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Voitures exportées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Jouets en conteneur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Éoliennes en mer",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Visioconférence entre deux continents",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Pétrole offshore",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Mars 2021",
+      "contexte": "Un porte-conteneurs de 400 mètres se met en travers du canal de Suez. Des centaines de navires attendent.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le nom du navire ?",
+          "choix": [
+            "Le Rotterdam",
+            "L'Ever Given",
+            "Le Malacca"
+          ],
+          "bonne": 1,
+          "explication": "C'est l'exemple à citer.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quel trajet est touché en premier ?",
+          "choix": [
+            "Asie-Europe",
+            "Brésil-Afrique",
+            "Canada-États-Unis"
+          ],
+          "bonne": 0,
+          "explication": "Le canal raccourcit cette route.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quel mot résume la leçon ?",
+          "choix": [
+            "Attractivité",
+            "Métropolisation",
+            "Vulnérabilité"
+          ],
+          "bonne": 2,
+          "explication": "Une route concentrée est fragile.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "L'île inhabitée",
+      "contexte": "Un État possède une petite île sans habitants au milieu de l'océan. Il y envoie chaque année un navire militaire.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Pourquoi y tient-il ?",
+          "choix": [
+            "Pour son aéroport",
+            "Pour la ZEE autour de l'île",
+            "Pour ses usines"
+          ],
+          "bonne": 1,
+          "explication": "Il veut garder des droits sur les ressources.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quelle ressource peut-il y exploiter ?",
+          "choix": [
+            "Le blé",
+            "La pêche",
+            "Le bois"
+          ],
+          "bonne": 1,
+          "explication": "La ZEE ouvre des droits de pêche.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "À quoi sert le navire ?",
+          "choix": [
+            "À transporter des touristes",
+            "À affirmer et surveiller ses droits",
+            "À poser des câbles"
+          ],
+          "bonne": 1,
+          "explication": "La présence défend la souveraineté.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le voyage d'un tee-shirt",
+      "contexte": "Un tee-shirt fabriqué en Asie coûte quelques centimes à transporter jusqu'au Havre.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qu'est-ce qui rend ce prix si bas ?",
+          "choix": [
+            "Le conteneur et les navires géants",
+            "La douane",
+            "L'avion"
+          ],
+          "bonne": 0,
+          "explication": "Le transport est massif.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quel phénomène illustre-t-il ?",
+          "choix": [
+            "La maritimisation",
+            "La montée des eaux",
+            "La piraterie"
+          ],
+          "bonne": 0,
+          "explication": "L'économie dépend de la mer.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quel effet sur la production ?",
+          "choix": [
+            "On peut produire loin des consommateurs",
+            "On ne produit plus",
+            "On produit seulement en France"
+          ],
+          "bonne": 0,
+          "explication": "Le transport bon marché éloigne les usines.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le golfe des trois pays",
+      "contexte": "Trois pays pêchent dans le même golfe. Les prises baissent de 40 % en dix ans. Chacun accuse les autres.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel problème est décrit ?",
+          "choix": [
+            "La conteneurisation",
+            "La surpêche",
+            "La fonte des glaces"
+          ],
+          "bonne": 1,
+          "explication": "On prélève plus que le renouvellement.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi un seul pays ne peut-il pas le régler ?",
+          "choix": [
+            "Il n'a pas de port",
+            "La mer est privée",
+            "Les poissons passent d'une zone à l'autre"
+          ],
+          "bonne": 2,
+          "explication": "La ressource est partagée.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quelle solution est adaptée ?",
+          "choix": [
+            "Plus de bateaux",
+            "Un nouveau canal",
+            "Un accord sur des quotas et une aire protégée"
+          ],
+          "bonne": 2,
+          "explication": "Il faut coopérer.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La compagnie hésite",
+      "contexte": "Route A : par Suez, 30 jours, assurance très chère. Route B : par le Cap, 40 jours, assurance normale.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Pourquoi l'assurance de A est-elle chère ?",
+          "choix": [
+            "Le canal est long",
+            "La zone est dangereuse",
+            "La mer est froide"
+          ],
+          "bonne": 1,
+          "explication": "Des attaques ont lieu en mer Rouge.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le coût caché de B ?",
+          "choix": [
+            "La fermeture du port",
+            "Dix jours et du carburant en plus",
+            "La perte du navire"
+          ],
+          "bonne": 1,
+          "explication": "Le trajet est plus long.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Que montre ce choix ?",
+          "choix": [
+            "La mer n'est plus utile",
+            "Les distances ne comptent pas",
+            "La géopolitique change les routes commerciales"
+          ],
+          "bonne": 2,
+          "explication": "Économie et sécurité sont liées.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : étude de documents sur Malacca",
+      "contexte": "Doc. 1 : « 80 000 navires par an. » Doc. 2 : « Largeur minimale : environ 3 km. » Doc. 3 : « Trois États riverains patrouillent ensemble contre les pirates. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que prouve le doc. 1 ?",
+          "choix": [
+            "Sa fermeture",
+            "L'importance du détroit dans les flux",
+            "Sa pollution"
+          ],
+          "bonne": 1,
+          "explication": "Le nombre de navires montre la concentration.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Que fait comprendre le doc. 2 ?",
+          "choix": [
+            "Pourquoi il est facile à bloquer",
+            "Pourquoi il est touristique",
+            "Pourquoi il est profond"
+          ],
+          "bonne": 0,
+          "explication": "L'étroitesse crée le risque.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "À quel aspect répond le doc. 3 ?",
+          "choix": [
+            "La sécurisation du passage",
+            "La pêche",
+            "Les câbles"
+          ],
+          "bonne": 0,
+          "explication": "Les États coopèrent contre la piraterie.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Quelle phrase croise les trois documents ?",
+          "choix": [
+            "Il y a trois États",
+            "Très fréquenté et très étroit, le détroit exige une surveillance commune",
+            "Le détroit a 80 000 navires"
+          ],
+          "bonne": 1,
+          "explication": "Croiser, c'est relier les informations.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : tableau de ports",
+      "contexte": "Conteneurs (millions) : Shanghai 49 ; Singapour 39 ; Rotterdam 13 ; Le Havre 3.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Où se situent les deux premiers ports ?",
+          "choix": [
+            "En Asie",
+            "En Amérique",
+            "En Europe"
+          ],
+          "bonne": 0,
+          "explication": "Le tableau montre le poids de l'Asie.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Combien de fois Shanghai dépasse-t-il Rotterdam ?",
+          "choix": [
+            "10 fois",
+            "2 fois",
+            "Près de 4 fois"
+          ],
+          "bonne": 2,
+          "explication": "49 ÷ 13 ≈ 3,8.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que peut-on dire du Havre ?",
+          "choix": [
+            "Un port modeste à l'échelle mondiale",
+            "Le premier port d'Europe",
+            "Un port plus grand que Rotterdam"
+          ],
+          "bonne": 0,
+          "explication": "3 millions contre 13 à Rotterdam.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle explication utilise le cours ?",
+          "choix": [
+            "L'Asie a plus d'eau",
+            "L'Europe n'a pas de mer",
+            "L'Asie de l'Est est une grande façade industrielle et exportatrice"
+          ],
+          "bonne": 2,
+          "explication": "Les façades maritimes reflètent la production.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : les océans, à exploiter ou à protéger ?",
+      "contexte": "Doc. A : un ministre annonce des forages en mer. Doc. B : une association montre des plages couvertes de plastique. Doc. C : un pêcheur demande des quotas.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel document défend l'exploitation ?",
+          "choix": [
+            "C",
+            "B",
+            "A"
+          ],
+          "bonne": 2,
+          "explication": "Il annonce des forages.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Que demande le pêcheur ?",
+          "choix": [
+            "La fin de la pêche",
+            "Plus de pétrole",
+            "Une règle qui protège son avenir"
+          ],
+          "bonne": 2,
+          "explication": "Les quotas préservent la ressource.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quelle est la nature de C ?",
+          "choix": [
+            "Un témoignage d'acteur économique",
+            "Une loi",
+            "Une carte"
+          ],
+          "bonne": 0,
+          "explication": "Il donne un point de vue intéressé.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion tirer ?",
+          "choix": [
+            "Il faut concilier exploitation et protection",
+            "Il faut tout interdire",
+            "Il n'y a aucun problème"
+          ],
+          "bonne": 0,
+          "explication": "C'est le défi posé par le cours.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    }
+  ]
+}

@@ -1,0 +1,1991 @@
+{
+  "id": "hg-h2",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Guerre froide",
+      "verso": "Affrontement indirect entre les États-Unis et l'URSS, 1947-1991",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Endiguement (doctrine Truman)",
+      "verso": "Aider les pays menacés par le communisme",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "OTAN (1949)",
+      "verso": "Alliance militaire du bloc de l'Ouest",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Pacte de Varsovie (1955)",
+      "verso": "Alliance militaire du bloc de l'Est",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Crise de Cuba (1962)",
+      "verso": "Missiles soviétiques près des États-Unis : risque nucléaire",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "9 novembre 1989",
+      "verso": "Chute du mur de Berlin",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "1991",
+      "verso": "Disparition de l'URSS, fin de la Guerre froide",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Décolonisation",
+      "verso": "Accès à l'indépendance des anciennes colonies",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Conférence de Bandung (1955)",
+      "verso": "Des pays d'Asie et d'Afrique condamnent le colonialisme",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Hard power et soft power",
+      "verso": "Puissance par la force ; puissance par l'influence",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Perestroïka et glasnost",
+      "verso": "Restructuration et transparence : réformes de Gorbatchev",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Monde multipolaire",
+      "verso": "Plusieurs puissances coexistent et rivalisent",
+      "section": 16,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quels pays s'opposent pendant la Guerre froide ?",
+      "choix": [
+        "France et Allemagne",
+        "États-Unis et URSS",
+        "Chine et Inde",
+        "Japon et Italie"
+      ],
+      "bonne": 1,
+      "indice": "Deux vainqueurs de 1945.",
+      "explication": "Chacun dirige un bloc.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Quelle organisation est fondée en 1945 pour la paix ?",
+      "choix": [
+        "L'ONU",
+        "Le G7",
+        "L'OTAN",
+        "Le Kominform"
+      ],
+      "bonne": 0,
+      "indice": "Son siège est à New York.",
+      "explication": "La Charte est signée à San Francisco.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Quel plan américain aide à reconstruire l'Europe ?",
+      "choix": [
+        "Le plan Jdanov",
+        "Le plan quinquennal",
+        "Le plan Schuman",
+        "Le plan Marshall"
+      ],
+      "bonne": 3,
+      "indice": "Il est annoncé en juin 1947.",
+      "explication": "Il renforce aussi l'influence américaine.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Qui parle de « rideau de fer » en 1946 ?",
+      "choix": [
+        "Truman",
+        "Staline",
+        "Churchill",
+        "De Gaulle"
+      ],
+      "bonne": 2,
+      "indice": "Un ancien Premier ministre britannique.",
+      "explication": "Il prononce ce discours à Fulton.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "En quelle année le mur de Berlin est-il construit ?",
+      "choix": [
+        "1975",
+        "1961",
+        "1989",
+        "1949"
+      ],
+      "bonne": 1,
+      "indice": "Un an avant la crise de Cuba.",
+      "explication": "Il empêche la fuite vers l'Ouest.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Qui est le premier homme dans l'espace ?",
+      "choix": [
+        "Khrouchtchev",
+        "Spoutnik",
+        "Gagarine",
+        "Armstrong"
+      ],
+      "bonne": 2,
+      "indice": "Il est soviétique.",
+      "explication": "12 avril 1961.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Que font les Américains le 21 juillet 1969 ?",
+      "choix": [
+        "Ils signent SALT I",
+        "Ils entrent à Berlin",
+        "Ils quittent le Vietnam",
+        "Ils marchent sur la Lune"
+      ],
+      "bonne": 3,
+      "indice": "Mission Apollo 11.",
+      "explication": "C'est une victoire dans la course à l'espace.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel pays Gandhi conduit-il vers l'indépendance ?",
+      "choix": [
+        "L'Algérie",
+        "Le Ghana",
+        "L'Inde",
+        "Le Vietnam"
+      ],
+      "bonne": 2,
+      "indice": "Il l'obtient en 1947.",
+      "explication": "Sa lutte est non violente.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "En quelle année l'Algérie devient-elle indépendante ?",
+      "choix": [
+        "1954",
+        "1991",
+        "1962",
+        "1947"
+      ],
+      "bonne": 2,
+      "indice": "Les accords d'Évian y mettent fin.",
+      "explication": "La guerre a duré huit ans.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Qui dirige l'URSS à partir de 1985 ?",
+      "choix": [
+        "Khrouchtchev",
+        "Gorbatchev",
+        "Brejnev",
+        "Lénine"
+      ],
+      "bonne": 1,
+      "indice": "Il lance de grandes réformes.",
+      "explication": "Il est le dernier dirigeant de l'URSS.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quel événement frappe les États-Unis le 11 septembre 2001 ?",
+      "choix": [
+        "Un krach boursier",
+        "Un essai nucléaire",
+        "Un ouragan",
+        "Des attentats terroristes"
+      ],
+      "bonne": 3,
+      "indice": "Les tours du World Trade Center.",
+      "explication": "Une hyperpuissance se découvre vulnérable.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Un film regardé dans le monde entier relève du…",
+      "choix": [
+        "blocus",
+        "hard power",
+        "pacte de Varsovie",
+        "soft power"
+      ],
+      "bonne": 3,
+      "indice": "L'influence et non la force.",
+      "explication": "La culture séduit.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Un monde organisé autour de deux pôles est…",
+      "choix": [
+        "multipolaire",
+        "apolitique",
+        "bipolaire",
+        "unipolaire"
+      ],
+      "bonne": 2,
+      "indice": "« Bi » veut dire deux.",
+      "explication": "C'est celui de la Guerre froide.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi cette guerre est-elle dite « froide » ?",
+      "choix": [
+        "Elle est sans victimes",
+        "Elle se déroule en hiver",
+        "Les deux Grands ne s'affrontent pas directement",
+        "Elle a lieu au pôle Nord"
+      ],
+      "bonne": 2,
+      "indice": "Pense à la peur du nucléaire.",
+      "explication": "Les conflits ont lieu par pays interposés.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Comment les Occidentaux répondent-ils au blocus de Berlin ?",
+      "choix": [
+        "Par un pont aérien",
+        "Par une bombe",
+        "Par l'abandon de la ville",
+        "Par un mur"
+      ],
+      "bonne": 0,
+      "indice": "Les routes sont coupées.",
+      "explication": "Ils ravitaillent la ville pendant près d'un an.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Qu'est-ce que l'« équilibre de la terreur » ?",
+      "choix": [
+        "Une alliance entre ennemis",
+        "Un traité de paix",
+        "La peur d'une destruction mutuelle empêche la guerre",
+        "Une crise économique"
+      ],
+      "bonne": 2,
+      "indice": "Chacun possède l'arme nucléaire.",
+      "explication": "Attaquer, c'est risquer d'être détruit.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pourquoi la RDA construit-elle le mur ?",
+      "choix": [
+        "Pour arrêter la fuite de ses habitants",
+        "Pour fêter l'ONU",
+        "Pour se protéger du vent",
+        "Pour attirer des touristes"
+      ],
+      "bonne": 0,
+      "indice": "Berlin-Ouest attire.",
+      "explication": "Le mur est un aveu de faiblesse du modèle.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "La guerre de Corée est une guerre « par procuration » car…",
+      "choix": [
+        "elle se joue au tribunal",
+        "elle est sans armes",
+        "elle oppose l'ONU à la France",
+        "les Grands soutiennent chacun un camp"
+      ],
+      "bonne": 3,
+      "indice": "Ils ne se battent pas sur leur sol.",
+      "explication": "Nord communiste contre Sud soutenu par l'ONU.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Que dénonce Khrouchtchev en 1956 ?",
+      "choix": [
+        "Les crimes de Staline",
+        "La décolonisation",
+        "Le plan Marshall",
+        "La Lune"
+      ],
+      "bonne": 0,
+      "indice": "On parle de déstalinisation.",
+      "explication": "Il prône aussi la coexistence pacifique.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "À quoi servent les accords SALT ?",
+      "choix": [
+        "À limiter les armements stratégiques",
+        "À finir la guerre d'Algérie",
+        "À créer l'OTAN",
+        "À partager la Lune"
+      ],
+      "bonne": 0,
+      "indice": "L'époque est celle de la Détente.",
+      "explication": "SALT I est signé en 1972.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Que montre l'écrasement du Printemps de Prague en 1968 ?",
+      "choix": [
+        "La Détente ne supprime pas la domination soviétique",
+        "La Guerre froide est finie",
+        "L'URSS accepte les réformes",
+        "L'OTAN attaque l'Est"
+      ],
+      "bonne": 0,
+      "indice": "Des chars entrent dans la ville.",
+      "explication": "Chacun reste maître dans son bloc.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Quel rôle joue la course aux armements dans la chute de l'URSS ?",
+      "choix": [
+        "Elle enrichit les citoyens",
+        "Elle crée des libertés",
+        "Elle épuise une économie déjà fragile",
+        "Elle n'en joue aucun"
+      ],
+      "bonne": 2,
+      "indice": "Reagan la relance dans les années 1980.",
+      "explication": "L'URSS ne peut plus suivre.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Pourquoi la Seconde Guerre mondiale favorise-t-elle la décolonisation ?",
+      "choix": [
+        "Elle enrichit la France",
+        "Elle agrandit les empires",
+        "Elle affaiblit les métropoles",
+        "Elle supprime l'ONU"
+      ],
+      "bonne": 2,
+      "indice": "Dans quel état sort l'Europe ?",
+      "explication": "Les peuples réclament aussi le droit à la liberté.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Que signifie le non-alignement ?",
+      "choix": [
+        "Rester une colonie",
+        "Rejoindre l'OTAN",
+        "Ne suivre ni les États-Unis ni l'URSS",
+        "Refuser l'indépendance"
+      ],
+      "bonne": 2,
+      "indice": "Une troisième voie.",
+      "explication": "Il est porté par des pays du Tiers-Monde.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Pourquoi dit-on que les années 1990 sont « unipolaires » ?",
+      "choix": [
+        "La Chine domine",
+        "L'Europe disparaît",
+        "L'ONU commande tous les pays",
+        "Les États-Unis sont la seule superpuissance"
+      ],
+      "bonne": 3,
+      "indice": "« Uni » veut dire un.",
+      "explication": "L'URSS vient de disparaître.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "« 1947 : plan Marshall. » Quel ajout transforme cette date en argument ?",
+      "choix": [
+        "« …il divise l'Europe entre ceux qui l'acceptent et ceux qui le refusent »",
+        "« …du nom d'un général »",
+        "« …le 5 juin exactement »",
+        "« …annoncé aux États-Unis »"
+      ],
+      "bonne": 0,
+      "indice": "Il manque un effet.",
+      "explication": "Une date se commente, elle ne suffit pas.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Pourquoi la crise de Cuba débouche-t-elle sur un apaisement ?",
+      "choix": [
+        "Cuba rejoint l'OTAN",
+        "L'URSS disparaît en 1962",
+        "La peur d'une guerre nucléaire pousse à dialoguer",
+        "Les deux pays fusionnent"
+      ],
+      "bonne": 2,
+      "indice": "Pense au téléphone rouge.",
+      "explication": "Le danger fait prendre conscience des risques.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Berlin-Ouest est une « vitrine ». Pourquoi cela gêne-t-il l'Est ?",
+      "choix": [
+        "Ses vitres sont fragiles",
+        "Elle est trop grande",
+        "Sa prospérité contredit la propagande communiste",
+        "Elle est soviétique"
+      ],
+      "bonne": 2,
+      "indice": "Que voient les Berlinois de l'Est ?",
+      "explication": "La comparaison pousse à fuir.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Spoutnik, 1957. Pourquoi ce succès inquiète-t-il les Américains ?",
+      "choix": [
+        "La Lune est soviétique",
+        "Une fusée peut aussi porter une arme",
+        "L'URSS devient capitaliste",
+        "Le satellite filme Hollywood"
+      ],
+      "bonne": 1,
+      "indice": "Science ou puissance militaire ?",
+      "explication": "La course à l'espace est aussi stratégique.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Pourquoi le mur tombe-t-il sans bain de sang ?",
+      "choix": [
+        "L'OTAN envahit Berlin",
+        "Le mur s'écroule seul",
+        "Staline l'ordonne",
+        "Gorbatchev n'intervient pas et la foule est pacifique"
+      ],
+      "bonne": 3,
+      "indice": "Compare avec Budapest ou Prague.",
+      "explication": "Moscou renonce à employer la force.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Quelle différence entre l'Inde de 1947 et l'Algérie de 1962 ?",
+      "choix": [
+        "Deux défaites allemandes",
+        "Aucune",
+        "Une indépendance surtout négociée, une autre après une longue guerre",
+        "Une monarchie et une île"
+      ],
+      "bonne": 2,
+      "indice": "Regarde le chemin suivi.",
+      "explication": "La décolonisation prend deux formes.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Un État devient indépendant, mais ses mines restent à des firmes de l'ancienne métropole. Quel mot convient ?",
+      "choix": [
+        "La glasnost",
+        "Le néocolonialisme",
+        "La Détente",
+        "L'endiguement"
+      ],
+      "bonne": 1,
+      "indice": "La dépendance change de forme.",
+      "explication": "L'indépendance politique ne suffit pas.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "La Chine construit des ports et des routes en Afrique. Quelle stratégie suit-elle ?",
+      "choix": [
+        "Revenir à la Guerre froide",
+        "S'isoler",
+        "Étendre son influence par l'économie",
+        "Imposer le communisme par les armes"
+      ],
+      "bonne": 2,
+      "indice": "Force militaire ou investissements ?",
+      "explication": "La puissance passe aussi par les réseaux.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Lequel est un acteur non étatique ?",
+      "choix": [
+        "L'Inde",
+        "L'Union soviétique",
+        "La France",
+        "Une ONG"
+      ],
+      "bonne": 3,
+      "indice": "Ce n'est pas un pays.",
+      "explication": "Firmes, ONG et groupes terroristes pèsent aussi.",
+      "section": 16,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Quel enchaînement est correct ?",
+      "choix": [
+        "Multipolaire, bipolaire, unipolaire",
+        "Bipolaire, unipolaire, multipolaire",
+        "Bipolaire, multipolaire, unipolaire",
+        "Unipolaire, bipolaire, multipolaire"
+      ],
+      "bonne": 1,
+      "indice": "1947-1991, années 1990, puis aujourd'hui.",
+      "explication": "Le monde passe de deux pôles à un, puis à plusieurs.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "La guerre du Vietnam illustre surtout…",
+      "choix": [
+        "la fin des blocs",
+        "l'affrontement par pays interposés",
+        "la coexistence pacifique",
+        "la décolonisation négociée"
+      ],
+      "bonne": 1,
+      "indice": "Qui soutient chaque camp ?",
+      "explication": "Les États-Unis y combattent, l'URSS aide le Nord.",
+      "section": 14,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Texte : « Je crois que les États-Unis doivent soutenir les peuples libres qui résistent. » (Truman, 1947) Quelle doctrine est exposée ?",
+      "choix": [
+        "La glasnost",
+        "Le non-alignement",
+        "L'endiguement du communisme",
+        "La coexistence pacifique, c'est-à-dire l'acceptation durable du bloc d'en face"
+      ],
+      "bonne": 2,
+      "indice": "Qui menace ces peuples, selon lui ?",
+      "explication": "L'aide vise à empêcher l'expansion communiste.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Quelle critique de ce discours de Truman est la plus pertinente ?",
+      "choix": [
+        "C'est un texte ancien, traduit de l'anglais, qui ne donne aucun chiffre précis sur les armées",
+        "Il est neutre",
+        "C'est la vision d'un camp, à confronter à celle de Jdanov",
+        "Il est trop long"
+      ],
+      "bonne": 2,
+      "indice": "Qui parle, et pour convaincre qui ?",
+      "explication": "Les deux doctrines se répondent.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quel paragraphe est le mieux construit ?",
+      "choix": [
+        "Une idée, un fait daté, une explication du lien entre les deux",
+        "Une opinion personnelle",
+        "Une liste de toutes les dates de la Guerre froide, dans l'ordre et sans en oublier",
+        "Une citation seule"
+      ],
+      "bonne": 0,
+      "indice": "Idée, exemple, lien.",
+      "explication": "Le fait doit prouver l'idée.",
+      "section": 17,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : photo d'une foule debout sur le mur, 10 novembre 1989. Quelle interprétation convient ?",
+      "choix": [
+        "La RDA fête sa victoire",
+        "On construit le mur",
+        "Les citoyens s'approprient un symbole de la division",
+        "Les soldats de l'OTAN viennent de prendre la ville après une longue bataille"
+      ],
+      "bonne": 2,
+      "indice": "Qui est sur le mur, et dans quel état d'esprit ?",
+      "explication": "La photo symbolise la fin de la coupure de l'Europe.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Sujet : « Un monde multipolaire est-il plus stable ? » Quel argument répond « non » ?",
+      "choix": [
+        "L'URSS a disparu",
+        "La multiplication des rivaux rend l'accord plus difficile",
+        "L'ONU existe toujours",
+        "La mondialisation lie les économies entre elles, ce qui pousse les États à coopérer"
+      ],
+      "bonne": 1,
+      "indice": "Pense à la gouvernance mondiale.",
+      "explication": "Chaque puissance défend ses intérêts.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Un élève écrit : « La Guerre froide finit en 1989 avec la chute du mur. » Quelle correction est exacte ?",
+      "choix": [
+        "1989 en est le symbole, 1991 la fin avec la disparition de l'URSS",
+        "Elle finit en 1975, quand sont signés les accords d'Helsinki et que tombe Saïgon",
+        "Elle dure encore",
+        "Elle finit en 1962"
+      ],
+      "bonne": 0,
+      "indice": "Deux dates, deux rôles.",
+      "explication": "L'un des deux Grands existe encore en 1990.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Extrait, Bandung 1955 : « Le colonialisme, dans toutes ses manifestations, est un mal auquel il doit être mis fin. » Quelle portée lui donner ?",
+      "choix": [
+        "Les deux Grands décident ensemble de partager les anciennes colonies européennes",
+        "Des pays décolonisés parlent d'une seule voix sur la scène mondiale",
+        "L'OTAN s'élargit",
+        "La colonisation commence"
+      ],
+      "bonne": 1,
+      "indice": "Qui parle ?",
+      "explication": "Le Tiers-Monde devient un acteur politique.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Que signifie « perestroïka » ?",
+      "choix": [
+        "Transparence",
+        "Restructuration",
+        "Endiguement",
+        "Détente"
+      ],
+      "bonne": 1,
+      "indice": "C'est une réforme de l'économie et de l'État.",
+      "explication": "La transparence se dit glasnost.",
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Quel rôle joue le Kominform ?",
+      "choix": [
+        "Envoyer des fusées",
+        "Coordonner les partis communistes",
+        "Aider l'Europe de l'Ouest",
+        "Diriger l'ONU"
+      ],
+      "bonne": 1,
+      "indice": "Il est créé en 1947.",
+      "explication": "Il resserre le bloc de l'Est.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "Pourquoi 1949 est-elle une année charnière ?",
+      "choix": [
+        "Fin de la Guerre froide et chute du mur",
+        "Indépendance de l'Algérie et du Ghana",
+        "OTAN, deux Allemagnes, bombe soviétique, Chine communiste",
+        "Cuba, Prague et la Lune"
+      ],
+      "bonne": 2,
+      "indice": "Quatre faits en quelques mois.",
+      "explication": "Les blocs sont en place et l'Asie bascule.",
+      "section": 7,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "L'URSS dirige le bloc de l'Est.",
+      "vrai": true,
+      "explication": "Parti unique et économie planifiée.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "L'OTAN est l'alliance de l'URSS.",
+      "vrai": false,
+      "explication": "C'est celle du bloc de l'Ouest.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "L'Allemagne est réunifiée en 1990.",
+      "vrai": true,
+      "explication": "Un an après la chute du mur.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Mao prend le pouvoir au Japon.",
+      "vrai": false,
+      "explication": "En Chine, en 1949.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Gandhi défend la non-violence.",
+      "vrai": true,
+      "explication": "La marche du sel en est un exemple.",
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "La Chine est une grande puissance économique.",
+      "vrai": true,
+      "explication": "C'est la deuxième économie mondiale.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Tchernobyl est une conférence de paix.",
+      "vrai": false,
+      "explication": "C'est une catastrophe nucléaire, en 1986.",
+      "section": 10,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "La conférence de Yalta a lieu avant la fin de la guerre.",
+      "vrai": true,
+      "explication": "En février 1945.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "En 1956, l'URSS laisse Budapest choisir sa voie.",
+      "vrai": false,
+      "explication": "Elle écrase l'insurrection.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le téléphone rouge relie Washington et Moscou.",
+      "vrai": true,
+      "explication": "Il est installé après la crise de Cuba.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Diên Biên Phu est une victoire française.",
+      "vrai": false,
+      "explication": "C'est une défaite, en 1954, en Indochine.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Chaque bloc veut montrer que son modèle est le meilleur.",
+      "vrai": true,
+      "explication": "La rivalité est aussi culturelle et technologique.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Gorbatchev reçoit le prix Nobel de la paix.",
+      "vrai": true,
+      "explication": "Il le reçoit en 1990, pour son rôle dans la fin des tensions.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Seuls les États comptent dans le monde d'aujourd'hui.",
+      "vrai": false,
+      "explication": "Firmes, ONG et groupes armés pèsent aussi.",
+      "section": 16,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Gorbatchev lance ses réformes pour détruire l'URSS.",
+      "vrai": false,
+      "explication": "Il voulait la sauver ; elles ont précipité sa chute.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Détente et conflits peuvent exister en même temps.",
+      "vrai": true,
+      "explication": "La guerre du Vietnam continue pendant les négociations.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Les deux Grands étaient plutôt favorables à la fin des empires coloniaux.",
+      "vrai": true,
+      "explication": "Chacun espérait y gagner de l'influence.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Un pays peut avoir un fort soft power et peu d'armes.",
+      "vrai": true,
+      "explication": "L'influence ne dépend pas seulement de l'armée.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "La tension augmente régulièrement de 1947 à 1991.",
+      "vrai": false,
+      "explication": "Elle alterne crises et apaisements.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "La Guerre froide n'a tué personne.",
+      "vrai": false,
+      "explication": "Les guerres de Corée ou du Vietnam ont fait des millions de morts.",
+      "section": 14,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une même date peut être importante pour deux histoires différentes.",
+      "vrai": true,
+      "explication": "1954 : fin de l'Indochine, début de la guerre d'Algérie.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "La doctrine Jdanov répond à la doctrine Truman.",
+      "vrai": true,
+      "explication": "Chacune présente l'autre camp comme l'agresseur.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "« Multipolaire » signifie que toutes les puissances sont égales.",
+      "vrai": false,
+      "explication": "Plusieurs pôles existent, de poids différents.",
+      "section": 16,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "L'URSS possède la bombe atomique dès 1949.",
+      "vrai": true,
+      "explication": "Le monopole américain prend fin.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Le mur de Berlin stabilise paradoxalement la situation.",
+      "vrai": true,
+      "explication": "La fuite cesse, mais la coupure devient visible.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v26",
+      "texte": "Une catastrophe technique peut affaiblir un régime politique.",
+      "vrai": true,
+      "explication": "Tchernobyl révèle les failles et le secret du système soviétique.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v27",
+      "texte": "Le Tiers-Monde désigne les pays les plus riches.",
+      "vrai": false,
+      "explication": "Ce sont surtout d'anciennes colonies, souvent pauvres.",
+      "section": 5,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "En quelle année le mur de Berlin tombe-t-il ?",
+      "reponse": 1989,
+      "indice": "C'est le 9 novembre.",
+      "explication": "9 novembre 1989.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "En quelle année l'URSS disparaît-elle ?",
+      "reponse": 1991,
+      "indice": "Deux ans après le mur.",
+      "explication": "Décembre 1991.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Combien de jours dure la crise de Cuba ?",
+      "reponse": 13,
+      "indice": "Un nombre réputé porter malheur.",
+      "explication": "Treize jours, en octobre 1962.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Combien d'années le mur de Berlin a-t-il tenu, de 1961 à 1989 ?",
+      "reponse": 28,
+      "unite": "ans",
+      "indice": "Fais la soustraction.",
+      "explication": "1989 − 1961 = 28 ans.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel mot russe désigne la transparence voulue par Gorbatchev ?",
+      "accepte": [
+        "glasnost",
+        "la glasnost"
+      ],
+      "indice": "Il commence par un G.",
+      "explication": "La perestroïka est la restructuration.",
+      "section": 12,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Dans quelle ville des pays d'Asie et d'Afrique se réunissent-ils en 1955 ?",
+      "accepte": [
+        "Bandung",
+        "Bandoung"
+      ],
+      "indice": "C'est en Indonésie.",
+      "explication": "Ils condamnent le colonialisme.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« Les ennemis de l'impérialisme forment le camp démocratique, dirigé par l'URSS. » Quelle doctrine de 1947 parle ici ?",
+      "accepte": [
+        "Jdanov",
+        "doctrine Jdanov",
+        "la doctrine Jdanov"
+      ],
+      "indice": "Elle répond à Truman.",
+      "explication": "Le monde est vu comme deux camps.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Document : ogives nucléaires, 1962 : 27 000 contre 3 000. Quel est le rapport entre les deux Grands ?",
+      "reponse": 9,
+      "indice": "Divise les deux nombres.",
+      "explication": "27 000 ÷ 3 000 = 9 fois plus.",
+      "section": 15,
+      "niveau": 4
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Ouest ou Est ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bloc de l'Ouest"
+        },
+        {
+          "id": "c2",
+          "libelle": "Bloc de l'Est"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "OTAN",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Économie planifiée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Pacte de Varsovie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Parti unique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Plan Marshall",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Économie de marché",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Hard power ou soft power ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Hard power"
+        },
+        {
+          "id": "c2",
+          "libelle": "Soft power"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Porte-avions",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Sanctions économiques",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Langue",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Cinéma",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Musique",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Qui est-ce ?",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Gandhi"
+        },
+        {
+          "id": "c2",
+          "libelle": "Gorbatchev"
+        },
+        {
+          "id": "c3",
+          "libelle": "Truman"
+        },
+        {
+          "id": "c4",
+          "libelle": "Gagarine"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Premier homme dans l'espace",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Endiguement",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Marche du sel",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Perestroïka",
+          "categorie": "c2"
+        }
+      ],
+      "section": 11,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Tension ou apaisement ?",
+      "consigne": "Classe chaque événement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Tension"
+        },
+        {
+          "id": "c2",
+          "libelle": "Apaisement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Afghanistan 1979",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Crise de Cuba",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Blocus de Berlin",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "SALT I",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Téléphone rouge",
+          "categorie": "c2"
+        }
+      ],
+      "section": 15,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Décolonisation négociée ou par la guerre ?",
+      "consigne": "Classe chaque cas.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Surtout négociée"
+        },
+        {
+          "id": "c2",
+          "libelle": "Par la guerre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Afrique subsaharienne vers 1960",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Algérie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Indochine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Inde",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Quel dirigeant ?",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Reagan"
+        },
+        {
+          "id": "c2",
+          "libelle": "Gorbatchev"
+        },
+        {
+          "id": "c3",
+          "libelle": "Khrouchtchev"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Déstalinisation",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Glasnost",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Missiles à Cuba",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Traité sur les missiles de portée intermédiaire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "« Guerre des étoiles »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Avant ou après la mort de Staline (1953) ?",
+      "consigne": "Classe chaque événement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Avant"
+        },
+        {
+          "id": "c2",
+          "libelle": "Après"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Début de la guerre de Corée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Pacte de Varsovie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Spoutnik",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Création de l'OTAN",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Causes de la fin de l'URSS",
+      "consigne": "Classe chaque cause.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Politique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Populaire"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Manifestations à l'Est",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Coût des armements",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Planification inefficace",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Réformes de Gorbatchev",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Ouverture du mur par la foule",
+          "categorie": "c3"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Quel monde ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bipolaire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Unipolaire"
+        },
+        {
+          "id": "c3",
+          "libelle": "Multipolaire"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Le G20 cherche un accord »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "« Pékin, New Delhi et Brasilia veulent peser »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "« Une seule puissance peut intervenir partout »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Il faut choisir son camp »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Organiser une réponse",
+      "consigne": "« La Guerre froide, un affrontement sans guerre directe ? » : place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Deux modèles rivaux"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Des crises sans combat direct"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Des guerres par procuration"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cuba",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Corée",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Blocus de Berlin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Capitalisme contre communisme",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Deux alliances militaires",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Vietnam",
+          "categorie": "c3"
+        }
+      ],
+      "section": 17,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "1945, 1946 ou 1947 ?",
+      "consigne": "Classe chaque événement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "1945"
+        },
+        {
+          "id": "c2",
+          "libelle": "1946"
+        },
+        {
+          "id": "c3",
+          "libelle": "1947"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Doctrine Jdanov",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Yalta",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Discours de Fulton",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Potsdam",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Plan Marshall",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Charte de l'ONU",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les avions du chocolat",
+      "contexte": "Berlin, 1948. Toutes les minutes, un avion se pose. Les enfants attendent les friandises jetées des cockpits.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel événement explique ces vols ?",
+          "choix": [
+            "Le blocus soviétique",
+            "La crise de Cuba",
+            "La construction du mur"
+          ],
+          "bonne": 0,
+          "explication": "Les routes sont coupées.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quel camp ravitaille la ville ?",
+          "choix": [
+            "L'URSS",
+            "Les non-alignés",
+            "Les Occidentaux"
+          ],
+          "bonne": 2,
+          "explication": "C'est le pont aérien.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quel effet sur l'image des États-Unis ?",
+          "choix": [
+            "Ils apparaissent comme des protecteurs",
+            "Ils semblent envahir la ville",
+            "Ils perdent Berlin"
+          ],
+          "bonne": 0,
+          "explication": "C'est aussi une bataille d'opinion.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Un matin d'août",
+      "contexte": "13 août 1961. Des soldats déroulent des barbelés. Une femme voit sa sœur de l'autre côté de la rue.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que construit-on ?",
+          "choix": [
+            "Le mur de Berlin",
+            "Une gare",
+            "La frontière franco-allemande"
+          ],
+          "bonne": 0,
+          "explication": "La RDA ferme le passage.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Qui décide ?",
+          "choix": [
+            "L'ONU",
+            "Le gouvernement de la RDA",
+            "La RFA"
+          ],
+          "bonne": 1,
+          "explication": "Avec l'accord de Moscou.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Jusqu'à quand sera-t-elle séparée ?",
+          "choix": [
+            "1989",
+            "2001",
+            "1962"
+          ],
+          "bonne": 0,
+          "explication": "Vingt-huit ans plus tard.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La poignée de sel",
+      "contexte": "1930. Un homme marche des centaines de kilomètres et ramasse du sel, interdit aux Indiens.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qui est-il ?",
+          "choix": [
+            "Khrouchtchev",
+            "Mao",
+            "Gandhi"
+          ],
+          "bonne": 2,
+          "explication": "C'est la marche du sel.",
+          "section": 11
+        },
+        {
+          "id": "s2",
+          "question": "Quelle méthode emploie-t-il ?",
+          "choix": [
+            "La désobéissance civile",
+            "L'attentat",
+            "La guérilla"
+          ],
+          "bonne": 0,
+          "explication": "Il viole la loi sans violence.",
+          "section": 11
+        },
+        {
+          "id": "s3",
+          "question": "Quel objectif poursuit-il ?",
+          "choix": [
+            "La baisse du prix du riz",
+            "L'entrée dans l'OTAN",
+            "L'indépendance de l'Inde"
+          ],
+          "bonne": 2,
+          "explication": "Elle est obtenue en 1947.",
+          "section": 11
+        }
+      ],
+      "section": 11,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Treize jours",
+      "contexte": "Des photos aériennes montrent des rampes de missiles à 150 km de la Floride. Le président hésite : bombarder ou négocier ?",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle crise est décrite ?",
+          "choix": [
+            "Corée, 1950",
+            "Berlin, 1948",
+            "Cuba, 1962"
+          ],
+          "bonne": 2,
+          "explication": "La Floride est face à Cuba.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi ne pas bombarder ?",
+          "choix": [
+            "Le risque d'une guerre nucléaire",
+            "L'interdiction de Gandhi",
+            "Le manque d'avions"
+          ],
+          "bonne": 0,
+          "explication": "La riposte serait terrible.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle solution est trouvée ?",
+          "choix": [
+            "Victoire militaire",
+            "Retrait des missiles contre des garanties",
+            "Partage de Cuba"
+          ],
+          "bonne": 1,
+          "explication": "Chacun peut sauver la face.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La réunion du G20",
+      "contexte": "Les États-Unis veulent des règles sur les armes, l'Inde sur les prix agricoles, la Chine sur le commerce. L'accord final tient en une page.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel monde décrit cette scène ?",
+          "choix": [
+            "Unipolaire",
+            "Bipolaire",
+            "Multipolaire"
+          ],
+          "bonne": 2,
+          "explication": "Plusieurs puissances comptent.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi l'accord est-il mince ?",
+          "choix": [
+            "Personne ne parle anglais",
+            "La salle est petite",
+            "Les intérêts divergent"
+          ],
+          "bonne": 2,
+          "explication": "Chaque État reste souverain.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quelle notion discuter ?",
+          "choix": [
+            "L'équilibre de la terreur",
+            "La déstalinisation",
+            "La gouvernance mondiale"
+          ],
+          "bonne": 2,
+          "explication": "Comment décider ensemble ?",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : la fin d'un monde",
+      "contexte": "Doc. 1 : photo du mur ouvert. Doc. 2 : « Magasins vides, files d'attente à Moscou, 1990. » Doc. 3 : Gorbatchev : « J'ai tout fait pour préserver l'Union. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel document est une source visuelle ?",
+          "choix": [
+            "Le 1",
+            "Le 3",
+            "Le 2"
+          ],
+          "bonne": 0,
+          "explication": "C'est une photographie.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quelle cause révèle le doc. 2 ?",
+          "choix": [
+            "La décolonisation",
+            "La crise économique",
+            "La course à l'espace"
+          ],
+          "bonne": 1,
+          "explication": "La planification ne nourrit plus les villes.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Que montre le doc. 3 ?",
+          "choix": [
+            "Il préparait la fin de l'URSS",
+            "Il soutenait l'OTAN",
+            "La chute n'était pas voulue par son auteur"
+          ],
+          "bonne": 2,
+          "explication": "Les réformes lui ont échappé.",
+          "section": 2
+        },
+        {
+          "id": "s4",
+          "question": "Quel plan en tirer ?",
+          "choix": [
+            "Causes profondes, événements, conséquences",
+            "Moscou, Berlin, Moscou",
+            "Photo, texte, discours"
+          ],
+          "bonne": 0,
+          "explication": "On organise par idées, non par document.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : indépendances",
+      "contexte": "Carte : 1947 Inde ; 1954 Indochine ; 1957 Ghana ; 1960 dix-sept pays d'Afrique ; 1962 Algérie.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel continent domine en 1960 ?",
+          "choix": [
+            "L'Asie",
+            "L'Afrique",
+            "L'Europe"
+          ],
+          "bonne": 1,
+          "explication": "On parle de l'année de l'Afrique.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Où commence le mouvement ?",
+          "choix": [
+            "En Amérique",
+            "En Afrique",
+            "En Asie"
+          ],
+          "bonne": 2,
+          "explication": "L'Inde, puis l'Indochine.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Que ne dit pas la carte ?",
+          "choix": [
+            "Si l'indépendance fut négociée ou arrachée",
+            "Le nom des pays",
+            "La date"
+          ],
+          "bonne": 0,
+          "explication": "Il faut compléter avec le cours.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conséquence mondiale ?",
+          "choix": [
+            "De nouveaux États entrent à l'ONU et cherchent leur voie",
+            "La Guerre froide s'arrête",
+            "Les empires s'agrandissent"
+          ],
+          "bonne": 0,
+          "explication": "Le Tiers-Monde devient un acteur.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : la puissance chinoise",
+      "contexte": "Indicateurs : 2ᵉ PIB mondial ; budget militaire 3 fois plus petit que l'américain ; films peu regardés hors d'Asie.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel point fort ressort ?",
+          "choix": [
+            "La démocratie",
+            "Le cinéma",
+            "L'économie"
+          ],
+          "bonne": 2,
+          "explication": "Elle est au 2ᵉ rang mondial.",
+          "section": 16
+        },
+        {
+          "id": "s2",
+          "question": "Quel est l'état de son hard power militaire ?",
+          "choix": [
+            "Important, mais inférieur à celui des États-Unis",
+            "Inexistant",
+            "Le premier du monde"
+          ],
+          "bonne": 0,
+          "explication": "Trois fois moins de budget.",
+          "section": 16
+        },
+        {
+          "id": "s3",
+          "question": "Quelle faiblesse montre le troisième indicateur ?",
+          "choix": [
+            "Un soft power culturel limité",
+            "Une absence d'usines",
+            "Une population trop faible"
+          ],
+          "bonne": 0,
+          "explication": "Ses films séduisent peu ailleurs.",
+          "section": 16
+        },
+        {
+          "id": "s4",
+          "question": "Quelle phrase conclut le mieux ?",
+          "choix": [
+            "Un pays en marge",
+            "Une hyperpuissance",
+            "Une puissance majeure, mais pas encore complète"
+          ],
+          "bonne": 2,
+          "explication": "Le monde est multipolaire, avec des pôles inégaux.",
+          "section": 16
+        }
+      ],
+      "section": 16,
+      "niveau": 4
+    }
+  ]
+}

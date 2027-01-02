@@ -147,12 +147,14 @@ describe('Labo : plan d’une matière', () => {
       expect(etatLabo(p, l.cle, mods).etat, l.cle).toBe('maitrise')
     }
   })
-  it('une matière sans programme déclaré (philosophie) range les Labos légers par thème', async () => {
+  it('une matière sans programme déclaré (philosophie) range ses Labos par thème, un par thème', async () => {
     await chargerMatiere('philosophie')
     const themes = plan('philosophie')
     expect(themes.length).toBeGreaterThan(0)
     for (const t of themes) { expect(t.groupes).toHaveLength(1); expect(t.groupes[0].titre).toBeNull() }
-    expect(lignesDuPlan(themes).every((l) => l.labo.auto && !l.riche)).toBe(true)
+    const lignes = lignesDuPlan(themes)
+    expect(lignes.every((l) => l.riche && !l.labo.auto)).toBe(true)
+    expect(lignes).toHaveLength(themes.length)
   })
   it('l’EPS n’a pas d’espace Labo ; les langues en ont un (compréhension écrite)', () => {
     expect(matiereDuLabo(getSubject('langues'))).toBe(true)

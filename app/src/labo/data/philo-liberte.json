@@ -1,0 +1,1982 @@
+{
+  "id": "philo-liberte",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Licence et autonomie",
+      "verso": "Faire n'importe quoi selon ses envies ; se donner à soi-même sa loi",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Libre arbitre",
+      "verso": "Pouvoir de choisir entre plusieurs possibles",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Déterminisme",
+      "verso": "Tout a une cause, y compris nos choix",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Contrainte et obligation",
+      "verso": "Obstacle extérieur ; devoir que je reconnais",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Épictète (stoïcien)",
+      "verso": "Distinguer ce qui dépend de nous et ce qui n'en dépend pas",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Descartes et la liberté",
+      "verso": "Le libre arbitre est une évidence, « la principale perfection de l'homme »",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Spinoza et la liberté",
+      "verso": "Nous nous croyons libres car nous ignorons les causes de nos désirs",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Kant et la liberté",
+      "verso": "L'autonomie : obéir à la loi que la raison se donne",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Sartre et la liberté",
+      "verso": "« L'homme est condamné à être libre »",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Mauvaise foi (Sartre)",
+      "verso": "Nier sa liberté pour se trouver une excuse",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Montesquieu",
+      "verso": "« La liberté est le droit de faire tout ce que les lois permettent »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Despotisme doux (Tocqueville)",
+      "verso": "Le confort endort la vigilance des citoyens",
+      "section": 9,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Faire tout ce qui nous passe par la tête, c'est…",
+      "choix": [
+        "l'autonomie",
+        "la responsabilité",
+        "la licence",
+        "l'obligation"
+      ],
+      "bonne": 2,
+      "indice": "Ce n'est pas la maîtrise de soi.",
+      "explication": "La licence suit les caprices.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "« Autonomie » vient de deux mots grecs qui signifient…",
+      "choix": [
+        "jeu et règle",
+        "tout et pouvoir",
+        "sans et chef",
+        "soi-même et loi"
+      ],
+      "bonne": 3,
+      "indice": "Autos et nomos.",
+      "explication": "Être autonome, c'est se donner sa propre loi.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "L'idée que tout événement a une cause s'appelle…",
+      "choix": [
+        "l'absurde",
+        "le déterminisme",
+        "l'existentialisme",
+        "la licence"
+      ],
+      "bonne": 1,
+      "indice": "Elle semble menacer la liberté.",
+      "explication": "Nos actes auraient, eux aussi, des causes.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "« L'homme est condamné à être libre » est une phrase de…",
+      "choix": [
+        "Spinoza",
+        "Montesquieu",
+        "Kant",
+        "Sartre"
+      ],
+      "bonne": 3,
+      "indice": "C'est un philosophe du XXᵉ siècle.",
+      "explication": "L'homme ne peut pas ne pas choisir.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Qui compare l'homme à une pierre lancée qui se croirait libre ?",
+      "choix": [
+        "Descartes",
+        "Camus",
+        "Spinoza",
+        "Sartre"
+      ],
+      "bonne": 2,
+      "indice": "Il critique le libre arbitre.",
+      "explication": "La pierre ignore ce qui la pousse.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Distinguer ce qui dépend de nous et ce qui n'en dépend pas est une idée…",
+      "choix": [
+        "stoïcienne",
+        "romantique",
+        "cynique",
+        "marxiste"
+      ],
+      "bonne": 0,
+      "indice": "Épictète l'enseigne.",
+      "explication": "La liberté devient intérieure.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Pour Descartes, le libre arbitre est…",
+      "choix": [
+        "une illusion",
+        "une évidence",
+        "un danger",
+        "une loi physique"
+      ],
+      "bonne": 1,
+      "indice": "J'en fais l'expérience en disant oui ou non.",
+      "explication": "C'est la principale perfection de l'homme.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Dans quel roman un État contrôle-t-il jusqu'aux pensées ?",
+      "choix": [
+        "L'Étranger",
+        "Dorian Gray",
+        "La Nausée",
+        "1984"
+      ],
+      "bonne": 3,
+      "indice": "Son auteur est George Orwell.",
+      "explication": "Dire 2 + 2 = 4 y devient un acte libre.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Dans Le Meilleur des mondes, la population est asservie par…",
+      "choix": [
+        "le froid",
+        "la faim",
+        "la guerre",
+        "le plaisir"
+      ],
+      "bonne": 3,
+      "indice": "Elle aime sa servitude.",
+      "explication": "Huxley imagine une domination douce.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "« Il faut imaginer Sisyphe heureux » est une phrase de…",
+      "choix": [
+        "Kant",
+        "Orwell",
+        "Camus",
+        "Épictète"
+      ],
+      "bonne": 2,
+      "indice": "Elle conclut Le Mythe de Sisyphe.",
+      "explication": "Sisyphe assume son destin.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Un mur qui m'empêche d'avancer est…",
+      "choix": [
+        "une autonomie",
+        "une vertu",
+        "une obligation",
+        "une contrainte"
+      ],
+      "bonne": 3,
+      "indice": "L'obstacle est extérieur.",
+      "explication": "La contrainte s'impose du dehors.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Tenir une promesse parce que c'est mon devoir est…",
+      "choix": [
+        "une obligation",
+        "une licence",
+        "un hasard",
+        "une contrainte physique"
+      ],
+      "bonne": 0,
+      "indice": "Je reconnais ce devoir.",
+      "explication": "L'obligation vient de l'intérieur.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Si je suis libre, je suis aussi…",
+      "choix": [
+        "responsable",
+        "tout-puissant",
+        "sans règle",
+        "irresponsable"
+      ],
+      "bonne": 0,
+      "indice": "Je réponds de mes actes.",
+      "explication": "Liberté et responsabilité vont ensemble.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Le fumeur dit : « J'arrête quand je veux. » Quel problème pose cette phrase ?",
+      "choix": [
+        "Il manque de vocabulaire",
+        "Il confond désir et liberté",
+        "Il est trop autonome",
+        "Il respecte la loi"
+      ],
+      "bonne": 1,
+      "indice": "Pense à l'addiction.",
+      "explication": "Sa volonté est peut-être dominée par une dépendance.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Chez Kant, agir librement, c'est agir…",
+      "choix": [
+        "au hasard",
+        "par devoir, selon la loi de la raison",
+        "selon ses penchants",
+        "par peur"
+      ],
+      "bonne": 1,
+      "indice": "Se donner sa propre loi.",
+      "explication": "L'autonomie s'oppose à la soumission aux désirs.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Que dépend-il de nous, selon Épictète ?",
+      "choix": [
+        "La mort",
+        "Nos jugements",
+        "La météo",
+        "L'opinion des autres"
+      ],
+      "bonne": 1,
+      "indice": "C'est intérieur.",
+      "explication": "Nous pouvons maîtriser nos jugements et nos désirs.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "« L'existence précède l'essence » veut dire que…",
+      "choix": [
+        "nous sommes des objets",
+        "nous avons une nature fixe",
+        "Dieu a tout décidé",
+        "nous ne sommes pas définis d'avance"
+      ],
+      "bonne": 3,
+      "indice": "On existe d'abord, on se définit ensuite.",
+      "explication": "L'homme se fait par ses actes.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Selon Montesquieu, la loi…",
+      "choix": [
+        "détruit toujours la liberté",
+        "s'applique aux faibles seulement",
+        "rend la liberté possible",
+        "est inutile"
+      ],
+      "bonne": 2,
+      "indice": "Sans elle, règne le plus fort.",
+      "explication": "La liberté est de faire ce que les lois permettent.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Dire « je suis comme ça, je n'y peux rien » est, pour Sartre, un exemple de…",
+      "choix": [
+        "bonne volonté",
+        "mauvaise foi",
+        "autonomie",
+        "despotisme doux"
+      ],
+      "bonne": 1,
+      "indice": "C'est une excuse.",
+      "explication": "On nie sa liberté pour fuir sa responsabilité.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Pour Spinoza, devenir plus libre, c'est…",
+      "choix": [
+        "connaître les causes qui nous déterminent",
+        "suivre chaque désir",
+        "fuir la société",
+        "supprimer toutes les causes"
+      ],
+      "bonne": 0,
+      "indice": "La liberté est une connaissance.",
+      "explication": "Comprendre ce qui me pousse me rend moins passif.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Les expériences de Libet semblent montrer que…",
+      "choix": [
+        "l'homme vole son destin",
+        "la conscience n'existe pas",
+        "le cerveau s'active avant la décision consciente",
+        "la loi est injuste"
+      ],
+      "bonne": 2,
+      "indice": "C'est une question de chronologie.",
+      "explication": "La conscience du choix arriverait après.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Une application choisit seule la vidéo suivante et tu restes deux heures. Quelle notion éclaire cela ?",
+      "choix": [
+        "La catharsis",
+        "L'aura",
+        "L'économie de l'attention",
+        "L'état de nature"
+      ],
+      "bonne": 2,
+      "indice": "Elle capte ton temps.",
+      "explication": "Nos désirs peuvent être fabriqués.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Le « despotisme doux » de Tocqueville repose sur…",
+      "choix": [
+        "la famine",
+        "la guerre",
+        "le confort des citoyens",
+        "la torture"
+      ],
+      "bonne": 2,
+      "indice": "On s'endort.",
+      "explication": "Le citoyen abandonne sa liberté contre la tranquillité.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "« Je peux marcher, parler, sortir. » On décrit la liberté…",
+      "choix": [
+        "morale",
+        "d'action",
+        "intérieure",
+        "de la volonté"
+      ],
+      "bonne": 1,
+      "indice": "Aucun obstacle extérieur.",
+      "explication": "La liberté d'action est l'absence d'empêchement.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Quel auteur répondrait « je sens en moi que je peux dire oui ou non » ?",
+      "choix": [
+        "Descartes",
+        "Freud",
+        "Tocqueville",
+        "Spinoza"
+      ],
+      "bonne": 0,
+      "indice": "L'expérience intérieure.",
+      "explication": "C'est la preuve cartésienne du libre arbitre.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un prisonnier calme et maître de ses pensées est-il libre ?",
+      "choix": [
+        "Oui, car il a violé la loi",
+        "Oui, dans tous les sens",
+        "Oui au sens stoïcien, non au sens de la liberté d'action",
+        "Non, dans tous les sens"
+      ],
+      "bonne": 2,
+      "indice": "Il y a plusieurs sens du mot.",
+      "explication": "La liberté intérieure survit à la contrainte extérieure.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Une publicité me donne envie d'un téléphone et je l'achète. Comment Spinoza analyserait-il ce choix ?",
+      "choix": [
+        "J'ai agi sans aucune cause",
+        "J'ai agi par devoir",
+        "J'ai conscience de mon désir, pas de sa cause",
+        "J'ai prouvé mon libre arbitre"
+      ],
+      "bonne": 2,
+      "indice": "Qu'est-ce que j'ignore ?",
+      "explication": "Le désir est réel, mais produit par autre chose que moi.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "« La règle du jeu limite ma liberté de joueur. » Quelle réponse est la plus juste ?",
+      "choix": [
+        "Sans règle, il n'y aurait pas de jeu à jouer",
+        "Toute règle est une prison",
+        "Les règles sont des lois physiques",
+        "Le joueur n'a aucune liberté"
+      ],
+      "bonne": 0,
+      "indice": "Que se passe-t-il sans règle ?",
+      "explication": "La règle crée un espace où l'on peut agir.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un élève travaille par peur d'une punition, un autre par respect de son engagement. Quelle différence ?",
+      "choix": [
+        "Le premier est contraint, le second obligé",
+        "Tous deux sont contraints",
+        "Aucun n'agit",
+        "Le premier est obligé, le second contraint"
+      ],
+      "bonne": 0,
+      "indice": "D'où vient la règle ?",
+      "explication": "La peur vient du dehors, l'engagement de soi.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un accusé plaide : « C'est mon enfance difficile. » Quelle position est la plus nuancée ?",
+      "choix": [
+        "Elle aggrave l'acte",
+        "Elle explique en partie l'acte sans supprimer toute responsabilité",
+        "Elle ne compte jamais",
+        "Elle l'excuse entièrement"
+      ],
+      "bonne": 1,
+      "indice": "Comprendre n'est pas excuser.",
+      "explication": "On n'a pas choisi ses conditions, mais on agit à partir d'elles.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "« Condamné » et « libre » semblent contradictoires. Comment Sartre les relie-t-il ?",
+      "choix": [
+        "On choisit sa naissance",
+        "La liberté est une peine de prison",
+        "On ne peut pas ne pas choisir",
+        "La société nous condamne"
+      ],
+      "bonne": 2,
+      "indice": "Et si je refuse de choisir ?",
+      "explication": "Ne pas choisir est encore un choix.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Les neurosciences prouvent-elles que nous ne sommes pas libres ?",
+      "choix": [
+        "Non, car le cerveau ne sert à rien",
+        "Non, l'interprétation de ces expériences est discutée",
+        "Oui, car le cerveau est un organe",
+        "Oui, le débat est clos"
+      ],
+      "bonne": 1,
+      "indice": "Un geste du doigt n'est pas un choix de vie.",
+      "explication": "Un acte simple en laboratoire ne dit pas tout d'une délibération.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Quelle servitude est la plus difficile à combattre selon Huxley ?",
+      "choix": [
+        "Celle qui est visible",
+        "Celle que l'on hait",
+        "Celle qui fait peur",
+        "Celle que l'on aime"
+      ],
+      "bonne": 3,
+      "indice": "Pourquoi se révolterait-on ?",
+      "explication": "On ne cherche pas à fuir ce qui nous plaît.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Quel point commun rapproche les stoïciens et Kant ?",
+      "choix": [
+        "La liberté est une illusion",
+        "La liberté consiste à tout pouvoir",
+        "La liberté exige la richesse",
+        "La liberté suppose une maîtrise de ses désirs"
+      ],
+      "bonne": 3,
+      "indice": "Tous deux se méfient des penchants.",
+      "explication": "Être libre n'est pas suivre ses envies.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Pourquoi le déterminisme semble-t-il menacer la morale ?",
+      "choix": [
+        "Parce qu'il prouve le hasard",
+        "Parce qu'il interdit les causes",
+        "Si tout est causé, comment reprocher un acte ?",
+        "Parce qu'il nie la science"
+      ],
+      "bonne": 2,
+      "indice": "Pense à la responsabilité.",
+      "explication": "Blâmer suppose qu'on aurait pu agir autrement.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « Être libre, est-ce faire ce que l'on veut ? » Où se cache le problème ?",
+      "choix": [
+        "Dans « être » : il faut raconter toute l'histoire du verbe être",
+        "Dans « ce que » : on ne sait pas quoi",
+        "Dans « vouloir » : mes désirs viennent-ils vraiment de moi ?",
+        "Dans la longueur du sujet"
+      ],
+      "bonne": 2,
+      "indice": "Interroge l'origine de la volonté.",
+      "explication": "Si mes désirs sont produits par d'autres, les suivre n'est plus être libre.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « Sommes-nous responsables de ce que nous sommes ? » Quelle distinction débloque le devoir ?",
+      "choix": [
+        "Ce que pensent les philosophes anciens et les philosophes modernes",
+        "Les lois et les décrets",
+        "Le beau et l'agréable",
+        "Ce que l'on a reçu et ce que l'on en fait"
+      ],
+      "bonne": 3,
+      "indice": "Départ et trajet.",
+      "explication": "On ne choisit pas ses conditions, mais on répond de ses actes.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « Ils ont conscience de leurs actions, et ignorent les causes qui les déterminent. » Quel est le rôle du « et » ?",
+      "choix": [
+        "Il ajoute une deuxième idée sans aucun rapport avec la première",
+        "Il donne une date",
+        "Il oppose ce que l'on sait et ce que l'on ignore",
+        "Il annonce un exemple"
+      ],
+      "bonne": 2,
+      "indice": "Relis les deux parties.",
+      "explication": "L'illusion naît de ce décalage.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Une copie dit : « Donc toute loi supprime la liberté. » Quelle objection est la plus forte ?",
+      "choix": [
+        "Montesquieu était juriste",
+        "Sans loi, la liberté du plus fort écrase celle des autres",
+        "Les lois sont très nombreuses et souvent difficiles à comprendre",
+        "La liberté est un beau mot"
+      ],
+      "bonne": 1,
+      "indice": "Imagine la vie sans règles communes.",
+      "explication": "La loi limite chacun pour protéger la liberté de tous.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Quelle transition relie le mieux Spinoza à Sartre ?",
+      "choix": [
+        "Mais expliquer un acte par ses causes, n'est-ce pas parfois une excuse ?",
+        "Sartre écrit aussi du théâtre",
+        "Nous avons vu Spinoza, nous allons maintenant voir Jean-Paul Sartre",
+        "Spinoza vivait avant Sartre"
+      ],
+      "bonne": 0,
+      "indice": "Elle doit faire naître la seconde thèse.",
+      "explication": "Elle conduit à l'idée de mauvaise foi.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Sujet : « Le désir est-il l'ennemi de la liberté ? » Quel exemple ouvre le meilleur débat ?",
+      "choix": [
+        "Le sportif qui choisit un effort pénible par désir de progresser",
+        "Un feu de circulation",
+        "Le fumeur dépendant, car il prouve que tout désir est une prison",
+        "Une pierre qui tombe"
+      ],
+      "bonne": 0,
+      "indice": "Il doit permettre de nuancer.",
+      "explication": "Ici le désir porte une liberté ; il n'est pas toujours esclavage.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : « 71 % des utilisateurs disent choisir librement leurs vidéos ; 80 % des vidéos vues viennent d'une recommandation. » Quelle thèse ce décalage illustre-t-il ?",
+      "choix": [
+        "La maîtrise intérieure enseignée par les philosophes stoïciens",
+        "L'illusion de liberté décrite par Spinoza",
+        "Le contrat social",
+        "La catharsis"
+      ],
+      "bonne": 1,
+      "indice": "On se croit libre, et pourtant…",
+      "explication": "Les utilisateurs ignorent ce qui oriente leurs choix.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Selon Spinoza, les hommes ont conscience de leurs actions, mais ignorent…",
+      "choix": [
+        "leurs noms",
+        "leurs causes",
+        "leurs effets visibles",
+        "leurs voisins"
+      ],
+      "bonne": 1,
+      "indice": "Qu'est-ce qui les pousse ?",
+      "explication": "L'ignorance des causes crée l'illusion de liberté.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Pourquoi l'inconscient (Freud) peut-il limiter la liberté ?",
+      "choix": [
+        "Il dicte les lois",
+        "Il supprime les désirs",
+        "Il rend tout conscient",
+        "Des désirs cachés influencent nos actes"
+      ],
+      "bonne": 3,
+      "indice": "On ne les connaît pas.",
+      "explication": "Nous ne maîtrisons pas tout ce qui nous pousse.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Abolir toutes les lois rendrait-il chacun plus libre ?",
+      "choix": [
+        "Oui, sans exception",
+        "Non, le plus fort imposerait sa volonté",
+        "Non, car la liberté n'existe pas",
+        "Oui, sauf les enfants"
+      ],
+      "bonne": 1,
+      "indice": "Pense à Montesquieu et à Hobbes.",
+      "explication": "La liberté de chacun a besoin d'une garantie commune.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "« Je veux ce que je veux. » Quelle question fait avancer la réflexion ?",
+      "choix": [
+        "Qui l'a dit le premier ?",
+        "D'où vient cette volonté ?",
+        "Est-ce écrit dans la loi ?",
+        "Combien cela coûte-t-il ?"
+      ],
+      "bonne": 1,
+      "indice": "On remonte à la source.",
+      "explication": "Examiner l'origine du désir est le cœur du problème.",
+      "section": 5,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Être libre et suivre tous ses désirs, c'est la même chose.",
+      "vrai": false,
+      "explication": "On peut être l'esclave de ses désirs.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Le libre arbitre est le pouvoir de choisir.",
+      "vrai": true,
+      "explication": "On peut dire oui ou non.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Spinoza défend le libre arbitre.",
+      "vrai": false,
+      "explication": "Il y voit une illusion.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Pour Sartre, nous sommes responsables de ce que nous faisons de nous.",
+      "vrai": true,
+      "explication": "Aucune nature humaine ne nous excuse.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Dans 1984, la pensée elle-même est surveillée.",
+      "vrai": true,
+      "explication": "C'est un État totalitaire.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Une obligation est un obstacle matériel.",
+      "vrai": false,
+      "explication": "C'est un devoir que l'on reconnaît.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Les stoïciens cherchent une liberté intérieure.",
+      "vrai": true,
+      "explication": "Elle dépend de nos jugements.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Kant place la liberté dans le domaine moral.",
+      "vrai": true,
+      "explication": "Dans le monde des phénomènes, tout est déterminé.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Spinoza pense que nous ne désirons rien.",
+      "vrai": false,
+      "explication": "Nous désirons, mais nous ignorons les causes de nos désirs.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Montesquieu définit la liberté comme l'absence de lois.",
+      "vrai": false,
+      "explication": "C'est le droit de faire ce que les lois permettent.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "On peut perdre sa liberté en étant diverti.",
+      "vrai": true,
+      "explication": "C'est la leçon d'Huxley.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "L'autonomie suppose une règle.",
+      "vrai": true,
+      "explication": "Une règle que l'on se donne.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "L'angoisse chez Sartre vient d'un manque de liberté.",
+      "vrai": false,
+      "explication": "Elle vient d'une liberté totale, sans mode d'emploi.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Une habitude peut guider mes choix sans que je le sache.",
+      "vrai": true,
+      "explication": "C'est un conditionnement.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Comprendre les causes d'un acte n'oblige pas à l'excuser.",
+      "vrai": true,
+      "explication": "L'explication et l'excuse sont deux choses.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Si un choix a une cause, il est forcément subi.",
+      "vrai": false,
+      "explication": "Mes raisons d'agir sont aussi des causes, que je peux examiner.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Se fixer un emploi du temps peut être un acte libre.",
+      "vrai": true,
+      "explication": "On se donne sa propre règle.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Ne pas choisir permet d'échapper à la responsabilité, selon Sartre.",
+      "vrai": false,
+      "explication": "Ne pas choisir est encore un choix.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "On peut être libre d'agir et esclave d'une dépendance.",
+      "vrai": true,
+      "explication": "La liberté d'action ne suffit pas.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Le déterminisme et le fatalisme disent la même chose.",
+      "vrai": false,
+      "explication": "Le déterminisme cherche des causes ; connaître ces causes permet d'agir.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Spinoza critique le libre arbitre sans renoncer à toute idée de liberté.",
+      "vrai": true,
+      "explication": "La liberté est pour lui la connaissance des causes.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une loi peut contraindre l'un et obliger l'autre.",
+      "vrai": true,
+      "explication": "Cela dépend si on la subit ou si on la reconnaît.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Dans une dissertation, il faut prouver que l'homme est libre.",
+      "vrai": false,
+      "explication": "Il faut examiner le problème et argumenter, non réciter une réponse.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Sisyphe peut être dit libre dans un destin qu'il n'a pas choisi.",
+      "vrai": true,
+      "explication": "Il l'assume, selon Camus.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v25",
+      "texte": "Le fumeur peut choisir en paroles et dépendre en fait.",
+      "vrai": true,
+      "explication": "La conscience d'un choix ne prouve pas sa liberté.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v26",
+      "texte": "Un obstacle extérieur peut exister sans supprimer la liberté intérieure.",
+      "vrai": true,
+      "explication": "C'est la position stoïcienne.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v27",
+      "texte": "Pour les stoïciens, désirer ce qui ne dépend pas de nous rend malheureux.",
+      "vrai": true,
+      "explication": "On se met à la merci des événements.",
+      "section": 3,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Quel philosophe écrit que l'homme est « condamné à être libre » ?",
+      "accepte": [
+        "Sartre",
+        "Jean-Paul Sartre"
+      ],
+      "indice": "C'est l'auteur de Huis clos.",
+      "explication": "La liberté est une charge, sans excuse.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Quel mot désigne le fait de se donner à soi-même sa loi ?",
+      "accepte": [
+        "autonomie",
+        "l'autonomie"
+      ],
+      "indice": "Du grec autos et nomos.",
+      "explication": "C'est la liberté selon Kant.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel philosophe compare l'homme à une pierre qui se croit libre ?",
+      "accepte": [
+        "Spinoza",
+        "Baruch Spinoza"
+      ],
+      "indice": "Il a écrit l'Éthique.",
+      "explication": "Nous ignorons les causes qui nous poussent.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Quel auteur a écrit 1984 ?",
+      "accepte": [
+        "Orwell",
+        "George Orwell"
+      ],
+      "indice": "Son prénom est George.",
+      "explication": "Le roman décrit un État totalitaire.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Comment Sartre nomme-t-il le mensonge à soi-même qui nie sa liberté ?",
+      "accepte": [
+        "mauvaise foi",
+        "la mauvaise foi"
+      ],
+      "indice": "Deux mots, l'expression est courante.",
+      "explication": "On se cherche des excuses.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quel penseur craint un « despotisme doux » ?",
+      "accepte": [
+        "Tocqueville",
+        "Alexis de Tocqueville"
+      ],
+      "indice": "Il a étudié la démocratie en Amérique.",
+      "explication": "Le confort endort la vigilance.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« Il y a des choses qui dépendent de nous, d'autres qui n'en dépendent pas. » Quel philosophe stoïcien ?",
+      "accepte": [
+        "Épictète",
+        "Epictete",
+        "Epictète"
+      ],
+      "indice": "Un ancien esclave.",
+      "explication": "Il fonde une liberté intérieure.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "« La liberté n'est pas de faire ce que l'on désire, mais d'obéir à la loi que l'on se donne par la raison. » Quel philosophe ce texte résume-t-il ?",
+      "accepte": [
+        "Kant",
+        "Emmanuel Kant"
+      ],
+      "indice": "Pense à l'autonomie.",
+      "explication": "La liberté est morale.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quel mot désigne un devoir que je reconnais, par opposition à la contrainte ?",
+      "accepte": [
+        "obligation",
+        "l'obligation"
+      ],
+      "indice": "Il commence par « ob ».",
+      "explication": "L'obligation engage de l'intérieur.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Quel auteur imagine une population droguée au plaisir dans Le Meilleur des mondes ?",
+      "accepte": [
+        "Huxley",
+        "Aldous Huxley"
+      ],
+      "indice": "Son prénom est Aldous.",
+      "explication": "On y aime sa servitude.",
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Licence ou autonomie ?",
+      "consigne": "Classe chaque conduite.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Licence"
+        },
+        {
+          "id": "c2",
+          "libelle": "Autonomie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Tout dépenser sur un coup de tête",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Insulter parce qu'on en a envie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Se fixer une règle et la tenir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Réfléchir avant de choisir",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Contrainte ou obligation ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Contrainte"
+        },
+        {
+          "id": "c2",
+          "libelle": "Obligation"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une menace",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Une porte verrouillée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Tenir sa parole",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Aider une personne en danger",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque philosophe sa thèse",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Descartes"
+        },
+        {
+          "id": "c2",
+          "libelle": "Spinoza"
+        },
+        {
+          "id": "c3",
+          "libelle": "Kant"
+        },
+        {
+          "id": "c4",
+          "libelle": "Sartre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Nous sommes sans excuse",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Être libre, c'est être autonome",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Le libre arbitre est évident",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La liberté du choix est une illusion",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Ce qui dépend de nous, selon les stoïciens",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Dépend de nous"
+        },
+        {
+          "id": "c2",
+          "libelle": "Ne dépend pas de nous"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La réputation",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Nos jugements",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le temps qu'il fait",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "La maladie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Nos désirs",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quelle œuvre ?",
+      "consigne": "Associe chaque idée à l'œuvre.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "1984"
+        },
+        {
+          "id": "c2",
+          "libelle": "Le Meilleur des mondes"
+        },
+        {
+          "id": "c3",
+          "libelle": "Le Mythe de Sisyphe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Servitude par le plaisir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Surveillance des pensées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Assumer l'absurde",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Dire 2 + 2 = 4",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Ce qui peut nous conditionner",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Corps"
+        },
+        {
+          "id": "c2",
+          "libelle": "Société"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Algorithme de recommandation",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Habitudes familiales",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Publicité",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Addiction à la nicotine",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Activité du cerveau avant la conscience",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "La loi : limite ou garantie ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "La loi limite"
+        },
+        {
+          "id": "c2",
+          "libelle": "La loi garantit"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Je ne peux pas tout dire »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« On m'empêche de rouler vite »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Nul ne peut m'arrêter sans raison »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Le plus fort ne peut pas me voler »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Spinoza ou Sartre ?",
+      "consigne": "Qui pourrait dire chaque phrase ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Spinoza"
+        },
+        {
+          "id": "c2",
+          "libelle": "Sartre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Cherche la cause de ton désir »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Comprendre, c'est se libérer »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Tu es ce que tu fais »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Tu n'as pas d'excuse »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Explication ou excuse ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Explication"
+        },
+        {
+          "id": "c2",
+          "libelle": "Excuse"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Je n'avais pas le choix », dit sans contrainte",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« La fatigue a joué un rôle »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Ce n'est pas moi, c'est mon caractère »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Son milieu rendait ce choix plus probable »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Construire trois parties",
+      "consigne": "Sujet : « Être libre, est-ce faire ce que l'on veut ? » Place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Oui"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Non"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Dépassement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Je deviens libre en me donnant une règle",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "L'addiction me commande",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La liberté est l'absence d'obstacle",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Mes désirs ont des causes que j'ignore",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Le prisonnier ne peut pas sortir",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Solide ou à éviter dans une copie ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Solide"
+        },
+        {
+          "id": "c2",
+          "libelle": "À éviter"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le fumeur montre qu'un désir peut asservir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Distinguons d'abord licence et autonomie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La liberté, c'est super important",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "De tout temps, les hommes ont voulu être libres",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le régime de Nora",
+      "contexte": "Nora a décidé d'arrêter les sodas. Le soir, elle en a très envie, mais elle boit de l'eau.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que suivrait-elle en cédant ?",
+          "choix": [
+            "Un désir immédiat",
+            "Une loi de l'État",
+            "Sa propre règle"
+          ],
+          "bonne": 0,
+          "explication": "L'envie du moment l'emporterait.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "En tenant bon, de quoi fait-elle preuve ?",
+          "choix": [
+            "De mauvaise foi",
+            "D'autonomie",
+            "De licence"
+          ],
+          "bonne": 1,
+          "explication": "Elle suit la règle qu'elle s'est donnée.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quel philosophe approuverait ?",
+          "choix": [
+            "Thrasymaque",
+            "Calliclès",
+            "Kant"
+          ],
+          "bonne": 2,
+          "explication": "La liberté est l'autonomie.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La girouette",
+      "contexte": "Une girouette qui penserait dirait : « Je tourne vers le nord parce que je le veux. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qu'ignore-t-elle ?",
+          "choix": [
+            "Son propre mouvement",
+            "Le nord",
+            "Le vent"
+          ],
+          "bonne": 2,
+          "explication": "C'est la cause réelle.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "De quel exemple de Spinoza se rapproche-t-elle ?",
+          "choix": [
+            "La pierre lancée",
+            "Le prisonnier de la caverne",
+            "Le roseau pensant"
+          ],
+          "bonne": 0,
+          "explication": "Elle se croit libre par ignorance.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle leçon en tirer ?",
+          "choix": [
+            "Le vent est libre",
+            "La conscience d'un désir ne prouve pas la liberté",
+            "Les objets sont responsables"
+          ],
+          "bonne": 1,
+          "explication": "Il faut chercher les causes.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le garçon et son étiquette",
+      "contexte": "Hugo répète : « Je suis timide, c'est ma nature, je ne peux pas passer l'oral. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment Sartre nommerait-il cette attitude ?",
+          "choix": [
+            "La catharsis",
+            "La mauvaise foi",
+            "L'autonomie"
+          ],
+          "bonne": 1,
+          "explication": "Hugo se donne une excuse.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi ?",
+          "choix": [
+            "Il connaît trop bien les causes",
+            "Il ment au professeur",
+            "Il se traite comme une chose toute faite"
+          ],
+          "bonne": 2,
+          "explication": "Il nie son pouvoir de changer.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Que dirait Sartre ?",
+          "choix": [
+            "Tu te fais par tes actes",
+            "Ta nature décide",
+            "Tu es timide pour toujours"
+          ],
+          "bonne": 0,
+          "explication": "L'existence précède l'essence.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le fil d'actualité",
+      "contexte": "Inès passe trois heures par jour sur une application. Elle affirme : « C'est mon choix. » Le fil est réglé pour la retenir.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel argument soutient Inès ?",
+          "choix": [
+            "L'application est conçue pour capter",
+            "Elle ignore l'algorithme",
+            "Personne ne la force"
+          ],
+          "bonne": 2,
+          "explication": "Aucune contrainte extérieure visible.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel argument la contredit ?",
+          "choix": [
+            "Elle a un téléphone",
+            "Son désir est entretenu par l'outil",
+            "Elle a payé l'application"
+          ],
+          "bonne": 1,
+          "explication": "Elle ignore une partie des causes.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Comment gagner en liberté ?",
+          "choix": [
+            "Changer de téléphone",
+            "Se convaincre qu'elle est libre",
+            "Connaître ce mécanisme et se fixer une règle"
+          ],
+          "bonne": 2,
+          "explication": "On unit Spinoza et Kant.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le frère et la sœur",
+      "contexte": "Deux enfants ont grandi dans le même foyer violent. L'un devient violent, l'autre éducatrice.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que montre le premier parcours ?",
+          "choix": [
+            "Le poids du milieu",
+            "Une loi injuste",
+            "L'absence de toute cause"
+          ],
+          "bonne": 0,
+          "explication": "L'enfance a pu peser.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Que montre le second ?",
+          "choix": [
+            "La violence est un choix heureux",
+            "Le milieu n'impose pas tout",
+            "Le milieu n'existe pas"
+          ],
+          "bonne": 1,
+          "explication": "Un même départ, un autre trajet.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Quelle conclusion reste prudente ?",
+          "choix": [
+            "Le milieu décide de tout",
+            "Chacun est entièrement libre",
+            "Le milieu influence sans supprimer toute liberté"
+          ],
+          "bonne": 2,
+          "explication": "Deux cas ne prouvent pas une loi générale.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « Les lois nous rendent-elles libres ? »",
+      "contexte": "Au brouillon : Montesquieu, « interdire », Rousseau, loi injuste, code de la route.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel paradoxe faut-il faire apparaître ?",
+          "choix": [
+            "La loi est écrite",
+            "Les lois changent",
+            "Interdire pourrait rendre libre"
+          ],
+          "bonne": 2,
+          "explication": "La loi limite, et pourtant garantit.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel auteur soutient que la loi garantit la liberté ?",
+          "choix": [
+            "Spinoza",
+            "Montesquieu",
+            "Camus"
+          ],
+          "bonne": 1,
+          "explication": "La liberté de faire ce que les lois permettent.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "À quoi sert l'exemple du code de la route ?",
+          "choix": [
+            "À parler de voitures",
+            "À montrer qu'une règle commune permet de circuler",
+            "À prouver que toute loi est injuste"
+          ],
+          "bonne": 1,
+          "explication": "Sans règle, chacun gêne l'autre.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite ajouter ?",
+          "choix": [
+            "Les lois sont trop courtes",
+            "Une loi injuste peut opprimer",
+            "Toute loi libère"
+          ],
+          "bonne": 1,
+          "explication": "La loi doit être légitime.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Sartre",
+      "contexte": "« L'homme, sans aucun appui et sans aucun secours, est condamné à chaque instant à inventer l'homme. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "L'homme doit se définir par ses choix",
+            "L'homme est une machine",
+            "L'homme est aidé par sa nature"
+          ],
+          "bonne": 0,
+          "explication": "Rien ne décide à sa place.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Que désigne « sans aucun appui » ?",
+          "choix": [
+            "La solitude au travail",
+            "L'absence de nature ou de Dieu pour le guider",
+            "Le manque d'argent"
+          ],
+          "bonne": 1,
+          "explication": "Aucune valeur n'est donnée d'avance.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que souligne « à chaque instant » ?",
+          "choix": [
+            "On choisit une fois pour toutes",
+            "Le temps passe vite",
+            "On ne cesse jamais de choisir"
+          ],
+          "bonne": 2,
+          "explication": "La liberté est permanente.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle critique discuter ?",
+          "choix": [
+            "Des conditions sociales pèsent sur nos choix",
+            "Le texte manque d'exemples littéraires",
+            "Sartre écrit des romans"
+          ],
+          "bonne": 0,
+          "explication": "On peut interroger une liberté si totale.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : un procès imaginaire",
+      "contexte": "Document : un conducteur ivre blesse un piéton. L'avocat : « L'alcool a décidé pour lui. » Le procureur : « Il avait choisi de boire et de prendre le volant. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle thèse suit l'avocat ?",
+          "choix": [
+            "Le contrat social",
+            "L'autonomie",
+            "Le déterminisme"
+          ],
+          "bonne": 2,
+          "explication": "L'acte aurait une cause extérieure à la volonté.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Sur quoi insiste le procureur ?",
+          "choix": [
+            "La faute du piéton",
+            "Un choix libre en amont",
+            "La force de l'alcool"
+          ],
+          "bonne": 1,
+          "explication": "Il pouvait ne pas conduire.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Quelle notion relie liberté et sanction ?",
+          "choix": [
+            "Le sublime",
+            "La responsabilité",
+            "L'agréable"
+          ],
+          "bonne": 1,
+          "explication": "On répond de ses actes.",
+          "section": 10
+        },
+        {
+          "id": "s4",
+          "question": "Quelle réponse synthétise le mieux ?",
+          "choix": [
+            "Il n'était plus maître de lui, mais répond de s'être mis dans cet état",
+            "Il n'est responsable de rien",
+            "Seul l'alcool est coupable"
+          ],
+          "bonne": 0,
+          "explication": "La responsabilité porte sur le choix initial.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    }
+  ]
+}

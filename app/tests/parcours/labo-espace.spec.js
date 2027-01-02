@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { allerOnglet } from './labo-fixture.js'
+import { allerOnglet, sansLaboComplet } from './labo-fixture.js'
 import { preparer, etatEleve, attendreAccueil } from './eleve.js'
 
 // Espace Labo : accueil /labo, page matière /labo/m/:matiere, progression propre au Labo, menu et onglet du bas.
@@ -32,6 +32,7 @@ test('compte gratuit : l’espace Labo et ses matières sont verrouillés', asyn
 
 test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane, fiche de cours en lien secondaire', async ({ page }) => {
   const erreurs = await preparer(page)
+  await sansLaboComplet(page)
   await page.goto('./#/labo'); await attendreAccueil(page)
   await expect(page.getByRole('heading', { level: 1, name: /Labo/ })).toBeVisible()
   await expect(page.locator('[data-labo-niveau]')).toContainText('Débutant')
@@ -72,6 +73,7 @@ test('Premium : accueil du Labo, matière, chapitre, Labo léger, fil d’Ariane
 test('progression : un QCM fait passe le chapitre « en cours », la série et « Reprendre » apparaissent', async ({ page }) => {
   test.setTimeout(120000)
   const erreurs = await preparer(page)
+  await sansLaboComplet(page)
   await page.goto('./#/labo/m/philosophie'); await attendreAccueil(page); await ouvrirThemes(page)
   const ligne = ligneAuto(page)
   const id = await ligne.getAttribute('data-labo-ligne')

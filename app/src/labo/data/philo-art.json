@@ -1,0 +1,2058 @@
+{
+  "id": "philo-art",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Artiste et artisan",
+      "verso": "L'artisan fabrique un objet utile selon un modèle ; l'artiste crée une œuvre singulière",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Beau et agréable",
+      "verso": "L'agréable plaît à mes sens ; le beau prétend valoir pour tous",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Mimésis (Platon)",
+      "verso": "Imitation : l'art copie une copie, loin de la vérité",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Catharsis (Aristote)",
+      "verso": "Purgation des émotions grâce à la tragédie",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "L'art selon Hegel",
+      "verso": "L'Esprit se donne une forme sensible : l'œuvre révèle une vérité sur l'homme",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Plaisir désintéressé (Kant)",
+      "verso": "Plaisir du beau, sans chercher à posséder ni à utiliser",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Sublime (Kant)",
+      "verso": "Sentiment devant la démesure, où se mêlent trouble et élévation",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Ready-made",
+      "verso": "Objet ordinaire promu œuvre par le geste de l'artiste (Duchamp)",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Aura (Benjamin)",
+      "verso": "Présence unique de l'œuvre, ici et maintenant",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "L'art pour l'art",
+      "verso": "L'œuvre n'a pas à être utile ni morale (Gautier)",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "« L'art ne reproduit pas le visible… »",
+      "verso": "« … il rend visible. » (Paul Klee)",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Tekhnê",
+      "verso": "À l'origine, tout savoir-faire réglé : menuisier, médecin, sculpteur",
+      "section": 3,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Qui a exposé un urinoir signé « R. Mutt » ?",
+      "choix": [
+        "Léonard de Vinci",
+        "Pablo Picasso",
+        "Marcel Duchamp",
+        "Paul Klee"
+      ],
+      "bonne": 2,
+      "indice": "L'œuvre date de 1917.",
+      "explication": "« Fontaine » est un ready-made de Duchamp.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "L'artisan fabrique surtout…",
+      "choix": [
+        "des œuvres sans modèle",
+        "des lois",
+        "des objets utiles",
+        "des idées"
+      ],
+      "bonne": 2,
+      "indice": "On s'en sert.",
+      "explication": "Il suit un modèle en vue d'un usage.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "« Cette glace est délicieuse » exprime…",
+      "choix": [
+        "le vrai",
+        "le beau",
+        "le sublime",
+        "l'agréable"
+      ],
+      "bonne": 3,
+      "indice": "Il s'agit des sens.",
+      "explication": "L'agréable n'engage que celui qui goûte.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Pour Platon, l'art est avant tout…",
+      "choix": [
+        "une imitation",
+        "un calcul",
+        "une révélation",
+        "une loi"
+      ],
+      "bonne": 0,
+      "indice": "Pense au mot mimésis.",
+      "explication": "Le peintre copie les apparences.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Qui a écrit « L'art ne reproduit pas le visible, il rend visible » ?",
+      "choix": [
+        "Kant",
+        "Aristote",
+        "Paul Klee",
+        "Platon"
+      ],
+      "bonne": 2,
+      "indice": "C'est un peintre.",
+      "explication": "Klee renverse l'idée d'une copie du réel.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Quel philosophe parle de catharsis ?",
+      "choix": [
+        "Benjamin",
+        "Hegel",
+        "Kant",
+        "Aristote"
+      ],
+      "bonne": 3,
+      "indice": "Il étudie la tragédie.",
+      "explication": "La tragédie purge les émotions.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Le mot grec tekhnê désignait…",
+      "choix": [
+        "le musée",
+        "tout savoir-faire",
+        "la prière",
+        "la beauté seule"
+      ],
+      "bonne": 1,
+      "indice": "Le menuisier en possède une.",
+      "explication": "L'art et la technique n'étaient pas séparés.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Qui a peint Guernica ?",
+      "choix": [
+        "Pablo Picasso",
+        "Marcel Duchamp",
+        "Kandinsky",
+        "Paul Klee"
+      ],
+      "bonne": 0,
+      "indice": "Le tableau date de 1937.",
+      "explication": "Picasso y rend visible l'horreur d'un bombardement.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Dans quel roman un portrait vieillit-il à la place de son modèle ?",
+      "choix": [
+        "Le Portrait de Dorian Gray",
+        "L'Étranger",
+        "Les Misérables",
+        "À la recherche du temps perdu"
+      ],
+      "bonne": 0,
+      "indice": "Son auteur est Oscar Wilde.",
+      "explication": "Le tableau devient le miroir de l'âme.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Une tempête immense qui nous dépasse évoque…",
+      "choix": [
+        "le sublime",
+        "l'artisanat",
+        "l'utile",
+        "l'agréable"
+      ],
+      "bonne": 0,
+      "indice": "C'est la démesure.",
+      "explication": "Le sublime naît de ce qui dépasse nos sens.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Walter Benjamin réfléchit à…",
+      "choix": [
+        "la reproductibilité des œuvres",
+        "la justice fiscale",
+        "le libre arbitre",
+        "l'état de nature"
+      ],
+      "bonne": 0,
+      "indice": "Photo et film.",
+      "explication": "Les copies font perdre à l'œuvre son aura.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Dans la cité idéale de Platon, le poète est…",
+      "choix": [
+        "juge",
+        "médecin",
+        "banni",
+        "roi"
+      ],
+      "bonne": 2,
+      "indice": "Il flatte les passions.",
+      "explication": "Platon se méfie de son pouvoir de séduction.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Quel repère convient à un sujet sur le beau ?",
+      "choix": [
+        "Masse / volume",
+        "Légal / légitime",
+        "Objectif / subjectif",
+        "Cause / fin juridique"
+      ],
+      "bonne": 2,
+      "indice": "Le beau dépend-il de chacun ?",
+      "explication": "Le goût pose la question du subjectif et de l'universel.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pour Kant, dire « c'est beau », c'est…",
+      "choix": [
+        "donner son prix",
+        "décrire sa couleur",
+        "attendre l'accord des autres",
+        "dire que l'objet est utile"
+      ],
+      "bonne": 2,
+      "indice": "Plus que « ça me plaît ».",
+      "explication": "Le jugement de goût prétend valoir pour tous.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Le « plaisir désintéressé » signifie que…",
+      "choix": [
+        "l'œuvre est gratuite",
+        "je m'ennuie",
+        "je n'ai aucun avis",
+        "je ne cherche ni à posséder ni à utiliser"
+      ],
+      "bonne": 3,
+      "indice": "Désintéressé n'est pas indifférent.",
+      "explication": "J'admire l'objet pour lui-même.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Dans l'ordre de Platon, du plus vrai au moins vrai, on trouve…",
+      "choix": [
+        "le lit peint, l'Idée, le lit fabriqué",
+        "le lit fabriqué, le lit peint, l'Idée",
+        "le lit peint, le lit fabriqué, l'Idée",
+        "l'Idée, le lit fabriqué, le lit peint"
+      ],
+      "bonne": 3,
+      "indice": "Où se trouve le modèle parfait ?",
+      "explication": "La peinture est la copie d'une copie.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pour Aristote, à la différence de Platon, imiter…",
+      "choix": [
+        "éloigne toujours du vrai",
+        "permet d'apprendre",
+        "est interdit",
+        "n'existe pas"
+      ],
+      "bonne": 1,
+      "indice": "L'enfant apprend ainsi.",
+      "explication": "Il réhabilite l'imitation.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "« L'œuvre dit quelque chose de l'homme que le réel brut ne montre pas. » Quel auteur défend cette idée ?",
+      "choix": [
+        "Platon",
+        "Thrasymaque",
+        "Hobbes",
+        "Hegel"
+      ],
+      "bonne": 3,
+      "indice": "L'Esprit prend une forme sensible.",
+      "explication": "Pour Hegel, l'art manifeste l'Esprit.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Avec « Fontaine », qu'est-ce qui fait l'œuvre ?",
+      "choix": [
+        "L'utilité de l'objet",
+        "La difficulté technique",
+        "Le geste de l'artiste et le regard du musée",
+        "La beauté de la matière"
+      ],
+      "bonne": 2,
+      "indice": "L'objet vient d'un magasin.",
+      "explication": "Duchamp déplace la question : qui décide que c'est de l'art ?",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "« Ni utile, ni moral : seulement beau. » Cette idée s'appelle…",
+      "choix": [
+        "l'art pour l'art",
+        "l'art sacré",
+        "la catharsis",
+        "la mimésis"
+      ],
+      "bonne": 0,
+      "indice": "Gautier la défend.",
+      "explication": "L'œuvre a sa fin en elle-même.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Chez Proust, l'art permet surtout de…",
+      "choix": [
+        "imiter la nature",
+        "gagner de l'argent",
+        "retrouver le temps perdu",
+        "respecter la loi"
+      ],
+      "bonne": 2,
+      "indice": "Pense au titre de l'œuvre.",
+      "explication": "L'œuvre sauve ce que le temps efface.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "« Tu m'as donné ta boue et j'en ai fait de l'or. » Que dit ici Baudelaire ?",
+      "choix": [
+        "L'art doit être moral",
+        "L'art copie fidèlement",
+        "L'art enrichit l'artiste",
+        "L'art transfigure le laid"
+      ],
+      "bonne": 3,
+      "indice": "De la boue à l'or.",
+      "explication": "Le poète transforme la laideur en beauté.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Quel exemple montre un beau sans utilité ?",
+      "choix": [
+        "Un marteau",
+        "Une voiture",
+        "Un pont",
+        "Un coucher de soleil"
+      ],
+      "bonne": 3,
+      "indice": "À quoi sert-il ?",
+      "explication": "On l'admire sans s'en servir.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Quelle différence sépare l'œuvre d'art du produit d'artisanat ?",
+      "choix": [
+        "L'œuvre a sa fin en elle-même",
+        "L'objet artisanal est toujours laid",
+        "L'œuvre suit un modèle",
+        "L'œuvre est toujours plus chère"
+      ],
+      "bonne": 0,
+      "indice": "Pourquoi la fabrique-t-on ?",
+      "explication": "L'objet artisanal sert à autre chose que lui-même.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Au Moyen Âge, l'art devait surtout…",
+      "choix": [
+        "élever l'âme vers Dieu",
+        "vendre des produits",
+        "exprimer l'ego de l'artiste",
+        "choquer le public"
+      ],
+      "bonne": 0,
+      "indice": "Pense aux cathédrales.",
+      "explication": "C'est un art sacré.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Ton ami dit : « À chacun ses goûts, on ne discute pas du beau. » Que répondrait Kant ?",
+      "choix": [
+        "Seul l'expert a le droit de juger",
+        "On peut démontrer le beau comme un théorème",
+        "On en discute justement parce qu'on prétend à l'accord",
+        "Le beau est fixé par la loi"
+      ],
+      "bonne": 2,
+      "indice": "Ni preuve, ni simple caprice.",
+      "explication": "Le beau n'a pas de règle, mais il appelle l'accord d'autrui.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Pourquoi Guernica est-il un bon exemple contre Platon ?",
+      "choix": [
+        "Sa déformation montre une vérité de la guerre",
+        "Il ne représente rien",
+        "Il ressemble parfaitement à une photo",
+        "Il embellit la guerre"
+      ],
+      "bonne": 0,
+      "indice": "La ressemblance n'est pas le but.",
+      "explication": "Il rend visible l'horreur mieux qu'une copie.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Une IA produit une image admirée. Quel problème philosophique pose-t-elle ?",
+      "choix": [
+        "Le fichier est-il lourd ?",
+        "Y a-t-il création sans intention ni auteur ?",
+        "L'image est-elle bien rangée ?",
+        "Le musée est-il ouvert ?"
+      ],
+      "bonne": 1,
+      "indice": "Pense à la définition de l'art.",
+      "explication": "On interroge l'auteur, l'intention et la création.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Une affiche de La Joconde a-t-elle la même valeur que l'original, selon Benjamin ?",
+      "choix": [
+        "Non, il lui manque l'aura",
+        "Non, car elle est gratuite",
+        "Oui, si l'encre est bonne",
+        "Oui, car elle est plus grande"
+      ],
+      "bonne": 0,
+      "indice": "L'original est unique.",
+      "explication": "La copie n'a pas l'ici et maintenant de l'œuvre.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un designer affirme : « Une chaise belle est une chaise confortable. » Quelle objection est kantienne ?",
+      "choix": [
+        "Le confort est une Idée",
+        "Le designer doit être banni",
+        "Une chaise ne peut pas être confortable",
+        "La juger belle ne dépend pas de son usage"
+      ],
+      "bonne": 3,
+      "indice": "Beau et utile peuvent coexister sans se confondre.",
+      "explication": "La beauté ne vient pas de l'utilité.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Pourquoi dire que l'art « suspend l'habitude » ?",
+      "choix": [
+        "Il interdit le travail",
+        "Il nous endort",
+        "Il nous fait regarder ce que l'on ne voyait plus",
+        "Il répète le quotidien"
+      ],
+      "bonne": 2,
+      "indice": "L'habitude rend aveugle.",
+      "explication": "L'œuvre redonne un regard neuf sur le réel.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Quel auteur appuierait l'idée que le théâtre violent peut apaiser ?",
+      "choix": [
+        "Aristote",
+        "Platon",
+        "Gautier",
+        "Duchamp"
+      ],
+      "bonne": 0,
+      "indice": "Il parle de pitié et de terreur.",
+      "explication": "Par la catharsis, les passions sont purgées.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Que risque l'artiste de Balzac, dans Le Chef-d'œuvre inconnu, qui cherche la perfection ?",
+      "choix": [
+        "Être copié",
+        "Devenir riche",
+        "Ne plus produire qu'un chaos",
+        "Imiter Platon"
+      ],
+      "bonne": 2,
+      "indice": "Il n'arrête jamais de retoucher.",
+      "explication": "La recherche absolue détruit l'œuvre.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Pourquoi « c'est beau » n'est-il pas un argument dans une copie ?",
+      "choix": [
+        "Il n'explique pas ce que l'œuvre produit",
+        "Le beau n'existe pas",
+        "Le correcteur n'aime pas l'art",
+        "Le mot est interdit"
+      ],
+      "bonne": 0,
+      "indice": "Il faut montrer et justifier.",
+      "explication": "On doit analyser l'effet et le sens de l'œuvre.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Pourquoi l'idée d'« artiste créateur » est-elle récente ?",
+      "choix": [
+        "Longtemps, peintres et sculpteurs étaient des artisans",
+        "On ne peignait pas avant 1900",
+        "Platon l'avait inventée",
+        "Les musées l'interdisaient"
+      ],
+      "bonne": 0,
+      "indice": "Pense aux corporations.",
+      "explication": "Elle naît à la Renaissance et s'affirme au XIXᵉ siècle.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « L'art nous détourne-t-il de la réalité ? » Quelle problématique est la meilleure ?",
+      "choix": [
+        "Qu'est-ce que la réalité virtuelle ?",
+        "L'art coûte-t-il trop cher ?",
+        "Quels sont les plus grands peintres et sculpteurs de l'histoire de l'art ?",
+        "L'art est-il une fuite hors du réel, ou une façon de mieux le voir ?"
+      ],
+      "bonne": 3,
+      "indice": "Elle oppose deux réponses possibles.",
+      "explication": "Elle fait jouer les deux sens de « détourner ».",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « N'y a-t-il de beau que l'utile ? » Quel plan progresse vraiment ?",
+      "choix": [
+        "Oui ; non ; peut-être",
+        "Platon ; Kant ; Hegel",
+        "Le beau existe ; l'utile existe ; conclusion sur la définition du dictionnaire",
+        "Le beau semble lié à l'utile ; il est pourtant désintéressé ; il peut s'y ajouter sans en dépendre"
+      ],
+      "bonne": 3,
+      "indice": "Chaque partie répond à la précédente.",
+      "explication": "La troisième partie dépasse l'opposition.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « L'imitateur est bien loin du vrai. » Quel est l'enjeu de cette thèse chez Platon ?",
+      "choix": [
+        "Les peintres doivent apprendre la menuiserie pour fabriquer de vrais lits",
+        "Le vrai n'existe pas",
+        "La cité doit se méfier de ce qui charme sans instruire",
+        "Les couleurs sont mal choisies"
+      ],
+      "bonne": 2,
+      "indice": "Pense à la politique.",
+      "explication": "La critique de l'art est aussi morale et politique.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Sujet : « Peut-on dire de n'importe quoi que c'est de l'art ? » Quel exemple pose le mieux le problème ?",
+      "choix": [
+        "La Joconde, car tout le monde la connaît et l'admire au musée",
+        "Fontaine de Duchamp, objet banal exposé",
+        "Un pont romain",
+        "Une recette de cuisine"
+      ],
+      "bonne": 1,
+      "indice": "Il doit troubler la définition.",
+      "explication": "L'objet ordinaire oblige à demander ce qui fait l'œuvre.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Texte : « Quand je dis qu'une chose est belle, j'attribue aux autres la même satisfaction. » Quelle notion est en jeu ?",
+      "choix": [
+        "La mimésis, c'est-à-dire l'imitation des apparences sensibles",
+        "L'universalité prétendue du jugement de goût",
+        "L'aura de l'œuvre",
+        "L'art sacré"
+      ],
+      "bonne": 1,
+      "indice": "Les autres devraient être d'accord.",
+      "explication": "C'est le paradoxe kantien : subjectif, mais à visée universelle.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Quelle transition relie le mieux Platon à Hegel ?",
+      "choix": [
+        "Passons maintenant à Hegel, qui est un autre philosophe très connu",
+        "Platon est mort avant Hegel",
+        "Si l'art n'était qu'une copie, comment nous apprendrait-il quelque chose sur nous ?",
+        "Hegel aime l'art"
+      ],
+      "bonne": 2,
+      "indice": "Elle doit montrer la limite de la thèse.",
+      "explication": "L'objection ouvre la thèse suivante.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Une copie écrit : « Guernica est un tableau de Picasso de 1937. Passons à la suite. » Que lui manque-t-il ?",
+      "choix": [
+        "La biographie complète du peintre, de sa naissance à sa mort",
+        "Le prix du tableau",
+        "Une date plus précise",
+        "L'analyse de ce que l'œuvre montre et prouve"
+      ],
+      "bonne": 3,
+      "indice": "L'exemple est cité, pas expliqué.",
+      "explication": "Un exemple doit servir l'argument.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Pour Kant, admirer une rose sans vouloir la cueillir ni la vendre est un plaisir…",
+      "choix": [
+        "utile",
+        "désintéressé",
+        "moral",
+        "technique"
+      ],
+      "bonne": 1,
+      "indice": "On n'en attend rien.",
+      "explication": "Le plaisir du beau ne dépend d'aucun usage.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Lequel de ces auteurs défend l'autonomie de l'art, ni utile ni moral ?",
+      "choix": [
+        "Un moine copiste",
+        "Platon",
+        "Aristote",
+        "Théophile Gautier"
+      ],
+      "bonne": 3,
+      "indice": "C'est un poète du XIXᵉ siècle.",
+      "explication": "L'art pour l'art refuse toute fonction extérieure.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Un musicien rejoue une œuvre à la perfection. Est-il artisan ou artiste ?",
+      "choix": [
+        "Cela se discute : il interprète, donc il crée en partie",
+        "Artisan, sans aucun doute",
+        "Ni l'un ni l'autre",
+        "Artiste seulement s'il est célèbre"
+      ],
+      "bonne": 0,
+      "indice": "Fait-il seulement une copie ?",
+      "explication": "L'interprétation introduit de la singularité.",
+      "section": 0,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "L'œuvre d'art vaut pour elle-même et non pour son usage.",
+      "vrai": true,
+      "explication": "C'est ce qui la distingue de l'objet artisanal.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Platon pense que le peintre est plus proche de la vérité que le menuisier.",
+      "vrai": false,
+      "explication": "Il en est plus loin : il copie l'objet du menuisier.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Le beau et l'agréable sont synonymes pour Kant.",
+      "vrai": false,
+      "explication": "L'agréable n'engage que moi, le beau prétend valoir pour tous.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "La catharsis est liée à la tragédie.",
+      "vrai": true,
+      "explication": "Aristote l'analyse dans la Poétique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Guernica représente une fête populaire.",
+      "vrai": false,
+      "explication": "Il évoque le bombardement d'une ville.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Un ready-made est un objet ordinaire présenté comme œuvre.",
+      "vrai": true,
+      "explication": "Duchamp en est l'inventeur.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Hegel voit dans l'art une manifestation de l'Esprit.",
+      "vrai": true,
+      "explication": "L'œuvre donne une forme sensible à une vérité humaine.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Au départ, « art » et « technique » avaient le même sens.",
+      "vrai": true,
+      "explication": "Le latin ars traduit le grec tekhnê.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Le sublime apaise par son harmonie.",
+      "vrai": false,
+      "explication": "C'est le beau ; le sublime trouble par la démesure.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Aristote condamne l'imitation comme Platon.",
+      "vrai": false,
+      "explication": "Il la juge naturelle et instructive.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Un objet peut être à la fois beau et utile.",
+      "vrai": true,
+      "explication": "Sa beauté ne vient pourtant pas de son utilité.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Klee renverse la critique platonicienne.",
+      "vrai": true,
+      "explication": "L'art fait apparaître au lieu de copier.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Chez Wilde, le portrait reste jeune pendant que Dorian vieillit.",
+      "vrai": false,
+      "explication": "C'est l'inverse : le portrait se corrompt, Dorian reste jeune.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Pour Kant, on peut prouver qu'une œuvre est belle.",
+      "vrai": false,
+      "explication": "Il n'existe ni concept ni règle du beau.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Le prix d'une œuvre n'indique pas forcément sa valeur artistique.",
+      "vrai": true,
+      "explication": "La cote financière suit aussi le marché.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Une œuvre peut être réussie et laide.",
+      "vrai": true,
+      "explication": "Elle peut montrer l'horreur avec force.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Si l'art procure une évasion, il ne peut rien révéler.",
+      "vrai": false,
+      "explication": "S'éloigner du quotidien peut aider à mieux le voir.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Dire que le goût est subjectif suffit à prouver que tous les jugements se valent.",
+      "vrai": false,
+      "explication": "Kant montre qu'un jugement subjectif peut viser l'universel.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Une image sans ressemblance peut dire le vrai.",
+      "vrai": true,
+      "explication": "La déformation de Guernica le montre.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Un bon devoir sur l'art accumule le plus d'œuvres possible.",
+      "vrai": false,
+      "explication": "Un exemple expliqué vaut mieux que dix noms.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "La question « que fait l'œuvre ? » dépasse le débat « copie ou non ».",
+      "vrai": true,
+      "explication": "Elle peut plaire, instruire, révéler, déranger.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "La question de l'IA prolonge celle posée par Duchamp.",
+      "vrai": true,
+      "explication": "Qu'est-ce qui fait l'œuvre : l'objet, le geste, l'auteur ?",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Montrer que le beau n'est pas l'utile prouve que l'art est sans importance.",
+      "vrai": false,
+      "explication": "L'inutile peut répondre à un besoin plus profond.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Chez Platon, la critique de l'art est aussi politique.",
+      "vrai": true,
+      "explication": "La cité juste se méfie de ce qui flatte les passions.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v25",
+      "texte": "Le musée joue un rôle dans la reconnaissance d'une œuvre.",
+      "vrai": true,
+      "explication": "L'institution contribue à faire l'œuvre, selon la leçon de Duchamp.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v26",
+      "texte": "L'art ne sert qu'à décorer.",
+      "vrai": false,
+      "explication": "Il peut aussi émouvoir, critiquer, faire penser.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v27",
+      "texte": "Un film existe en de nombreuses copies identiques.",
+      "vrai": true,
+      "explication": "C'est la reproductibilité technique dont parle Benjamin.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v28",
+      "texte": "Deux personnes peuvent s'opposer sur le beau sans que l'une soit de mauvaise foi.",
+      "vrai": true,
+      "explication": "Aucun concept ne permet de trancher par preuve.",
+      "section": 6,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Quel mot grec désigne l'imitation chez Platon ?",
+      "accepte": [
+        "mimésis",
+        "mimesis",
+        "la mimésis"
+      ],
+      "indice": "Il a donné le mot « mime ».",
+      "explication": "La mimésis est l'imitation des apparences.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "En quelle année Duchamp propose-t-il « Fontaine » ?",
+      "reponse": 1917,
+      "indice": "C'est pendant la Première Guerre mondiale.",
+      "explication": "L'œuvre est refusée, puis devient célèbre.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel sentiment kantien naît de la démesure (océan déchaîné, haute montagne) ?",
+      "accepte": [
+        "sublime",
+        "le sublime"
+      ],
+      "indice": "Ce n'est pas le beau.",
+      "explication": "Le sublime mêle trouble et élévation.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Quel philosophe bannit le poète de la cité idéale ?",
+      "accepte": [
+        "Platon"
+      ],
+      "indice": "Il a écrit La République.",
+      "explication": "Le poète flatte les passions.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Comment Benjamin nomme-t-il la présence unique de l'œuvre originale ?",
+      "accepte": [
+        "aura",
+        "l'aura",
+        "son aura"
+      ],
+      "indice": "Un mot court, de quatre lettres.",
+      "explication": "La reproduction technique fait perdre l'aura.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Pour Platon, à quel rang se situe l'image peinte par rapport à la vérité (1, 2 ou 3) ?",
+      "reponse": 3,
+      "indice": "Compte l'Idée, l'objet, puis l'image.",
+      "explication": "L'Idée, le lit fabriqué, le lit peint.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« Le beau est sans concept, mais vise l'accord de tous. » Quel philosophe ce texte résume-t-il ?",
+      "accepte": [
+        "Kant",
+        "Emmanuel Kant"
+      ],
+      "indice": "Critique de la faculté de juger.",
+      "explication": "C'est l'analyse kantienne du goût.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Un dossier cite un tableau noir et blanc de 1937 dénonçant un bombardement. Quel est son titre ?",
+      "accepte": [
+        "Guernica"
+      ],
+      "indice": "Le peintre est Picasso.",
+      "explication": "L'œuvre rend visible l'horreur de la guerre.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quel mot désigne la purgation des émotions par la tragédie ?",
+      "accepte": [
+        "catharsis",
+        "la catharsis"
+      ],
+      "indice": "Le mot vient d'Aristote.",
+      "explication": "La pitié et la terreur sont purgées.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Dans quel art s'exprime Elstir, personnage de Proust dont les toiles comptent ?",
+      "accepte": [
+        "peinture",
+        "la peinture"
+      ],
+      "indice": "Il réalise des toiles.",
+      "explication": "Elstir est peintre, Vinteuil est musicien.",
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Beau ou agréable ?",
+      "consigne": "Classe chaque phrase selon Kant.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Agréable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Beau"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« J'adore le chocolat »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Ce canapé est confortable »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Cette symphonie est belle »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Ce poème est magnifique »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "À qui appartient cette thèse ?",
+      "consigne": "Associe chaque idée à son auteur.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Platon"
+        },
+        {
+          "id": "c2",
+          "libelle": "Aristote"
+        },
+        {
+          "id": "c3",
+          "libelle": "Hegel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Imiter fait apprendre",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "L'art trompe",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La tragédie purifie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le poète est banni",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "L'art manifeste l'Esprit",
+          "categorie": "c3"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Art ou artisanat ?",
+      "consigne": "Classe chaque caractéristique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Art"
+        },
+        {
+          "id": "c2",
+          "libelle": "Artisanat"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Fin en elle-même",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Modèle à reproduire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Œuvre unique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Objet utile",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Une histoire de l'art en idées",
+      "consigne": "Classe chaque élément à son époque.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Antiquité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Moyen Âge"
+        },
+        {
+          "id": "c3",
+          "libelle": "XIXᵉ siècle"
+        },
+        {
+          "id": "c4",
+          "libelle": "XXᵉ siècle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Art sacré",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Ready-made",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "L'art pour l'art",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Catharsis",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Abstraction",
+          "categorie": "c4"
+        },
+        {
+          "id": "e6",
+          "texte": "Mimésis",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Romantisme",
+          "categorie": "c3"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quelle œuvre pour quelle idée ?",
+      "consigne": "Associe l'œuvre à l'idée qu'elle illustre.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Beauté et morale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Salut par l'art"
+        },
+        {
+          "id": "c3",
+          "libelle": "Rendre visible"
+        },
+        {
+          "id": "c4",
+          "libelle": "Échec de la perfection"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Guernica",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "À la recherche du temps perdu",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Le Portrait de Dorian Gray",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le Chef-d'œuvre inconnu",
+          "categorie": "c4"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Beau ou sublime ?",
+      "consigne": "Classe chaque spectacle.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Beau"
+        },
+        {
+          "id": "c2",
+          "libelle": "Sublime"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Éruption d'un volcan",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Visage paisible",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Ciel étoilé infini",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Jardin harmonieux",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Tempête en mer",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "L'art détourne ou révèle ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Détourne du réel"
+        },
+        {
+          "id": "c2",
+          "libelle": "Révèle le réel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Attention rendue aux choses",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Divertissement qui endort",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Vérité sur l'homme",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Illusion des apparences",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Dénonciation de la guerre",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Argument ou simple avis ?",
+      "consigne": "Classe chaque phrase de copie.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Argument"
+        },
+        {
+          "id": "c2",
+          "libelle": "Simple avis"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "J'aime beaucoup ce tableau",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Tout le monde connaît Picasso",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "L'œuvre rend visible une souffrance par ses formes brisées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le goût prétend à l'accord, car on en discute",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "C'est joli",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Quel auteur pour quel débat actuel ?",
+      "consigne": "Associe chaque question à l'auteur le plus utile.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Benjamin"
+        },
+        {
+          "id": "c2",
+          "libelle": "Duchamp"
+        },
+        {
+          "id": "c3",
+          "libelle": "Platon"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Faut-il se méfier d'un beau filtre ?",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Les images nous trompent-elles sur les réseaux ?",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Un objet du commerce peut-il être exposé ?",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Une œuvre diffusée en ligne perd-elle quelque chose ?",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Construire le plan",
+      "consigne": "Sujet : « N'y a-t-il de beau que l'utile ? » Place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Beau lié à l'utile"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Beau désintéressé"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Dépassement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un pont bien conçu plaît",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Le design unit forme et usage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "On admire une rose sans s'en servir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le jugement de goût est sans intérêt",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un objet peut être beau et utile, pour deux raisons différentes",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Les degrés de réalité selon Platon",
+      "consigne": "Classe chaque élément du plus vrai au moins vrai.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Premier rang"
+        },
+        {
+          "id": "c2",
+          "libelle": "Deuxième rang"
+        },
+        {
+          "id": "c3",
+          "libelle": "Troisième rang"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La table fabriquée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "L'Idée de lit",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le lit du menuisier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le tableau d'un lit",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Le reflet peint d'une table",
+          "categorie": "c3"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c12",
+      "titre": "Accord ou désaccord avec Platon ?",
+      "consigne": "Classe chaque thèse.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "D'accord avec Platon"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contre Platon"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'art dévoile l'invisible",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "La fiction excite les passions",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "L'imitation instruit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Les images nous trompent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "L'œuvre exprime l'Esprit",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La banane scotchée",
+      "contexte": "Un musée expose une banane fixée au mur par un ruban adhésif. Une visiteuse s'exclame : « Mon fils peut faire pareil ! »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De quel artiste cette œuvre se rapproche-t-elle ?",
+          "choix": [
+            "Un sculpteur grec",
+            "Duchamp",
+            "Léonard de Vinci"
+          ],
+          "bonne": 1,
+          "explication": "Un objet banal est promu œuvre.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Sur quoi porte la critique de la visiteuse ?",
+          "choix": [
+            "Le prix du billet",
+            "Le savoir-faire",
+            "La morale"
+          ],
+          "bonne": 1,
+          "explication": "Elle attend une difficulté technique.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Que répondre ?",
+          "choix": [
+            "Le fruit est utile",
+            "L'œuvre tient ici au geste et à la question posée",
+            "La banane est bien imitée"
+          ],
+          "bonne": 1,
+          "explication": "L'art ne se réduit pas à l'habileté.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La dispute au cinéma",
+      "contexte": "Lou : « Ce film est beau. » Tom : « Non, il est nul. » Lou : « Tu te trompes ! » Tom : « Chacun ses goûts. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que prétend Lou en disant « tu te trompes » ?",
+          "choix": [
+            "Que le film est utile",
+            "Qu'elle a payé sa place",
+            "Que son jugement vaut pour tous"
+          ],
+          "bonne": 2,
+          "explication": "C'est la prétention à l'universel.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quelle notion correspond à « chacun ses goûts » ?",
+          "choix": [
+            "Le vrai",
+            "Le sublime",
+            "L'agréable"
+          ],
+          "bonne": 2,
+          "explication": "On s'en tient au plaisir personnel.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel philosophe éclaire ce désaccord ?",
+          "choix": [
+            "Marx",
+            "Kant",
+            "Hobbes"
+          ],
+          "bonne": 1,
+          "explication": "Il distingue le beau et l'agréable.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La photo et le tableau",
+      "contexte": "Une photo montre une rue bombardée. Un tableau montre des corps déformés, en noir et blanc.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Lequel ressemble le plus au réel ?",
+          "choix": [
+            "La photo",
+            "Aucun des deux ne montre la guerre",
+            "Le tableau"
+          ],
+          "bonne": 0,
+          "explication": "Elle enregistre les apparences.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Que peut apporter le tableau ?",
+          "choix": [
+            "Il cache la guerre",
+            "Il donne l'adresse exacte",
+            "Il fait sentir l'horreur"
+          ],
+          "bonne": 2,
+          "explication": "Il rend visible l'invisible.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quelle citation convient ?",
+          "choix": [
+            "« L'homme est condamné à être libre. »",
+            "« L'imitateur est bien loin du vrai. »",
+            "« L'art ne reproduit pas le visible, il rend visible. »"
+          ],
+          "bonne": 2,
+          "explication": "Klee résume cette fonction de l'art.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le concours d'images",
+      "contexte": "Une image créée par une IA gagne un concours de photographie. Son auteur a écrit 200 consignes et choisi parmi 900 essais.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel argument défend l'idée d'une création ?",
+          "choix": [
+            "La machine est rapide",
+            "Il a fait des choix",
+            "L'image est nette"
+          ],
+          "bonne": 1,
+          "explication": "L'intention et la sélection viennent de lui.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel argument la conteste ?",
+          "choix": [
+            "L'image plaît au jury",
+            "Il a beaucoup travaillé",
+            "Il n'a pas produit la forme lui-même"
+          ],
+          "bonne": 2,
+          "explication": "La part de l'auteur est discutable.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quelle question générale en tirer ?",
+          "choix": [
+            "Faut-il fermer les concours ?",
+            "Qu'est-ce qui fait d'une chose une œuvre ?",
+            "Combien coûte un logiciel ?"
+          ],
+          "bonne": 1,
+          "explication": "On revient à la définition de l'art.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Lire un texte de Platon",
+      "contexte": "« Le peintre ne connaît pas le lit : il n'en saisit que l'apparence, vue d'un côté. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "Le peintre ne produit qu'une apparence",
+            "Le lit n'existe pas",
+            "Le peintre est un bon menuisier"
+          ],
+          "bonne": 0,
+          "explication": "Il ignore la chose même.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quel est l'argument ?",
+          "choix": [
+            "Il manque de couleurs",
+            "Il ne montre l'objet que d'un seul point de vue",
+            "Il travaille trop lentement"
+          ],
+          "bonne": 1,
+          "explication": "L'image est partielle.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle objection moderne opposer ?",
+          "choix": [
+            "Un point de vue peut révéler ce qu'on ne voyait pas",
+            "Le peintre gagne sa vie",
+            "Les lits ont changé"
+          ],
+          "bonne": 0,
+          "explication": "L'art choisit pour faire voir.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « L'art nous détourne-t-il de la réalité ? »",
+      "contexte": "Au brouillon, tu as noté : Platon, Klee, Guernica, l'évasion, l'habitude qui rend aveugle.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quels sont les deux sens à opposer ?",
+          "choix": [
+            "Fuir le réel, ou s'en écarter pour mieux le voir",
+            "Peindre ou sculpter",
+            "Aimer ou détester l'art"
+          ],
+          "bonne": 0,
+          "explication": "Le verbe « détourner » est à analyser.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Qui placer dans la première partie ?",
+          "choix": [
+            "Klee",
+            "Hegel",
+            "Platon"
+          ],
+          "bonne": 2,
+          "explication": "L'art y est une illusion.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Quel exemple nourrit la deuxième partie ?",
+          "choix": [
+            "Une facture",
+            "Un plan de métro",
+            "Guernica"
+          ],
+          "bonne": 2,
+          "explication": "L'œuvre dévoile une réalité.",
+          "section": 10
+        },
+        {
+          "id": "s4",
+          "question": "Quelle idée permet la troisième partie ?",
+          "choix": [
+            "L'art est une perte de temps",
+            "L'art est réservé aux experts",
+            "L'art suspend l'habitude pour redonner à voir"
+          ],
+          "bonne": 2,
+          "explication": "On dépasse l'opposition fuite ou dévoilement.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : « Le beau est-il affaire de goût personnel ? »",
+      "contexte": "Une élève écrit : « I. Oui, chacun ses goûts. II. Non, le beau est une règle fixe. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel défaut a la partie II ?",
+          "choix": [
+            "Elle cite trop d'auteurs",
+            "Une règle du beau est difficile à prouver",
+            "Elle est trop courte"
+          ],
+          "bonne": 1,
+          "explication": "Kant refuse l'idée d'un concept du beau.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel auteur aide à nuancer ?",
+          "choix": [
+            "Freud",
+            "Kant",
+            "Hobbes"
+          ],
+          "bonne": 1,
+          "explication": "Subjectif, mais à prétention universelle.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel repère exploiter ?",
+          "choix": [
+            "Inné / acquis",
+            "Légal / légitime",
+            "Objectif / subjectif"
+          ],
+          "bonne": 2,
+          "explication": "Le débat porte sur la source du jugement.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quelle troisième partie proposer ?",
+          "choix": [
+            "Le beau n'intéresse personne",
+            "Il faut voter pour le beau",
+            "Le goût s'éduque et se partage par la discussion"
+          ],
+          "bonne": 2,
+          "explication": "On dépasse caprice et règle.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Explication type : Hegel",
+      "contexte": "« L'art a pour but de révéler la vérité sous une forme sensible, et non d'imiter la nature, ce qui serait un travail superflu. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "L'art révèle une vérité",
+            "L'art est superflu",
+            "L'art doit copier la nature"
+          ],
+          "bonne": 0,
+          "explication": "Le début du texte l'énonce.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Contre quelle idée le texte s'écrit-il ?",
+          "choix": [
+            "L'art comme imitation",
+            "L'art comme vérité",
+            "L'art comme révélation"
+          ],
+          "bonne": 0,
+          "explication": "« Et non d'imiter la nature ».",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Pourquoi copier serait-il « superflu » ?",
+          "choix": [
+            "La nature existe déjà",
+            "La nature est laide",
+            "Les artistes manquent de temps"
+          ],
+          "bonne": 0,
+          "explication": "Refaire ce qui est là n'apporte rien.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Quel exemple éclaire la thèse ?",
+          "choix": [
+            "Un calque exact",
+            "Un portrait qui montre une solitude",
+            "Un plan d'architecte"
+          ],
+          "bonne": 1,
+          "explication": "La forme sensible dit une vérité humaine.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    }
+  ]
+}

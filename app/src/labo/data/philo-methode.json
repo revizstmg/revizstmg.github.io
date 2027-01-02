@@ -1,0 +1,2043 @@
+{
+  "id": "philo-methode",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Dissertation",
+      "verso": "Réponse à une question par une argumentation progressive",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Problématiser",
+      "verso": "Montrer la tension entre deux réponses possibles",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Explication de texte",
+      "verso": "Rendre compte fidèlement d'un texte, puis en discuter la portée",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Thèse d'un texte",
+      "verso": "Ce que l'auteur veut prouver, en une phrase",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Mouvements d'un texte",
+      "verso": "Ses étapes logiques, repérées par les connecteurs",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Hors-sujet",
+      "verso": "Répondre à une autre question que celle posée",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Récitation",
+      "verso": "Dérouler le cours sans répondre au problème",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Présupposé",
+      "verso": "Ce que le sujet tient pour acquis",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Thèse spontanée",
+      "verso": "La réponse que « tout le monde » donnerait",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Plan progressif",
+      "verso": "Chaque partie fait avancer la réflexion",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Paragraphe réussi",
+      "verso": "Idée, argument, exemple ou auteur, transition",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Ordre d'une introduction",
+      "verso": "Amener, définir, problématiser, annoncer",
+      "section": 8,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "La dissertation répond à une question par…",
+      "choix": [
+        "un poème",
+        "une argumentation",
+        "une liste de dates",
+        "un résumé du cours"
+      ],
+      "bonne": 1,
+      "indice": "Il faut convaincre avec des raisons.",
+      "explication": "C'est un raisonnement organisé.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Quelle est la première étape face à un sujet ?",
+      "choix": [
+        "Écrire la conclusion",
+        "Compter les lignes",
+        "Citer trois auteurs",
+        "Analyser ses termes"
+      ],
+      "bonne": 3,
+      "indice": "On lit avant de répondre.",
+      "explication": "On définit les mots importants.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Une récitation, c'est…",
+      "choix": [
+        "citer un seul auteur",
+        "dérouler le cours sans problématiser",
+        "lire à voix haute",
+        "répondre trop vite"
+      ],
+      "bonne": 1,
+      "indice": "C'est l'un des deux grands pièges.",
+      "explication": "Le cours doit servir à raisonner.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Répondre à une autre question que celle posée s'appelle…",
+      "choix": [
+        "une objection",
+        "une transition",
+        "un hors-sujet",
+        "un dépassement"
+      ],
+      "bonne": 2,
+      "indice": "On est « hors » de la question.",
+      "explication": "On l'évite en relisant le sujet.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Quel mot annonce une opposition ?",
+      "choix": [
+        "De plus",
+        "Ainsi",
+        "Donc",
+        "Cependant"
+      ],
+      "bonne": 3,
+      "indice": "Il pourrait remplacer « mais ».",
+      "explication": "Il ouvre une objection.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Quel mot annonce une conséquence ?",
+      "choix": [
+        "Toutefois",
+        "Donc",
+        "Certes",
+        "En outre"
+      ],
+      "bonne": 1,
+      "indice": "Il conclut une étape.",
+      "explication": "« Par conséquent » a le même rôle.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Quel groupe de mots ajoute un argument ?",
+      "choix": [
+        "Cependant",
+        "De plus",
+        "En réalité",
+        "Par conséquent"
+      ],
+      "bonne": 1,
+      "indice": "On continue dans le même sens.",
+      "explication": "« En outre » et « par ailleurs » aussi.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "« L'homme n'est qu'un roseau […] ; mais c'est un roseau pensant » est de…",
+      "choix": [
+        "Platon",
+        "Kant",
+        "Pascal",
+        "Marx"
+      ],
+      "bonne": 2,
+      "indice": "C'est l'auteur des Pensées.",
+      "explication": "Le roseau est faible, mais il pense.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "« Animal politique » est une formule d'…",
+      "choix": [
+        "Aristote",
+        "Hegel",
+        "Arendt",
+        "Épictète"
+      ],
+      "bonne": 0,
+      "indice": "Un élève de Platon.",
+      "explication": "L'homme vit en cité.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "« L'existence précède l'essence » est de…",
+      "choix": [
+        "Platon",
+        "Sartre",
+        "Descartes",
+        "Pascal"
+      ],
+      "bonne": 1,
+      "indice": "Un philosophe du XXᵉ siècle.",
+      "explication": "L'homme se définit par ses actes.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Qui distingue ce qui dépend de nous et ce qui n'en dépend pas ?",
+      "choix": [
+        "Épictète",
+        "Heidegger",
+        "Jonas",
+        "Rousseau"
+      ],
+      "bonne": 0,
+      "indice": "C'est un stoïcien.",
+      "explication": "Il nous apprend où est notre liberté.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "La « banalité du mal » est analysée par…",
+      "choix": [
+        "Arendt",
+        "Kant",
+        "Freud",
+        "Spinoza"
+      ],
+      "bonne": 0,
+      "indice": "Elle a suivi un procès célèbre.",
+      "explication": "Elle étudie aussi l'action politique.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Dégager la thèse d'un texte, c'est dire…",
+      "choix": [
+        "combien il y a de lignes",
+        "si l'on est d'accord",
+        "qui est l'éditeur",
+        "ce que l'auteur veut prouver"
+      ],
+      "bonne": 3,
+      "indice": "Une seule phrase suffit.",
+      "explication": "La thèse est l'idée défendue.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "À quoi sert le « dépassement » ?",
+      "choix": [
+        "À répondre autrement en résolvant la tension",
+        "À finir plus vite",
+        "À ajouter un auteur",
+        "À répéter la première partie"
+      ],
+      "bonne": 0,
+      "indice": "Il vient après thèse et antithèse.",
+      "explication": "Il fait avancer la réflexion.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Quelle question faut-il se poser pour trouver une objection ?",
+      "choix": [
+        "Quel auteur est le plus connu ?",
+        "Dans quel cas cette réponse est-elle fausse ?",
+        "Qui a écrit ce sujet ?",
+        "Combien de pages faut-il ?"
+      ],
+      "bonne": 1,
+      "indice": "On cherche un contre-exemple.",
+      "explication": "L'objection fragilise la thèse spontanée.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Une bonne problématique est…",
+      "choix": [
+        "une liste d'auteurs",
+        "le sujet recopié",
+        "une citation",
+        "une question précise qui révèle une tension"
+      ],
+      "bonne": 3,
+      "indice": "Elle n'est pas une simple reformulation.",
+      "explication": "Elle annonce déjà le plan.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Dans une explication de texte, quand discute-t-on la thèse ?",
+      "choix": [
+        "Dès la première ligne",
+        "Avant de lire le texte",
+        "Jamais",
+        "Après l'avoir expliquée"
+      ],
+      "bonne": 3,
+      "indice": "On suit d'abord l'auteur.",
+      "explication": "Comprendre vient avant de juger.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Dans la phrase du roseau, que fait le « mais » ?",
+      "choix": [
+        "Il conclut",
+        "Il répète l'idée",
+        "Il ajoute un exemple",
+        "Il renverse la faiblesse en grandeur"
+      ],
+      "bonne": 3,
+      "indice": "Compare l'avant et l'après.",
+      "explication": "La pensée fait la dignité de l'homme.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "« Certes… mais » sert à…",
+      "choix": [
+        "donner un exemple",
+        "définir un mot",
+        "concéder puis opposer",
+        "conclure"
+      ],
+      "bonne": 2,
+      "indice": "On accorde un point d'abord.",
+      "explication": "C'est une nuance.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Dans un paragraphe, l'argument sert à dire…",
+      "choix": [
+        "quand le texte fut écrit",
+        "qui est l'auteur",
+        "pourquoi l'idée est vraie",
+        "quel est le plan"
+      ],
+      "bonne": 2,
+      "indice": "Il répond à « pourquoi ? ».",
+      "explication": "L'exemple, lui, illustre.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "« Certains pensent que oui, d'autres que non. » Quel défaut ?",
+      "choix": [
+        "L'excès de définitions",
+        "Le hors-sujet",
+        "Une citation fausse",
+        "La juxtaposition d'avis"
+      ],
+      "bonne": 3,
+      "indice": "Les avis sont posés côte à côte.",
+      "explication": "Il manque un plan progressif.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Citer un auteur sans dire ce qu'il apporte, c'est…",
+      "choix": [
+        "une définition",
+        "un dépassement",
+        "un exemple plaqué",
+        "une problématique"
+      ],
+      "bonne": 2,
+      "indice": "Il est collé à la copie.",
+      "explication": "Il faut expliquer le lien avec l'argument.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Pourquoi éviter « depuis la nuit des temps » ?",
+      "choix": [
+        "C'est une faute d'accord",
+        "C'est trop poétique",
+        "C'est une généralité vide",
+        "C'est une citation"
+      ],
+      "bonne": 2,
+      "indice": "Cela n'apprend rien sur le sujet.",
+      "explication": "Une accroche doit mener au problème.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Le sujet « Est-il toujours juste d'obéir à la loi ? » repose sur la distinction…",
+      "choix": [
+        "moyen / fin",
+        "beau / agréable",
+        "légal / légitime",
+        "inné / acquis"
+      ],
+      "bonne": 2,
+      "indice": "Une loi peut être injuste.",
+      "explication": "L'écart entre les deux crée le problème.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Le sujet « Être libre, est-ce faire ce que l'on veut ? » oppose…",
+      "choix": [
+        "outil et machine",
+        "licence et autonomie",
+        "ombre et lumière",
+        "foi et raison"
+      ],
+      "bonne": 1,
+      "indice": "Suivre ses envies ou se donner une loi.",
+      "explication": "Kant définit la liberté comme autonomie.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Quel auteur est le plus utile pour un sujet sur la technique et l'avenir ?",
+      "choix": [
+        "Épictète",
+        "Jonas",
+        "Pascal",
+        "Platon"
+      ],
+      "bonne": 1,
+      "indice": "Principe responsabilité.",
+      "explication": "Il pense nos devoirs envers le futur.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q27",
+      "question": "Sujet : « Le travail rend-il libre ? » Quelle est la thèse spontanée la plus plausible ?",
+      "choix": [
+        "Le travail n'existe pas",
+        "Oui, car Hegel l'a dit",
+        "Non, il est une contrainte",
+        "La liberté est une idée grecque"
+      ],
+      "bonne": 2,
+      "indice": "Que dirait quelqu'un un lundi matin ?",
+      "explication": "On part de l'opinion courante.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Même sujet : quelle objection la fragilise le mieux ?",
+      "choix": [
+        "Il commence tôt",
+        "Il est payé chaque mois",
+        "Il existe depuis longtemps",
+        "Il permet d'être indépendant et de développer ses talents"
+      ],
+      "bonne": 3,
+      "indice": "Cherche ce que le travail apporte à la liberté.",
+      "explication": "L'objection doit viser le cœur de la thèse.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "« Faut-il rechercher le bonheur ? » Que présuppose ce sujet ?",
+      "choix": [
+        "Que l'argent suffit",
+        "Que tout le monde est heureux",
+        "Que le malheur n'existe pas",
+        "Que le bonheur peut être un but choisi"
+      ],
+      "bonne": 3,
+      "indice": "Qu'est-ce que « rechercher » tient pour acquis ?",
+      "explication": "Peut-on viser le bonheur directement ?",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "« Peut-on » et « doit-on » changent un sujet, car…",
+      "choix": [
+        "ils sont synonymes",
+        "l'un est au passé",
+        "l'un vise le possible ou le permis, l'autre l'obligation",
+        "l'un est plus poli"
+      ],
+      "bonne": 2,
+      "indice": "Capacité ou devoir ?",
+      "explication": "Le verbe oriente tout le devoir.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un texte enchaîne « On croit que… Or… Donc… ». Quels sont ses mouvements ?",
+      "choix": [
+        "Il n'y en a pas",
+        "Opinion, objection, conclusion",
+        "Exemple, exemple, exemple",
+        "Conclusion, opinion, question"
+      ],
+      "bonne": 1,
+      "indice": "Suis les connecteurs.",
+      "explication": "Les mots de liaison donnent la charpente.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Un élève conclut : « Cela dépend des gens. » Que lui conseiller ?",
+      "choix": [
+        "Citer dix auteurs",
+        "Préciser de quoi cela dépend et trancher",
+        "Ajouter « selon moi »",
+        "Supprimer la conclusion"
+      ],
+      "bonne": 1,
+      "indice": "La conclusion doit répondre.",
+      "explication": "On donne la condition précise qui fait varier la réponse.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Pourquoi vaut-il mieux connaître peu d'auteurs mais bien ?",
+      "choix": [
+        "Les auteurs se répètent",
+        "On peut expliquer leur idée et s'en servir",
+        "On écrit moins",
+        "Le correcteur ne les connaît pas"
+      ],
+      "bonne": 1,
+      "indice": "Un nom seul ne prouve rien.",
+      "explication": "Une idée et un exemple chacun suffisent.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Quelle phrase paraphrase au lieu d'expliquer ?",
+      "choix": [
+        "« Le “mais” marque un renversement »",
+        "« Le roseau symbolise la fragilité du corps »",
+        "« L'auteur dit que l'homme est un roseau qui pense »",
+        "« La dignité vient de la conscience »"
+      ],
+      "bonne": 2,
+      "indice": "Laquelle répète sans éclairer ?",
+      "explication": "Expliquer, c'est dire le sens et le rôle des mots.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Quel couple d'auteurs crée le meilleur débat sur la liberté ?",
+      "choix": [
+        "Spinoza et Sartre",
+        "Platon et Bachelard",
+        "Galilée et Voltaire",
+        "Jonas et Heidegger"
+      ],
+      "bonne": 0,
+      "indice": "Illusion ou responsabilité ?",
+      "explication": "L'un y voit une ignorance des causes, l'autre une condition humaine.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Quel enchaînement est le plus logique ?",
+      "choix": [
+        "« La loi protège. Par exemple, elle peut être injuste. »",
+        "« La loi protège. Cependant, elle peut être injuste. »",
+        "« La loi protège. Donc, elle peut être injuste. »",
+        "« La loi protège. De plus, elle peut être injuste. »"
+      ],
+      "bonne": 1,
+      "indice": "Il y a une opposition entre les deux phrases.",
+      "explication": "« Cependant » marque la limite de la première idée.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « Faut-il toujours dire la vérité ? » Quelle problématique est la mieux formulée ?",
+      "choix": [
+        "Nous allons nous demander s'il faut toujours dire la vérité, à tout le monde et en toute circonstance",
+        "Pourquoi les gens mentent-ils ?",
+        "La vérité est-elle un devoir absolu ou doit-elle céder devant le bien d'autrui ?",
+        "La vérité est-elle importante ?"
+      ],
+      "bonne": 2,
+      "indice": "Elle oppose deux exigences.",
+      "explication": "Une reformulation du sujet ne fait pas apparaître de problème.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Quel plan convient à « L'art est-il utile ? »",
+      "choix": [
+        "I. L'art dans l'Antiquité. II. L'art au Moyen Âge. III. L'art moderne et l'art contemporain aujourd'hui",
+        "I. Il semble inutile. II. Il agit sur nous. III. Son utilité n'est pas celle d'un outil",
+        "I. Oui. II. Non. III. Peut-être",
+        "I. Kant. II. Hegel. III. Platon"
+      ],
+      "bonne": 1,
+      "indice": "Chaque partie corrige la précédente.",
+      "explication": "Un plan historique ou par auteurs ne répond pas à la question.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle accroche ouvre le mieux « La technique nous libère-t-elle ? »",
+      "choix": [
+        "La technique est un mot féminin",
+        "Le GPS nous guide, mais sans lui, beaucoup sont perdus",
+        "De tout temps, l'homme a cherché à inventer des techniques afin de mieux vivre sur la Terre",
+        "Selon le dictionnaire, il y a plusieurs sens"
+      ],
+      "bonne": 1,
+      "indice": "Elle contient déjà la tension.",
+      "explication": "L'exemple montre libération et dépendance.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "« Par l'espace, l'univers me comprend et m'engloutit comme un point ; par la pensée, je le comprends. » Sur quel procédé faut-il s'arrêter ?",
+      "choix": [
+        "L'absence de citation d'un autre auteur dans ce passage des Pensées",
+        "Les deux sens du verbe « comprendre »",
+        "Le mot « point » qui finit la phrase",
+        "La longueur de la phrase"
+      ],
+      "bonne": 1,
+      "indice": "Il est employé deux fois.",
+      "explication": "Contenir physiquement, puis saisir par l'esprit : la grandeur change de camp.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Annotation du correcteur : « Cours exact, mais où est le sujet ? » Quel défaut vise-t-il ?",
+      "choix": [
+        "Un excès d'objections",
+        "La récitation",
+        "Une mauvaise écriture",
+        "L'absence totale de connaissances sur les auteurs au programme"
+      ],
+      "bonne": 1,
+      "indice": "Le cours est juste.",
+      "explication": "Les connaissances ne sont pas reliées au problème.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Quel paragraphe est complet ?",
+      "choix": [
+        "Une définition et une date",
+        "Une idée, sa raison, un exemple analysé, un lien vers la suite",
+        "Une question et un exemple",
+        "Trois citations d'auteurs différents, recopiées avec soin, puis le titre de la partie suivante"
+      ],
+      "bonne": 1,
+      "indice": "Vérifie les quatre éléments.",
+      "explication": "Sans argument ni analyse, les citations ne prouvent rien.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Pour « L'art n'a-t-il pour but que le beau ? », quel exemple aide le plus l'antithèse ?",
+      "choix": [
+        "Une œuvre qui dérange pour dénoncer la guerre",
+        "Un musée ouvert le soir",
+        "Un bouquet peint avec des couleurs harmonieuses et un grand souci du détail",
+        "Une jolie carte postale"
+      ],
+      "bonne": 0,
+      "indice": "L'antithèse conteste « que le beau ».",
+      "explication": "L'art peut dire une vérité pénible.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Quel est le bon ordre d'une introduction ?",
+      "choix": [
+        "Amener, définir, problématiser, annoncer",
+        "Définir, conclure, amener, citer",
+        "Annoncer, conclure, définir, amener",
+        "Problématiser, citer, conclure, amener"
+      ],
+      "bonne": 0,
+      "indice": "On finit par l'annonce du plan.",
+      "explication": "Le lecteur est conduit du sujet au plan.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Comment bien utiliser une citation ?",
+      "choix": [
+        "La placer dans le titre",
+        "La changer un peu",
+        "La citer puis expliquer ce qu'elle apporte",
+        "La mettre seule dans un paragraphe"
+      ],
+      "bonne": 2,
+      "indice": "Elle sert un argument.",
+      "explication": "Une citation ne remplace pas l'explication.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "Quel contresens serait grave sur le « roseau pensant » ?",
+      "choix": [
+        "Dire que le roseau est fragile",
+        "Dire que la pensée est une grandeur",
+        "Dire que « mais » est important",
+        "Dire que Pascal méprise l'homme"
+      ],
+      "bonne": 3,
+      "indice": "Lis la phrase jusqu'au bout.",
+      "explication": "Pascal affirme au contraire la dignité de l'homme.",
+      "section": 1,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Dans une dissertation, il suffit de donner son opinion.",
+      "vrai": false,
+      "explication": "Il faut argumenter.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "On définit les mots importants du sujet.",
+      "vrai": true,
+      "explication": "Un mot mal défini égare toute la copie.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Recopier le sujet au brouillon aide à éviter le hors-sujet.",
+      "vrai": true,
+      "explication": "On y revient sans cesse.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "« Donc » annonce une opposition.",
+      "vrai": false,
+      "explication": "Il annonce une conséquence.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Dans l'explication de texte, on suit la pensée de l'auteur.",
+      "vrai": true,
+      "explication": "La discussion vient ensuite.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Il faut citer au moins dix auteurs.",
+      "vrai": false,
+      "explication": "Quelques-uns bien compris suffisent.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Platon est l'auteur de l'allégorie de la caverne.",
+      "vrai": true,
+      "explication": "Elle sert pour la vérité.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "La troisième partie mélange un peu de oui et un peu de non.",
+      "vrai": false,
+      "explication": "Elle déplace ou résout le problème.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "La problématique naît d'une objection à la réponse évidente.",
+      "vrai": true,
+      "explication": "Sans objection, pas de problème.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Les connecteurs aident à découper un texte.",
+      "vrai": true,
+      "explication": "Ils marquent les étapes logiques.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "« Par exemple » introduit une objection.",
+      "vrai": false,
+      "explication": "Il introduit une illustration.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Un exemple parle de lui-même, inutile de l'expliquer.",
+      "vrai": false,
+      "explication": "Il faut montrer ce qu'il apporte.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "S'entraîner à rédiger des introductions est très rentable.",
+      "vrai": true,
+      "explication": "On y travaille analyse et problématique.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Nietzsche défend les « arrière-mondes ».",
+      "vrai": false,
+      "explication": "Il les critique.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Une partie peut reprendre une idée précédente pour la corriger.",
+      "vrai": true,
+      "explication": "C'est ce qui rend le plan progressif.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Changer un mot du sujet ne change pas la question.",
+      "vrai": false,
+      "explication": "« Peut-on » et « doit-on » appellent deux devoirs différents.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Un même auteur peut servir pour plusieurs notions.",
+      "vrai": true,
+      "explication": "Descartes sert pour la vérité, la nature et la technique.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Une bonne explication commence par dire si l'auteur a tort.",
+      "vrai": false,
+      "explication": "On rend d'abord justice au texte.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Une concession renforce souvent un argument.",
+      "vrai": true,
+      "explication": "Elle montre que l'on a compris l'avis opposé.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "La conclusion doit apporter un argument nouveau et décisif.",
+      "vrai": false,
+      "explication": "Elle répond au problème à partir de ce qui précède.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Chez Pascal, savoir que l'on est faible est déjà une grandeur.",
+      "vrai": true,
+      "explication": "L'univers, lui, n'en sait rien.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une copie peut avoir des connaissances exactes et rester faible.",
+      "vrai": true,
+      "explication": "Si elles ne répondent pas au problème, c'est une récitation.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Un sujet qui commence par « Pourquoi » demande de répondre par oui ou non.",
+      "vrai": false,
+      "explication": "Il tient le fait pour acquis et en cherche les raisons.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Une dissertation compte une introduction, un développement et une conclusion.",
+      "vrai": true,
+      "explication": "Chaque partie a un rôle.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Le mot « toujours » dans un sujet invite à chercher une exception.",
+      "vrai": true,
+      "explication": "Une seule suffit à nuancer la thèse.",
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Complète Pascal : « un roseau … ».",
+      "accepte": [
+        "pensant"
+      ],
+      "indice": "La pensée fait notre dignité.",
+      "explication": "L'homme est faible, mais il pense.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Comment appelle-t-on le fait de répondre à côté de la question ?",
+      "accepte": [
+        "hors-sujet",
+        "le hors-sujet",
+        "hors sujet"
+      ],
+      "indice": "Deux mots reliés.",
+      "explication": "On n'a pas analysé le sujet.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel mot désigne ce que le sujet tient pour acquis ?",
+      "accepte": [
+        "présupposé",
+        "un présupposé",
+        "le présupposé"
+      ],
+      "indice": "Il est supposé d'avance.",
+      "explication": "Il faut le repérer et l'interroger.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Comment nomme-t-on l'idée principale que défend un texte ?",
+      "accepte": [
+        "thèse",
+        "la thèse"
+      ],
+      "indice": "Cinq lettres.",
+      "explication": "C'est ce que l'auteur veut prouver.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel philosophe définit la liberté comme autonomie ?",
+      "accepte": [
+        "Kant",
+        "Emmanuel Kant"
+      ],
+      "indice": "Il étudie aussi le jugement de goût.",
+      "explication": "Obéir à la loi que l'on se donne.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Après la thèse et l'antithèse vient souvent le…",
+      "accepte": [
+        "dépassement",
+        "le dépassement"
+      ],
+      "indice": "On va au-delà de l'opposition.",
+      "explication": "Il résout la tension.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« Oui, évidemment » : comment le cours nomme-t-il cette première réponse à un sujet ? (« thèse … »)",
+      "accepte": [
+        "spontanée",
+        "thèse spontanée",
+        "la thèse spontanée"
+      ],
+      "indice": "Elle vient sans réfléchir.",
+      "explication": "On la fragilise par une objection.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Texte : « A, car B ; mais C ; donc D. » Quelle lettre est probablement la conclusion ?",
+      "accepte": [
+        "D"
+      ],
+      "indice": "Repère le connecteur de conséquence.",
+      "explication": "« Donc » introduit la conclusion.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quel philosophe décrit la dialectique du maître et de l'esclave ?",
+      "accepte": [
+        "Hegel"
+      ],
+      "indice": "Il voit aussi dans l'art une manifestation de l'Esprit.",
+      "explication": "Le travail forme l'esclave.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Quel mot commence la formule de concession « … , mais » ?",
+      "accepte": [
+        "certes"
+      ],
+      "indice": "On accorde d'abord un point.",
+      "explication": "« Certes… mais » sert à nuancer.",
+      "section": 6,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "À quoi sert ce connecteur ?",
+      "consigne": "Classe chaque mot.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Ajouter"
+        },
+        {
+          "id": "c2",
+          "libelle": "Opposer"
+        },
+        {
+          "id": "c3",
+          "libelle": "Conclure"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cependant",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Toutefois",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Donc",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "De plus",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Par conséquent",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "En outre",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "À chaque auteur sa formule",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Platon"
+        },
+        {
+          "id": "c2",
+          "libelle": "Descartes"
+        },
+        {
+          "id": "c3",
+          "libelle": "Sartre"
+        },
+        {
+          "id": "c4",
+          "libelle": "Pascal"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le roseau pensant",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Le cogito",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La caverne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "L'existence précède l'essence",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Bon réflexe ou erreur ?",
+      "consigne": "Classe chaque attitude.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bon réflexe"
+        },
+        {
+          "id": "c2",
+          "libelle": "Erreur"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Réciter tout le cours",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Revenir au sujet",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Définir les mots",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Écrire « de tout temps l'homme… »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Dissertation ou explication de texte ?",
+      "consigne": "Classe chaque consigne.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Dissertation"
+        },
+        {
+          "id": "c2",
+          "libelle": "Explication de texte"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Dégager la thèse de l'auteur",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Repérer les mouvements",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Construire son propre plan",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Répondre à une question",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Les étapes de la problématique",
+      "consigne": "Sujet : « Faut-il toujours dire la vérité ? » Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Thèse spontanée"
+        },
+        {
+          "id": "c2",
+          "libelle": "Objection"
+        },
+        {
+          "id": "c3",
+          "libelle": "Problème"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Mentir est mal",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un mensonge peut protéger quelqu'un",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Il faut toujours être honnête",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le devoir de vérité est-il absolu ?",
+          "categorie": "c3"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Idée, argument ou exemple ?",
+      "consigne": "Paragraphe sur l'art. Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Idée"
+        },
+        {
+          "id": "c2",
+          "libelle": "Argument"
+        },
+        {
+          "id": "c3",
+          "libelle": "Exemple"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un photographe fait remarquer une simple ombre",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "L'art nous apprend à voir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Car il nous détache de l'utilité des choses",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un peintre rend visible la lumière d'un mur banal",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quelle distinction pour quel sujet ?",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Légal / légitime"
+        },
+        {
+          "id": "c2",
+          "libelle": "Croire / savoir"
+        },
+        {
+          "id": "c3",
+          "libelle": "Opinion / savoir"
+        },
+        {
+          "id": "c4",
+          "libelle": "Moyen / fin"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La technique nous libère-t-elle ?",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Est-il toujours juste d'obéir à la loi ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La foi est-elle contraire à la raison ?",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Toutes les opinions se valent-elles ?",
+          "categorie": "c3"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Plan progressif ou plan raté ?",
+      "consigne": "Classe chaque plan.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Progressif"
+        },
+        {
+          "id": "c2",
+          "libelle": "Raté"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une thèse, sa limite, une solution plus fine",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Avantages puis inconvénients",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un sens du mot, puis un autre, puis leur lien",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un auteur par partie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Une époque par partie",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Où placer cette phrase ?",
+      "consigne": "Classe chaque phrase de copie.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Introduction"
+        },
+        {
+          "id": "c2",
+          "libelle": "Développement"
+        },
+        {
+          "id": "c3",
+          "libelle": "Conclusion"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Nous verrons d'abord que… »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Le problème est donc le suivant »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Au terme de cette réflexion, nous pouvons répondre que… »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "« Cet exemple montre que… »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Quel auteur pour quelle partie ?",
+      "consigne": "Sujet : « L'homme est-il libre ? » Classe chaque référence.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pour"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Kant, se donner sa propre loi",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Freud, l'inconscient",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Sartre, l'homme se fait par ses choix",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Spinoza, l'ignorance des causes",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "À quel siècle ou époque ?",
+      "consigne": "Classe chaque auteur.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Antiquité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Âge classique"
+        },
+        {
+          "id": "c3",
+          "libelle": "XXᵉ siècle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Platon",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Jonas",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Descartes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Aristote",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Arendt",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Sartre",
+          "categorie": "c3"
+        },
+        {
+          "id": "e7",
+          "texte": "Pascal",
+          "categorie": "c2"
+        },
+        {
+          "id": "e8",
+          "texte": "Épictète",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c12",
+      "titre": "Expliquer ou discuter ?",
+      "consigne": "Classe chaque phrase d'une explication de texte.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Expliquer"
+        },
+        {
+          "id": "c2",
+          "libelle": "Discuter"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Par ce mot, l'auteur désigne… »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« On peut toutefois objecter que… »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Cette étape prépare la conclusion »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Cette thèse oublie le cas où… »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le brouillon d'Inès",
+      "contexte": "Sujet : « Peut-on être heureux seul ? » Inès écrit aussitôt : « Oui, car j'aime être seule. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle étape a-t-elle sautée ?",
+          "choix": [
+            "La signature",
+            "L'analyse des termes",
+            "La conclusion"
+          ],
+          "bonne": 1,
+          "explication": "Elle n'a défini ni « heureux » ni « seul ».",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le défaut de son argument ?",
+          "choix": [
+            "Il est trop long",
+            "Il cite un auteur",
+            "Il repose sur un goût personnel"
+          ],
+          "bonne": 2,
+          "explication": "Une préférence n'est pas une raison pour tous.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quelle question l'aiderait ?",
+          "choix": [
+            "Être seul, est-ce être isolé ou indépendant ?",
+            "Combien d'amis a-t-elle ?",
+            "Quel âge a-t-elle ?"
+          ],
+          "bonne": 0,
+          "explication": "Distinguer deux sens ouvre le problème.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Trois phrases à expliquer",
+      "contexte": "Texte : « On dit que le temps guérit tout. Mais certaines peines grandissent. Il faut donc agir, et non attendre. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "Il faut agir plutôt qu'attendre",
+            "Les peines n'existent pas",
+            "Le temps guérit tout"
+          ],
+          "bonne": 0,
+          "explication": "Elle suit le « donc ».",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quel rôle joue la première phrase ?",
+          "choix": [
+            "Elle donne un exemple",
+            "Elle conclut",
+            "Elle présente l'opinion à critiquer"
+          ],
+          "bonne": 2,
+          "explication": "« On dit que » introduit l'opinion courante.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Que fait le « mais » ?",
+          "choix": [
+            "Il introduit une objection",
+            "Il ajoute une preuve",
+            "Il répète"
+          ],
+          "bonne": 0,
+          "explication": "Il contredit l'opinion.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le paragraphe de Sofiane",
+      "contexte": "« L'art est utile. Picasso a peint Guernica. Ensuite, nous verrons Kant. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que manque-t-il après la première phrase ?",
+          "choix": [
+            "Un argument",
+            "Une date",
+            "Un titre"
+          ],
+          "bonne": 0,
+          "explication": "On ne sait pas pourquoi l'art serait utile.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le défaut de l'exemple ?",
+          "choix": [
+            "Il est faux",
+            "Il est plaqué",
+            "Il est trop ancien"
+          ],
+          "bonne": 1,
+          "explication": "Rien n'explique ce qu'il montre.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Comment améliorer la fin ?",
+          "choix": [
+            "Écrire une transition qui pose une limite",
+            "Supprimer la phrase sur l'art",
+            "Citer deux auteurs de plus"
+          ],
+          "bonne": 0,
+          "explication": "Une transition relie les idées.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le sujet piège",
+      "contexte": "Sujet : « Pourquoi respecter autrui ? » Un élève écrit un plan : I. Oui. II. Non. III. Cela dépend.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Pourquoi ce plan ne convient-il pas ?",
+          "choix": [
+            "Il manque un auteur",
+            "Le sujet demande des raisons, non un oui ou un non",
+            "Il a trois parties"
+          ],
+          "bonne": 1,
+          "explication": "« Pourquoi » cherche un fondement.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Que présuppose le sujet ?",
+          "choix": [
+            "Que personne ne respecte",
+            "Que le respect est dû",
+            "Que l'autre est un ami"
+          ],
+          "bonne": 1,
+          "explication": "On peut ensuite interroger ce présupposé.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Quel plan est meilleur ?",
+          "choix": [
+            "I. Ma famille. II. Mes amis. III. Les autres",
+            "I. Hier. II. Aujourd'hui. III. Demain",
+            "I. Par intérêt. II. Par devoir. III. Parce qu'autrui est une personne"
+          ],
+          "bonne": 2,
+          "explication": "Chaque raison est plus profonde que la précédente.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Trois conclusions",
+      "contexte": "A : « Chacun a son avis. » B : « La technique libère si nous décidons de ses fins. » C : « J'ai parlé de Marx et de Jonas. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Laquelle répond à « La technique nous libère-t-elle ? »",
+          "choix": [
+            "A",
+            "B",
+            "C"
+          ],
+          "bonne": 1,
+          "explication": "Elle donne une réponse avec sa condition.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le défaut de A ?",
+          "choix": [
+            "Elle est trop savante",
+            "Elle est hors programme",
+            "Elle renonce à répondre"
+          ],
+          "bonne": 2,
+          "explication": "C'est une conclusion molle.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quel est le défaut de C ?",
+          "choix": [
+            "Elle énumère sans conclure",
+            "Elle se trompe d'auteurs",
+            "Elle cite trop peu"
+          ],
+          "bonne": 0,
+          "explication": "Un bilan doit énoncer une réponse.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « A-t-on besoin d'art ? »",
+      "contexte": "Notes : « besoin = vital ou désir ? », « grottes peintes », « on peut vivre sans tableau », « catharsis », « musée cher ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle note analyse un terme du sujet ?",
+          "choix": [
+            "« musée cher »",
+            "« vital ou désir ? »",
+            "« grottes peintes »"
+          ],
+          "bonne": 1,
+          "explication": "Elle distingue deux sens de « besoin ».",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quelle note fonde la thèse spontanée « non » ?",
+          "choix": [
+            "« catharsis »",
+            "« grottes peintes »",
+            "« on peut vivre sans tableau »"
+          ],
+          "bonne": 2,
+          "explication": "L'art n'est pas vital comme l'eau.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle note l'objecte le mieux ?",
+          "choix": [
+            "« grottes peintes »",
+            "« on peut vivre sans tableau »",
+            "« musée cher »"
+          ],
+          "bonne": 0,
+          "explication": "Dès les débuts, les humains créent des images.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Quelle réponse dépasse l'opposition ?",
+          "choix": [
+            "L'art dépend du prix",
+            "L'art est parfois utile, parfois inutile",
+            "L'art n'est pas nécessaire pour survivre, mais pour vivre en humain"
+          ],
+          "bonne": 2,
+          "explication": "La distinction des deux sens résout la tension.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Épictète",
+      "contexte": "« Ce qui trouble les hommes, ce ne sont pas les choses, mais les jugements qu'ils portent sur les choses. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "Nos troubles viennent de nos jugements",
+            "Il ne faut pas juger autrui",
+            "Les choses sont mauvaises"
+          ],
+          "bonne": 0,
+          "explication": "Elle est dans la seconde partie.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quelle structure porte la phrase ?",
+          "choix": [
+            "« d'abord…, ensuite… »",
+            "« si…, alors… »",
+            "« non pas…, mais… »"
+          ],
+          "bonne": 2,
+          "explication": "L'auteur écarte une cause et en pose une autre.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel exemple l'éclaire le mieux ?",
+          "choix": [
+            "Une même pluie attriste l'un et réjouit l'autre",
+            "La pluie mouille",
+            "Il pleut souvent en automne"
+          ],
+          "bonne": 0,
+          "explication": "La chose est identique, le jugement diffère.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quelle objection discuter ?",
+          "choix": [
+            "Épictète est ancien",
+            "Certaines souffrances ne dépendent pas du jugement",
+            "La phrase est courte"
+          ],
+          "bonne": 1,
+          "explication": "La douleur physique, par exemple, résiste à la thèse.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : corriger une introduction",
+      "contexte": "Copie : « De tout temps, l'homme a cherché la justice. Le dictionnaire dit que c'est une vertu. Nous verrons oui, puis non. » Sujet : « Peut-on être juste sans obéir à la loi ? »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel défaut a la première phrase ?",
+          "choix": [
+            "Elle est une citation",
+            "C'est une généralité",
+            "Elle est trop précise"
+          ],
+          "bonne": 1,
+          "explication": "Elle ne mène pas au problème.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quel terme du sujet n'est pas du tout analysé ?",
+          "choix": [
+            "« loi »",
+            "« homme »",
+            "« juste »"
+          ],
+          "bonne": 0,
+          "explication": "La copie ne parle que de justice.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle problématique proposer ?",
+          "choix": [
+            "La justice est-elle bonne ?",
+            "Qu'est-ce que le dictionnaire ?",
+            "Si une loi peut être injuste, la justice est-elle dans la conscience ?"
+          ],
+          "bonne": 2,
+          "explication": "L'écart entre légal et légitime crée la tension.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quel exemple serait une bonne accroche ?",
+          "choix": [
+            "Un juge porte une robe",
+            "Antigone enterre son frère malgré l'interdiction",
+            "Un match perdu de peu"
+          ],
+          "bonne": 1,
+          "explication": "Elle désobéit au nom d'une justice plus haute.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    }
+  ]
+}

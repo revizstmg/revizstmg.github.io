@@ -1,0 +1,2021 @@
+{
+  "id": "philo-technique",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Technique",
+      "verso": "Procédés efficaces par lesquels l'homme transforme la nature pour produire de l'utile",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Technique, science, art",
+      "verso": "L'utile, le vrai, le beau",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Homo faber (Bergson)",
+      "verso": "L'homme se définit par la fabrication d'outils",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Outil et machine",
+      "verso": "L'outil prolonge le geste ; la machine le remplace",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Mythe de Prométhée",
+      "verso": "Le feu, volé aux dieux, est donné aux hommes : la technique les constitue",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Hegel : maître et esclave",
+      "verso": "L'esclave se forme en travaillant ; le maître reste dépendant",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Aliénation (Marx)",
+      "verso": "L'ouvrier est dépossédé du produit et du sens de son travail",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Le « fonds » (Heidegger)",
+      "verso": "La technique moderne voit le monde comme une réserve exploitable",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Jonas",
+      "verso": "Une éthique du futur : le principe responsabilité",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Technoscience",
+      "verso": "Science et technique liées, l'une relançant l'autre",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Déterminisme technique",
+      "verso": "Croire que la technique évolue seule et nous impose ses effets",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Thèse instrumentale",
+      "verso": "La technique est un moyen neutre : tout dépend de l'usage",
+      "section": 6,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "La technique vise surtout…",
+      "choix": [
+        "le vrai",
+        "le beau",
+        "l'utile",
+        "le sacré"
+      ],
+      "bonne": 2,
+      "indice": "Elle sert à quelque chose.",
+      "explication": "L'art vise le beau, la science le vrai.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Homo faber signifie l'homme qui…",
+      "choix": [
+        "rêve",
+        "prie",
+        "joue",
+        "fabrique"
+      ],
+      "bonne": 3,
+      "indice": "Pense à « fabriquer ».",
+      "explication": "Bergson définit l'homme par l'outil.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Un marteau est…",
+      "choix": [
+        "une machine automatique",
+        "une science",
+        "un outil",
+        "une fin"
+      ],
+      "bonne": 2,
+      "indice": "Il prolonge le bras.",
+      "explication": "L'outil prolonge le geste humain.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Une chaîne robotisée est…",
+      "choix": [
+        "une œuvre",
+        "un mythe",
+        "un simple outil",
+        "une machine"
+      ],
+      "bonne": 3,
+      "indice": "Elle remplace le geste.",
+      "explication": "L'homme devient surveillant.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Qui vole le feu aux dieux pour les hommes ?",
+      "choix": [
+        "Sisyphe",
+        "Narcisse",
+        "Prométhée",
+        "Antigone"
+      ],
+      "bonne": 2,
+      "indice": "Il est puni pour cela.",
+      "explication": "Le feu symbolise la technique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "L'aliénation au travail est analysée par…",
+      "choix": [
+        "Marx",
+        "Kant",
+        "Épictète",
+        "Pascal"
+      ],
+      "bonne": 0,
+      "indice": "Il étudie le travail industriel.",
+      "explication": "L'ouvrier devient étranger à lui-même.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "La dialectique du maître et de l'esclave est de…",
+      "choix": [
+        "Hegel",
+        "Descartes",
+        "Rousseau",
+        "Jonas"
+      ],
+      "bonne": 0,
+      "indice": "C'est un philosophe allemand.",
+      "explication": "Le travail y transforme celui qui travaille.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Qui a écrit Frankenstein ?",
+      "choix": [
+        "Fritz Lang",
+        "Victor Hugo",
+        "Mary Shelley",
+        "Aldous Huxley"
+      ],
+      "bonne": 2,
+      "indice": "Le roman date de 1818.",
+      "explication": "La créature échappe à son créateur.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Frankenstein a pour sous-titre…",
+      "choix": [
+        "le Prométhée moderne",
+        "la fin du travail",
+        "le meilleur des mondes",
+        "l'homme machine"
+      ],
+      "bonne": 0,
+      "indice": "C'est un héros grec.",
+      "explication": "Le savant imite celui qui a donné le feu.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Qui parle d'un monde réduit à un « stock » disponible ?",
+      "choix": [
+        "Pascal",
+        "Aristote",
+        "Voltaire",
+        "Heidegger"
+      ],
+      "bonne": 3,
+      "indice": "Il étudie l'essence de la technique.",
+      "explication": "Nature et homme deviennent des réserves.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Qui doute que les sciences et les arts rendent meilleur ?",
+      "choix": [
+        "Rousseau",
+        "Hegel",
+        "Bergson",
+        "Descartes"
+      ],
+      "bonne": 0,
+      "indice": "Il répond à un concours en 1750.",
+      "explication": "Le progrès technique n'est pas un progrès moral.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Un couteau peut soigner ou tuer. Ce cas illustre le repère…",
+      "choix": [
+        "beau / agréable",
+        "moyen / fin",
+        "croire / savoir",
+        "inné / acquis"
+      ],
+      "bonne": 1,
+      "indice": "L'objet est le même, le but change.",
+      "explication": "Tout dépend de la fin poursuivie.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Un téléphone permet de s'informer et capte notre temps. Cela montre une technique…",
+      "choix": [
+        "sans effet",
+        "inutile",
+        "purement mauvaise",
+        "à deux visages"
+      ],
+      "bonne": 3,
+      "indice": "Liberté et dépendance à la fois.",
+      "explication": "Le même objet libère et asservit.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "« Des outils à faire des outils » : pourquoi est-ce important pour Bergson ?",
+      "choix": [
+        "C'est une perte de temps",
+        "C'est une œuvre d'art",
+        "C'est propre aux machines",
+        "C'est la marque de l'intelligence humaine"
+      ],
+      "bonne": 3,
+      "indice": "Un marteau pour fabriquer une hache.",
+      "explication": "L'homme prépare et invente à l'avance.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Chez Hegel, pourquoi l'esclave progresse-t-il ?",
+      "choix": [
+        "Il commande le maître dès le début",
+        "Il devient riche",
+        "Il transforme le monde et prend conscience de lui-même",
+        "Il cesse de travailler"
+      ],
+      "bonne": 2,
+      "indice": "Que fait-il que le maître ne fait pas ?",
+      "explication": "Il se reconnaît dans ce qu'il façonne.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Chez Hegel, pourquoi le maître reste-t-il dépendant ?",
+      "choix": [
+        "Il travaille trop",
+        "Il n'a pas d'esclave",
+        "Il est trop jeune",
+        "Il consomme sans produire"
+      ],
+      "bonne": 3,
+      "indice": "Que ferait-il sans l'autre ?",
+      "explication": "Il a besoin de celui qui travaille.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Une ouvrière pose toute la journée la même vis sans voir l'objet fini. C'est un cas…",
+      "choix": [
+        "d'aliénation",
+        "de contrat social",
+        "de catharsis",
+        "d'autonomie"
+      ],
+      "bonne": 0,
+      "indice": "Elle perd le sens de son geste.",
+      "explication": "Marx décrit un travail vidé de sens.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Pour Heidegger, le fleuve avec une centrale est…",
+      "choix": [
+        "sommé de fournir de l'énergie",
+        "rendu à lui-même",
+        "un paysage sacré",
+        "supprimé"
+      ],
+      "bonne": 0,
+      "indice": "On lui demande quelque chose.",
+      "explication": "Il devient une réserve calculable.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "La thèse instrumentale soutient que la technique est…",
+      "choix": [
+        "toujours mauvaise",
+        "toujours bonne",
+        "neutre",
+        "une divinité"
+      ],
+      "bonne": 2,
+      "indice": "Seul l'usage compte.",
+      "explication": "Heidegger, Ellul et Jonas contestent cette idée.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "« On n'arrête pas le progrès. » Quelle idée critique-t-on ici ?",
+      "choix": [
+        "Le voile d'ignorance",
+        "Le déterminisme technique",
+        "La dialectique",
+        "La tolérance"
+      ],
+      "bonne": 1,
+      "indice": "La technique déciderait seule.",
+      "explication": "Ce sont des choix humains qui orientent les usages.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "« Technoscience » désigne…",
+      "choix": [
+        "une technique sans science",
+        "l'union de la science et de la technique",
+        "un mythe grec",
+        "l'art numérique"
+      ],
+      "bonne": 1,
+      "indice": "Le mot est composé.",
+      "explication": "Théorie et application se relancent l'une l'autre.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Dans Le Meilleur des mondes, la technique sert à…",
+      "choix": [
+        "enseigner la philosophie",
+        "soigner la nature",
+        "conditionner les êtres humains",
+        "libérer les esclaves"
+      ],
+      "bonne": 2,
+      "indice": "Ils sont « heureux », mais…",
+      "explication": "Le bonheur y est fabriqué, sans liberté.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Quel problème pose une IA qui refuse un prêt ?",
+      "choix": [
+        "La machine est-elle lourde ?",
+        "Le prêt est-il beau ?",
+        "Qui est responsable de la décision ?",
+        "Le client a-t-il la foi ?"
+      ],
+      "bonne": 2,
+      "indice": "Peut-on lui demander des comptes ?",
+      "explication": "Une machine qui décide peut déresponsabiliser.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Jusqu'où modifier l'être humain ? Cette question relève…",
+      "choix": [
+        "de la bioéthique",
+        "de l'esthétique",
+        "de la comptabilité",
+        "de la géométrie"
+      ],
+      "bonne": 0,
+      "indice": "Bio = vie, éthique = morale.",
+      "explication": "Elle concerne génétique et procréation.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Que montre le XXᵉ siècle sur le progrès ?",
+      "choix": [
+        "La technique rend toujours bon",
+        "Le progrès s'arrête",
+        "Une technique avancée peut servir la barbarie",
+        "La morale est une science"
+      ],
+      "bonne": 2,
+      "indice": "Pense aux guerres mondiales.",
+      "explication": "La puissance n'implique pas la sagesse.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Le lave-linge libère-t-il ? Quelle réponse est la plus fine ?",
+      "choix": [
+        "Non, car il est bruyant",
+        "Oui, totalement",
+        "Non, il asservit toujours",
+        "Il libère du temps, reste à savoir ce que l'on en fait"
+      ],
+      "bonne": 3,
+      "indice": "Le temps gagné n'est qu'un moyen.",
+      "explication": "La libération dépend de l'usage du temps gagné.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Un artisan signe chaque meuble ; un opérateur surveille un écran. Que dirait Marx ?",
+      "choix": [
+        "Le second est un artiste",
+        "Les deux sont des maîtres",
+        "Le premier est aliéné",
+        "Le second risque de ne plus se reconnaître dans son travail"
+      ],
+      "bonne": 3,
+      "indice": "Qui voit le sens de son geste ?",
+      "explication": "L'aliénation naît de la dépossession.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quel argument conteste la neutralité de la technique ?",
+      "choix": [
+        "Un objet n'a aucun poids",
+        "Un objet oriente déjà nos usages et nos habitudes",
+        "Un couteau peut servir au pain",
+        "Tout dépend de la personne"
+      ],
+      "bonne": 1,
+      "indice": "Une notification, par exemple.",
+      "explication": "La conception de l'objet influence nos conduites.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Quelle différence sépare le travail chez Hegel et chez Marx (travail industriel) ?",
+      "choix": [
+        "Il est inutile chez les deux",
+        "Il forme l'homme chez l'un, peut le déposséder chez l'autre",
+        "Il est un jeu chez l'un",
+        "Aucune"
+      ],
+      "bonne": 1,
+      "indice": "Humanisation ou aliénation ?",
+      "explication": "Marx critique des conditions de travail, pas toute activité.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "« L'algorithme l'a décidé. » Pourquoi cette phrase est-elle dangereuse ?",
+      "choix": [
+        "Elle est trop courte",
+        "Elle est mal écrite",
+        "Elle prouve une erreur de calcul",
+        "Elle efface la responsabilité humaine"
+      ],
+      "bonne": 3,
+      "indice": "Qui a conçu et utilisé l'algorithme ?",
+      "explication": "Des humains choisissent les règles et leur emploi.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Quel point commun relie Prométhée et Frankenstein ?",
+      "choix": [
+        "Un refus de la technique",
+        "Un pouvoir immense aux conséquences mal maîtrisées",
+        "Une histoire d'amour",
+        "Un voyage en mer"
+      ],
+      "bonne": 1,
+      "indice": "Pense au sous-titre du roman.",
+      "explication": "La création dépasse son créateur.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Pourquoi Jonas juge-t-il l'ancienne morale insuffisante ?",
+      "choix": [
+        "Elle ne pensait pas à des effets lointains et irréversibles",
+        "Elle était trop sévère",
+        "Elle ne parlait pas d'argent",
+        "Elle interdisait les outils"
+      ],
+      "bonne": 0,
+      "indice": "Compare une charrue et le nucléaire.",
+      "explication": "La portée de nos actes a changé d'échelle.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Une application de transport crée des emplois et des salariés épuisés. Quelle question poser ?",
+      "choix": [
+        "Qui a inventé le vélo ?",
+        "Comment l'organiser, plutôt que « pour ou contre »",
+        "Faut-il supprimer toute ville ?",
+        "Est-elle jolie ?"
+      ],
+      "bonne": 1,
+      "indice": "Relis le commentaire sur le smartphone.",
+      "explication": "L'usage et les règles font la différence.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "L'homme naît nu et sans griffes. Quelle thèse ce fait appuie-t-il ?",
+      "choix": [
+        "La technique compense sa faiblesse",
+        "L'animal est meilleur technicien",
+        "La technique est un luxe",
+        "L'homme n'a pas besoin d'outils"
+      ],
+      "bonne": 0,
+      "indice": "Pense au mythe de Prométhée.",
+      "explication": "La technique est constitutive de l'humanité.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Dans un plan sur la technique, pourquoi éviter « avantages / inconvénients » ?",
+      "choix": [
+        "On juxtapose sans résoudre le problème",
+        "C'est trop long",
+        "C'est interdit par la loi",
+        "Il faut trois auteurs par partie"
+      ],
+      "bonne": 0,
+      "indice": "Où est le dépassement ?",
+      "explication": "Un plan doit progresser, non faire une liste.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « La technique nous libère-t-elle ? » Quelle question doit-on poser au mot « libère » ?",
+      "choix": [
+        "De quoi : de la nature, des autres, de nous-mêmes ?",
+        "Depuis quelle date exactement l'homme utilise-t-il des outils en pierre ?",
+        "Combien cela coûte-t-il ?",
+        "Qui a inventé ce verbe ?"
+      ],
+      "bonne": 0,
+      "indice": "On se libère toujours de quelque chose.",
+      "explication": "La réponse varie selon la contrainte considérée.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « Le progrès technique rend-il l'homme meilleur ? » Quelle ambiguïté exploiter ?",
+      "choix": [
+        "« Meilleur » : plus puissant ou plus moral ?",
+        "« Homme » : avec ou sans majuscule ?",
+        "« Technique » : mot masculin ou féminin selon le contexte de la phrase ?",
+        "« Rend » : présent ou passé ?"
+      ],
+      "bonne": 0,
+      "indice": "Deux sens très différents.",
+      "explication": "Vivre mieux n'est pas être meilleur.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « Si nous pouvions nous dépouiller de tout orgueil, nous ne dirions peut-être pas Homo sapiens, mais Homo faber. » Que critique Bergson ?",
+      "choix": [
+        "La science moderne",
+        "Le travail des artisans",
+        "L'usage des outils, qui rendrait l'homme orgueilleux et paresseux",
+        "L'idée que l'homme se définit d'abord par la pensée pure"
+      ],
+      "bonne": 3,
+      "indice": "De quoi serions-nous orgueilleux ?",
+      "explication": "Il rappelle l'importance de la fabrication.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle transition relie le mieux Descartes à Heidegger ?",
+      "choix": [
+        "Heidegger écrit plus tard",
+        "René Descartes est français alors que Martin Heidegger est allemand",
+        "Mais à tout vouloir maîtriser, ne finit-on pas par ne voir que des réserves ?",
+        "Descartes aime les machines"
+      ],
+      "bonne": 2,
+      "indice": "Elle montre le revers de la maîtrise.",
+      "explication": "La maîtrise change notre façon de voir le monde.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Les radios lues avec l'IA : 94 % d'erreurs détectées, contre 88 % sans. Le médecin signe toujours le diagnostic. » Quelle thèse illustre ce dispositif ?",
+      "choix": [
+        "L'homme reste maître du moyen",
+        "La science vise le beau",
+        "La machine remplace entièrement le médecin et sa responsabilité",
+        "La technique est inutile"
+      ],
+      "bonne": 0,
+      "indice": "Qui signe ?",
+      "explication": "L'outil améliore, l'humain répond de la décision.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Cadence : 12 secondes par geste. Un salarié : “Je ne sais pas à quoi sert la pièce.” » Quel concept faut-il mobiliser ?",
+      "choix": [
+        "La conscience de soi gagnée par le travail selon Hegel",
+        "L'aliénation, car il perd le sens du produit",
+        "Le plaisir désintéressé",
+        "La tolérance"
+      ],
+      "bonne": 1,
+      "indice": "Analyse la phrase du salarié.",
+      "explication": "Marx décrit cette dépossession.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Une copie affirme : « Grâce au progrès, les hommes sont devenus bons. » Quelle objection est la plus forte ?",
+      "choix": [
+        "Le progrès coûte cher",
+        "Des sociétés très avancées ont commis des crimes de masse",
+        "Les hommes préhistoriques possédaient déjà quelques outils simples",
+        "Le mot « bon » est vague"
+      ],
+      "bonne": 1,
+      "indice": "Cherche un contre-exemple historique.",
+      "explication": "La puissance technique ne garantit pas la morale.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Une éthique qui réfléchit aux techniques du vivant s'appelle…",
+      "choix": [
+        "la dialectique",
+        "l'esthétique",
+        "la bioéthique",
+        "la technoscience"
+      ],
+      "bonne": 2,
+      "indice": "« Bio » signifie vie.",
+      "explication": "Elle examine ce qu'il est juste de faire.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Quelle phrase résume la thèse « elle libère » ?",
+      "choix": [
+        "La technique réduit le monde à un stock",
+        "La technique réduit la pénibilité",
+        "La technique menace l'avenir",
+        "La technique crée des dépendances"
+      ],
+      "bonne": 1,
+      "indice": "Cherche un effet positif.",
+      "explication": "Elle affranchit de contraintes naturelles.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Un médecin et un tortionnaire utilisent la même science. Que montre ce cas ?",
+      "choix": [
+        "Le médecin est coupable",
+        "La science est mauvaise",
+        "La morale vient des outils",
+        "Le savoir-faire ne décide pas du bien"
+      ],
+      "bonne": 3,
+      "indice": "Les fins sont opposées.",
+      "explication": "La technique donne des moyens, pas des valeurs.",
+      "section": 10,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La technique est un ensemble de moyens.",
+      "vrai": true,
+      "explication": "La fin reste à choisir.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "La science et la technique visent la même chose.",
+      "vrai": false,
+      "explication": "L'une cherche le vrai, l'autre l'utile.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Dans le mythe, le feu symbolise la technique.",
+      "vrai": true,
+      "explication": "Prométhée le donne aux hommes.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Heidegger fait l'éloge de la technique moderne.",
+      "vrai": false,
+      "explication": "Il s'inquiète de sa façon de voir le monde.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Frankenstein raconte une création qui échappe à son auteur.",
+      "vrai": true,
+      "explication": "Il ne peut plus la contrôler.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Chez Marx, l'aliénation concerne le travail.",
+      "vrai": true,
+      "explication": "L'ouvrier ne se reconnaît plus dans son activité.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Le progrès technique entraîne automatiquement le progrès moral.",
+      "vrai": false,
+      "explication": "C'est un piège classique.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "L'outil demande encore un geste humain.",
+      "vrai": true,
+      "explication": "La machine peut s'en passer.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Chez Hegel, le maître apprend davantage que l'esclave.",
+      "vrai": false,
+      "explication": "C'est l'esclave qui se forme en travaillant.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le déterminisme technique dit que nous choisissons librement nos techniques.",
+      "vrai": false,
+      "explication": "Il affirme que la technique s'impose seule.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Pour Bergson, l'intelligence se montre d'abord dans la fabrication.",
+      "vrai": true,
+      "explication": "Homo faber précède homo sapiens.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Une nouvelle technique peut créer une nouvelle dépendance.",
+      "vrai": true,
+      "explication": "Essaie une journée sans réseau.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "L'IA relance la question de la responsabilité.",
+      "vrai": true,
+      "explication": "Qui répond d'une décision automatique ?",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Huxley décrit un monde où la technique rend vraiment libre.",
+      "vrai": false,
+      "explication": "Les hommes y sont conditionnés.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Le travail peut former ou abîmer selon ses conditions.",
+      "vrai": true,
+      "explication": "Hegel et Marx éclairent chacun un aspect.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Critiquer une technique, c'est vouloir revenir à la préhistoire.",
+      "vrai": false,
+      "explication": "On peut vouloir un autre usage ou des limites.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La forme d'un objet peut influencer notre conduite.",
+      "vrai": true,
+      "explication": "Une notification pousse à regarder l'écran.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "La technique peut donner les moyens d'être généreux.",
+      "vrai": true,
+      "explication": "Mais elle ne donne pas la volonté de l'être.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Jonas demande d'arrêter toute recherche.",
+      "vrai": false,
+      "explication": "Il demande d'évaluer les effets lointains.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Dire « tout dépend de l'usage » suffit à conclure.",
+      "vrai": false,
+      "explication": "Il faut dire qui décide de l'usage et selon quelles fins.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "La thèse de la neutralité et celle de Heidegger s'opposent.",
+      "vrai": true,
+      "explication": "Pour lui, la technique est déjà une manière de voir le monde.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une question sur l'IA peut mobiliser Marx.",
+      "vrai": true,
+      "explication": "Une tâche fragmentée et surveillée peut aliéner.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "L'éloge du travail chez Hegel justifie l'esclavage.",
+      "vrai": false,
+      "explication": "Il décrit une prise de conscience, non un modèle de société.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Une technique s'apprend et se transmet.",
+      "vrai": true,
+      "explication": "C'est ce qui permet de l'améliorer.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Un outil gratuit ne coûte rien à son utilisateur.",
+      "vrai": false,
+      "explication": "Il peut coûter du temps, de l'attention ou des données.",
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Quel héros grec vole le feu pour les hommes ?",
+      "accepte": [
+        "Prométhée",
+        "Promethee"
+      ],
+      "indice": "Son nom commence par P.",
+      "explication": "Le feu est le symbole de la technique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Complète : l'homme est « homo … » selon Bergson.",
+      "accepte": [
+        "faber",
+        "homo faber"
+      ],
+      "indice": "Celui qui fabrique.",
+      "explication": "L'homme est un fabricant d'outils.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel mot désigne, chez Marx, la perte de soi dans le travail ?",
+      "accepte": [
+        "aliénation",
+        "l'aliénation",
+        "alienation"
+      ],
+      "indice": "On devient étranger à soi.",
+      "explication": "L'ouvrier perd le produit et le sens.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Qui a écrit Frankenstein ?",
+      "accepte": [
+        "Shelley",
+        "Mary Shelley"
+      ],
+      "indice": "Son prénom est Mary.",
+      "explication": "Le roman paraît en 1818.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel philosophe parle de « fonds » (Bestand) ?",
+      "accepte": [
+        "Heidegger",
+        "Martin Heidegger"
+      ],
+      "indice": "Il est allemand, du XXᵉ siècle.",
+      "explication": "Le monde devient une réserve.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quel mot désigne l'union de la science et de la technique ?",
+      "accepte": [
+        "technoscience",
+        "la technoscience"
+      ],
+      "indice": "Colle les deux mots.",
+      "explication": "Théorie et application se nourrissent.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« Notre pouvoir dépasse notre prévoyance : il faut répondre de l'avenir. » Quel philosophe ce texte résume-t-il ?",
+      "accepte": [
+        "Jonas",
+        "Hans Jonas"
+      ],
+      "indice": "Principe responsabilité.",
+      "explication": "Il fonde une éthique du futur.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "« En façonnant la chose, il se découvre lui-même. » Quel philosophe ce texte résume-t-il ?",
+      "accepte": [
+        "Hegel"
+      ],
+      "indice": "Le maître et l'esclave.",
+      "explication": "Le travail forme la conscience.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quel philosophe veut une technique qui nous rende « comme maîtres et possesseurs de la nature » ?",
+      "accepte": [
+        "Descartes",
+        "René Descartes"
+      ],
+      "indice": "Discours de la méthode.",
+      "explication": "La technique doit libérer l'homme.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Comment nomme-t-on la thèse selon laquelle la technique est un simple moyen neutre ? (« thèse … »)",
+      "accepte": [
+        "instrumentale",
+        "thèse instrumentale",
+        "la thèse instrumentale"
+      ],
+      "indice": "Le mot vient d'« instrument ».",
+      "explication": "Heidegger et Jonas la contestent.",
+      "section": 5,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Technique, science ou art ?",
+      "consigne": "Classe chaque activité selon son but.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Technique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Science"
+        },
+        {
+          "id": "c3",
+          "libelle": "Art"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Composer une symphonie",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Comprendre la lumière",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Construire un pont",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Peindre un visage",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Réparer un moteur",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Outil ou machine ?",
+      "consigne": "Classe chaque objet.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Outil"
+        },
+        {
+          "id": "c2",
+          "libelle": "Machine"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Aiguille",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Métier à tisser automatique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Marteau",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Robot de soudure",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Tournevis",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque auteur son idée",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bergson"
+        },
+        {
+          "id": "c2",
+          "libelle": "Hegel"
+        },
+        {
+          "id": "c3",
+          "libelle": "Marx"
+        },
+        {
+          "id": "c4",
+          "libelle": "Heidegger"
+        },
+        {
+          "id": "c5",
+          "libelle": "Jonas"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Homo faber",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Répondre de l'avenir",
+          "categorie": "c5"
+        },
+        {
+          "id": "e3",
+          "texte": "Le monde devient un fonds",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Le travail industriel aliène",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "L'esclave se forme par le travail",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Libère ou asservit ?",
+      "consigne": "Classe chaque effet.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Libère"
+        },
+        {
+          "id": "c2",
+          "libelle": "Asservit"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Peur de manquer un message",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Surveillance constante",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Gestes imposés par la cadence",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Moins de portage de charges",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Soins plus efficaces",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Moyen ou fin ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Moyen"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fin"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Vivre en paix",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Un logiciel",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un marteau",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "L'argent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Être en bonne santé",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Quelle œuvre, quelle peur ?",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Créature incontrôlable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Bonheur fabriqué"
+        },
+        {
+          "id": "c3",
+          "libelle": "Machine et ville"
+        },
+        {
+          "id": "c4",
+          "libelle": "Machine presque humaine"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le Meilleur des mondes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Frankenstein",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Metropolis",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Blade Runner",
+          "categorie": "c4"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quel débat actuel ?",
+      "consigne": "Classe chaque question.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "IA"
+        },
+        {
+          "id": "c2",
+          "libelle": "Bioéthique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Écologie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Peut-on choisir les gènes d'un enfant ?",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Une machine peut-elle créer ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Qui répond d'une voiture autonome ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Faut-il limiter les avions ?",
+          "categorie": "c3"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Pour ou contre la neutralité ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pour la neutralité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une application est réglée pour retenir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le même couteau coupe le pain ou blesse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "C'est l'utilisateur qui choisit",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Une arme est conçue pour tuer",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Travail qui forme ou qui aliène ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Forme"
+        },
+        {
+          "id": "c2",
+          "libelle": "Aliène"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Apprendre un métier et voir son ouvrage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Répéter un geste sans en connaître le but",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Résoudre soi-même une difficulté",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Être remplaçable à chaque minute",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Construire trois parties",
+      "consigne": "Sujet : « Le progrès technique rend-il l'homme meilleur ? » Place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Il améliore la vie"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Il ne rend pas moral"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Dépassement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une conscience éthique doit fixer les fins",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Rousseau doute du lien",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La médecine fait reculer la douleur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La barbarie a utilisé la science",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Le savoir se diffuse",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Choix humain ou fatalité ?",
+      "consigne": "Classe chaque phrase sur la technique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Choix humain"
+        },
+        {
+          "id": "c2",
+          "libelle": "Déterminisme technique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« On n'y peut rien, c'est le progrès »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« La machine avance toute seule »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Nous avons voté l'interdiction »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« L'entreprise a réglé l'algorithme ainsi »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c12",
+      "titre": "Le smartphone : deux visages",
+      "consigne": "Classe chaque effet.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Libération"
+        },
+        {
+          "id": "c2",
+          "libelle": "Servitude"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Apprendre une langue",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Joindre un proche éloigné",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Céder ses données sans le savoir",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Vérifier ses messages la nuit",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le GPS de Paul",
+      "contexte": "Paul suit son GPS depuis cinq ans. Le jour où il tombe en panne, il ne sait plus rentrer chez lui.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qu'a apporté le GPS ?",
+          "choix": [
+            "Une croyance",
+            "Une œuvre d'art",
+            "Une aide pour se déplacer"
+          ],
+          "bonne": 2,
+          "explication": "Il facilite l'orientation.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Qu'a perdu Paul ?",
+          "choix": [
+            "Sa voiture",
+            "Une capacité",
+            "Son travail"
+          ],
+          "bonne": 1,
+          "explication": "Il ne s'oriente plus seul.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle leçon en tirer ?",
+          "choix": [
+            "Il faut interdire les cartes",
+            "Un moyen peut devenir une dépendance",
+            "Le GPS est mauvais en soi"
+          ],
+          "bonne": 1,
+          "explication": "Rester maître de ses moyens.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le potager",
+      "contexte": "Aya a créé un potager. « Avant, je ne savais rien faire. Maintenant, je regarde mes tomates et je suis fière. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel auteur éclaire cette fierté ?",
+          "choix": [
+            "Galilée",
+            "Hegel",
+            "Heidegger"
+          ],
+          "bonne": 1,
+          "explication": "Elle se reconnaît dans son œuvre.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Qu'a transformé Aya ?",
+          "choix": [
+            "La terre et elle-même",
+            "Seulement la terre",
+            "Rien"
+          ],
+          "bonne": 0,
+          "explication": "Le travail forme celui qui agit.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Est-elle aliénée ?",
+          "choix": [
+            "Oui, car elle travaille",
+            "Non, elle voit le sens de son travail",
+            "Oui, car elle est fatiguée"
+          ],
+          "bonne": 1,
+          "explication": "Elle maîtrise le produit et le but.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La caisse automatique",
+      "contexte": "Un magasin installe huit caisses automatiques. Une caissière surveille désormais les huit machines.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "La caisse est-elle outil ou machine ?",
+          "choix": [
+            "Outil",
+            "Machine",
+            "Œuvre"
+          ],
+          "bonne": 1,
+          "explication": "Elle remplace le geste.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel nouveau rôle a la caissière ?",
+          "choix": [
+            "Surveillante",
+            "Cliente",
+            "Artiste"
+          ],
+          "bonne": 0,
+          "explication": "Elle contrôle au lieu d'agir.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle question philosophique poser ?",
+          "choix": [
+            "La caisse est-elle belle ?",
+            "Le magasin a-t-il la foi ?",
+            "Son travail a-t-il gagné ou perdu du sens ?"
+          ],
+          "bonne": 2,
+          "explication": "On interroge l'aliénation.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "La voiture autonome",
+      "contexte": "Une voiture sans conducteur blesse un piéton. Le constructeur accuse le passager ; le passager accuse le logiciel.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel problème apparaît ?",
+          "choix": [
+            "La lenteur du progrès",
+            "La dilution de la responsabilité",
+            "La beauté de la voiture"
+          ],
+          "bonne": 1,
+          "explication": "Chacun renvoie la faute.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Le logiciel peut-il être « coupable » ?",
+          "choix": [
+            "Oui, s'il est récent",
+            "Difficilement : il n'a ni intention ni conscience",
+            "Oui, comme un homme"
+          ],
+          "bonne": 1,
+          "explication": "La faute morale suppose un sujet.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Que demanderait Jonas ?",
+          "choix": [
+            "D'attendre les accidents",
+            "D'interdire toute voiture",
+            "De prévoir les effets avant la mise en service"
+          ],
+          "bonne": 2,
+          "explication": "La responsabilité porte sur l'avenir.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La vallée et le barrage",
+      "contexte": "Un ingénieur : « Ce fleuve vaut 300 mégawatts. » Une habitante : « Ce fleuve, c'est mon enfance. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel regard décrit Heidegger ?",
+          "choix": [
+            "Celui de l'ingénieur",
+            "Aucun des deux",
+            "Celui de l'habitante"
+          ],
+          "bonne": 0,
+          "explication": "Le fleuve est un fonds.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Que perd-on dans ce regard ?",
+          "choix": [
+            "La mesure",
+            "Le sens du lieu",
+            "L'énergie"
+          ],
+          "bonne": 1,
+          "explication": "Tout devient quantité.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Faut-il renoncer au barrage ?",
+          "choix": [
+            "Oui, toujours",
+            "Non, l'enfance ne compte pas",
+            "Pas forcément : il faut délibérer sans réduire le fleuve à un chiffre"
+          ],
+          "bonne": 2,
+          "explication": "La réflexion élargit les critères du choix.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « Les machines nous rendent-elles libres ? »",
+      "contexte": "Au brouillon : lave-linge, chaîne d'usine, temps libre, Marx, écrans, « maître ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle réponse spontanée examiner ?",
+          "choix": [
+            "Oui, elles pensent pour nous",
+            "Non, elles n'existent pas",
+            "Oui, elles épargnent des efforts"
+          ],
+          "bonne": 2,
+          "explication": "C'est l'opinion courante.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel exemple soutient l'objection ?",
+          "choix": [
+            "La cadence de la chaîne d'usine",
+            "Le lave-linge",
+            "Le moulin à café"
+          ],
+          "bonne": 0,
+          "explication": "L'homme suit la machine.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel problème ces deux exemples font-ils naître ?",
+          "choix": [
+            "Qui a inventé la lessive ?",
+            "Libérés d'un effort, ne dépendons-nous pas d'un nouveau maître ?",
+            "Le prix des machines est-il juste ?"
+          ],
+          "bonne": 1,
+          "explication": "La tension est entre libération et servitude.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle troisième partie est la plus solide ?",
+          "choix": [
+            "Il faut tout débrancher",
+            "Les machines sont bonnes et mauvaises",
+            "Être libre, c'est décider des fins et des règles d'usage"
+          ],
+          "bonne": 2,
+          "explication": "On dépasse la liste des avantages.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Marx",
+      "contexte": "« L'ouvrier met sa vie dans l'objet, et voilà qu'elle ne lui appartient plus, elle est à l'objet. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "Le travail peut déposséder l'ouvrier de lui-même",
+            "L'objet est mal fait",
+            "L'ouvrier aime son objet"
+          ],
+          "bonne": 0,
+          "explication": "Sa vie ne lui appartient plus.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Comment s'appelle ce phénomène ?",
+          "choix": [
+            "L'aliénation",
+            "La catharsis",
+            "L'autonomie"
+          ],
+          "bonne": 0,
+          "explication": "Devenir étranger à soi.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel contraste structure la phrase ?",
+          "choix": [
+            "Donner sa vie, puis la perdre",
+            "Acheter, puis vendre",
+            "Dormir, puis agir"
+          ],
+          "bonne": 0,
+          "explication": "« Et voilà que » marque le renversement.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quel auteur permet de discuter ?",
+          "choix": [
+            "Hegel, pour qui le travail forme l'homme",
+            "Pascal, sur la foi",
+            "Kant, sur le beau"
+          ],
+          "bonne": 0,
+          "explication": "Le travail a deux visages.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : un comité d'éthique",
+      "contexte": "Document : une technique permettrait de choisir la taille et la mémoire d'un futur enfant. A : « Progrès ! » B : « L'enfant deviendrait un produit. » C : « Qui fixera la norme ? »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle notion inspire B ?",
+          "choix": [
+            "Traiter l'homme comme un objet fabriqué",
+            "Le plaisir désintéressé",
+            "La foi"
+          ],
+          "bonne": 0,
+          "explication": "On le réduit à un résultat voulu.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel auteur aide à penser l'effet sur l'avenir ?",
+          "choix": [
+            "Jonas",
+            "Gautier",
+            "Thrasymaque"
+          ],
+          "bonne": 0,
+          "explication": "Les générations futures sont engagées.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Que révèle la question de C ?",
+          "choix": [
+            "La technique est fausse",
+            "La taille est innée",
+            "La technique ne dit pas quelles fins choisir"
+          ],
+          "bonne": 2,
+          "explication": "Le choix de la norme est moral et politique.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la mieux argumentée ?",
+          "choix": [
+            "Rien de nouveau n'est permis",
+            "Pouvoir le faire n'oblige pas à le faire",
+            "Tout ce qui est possible est permis"
+          ],
+          "bonne": 1,
+          "explication": "On distingue le possible et le légitime.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    }
+  ]
+}

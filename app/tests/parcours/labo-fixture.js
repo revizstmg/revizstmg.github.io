@@ -8,6 +8,8 @@ export async function installerLaboTest(page) {
     window.__GENERATEURS_TEST__ = { fixtureTva: { generer: new Function(`return ${generateur}`)() } }
   }, { entree: ENTREE_TEST, donnees: DONNEES_TEST, generateur: genererTva.toString() })
 }
+// Tous les chapitres finissent par avoir un Labo complet : les tests du Labo automatique cachent ceux d'un thème.
+export const sansLaboComplet = (page, theme = 'philo-art') => page.addInitScript((t) => { window.__LABO_AUTO_TEST__ = t }, theme)
 export const LABO_TEST = `./#/labo/${ENTREE_TEST.id}`
 export { ENTREE_TEST, DONNEES_TEST }
 
