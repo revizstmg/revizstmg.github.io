@@ -4756,5 +4756,7 @@
   "Touche deux fois une carte pour l’aimer. Scroll te montrera un peu plus souvent les matières que tu aimes.": "Double-tap a card to like it. Scroll will show you the subjects you like a little more often.",
   "Touche le marque-page d’une carte pour la retrouver ici.": "Tap the bookmark on a card to find it here.",
   "Touche la bulle d’une carte pour y écrire une note.": "Tap the bubble on a card to write a note.",
-  "nouvelle carte": "new card"
+  "nouvelle carte": "new card",
+  "Cette carte a changé : voici son chapitre.": "This card has changed: here is its chapter.",
+  "Impossible de charger tes cartes. Vérifie ta connexion, puis rouvre Scroll.": "Your cards could not be loaded. Check your connection, then reopen Scroll."
 }

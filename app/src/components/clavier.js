@@ -80,7 +80,13 @@ export function useFenetreClavier(ref, onClose, actif = true, { focusSurRacine =
       else if (e.shiftKey && document.activeElement === premier) { e.preventDefault(); dernier.focus() }
       else if (!e.shiftKey && document.activeElement === dernier) { e.preventDefault(); premier.focus() }
     }
-    const surRetour = () => { if (!window.history.state?.fenetre) { rendu = true; fermer.current?.() } }
+    const surRetour = () => {
+      if (window.history.state?.fenetre) return
+      rendu = true
+      fermer.current?.()
+      // Retour a seulement fermé ce qui était au-dessus : la fenêtre, toujours ouverte, reprend une étape.
+      setTimeout(() => { if (pile.includes(entree) && !window.history.state?.fenetre) { rendu = false; window.history.pushState({ ...window.history.state, fenetre: true }, '') } }, 60)
+    }
     let rendu = !retour
     if (retour) {
       if (!window.history.state?.fenetre) window.history.pushState({ ...window.history.state, fenetre: true }, '')

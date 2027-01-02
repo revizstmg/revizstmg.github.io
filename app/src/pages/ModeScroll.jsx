@@ -1,6 +1,6 @@
 import './ModeScroll.css'
 import { todayKey } from '../data/srs.js'
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useStore } from '../store.jsx'
@@ -80,6 +80,7 @@ const matiereDe = (track, sid) => (track ? subjectsForTrack(track) : []).find((s
 // Cartes envoyées par des amis, avec leur prénom. Sans compte ou sans réseau, il n'y en a simplement pas.
 function useRecues(compte, bloques) {
   const [liste, setListe] = useState([])
+  const [panne, setPanne] = useState(false)
   useEffect(() => {
     if (!compte || !isSignedIn()) return undefined
     let vivant = true
@@ -89,17 +90,19 @@ function useRecues(compte, bloques) {
         if (!cartes.length) return
         const noms = new Map((await fetchFriends()).map((a) => [a.device_id, a.name]))
         if (vivant) setListe(cartes.map((c) => ({ ...c, nom: noms.get(c.de) || T('Un ami') })))
-      } catch { /* hors ligne */ }
+      } catch { if (vivant) setPanne(true) }
     })()
     return () => { vivant = false }
   }, [compte])
   const lue = (r) => { setListe((l) => l.map((x) => (x.id === r.id ? { ...x, lu: true } : x))); if (!r.lu) marquerLue(r.id).catch(() => {}) }
   const retirer = (r) => { setListe((l) => l.filter((x) => x.id !== r.id)); retirerRecue(r.id).catch(() => setListe((l) => [r, ...l])) }
-  return { recues: liste.filter((x) => !bloques.includes(x.de)), lue, retirer }
+  return { panne, recues: liste.filter((x) => !bloques.includes(x.de)), lue, retirer }
 }
 
 // Le fil : on ouvre, ça défile. Des points de cours et des exercices au hasard, toutes matières mélangées.
 // Une matière suffit pour commencer ; les autres se chargent pendant la lecture des premières cartes.
+// On lit un cours ou une offre, puis Retour : le fil reprend à la même carte. La croix, elle, termine la lecture.
+let REPRISE = null
 const AVANCE = 6 // cartes prêtes sous celle qu'on lit
 export default function ModeScroll() {
   usePhrases()
@@ -127,7 +130,7 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
   }, [reference])
   const cartes = cours?.cartes || []
   const lue = cartes[Math.min(index, cartes.length - 1)]
-  const carte = cours && lue ? aGarder(lue, cours) : null
+  const carte = cours && lue && index < cartes.length ? aGarder(lue, cours) : null
   const double = useDoubleToucher(carte)
   const matiere = matiereDe(state.track, cours?.sid)
   const verdict = (i, c) => (ok) => {
@@ -135,7 +138,7 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
     faits.current.add(c.cle)
     vibrer(ok)
     if (ok && premiereFois(state.account?.id || 'essai', c.id)) addXp(XP_PAR_TYPE[c.type] || XP_BONNE_REPONSE)
-    if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
+    if (ok) setTimeout(() => passerApres(liste.current, i), pause(c))
   }
   return (
     <div ref={fenetre} className="scroll-flux scroll-dessus" role="dialog" aria-modal="true" aria-label={T('Mini-cours')} data-mini-cours={reference}>
@@ -145,6 +148,7 @@ function MiniCours({ reference, de, onFermer, onChercher, onOuvrir }) {
         <button type="button" className="scroll-champ" aria-label={T('Chercher un sujet')} onClick={onChercher}><Loupe /><span className="truncate">{cours?.titre || '…'}</span></button>
       </div>
       {de && <p className="scroll-ligne-haut pb-1 text-sm font-semibold">📬 {T('{v0} t’a envoyé cette carte', de)}</p>}
+      {cours?.change && <p className="scroll-ligne-haut pb-1 text-sm font-semibold">{T('Cette carte a changé : voici son chapitre.')}</p>}
       {cartes.length > 1 && <div className="scroll-points" aria-hidden>{cartes.map((c, i) => <span key={c.cle} data-ici={i === index ? '1' : undefined} />)}</div>}
       <div className="scroll-liste" ref={liste} tabIndex={0} onClick={double.onClick} onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollTop / (e.currentTarget.clientHeight || 1)))}>
         {cours === undefined && <Chargement />}
@@ -177,7 +181,8 @@ function FilAuHasard({ matieres }) {
   const { state, addXp } = useStore()
   const navigate = useNavigate()
   const gratuit = useNiveauAcces() === 'gratuit'
-  const [tirer] = useState(creerTirage)
+  const [reprise] = useState(() => (REPRISE?.compte === state.account?.id && REPRISE.filiere === state.track && REPRISE.gratuit === gratuit ? REPRISE : null))
+  const [tirer] = useState(() => reprise?.tirer || creerTirage())
   const [adresse, setAdresse] = useSearchParams()
   const voir = adresse.get('voir')
   // Une seule fenêtre à la fois : { type: 'recherche', q } | { type: 'mini', ref, de, q }
@@ -185,14 +190,14 @@ function FilAuHasard({ matieres }) {
   useEffect(() => { if (voir) { setVue({ type: 'mini', ref: voir }); setAdresse({}, { replace: true }) } }, [voir, setAdresse])
   const feuille = useFeuille(!vue)
   const [onglet, setOnglet] = useState('toi')
-  const { recues, lue, retirer } = useRecues(state.account?.id, (state.amisBloques || []).map((x) => x.id))
+  const { recues, panne, lue, retirer } = useRecues(state.account?.id, (state.amisBloques || []).map((x) => x.id))
   const nouvelles = recues.filter((r) => !r.lu)
   const [pretes, setPretes] = useState(() => matieres.filter((s) => matiereChargee(s.id)))
   const [complet, setComplet] = useState(false)
   const aimees = {}
   for (const x of state.likes || []) aimees[x.sid] = (aimees[x.sid] || 0) + 1
   const ouvrir = (r) => { if (r.id) lue(r); setVue({ type: 'mini', ref: r.carte, de: r.id ? r.nom : null }) }
-  const exercices = useRef(0) // exercices déjà servis (offre gratuite : quelques-uns par visite, puis les cours seuls)
+  const exercices = useRef(reprise?.exercices || 0) // exercices déjà servis (offre gratuite : quelques-uns par visite, puis les cours seuls)
   const suite = (n) => {
     const chargees = matieres.filter((s) => matiereChargee(s.id))
     const ajout = []
@@ -206,11 +211,13 @@ function FilAuHasard({ matieres }) {
     }
     return ajout
   }
-  const [cartes, setCartes] = useState([])
-  const [index, setIndex] = useState(0)
-  const [serie, setSerie] = useState(0)
+  const [cartes, setCartes] = useState(reprise?.cartes || [])
+  const [index, setIndex] = useState(reprise?.index || 0)
+  const [serie, setSerie] = useState(reprise?.serie || 0)
   const liste = useRef(null)
-  const faits = useRef(new Set())
+  const faits = useRef(reprise?.faits || new Set())
+  useEffect(() => { if (cartes.length) REPRISE = { compte: state.account?.id, filiere: state.track, gratuit, tirer, cartes, index, serie, faits: faits.current, exercices: exercices.current } }, [cartes, index, serie, gratuit, tirer, state.account?.id, state.track])
+  useLayoutEffect(() => { if (reprise) liste.current.scrollTop = reprise.index * liste.current.clientHeight }, [reprise])
   // La première paire s'affiche tout de suite, les suivantes se préparent pendant la lecture.
   const manque = cartes.length - index <= AVANCE
   useEffect(() => {
@@ -235,9 +242,9 @@ function FilAuHasard({ matieres }) {
     vibrer(ok)
     if (ok && premiereFois(state.account?.id || 'essai', c.id)) addXp(XP_PAR_TYPE[c.type] || XP_BONNE_REPONSE)
     setSerie((s) => (ok ? s + 1 : 0))
-    if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
+    if (ok) setTimeout(() => passerApres(liste.current, i), pause(c))
   }
-  const fermer = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/accueil'))
+  const fermer = () => { REPRISE = null; return window.history.state?.idx > 0 ? navigate(-1) : navigate('/accueil') }
   const enLecture = cartes[index]
   const matiere = matieres.find((s) => s.id === enLecture?.sid)
   const carte = enLecture?.ref ? { ref: enLecture.ref, sid: enLecture.sid, titre: titreDeCarte(enLecture) } : null
@@ -261,7 +268,7 @@ function FilAuHasard({ matieres }) {
       <h1 className="sr-only">Mode Scroll</h1>
       <ScrollDecor sid={onglet === 'toi' ? enLecture?.sid : ''} />
       <OngletsScroll onglet={onglet} nouvelles={nouvelles.length} onOnglet={setOnglet} onFermer={fermer} onChercher={recherche} />
-      {onglet === 'amis' && <CartesAmis recues={recues} onOuvrir={ouvrir} onRetirer={retirer} />}
+      {onglet === 'amis' && <CartesAmis recues={recues} panne={panne} onOuvrir={ouvrir} onRetirer={retirer} />}
       {onglet === 'garde' && <CartesGardees onOuvrir={ouvrir} />}
       {/* Le fil reste en place sous les autres onglets : on le retrouve à la même carte. */}
       <div className="scroll-fil" data-cache={onglet === 'toi' ? undefined : '1'}>
@@ -291,13 +298,22 @@ function FilAuHasard({ matieres }) {
 }
 
 // Passage automatique à la carte suivante, sauf si l'élève a déjà fait défiler lui-même entre-temps.
+// Plus l'explication est longue, plus on laisse le temps de la lire.
+const pause = (c) => Math.min(9000, 1300 + String(c.explication || '').length * 45)
 function passerApres(l, i) {
   if (l && Math.round(l.scrollTop / (l.clientHeight || 1)) === i) l.scrollBy({ top: l.clientHeight, behavior: 'smooth' })
 }
 
 // Les jeux rendent leur verdict par `fini(ok)` : une seule fois par carte.
 function Feedback({ ok, children }) {
-  return <p role="status" className="text-sm"><strong>{ok ? 'Bien joué ! ' : 'Pas tout à fait. '}</strong>{children}</p>
+  const ici = useRef(null)
+  // Sur un petit écran, la correction arrive sous le bord : on y descend.
+  useEffect(() => {
+    const carte = ici.current?.closest('.scroll-carte')
+    const manque = carte ? ici.current.getBoundingClientRect().bottom + 16 - carte.getBoundingClientRect().bottom : 0
+    if (manque > 0) carte.scrollBy({ top: manque, behavior: 'smooth' })
+  }, [])
+  return <p ref={ici} role="status" className="text-sm"><strong>{ok ? 'Bien joué ! ' : 'Pas tout à fait. '}</strong>{children}</p>
 }
 
 function Trou({ c, fini }) {
@@ -465,11 +481,30 @@ function Mot({ c, fini }) {
   )
 }
 
+// Une carte plus haute que l'écran le montre : le bas du texte s'efface, tant qu'on n'est pas à la fin.
+function useSuite() {
+  const ref = useRef(null)
+  const [suite, setSuite] = useState(false)
+  useEffect(() => {
+    const e = ref.current
+    if (!e) return undefined
+    const mesurer = () => setSuite(e.scrollHeight - e.clientHeight - e.scrollTop > 24)
+    mesurer()
+    e.addEventListener('scroll', mesurer, { passive: true })
+    const o = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(mesurer)
+    o?.observe(e)
+    for (const x of e.children) o?.observe(x)
+    return () => { e.removeEventListener('scroll', mesurer); o?.disconnect() }
+  }, [])
+  return [ref, suite]
+}
+
 function Carte({ c, fini, premiere }) {
+  const [boite, suite] = useSuite()
   const [retournee, setRetournee] = useState(false)
   const [choisi, setChoisi] = useState(null)
   return (
-    <article className="scroll-carte" data-genre={c.type} aria-label={T(c.puce || PUCES[c.type])}>
+    <article ref={boite} data-suite={suite ? '1' : undefined} className="scroll-carte" data-genre={c.type} aria-label={T(c.puce || PUCES[c.type])}>
       <span className="scroll-puce">{T(c.puce || PUCES[c.type])}</span>
       {c.type === 'flash' && (
         <>
@@ -556,13 +591,13 @@ export function FluxScroll() {
     setIndex(Math.min(total - 1, Math.round(e.currentTarget.scrollTop / h)))
   }
   // Verdict d'un jeu : XP et série une seule fois par carte ; une bonne réponse fait passer à la carte suivante.
-  const verdict = (i, type) => (ok) => {
+  const verdict = (i, c) => (ok) => {
     if (faits.current.has(i)) return
     faits.current.add(i)
     vibrer(ok)
-    if (ok && premiereFois(state.account?.id || 'essai', `${tid}/${cidx}/${i}`)) addXp(XP_PAR_TYPE[type] || XP_BONNE_REPONSE)
+    if (ok && premiereFois(state.account?.id || 'essai', `${tid}/${cidx}/${i}`)) addXp(XP_PAR_TYPE[c.type] || XP_BONNE_REPONSE)
     setJeu((j) => { const serie = ok ? j.serie + 1 : 0; return { bonnes: j.bonnes + (ok ? 1 : 0), essais: j.essais + 1, serie, meilleure: Math.max(j.meilleure, serie) } })
-    if (ok) setTimeout(() => passerApres(liste.current, i), 1300)
+    if (ok) setTimeout(() => passerApres(liste.current, i), pause(c))
   }
   const suivant = chapitres.find((c) => c.idx === chapitre.idx + 1)
   const fermer = () => navigate(`/subject/${sid}/theme/${tid}/chapter/${chapitre.idx}`)
@@ -577,7 +612,7 @@ export function FluxScroll() {
         <span className="text-xs tabular-nums">{Math.min(index + 1, cartes.length)} / {cartes.length}</span>
       </div>
       <div className="scroll-liste" ref={liste} onClick={double.onClick} onScroll={onScroll} tabIndex={0}>
-        {cartes.map((c, i) => <Carte key={`${tour}-${i}`} c={c} premiere={i === 0} fini={verdict(i, c.type)} />)}
+        {cartes.map((c, i) => <Carte key={`${tour}-${i}`} c={c} premiere={i === 0} fini={verdict(i, c)} />)}
         <section className="scroll-carte items-center text-center" aria-label={T('Fin')}>
           <p className="text-5xl" aria-hidden>{jeu.essais >= jouables * 0.6 && jeu.bonnes / Math.max(1, jeu.essais) >= 0.7 ? '🏆' : '🎉'}</p>
           <h2 className="font-display text-2xl font-semibold">Chapitre terminé</h2>

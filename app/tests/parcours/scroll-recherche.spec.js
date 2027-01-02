@@ -227,3 +227,63 @@ test('tout est aligné : une marge à gauche, une colonne à droite, et rien sou
   await expect.poll(() => page.locator('.scroll-liste').evaluate((l) => Math.round(l.scrollTop / l.clientHeight))).toBe(1)
   if (process.env.OUT) await page.screenshot({ path: `${process.env.OUT}/aligne.png` })
 })
+
+test('site en clair : les mots en gras restent blancs sur le fond sombre', async ({ page }) => {
+  await preparer(page, etatEleve({ theme: 'light' }))
+  await page.goto('./#/scroll')
+  await expect.poll(() => page.locator('.scroll-carte strong').count(), { timeout: 20000 }).toBeGreaterThan(0)
+  expect(await page.locator('.scroll-carte strong').evaluateAll((l) => [...new Set(l.map((e) => getComputedStyle(e).color))])).toEqual(['rgb(255, 255, 255)'])
+})
+
+test('Retour ferme une seule chose à la fois, et garde la note commencée', async ({ page }) => {
+  const erreurs = await preparer(page, etatEleve())
+  const flux = await ouvrir(page)
+  await flux.locator('.scroll-lie:not([disabled])').click()
+  const mini = page.getByRole('dialog', { name: 'Mini-cours' })
+  await mini.getByRole('button', { name: 'Ma note' }).click()
+  await page.getByRole('dialog', { name: 'Ma note' }).getByRole('textbox').fill('brouillon')
+  await page.goBack()
+  await expect(page.getByRole('dialog', { name: 'Ma note' })).toHaveCount(0)
+  await expect(mini).toBeVisible()
+  await expect.poll(async () => (await etat(page)).notesCartes?.[0]?.texte).toBe('brouillon')
+  await expect.poll(() => page.evaluate(() => !!history.state?.fenetre)).toBe(true)
+  await page.goBack()
+  await expect(mini).toHaveCount(0)
+  await expect(flux).toBeVisible()
+  expect(erreurs).toEqual([])
+})
+
+test('après « Voir le cours », Retour ramène à la même carte', async ({ page }) => {
+  await preparer(page, etatEleve())
+  const flux = await ouvrir(page)
+  const liste = flux.locator('.scroll-liste')
+  await expect.poll(() => flux.locator('.scroll-carte').count()).toBeGreaterThan(3)
+  await liste.evaluate((l) => l.scrollTo({ top: 2 * l.clientHeight }))
+  const troisieme = flux.locator('.scroll-carte').nth(2)
+  const texte = await troisieme.innerText()
+  await page.waitForTimeout(400)
+  await troisieme.getByRole('link', { name: 'Voir le cours' }).click()
+  await expect(flux).toHaveCount(0)
+  await page.goBack()
+  await expect(flux.locator('.scroll-carte').nth(2)).toBeVisible()
+  await expect.poll(() => liste.evaluate((l) => Math.round(l.scrollTop / l.clientHeight))).toBe(2)
+  expect((await troisieme.innerText()).slice(0, 60)).toBe(texte.slice(0, 60))
+})
+
+test('petit écran : la correction est visible, et une carte trop longue s’efface en bas', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await preparer(page, etatEleve())
+  await page.goto('./#/scroll/gestion-finance/gf-t1/2')
+  const cartes = page.locator('.scroll-carte[data-genre="qcm"]')
+  await expect(cartes.first()).toBeAttached()
+  let suites = 0
+  for (let i = 0; i < Math.min(5, await cartes.count()); i++) {
+    const c = cartes.nth(i)
+    await c.evaluate((e) => e.parentElement.scrollTo({ top: e.offsetTop, behavior: 'instant' }))
+    suites += await c.evaluate((e) => new Promise((f) => setTimeout(() => f(e.dataset.suite && getComputedStyle(e).maskImage.includes('gradient') ? 1 : 0), 150)))
+    await c.locator('.scroll-choix button').first().evaluate((b) => b.click())
+    await expect.poll(() => c.evaluate((e) => { const f = e.querySelector('[role=status]').getBoundingClientRect(), b = e.getBoundingClientRect(); return f.height > b.height || f.bottom <= b.bottom + 1 })).toBe(true)
+  }
+  expect(suites).toBeGreaterThan(0)
+  if (process.env.OUT) await page.screenshot({ path: `${process.env.OUT}/petit.png` })
+})

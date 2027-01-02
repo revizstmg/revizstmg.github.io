@@ -93,7 +93,7 @@
 @keyframes scroll-fondu { from { opacity: 0; } }
 @keyframes scroll-derive { from { transform: scale(1.12) translateY(3%); } }
 .scroll-haut { gap: .25rem; padding-inline: calc(var(--bord) - .75rem); }
-.scroll-haut > .scroll-champ:last-child { margin-inline-end: .75rem; }
+.scroll-haut > .scroll-champ:last-child, .scroll-haut > .tabular-nums:last-child { margin-inline-end: .75rem; }
 .scroll-rond { text-shadow: 0 1px 4px rgb(0 0 0 / .45); }
 .scroll-rond.rtl\:-scale-x-100 { font-size: 2.2rem; line-height: 1; }
 .scroll-loupe { width: 1.6rem; height: 1.6rem; flex: none; }
@@ -136,3 +136,8 @@ html.a11y-contrast .scroll-decor { display: none; }
 .scroll-flux [data-etat="bon"]:not(.scroll-saisie) { background-color: rgb(22 163 74 / .38); border-color: #4ade80; }
 .scroll-flux [data-etat="faux"]:not(.scroll-saisie) { background-color: rgb(220 38 38 / .38); border-color: #fca5a5; }
 .scroll-lettres[data-etat] { background: none !important; }
+.scroll-flux strong, .scroll-flux .terme-clic { color: #fff; } /* le fond est sombre même quand le site est en clair */
+.scroll-lie:disabled { visibility: hidden; }
+.scroll-carte[data-suite] { -webkit-mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); }
+@media (max-height: 620px) { .scroll-legende { height: 2.6rem; } .scroll-legende p + p { display: none; } .scroll-carte { padding-block: .6rem; gap: .7rem; } }
+@media (max-height: 480px) { .scroll-legende { display: none; } .scroll-haut { padding-top: max(.25rem, env(safe-area-inset-top)); } .scroll-flux .scroll-actions { bottom: 3.2rem; gap: .2rem !important; } .scroll-actions button span, .scroll-actions .scroll-avatar { display: none; } }

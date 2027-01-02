@@ -5621,5 +5621,7 @@
   "Touche deux fois une carte pour l’aimer. Scroll te montrera un peu plus souvent les matières que tu aimes.": "Tippe zweimal auf eine Karte, um sie zu liken. Scroll zeigt dir die Fächer, die du magst, etwas öfter.",
   "Touche le marque-page d’une carte pour la retrouver ici.": "Tippe auf das Lesezeichen einer Karte, um sie hier wiederzufinden.",
   "Touche la bulle d’une carte pour y écrire une note.": "Tippe auf die Sprechblase einer Karte, um eine Notiz zu schreiben.",
-  "nouvelle carte": "neue Karte"
+  "nouvelle carte": "neue Karte",
+  "Cette carte a changé : voici son chapitre.": "Diese Karte hat sich geändert: Hier ist ihr Kapitel.",
+  "Impossible de charger tes cartes. Vérifie ta connexion, puis rouvre Scroll.": "Deine Karten konnten nicht geladen werden. Prüfe deine Verbindung und öffne Scroll erneut."
 }

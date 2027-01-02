@@ -4756,5 +4756,7 @@
   "Touche deux fois une carte pour l’aimer. Scroll te montrera un peu plus souvent les matières que tu aimes.": "المس البطاقة مرتين للإعجاب بها. سيعرض Scroll المواد التي تحبها أكثر قليلًا.",
   "Touche le marque-page d’une carte pour la retrouver ici.": "المس الإشارة المرجعية على البطاقة لتجدها هنا.",
   "Touche la bulle d’une carte pour y écrire une note.": "المس الفقاعة على البطاقة لكتابة ملاحظة.",
-  "nouvelle carte": "بطاقة جديدة"
+  "nouvelle carte": "بطاقة جديدة",
+  "Cette carte a changé : voici son chapitre.": "تغيّرت هذه البطاقة: إليك فصلها.",
+  "Impossible de charger tes cartes. Vérifie ta connexion, puis rouvre Scroll.": "تعذّر تحميل بطاقاتك. تحقق من اتصالك ثم أعد فتح Scroll."
 }

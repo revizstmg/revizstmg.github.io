@@ -4756,5 +4756,7 @@
   "Touche deux fois une carte pour l’aimer. Scroll te montrera un peu plus souvent les matières que tu aimes.": "Toca dos veces una tarjeta para darle me gusta. Scroll te mostrará un poco más las asignaturas que te gustan.",
   "Touche le marque-page d’une carte pour la retrouver ici.": "Toca el marcador de una tarjeta para encontrarla aquí.",
   "Touche la bulle d’une carte pour y écrire une note.": "Toca el globo de una tarjeta para escribir una nota.",
-  "nouvelle carte": "tarjeta nueva"
+  "nouvelle carte": "tarjeta nueva",
+  "Cette carte a changé : voici son chapitre.": "Esta tarjeta ha cambiado: aquí está su capítulo.",
+  "Impossible de charger tes cartes. Vérifie ta connexion, puis rouvre Scroll.": "No se pueden cargar tus tarjetas. Comprueba tu conexión y vuelve a abrir Scroll."
 }

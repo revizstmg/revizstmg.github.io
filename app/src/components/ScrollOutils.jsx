@@ -4,7 +4,7 @@ import { useStore } from '../store.jsx'
 import { langueCourante, T, usePhrases } from '../localisation/phrase.js'
 import { CourseText } from './Course.jsx'
 import { useFenetreClavier } from './clavier.js'
-import { chercherSujets, ideesDeSujets } from '../data/encyclopedie.js'
+import { nomDeReference, chercherSujets, ideesDeSujets } from '../data/encyclopedie.js'
 import { fetchFriends, FRIENDS_READY } from '../friends.js'
 import { envoyerCarte, lienDeCarte } from '../partages.js'
 import { reagir, useCompteurs } from '../reactions.js'
@@ -75,15 +75,19 @@ export function NoteScroll({ carte, retour, onFermer }) {
   const fenetre = useRef(null)
   const deja = (state.notesCartes || []).find((x) => x.ref === carte.ref)?.texte || ''
   const [texte, setTexte] = useState(deja)
+  // Retour, la croix ou un appui à côté gardent ce qui est écrit : une note ne se perd pas.
+  const aGarder = useRef(null)
+  aGarder.current = texte.trim() !== deja ? () => noterCarte(carte, texte) : null
+  useEffect(() => () => aGarder.current?.(), [])
   useFenetreClavier(fenetre, onFermer, true, { retour })
   return (
     <div className="scroll-voile" onClick={(e) => { if (e.target === e.currentTarget) onFermer() }}>
-      <div ref={fenetre} className="scroll-feuille" role="dialog" aria-modal="true" aria-label={T('Ma note')}><form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); noterCarte(carte, texte); onFermer() }}>
+      <div ref={fenetre} className="scroll-feuille" role="dialog" aria-modal="true" aria-label={T('Ma note')}><form className="grid gap-3" onSubmit={(e) => { e.preventDefault(); onFermer() }}>
         <div className="flex items-center gap-2"><h2 className="min-w-0 flex-1 font-display text-xl font-semibold">Ma note</h2><button type="button" onClick={onFermer} aria-label={T('Fermer')} className="scroll-rond">✕</button></div>
         <p className="line-clamp-2 text-sm">{carte.titre}</p>
         <textarea autoFocus rows={4} maxLength={600} value={texte} onChange={(e) => setTexte(e.target.value)} aria-label={T('Ma note')} placeholder={T('À revoir avant le contrôle…')} className="scroll-note" />
         <p className="text-sm">Tes amis et tes profs ne la voient pas.</p>
-        <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={texte.trim() === deja}>Enregistrer la note</button>{deja && <button type="button" className="btn-ghost" onClick={() => { noterCarte(carte, ''); onFermer() }}>Effacer</button>}</div>
+        <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={texte.trim() === deja}>Enregistrer la note</button>{deja && <button type="button" className="btn-ghost" onClick={() => { noterCarte(carte, ''); aGarder.current = null; onFermer() }}>Effacer</button>}</div>
       </form></div>
     </div>
   )
@@ -91,10 +95,13 @@ export function NoteScroll({ carte, retour, onFermer }) {
 
 // En haut : fermer, les trois onglets, la loupe.
 export function OngletsScroll({ onglet, nouvelles, onOnglet, onFermer, onChercher }) {
+  const nav = useRef(null)
+  // En grand texte, les onglets dépassent : l'onglet ouvert reste visible.
+  useEffect(() => { const n = nav.current, b = n?.querySelector('[aria-current]'); if (b) n.scrollLeft += b.getBoundingClientRect().left + b.offsetWidth / 2 - n.getBoundingClientRect().left - n.clientWidth / 2 }, [onglet])
   return (
     <div className="scroll-haut">
       <button type="button" onClick={onFermer} aria-label={T('Fermer le mode scroll')} className="scroll-rond">✕</button>
-      <nav className="scroll-onglets" aria-label={T('Fils de Scroll')}>
+      <nav ref={nav} className="scroll-onglets" aria-label={T('Fils de Scroll')}>
         {[['amis', 'Amis'], ['garde', 'Enregistrés'], ['toi', 'Pour toi']].map(([k, nom]) => <button key={k} type="button" aria-current={onglet === k ? 'page' : undefined} onClick={() => onOnglet(k)}>{T(nom)}{k === 'amis' && nouvelles > 0 && <>{' '}<span className="scroll-neuf">{nouvelles}<span className="sr-only"> {nouvelles > 1 ? T('nouvelles cartes') : T('nouvelle carte')}</span></span></>}</button>)}
       </nav>
       <button type="button" onClick={onChercher} aria-label={T('Chercher un sujet')} className="scroll-rond"><Loupe /></button>
@@ -148,11 +155,12 @@ export function RechercheScroll({ matieres, complet, depart = '', onOuvrir, onFe
 }
 
 // Onglet « Amis » : les cartes reçues.
-export function CartesAmis({ recues, onOuvrir, onRetirer }) {
+export function CartesAmis({ recues, panne, onOuvrir, onRetirer }) {
   return (
     <div className="scroll-contenu">
       {recues.length > 0
-        ? <ul className="grid gap-2">{recues.map((r) => <li key={r.id} className="scroll-ligne"><button type="button" className="scroll-resultat" onClick={() => onOuvrir(r)}><b>{r.nom}{!r.lu && <span className="scroll-neuf">{T('Nouveau')}</span>}</b><span className="text-sm">{r.titre || T('Une carte de Scroll')}</span></button><button type="button" className="scroll-rond" aria-label={T('Retirer')} onClick={() => onRetirer(r)}>✕</button></li>)}</ul>
+        ? <ul className="grid gap-2">{recues.map((r) => <li key={r.id} className="scroll-ligne"><button type="button" className="scroll-resultat" onClick={() => onOuvrir(r)}><b>{r.nom}{!r.lu && <span className="scroll-neuf">{T('Nouveau')}</span>}</b><span className="text-sm">{nomDeReference(r.carte) || T('Une carte de Scroll')}</span></button><button type="button" className="scroll-rond" aria-label={T('Retirer')} onClick={() => onRetirer(r)}>✕</button></li>)}</ul>
+        : panne ? <p className="scroll-vide">{T('Impossible de charger tes cartes. Vérifie ta connexion, puis rouvre Scroll.')}</p>
         : <div className="scroll-vide"><p className="text-5xl" aria-hidden>📬</p><h2 className="font-display text-xl font-semibold">Aucune carte reçue</h2><p>Quand un ami t’envoie une carte, elle arrive ici.</p><Link to="/amis" className="btn-primary">Ajouter un ami</Link></div>}
     </div>
   )

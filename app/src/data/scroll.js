@@ -13,13 +13,24 @@ import { makeCalcSet, makeCalcMix } from '../calc.js'
 
 const MAX_CARTES = 100
 
+// Un tirage « semé » : la même graine redonne exactement les mêmes exercices (pièges, nombres, ordre), sur tous les
+// appareils. Une carte enregistrée ou envoyée à un ami se retrouve donc telle quelle. Les fabriques d'exercices lisent
+// toutes Math.random : on le remplace le temps de ce calcul, qui est synchrone.
+function avecGraine(graine, faire) {
+  let h = 2166136261
+  for (let i = 0; i < graine.length; i++) h = Math.imul(h ^ graine.charCodeAt(i), 16777619)
+  const avant = Math.random
+  Math.random = () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+  try { return faire() } finally { Math.random = avant }
+}
+
 // themeChapters fabrique les exercices de chaque section à chaque appel : on garde son résultat par thème.
 const CHAPITRES = new Map()
 function chapitresDe(theme) {
   if (!theme) return []
   const c = CHAPITRES.get(theme.id)
   if (c) return c
-  const r = themeChapters(theme)
+  const r = avecGraine(`chapitres ${theme.id}`, () => themeChapters(theme))
   if (r.length) CHAPITRES.set(theme.id, r)
   return r
 }
@@ -349,12 +360,19 @@ export function chapitresDuTheme(themeId) {
   return chapitresDe(ALL_CHAPTERS[themeId]).map((c) => ({ idx: c.idx, titre: c.title }))
 }
 
-// Les exercices d'un chapitre sont tirés une fois par visite.
+// Chaque chapitre a quatre tirages possibles, toujours les mêmes ; une visite en joue un.
+const TIRAGES = 4
+const VISITE = Math.floor(Math.random() * TIRAGES)
 const MEMO = new Map()
-export function exercicesDuChapitre(themeId, idx) {
-  const k = `${themeId}::${idx}`
-  if (!MEMO.has(k)) MEMO.set(k, construireFlux(themeId, idx))
+export function exercicesDuChapitre(themeId, idx, tirage = VISITE) {
+  const k = `${themeId}::${Number(idx)}::${tirage}`
+  if (!MEMO.has(k)) MEMO.set(k, avecGraine(k, () => construireFlux(themeId, idx)))
   return MEMO.get(k)
+}
+// L'exercice d'une référence, quel que soit le tirage d'où il vient.
+export function exerciceDeReference(ref, tid, idx) {
+  for (let i = 0; i < TIRAGES; i++) { const c = exercicesDuChapitre(tid, idx, (VISITE + i) % TIRAGES).find((x) => refDeCarte({ ...x, tid, idx }) === ref); if (c) return c }
+  return null
 }
 
 // ---- Fil au hasard : des points de cours et des exercices, sans rien choisir ----
