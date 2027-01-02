@@ -1,0 +1,2063 @@
+{
+  "id": "sig-collaboratif",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Travail collaboratif",
+      "verso": "Travailler à plusieurs vers un objectif commun avec des outils partagés",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Coédition",
+      "verso": "Plusieurs personnes modifient le même document en même temps",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Historique des versions",
+      "verso": "Trace des modifications, avec retour en arrière possible",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Cloud",
+      "verso": "Données et applications hébergées sur des serveurs distants, via Internet",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Droits d'accès",
+      "verso": "Qui peut lire, qui peut modifier",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Intelligence collective",
+      "verso": "Le groupe produit plus et mieux que la somme des individus",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Crowdsourcing",
+      "verso": "Faire appel à la foule pour des idées ou des contributions",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Modération",
+      "verso": "Contrôle des contributions selon des règles communes",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Droit à la déconnexion",
+      "verso": "Pouvoir ne pas répondre en dehors du temps de travail",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Surcharge informationnelle",
+      "verso": "Trop de messages et d'informations à traiter",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Conduite du changement",
+      "verso": "Accompagner, former et écouter pour réussir une transformation",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Automatisation",
+      "verso": "Confier à une machine des tâches répétitives",
+      "section": 5,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Lequel est un outil collaboratif ?",
+      "choix": [
+        "Une clé USB unique",
+        "Un cahier rangé dans un tiroir",
+        "Un document partagé en ligne",
+        "Une calculatrice"
+      ],
+      "bonne": 2,
+      "indice": "Plusieurs personnes y accèdent.",
+      "explication": "Chacun peut lire ou modifier le même document.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Modifier un texte à plusieurs en même temps s'appelle la…",
+      "choix": [
+        "modération",
+        "sauvegarde",
+        "coédition",
+        "déconnexion"
+      ],
+      "bonne": 2,
+      "indice": "« Co » signifie ensemble.",
+      "explication": "La coédition se fait sur un même document partagé.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "À quoi sert l'historique des versions ?",
+      "choix": [
+        "À accélérer la connexion",
+        "À inviter des membres",
+        "À retrouver un état précédent",
+        "À chiffrer les données"
+      ],
+      "bonne": 2,
+      "indice": "On peut revenir en arrière.",
+      "explication": "Chaque modification est conservée.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Dans le cloud, les fichiers sont stockés…",
+      "choix": [
+        "dans la souris",
+        "sur l'écran",
+        "sur des serveurs distants",
+        "uniquement sur papier"
+      ],
+      "bonne": 2,
+      "indice": "Nuage = ailleurs, via Internet.",
+      "explication": "L'utilisateur y accède par le réseau.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Décider qui peut lire ou modifier un dossier, c'est définir…",
+      "choix": [
+        "la coédition",
+        "les droits d'accès",
+        "la vitesse",
+        "le crowdsourcing"
+      ],
+      "bonne": 1,
+      "indice": "Il s'agit d'autorisations.",
+      "explication": "Chacun ne doit accéder qu'à ce qui le concerne.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Wikipédia est un exemple…",
+      "choix": [
+        "de télétravail",
+        "de logiciel de paie",
+        "de réseau privé",
+        "d'intelligence collective"
+      ],
+      "bonne": 3,
+      "indice": "Des milliers de contributeurs.",
+      "explication": "Chacun apporte un peu, le résultat dépasse chacun.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Faire appel au public pour trouver une idée s'appelle…",
+      "choix": [
+        "la coédition",
+        "le crowdsourcing",
+        "le reporting",
+        "le phishing"
+      ],
+      "bonne": 1,
+      "indice": "« Crowd » veut dire foule.",
+      "explication": "L'entreprise sollicite un grand nombre de personnes.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Travailler depuis chez soi pour son entreprise, c'est…",
+      "choix": [
+        "la mobilité externe",
+        "le télétravail",
+        "la modération",
+        "l'automatisation"
+      ],
+      "bonne": 1,
+      "indice": "« Télé » signifie à distance.",
+      "explication": "Le numérique rend le travail à distance possible.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Le droit à la déconnexion protège surtout…",
+      "choix": [
+        "la vie personnelle",
+        "le client",
+        "le mot de passe",
+        "le serveur"
+      ],
+      "bonne": 0,
+      "indice": "On éteint le soir.",
+      "explication": "Il limite le débordement du travail.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Quel outil sert à se voir et se parler à distance ?",
+      "choix": [
+        "L'agenda papier",
+        "L'historique",
+        "Le tableur",
+        "La visioconférence"
+      ],
+      "bonne": 3,
+      "indice": "On voit l'autre à l'écran.",
+      "explication": "La visio permet une réunion à distance.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Un tableau de tâches partagé sert à…",
+      "choix": [
+        "retoucher des images",
+        "suivre un projet",
+        "protéger le réseau",
+        "payer les salariés"
+      ],
+      "bonne": 1,
+      "indice": "Qui fait quoi, pour quand ?",
+      "explication": "Il montre l'avancement de chacun.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Un logiciel qui trie seul les factures est un exemple…",
+      "choix": [
+        "d'automatisation",
+        "d'intelligence collective",
+        "de modération",
+        "de déconnexion"
+      ],
+      "bonne": 0,
+      "indice": "La tâche est répétitive.",
+      "explication": "La machine exécute la tâche à la place du salarié.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Quelle condition est indispensable pour accéder au cloud ?",
+      "choix": [
+        "Une imprimante",
+        "Une connexion à Internet",
+        "Un fax",
+        "Un serveur chez soi"
+      ],
+      "bonne": 1,
+      "indice": "Les données sont loin.",
+      "explication": "Sans réseau, l'accès est en général impossible.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Léa a effacé par erreur la partie de Sam. Que faire ?",
+      "choix": [
+        "Changer de connexion",
+        "Restaurer une version précédente",
+        "Tout réécrire",
+        "Supprimer le dossier"
+      ],
+      "bonne": 1,
+      "indice": "L'historique garde tout.",
+      "explication": "La version antérieure contient le texte perdu.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "« Dossier_v3_final_VRAI.docx » circule par courriel. Quel problème cela révèle-t-il ?",
+      "choix": [
+        "Un excès de droits",
+        "Un fichier trop lourd",
+        "Un virus",
+        "Des versions multiples du même fichier"
+      ],
+      "bonne": 3,
+      "indice": "Quelle est la bonne version ?",
+      "explication": "Un document unique partagé évite ce désordre.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Une stagiaire doit consulter le budget sans le changer. Quel droit donner ?",
+      "choix": [
+        "Lecture seule",
+        "Suppression",
+        "Administration",
+        "Modification"
+      ],
+      "bonne": 0,
+      "indice": "Consulter, pas écrire.",
+      "explication": "On donne le droit strictement nécessaire.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Quel est un avantage du cloud ?",
+      "choix": [
+        "Il supprime tout risque",
+        "Les mises à jour se font automatiquement",
+        "Il fonctionne toujours sans Internet",
+        "Il interdit le partage"
+      ],
+      "bonne": 1,
+      "indice": "Le prestataire s'en charge.",
+      "explication": "Aucune installation n'est à faire sur chaque poste.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Quelle est une limite du cloud ?",
+      "choix": [
+        "La perte de la coédition",
+        "L'obligation d'imprimer",
+        "L'impossibilité de partager",
+        "La dépendance au prestataire"
+      ],
+      "bonne": 3,
+      "indice": "Et s'il ferme ou augmente ses prix ?",
+      "explication": "L'entreprise confie ses données à un tiers.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Quelle condition favorise l'intelligence collective ?",
+      "choix": [
+        "L'absence d'objectif",
+        "L'absence de règles",
+        "Un avis unique imposé",
+        "Une diversité de contributeurs"
+      ],
+      "bonne": 3,
+      "indice": "Des regards différents.",
+      "explication": "La diversité enrichit les idées.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Quel risque apparaît sans modération ?",
+      "choix": [
+        "La fin des contributions payantes",
+        "Un excès de fiabilité",
+        "La baisse du débit",
+        "La désinformation"
+      ],
+      "bonne": 3,
+      "indice": "Chacun peut écrire n'importe quoi.",
+      "explication": "Le contrôle est nécessaire pour rester fiable.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "90 messages à lire en arrivant le matin : c'est…",
+      "choix": [
+        "une surcharge informationnelle",
+        "une coédition",
+        "un droit d'accès",
+        "un crowdsourcing"
+      ],
+      "bonne": 0,
+      "indice": "Trop d'informations.",
+      "explication": "L'essentiel se perd dans la masse.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Un salarié en télétravail ne voit plus personne depuis un mois. Quel est le risque ?",
+      "choix": [
+        "Le piratage",
+        "L'automatisation",
+        "La coédition",
+        "L'isolement"
+      ],
+      "bonne": 3,
+      "indice": "Le lien avec l'équipe se perd.",
+      "explication": "La distance fragilise le collectif.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Quel est un avantage du télétravail pour le salarié ?",
+      "choix": [
+        "Plus de bruit au bureau",
+        "Moins de trajets",
+        "Des horaires imposés la nuit",
+        "Aucune autonomie"
+      ],
+      "bonne": 1,
+      "indice": "Pense au temps de transport.",
+      "explication": "Le temps gagné améliore la qualité de vie.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Une PME répartie sur trois sites perd des courriels et multiplie les versions. Que proposer ?",
+      "choix": [
+        "Trois logiciels différents",
+        "Une plateforme collaborative unique",
+        "Davantage de courriels",
+        "La suppression des projets communs"
+      ],
+      "bonne": 1,
+      "indice": "Tout centraliser.",
+      "explication": "Un espace commun rassemble documents, tâches et échanges.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "« Tout le monde peut modifier » sur le fichier des salaires : quel est le problème ?",
+      "choix": [
+        "Un fichier trop court",
+        "Un manque de versions",
+        "Des droits d'accès trop larges",
+        "Une coédition trop lente"
+      ],
+      "bonne": 2,
+      "indice": "Qui devrait voir ces données ?",
+      "explication": "Les données sensibles exigent des droits limités.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un forum de clients répond mieux que le service technique. Comment l'entreprise doit-elle réagir ?",
+      "choix": [
+        "Interdire les questions",
+        "Fermer le forum",
+        "Soutenir la communauté et vérifier les réponses",
+        "Supprimer le service technique dès demain"
+      ],
+      "bonne": 2,
+      "indice": "Profiter de l'apport sans perdre la fiabilité.",
+      "explication": "L'intelligence collective a besoin d'un cadre.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Une entreprise déploie un nouvel outil un lundi, sans prévenir. 20 % l'utilisent un mois après. Quelle cause est la plus probable ?",
+      "choix": [
+        "Un excès de formation",
+        "L'absence de conduite du changement",
+        "Une trop grande confiance",
+        "Un outil trop peu coûteux"
+      ],
+      "bonne": 1,
+      "indice": "Les salariés n'ont pas été accompagnés.",
+      "explication": "Il faut expliquer, former et écouter.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Pourquoi une entreprise garde-t-elle une copie locale de ses documents essentiels stockés dans le cloud ?",
+      "choix": [
+        "Pour continuer en cas de panne ou de litige avec le prestataire",
+        "Pour doubler les versions de travail",
+        "Pour éviter la coédition",
+        "Pour supprimer les droits d'accès"
+      ],
+      "bonne": 0,
+      "indice": "Elle veut réduire une dépendance.",
+      "explication": "La copie limite l'effet d'une indisponibilité.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Envoyer des messages le soir en précisant « pas urgent » suffit-il ?",
+      "choix": [
+        "Non, le salarié peut se sentir obligé de répondre",
+        "Oui, si le message est court",
+        "Oui, le problème disparaît",
+        "Non, car les messages sont interdits par la loi"
+      ],
+      "bonne": 0,
+      "indice": "Pense à la pression ressentie.",
+      "explication": "L'envoi différé au lendemain protège mieux.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Dix experts du même métier cherchent une idée neuve. Que gagnerait-on à inviter des clients ?",
+      "choix": [
+        "Un document plus court",
+        "Moins de règles à respecter",
+        "Des points de vue différents",
+        "Un accord plus rapide"
+      ],
+      "bonne": 2,
+      "indice": "Le groupe est trop homogène.",
+      "explication": "La diversité améliore l'intelligence collective.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "L'automatisation supprime la saisie de factures. Quelle décision limite l'effet négatif sur l'emploi ?",
+      "choix": [
+        "Garder la saisie en double",
+        "Cacher le projet",
+        "Réduire la formation",
+        "Former les salariés à de nouvelles tâches"
+      ],
+      "bonne": 3,
+      "indice": "Anticiper la reconversion.",
+      "explication": "Les compétences évoluent avec l'outil.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Deux personnes modifient hors ligne le même fichier, puis le renvoient. Que risque-t-on ?",
+      "choix": [
+        "Une coédition parfaite",
+        "Une perte de mot de passe",
+        "L'écrasement du travail de l'une",
+        "Un gain de temps"
+      ],
+      "bonne": 2,
+      "indice": "La dernière version remplace l'autre.",
+      "explication": "La coédition en ligne évite ce conflit.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Quel indicateur montre le mieux qu'une plateforme collaborative est adoptée ?",
+      "choix": [
+        "Le nombre de comptes créés",
+        "La part des projets réellement suivis dessus",
+        "Le prix de la licence",
+        "La taille du logo"
+      ],
+      "bonne": 1,
+      "indice": "Un compte créé n'est pas un compte utilisé.",
+      "explication": "On mesure l'usage, pas l'installation.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Un salarié quitte l'entreprise. Quelle action faire dans l'espace partagé ?",
+      "choix": [
+        "Retirer ses droits d'accès",
+        "Changer la couleur du dossier",
+        "Lui donner le droit d'administrer",
+        "Effacer tous les fichiers de l'équipe"
+      ],
+      "bonne": 0,
+      "indice": "Il ne doit plus entrer.",
+      "explication": "Un accès oublié est une faille de sécurité.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Pour un sujet confidentiel, quel choix est le plus prudent ?",
+      "choix": [
+        "Un groupe de discussion ouvert",
+        "Un espace à accès limité et nominatif",
+        "Une messagerie personnelle",
+        "Un lien public"
+      ],
+      "bonne": 1,
+      "indice": "Qui peut ouvrir le lien ?",
+      "explication": "L'accès nominatif limite et trace les consultations.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Document : « 9 outils différents selon les équipes ; 31 % du temps passé à chercher un fichier ; 4 sites. » Quelle priorité recommander ?",
+      "choix": [
+        "Supprimer deux sites",
+        "Interdire le partage",
+        "Ajouter un dixième outil dédié à la recherche de fichiers",
+        "Réduire et harmoniser les outils"
+      ],
+      "bonne": 3,
+      "indice": "Le nombre d'outils est le problème.",
+      "explication": "Un espace commun réduit la dispersion.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Télétravail : productivité +6 %, arrêts pour stress +15 %, messages après 20 h : 34 %. » Quelle conclusion tirer ?",
+      "choix": [
+        "Les messages tardifs améliorent la santé",
+        "Le télétravail est un échec total et doit être supprimé",
+        "Le stress vient des trajets",
+        "Le gain existe, mais le cadre doit être renforcé"
+      ],
+      "bonne": 3,
+      "indice": "Il y a un plus et deux alertes.",
+      "explication": "Le droit à la déconnexion doit devenir effectif.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Boîte à idées : 640 idées en un an, 3 réponses de la direction, 12 idées le dernier mois. » Comment expliquer la chute ?",
+      "choix": [
+        "Les contributeurs ne voient aucun effet",
+        "Il y a trop de modérateurs",
+        "Les salariés n'ont plus la moindre idée à proposer à la direction",
+        "L'outil est trop rapide"
+      ],
+      "bonne": 0,
+      "indice": "Trois réponses pour 640 idées.",
+      "explication": "Sans retour, la participation s'éteint.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : contrat : « En cas de résiliation, les données sont restituées dans un format propre au prestataire. » Quel risque repérer ?",
+      "choix": [
+        "Une coédition interdite",
+        "Une dépendance qui rend le départ difficile",
+        "Un coût nul de changement",
+        "Une perte immédiate de toutes les données dès la signature"
+      ],
+      "bonne": 1,
+      "indice": "Pourra-t-on relire les données ailleurs ?",
+      "explication": "Un format fermé complique le changement de fournisseur.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Projet numérique : budget logiciel 90 %, formation 0 %, communication 10 %. » Quelle critique est la plus fondée ?",
+      "choix": [
+        "Aucune : tout est prévu",
+        "La part du logiciel est trop faible par rapport aux autres",
+        "L'accompagnement des utilisateurs est oublié",
+        "Il fallait supprimer le budget logiciel"
+      ],
+      "bonne": 2,
+      "indice": "Regarde le 0 %.",
+      "explication": "Un outil que personne ne maîtrise n'apporte rien.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Lundi 9 h : chapitre 2 supprimé par “invité”. Le lien permet à tous de modifier. » Quelles mesures prendre ?",
+      "choix": [
+        "Supprimer l'historique",
+        "Laisser le lien ouvert et réécrire entièrement le chapitre à la main",
+        "Envoyer le lien à plus de monde",
+        "Restaurer la version et restreindre les droits"
+      ],
+      "bonne": 3,
+      "indice": "Une réparation et une prévention.",
+      "explication": "L'historique répare, les droits préviennent.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Au bac : « Le numérique suffit-il à créer de l'intelligence collective ? » Quelle réponse est la plus solide ?",
+      "choix": [
+        "Oui, si le débit est élevé",
+        "Non, le numérique l'empêche",
+        "Oui, puisque connecter des personnes suffit à les faire réfléchir ensemble",
+        "Non, il faut aussi un objectif, des règles et une modération"
+      ],
+      "bonne": 3,
+      "indice": "L'outil et les conditions.",
+      "explication": "L'outil relie, l'organisation fait réussir.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Une application utilisée dans un navigateur, sans installation, illustre…",
+      "choix": [
+        "la modération",
+        "le cloud",
+        "le crowdsourcing",
+        "la déconnexion"
+      ],
+      "bonne": 1,
+      "indice": "Elle tourne sur un serveur distant.",
+      "explication": "Données et application sont hébergées ailleurs.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q44",
+      "question": "Une personne qui supprime les messages insultants d'un forum est…",
+      "choix": [
+        "administratrice de paie",
+        "coéditrice",
+        "cliente",
+        "modératrice"
+      ],
+      "bonne": 3,
+      "indice": "Elle fait respecter les règles.",
+      "explication": "La modération garde les échanges fiables et respectueux.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "Dans une coédition, comment proposer un changement sans l'imposer ?",
+      "choix": [
+        "En changeant les droits",
+        "En effaçant le texte",
+        "Par un commentaire ou une suggestion",
+        "En créant une copie secrète"
+      ],
+      "bonne": 2,
+      "indice": "L'autre doit pouvoir accepter.",
+      "explication": "La suggestion laisse la décision à l'équipe.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "Un outil mesure chaque clic des télétravailleurs. Quel effet pervers est probable ?",
+      "choix": [
+        "Une hausse de la créativité",
+        "Un meilleur lien social",
+        "Une perte de confiance",
+        "Une disparition du stress"
+      ],
+      "bonne": 2,
+      "indice": "Comment se sent-on surveillé à chaque minute ?",
+      "explication": "Un contrôle excessif démotive ; mieux vaut suivre les résultats.",
+      "section": 1,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Un agenda partagé est un outil collaboratif.",
+      "vrai": true,
+      "explication": "Toute l'équipe voit les mêmes disponibilités.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "La coédition interdit d'écrire à deux en même temps.",
+      "vrai": false,
+      "explication": "C'est justement ce qu'elle permet.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Le cloud repose sur des serveurs distants.",
+      "vrai": true,
+      "explication": "On y accède par Internet.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "L'intelligence collective, c'est l'idée d'un seul expert.",
+      "vrai": false,
+      "explication": "C'est la production d'un groupe.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Les droits d'accès peuvent varier selon les personnes.",
+      "vrai": true,
+      "explication": "Lecture pour l'une, modification pour l'autre.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le numérique n'a aucun effet sur l'organisation du travail.",
+      "vrai": false,
+      "explication": "Télétravail, flexibilité, nouveaux métiers : il la transforme.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "L'automatisation peut libérer du temps.",
+      "vrai": true,
+      "explication": "Les tâches répétitives sont faites par la machine.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Avec le cloud, l'entreprise n'a plus à se soucier de sécurité.",
+      "vrai": false,
+      "explication": "Mots de passe, droits et choix du prestataire restent à sa charge.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Une encyclopédie collaborative a besoin de règles.",
+      "vrai": true,
+      "explication": "Elles garantissent la fiabilité et règlent les désaccords.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Un document partagé évite les pièces jointes multiples.",
+      "vrai": true,
+      "explication": "Une seule version, à jour.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Le télétravail convient à tous les métiers.",
+      "vrai": false,
+      "explication": "Un soin ou une livraison exige une présence.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "La conduite du changement comprend la formation.",
+      "vrai": true,
+      "explication": "Elle comprend aussi l'information et l'écoute.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Supprimer un paragraphe en coédition le fait disparaître pour toujours.",
+      "vrai": false,
+      "explication": "L'historique permet de le retrouver.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Des équipes sur plusieurs sites ont davantage besoin d'outils partagés.",
+      "vrai": true,
+      "explication": "La distance complique la coordination.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Plus les contributeurs sont nombreux, plus le résultat est fiable.",
+      "vrai": false,
+      "explication": "Sans règles ni contrôle, les erreurs se multiplient aussi.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Un même outil peut aider à collaborer et fatiguer.",
+      "vrai": true,
+      "explication": "La messagerie rapproche, mais sollicite sans arrêt.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Une panne du prestataire peut bloquer toute l'entreprise.",
+      "vrai": true,
+      "explication": "C'est l'effet de la dépendance.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Le droit à la déconnexion interdit tout travail en soirée.",
+      "vrai": false,
+      "explication": "Il permet de ne pas être joignable hors du temps de travail ; l'organisation varie.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Donner trop de droits est un risque, même dans une équipe de confiance.",
+      "vrai": true,
+      "explication": "Une erreur ou un compte piraté suffit.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Une communauté peut se tromper collectivement.",
+      "vrai": true,
+      "explication": "La rumeur ou le conformisme touchent aussi les groupes.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une transformation numérique réussie se mesure au nombre de logiciels achetés.",
+      "vrai": false,
+      "explication": "Elle se mesure aux usages et aux résultats.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une plateforme peut échouer malgré de bonnes fonctions.",
+      "vrai": true,
+      "explication": "Sans adhésion ni règles d'usage, elle reste vide.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Le télétravail peut creuser des écarts entre salariés.",
+      "vrai": true,
+      "explication": "Logement, matériel et métier ne sont pas les mêmes pour tous.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "La trace des modifications ne sert qu'à surveiller les salariés.",
+      "vrai": false,
+      "explication": "Elle sert surtout à restaurer, à comprendre et à répartir le travail.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "v25",
+      "texte": "Le cloud permet de travailler sur le même fichier depuis plusieurs lieux.",
+      "vrai": true,
+      "explication": "Il suffit d'une connexion et d'un droit d'accès.",
+      "section": 7,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Un salarié économise 50 min de trajet par jour, 2 jours par semaine. Combien de minutes par semaine ?",
+      "reponse": 100,
+      "unite": "minutes",
+      "indice": "Multiplie par le nombre de jours.",
+      "explication": "50 × 2 = 100 min.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "24 des 30 salariés utilisent la plateforme. Calcule le taux d'utilisation, en %.",
+      "reponse": 80,
+      "unite": "%",
+      "indice": "Utilisateurs ÷ effectif.",
+      "explication": "24 ÷ 30 × 100 = 80 %.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "15 comptes cloud à 12 € par mois. Calcule le coût annuel, en euros.",
+      "reponse": 2160,
+      "unite": "€",
+      "indice": "Pense aux douze mois.",
+      "explication": "15 × 12 × 12 = 2 160 €.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "80 messages par jour, 2 min chacun. Combien d'heures par semaine de 3 jours ?",
+      "reponse": 8,
+      "unite": "heures",
+      "indice": "Calcule les minutes, puis convertis.",
+      "explication": "160 min × 3 = 480 min = 8 h.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "250 idées déposées, 15 retenues. Calcule la part retenue, en %.",
+      "reponse": 6,
+      "unite": "%",
+      "indice": "Retenues ÷ déposées.",
+      "explication": "15 ÷ 250 × 100 = 6 %.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Chercher un fichier prend 20 min par jour à 45 salariés ; la plateforme divise ce temps par 4. Combien d'heures gagnées par jour ?",
+      "reponse": 11.25,
+      "unite": "heures",
+      "tolerance": 0.01,
+      "indice": "Chacun gagne 15 minutes.",
+      "explication": "45 × 15 = 675 min = 11,25 h.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Utilisateurs : 40 en mars, 58 en juin. Calcule la hausse, en %.",
+      "reponse": 45,
+      "unite": "%",
+      "indice": "Écart ÷ valeur de départ.",
+      "explication": "18 ÷ 40 × 100 = 45 %.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Serveur sur place : 9 000 € pour 5 ans, plus 600 € par an. Cloud : 2 200 € par an. Quel est l'écart de coût sur 5 ans, en euros ?",
+      "reponse": 1000,
+      "unite": "€",
+      "indice": "Calcule les deux totaux.",
+      "explication": "12 000 contre 11 000 : 1 000 €.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : 60 salariés gagnent 10 min par jour, 220 jours, à 24 € l'heure. La plateforme coûte 21 000 € par an. Calcule le gain net, en euros.",
+      "reponse": 31800,
+      "unite": "€",
+      "indice": "Convertis le temps gagné en heures.",
+      "explication": "2 200 h × 24 = 52 800 ; − 21 000 = 31 800 €.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : bureaux : 120 postes à 4 500 € par an. Avec 2 jours de télétravail sur 5, 30 % de postes en moins. Calcule l'économie annuelle, en euros.",
+      "reponse": 162000,
+      "unite": "€",
+      "indice": "Compte d'abord les postes supprimés.",
+      "explication": "36 × 4 500 = 162 000 €.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "Une tâche de 12 min est automatisée et prend 3 min. Calcule la baisse du temps, en %.",
+      "reponse": 75,
+      "unite": "%",
+      "indice": "Temps gagné ÷ temps de départ.",
+      "explication": "9 ÷ 12 × 100 = 75 %.",
+      "section": 5,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quel outil pour quel besoin ?",
+      "consigne": "Classe chaque outil.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Partager"
+        },
+        {
+          "id": "c2",
+          "libelle": "Coéditer"
+        },
+        {
+          "id": "c3",
+          "libelle": "Communiquer"
+        },
+        {
+          "id": "c4",
+          "libelle": "Organiser"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Tableau blanc virtuel",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Traitement de texte en ligne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Visioconférence",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Tableau de tâches",
+          "categorie": "c4"
+        },
+        {
+          "id": "e5",
+          "texte": "Messagerie d'équipe",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Espace de fichiers en ligne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e7",
+          "texte": "Agenda partagé",
+          "categorie": "c4"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Opportunité ou risque du numérique",
+      "consigne": "Classe chaque effet sur le travail.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Opportunité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Risque"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Isolement",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Moins de trajets",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Vie privée envahie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Trop de messages",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Tâches pénibles automatisées",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Souplesse des horaires",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Atout ou limite du cloud",
+      "consigne": "Classe chaque caractéristique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Atout"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Données confiées à un tiers",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Dépendance à un prestataire",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Accès de partout",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Mises à jour automatiques",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Besoin d'une connexion",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Quel droit accorder ?",
+      "consigne": "Dossier de projet. Classe chaque personne.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Administration"
+        },
+        {
+          "id": "c2",
+          "libelle": "Modification"
+        },
+        {
+          "id": "c3",
+          "libelle": "Lecture"
+        },
+        {
+          "id": "c4",
+          "libelle": "Aucun accès"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Graphiste chargée des images",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Rédacteur du rapport",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Cheffe de projet",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Ancien salarié",
+          "categorie": "c4"
+        },
+        {
+          "id": "e5",
+          "texte": "Client qui suit l'avancement",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Stagiaire en observation",
+          "categorie": "c3"
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Intelligence collective ou travail isolé ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Intelligence collective"
+        },
+        {
+          "id": "c2",
+          "libelle": "Travail isolé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Carte du monde complétée par des bénévoles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Décision prise sans consulter",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Rapport écrit seul",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Forum d'entraide",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Boîte à idées",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Ce qui fait réussir ou échouer un groupe en ligne",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Réussir"
+        },
+        {
+          "id": "c2",
+          "libelle": "Échouer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Sources jamais vérifiées",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Insultes tolérées",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Objectif partagé",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Règles claires",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Modération",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Bon ou mauvais réflexe ?",
+      "consigne": "Classe chaque habitude de travail à plusieurs.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bon réflexe"
+        },
+        {
+          "id": "c2",
+          "libelle": "Mauvais réflexe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Commenter au lieu d'effacer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Partager son mot de passe",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Nommer clairement les fichiers",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Envoyer dix versions par courriel",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Laisser un lien public ouvert",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Les étapes de la conduite du changement",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Informer"
+        },
+        {
+          "id": "c2",
+          "libelle": "Former"
+        },
+        {
+          "id": "c3",
+          "libelle": "Écouter"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Expliquer pourquoi l'outil change",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Groupe d'utilisateurs",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Présenter le calendrier",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Questionnaire après un mois",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Ateliers par métier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Tutoriels courts",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Sur place ou dans le cloud ?",
+      "consigne": "Associe chaque besoin à la solution la plus adaptée.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cloud"
+        },
+        {
+          "id": "c2",
+          "libelle": "Sur place"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Besoin qui change chaque mois",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Secret industriel à ne confier à personne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Équipe dispersée dans cinq villes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Site sans connexion fiable",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Traiter la cause ou le symptôme ?",
+      "consigne": "Problème : trop de messages le soir. Classe chaque mesure.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cause"
+        },
+        {
+          "id": "c2",
+          "libelle": "Symptôme"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Charge de travail mieux répartie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Couper la sonnerie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Envoi différé automatique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Conseiller de respirer",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Quel type d'argument ?",
+      "consigne": "Dossier : faut-il adopter la plateforme ? Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bénéfice chiffré"
+        },
+        {
+          "id": "c2",
+          "libelle": "Coût ou risque"
+        },
+        {
+          "id": "c3",
+          "libelle": "Condition de réussite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Règles d'usage écrites",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Dépendance au fournisseur",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "15 min gagnées par jour",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "40 % de courriels en moins",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Abonnement de 9 000 €",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Formation de tous",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "c12",
+      "titre": "Qui gagne, qui s'inquiète ?",
+      "consigne": "Projet d'automatisation des factures. Classe chaque réaction.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bénéfice"
+        },
+        {
+          "id": "c2",
+          "libelle": "Crainte"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Peur de perdre son poste",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Moins de saisie répétitive",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Paiement plus rapide des fournisseurs",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Difficulté à maîtriser l'outil",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "L'exposé à quatre",
+      "contexte": "Quatre élèves s'échangent un exposé par courriel. La veille, deux versions différentes existent et une partie a disparu.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la cause ?",
+          "choix": [
+            "Le sujet est trop long",
+            "Ils sont trop nombreux",
+            "Le fichier circule en plusieurs copies"
+          ],
+          "bonne": 2,
+          "explication": "Chacun modifie sa propre copie.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Quel outil choisir ?",
+          "choix": [
+            "Un document en coédition",
+            "Une impression",
+            "Une clé USB"
+          ],
+          "bonne": 0,
+          "explication": "Tous travaillent sur la même version.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Comment retrouver la partie perdue, à l'avenir ?",
+          "choix": [
+            "Par la visio",
+            "Par l'historique des versions",
+            "Par l'agenda"
+          ],
+          "bonne": 1,
+          "explication": "Il conserve chaque état du document.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La marque de yaourts",
+      "contexte": "La marque demande aux internautes d'inventer un parfum. 5 000 propositions arrivent, dont des blagues grossières.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment s'appelle cette démarche ?",
+          "choix": [
+            "L'automatisation",
+            "Le crowdsourcing",
+            "La coédition"
+          ],
+          "bonne": 1,
+          "explication": "Elle sollicite la foule.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Que faut-il organiser ?",
+          "choix": [
+            "Une modération",
+            "Un droit à la déconnexion",
+            "Une coupure du site"
+          ],
+          "bonne": 0,
+          "explication": "Il faut trier les propositions.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quel avantage obtient la marque ?",
+          "choix": [
+            "Des idées nombreuses et proches des clients",
+            "Un parfum gratuit à fabriquer",
+            "Une garantie de succès"
+          ],
+          "bonne": 0,
+          "explication": "Elle mobilise l'intelligence collective.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La fuite du devis",
+      "contexte": "Un devis confidentiel est retrouvé sur un moteur de recherche. Le lien était « visible par tous ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle erreur a été commise ?",
+          "choix": [
+            "Une coédition trop rapide",
+            "Un droit d'accès trop large",
+            "Un fichier trop ancien"
+          ],
+          "bonne": 1,
+          "explication": "Tout le monde pouvait l'ouvrir.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Que faire tout de suite ?",
+          "choix": [
+            "Envoyer le lien au client",
+            "Limiter l'accès",
+            "Renommer le fichier"
+          ],
+          "bonne": 1,
+          "explication": "On ferme la fuite.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Comment éviter la répétition ?",
+          "choix": [
+            "Une impression couleur",
+            "Un devis plus court",
+            "Un partage nominatif par défaut"
+          ],
+          "bonne": 2,
+          "explication": "La règle protège sans dépendre de chacun.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "L'agence immobilière",
+      "contexte": "L'agence passe aux visites virtuelles. Les jeunes agents adorent, deux anciens refusent. Aucune formation n'a été prévue.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment interpréter le refus ?",
+          "choix": [
+            "Comme une faute grave",
+            "Comme une preuve que l'outil est mauvais",
+            "Comme un besoin d'accompagnement possible"
+          ],
+          "bonne": 2,
+          "explication": "La résistance a souvent une raison.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quelle action est la plus utile ?",
+          "choix": [
+            "Un binôme entre un jeune et un ancien agent",
+            "Une sanction",
+            "Une seconde annonce identique"
+          ],
+          "bonne": 0,
+          "explication": "On transmet les compétences.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel atout les anciens conservent-ils ?",
+          "choix": [
+            "La connaissance des clients",
+            "L'âge de l'outil",
+            "Le mot de passe"
+          ],
+          "bonne": 0,
+          "explication": "L'outil complète l'expérience.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le service client à distance",
+      "contexte": "12 personnes en télétravail complet. Délai de réponse : −20 %. Mais 5 personnes disent ne plus connaître leurs collègues.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le bénéfice ?",
+          "choix": [
+            "Un lien plus fort",
+            "Un service plus rapide",
+            "Un coût plus élevé"
+          ],
+          "bonne": 1,
+          "explication": "Le délai baisse de 20 %.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le risque ?",
+          "choix": [
+            "La coédition",
+            "L'automatisation",
+            "L'isolement"
+          ],
+          "bonne": 2,
+          "explication": "Près de la moitié du groupe est concernée.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel compromis proposer ?",
+          "choix": [
+            "Une journée commune par semaine",
+            "Aucun changement",
+            "Cinq jours au bureau"
+          ],
+          "bonne": 0,
+          "explication": "On garde la souplesse et on recrée du lien.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : le bureau d'études Archipel",
+      "contexte": "Document : 3 sites, 75 salariés. Un plan existe en moyenne en 4 versions. Deux chantiers ont utilisé un plan périmé : 38 000 € de pertes. Devis de plateforme : 14 000 € par an, formation : 6 000 € la première année.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le problème central ?",
+          "choix": [
+            "L'absence de version unique",
+            "Le prix des plans",
+            "Le nombre de sites"
+          ],
+          "bonne": 0,
+          "explication": "Les copies divergent.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le coût de la première année ?",
+          "choix": [
+            "20 000 €",
+            "38 000 €",
+            "14 000 €"
+          ],
+          "bonne": 0,
+          "explication": "14 000 + 6 000 = 20 000 €.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Le projet se justifie-t-il financièrement ?",
+          "choix": [
+            "Non, il coûte plus que les pertes",
+            "On ne peut rien comparer",
+            "Oui, s'il évite des pertes comparables"
+          ],
+          "bonne": 2,
+          "explication": "20 000 € contre 38 000 € perdus.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle règle d'usage est indispensable ?",
+          "choix": [
+            "Un envoi par courriel en plus",
+            "Une copie par salarié",
+            "Un seul dossier de référence par chantier"
+          ],
+          "bonne": 2,
+          "explication": "La plateforme n'est utile que si elle reste l'unique source.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : l'encyclopédie du quartier",
+      "contexte": "Document : une ville ouvre un site où chacun décrit l'histoire de sa rue. Six mois : 820 articles, 60 contributeurs, 9 % de textes copiés, 2 plaintes pour insultes, 1 seul agent chargé du site.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle réussite montre le document ?",
+          "choix": [
+            "Une absence d'erreurs",
+            "Une forte production collective",
+            "Un contrôle parfait"
+          ],
+          "bonne": 1,
+          "explication": "820 articles en six mois.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Combien de textes sont copiés, environ ?",
+          "choix": [
+            "820",
+            "9",
+            "74"
+          ],
+          "bonne": 2,
+          "explication": "820 × 9 % ≈ 74.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quelle faiblesse explique les problèmes ?",
+          "choix": [
+            "Une modération insuffisante",
+            "Trop peu d'articles",
+            "Un excès de règles"
+          ],
+          "bonne": 0,
+          "explication": "Un seul agent pour tout le site.",
+          "section": 4
+        },
+        {
+          "id": "s4",
+          "question": "Quelle solution reste fidèle à l'esprit du projet ?",
+          "choix": [
+            "Des articles écrits par la mairie seule",
+            "La fermeture du site",
+            "Des bénévoles modérateurs et une charte"
+          ],
+          "bonne": 2,
+          "explication": "La communauté participe à sa propre régulation.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : le tribunal des outils",
+      "contexte": "Document : l'hôtel Belrive remplace le cahier de consignes par une application. Semaine 1 : 8 consignes perdues (contre 3). Semaine 6 : 0. Formation : 1 h. Trois salariés sans téléphone récent.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que montre la semaine 1 ?",
+          "choix": [
+            "Un temps d'adaptation",
+            "Une panne générale",
+            "Un échec définitif"
+          ],
+          "bonne": 0,
+          "explication": "Les débuts sont plus difficiles.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Que montre la semaine 6 ?",
+          "choix": [
+            "Personne ne l'utilise",
+            "Le cahier était meilleur",
+            "L'outil devient plus fiable que le cahier"
+          ],
+          "bonne": 2,
+          "explication": "0 consigne perdue contre 3.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel problème d'équité apparaît ?",
+          "choix": [
+            "Certains n'ont pas le matériel nécessaire",
+            "Les clients sont exclus",
+            "La formation est trop longue"
+          ],
+          "bonne": 0,
+          "explication": "Trois salariés ne peuvent pas l'utiliser correctement.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle décision le corrige ?",
+          "choix": [
+            "Fournir des tablettes de service",
+            "Garder ces trois salariés sans information",
+            "Obliger à acheter un téléphone"
+          ],
+          "bonne": 0,
+          "explication": "L'outil de travail doit être fourni.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    }
+  ]
+}

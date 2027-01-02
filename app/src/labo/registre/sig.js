@@ -1,4 +1,73 @@
 // Labos riches de la matière « sig » : un tableau d'entrées (voir docs/LABO.md pour le schéma complet).
-// Vide pour l'instant. Un agent de contenu ajoute ici ses entrées et crée ses fichiers data/<id>.json,
-// sans toucher aux fichiers des autres matières.
-export default []
+const MODULES = ['flashcards', 'qcm', 'vraiFaux', 'classer', 'cas']
+
+export default [
+  {
+    id: 'sig-systeme',
+    titre: 'Labo : le système d’information',
+    emoji: '🧠',
+    resume: 'Collecter, stocker, traiter, diffuser ; donnée et information ; PGI et processus.',
+    matiere: 'sig',
+    theme: 'sig-t1',
+    sections: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    chapitre: 'Le système d’information dans l’organisation',
+    modules: MODULES,
+    donnees: () => import('../data/sig-systeme.json'),
+    cours: [
+      { libelle: 'Fiche : le système d’information', idx: 3 },
+      { libelle: 'Fiche : l’aide à la décision', idx: 4 },
+      { libelle: 'Fiche : les processus', idx: 5 },
+    ],
+  },
+  {
+    id: 'sig-sql',
+    titre: 'Labo : bases de données et SQL',
+    emoji: '🗄️',
+    resume: 'Tables, clés, requêtes SELECT, agrégations, jointures et regroupements.',
+    matiere: 'sig',
+    theme: 'sig-t2',
+    sections: [0, 1, 2, 3, 4, 5, 6],
+    chapitre: 'Les bases de données et le langage SQL',
+    modules: MODULES,
+    donnees: () => import('../data/sig-sql.json'),
+    cours: [
+      { libelle: 'Fiche : le modèle relationnel', idx: 3 },
+      { libelle: 'Fiche : le langage SQL', idx: 4 },
+      { libelle: 'Fiche : agrégation et jointures', idx: 5 },
+    ],
+  },
+  {
+    id: 'sig-collaboratif',
+    titre: 'Labo : travail collaboratif',
+    emoji: '☁️',
+    resume: 'Coédition, cloud, droits d’accès, intelligence collective et télétravail.',
+    matiere: 'sig',
+    theme: 'sig-t3',
+    sections: [0, 1, 2, 3, 4, 5, 6, 7],
+    chapitre: 'Travail collaboratif et intelligence collective',
+    modules: MODULES,
+    donnees: () => import('../data/sig-collaboratif.json'),
+    cours: [
+      { libelle: 'Fiche : le travail collaboratif', idx: 3 },
+      { libelle: 'Fiche : l’intelligence collective', idx: 4 },
+      { libelle: 'Fiche : la transformation numérique', idx: 5 },
+    ],
+  },
+  {
+    id: 'sig-securite',
+    titre: 'Labo : réseaux et sécurité',
+    emoji: '🔐',
+    resume: 'Client-serveur, critères DICP, phishing, rançongiciel, sauvegardes et RGPD.',
+    matiere: 'sig',
+    theme: 'sig-t4',
+    sections: [0, 1, 2, 3, 4, 5, 6],
+    chapitre: 'Réseaux, sécurité et applications',
+    modules: MODULES,
+    donnees: () => import('../data/sig-securite.json'),
+    cours: [
+      { libelle: 'Fiche : les réseaux', idx: 3 },
+      { libelle: 'Fiche : la sécurité du SI', idx: 4 },
+      { libelle: 'Fiche : se protéger', idx: 5 },
+    ],
+  },
+]

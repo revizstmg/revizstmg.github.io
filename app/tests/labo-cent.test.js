@@ -9,7 +9,8 @@ const COMPLETS = ['gf-compta-regles', 'gf-tva', 'gf-facture-paie', 'gf-immos-inv
   'droit-contrat', 'droit-responsabilite', 'droit-travail', 'droit-entreprise', 'droit-creations',
   'eco-etat', 'eco-emploi', 'eco-monde', 'eco-croissance', 'eco-actualite',
   'mkg-consommateur', 'mkg-marche', 'mkg-mix', 'mkg-distribution', 'mkg-communication',
-  'rh-mobiliser', 'rh-cohesion', 'rh-communiquer', 'rh-coordination']
+  'rh-mobiliser', 'rh-cohesion', 'rh-communiquer', 'rh-coordination',
+  'sig-systeme', 'sig-sql', 'sig-collaboratif', 'sig-securite']
 const lire = (id) => JSON.parse(readFileSync(new URL(`../src/labo/data/${id}.json`, import.meta.url), 'utf8'))
 const enonce = (e) => e.item.question || e.item.texte || e.item.contexte || e.item.formule || `${e.item.titre} ${e.item.consigne}`
 // Mots et nombres de l'énoncé : deux énoncés qui partagent tout (dans n'importe quel ordre) sont le même exercice.
