@@ -108,6 +108,10 @@ carte et genre (`like`, `garde`, `partage`), donc personne ne compte deux fois. 
 ses lignes (300 ajouts par heure). Les totaux passent par `revizstmg_compteurs(cartes)`, réservée aux comptes connectés :
 elle rend un nombre, jamais qui a réagi. Les notes personnelles sur une carte restent dans la progression de l'élève.
 
+**Mur de classe et codes parent** (`20270102130000_revizstmg_mur_et_codes.sql`) : `revizstmg_mur_avant` rend les messages au-delà des
+100 derniers avec les mêmes règles que `revizstmg_mur` (auteur montré, sauf anonymat). `revizstmg_mes_messages` ne rend que les
+messages du compte connecté, pour « Télécharger mes données ». Les anciens codes parent courts ne sont plus acceptés.
+
 ## Rappels sur le téléphone (appliqué le 13 octobre 2026)
 
 `migrations/20261013175723_revizstmg_notifications.sql` et `functions/revizstmg-rappels/` :

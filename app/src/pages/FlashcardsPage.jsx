@@ -15,6 +15,7 @@ export default function FlashcardsPage() {
   const deck = (state.savedDecks || []).find((d) => d.id === deckId)
   if (!deck) return (
     <section className="card mx-auto max-w-lg space-y-3 p-6 text-center" role="status">
+      <h1 className="font-display text-xl font-semibold">Paquet introuvable</h1>
       <p className="text-sm">Ce paquet n’existe plus, ou il n’est pas encore arrivé sur cet appareil.</p>
       <Link to="/revision" className="btn-primary inline-block">Retour à la révision</Link>
     </section>

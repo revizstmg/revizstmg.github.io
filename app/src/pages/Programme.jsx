@@ -88,7 +88,7 @@ function ProgrammePage() {
             ))}
           </div>
           <p className="mt-2 px-1 text-xs text-slate-500 dark:text-slate-400">
-            {t('examsSource')} <a href={CALENDRIER.lien} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: 'var(--c-accent-texte)' }}>{CALENDRIER.source}</a>
+            {t('examsSource')} <a href={CALENDRIER.lien} target="_blank" rel="noopener noreferrer" className="font-semibold underline" style={{ color: 'var(--c-accent-texte)' }}>{tr(CALENDRIER.source)}</a>
           </p>
         </section>
       )}

@@ -69,7 +69,7 @@ export default function Landing() {
                     <span className="font-bold">{lvl.name}</span>
                     {!lvl.available && <span className="chip bg-slate-100 text-slate-400 dark:bg-slate-800">{t('soonShort')}</span>}
                   </span>
-                  <span className="block text-xs text-slate-500 dark:text-slate-400">{lvl.desc}</span>
+                  <span className="block text-xs text-slate-500 dark:text-slate-400">{tr(lvl.desc)}</span>
                 </span>
                 {lvl.available && <span className="text-slate-300" aria-hidden>{hasSpec ? (isOpen ? '▾' : '▸') : '▸'}</span>}
               </button>
@@ -93,7 +93,7 @@ export default function Landing() {
                             <span className="chip bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">{t('specialtyComing')}</span>
                           )}
                         </span>
-                        <span className="block text-xs text-slate-500 dark:text-slate-400">{sp.desc}</span>
+                        <span className="block text-xs text-slate-500 dark:text-slate-400">{tr(sp.desc)}</span>
                       </span>
                       <span className="text-slate-300" aria-hidden>▸</span>
                     </button>

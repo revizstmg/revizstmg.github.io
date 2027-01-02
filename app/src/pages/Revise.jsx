@@ -91,7 +91,7 @@ function RevisePage() {
     <div className="revision-page animate-lux space-y-9">
       <header className="revision-hero">
         <div><p className="revision-eyebrow">{m.eyebrow}</p><h1 className="font-display">{t('reviseTab')}</h1><p className="revision-headline font-display">{m.headline}</p><p className="revision-intro">{m.intro}</p><dl className="revision-stats"><div><dt>{m.worked}</dt><dd>{started.length}</dd></div><div><dt>{m.errors}</dt><dd>{(state.erreurs || []).length}</dd></div><div><dt>{m.decks}</dt><dd>{decks.length}</dd></div></dl></div>
-        <aside className="revision-session"><p className="revision-eyebrow">{m.sessionLabel}</p><h2 className="font-display">{m.sessionTitle}</h2><p>{m.sessionHelp}</p><Link to="/seance" className="revision-session-action">{m.sessionAction}<span aria-hidden>↗</span></Link></aside>
+        <aside className="revision-session" aria-label={m.sessionLabel}><p className="revision-eyebrow">{m.sessionLabel}</p><h2 className="font-display">{m.sessionTitle}</h2><p>{m.sessionHelp}</p><Link to="/seance" className="revision-session-action">{m.sessionAction}<span aria-hidden>↗</span></Link></aside>
       </header>
       {(() => {const target=nextMissionTarget(state);const mm=missionMessages[state.lang] || missionMessages.fr;return target&&<Link to={missionUrl(target)} className="card flex items-center justify-between gap-4 p-5"><span><strong className="block font-display text-xl">{mm.title}</strong><span className="mt-1 block text-sm">{mm.time}</span></span><span aria-hidden>→</span></Link>})()}
       <VacancesEntry />
@@ -134,7 +134,7 @@ function RevisePage() {
 
       <section className="card p-5" aria-labelledby="revision-subjects"><p className="kicker">À toi de choisir</p><h2 id="revision-subjects" className="mt-1 font-display text-2xl">Toutes les matières</h2><p className="mt-2 text-sm">Choisis une matière, puis le chapitre que tu veux travailler.</p><Link to="/cours" className="btn-primary mt-4 inline-flex items-center gap-3">Choisir ma matière <span aria-hidden>→</span></Link></section>
 
-      </div><aside className="revision-library space-y-7"><div><p className="kicker">{m.library}</p><h2 className="mt-2 font-display text-2xl">{m.libraryTitle}</h2></div>
+      </div><aside className="revision-library space-y-7" aria-label={m.library}><div><p className="kicker">{m.library}</p><h2 className="mt-2 font-display text-2xl">{m.libraryTitle}</h2></div>
       {/* 4) MES FLASHCARDS */}
       <section id="revision-flashcards" className="space-y-3">
         <div className="flex items-center justify-between px-1">
