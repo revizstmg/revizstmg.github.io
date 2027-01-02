@@ -1,0 +1,2001 @@
+{
+  "id": "philo-verite",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Vérité",
+      "verso": "Accord de la pensée avec son objet",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Vérité et réalité",
+      "verso": "Propriété de nos jugements ; ce qui est",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Opinion (doxa) et savoir",
+      "verso": "Croyance non fondée ; connaissance justifiée",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Allégorie de la caverne (Platon)",
+      "verso": "Passer des ombres à la lumière, des apparences au vrai",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Doute méthodique (Descartes)",
+      "verso": "Douter volontairement de tout pour trouver une certitude",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Cogito",
+      "verso": "« Je pense, donc je suis » : première certitude",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Axiome",
+      "verso": "Point de départ admis sans démonstration",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Vérités de raison et de fait (Leibniz)",
+      "verso": "Nécessaires et logiques ; constatées par l'expérience",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Réfutabilité (Popper)",
+      "verso": "Une théorie scientifique doit pouvoir être contredite par l'expérience",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Obstacle épistémologique (Bachelard)",
+      "verso": "Évidence première qui bloque la connaissance",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Certitude",
+      "verso": "Conviction subjective : on peut être certain et avoir tort",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Scepticisme",
+      "verso": "Douter sans conclure ; à distinguer du doute méthodique",
+      "section": 4,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Une pierre est-elle vraie ?",
+      "choix": [
+        "Oui, toujours",
+        "Oui, si elle est dure",
+        "Non, seuls nos jugements le sont",
+        "Non, elle est fausse"
+      ],
+      "bonne": 2,
+      "indice": "La vérité concerne ce que l'on dit.",
+      "explication": "Une chose est réelle ; un jugement est vrai ou faux.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "La doxa désigne…",
+      "choix": [
+        "la preuve",
+        "l'opinion",
+        "la science",
+        "la réalité"
+      ],
+      "bonne": 1,
+      "indice": "C'est un mot grec.",
+      "explication": "C'est une croyance non fondée.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Dans la caverne, les prisonniers prennent pour la réalité…",
+      "choix": [
+        "des rêves",
+        "des ombres",
+        "des livres",
+        "le soleil"
+      ],
+      "bonne": 1,
+      "indice": "Elles sont projetées sur la paroi.",
+      "explication": "Ce sont les apparences.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "« Je pense, donc je suis » est de…",
+      "choix": [
+        "Platon",
+        "Descartes",
+        "Popper",
+        "Leibniz"
+      ],
+      "bonne": 1,
+      "indice": "On l'appelle le cogito.",
+      "explication": "C'est la première certitude.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Une proposition admise sans démonstration est…",
+      "choix": [
+        "un fait",
+        "une opinion fausse",
+        "un mensonge",
+        "un axiome"
+      ],
+      "bonne": 3,
+      "indice": "Les mathématiques en ont besoin.",
+      "explication": "Toute démonstration part d'axiomes.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "« 2 + 2 = 4 » est une vérité…",
+      "choix": [
+        "de raison",
+        "de fait",
+        "de goût",
+        "d'opinion"
+      ],
+      "bonne": 0,
+      "indice": "Son contraire est impossible.",
+      "explication": "Elle est logique et nécessaire.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "« César a franchi le Rubicon » est une vérité…",
+      "choix": [
+        "de raison",
+        "mathématique",
+        "de fait",
+        "subjective"
+      ],
+      "bonne": 2,
+      "indice": "Cela aurait pu ne pas arriver.",
+      "explication": "Elle est établie par l'histoire.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "« Il fait 20 °C » est un jugement…",
+      "choix": [
+        "moral",
+        "objectif",
+        "faux",
+        "subjectif"
+      ],
+      "bonne": 1,
+      "indice": "Le thermomètre le dit pour tous.",
+      "explication": "Il vaut pour l'objet.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "« Il fait bon » est un jugement…",
+      "choix": [
+        "scientifique",
+        "démontré",
+        "objectif",
+        "subjectif"
+      ],
+      "bonne": 3,
+      "indice": "Un autre peut avoir froid.",
+      "explication": "Il dépend de celui qui parle.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Selon Popper, une théorie scientifique doit être…",
+      "choix": [
+        "indiscutable",
+        "réfutable",
+        "ancienne",
+        "populaire"
+      ],
+      "bonne": 1,
+      "indice": "On doit pouvoir la tester.",
+      "explication": "Une expérience doit pouvoir la contredire.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "« Obstacle épistémologique » est une expression de…",
+      "choix": [
+        "Molière",
+        "Bachelard",
+        "Orwell",
+        "Pascal"
+      ],
+      "bonne": 1,
+      "indice": "Il étudie l'histoire des sciences.",
+      "explication": "Nos évidences premières freinent la connaissance.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Dans 1984, le ministère de la Vérité…",
+      "choix": [
+        "protège les journaux",
+        "réécrit le passé",
+        "enseigne la logique",
+        "publie les preuves"
+      ],
+      "bonne": 1,
+      "indice": "Son nom est un mensonge.",
+      "explication": "Le pouvoir supprime la vérité indépendante.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Dans Le Misanthrope, Alceste veut…",
+      "choix": [
+        "toujours dire la vérité",
+        "toujours mentir",
+        "devenir roi",
+        "vivre en ville"
+      ],
+      "bonne": 0,
+      "indice": "C'est une pièce de Molière.",
+      "explication": "Sa franchise se heurte à la vie sociale.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "« À chacun sa vérité » confond…",
+      "choix": [
+        "le droit et la force",
+        "le beau et l'utile",
+        "la foi et la loi",
+        "le goût et la vérité"
+      ],
+      "bonne": 3,
+      "indice": "L'un varie, l'autre prétend valoir pour tous.",
+      "explication": "Les goûts sont personnels, les faits non.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "On peut être certain et se tromper parce que la certitude est…",
+      "choix": [
+        "une preuve",
+        "un axiome",
+        "un fait",
+        "un état subjectif"
+      ],
+      "bonne": 3,
+      "indice": "C'est un sentiment de conviction.",
+      "explication": "La vérité dépend de l'objet, pas de mon assurance.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "« Vraisemblable » veut dire…",
+      "choix": [
+        "qui est impossible",
+        "qui est prouvé",
+        "qui est faux",
+        "qui a l'air vrai"
+      ],
+      "bonne": 3,
+      "indice": "Semblable au vrai.",
+      "explication": "Le vraisemblable peut être faux.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Chez Platon, que représente le soleil ?",
+      "choix": [
+        "La chaleur",
+        "Le roi",
+        "L'opinion",
+        "L'Idée du Bien, source de vérité"
+      ],
+      "bonne": 3,
+      "indice": "C'est ce que découvre le prisonnier libéré.",
+      "explication": "Il éclaire ce qui est vraiment.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Quand le prisonnier revient dans la caverne, les autres…",
+      "choix": [
+        "se libèrent seuls",
+        "le suivent",
+        "l'élisent roi",
+        "ne le croient pas"
+      ],
+      "bonne": 3,
+      "indice": "Ils sont habitués aux ombres.",
+      "explication": "L'opinion résiste à la vérité.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Pourquoi le cogito résiste-t-il au doute ?",
+      "choix": [
+        "Douter, c'est encore penser",
+        "Tout le monde l'accepte",
+        "Il se voit",
+        "Il est écrit en latin"
+      ],
+      "bonne": 0,
+      "indice": "Que fais-je quand je doute ?",
+      "explication": "Pour penser, il faut exister.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Quelle différence sépare Descartes du sceptique ?",
+      "choix": [
+        "Descartes ne doute jamais",
+        "Le sceptique est toujours certain",
+        "Descartes doute pour trouver une certitude",
+        "Aucune"
+      ],
+      "bonne": 2,
+      "indice": "Le doute est un outil.",
+      "explication": "Le sceptique en reste au doute.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Pourquoi ne peut-on pas tout démontrer ?",
+      "choix": [
+        "On manque de papier",
+        "Il faudrait démontrer sans fin les points de départ",
+        "Tout est faux",
+        "Les preuves sont interdites"
+      ],
+      "bonne": 1,
+      "indice": "Et la preuve de la preuve ?",
+      "explication": "C'est la régression à l'infini.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "« L'horoscope dit : vous vivrez un changement. » Pourquoi Popper refuse-t-il d'y voir une science ?",
+      "choix": [
+        "Rien ne pourrait le contredire",
+        "C'est écrit en français",
+        "C'est trop récent",
+        "C'est trop précis"
+      ],
+      "bonne": 0,
+      "indice": "Peut-on prouver que c'est faux ?",
+      "explication": "L'énoncé est si vague qu'il s'accorde à tout.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "« La Terre est plate » a été cru longtemps. Que prouve ce cas ?",
+      "choix": [
+        "La vérité change avec le vote",
+        "La Terre a changé",
+        "Une croyance majoritaire peut être fausse",
+        "On ne sait jamais rien"
+      ],
+      "bonne": 2,
+      "indice": "La majorité ne fait pas la vérité.",
+      "explication": "La vérité se vérifie.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "La « post-vérité » désigne un temps où…",
+      "choix": [
+        "tout est démontré",
+        "on ne ment plus",
+        "l'émotion l'emporte sur les faits",
+        "la science a disparu"
+      ],
+      "bonne": 2,
+      "indice": "Ce qui touche compte plus que ce qui est établi.",
+      "explication": "La distinction opinion / savoir s'efface.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Pour Bachelard, la vérité scientifique est…",
+      "choix": [
+        "visible à l'œil nu",
+        "construite et rectifiée",
+        "fixée pour toujours",
+        "donnée d'avance"
+      ],
+      "bonne": 1,
+      "indice": "On la conquiert contre l'erreur.",
+      "explication": "Le savoir progresse en corrigeant ses erreurs.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "« J'ai le droit de penser que les vaccins sont magiques. » Quelle réponse est juste ?",
+      "choix": [
+        "Tu n'as pas le droit de parler",
+        "La magie est une science",
+        "Toutes les opinions sont vraies",
+        "Le droit d'avoir une opinion ne la rend pas vraie"
+      ],
+      "bonne": 3,
+      "indice": "Distingue le droit et la valeur.",
+      "explication": "La liberté d'expression ne remplace pas la preuve.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Un bâton plongé dans l'eau paraît brisé. Quel usage en fait un philosophe ?",
+      "choix": [
+        "Prouver que rien n'existe",
+        "Prouver que le bâton est cassé",
+        "Montrer que les sens peuvent tromper",
+        "Montrer que l'eau ment"
+      ],
+      "bonne": 2,
+      "indice": "Le voit-on tel qu'il est ?",
+      "explication": "L'apparence doit être corrigée par la raison.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Un scientifique change d'avis après une expérience. Est-ce une faiblesse ?",
+      "choix": [
+        "Non, car tout se vaut",
+        "Oui, il aurait dû se taire",
+        "Oui, la science ment",
+        "Non, il soumet sa théorie à l'épreuve"
+      ],
+      "bonne": 3,
+      "indice": "Pense à Popper.",
+      "explication": "Se corriger rend la connaissance plus fiable.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un enfant pense que les objets lourds tombent toujours plus vite. Quel concept éclaire cette erreur ?",
+      "choix": [
+        "Le cogito",
+        "La vérité de raison",
+        "La laïcité",
+        "L'obstacle épistémologique"
+      ],
+      "bonne": 3,
+      "indice": "Une évidence première bloque le savoir.",
+      "explication": "Il faut rompre avec l'image spontanée.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Un complotiste dit : « L'absence de preuve montre qu'on nous cache tout. » Que répondrait Popper ?",
+      "choix": [
+        "Cette idée se protège de toute réfutation",
+        "Il faut voter",
+        "Le silence est une preuve",
+        "Cette idée est très scientifique"
+      ],
+      "bonne": 0,
+      "indice": "Quel fait pourrait la contredire ?",
+      "explication": "Si tout la confirme, elle n'est pas testable.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un ami te demande ton avis sur son dessin raté. Quel problème philosophique se pose ?",
+      "choix": [
+        "Le papier est-il réel ?",
+        "Peut-on démontrer l'amitié ?",
+        "La vérité est-elle un devoir absolu ?",
+        "Le dessin est-il un axiome ?"
+      ],
+      "bonne": 2,
+      "indice": "Pense à Alceste.",
+      "explication": "La franchise peut entrer en conflit avec le respect.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "« Je doute de tout, même que je doute. » Quelle difficulté rencontre cette phrase ?",
+      "choix": [
+        "Douter de son doute, c'est encore douter",
+        "Elle est une vérité de fait",
+        "Elle prouve que rien n'existe",
+        "Elle est trop courte"
+      ],
+      "bonne": 0,
+      "indice": "Applique le raisonnement de Descartes.",
+      "explication": "L'acte de penser ne peut être supprimé.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Deux témoins sincères racontent un accident différemment. Que conclure ?",
+      "choix": [
+        "L'un des deux ment",
+        "La vérité n'existe pas",
+        "La sincérité ne garantit pas la vérité",
+        "Il y a eu deux accidents"
+      ],
+      "bonne": 2,
+      "indice": "Ils croient tous deux ce qu'ils disent.",
+      "explication": "Il faut recouper les témoignages.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Pourquoi dire que la science est « objective » ne signifie-t-il pas qu'elle est infaillible ?",
+      "choix": [
+        "Elle se décide au vote",
+        "Elle vise l'objet et se corrige",
+        "Elle ne se trompe jamais",
+        "Elle dépend des goûts"
+      ],
+      "bonne": 1,
+      "indice": "Objectif n'est pas définitif.",
+      "explication": "L'objectivité est une méthode de contrôle.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "« Il pleut » est vrai à Lille et faux à Nice au même moment. La vérité est-elle relative ?",
+      "choix": [
+        "Non, la phrase doit préciser le lieu",
+        "Non, car il pleut partout",
+        "Oui, tout est relatif",
+        "Oui, car Nice est au sud"
+      ],
+      "bonne": 0,
+      "indice": "Complète la phrase.",
+      "explication": "« Il pleut à Lille à midi » est vrai pour tous.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « Toutes les opinions se valent-elles ? » Quelle distinction permet de dépasser l'opposition ?",
+      "choix": [
+        "Opinions des anciens et opinions des modernes selon leur date",
+        "Égalité du droit de parler et inégalité devant les faits",
+        "Opinions longues et courtes",
+        "Opinions orales et écrites"
+      ],
+      "bonne": 1,
+      "indice": "« Valoir » a deux sens.",
+      "explication": "On respecte la personne sans tenir toute idée pour vraie.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « Peut-on douter de tout ? » Que peut signifier « peut-on » ?",
+      "choix": [
+        "Qui nous l'a demandé ?",
+        "Est-ce autorisé au bac ?",
+        "Est-ce possible, et est-ce souhaitable ?",
+        "Avons-nous suffisamment de temps pour douter pendant toute la journée ?"
+      ],
+      "bonne": 2,
+      "indice": "Capacité et légitimité.",
+      "explication": "Le doute total est-il réalisable, et est-il fécond ?",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « Pendant que je voulais ainsi penser que tout était faux, il fallait nécessairement que moi, qui le pensais, fusse quelque chose. » Quel est le mouvement ?",
+      "choix": [
+        "Un exemple illustre une loi",
+        "Le doute se retourne en certitude",
+        "Une opinion remplace une autre",
+        "La certitude initiale est détruite peu à peu par le doute"
+      ],
+      "bonne": 1,
+      "indice": "« Tout était faux », puis « nécessairement ».",
+      "explication": "L'acte de douter révèle l'existence de celui qui pense.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle transition relie le mieux Descartes à Popper ?",
+      "choix": [
+        "Mais une évidence intérieure suffit-elle pour connaître le monde ?",
+        "Le doute est fini",
+        "Après le XVIIᵉ siècle, nous allons maintenant parler du XXᵉ siècle",
+        "Popper a lu Descartes"
+      ],
+      "bonne": 0,
+      "indice": "Elle montre la limite du cogito.",
+      "explication": "Connaître les faits demande l'épreuve de l'expérience.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Article partagé 90 000 fois ; aucune source ; photo datant d'un autre pays. » Quel raisonnement est correct ?",
+      "choix": [
+        "Il est vrai pour ceux qui y croient",
+        "Il est probablement vrai, puisque tant de personnes l'ont partagé",
+        "Sa diffusion ne prouve rien, ses défauts obligent à douter",
+        "La photo prouve le texte"
+      ],
+      "bonne": 2,
+      "indice": "Compte les preuves, pas les partages.",
+      "explication": "Le nombre ne fonde pas la vérité.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Une copie dit : « Puisque les axiomes ne sont pas démontrés, les mathématiques sont une opinion. » Quelle réponse faire ?",
+      "choix": [
+        "Les mathématiques sont une vérité de fait",
+        "Les axiomes sont posés clairement, et les conclusions en découlent avec rigueur",
+        "Les axiomes sont démontrés par vote",
+        "C'est exact : chacun peut donc choisir le résultat qui lui convient le mieux"
+      ],
+      "bonne": 1,
+      "indice": "Opinion ou convention explicite ?",
+      "explication": "Un point de départ explicite n'est pas une croyance confuse.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Pour un devoir sur vérité et politique, quel usage d'Orwell est le meilleur ?",
+      "choix": [
+        "Réécrire le passé prive les citoyens de tout moyen de critiquer",
+        "George Orwell est un grand écrivain anglais né en 1903 en Inde",
+        "1984 se passe en 1984",
+        "Orwell aime la vérité"
+      ],
+      "bonne": 0,
+      "indice": "L'exemple doit démontrer un lien.",
+      "explication": "Sans vérité indépendante, le pouvoir n'a plus de limite.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Quel repère est central pour un sujet sur la vérité ?",
+      "choix": [
+        "Nature / culture",
+        "Légal / légitime",
+        "Opinion / savoir",
+        "Beau / agréable"
+      ],
+      "bonne": 2,
+      "indice": "L'un est fondé, l'autre non.",
+      "explication": "Il évite le relativisme.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "« C'est démontré » s'oppose à…",
+      "choix": [
+        "« c'est vérifié »",
+        "« c'est observé »",
+        "« c'est mon avis »",
+        "« c'est calculé »"
+      ],
+      "bonne": 2,
+      "indice": "Cherche ce qui n'est pas fondé.",
+      "explication": "L'avis n'apporte pas de preuve.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Descartes imagine un « malin génie » qui le trompe. À quoi sert cette fiction ?",
+      "choix": [
+        "À pousser le doute jusqu'au bout",
+        "À raconter une histoire drôle",
+        "À critiquer un roi",
+        "À prouver la magie"
+      ],
+      "bonne": 0,
+      "indice": "Il veut tester toute certitude.",
+      "explication": "Ce qui résiste à ce doute extrême sera sûr.",
+      "section": 8,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La réalité et la vérité sont deux notions distinctes.",
+      "vrai": true,
+      "explication": "L'une est ce qui est, l'autre qualifie nos jugements.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Une opinion partagée par tous devient un savoir.",
+      "vrai": false,
+      "explication": "Il lui faut une justification.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Descartes doute pour trouver une certitude.",
+      "vrai": true,
+      "explication": "Son doute est méthodique.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Les prisonniers de la caverne voient le soleil dès le début.",
+      "vrai": false,
+      "explication": "Ils ne voient que des ombres.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "« J'aime le rouge » est un jugement subjectif.",
+      "vrai": true,
+      "explication": "Il dépend de la personne.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Une théorie irréfutable est, pour Popper, la meilleure science.",
+      "vrai": false,
+      "explication": "Si rien ne peut la contredire, elle n'est pas scientifique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "On peut être sincère et se tromper.",
+      "vrai": true,
+      "explication": "La sincérité n'est pas la vérité.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "« Tous les triangles ont trois côtés » est une vérité de fait.",
+      "vrai": false,
+      "explication": "C'est une vérité de raison.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Bachelard pense que nos premières évidences peuvent nous bloquer.",
+      "vrai": true,
+      "explication": "Ce sont des obstacles épistémologiques.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Le scepticisme et le doute cartésien ont le même but.",
+      "vrai": false,
+      "explication": "L'un suspend le jugement, l'autre cherche le certain.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Une vérité scientifique peut être révisée.",
+      "vrai": true,
+      "explication": "C'est le signe d'une pensée qui se contrôle.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Le cogito est la première certitude de Descartes.",
+      "vrai": true,
+      "explication": "Il sert de fondement.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "La vérité se décide à la majorité.",
+      "vrai": false,
+      "explication": "Elle se démontre ou se vérifie.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Le dogmatisme est un danger pour la recherche de la vérité.",
+      "vrai": true,
+      "explication": "Il refuse l'examen.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Si la science se corrige, toutes les affirmations se valent.",
+      "vrai": false,
+      "explication": "Elle se corrige parce que certaines résistent mieux aux tests.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Respecter une personne n'oblige pas à approuver son opinion.",
+      "vrai": true,
+      "explication": "On peut discuter l'idée et respecter celui qui parle.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Une démonstration juste peut partir d'un axiome choisi.",
+      "vrai": true,
+      "explication": "Elle est valable à partir de ce point de départ.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "« Objectif » veut dire « qui me semble évident ».",
+      "vrai": false,
+      "explication": "Cela signifie valable indépendamment de mon ressenti.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Une erreur corrigée peut faire progresser le savoir.",
+      "vrai": true,
+      "explication": "C'est l'idée de Bachelard.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Affirmer « rien n'est vrai » pose problème.",
+      "vrai": true,
+      "explication": "Cette phrase se présente elle-même comme vraie.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Vérité de fait signifie vérité moins vraie.",
+      "vrai": false,
+      "explication": "Elle est vraie, mais aurait pu être autrement.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Le cogito ne prouve pas à lui seul l'existence du monde extérieur.",
+      "vrai": true,
+      "explication": "Il établit celle du sujet qui pense.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Dire toute la vérité est toujours la meilleure conduite morale.",
+      "vrai": false,
+      "explication": "La question se discute : respect, prudence, moment.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "La phrase « le chat est sur le tapis » est vraie si le chat est sur le tapis.",
+      "vrai": true,
+      "explication": "C'est la définition par l'accord avec l'objet.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v25",
+      "texte": "L'opinion résiste souvent à celui qui apporte la vérité.",
+      "vrai": true,
+      "explication": "Le prisonnier revenu dans la caverne n'est pas cru.",
+      "section": 3,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Qui a écrit « Je pense, donc je suis » ?",
+      "accepte": [
+        "Descartes",
+        "René Descartes"
+      ],
+      "indice": "Son doute est méthodique.",
+      "explication": "C'est le cogito.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Quel philosophe raconte l'allégorie de la caverne ?",
+      "accepte": [
+        "Platon"
+      ],
+      "indice": "Elle est dans La République.",
+      "explication": "On passe des ombres à la lumière.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel mot grec désigne l'opinion ?",
+      "accepte": [
+        "doxa",
+        "la doxa"
+      ],
+      "indice": "Quatre lettres.",
+      "explication": "Il s'oppose à l'épistémè, le savoir.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Quel philosophe fait de la réfutabilité le critère de la science ?",
+      "accepte": [
+        "Popper",
+        "Karl Popper"
+      ],
+      "indice": "Son prénom est Karl.",
+      "explication": "Une théorie doit pouvoir être contredite.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel philosophe distingue vérités de raison et vérités de fait ?",
+      "accepte": [
+        "Leibniz"
+      ],
+      "indice": "Il est allemand, aussi mathématicien.",
+      "explication": "Les unes sont nécessaires, les autres contingentes.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quel mot latin résume « je pense » chez Descartes ?",
+      "accepte": [
+        "cogito",
+        "le cogito"
+      ],
+      "indice": "Cogito, ergo sum.",
+      "explication": "C'est le socle du savoir.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« On connaît contre une connaissance antérieure, en détruisant des connaissances mal faites. » Quel philosophe ?",
+      "accepte": [
+        "Bachelard",
+        "Gaston Bachelard"
+      ],
+      "indice": "Il parle d'obstacles.",
+      "explication": "La vérité se construit en corrigeant l'erreur.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Dans 1984, quel est le nom de la langue inventée par le pouvoir ?",
+      "accepte": [
+        "novlangue",
+        "la novlangue"
+      ],
+      "indice": "Nouvelle langue.",
+      "explication": "Réduire les mots réduit la pensée.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Comment appelle-t-on un point de départ admis sans démonstration ?",
+      "accepte": [
+        "axiome",
+        "un axiome"
+      ],
+      "indice": "Les mathématiques en utilisent.",
+      "explication": "Toute démonstration en suppose.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Dans quelle pièce Alceste veut-il toujours dire la vérité ?",
+      "accepte": [
+        "Le Misanthrope",
+        "Misanthrope"
+      ],
+      "indice": "Molière en est l'auteur.",
+      "explication": "Le titre désigne celui qui fuit les hommes.",
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Opinion ou savoir ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Opinion"
+        },
+        {
+          "id": "c2",
+          "libelle": "Savoir"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Ce quartier est mal fréquenté, tout le monde le dit »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« L'eau est composée d'hydrogène et d'oxygène »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Les jeunes ne lisent plus »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« 7 est un nombre premier »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Objectif ou subjectif ?",
+      "consigne": "Classe chaque jugement.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Objectif"
+        },
+        {
+          "id": "c2",
+          "libelle": "Subjectif"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cette table est jolie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Ce film est ennuyeux",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Ce film dure deux heures",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Cette table mesure 1,20 m",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque auteur son chemin vers le vrai",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Platon"
+        },
+        {
+          "id": "c2",
+          "libelle": "Descartes"
+        },
+        {
+          "id": "c3",
+          "libelle": "Popper"
+        },
+        {
+          "id": "c4",
+          "libelle": "Bachelard"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Tester pour réfuter",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Franchir des obstacles",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Douter avec méthode",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Sortir de la caverne",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Vérité de raison ou de fait ?",
+      "consigne": "Classe chaque vérité.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "De raison"
+        },
+        {
+          "id": "c2",
+          "libelle": "De fait"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un carré a quatre côtés",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "5 + 7 = 12",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Paris est la capitale de la France",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Il a neigé hier à Lyon",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Les symboles de la caverne",
+      "consigne": "Associe chaque image à son sens.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Apparences"
+        },
+        {
+          "id": "c2",
+          "libelle": "Ignorance"
+        },
+        {
+          "id": "c3",
+          "libelle": "Philosophie"
+        },
+        {
+          "id": "c4",
+          "libelle": "Vérité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le regard qui se retourne",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Les ombres",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le soleil",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "La sortie difficile",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Les chaînes",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Réfutable ou non ?",
+      "consigne": "Classe chaque énoncé selon Popper.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Réfutable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Non réfutable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Tous les cygnes sont blancs »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Un esprit invisible et indétectable m'accompagne »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Il vous arrivera quelque chose »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Ce métal fond à 660 °C »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Doute méthodique ou scepticisme ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Doute méthodique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Scepticisme"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« On ne saura jamais rien »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Inutile de chercher »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Je doute pour vérifier »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Je cherche un point sûr »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Réflexe critique ou réflexe risqué ?",
+      "consigne": "Devant une information en ligne. Classe chaque réaction.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Critique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Risqué"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Comparer plusieurs médias",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Croire parce qu'un ami l'a dit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Chercher la source première",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Vérifier la date",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Partager parce que c'est choquant",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Que vaut cet argument ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Fondé"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fragile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "C'est vrai depuis toujours",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Tout le monde le pense",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La démonstration part d'axiomes clairs",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Trois études indépendantes concordent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Une célébrité l'affirme",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Construire trois parties",
+      "consigne": "Sujet : « Peut-on douter de tout ? » Place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Oui"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Il y a une limite"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Dépassement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le doute est un outil pour mieux savoir",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Celui qui doute existe",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Les sens nous trompent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Douter, c'est penser",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Un raisonnement peut être faux",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Le chemin de Descartes",
+      "consigne": "Classe chaque étape.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Ce que le doute emporte"
+        },
+        {
+          "id": "c2",
+          "libelle": "Ce qui résiste"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Les sens",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Le monde extérieur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Les raisonnements",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "J'existe",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Je pense",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c12",
+      "titre": "« À chacun sa vérité » : possible ou non ?",
+      "consigne": "Classe chaque question selon que plusieurs réponses peuvent coexister.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Plusieurs réponses possibles"
+        },
+        {
+          "id": "c2",
+          "libelle": "Une réponse à établir"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ce médicament agit-il ?",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Quelle musique préfères-tu ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Combien d'habitants a cette ville ?",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Quel est le meilleur dessert ?",
+          "categorie": "c1"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les écrans de la grotte",
+      "contexte": "Des adolescents ne connaissent un pays que par de courtes vidéos. L'un d'eux y voyage et raconte autre chose. On lui répond : « N'importe quoi ! »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que représentent les vidéos ?",
+          "choix": [
+            "Les axiomes",
+            "Les ombres",
+            "Le soleil"
+          ],
+          "bonne": 1,
+          "explication": "Elles ne montrent que des apparences.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Qui joue le prisonnier libéré ?",
+          "choix": [
+            "Celui qui voyage",
+            "Le pays",
+            "Celui qui filme"
+          ],
+          "bonne": 0,
+          "explication": "Il a vu autre chose.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Que montre la réaction des autres ?",
+          "choix": [
+            "La vérité est un vote",
+            "L'opinion résiste",
+            "Le voyage est un mensonge"
+          ],
+          "bonne": 1,
+          "explication": "Comme dans l'allégorie de Platon.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Certaine, mais en retard",
+      "contexte": "Mona est certaine que son train part à 8 h 10. Il est parti à 8 h 02.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Mona ment-elle ?",
+          "choix": [
+            "On ne peut pas savoir",
+            "Oui",
+            "Non, elle se trompe"
+          ],
+          "bonne": 2,
+          "explication": "Elle est sincère.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Que montre ce cas ?",
+          "choix": [
+            "La vérité dépend de Mona",
+            "Les trains mentent",
+            "La certitude n'est pas la vérité"
+          ],
+          "bonne": 2,
+          "explication": "La conviction ne change pas le fait.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Comment vérifier ?",
+          "choix": [
+            "Consulter l'horaire réel",
+            "Demander si elle est sûre",
+            "Faire voter le quai"
+          ],
+          "bonne": 0,
+          "explication": "On confronte le jugement à l'objet.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Deux théories sur la pluie",
+      "contexte": "A : « Il pleuvra demain entre 14 h et 16 h. » B : « Il pleuvra un jour ou l'autre. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle théorie prend le plus de risques ?",
+          "choix": [
+            "B",
+            "Les deux autant",
+            "A"
+          ],
+          "bonne": 2,
+          "explication": "Elle peut être contredite demain.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Laquelle Popper préfère-t-il ?",
+          "choix": [
+            "Aucune",
+            "A, parce qu'elle est réfutable",
+            "B, parce qu'elle est sûre"
+          ],
+          "bonne": 1,
+          "explication": "Un énoncé testable apprend quelque chose.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "S'il ne pleut pas demain, que devient A ?",
+          "choix": [
+            "Elle devient un axiome",
+            "Elle est réfutée",
+            "Elle est vraie quand même"
+          ],
+          "bonne": 1,
+          "explication": "Le fait la contredit.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le débat sur la photo",
+      "contexte": "Une photo montre une foule immense. Un média affirme : « Un million de personnes. » Des chercheurs comptent 180 000.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "La photo est-elle une preuve suffisante ?",
+          "choix": [
+            "Oui, l'image suffit",
+            "Non, il faut une méthode de comptage",
+            "Oui, si elle est nette"
+          ],
+          "bonne": 1,
+          "explication": "Une image s'interprète.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Comment vérifier le chiffre des chercheurs ?",
+          "choix": [
+            "Examiner et refaire leur calcul",
+            "Regarder leur diplôme seulement",
+            "Compter les partages"
+          ],
+          "bonne": 0,
+          "explication": "La méthode doit être contrôlable.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "« Chacun son chiffre », conclut un internaute. Que répondre ?",
+          "choix": [
+            "Il a raison",
+            "La foule n'existe pas",
+            "Le nombre réel ne dépend pas de nos préférences"
+          ],
+          "bonne": 2,
+          "explication": "C'est une question de fait.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "La maladie cachée",
+      "contexte": "Un médecin hésite à annoncer un diagnostic grave à une patiente qui dit : « Je ne veux rien savoir ce soir. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelles valeurs s'opposent ?",
+          "choix": [
+            "La beauté et l'utilité",
+            "La force et le droit",
+            "La vérité et le respect de la volonté"
+          ],
+          "bonne": 2,
+          "explication": "Le devoir de dire rencontre une demande.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quel personnage de Molière dirait tout, tout de suite ?",
+          "choix": [
+            "Tartuffe",
+            "Alceste",
+            "Harpagon"
+          ],
+          "bonne": 1,
+          "explication": "Il refuse tout arrangement.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quelle solution concilie les deux ?",
+          "choix": [
+            "L'annoncer à tout l'hôpital",
+            "Mentir pour toujours",
+            "Dire la vérité plus tard, avec son accord"
+          ],
+          "bonne": 2,
+          "explication": "Le moment et la manière comptent aussi.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « La majorité a-t-elle toujours raison ? »",
+      "contexte": "Au brouillon : vote, Terre plate, caverne, démocratie, « raison », « toujours ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel double sens de « avoir raison » exploiter ?",
+          "choix": [
+            "Dire le vrai, ou être légitime pour décider",
+            "Parler fort, ou parler bas",
+            "Être nombreux, ou être seul"
+          ],
+          "bonne": 0,
+          "explication": "Vérité et décision politique diffèrent.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel exemple montre l'erreur d'une majorité ?",
+          "choix": [
+            "Le cogito",
+            "La Terre plate",
+            "Le vote d'un budget"
+          ],
+          "bonne": 1,
+          "explication": "Une croyance partagée peut être fausse.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Dans quel domaine le vote garde-t-il un sens ?",
+          "choix": [
+            "Les lois physiques",
+            "Les choix collectifs",
+            "Les démonstrations"
+          ],
+          "bonne": 1,
+          "explication": "On décide ensemble ce que l'on veut faire.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion est la plus précise ?",
+          "choix": [
+            "La majorité dit toujours le vrai",
+            "La majorité se trompe toujours",
+            "La majorité peut décider, elle ne rend pas vrai"
+          ],
+          "bonne": 2,
+          "explication": "On sépare le fait et la décision.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Platon",
+      "contexte": "« Ne penses-tu pas qu'il serait embarrassé et qu'il trouverait les ombres de tout à l'heure plus vraies que les objets qu'on lui montre maintenant ? » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De qui parle-t-on ?",
+          "choix": [
+            "Du prisonnier qu'on vient de libérer",
+            "Du soleil",
+            "Du philosophe au pouvoir"
+          ],
+          "bonne": 0,
+          "explication": "Il passe des ombres aux objets.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Que montre son embarras ?",
+          "choix": [
+            "Les ombres sont réelles",
+            "La vérité demande un effort d'adaptation",
+            "La vérité est laide"
+          ],
+          "bonne": 1,
+          "explication": "Quitter l'opinion est pénible.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Pourquoi les ombres lui semblent-elles « plus vraies » ?",
+          "choix": [
+            "Il y est habitué",
+            "Elles sont démontrées",
+            "Elles sont plus grandes"
+          ],
+          "bonne": 0,
+          "explication": "L'habitude tient lieu de preuve.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle portée donner au texte ?",
+          "choix": [
+            "L'éducation est une conversion du regard",
+            "Il faut rester dans la caverne",
+            "L'éducation est inutile"
+          ],
+          "bonne": 0,
+          "explication": "Apprendre, c'est changer de regard.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : « La science dit-elle toute la vérité ? »",
+      "contexte": "Document : A : « La science a déjà changé d'avis. » B : « Ses résultats sont testés. » C : « Elle ne dit pas ce qui est juste. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle thèse A peut-il soutenir sérieusement ?",
+          "choix": [
+            "La science ment",
+            "La vérité scientifique est révisable",
+            "Tout se vaut"
+          ],
+          "bonne": 1,
+          "explication": "La révision n'est pas un mensonge.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quel auteur soutient B ?",
+          "choix": [
+            "Molière",
+            "Orwell",
+            "Popper"
+          ],
+          "bonne": 2,
+          "explication": "L'épreuve de la réfutation.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Quelle limite signale C ?",
+          "choix": [
+            "La justice est un calcul",
+            "La science établit des faits, pas des valeurs",
+            "La science est trop jeune"
+          ],
+          "bonne": 1,
+          "explication": "Le juste relève d'un autre débat.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Quelle thèse finale réunit les trois ?",
+          "choix": [
+            "Elle ne dit rien",
+            "Elle est fiable dans son domaine, sans épuiser toutes les questions",
+            "Elle dit tout"
+          ],
+          "bonne": 1,
+          "explication": "On délimite son domaine.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    }
+  ]
+}

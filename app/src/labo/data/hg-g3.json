@@ -1,0 +1,1993 @@
+{
+  "id": "hg-g3",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Atouts de la France",
+      "verso": "Paris, 2ᵉ ZEE mondiale, FTN, UE, culture",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Marché unique",
+      "verso": "Libre circulation des biens, services, capitaux et personnes dans l'UE",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Traité de Rome",
+      "verso": "1957 : la France est membre fondateur",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Traité de Maastricht",
+      "verso": "1992 : création de l'Union européenne",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Euro",
+      "verso": "Mis en circulation en 2002",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Kourou",
+      "verso": "Centre spatial situé en Guyane",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Ultramarin",
+      "verso": "Qui se rapporte à l'outre-mer",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Attractivité",
+      "verso": "Capacité d'un territoire à attirer entreprises, talents et touristes",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Façade maritime",
+      "verso": "Littoral équipé de grands ports et ouvert sur le monde",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "« France périphérique »",
+      "verso": "Espaces ruraux ou industriels moins bien intégrés",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Rayonnement de la France",
+      "verso": "Francophonie, diplomatie, culture, siège permanent à l'ONU",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Roissy",
+      "verso": "Grand aéroport de Paris : un hub aérien",
+      "section": 7,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Quelle est la seule métropole française de rang mondial ?",
+      "choix": [
+        "Dijon",
+        "Rennes",
+        "Paris",
+        "Nice"
+      ],
+      "bonne": 2,
+      "indice": "C'est la capitale.",
+      "explication": "Elle concentre les fonctions de commandement.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Dans quel territoire se trouve le centre spatial de Kourou ?",
+      "choix": [
+        "La Corse",
+        "La Guyane",
+        "La Réunion",
+        "La Martinique"
+      ],
+      "bonne": 1,
+      "indice": "Il est en Amérique du Sud.",
+      "explication": "Il montre le rayonnement scientifique de la France.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "En quelle année est signé le traité de Rome ?",
+      "choix": [
+        "1945",
+        "1992",
+        "1957",
+        "2002"
+      ],
+      "bonne": 2,
+      "indice": "C'est dans les années 1950.",
+      "explication": "La France est l'un des six fondateurs.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Quel traité crée l'Union européenne ?",
+      "choix": [
+        "Maastricht",
+        "Lisbonne",
+        "Versailles",
+        "Rome"
+      ],
+      "bonne": 0,
+      "indice": "Il est signé en 1992.",
+      "explication": "Il prépare aussi la monnaie unique.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Combien d'États compte l'UE ?",
+      "choix": [
+        "35",
+        "12",
+        "50",
+        "27"
+      ],
+      "bonne": 3,
+      "indice": "Ils étaient 28 avant le départ du Royaume-Uni.",
+      "explication": "L'UE compte 27 États.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Quelle monnaie partagent une partie des États de l'UE ?",
+      "choix": [
+        "Le dollar",
+        "Le franc",
+        "L'euro",
+        "La livre"
+      ],
+      "bonne": 2,
+      "indice": "Les pièces circulent depuis 2002.",
+      "explication": "Tous les membres ne l'utilisent pas.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Quel grand port se trouve sur la Manche ?",
+      "choix": [
+        "Lyon",
+        "Le Havre",
+        "Strasbourg",
+        "Marseille"
+      ],
+      "bonne": 1,
+      "indice": "Il est à l'embouchure de la Seine.",
+      "explication": "Il ouvre la région parisienne sur le monde.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel rang mondial occupe la ZEE française ?",
+      "choix": [
+        "Le 1ᵉʳ",
+        "Le 10ᵉ",
+        "Le 27ᵉ",
+        "Le 2ᵉ"
+      ],
+      "bonne": 3,
+      "indice": "Juste derrière la première.",
+      "explication": "Grâce à l'outre-mer.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "« Ultramarin » qualifie…",
+      "choix": [
+        "la montagne",
+        "la capitale",
+        "l'outre-mer",
+        "la frontière allemande"
+      ],
+      "bonne": 2,
+      "indice": "« Au-delà de la mer ».",
+      "explication": "Ce sont les territoires français hors d'Europe.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Où la France a-t-elle un siège permanent ?",
+      "choix": [
+        "Au port de Singapour",
+        "Au Congrès américain",
+        "À la Bourse de Tokyo",
+        "Au Conseil de sécurité de l'ONU"
+      ],
+      "bonne": 3,
+      "indice": "Cinq pays en disposent.",
+      "explication": "C'est un outil de sa puissance diplomatique.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "La francophonie désigne…",
+      "choix": [
+        "les ports français",
+        "l'ensemble des personnes et pays qui parlent français",
+        "les fromages français",
+        "l'armée française"
+      ],
+      "bonne": 1,
+      "indice": "« Phonie » évoque la voix.",
+      "explication": "C'est un moyen de rayonnement culturel.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Dans quel secteur les FTN françaises sont-elles réputées ?",
+      "choix": [
+        "Le riz",
+        "Les diamants",
+        "Le luxe",
+        "Le pétrole du golfe"
+      ],
+      "bonne": 2,
+      "indice": "On pense à la mode et aux parfums.",
+      "explication": "L'aéronautique et l'agroalimentaire aussi.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Associe le bon exemple : « point de passage ».",
+      "choix": [
+        "Kourou",
+        "Le canal de Suez",
+        "L'euro",
+        "Paris"
+      ],
+      "bonne": 1,
+      "indice": "C'est un passage maritime.",
+      "explication": "Une notion se retient avec un exemple précis.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi l'outre-mer est-il un atout ?",
+      "choix": [
+        "Il donne une présence sur tous les océans",
+        "Il remplace Paris",
+        "Il réduit les distances",
+        "Il supprime les inégalités"
+      ],
+      "bonne": 0,
+      "indice": "Regarde une carte du monde.",
+      "explication": "Il ouvre aussi une immense ZEE.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Que permet la libre circulation des personnes ?",
+      "choix": [
+        "Changer de monnaie chaque jour",
+        "Travailler dans un autre pays de l'UE",
+        "Ne plus payer d'impôts",
+        "Voter dans tous les pays du monde"
+      ],
+      "bonne": 1,
+      "indice": "Un Français peut s'installer à Madrid.",
+      "explication": "C'est l'une des quatre libertés du marché unique.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Laquelle n'est pas une liberté du marché unique ?",
+      "choix": [
+        "La libre circulation des armées",
+        "Celle des capitaux",
+        "Celle des biens",
+        "Celle des services"
+      ],
+      "bonne": 0,
+      "indice": "Il y en a quatre.",
+      "explication": "Biens, services, capitaux, personnes.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Quel reproche fait-on au poids de Paris ?",
+      "choix": [
+        "Il n'attire personne",
+        "Il n'a pas d'aéroport",
+        "Il est trop loin de l'Europe",
+        "Il concentre les richesses au détriment du reste"
+      ],
+      "bonne": 3,
+      "indice": "Pense au reste du territoire.",
+      "explication": "C'est le débat sur la France périphérique.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Pourquoi les façades maritimes sont-elles bien intégrées ?",
+      "choix": [
+        "Elles sont en montagne",
+        "Elles sont loin des ports",
+        "Elles sont ouvertes sur les échanges mondiaux",
+        "Elles sont vides"
+      ],
+      "bonne": 2,
+      "indice": "Regarde Le Havre ou Marseille.",
+      "explication": "Les flux y entrent et en sortent.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Quel est le premier partenaire commercial de la France ?",
+      "choix": [
+        "La Russie",
+        "Le Brésil",
+        "L'Australie",
+        "L'Union européenne"
+      ],
+      "bonne": 3,
+      "indice": "Ce sont ses voisins.",
+      "explication": "Elle y réalise l'essentiel de ses échanges.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Avec quel pays la France forme-t-elle souvent le « moteur » de l'Europe ?",
+      "choix": [
+        "La Turquie",
+        "La Suisse",
+        "L'Allemagne",
+        "La Norvège"
+      ],
+      "bonne": 2,
+      "indice": "C'est un voisin à l'est.",
+      "explication": "Ils ont porté la construction européenne.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "La France est un « carrefour » car elle…",
+      "choix": [
+        "relie le nord et le sud de l'Europe",
+        "n'a pas de frontière",
+        "est une île",
+        "est isolée"
+      ],
+      "bonne": 0,
+      "indice": "Regarde sa position sur la carte.",
+      "explication": "Elle est ouverte sur plusieurs voisins et plusieurs mers.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Qu'est-ce qui augmente l'attractivité d'une ville ?",
+      "choix": [
+        "L'absence d'emplois",
+        "De bons transports et des universités",
+        "Des loyers inconnus",
+        "Des routes coupées"
+      ],
+      "bonne": 1,
+      "indice": "Qu'est-ce qui fait venir une entreprise ?",
+      "explication": "Talents et réseaux attirent les investissements.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Quelle limite freine la puissance française ?",
+      "choix": [
+        "L'absence de diplomatie",
+        "Le manque de littoral",
+        "L'absence de langue",
+        "La concurrence des pays émergents"
+      ],
+      "bonne": 3,
+      "indice": "Pense à la Chine ou à l'Inde.",
+      "explication": "Son poids relatif diminue.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Pourquoi dit-on « puissance moyenne » ?",
+      "choix": [
+        "Elle pèse dans le monde sans rivaliser avec les géants",
+        "Elle n'a pas d'armée",
+        "Elle est sans influence",
+        "Elle est au milieu de la carte"
+      ],
+      "bonne": 0,
+      "indice": "Compare avec les États-Unis ou la Chine.",
+      "explication": "Elle « compte » malgré une taille modeste.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Quelle méthode aide à retenir une carte ?",
+      "choix": [
+        "Apprendre la source par cœur",
+        "La refaire de mémoire avec ses repères",
+        "La regarder une seule fois",
+        "Ne retenir que les couleurs"
+      ],
+      "bonne": 1,
+      "indice": "On teste sa mémoire.",
+      "explication": "Décrire à l'oral aide aussi.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Une ville frontalière voit 30 000 habitants travailler au Luxembourg. Que montre ce cas ?",
+      "choix": [
+        "L'intégration européenne transforme les territoires de frontière",
+        "La frontière est fermée",
+        "L'outre-mer s'agrandit",
+        "La ville est en marge de tout"
+      ],
+      "bonne": 0,
+      "indice": "Pense à la libre circulation.",
+      "explication": "La frontière devient une interface.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Pourquoi lancer des fusées depuis la Guyane ?",
+      "choix": [
+        "Elle est proche de l'équateur et ouverte sur l'océan",
+        "Elle est proche de Paris",
+        "Elle est très peuplée",
+        "Elle est froide"
+      ],
+      "bonne": 0,
+      "indice": "La rotation de la Terre aide au lancement.",
+      "explication": "C'est un atout ultramarin pour l'Europe spatiale.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Une usine textile du Nord ferme, un laboratoire ouvre à Lyon. Quelle évolution illustre ce cas ?",
+      "choix": [
+        "La fin des métropoles",
+        "Le renforcement des métropoles et le recul d'anciens espaces industriels",
+        "Le retour à la campagne",
+        "La hausse de la pêche"
+      ],
+      "bonne": 1,
+      "indice": "Compare les deux territoires.",
+      "explication": "La mondialisation sélectionne aussi en France.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Une ligne à grande vitesse met Bordeaux à deux heures de Paris. Quel effet double peut-elle avoir ?",
+      "choix": [
+        "Une ZEE plus grande",
+        "Plus d'attractivité, mais des loyers en hausse",
+        "Moins de voyageurs et moins d'emplois",
+        "La disparition de Paris"
+      ],
+      "bonne": 1,
+      "indice": "Cherche un gagnant et un perdant.",
+      "explication": "La connexion attire et renchérit.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Quel exemple relève de la puissance douce (culture, influence) ?",
+      "choix": [
+        "Un porte-avions",
+        "Une base militaire",
+        "Un festival de cinéma connu dans le monde",
+        "Un sous-marin"
+      ],
+      "bonne": 2,
+      "indice": "Elle séduit au lieu de contraindre.",
+      "explication": "La culture contribue au rayonnement.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Quel territoire cumule atout et difficulté ?",
+      "choix": [
+        "Lyon : aucune université",
+        "La Guyane : centre spatial et fort chômage",
+        "La Manche : aucun port",
+        "Paris : aucun avantage"
+      ],
+      "bonne": 1,
+      "indice": "Il faut les deux aspects.",
+      "explication": "Un atout local ne suffit pas à développer tout un territoire.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Une entreprise française vend en Italie sans droit de douane. Pourquoi ?",
+      "choix": [
+        "Elle fraude",
+        "L'Italie appartient à la France",
+        "L'euro supprime les impôts",
+        "Les biens circulent librement dans le marché unique"
+      ],
+      "bonne": 3,
+      "indice": "Les deux pays sont dans l'UE.",
+      "explication": "Le marché unique supprime les douanes internes.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Un maire veut rendre sa ville attractive. Quelle décision agit sur les entreprises ?",
+      "choix": [
+        "Changer le nom des rues",
+        "Fermer l'université",
+        "Réduire les horaires de la mairie",
+        "Améliorer la gare et la formation"
+      ],
+      "bonne": 3,
+      "indice": "Que recherchent-elles ?",
+      "explication": "Accès et main-d'œuvre qualifiée comptent.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Un parfum est conçu à Paris, fabriqué en France et vendu à Shanghai. Quel atout illustre-t-il ?",
+      "choix": [
+        "Le siège à l'ONU",
+        "La francophonie",
+        "Le rayonnement de FTN du luxe",
+        "La pêche"
+      ],
+      "bonne": 2,
+      "indice": "Quel est le secteur ?",
+      "explication": "La marque et l'image portent l'exportation.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un élève écrit : « La France est présente partout. » Quel ajout rend la phrase utile ?",
+      "choix": [
+        "« …depuis toujours »",
+        "« …et c'est bien »",
+        "« …par exemple dans le Pacifique avec la Nouvelle-Calédonie »",
+        "« …comme chacun sait »"
+      ],
+      "bonne": 2,
+      "indice": "Il manque un lieu.",
+      "explication": "Une notion s'appuie sur un exemple localisé.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « Les territoires français face à la mondialisation ». Quel plan répond au pluriel « territoires » ?",
+      "choix": [
+        "Paris dans l'Antiquité ; Paris au Moyen Âge ; Paris depuis la fin du XXᵉ siècle",
+        "Ceux qui gagnent ; ceux qui peinent ; les politiques pour réduire l'écart",
+        "L'euro ; Rome ; Maastricht",
+        "Paris ; Paris ; Paris"
+      ],
+      "bonne": 1,
+      "indice": "Il faut comparer plusieurs espaces.",
+      "explication": "Le plan montre une intégration inégale.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « 97 % de la ZEE française vient de l'outre-mer. » Quelle déduction est juste ?",
+      "choix": [
+        "L'outre-mer est au centre de l'Europe",
+        "La pêche est interdite",
+        "La France métropolitaine ne possède aucun littoral, ni port, ni accès à la mer",
+        "Sans ces territoires, la France ne serait pas une grande puissance maritime"
+      ],
+      "bonne": 3,
+      "indice": "Que resterait-il sans eux ?",
+      "explication": "Son rang mondial dépend de l'outre-mer.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Île-de-France : 18 % de la population, 31 % du PIB. » Que signifie cet écart ?",
+      "choix": [
+        "La région compte plus d'habitants que tout le reste du pays réuni",
+        "La région produit plus que son poids démographique",
+        "La région s'appauvrit",
+        "Il y a une erreur"
+      ],
+      "bonne": 1,
+      "indice": "Compare 18 et 31.",
+      "explication": "La richesse est concentrée dans la métropole mondiale.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Un candidat affirme : « L'UE a supprimé les États. » Quelle correction est exacte ?",
+      "choix": [
+        "Les États partagent certaines compétences et en gardent d'autres",
+        "C'est exact depuis le traité de Rome, signé en 1957 par les six pays fondateurs",
+        "L'UE est un pays",
+        "La France a quitté l'UE"
+      ],
+      "bonne": 0,
+      "indice": "Il reste un gouvernement français.",
+      "explication": "L'intégration est poussée, sans faire disparaître les États.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Quelle phrase nuance le mieux la puissance française ?",
+      "choix": [
+        "Influente par ses réseaux, elle agit souvent avec ses partenaires européens",
+        "La France est la première puissance",
+        "La France est un pays d'Europe de l'Ouest, avec une capitale et de nombreuses régions",
+        "La France n'a plus aucun poids"
+      ],
+      "bonne": 0,
+      "indice": "Atout et limite à la fois.",
+      "explication": "L'UE amplifie une puissance moyenne.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : une photo montre un port moderne, puis au fond une friche industrielle. Quelle analyse est la plus riche ?",
+      "choix": [
+        "La photo montre de l'eau, des bâtiments, des grues, du ciel et quelques nuages",
+        "La photo est ancienne",
+        "Le port est fermé",
+        "Un même lieu juxtapose intégration et déclin"
+      ],
+      "bonne": 3,
+      "indice": "Deux plans, deux dynamiques.",
+      "explication": "On interprète le contraste au lieu d'énumérer.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Quel argument soutient l'idée que l'outre-mer est mal exploité comme atout ?",
+      "choix": [
+        "Un chômage élevé malgré des ressources et une position uniques",
+        "Un centre spatial",
+        "Une ZEE très vaste",
+        "Des plages appréciées des touristes venus de l'Hexagone et des pays voisins"
+      ],
+      "bonne": 0,
+      "indice": "Cherche le contraste.",
+      "explication": "Le potentiel ne profite pas assez aux habitants.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Lequel est un atout du territoire français ?",
+      "choix": [
+        "L'isolement",
+        "Un seul voisin",
+        "L'absence de mer",
+        "De bons réseaux de transport"
+      ],
+      "bonne": 3,
+      "indice": "Il facilite les échanges.",
+      "explication": "La France a aussi une position de carrefour.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Le rayonnement scientifique de la France s'appuie sur…",
+      "choix": [
+        "les frontières",
+        "la pêche seule",
+        "la recherche et l'espace",
+        "le tourisme seul"
+      ],
+      "bonne": 2,
+      "indice": "Pense à Kourou.",
+      "explication": "La science contribue à l'influence d'un pays.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Pourquoi l'intégration européenne fait-elle débat ?",
+      "choix": [
+        "Elle interdit le commerce",
+        "Elle partage des décisions et avive la concurrence",
+        "Elle ferme les frontières internes",
+        "Elle supprime les langues"
+      ],
+      "bonne": 1,
+      "indice": "Cherche ce que certains craignent.",
+      "explication": "Souveraineté et emplois sont au cœur des discussions.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "Pourquoi les frontières de l'Est de la France sont-elles dynamiques ?",
+      "choix": [
+        "Elles touchent des régions riches de l'UE",
+        "Elles sont fermées",
+        "Elles sont au bord de l'océan",
+        "Elles sont désertes"
+      ],
+      "bonne": 0,
+      "indice": "Regarde les voisins : Allemagne, Luxembourg, Suisse.",
+      "explication": "Les échanges et le travail transfrontalier y sont intenses.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q47",
+      "question": "Pourquoi Paris est-il appelé « porte d'entrée » de la France ?",
+      "choix": [
+        "On y paie un droit de douane",
+        "La mer y est proche",
+        "La ville a des remparts",
+        "Voyageurs, sièges et capitaux étrangers y arrivent d'abord"
+      ],
+      "bonne": 3,
+      "indice": "Pense à Roissy et à la bourse.",
+      "explication": "La métropole relie le pays aux flux mondiaux.",
+      "section": 7,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La France est membre fondateur de la construction européenne.",
+      "vrai": true,
+      "explication": "Elle signe le traité de Rome.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Tous les pays de l'UE utilisent l'euro.",
+      "vrai": false,
+      "explication": "Une partie seulement.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Marseille est ouverte sur la Méditerranée.",
+      "vrai": true,
+      "explication": "C'est un grand port français.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "La France possède la plus grande ZEE du monde.",
+      "vrai": false,
+      "explication": "Elle a la deuxième.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Roissy est un hub aérien.",
+      "vrai": true,
+      "explication": "Il relie Paris au reste du monde.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le territoire français est parfaitement homogène.",
+      "vrai": false,
+      "explication": "Il est contrasté.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "La France participe à l'Europe spatiale.",
+      "vrai": true,
+      "explication": "Kourou en est la base de lancement.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Certaines zones rurales sont moins bien intégrées.",
+      "vrai": true,
+      "explication": "Transports et services y manquent parfois.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Le traité de Maastricht date de 1957.",
+      "vrai": false,
+      "explication": "C'est le traité de Rome ; Maastricht date de 1992.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Un territoire attractif fait venir des touristes et des entreprises.",
+      "vrai": true,
+      "explication": "C'est la définition de l'attractivité.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "La France n'a aucune firme transnationale.",
+      "vrai": false,
+      "explication": "Elle en a dans le luxe, l'aéronautique, l'agroalimentaire.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Une frontière ouverte peut dynamiser une région.",
+      "vrai": true,
+      "explication": "Échanges et emplois transfrontaliers s'y développent.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "La culture contribue à la puissance d'un pays.",
+      "vrai": true,
+      "explication": "C'est une forme d'influence.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Une notion sans exemple suffit à l'épreuve.",
+      "vrai": false,
+      "explication": "L'exemple précis fait la différence.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Le poids de Paris ne profite qu'aux Parisiens.",
+      "vrai": false,
+      "explication": "Il rapporte aussi des recettes et des emplois au pays, même si l'écart pose problème.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Une ville moyenne peut réussir grâce à une spécialité.",
+      "vrai": true,
+      "explication": "Une usine exportatrice ou un festival peuvent l'intégrer.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Une entreprise française peut subir la concurrence d'une entreprise polonaise au sein de l'UE.",
+      "vrai": true,
+      "explication": "Le marché unique ouvre à tous.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Les territoires ultramarins sont tous situés dans le même océan.",
+      "vrai": false,
+      "explication": "Ils sont présents dans plusieurs océans.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "De bons réseaux de transport sont un atout économique.",
+      "vrai": true,
+      "explication": "Ils relient les territoires entre eux et au monde.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Être membre de l'UE peut renforcer et limiter la puissance d'un État.",
+      "vrai": true,
+      "explication": "Il pèse plus, mais décide avec d'autres.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "La « France périphérique » désigne toutes les zones éloignées de Paris.",
+      "vrai": false,
+      "explication": "Une métropole éloignée peut être très intégrée.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Le rang maritime de la France suppose des moyens de surveillance.",
+      "vrai": true,
+      "explication": "Une ZEE immense est difficile à contrôler.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Le succès de Kourou prouve que toute la Guyane est développée.",
+      "vrai": false,
+      "explication": "Le centre côtoie de fortes difficultés sociales.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Paris est un grand pôle universitaire.",
+      "vrai": true,
+      "explication": "C'est une de ses fonctions de commandement.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "La puissance se mesure seulement à la superficie.",
+      "vrai": false,
+      "explication": "Économie, diplomatie, armée et culture comptent.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v26",
+      "texte": "Une ville peut perdre de l'attractivité.",
+      "vrai": true,
+      "explication": "Fermetures, mauvaises liaisons ou prix trop élevés la pénalisent.",
+      "section": 9,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "En quelle année l'Union européenne est-elle créée par le traité de Maastricht ?",
+      "reponse": 1992,
+      "indice": "Trente-cinq ans après Rome.",
+      "explication": "Maastricht, 1992.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "En quelle année les pièces et billets en euro arrivent-ils ?",
+      "reponse": 2002,
+      "indice": "Au début du XXIᵉ siècle.",
+      "explication": "L'euro circule depuis 2002.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Combien d'années séparent le traité de Rome et celui de Maastricht ?",
+      "reponse": 35,
+      "unite": "ans",
+      "indice": "Soustrais 1957 de 1992.",
+      "explication": "1992 − 1957 = 35 ans.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une région exporte 60 milliards d'euros, dont 36 vers l'UE. Quelle part en % ?",
+      "reponse": 60,
+      "unite": "%",
+      "indice": "Divise 36 par 60.",
+      "explication": "36 ÷ 60 = 60 %.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Une ZEE de 11 millions de km² est outre-mer à 97 %. Combien de millions de km² ?",
+      "reponse": 10.67,
+      "tolerance": 0.1,
+      "indice": "Calcule 97 % de 11.",
+      "explication": "11 × 0,97 = 10,67 millions de km².",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "90 millions de touristes, dont 40 % passent par la région capitale. Combien de millions ?",
+      "reponse": 36,
+      "indice": "Calcule 40 % de 90.",
+      "explication": "90 × 0,4 = 36 millions.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Document : le chômage passe de 12 % à 9 % dans un bassin d'emploi. De combien de points baisse-t-il ?",
+      "reponse": 3,
+      "unite": "points",
+      "indice": "Soustrais deux taux.",
+      "explication": "12 − 9 = 3 points.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Document : un port passe de 2,5 à 3 millions de conteneurs. Quel est le taux d'évolution en % ?",
+      "reponse": 20,
+      "unite": "%",
+      "indice": "Divise la hausse par 2,5.",
+      "explication": "0,5 ÷ 2,5 = 20 %.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Combien de ZEE au monde sont plus grandes que celle de la France ?",
+      "reponse": 1,
+      "indice": "Regarde son rang mondial.",
+      "explication": "Elle est 2ᵉ : une seule la dépasse.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Une entreprise vend 240 millions d'euros, dont 35 % dans l'UE. Combien de millions dans l'UE ?",
+      "reponse": 84,
+      "indice": "Calcule 35 % de 240.",
+      "explication": "240 × 0,35 = 84 millions d'euros.",
+      "section": 6,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quel type de puissance ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Diplomatique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Culturelle"
+        },
+        {
+          "id": "c3",
+          "libelle": "Militaire"
+        },
+        {
+          "id": "c4",
+          "libelle": "Économique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Siège permanent à l'ONU",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Firmes du luxe",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Porte-avions",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Francophonie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Festival de cinéma",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Bien ou moins bien intégré ?",
+      "consigne": "Classe chaque territoire.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bien intégré"
+        },
+        {
+          "id": "c2",
+          "libelle": "Moins bien intégré"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Ancien bassin minier",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Paris",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Lyon",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le Havre",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Zone rurale isolée",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Quelle date ?",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "1957"
+        },
+        {
+          "id": "c2",
+          "libelle": "1992"
+        },
+        {
+          "id": "c3",
+          "libelle": "2002"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Traité de Rome",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Traité de Maastricht",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Création de l’Union européenne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Pièces et billets en euro",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Les quatre libertés",
+      "consigne": "Classe chaque situation du marché unique.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Biens"
+        },
+        {
+          "id": "c2",
+          "libelle": "Services"
+        },
+        {
+          "id": "c3",
+          "libelle": "Capitaux"
+        },
+        {
+          "id": "c4",
+          "libelle": "Personnes"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Étudier à Rome",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Placer son argent à Francfort",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Vendre des fromages en Espagne",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Un architecte belge travaille à Lille",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Façade, frontière ou outre-mer ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Façade maritime"
+        },
+        {
+          "id": "c2",
+          "libelle": "Frontière terrestre"
+        },
+        {
+          "id": "c3",
+          "libelle": "Outre-mer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Travailleurs vers le Luxembourg",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Guyane",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "La Réunion",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Marseille",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Le Havre",
+          "categorie": "c1"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Atout ou contraste ?",
+      "consigne": "Classe chaque constat sur la France.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Atout"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contraste"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Services qui ferment à la campagne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Réseaux de transport",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Position de carrefour",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Écart entre régions",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quel mot du cours ?",
+      "consigne": "Associe chaque exemple à une notion.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Attractivité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Marché unique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Ultramarin"
+        },
+        {
+          "id": "c4",
+          "libelle": "Façade maritime"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La Polynésie française",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Une start-up choisit Nantes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Aucun droit de douane avec l'Italie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Les ports de la Manche",
+          "categorie": "c4"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Paris : force pour le pays ou déséquilibre ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Force"
+        },
+        {
+          "id": "c2",
+          "libelle": "Déséquilibre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Logements trop chers",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Décisions concentrées au même endroit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Touristes du monde entier",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Sièges qui paient des impôts",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Renforce ou limite la puissance ?",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Renforce"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Réseau d'ambassades",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Dépendance énergétique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Concurrence des émergents",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Alliance européenne",
+          "categorie": "c1"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Organiser une réponse",
+      "consigne": "« La France, une puissance dans la mondialisation ? » : place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Des atouts"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Un appui européen"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Des limites"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Premier partenaire commercial",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Territoires mal intégrés",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Marché unique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "2ᵉ ZEE mondiale",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Paris, métropole mondiale",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Concurrence des émergents",
+          "categorie": "c3"
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Exemple adapté ou non ?",
+      "consigne": "Notion : « France inégalement intégrée ». Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Adapté"
+        },
+        {
+          "id": "c2",
+          "libelle": "Hors sujet"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Lyon et un village sans gare",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Tokyo et New York",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La Triade et les PMA",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le Havre et un ancien bassin minier",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Le port et l'arrière-pays",
+      "contexte": "Un conteneur arrive au Havre, puis part en train vers Paris et Strasbourg.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel atout montre ce trajet ?",
+          "choix": [
+            "Une langue",
+            "Une ZEE",
+            "Une façade reliée à l'intérieur"
+          ],
+          "bonne": 2,
+          "explication": "Le port a besoin d'un réseau terrestre.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi le train est-il important ?",
+          "choix": [
+            "Il crée une île",
+            "Il élargit la zone servie par le port",
+            "Il remplace la mer"
+          ],
+          "bonne": 1,
+          "explication": "Les marchandises gagnent le reste du pays et l'Europe.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que se passe-t-il sans bonne liaison ?",
+          "choix": [
+            "Le port perd des clients",
+            "Le port grandit",
+            "La mer recule"
+          ],
+          "bonne": 0,
+          "explication": "Les armateurs choisissent un port mieux relié.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le stage de Nora",
+      "contexte": "Nora, élève française, fait un stage payé à Bruxelles. Elle n'a demandé ni visa ni permis de travail.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle liberté utilise-t-elle ?",
+          "choix": [
+            "Celle des biens",
+            "La circulation des personnes",
+            "Celle des capitaux"
+          ],
+          "bonne": 1,
+          "explication": "Elle se déplace et travaille.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Dans quel cadre existe ce droit ?",
+          "choix": [
+            "L'Union européenne",
+            "L'ONU",
+            "La francophonie"
+          ],
+          "bonne": 0,
+          "explication": "La Belgique est membre de l'UE.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Change-t-elle de monnaie ?",
+          "choix": [
+            "Non, les deux pays utilisent l'euro",
+            "Oui, la livre",
+            "Oui, le dollar"
+          ],
+          "bonne": 0,
+          "explication": "France et Belgique sont dans la zone euro.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Trois, deux, un…",
+      "contexte": "Une fusée européenne décolle de Guyane avec un satellite d'observation.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel rayonnement est illustré ?",
+          "choix": [
+            "Culinaire",
+            "Militaire seulement",
+            "Scientifique et technologique"
+          ],
+          "bonne": 2,
+          "explication": "Le lancement est une prouesse technique.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel territoire est mis en valeur ?",
+          "choix": [
+            "Une frontière alpine",
+            "Un territoire ultramarin",
+            "Une métropole de l'Hexagone"
+          ],
+          "bonne": 1,
+          "explication": "La Guyane est en Amérique du Sud.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "La France agit-elle seule ?",
+          "choix": [
+            "Non, avec les BRICS",
+            "Non, avec ses partenaires européens",
+            "Oui, toujours"
+          ],
+          "bonne": 1,
+          "explication": "C'est l'Europe spatiale.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Deux bassins d'emploi",
+      "contexte": "Ville A : gare rapide, université, 2 000 emplois créés. Ville B : usine fermée, 15 % de chômage, dernier train supprimé.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle ville est intégrée ?",
+          "choix": [
+            "Les deux autant",
+            "B",
+            "A"
+          ],
+          "bonne": 2,
+          "explication": "Réseaux et formation attirent les emplois.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quel cercle touche B ?",
+          "choix": [
+            "Trop d'étudiants",
+            "Plus de trains, donc plus d'emplois",
+            "Moins d'emplois, donc moins de services, donc des départs"
+          ],
+          "bonne": 2,
+          "explication": "Le déclin s'entretient.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quelle action publique romprait ce cercle ?",
+          "choix": [
+            "Rétablir le train et former aux métiers recherchés",
+            "Fermer l'hôpital",
+            "Réduire la connexion Internet"
+          ],
+          "bonne": 0,
+          "explication": "On agit sur l'accès et les compétences.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le match des atouts",
+      "contexte": "Un débat en classe. Jade : « La France est petite : 1 % de la population mondiale. » Tom : « Elle vend ses avions et son luxe partout. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que dit l'argument de Jade ?",
+          "choix": [
+            "La France est en marge",
+            "La France n'exporte pas",
+            "La taille est modeste"
+          ],
+          "bonne": 2,
+          "explication": "Elle parle du poids démographique.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Que lui oppose Tom ?",
+          "choix": [
+            "La beauté de ses côtes",
+            "La puissance de ses firmes",
+            "Son histoire ancienne"
+          ],
+          "bonne": 1,
+          "explication": "Les FTN portent l'économie.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle synthèse convient ?",
+          "choix": [
+            "Une superpuissance",
+            "Un pays sans influence",
+            "Une puissance moyenne aux atouts reconnus"
+          ],
+          "bonne": 2,
+          "explication": "Elle compte malgré sa taille.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : Paris et le reste",
+      "contexte": "Doc. 1 : « 31 % du PIB national en Île-de-France. » Doc. 2 : un maire rural : « Notre maternité a fermé. » Doc. 3 : « Le Grand Paris construit 200 km de métro. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que montre le doc. 1 ?",
+          "choix": [
+            "La taille de la région",
+            "La concentration de la richesse",
+            "La pauvreté de Paris"
+          ],
+          "bonne": 1,
+          "explication": "Près d'un tiers de la richesse y est produit.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quel phénomène exprime le doc. 2 ?",
+          "choix": [
+            "La hausse des naissances",
+            "La métropolisation de la campagne",
+            "Le recul des services dans la « France périphérique »"
+          ],
+          "bonne": 2,
+          "explication": "Le maire témoigne d'un sentiment d'abandon.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "À quoi sert le projet du doc. 3 ?",
+          "choix": [
+            "Agrandir la ZEE",
+            "Renforcer et mieux relier la métropole",
+            "Désenclaver la montagne"
+          ],
+          "bonne": 1,
+          "explication": "Il sert les habitants et le rang mondial.",
+          "section": 7
+        },
+        {
+          "id": "s4",
+          "question": "Quelle question relie les trois ?",
+          "choix": [
+            "Quand Paris a-t-il été fondé ?",
+            "Comment soutenir Paris sans délaisser les autres territoires ?",
+            "Qui dirige le métro ?"
+          ],
+          "bonne": 1,
+          "explication": "Elle pose la tension entre compétitivité et équilibre.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : l'outre-mer, un atout ?",
+      "contexte": "Doc. A : carte de la ZEE. Doc. B : « Prix alimentaires : +40 % par rapport à l'Hexagone. » Doc. C : « Chercheurs et biodiversité unique. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel atout montre A ?",
+          "choix": [
+            "Le climat froid",
+            "L'étendue maritime",
+            "La proximité de Paris"
+          ],
+          "bonne": 1,
+          "explication": "La France est présente sur plusieurs océans.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Quelle difficulté montre B ?",
+          "choix": [
+            "L'absence d'habitants",
+            "La vie chère liée à l'éloignement",
+            "La surproduction"
+          ],
+          "bonne": 1,
+          "explication": "Beaucoup de produits sont importés.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel type de ressource montre C ?",
+          "choix": [
+            "Scientifique et écologique",
+            "Industrielle",
+            "Financière"
+          ],
+          "bonne": 0,
+          "explication": "La biodiversité attire la recherche.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle réponse nuancée écrire ?",
+          "choix": [
+            "Un avantage sans limite",
+            "Un atout majeur pour le pays, qui ne profite pas assez aux habitants",
+            "Un poids inutile"
+          ],
+          "bonne": 1,
+          "explication": "On tient compte des trois documents.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : l'UE, chance ou contrainte ?",
+      "contexte": "Un viticulteur : « J'exporte sans douane. » Une ouvrière : « Mon usine est partie en Europe de l'Est. » Un maire : « L'UE a payé la moitié de notre pont. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Qui profite du marché unique ?",
+          "choix": [
+            "L'ouvrière",
+            "Personne",
+            "Le viticulteur"
+          ],
+          "bonne": 2,
+          "explication": "Les biens circulent librement.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Que dénonce l'ouvrière ?",
+          "choix": [
+            "La concurrence des coûts entre pays",
+            "Les douanes",
+            "La monnaie"
+          ],
+          "bonne": 0,
+          "explication": "Les capitaux circulent aussi.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Que montre le maire ?",
+          "choix": [
+            "L'UE décide de tout",
+            "L'UE taxe les ponts",
+            "L'UE aide les territoires"
+          ],
+          "bonne": 2,
+          "explication": "Elle finance des aménagements.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion tient compte des trois ?",
+          "choix": [
+            "L'intégration crée des chances et des pertes, selon les territoires et les métiers",
+            "Tout le monde y gagne",
+            "L'UE ne sert à rien"
+          ],
+          "bonne": 0,
+          "explication": "On nuance à partir des témoignages.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    }
+  ]
+}

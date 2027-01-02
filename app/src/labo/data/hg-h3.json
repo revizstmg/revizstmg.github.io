@@ -1,0 +1,1976 @@
+{
+  "id": "hg-h3",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Trente Glorieuses",
+      "verso": "Période de forte croissance, de 1945 à 1975 environ",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Sécurité sociale (1945)",
+      "verso": "Protège contre la maladie, la vieillesse, les charges de famille",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "IVe République (1946-1958)",
+      "verso": "Régime parlementaire marqué par l'instabilité",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Ve République (1958)",
+      "verso": "Régime à pouvoir exécutif fort, fondé par de Gaulle",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Réforme de 1962",
+      "verso": "Le président est élu au suffrage universel direct",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "1944",
+      "verso": "Les femmes obtiennent le droit de vote",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Loi Veil (1975)",
+      "verso": "Autorise l'interruption volontaire de grossesse",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "1981",
+      "verso": "Élection de Mitterrand : première alternance sous la Ve République",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "CECA (1951)",
+      "verso": "Marché commun du charbon et de l'acier, entre six pays",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Traité de l'Élysée (1963)",
+      "verso": "Scelle la réconciliation franco-allemande",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Chocs pétroliers",
+      "verso": "1973 et 1979 : ils cassent la croissance",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Cohabitation",
+      "verso": "Président et gouvernement de bords opposés",
+      "section": 1,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Qui a donné leur nom aux « Trente Glorieuses » ?",
+      "choix": [
+        "Jean Fourastié",
+        "Simone Veil",
+        "Michel Debré",
+        "Robert Schuman"
+      ],
+      "bonne": 0,
+      "indice": "C'est un économiste.",
+      "explication": "Il désigne la croissance de 1945 à 1975.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "En quelle année la Sécurité sociale est-elle créée ?",
+      "choix": [
+        "1968",
+        "1945",
+        "1958",
+        "1936"
+      ],
+      "bonne": 1,
+      "indice": "Juste à la fin de la guerre.",
+      "explication": "C'est un pilier de l'État-providence.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "En quelle année les femmes obtiennent-elles le droit de vote ?",
+      "choix": [
+        "1944",
+        "1958",
+        "1975",
+        "1918"
+      ],
+      "bonne": 0,
+      "indice": "Pendant la Libération.",
+      "explication": "Elles votent pour la première fois en 1945.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Qui fonde la Ve République ?",
+      "choix": [
+        "Pétain",
+        "Mitterrand",
+        "Schuman",
+        "De Gaulle"
+      ],
+      "bonne": 3,
+      "indice": "Il est rappelé au pouvoir en 1958.",
+      "explication": "Il en est le premier président.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "En quelle année la Ve République naît-elle ?",
+      "choix": [
+        "1981",
+        "1946",
+        "1958",
+        "1962"
+      ],
+      "bonne": 2,
+      "indice": "La crise algérienne la provoque.",
+      "explication": "La Constitution est adoptée en septembre 1958.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Quelle ministre porte la loi de 1975 sur l'IVG ?",
+      "choix": [
+        "Simone Veil",
+        "Hannah Arendt",
+        "Marie Curie",
+        "Édith Cresson"
+      ],
+      "bonne": 0,
+      "indice": "La loi porte son nom.",
+      "explication": "Elle est ministre de la Santé.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Quelle peine est abolie en 1981 ?",
+      "choix": [
+        "La prison",
+        "La peine de mort",
+        "L'amende",
+        "Le travail d'intérêt général"
+      ],
+      "bonne": 1,
+      "indice": "C'est la première année de Mitterrand.",
+      "explication": "La France renonce à exécuter des condamnés.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel mouvement secoue la France en mai 1968 ?",
+      "choix": [
+        "Les paysans quittent l'Europe",
+        "Les femmes obtiennent le vote",
+        "L'armée prend le pouvoir",
+        "Étudiants et ouvriers contestent"
+      ],
+      "bonne": 3,
+      "indice": "Universités et usines sont occupées.",
+      "explication": "Une grève générale paralyse le pays.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Quel traité fonde la CEE en 1957 ?",
+      "choix": [
+        "Le traité de Versailles",
+        "Le traité de Maastricht",
+        "Le traité de Rome",
+        "Le traité de l'Élysée"
+      ],
+      "bonne": 2,
+      "indice": "Il porte le nom d'une capitale italienne.",
+      "explication": "Il crée un marché commun.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Quel siège la France occupe-t-elle à l'ONU ?",
+      "choix": [
+        "Secrétaire général permanent",
+        "Aucun",
+        "Membre permanent du Conseil de sécurité",
+        "Observateur"
+      ],
+      "bonne": 2,
+      "indice": "Il donne un droit de veto.",
+      "explication": "C'est le cas depuis 1945.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Quel événement de 1973 met fin à la forte croissance ?",
+      "choix": [
+        "La chute du mur",
+        "Le plan Marshall",
+        "Mai 1968",
+        "Le choc pétrolier"
+      ],
+      "bonne": 3,
+      "indice": "Le prix de l'énergie flambe.",
+      "explication": "Un second choc suit en 1979.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Quel espace permet de voyager sans contrôle aux frontières intérieures ?",
+      "choix": [
+        "Schengen",
+        "La francophonie",
+        "La CECA",
+        "L'OTAN"
+      ],
+      "bonne": 0,
+      "indice": "Il porte le nom d'un village du Luxembourg.",
+      "explication": "Il rend concrète la libre circulation.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Le baby-boom désigne…",
+      "choix": [
+        "un exode rural",
+        "une forte hausse des naissances",
+        "une crise économique",
+        "un jeu télévisé"
+      ],
+      "bonne": 1,
+      "indice": "Regarde le mot « baby ».",
+      "explication": "La population rajeunit.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi la IVe République est-elle instable ?",
+      "choix": [
+        "L'armée gouverne",
+        "Les gouvernements tombent vite à l'Assemblée",
+        "Le président a tous les pouvoirs",
+        "Il n'y a pas d'élections"
+      ],
+      "bonne": 1,
+      "indice": "Le régime est parlementaire.",
+      "explication": "Aucune majorité durable ne se dégage.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Quelle crise emporte la IVe République ?",
+      "choix": [
+        "La guerre d'Algérie",
+        "Le choc pétrolier",
+        "Mai 1968",
+        "La crise de Cuba"
+      ],
+      "bonne": 0,
+      "indice": "On est en 1958.",
+      "explication": "Elle ramène de Gaulle au pouvoir.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Que change l'élection du président au suffrage universel direct ?",
+      "choix": [
+        "Elle affaiblit le président",
+        "Elle supprime l'Assemblée",
+        "Elle lui donne une plus grande légitimité",
+        "Elle crée un roi"
+      ],
+      "bonne": 2,
+      "indice": "Qui le choisit désormais ?",
+      "explication": "Il tient son pouvoir directement du peuple.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Pourquoi la France fait-elle venir des travailleurs étrangers après 1945 ?",
+      "choix": [
+        "Elle a trop de chômage",
+        "Elle manque de main-d'œuvre",
+        "Elle ferme ses usines",
+        "L'Europe l'impose"
+      ],
+      "bonne": 1,
+      "indice": "Le chômage est alors très faible.",
+      "explication": "Il faut reconstruire et produire.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Pourquoi construit-on de grands ensembles ?",
+      "choix": [
+        "Pour vider les villes",
+        "Pour attirer des touristes",
+        "Pour loger vite une population urbaine qui augmente",
+        "Pour remplacer les usines"
+      ],
+      "bonne": 2,
+      "indice": "Exode rural et baby-boom.",
+      "explication": "Ils apportent d'abord un confort nouveau.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Que signifie « État-providence » ?",
+      "choix": [
+        "L'État dirige l'Église",
+        "L'État protège les citoyens contre les risques de la vie",
+        "L'État ne dépense rien",
+        "L'État est religieux"
+      ],
+      "bonne": 1,
+      "indice": "Maladie, vieillesse, famille, chômage.",
+      "explication": "La Sécurité sociale en est le cœur.",
+      "section": 13,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Que permet la loi Neuwirth de 1967 ?",
+      "choix": [
+        "La contraception",
+        "Le vote à 18 ans",
+        "Le divorce obligatoire",
+        "L'école gratuite"
+      ],
+      "bonne": 0,
+      "indice": "Elle précède la loi Veil de huit ans.",
+      "explication": "Les femmes peuvent maîtriser leur fécondité.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Que gagnent les femmes mariées en 1965 ?",
+      "choix": [
+        "Ouvrir un compte sans l'accord du mari",
+        "Voter",
+        "Porter plainte",
+        "Aller à l'école"
+      ],
+      "bonne": 0,
+      "indice": "C'est une indépendance financière.",
+      "explication": "Elles peuvent aussi travailler sans son autorisation.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Pourquoi mettre en commun le charbon et l'acier en 1951 ?",
+      "choix": [
+        "Pour baisser les salaires",
+        "Pour aider l'URSS",
+        "Pour fermer les mines",
+        "Pour rendre la guerre impossible entre voisins"
+      ],
+      "bonne": 3,
+      "indice": "Ce sont les matières des armes.",
+      "explication": "La paix passe par des intérêts communs.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Que montre le référendum français de 2005 ?",
+      "choix": [
+        "La CECA est créée",
+        "L'Europe fait débat",
+        "La France quitte l'UE",
+        "L'euro est supprimé"
+      ],
+      "bonne": 1,
+      "indice": "Le « non » l'emporte.",
+      "explication": "Une majorité rejette le projet de Constitution européenne.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Qu'est-ce que la désindustrialisation ?",
+      "choix": [
+        "La hausse des exportations",
+        "Le retour à la campagne",
+        "La construction d'usines",
+        "Le recul de l'industrie dans l'économie"
+      ],
+      "bonne": 3,
+      "indice": "Mines, textile, sidérurgie ferment.",
+      "explication": "Les services prennent le relais.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Que change le quinquennat en 2000 ?",
+      "choix": [
+        "Le président est élu à vie",
+        "Le mandat présidentiel passe de sept à cinq ans",
+        "Le Parlement disparaît",
+        "Le vote devient obligatoire"
+      ],
+      "bonne": 1,
+      "indice": "« Quin » évoque cinq.",
+      "explication": "Il rapproche présidentielle et législatives.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un foyer achète un réfrigérateur à crédit en 1960. Quel trio explique ce geste ?",
+      "choix": [
+        "Salaires en hausse, crédit, production de masse",
+        "Chômage, pénurie, rationnement",
+        "Héritage, troc, autarcie",
+        "Guerre, exode, inflation"
+      ],
+      "bonne": 0,
+      "indice": "On est en pleine croissance.",
+      "explication": "La société de consommation repose sur ces trois éléments.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Quelle faiblesse cachée de la croissance apparaît en 1973 ?",
+      "choix": [
+        "L'excès de chômage",
+        "Le manque de consommateurs",
+        "L'absence d'usines",
+        "La dépendance à une énergie bon marché"
+      ],
+      "bonne": 3,
+      "indice": "Que se passe-t-il quand le pétrole devient cher ?",
+      "explication": "Le modèle repose sur un pétrole peu coûteux.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Pourquoi la cohabitation montre-t-elle la solidité de la Ve République ?",
+      "choix": [
+        "Elle dure depuis 1958",
+        "Le président démissionne toujours",
+        "Les institutions fonctionnent malgré deux camps opposés au sommet",
+        "Elle supprime les élections"
+      ],
+      "bonne": 2,
+      "indice": "Président et Premier ministre s'opposent, et pourtant…",
+      "explication": "Le régime s'adapte à une situation imprévue.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Le lave-linge, la contraception et le salariat ont un effet commun. Lequel ?",
+      "choix": [
+        "Plus d'exode rural",
+        "Plus d'autonomie pour les femmes",
+        "Moins de naissances en 1945",
+        "Moins d'écoles"
+      ],
+      "bonne": 1,
+      "indice": "Pense au temps, au corps et à l'argent.",
+      "explication": "Trois changements différents vont dans le même sens.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Pourquoi la jeunesse devient-elle un acteur en 1968 ?",
+      "choix": [
+        "Elle a le droit de vote à 16 ans",
+        "Elle dirige les usines",
+        "Elle est moins nombreuse",
+        "Elle est nombreuse, scolarisée et a sa propre culture"
+      ],
+      "bonne": 3,
+      "indice": "Pense au baby-boom.",
+      "explication": "Nombre et études lui donnent du poids.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Pourquoi l'Europe passe-t-elle de 6 à 27 États ?",
+      "choix": [
+        "L'URSS le demande",
+        "La France conquiert ses voisins",
+        "La paix et le marché attirent, puis la fin du bloc de l'Est ouvre la voie",
+        "L'ONU l'impose"
+      ],
+      "bonne": 2,
+      "indice": "Deux temps : avant et après 1989.",
+      "explication": "L'élargissement suit la géopolitique.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Pourquoi dire « puissance moyenne mais influente » ?",
+      "choix": [
+        "Elle est neutre",
+        "Ses moyens sont limités, mais ses réseaux mondiaux",
+        "Elle domine l'Europe",
+        "Elle n'a ni armée ni langue"
+      ],
+      "bonne": 1,
+      "indice": "ONU, nucléaire, francophonie…",
+      "explication": "L'influence dépasse le poids économique.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Une ville perd ses aciéries et crée un musée et une école d'ingénieurs. Quel processus est décrit ?",
+      "choix": [
+        "Une cohabitation",
+        "Une décolonisation",
+        "Un baby-boom",
+        "Une reconversion"
+      ],
+      "bonne": 3,
+      "indice": "La ville change d'activité.",
+      "explication": "Elle passe de l'industrie aux services.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Pourquoi le financement de la protection sociale devient-il difficile ?",
+      "choix": [
+        "Plus d'usines et de naissances",
+        "L'arrivée de l'euro",
+        "La fin des impôts",
+        "Moins de croissance, plus de chômage et une population âgée"
+      ],
+      "bonne": 3,
+      "indice": "Recettes et dépenses.",
+      "explication": "Moins de cotisations, davantage de besoins.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Quel lien relie le de Gaulle de 1940 et celui de 1958 ?",
+      "choix": [
+        "Il signe un armistice",
+        "On l'appelle dans une crise nationale",
+        "Il quitte la France",
+        "Il perd une élection"
+      ],
+      "bonne": 1,
+      "indice": "Deux crises, un même recours.",
+      "explication": "Sa légitimité de 1940 explique son retour.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "« En 1962, la France change. » Comment améliorer cette phrase ?",
+      "choix": [
+        "Écrire 1962 en lettres",
+        "Préciser la fin de la guerre d'Algérie et la réforme de l'élection présidentielle",
+        "Ajouter « beaucoup »",
+        "Supprimer la date"
+      ],
+      "bonne": 1,
+      "indice": "Une date, un événement, une portée.",
+      "explication": "La phrase doit dire ce qui change et pour qui.",
+      "section": 15,
+      "niveau": 3
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « La vie politique en France depuis 1945 ». Quel plan suit les ruptures ?",
+      "choix": [
+        "1945 ; 1946 ; 1947",
+        "De Gaulle ; Pompidou ; Giscard d'Estaing ; Mitterrand ; Chirac ; et tous les présidents suivants",
+        "1946-1958 : instabilité ; 1958-1981 : exécutif fort ; depuis 1981 : alternances",
+        "La droite ; la gauche ; le centre"
+      ],
+      "bonne": 2,
+      "indice": "Un plan explique, il n'énumère pas.",
+      "explication": "Chaque partie correspond à un fonctionnement du régime.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « Le président de la République doit être la clé de voûte de nos institutions. » Quelle idée défend l'auteur ?",
+      "choix": [
+        "La fin des élections",
+        "Un exécutif fort pour mettre fin à l'instabilité",
+        "Un Parlement tout-puissant, comme sous la IVe République, pour contrôler le gouvernement",
+        "Un retour au roi"
+      ],
+      "bonne": 1,
+      "indice": "À quoi sert une clé de voûte ?",
+      "explication": "Elle tient tout l'édifice : c'est l'esprit de 1958.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : affiche de 1962, famille souriante devant voiture, télévision et réfrigérateur. Quelle critique faire ?",
+      "choix": [
+        "Elle montre un idéal qui cache les inégalités d'équipement",
+        "Elle date de la crise",
+        "Elle prouve que toutes les familles françaises possédaient ces trois biens en 1962",
+        "Elle est sans intérêt"
+      ],
+      "bonne": 0,
+      "indice": "Qui a fait cette image, et pourquoi ?",
+      "explication": "La publicité vend un mode de vie.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « 1962 : 28 % de femmes dans la population active ; 2020 : 48 %. » Quelle analyse est la meilleure ?",
+      "choix": [
+        "Les femmes gagnent désormais autant que les hommes dans tous les métiers et tous les secteurs",
+        "Les hommes ne travaillent plus",
+        "Une forte progression vers la parité, sans rien dire des salaires",
+        "La part a baissé"
+      ],
+      "bonne": 2,
+      "indice": "Attention à ce que le chiffre ne dit pas.",
+      "explication": "On décrit, puis on signale la limite.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Quelle phrase répond le mieux à « L'Europe, un projet de paix ? »",
+      "choix": [
+        "L'Union européenne compte vingt-sept États, une monnaie, un drapeau et plusieurs institutions",
+        "En liant les économies de l'ancien ennemi, elle a rendu la guerre impensable entre ses membres",
+        "Oui, car la paix est importante",
+        "Non, elle est économique"
+      ],
+      "bonne": 1,
+      "indice": "Il faut un argument, pas une description.",
+      "explication": "La solidarité économique sert un but politique.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : discours de De Gaulle, 1966, annonçant que la France quitte le commandement intégré de l'OTAN. Quelle notion illustre-t-il ?",
+      "choix": [
+        "L'indépendance nationale",
+        "L'abandon de toute alliance avec les États-Unis et les pays d'Europe de l'Ouest",
+        "La décolonisation",
+        "L'entrée dans le bloc de l'Est"
+      ],
+      "bonne": 0,
+      "indice": "La France reste alliée, mais…",
+      "explication": "Elle veut décider seule de sa défense.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Un élève écrit : « Après 1974, tous les progrès sociaux s'arrêtent. » Que répondre ?",
+      "choix": [
+        "Il n'y a jamais eu de progrès",
+        "C'est exact, car la croissance faible empêche toute réforme de société jusqu'à nos jours",
+        "La loi Veil date de 1975 et la parité progresse ensuite",
+        "1974 est l'année de la Sécurité sociale"
+      ],
+      "bonne": 2,
+      "indice": "Cherche un contre-exemple daté.",
+      "explication": "Crise économique et avancées sociales peuvent coexister.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "q44",
+      "question": "Quelle année voit l'arrivée des pièces en euro ?",
+      "choix": [
+        "1981",
+        "1992",
+        "2002",
+        "1957"
+      ],
+      "bonne": 2,
+      "indice": "C'est au XXIᵉ siècle.",
+      "explication": "Le traité de Maastricht avait lancé le projet.",
+      "section": 14,
+      "niveau": 1
+    },
+    {
+      "id": "q45",
+      "question": "À quoi sert la dissuasion nucléaire ?",
+      "choix": [
+        "À décourager une attaque par la menace d'une riposte",
+        "À coloniser",
+        "À réduire les impôts",
+        "À produire de l'électricité"
+      ],
+      "bonne": 0,
+      "indice": "On menace pour ne pas avoir à s'en servir.",
+      "explication": "Elle assure l'indépendance de la défense.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q46",
+      "question": "L'assurance chômage est créée en 1958, en plein emploi. Pourquoi est-ce important ensuite ?",
+      "choix": [
+        "Elle remplace l'école",
+        "Elle finance l'armée",
+        "Elle supprime le chômage",
+        "Elle amortit la crise quand le chômage augmente"
+      ],
+      "bonne": 3,
+      "indice": "Que se passe-t-il après 1974 ?",
+      "explication": "Le système créé dans la prospérité protège pendant la crise.",
+      "section": 13,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Renault est nationalisée après la guerre.",
+      "vrai": true,
+      "explication": "L'État dirige une partie de l'économie.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "François Mitterrand est élu en 1974.",
+      "vrai": false,
+      "explication": "En 1974, c'est Giscard d'Estaing ; Mitterrand en 1981.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "La France est l'un des six pays fondateurs de la CECA.",
+      "vrai": true,
+      "explication": "Avec l'Allemagne, l'Italie et le Benelux.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "La France n'a pas l'arme nucléaire.",
+      "vrai": false,
+      "explication": "Premier essai en 1960.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "La majorité est abaissée à 18 ans en 1974.",
+      "vrai": true,
+      "explication": "Elle était fixée à 21 ans.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Sous la Ve République, le président a un rôle central.",
+      "vrai": true,
+      "explication": "C'est la clé de voûte des institutions.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Le chômage est très élevé dans les années 1960.",
+      "vrai": false,
+      "explication": "C'est le plein emploi.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "La IVe République donne l'essentiel du pouvoir au président.",
+      "vrai": false,
+      "explication": "C'est un régime parlementaire.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Les accords de Grenelle augmentent fortement les salaires.",
+      "vrai": true,
+      "explication": "Ils suivent la grève de mai 1968.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "La France reçoit l'aide du plan Marshall.",
+      "vrai": true,
+      "explication": "Dès 1948, pour se reconstruire.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "La CEE et l'UE sont créées la même année.",
+      "vrai": false,
+      "explication": "1957 pour la CEE, 1992 pour l'UE.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Le secteur tertiaire se développe quand l'industrie recule.",
+      "vrai": true,
+      "explication": "Les services créent la majorité des emplois.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "La francophonie est un outil de rayonnement.",
+      "vrai": true,
+      "explication": "Elle réunit des pays ayant le français en partage.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "La cohabitation désigne l'union de deux pays.",
+      "vrai": false,
+      "explication": "Président et gouvernement sont de bords opposés.",
+      "section": 12,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Les Trente Glorieuses ont supprimé la pauvreté.",
+      "vrai": false,
+      "explication": "Des inégalités et des bidonvilles subsistent.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Le droit de vote ne suffit pas à rendre les femmes autonomes.",
+      "vrai": true,
+      "explication": "Il faut attendre 1965 pour le compte bancaire.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La décolonisation oblige la France à repenser sa puissance.",
+      "vrai": true,
+      "explication": "Elle mise sur l'Europe, le nucléaire et la coopération.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "La réforme de 1962 a été décidée par référendum.",
+      "vrai": true,
+      "explication": "Les électeurs l'approuvent ; premier scrutin en 1965.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "L'immigration commence seulement après 1974.",
+      "vrai": false,
+      "explication": "En 1974, c'est au contraire l'arrêt de l'immigration de travail.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Une même décision européenne peut être une chance pour certains et une perte pour d'autres.",
+      "vrai": true,
+      "explication": "C'est pourquoi l'Europe fait débat.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v21",
+      "texte": "Depuis 1974, la France s'est appauvrie chaque année.",
+      "vrai": false,
+      "explication": "La croissance est plus faible, mais le pays reste riche.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "L'alternance de 1981 renforce la légitimité du régime.",
+      "vrai": true,
+      "explication": "La gauche, longtemps critique, gouverne dans ce cadre.",
+      "section": 11,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "La croissance a facilité la création de l'État-providence.",
+      "vrai": true,
+      "explication": "Les cotisations rentrent quand l'emploi est abondant.",
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Plus une copie contient de dates, meilleure elle est.",
+      "vrai": false,
+      "explication": "Une date sert si elle est expliquée.",
+      "section": 15,
+      "niveau": 4
+    },
+    {
+      "id": "v25",
+      "texte": "De Gaulle démissionne en 1969.",
+      "vrai": true,
+      "explication": "Il quitte le pouvoir après un référendum perdu.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v26",
+      "texte": "Le programme du CNR inspire des réformes de la Libération.",
+      "vrai": true,
+      "explication": "Sécurité sociale et nationalisations en viennent.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v27",
+      "texte": "La construction européenne vise d'abord la paix.",
+      "vrai": true,
+      "explication": "Elle commence par l'ancien ennemi allemand.",
+      "section": 14,
+      "niveau": 2
+    },
+    {
+      "id": "v28",
+      "texte": "Une croissance faible fait disparaître les emplois de service.",
+      "vrai": false,
+      "explication": "Les services se développent, même si le chômage reste élevé.",
+      "section": 5,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "En quelle année débute la IVe République ?",
+      "reponse": 1946,
+      "indice": "Un an après la guerre.",
+      "explication": "1946-1958.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "En quelle année le traité de Rome est-il signé ?",
+      "reponse": 1957,
+      "indice": "Un an avant la Ve République.",
+      "explication": "Il fonde la CEE.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Combien d'années la IVe République a-t-elle duré, de 1946 à 1958 ?",
+      "reponse": 12,
+      "unite": "ans",
+      "indice": "Fais une soustraction.",
+      "explication": "1958 − 1946 = 12 ans.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Combien d'années séparent le droit de vote des femmes et la loi Veil ?",
+      "reponse": 31,
+      "unite": "ans",
+      "indice": "1944 et 1975.",
+      "explication": "1975 − 1944 = 31 ans.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel chancelier allemand signe le traité de l'Élysée avec de Gaulle ?",
+      "accepte": [
+        "Adenauer",
+        "Konrad Adenauer"
+      ],
+      "indice": "Son prénom est Konrad.",
+      "explication": "1963 : le couple franco-allemand.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quel mot désigne la fermeture massive d'usines dans un pays ?",
+      "accepte": [
+        "désindustrialisation",
+        "la désindustrialisation",
+        "desindustrialisation"
+      ],
+      "indice": "Le préfixe « dés » indique une perte.",
+      "explication": "Mines, textile et sidérurgie sont touchés.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Document : foyers équipés d'une voiture : 21 % en 1953, 63 % en 1972. De combien de points ?",
+      "reponse": 42,
+      "unite": "points",
+      "indice": "Soustrais deux pourcentages.",
+      "explication": "63 − 21 = 42 points.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "Document : 400 000 chômeurs en 1973, 2 400 000 en 1985. Par combien le nombre est-il multiplié ?",
+      "reponse": 6,
+      "indice": "Divise la fin par le début.",
+      "explication": "2 400 000 ÷ 400 000 = 6.",
+      "section": 5,
+      "niveau": 4
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "IVe ou Ve République ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "IVe République"
+        },
+        {
+          "id": "c2",
+          "libelle": "Ve République"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Pouvoir à l'Assemblée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Président élu au suffrage direct",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Instabilité",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Exécutif fort",
+          "categorie": "c2"
+        }
+      ],
+      "section": 12,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "À chaque date son événement",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "1944"
+        },
+        {
+          "id": "c2",
+          "libelle": "1958"
+        },
+        {
+          "id": "c3",
+          "libelle": "1981"
+        },
+        {
+          "id": "c4",
+          "libelle": "2002"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Vote des femmes",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Première alternance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Ve République",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Euro en circulation",
+          "categorie": "c4"
+        }
+      ],
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Avant ou après 1974 ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Trente Glorieuses"
+        },
+        {
+          "id": "c2",
+          "libelle": "Depuis 1974"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Fermeture d'usines",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Chômage de masse",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Baby-boom",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Plein emploi",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Conquêtes des femmes",
+      "consigne": "Classe chaque droit.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Politique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Économique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Maîtrise du corps"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "IVG (1975)",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Droit de vote (1944)",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Contraception (1967)",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Compte bancaire sans accord (1965)",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quelle étape européenne ?",
+      "consigne": "Associe chaque fait à son traité ou sa date.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "CECA, 1951"
+        },
+        {
+          "id": "c2",
+          "libelle": "Rome, 1957"
+        },
+        {
+          "id": "c3",
+          "libelle": "Maastricht, 1992"
+        },
+        {
+          "id": "c4",
+          "libelle": "Élysée, 1963"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Union européenne",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Charbon et acier",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Marché commun",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Amitié franco-allemande",
+          "categorie": "c4"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Atout ou limite de la puissance française ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Atout"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Concurrence des émergents",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Outre-mer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Poids économique réduit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Droit de veto",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Dissuasion nucléaire",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Quelle mutation ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Jeunesse"
+        },
+        {
+          "id": "c2",
+          "libelle": "Femmes"
+        },
+        {
+          "id": "c3",
+          "libelle": "Immigration"
+        },
+        {
+          "id": "c4",
+          "libelle": "Modes de vie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Entrée massive au bureau",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Départs en vacances",
+          "categorie": "c4"
+        },
+        {
+          "id": "e3",
+          "texte": "Transistor et rock dans les chambres",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Ouvriers portugais dans le bâtiment",
+          "categorie": "c3"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Cause ou conséquence de la crise ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cause"
+        },
+        {
+          "id": "c2",
+          "libelle": "Conséquence"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Concurrence étrangère",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Débats sur la protection sociale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Chômage des jeunes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Hausse du prix du pétrole",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Qu'est-ce qui renforce le président ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Renforce"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Droit de dissoudre l'Assemblée",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Élection directe",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Élections législatives perdues",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Cohabitation",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Organiser une réponse",
+      "consigne": "« Une société transformée depuis 1945 » : place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Croissance et consommation"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. De nouvelles libertés"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Des fragilités depuis 1974"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Mai 1968",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Chômage de masse",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Loi Neuwirth",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Électroménager",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Exode rural",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Inégalités entre territoires",
+          "categorie": "c3"
+        }
+      ],
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Quelles réformes de la Libération ?",
+      "consigne": "Classe chaque mesure.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Droits politiques"
+        },
+        {
+          "id": "c2",
+          "libelle": "Protection sociale"
+        },
+        {
+          "id": "c3",
+          "libelle": "Économie"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Nationalisation des banques",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Création d'EDF",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Assurance maladie",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Retraites",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Vote des femmes",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La cuisine de Colette",
+      "contexte": "1963. Colette quitte sa ferme pour un appartement neuf : eau chaude, salle de bains, réfrigérateur acheté à crédit.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel mouvement de population illustre-t-elle ?",
+          "choix": [
+            "La décolonisation",
+            "Le baby-boom",
+            "L'exode rural"
+          ],
+          "bonne": 2,
+          "explication": "Elle passe de la campagne à la ville.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Où habite-t-elle sans doute ?",
+          "choix": [
+            "Dans une caserne",
+            "Dans un grand ensemble",
+            "Dans un château"
+          ],
+          "bonne": 1,
+          "explication": "On construit vite en banlieue.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quel type de société se met en place ?",
+          "choix": [
+            "Une société féodale",
+            "La société de consommation",
+            "Une économie de guerre"
+          ],
+          "bonne": 1,
+          "explication": "Crédit et équipement ménager.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Un président et son adversaire",
+      "contexte": "1986. Le président est de gauche, l'Assemblée passe à droite. Il nomme un Premier ministre de droite.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Comment nomme-t-on cette situation ?",
+          "choix": [
+            "La cohabitation",
+            "L'alternance de 1981",
+            "La décolonisation"
+          ],
+          "bonne": 0,
+          "explication": "Deux bords opposés gouvernent ensemble.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi nomme-t-il un adversaire ?",
+          "choix": [
+            "C'est un ami",
+            "L'Assemblée peut renverser le gouvernement",
+            "Il s'est trompé"
+          ],
+          "bonne": 1,
+          "explication": "Le gouvernement a besoin d'une majorité.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réforme de 2000 rend ce cas plus rare ?",
+          "choix": [
+            "Le quinquennat",
+            "L'euro",
+            "La Sécurité sociale"
+          ],
+          "bonne": 0,
+          "explication": "Les deux élections se suivent désormais.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La poignée de main",
+      "contexte": "1963. Un général français et un chancelier allemand s'embrassent après avoir signé un traité.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De quel traité s'agit-il ?",
+          "choix": [
+            "Le traité de l'Élysée",
+            "Le traité de Maastricht",
+            "Le traité de Versailles"
+          ],
+          "bonne": 0,
+          "explication": "De Gaulle et Adenauer.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi ce geste est-il fort ?",
+          "choix": [
+            "Les deux pays se sont fait trois guerres",
+            "Ils se connaissent depuis l'école",
+            "Ils quittent l'Europe"
+          ],
+          "bonne": 0,
+          "explication": "1870, 1914, 1939.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle expression en est née ?",
+          "choix": [
+            "Le rideau de fer",
+            "Le couple franco-allemand",
+            "L'équilibre de la terreur"
+          ],
+          "bonne": 1,
+          "explication": "Il devient moteur de l'Europe.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Longwy, 1979",
+      "contexte": "Une ville de sidérurgie apprend la suppression de milliers d'emplois. Des manifestants bloquent les routes.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel phénomène est en cause ?",
+          "choix": [
+            "L'exode rural",
+            "La désindustrialisation",
+            "Le baby-boom"
+          ],
+          "bonne": 1,
+          "explication": "L'acier français est moins compétitif.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel facteur aggrave la situation en 1979 ?",
+          "choix": [
+            "Le plan Marshall",
+            "La fin de la guerre d'Algérie",
+            "Le second choc pétrolier"
+          ],
+          "bonne": 2,
+          "explication": "Le prix de l'énergie flambe à nouveau.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réponse publique serait adaptée ?",
+          "choix": [
+            "Interdire les manifestations",
+            "Fermer les écoles",
+            "Former et attirer de nouvelles activités"
+          ],
+          "bonne": 2,
+          "explication": "C'est la reconversion.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Trois voix de mai 1968",
+      "contexte": "Un étudiant : « Il est interdit d'interdire. » Une ouvrière : « Je veux un meilleur salaire. » Un commerçant : « L'ordre doit revenir. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que demande l'étudiant ?",
+          "choix": [
+            "Un emploi",
+            "Plus de liberté",
+            "Plus de police"
+          ],
+          "bonne": 1,
+          "explication": "La contestation est aussi culturelle.",
+          "section": 2
+        },
+        {
+          "id": "s2",
+          "question": "Qu'obtient l'ouvrière peu après ?",
+          "choix": [
+            "La loi Veil",
+            "Les accords de Grenelle",
+            "Le quinquennat"
+          ],
+          "bonne": 1,
+          "explication": "Les salaires augmentent nettement.",
+          "section": 2
+        },
+        {
+          "id": "s3",
+          "question": "Que montre la voix du commerçant ?",
+          "choix": [
+            "Il est étudiant",
+            "Tout le monde manifeste",
+            "La société est divisée"
+          ],
+          "bonne": 2,
+          "explication": "Le mouvement ne fait pas l'unanimité.",
+          "section": 2
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : changer de République",
+      "contexte": "Doc. 1 : « 24 gouvernements en 12 ans. » Doc. 2 : photo d'Alger, mai 1958, foule et militaires. Doc. 3 : référendum du 28 septembre 1958 : environ 80 % de « oui ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que prouve le doc. 1 ?",
+          "choix": [
+            "La force du président",
+            "L'instabilité de la IVe République",
+            "La fin de la guerre"
+          ],
+          "bonne": 1,
+          "explication": "Un gouvernement tous les six mois en moyenne.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel élément déclencheur montre le doc. 2 ?",
+          "choix": [
+            "Le choc pétrolier",
+            "La crise algérienne",
+            "La crise de Cuba"
+          ],
+          "bonne": 1,
+          "explication": "Le pouvoir est menacé à Alger.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Que montre le doc. 3 ?",
+          "choix": [
+            "Un rejet de De Gaulle",
+            "Un coup d'État sans vote",
+            "Un large soutien à la nouvelle Constitution"
+          ],
+          "bonne": 2,
+          "explication": "Les électeurs approuvent.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quelle phrase relie les trois ?",
+          "choix": [
+            "Trois documents parlent de 1958",
+            "La France aime voter",
+            "Un régime fragile, emporté par une crise, laisse place à un exécutif fort approuvé par le peuple"
+          ],
+          "bonne": 2,
+          "explication": "Faiblesse, choc, solution.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : protéger les Français",
+      "contexte": "Texte de 1945 : « Il est institué une organisation de la Sécurité sociale destinée à garantir les travailleurs et leurs familles contre les risques de toute nature. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la nature du texte ?",
+          "choix": [
+            "Un texte de loi",
+            "Une publicité",
+            "Un roman"
+          ],
+          "bonne": 0,
+          "explication": "« Il est institué ».",
+          "section": 13
+        },
+        {
+          "id": "s2",
+          "question": "Quel exemple de risque est couvert ?",
+          "choix": [
+            "La perte d'un match",
+            "Le mauvais temps",
+            "La maladie"
+          ],
+          "bonne": 2,
+          "explication": "Avec la vieillesse et les charges de famille.",
+          "section": 13
+        },
+        {
+          "id": "s3",
+          "question": "Dans quel contexte est-il adopté ?",
+          "choix": [
+            "La Libération et le programme du CNR",
+            "La crise de 1974",
+            "La IIIe République"
+          ],
+          "bonne": 0,
+          "explication": "Le pays veut se reconstruire plus juste.",
+          "section": 13
+        },
+        {
+          "id": "s4",
+          "question": "Quel défi ce système rencontre-t-il aujourd'hui ?",
+          "choix": [
+            "La fin du travail salarié en 1945",
+            "Son financement avec le chômage et le vieillissement",
+            "L'absence de malades"
+          ],
+          "bonne": 1,
+          "explication": "Besoins en hausse, recettes sous pression.",
+          "section": 13
+        }
+      ],
+      "section": 13,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : une puissance en question",
+      "contexte": "Doc. A : carte des bases et territoires d'outre-mer. Doc. B : « 2,5 % de la richesse mondiale. » Doc. C : vote français à l'ONU contre la guerre en Irak, 2003.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel atout montre A ?",
+          "choix": [
+            "Un grand marché intérieur",
+            "Une présence mondiale",
+            "Une forte natalité"
+          ],
+          "bonne": 1,
+          "explication": "Plusieurs océans sont couverts.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quelle limite montre B ?",
+          "choix": [
+            "L'absence d'armée",
+            "Un poids économique modeste",
+            "L'isolement"
+          ],
+          "bonne": 1,
+          "explication": "2,5 % : une puissance moyenne.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Que montre C ?",
+          "choix": [
+            "Une soumission aux États-Unis",
+            "Un départ de l'ONU",
+            "Une voix diplomatique indépendante"
+          ],
+          "bonne": 2,
+          "explication": "La France peut dire non à un allié.",
+          "section": 4
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conclusion convient ?",
+          "choix": [
+            "Une superpuissance",
+            "Une influence supérieure à son poids économique",
+            "Un pays sans rôle"
+          ],
+          "bonne": 1,
+          "explication": "On équilibre atouts et limites.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 4
+    }
+  ]
+}

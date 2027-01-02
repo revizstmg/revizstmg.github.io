@@ -1,0 +1,2028 @@
+{
+  "id": "philo-nature",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Les trois sens de « nature »",
+      "verso": "L'environnement, l'essence d'une chose, l'inné",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Inné et acquis",
+      "verso": "Présent dès la naissance ; appris par la culture",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Culture",
+      "verso": "Tout ce que l'homme ajoute à la nature : langage, techniques, lois, arts",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Perfectibilité (Rousseau)",
+      "verso": "Capacité de l'homme à se transformer et à apprendre",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Descartes et la nature",
+      "verso": "Nous rendre « comme maîtres et possesseurs de la nature »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Principe responsabilité (Jonas)",
+      "verso": "Protéger la vie future contre notre puissance technique",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Sophisme naturaliste",
+      "verso": "Conclure « c'est bien » de « c'est naturel »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Lévi-Strauss",
+      "verso": "L'interdit de l'inceste marque le passage de la nature à la culture",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Spinoza : Deus sive Natura",
+      "verso": "« Dieu, c'est-à-dire la Nature » : l'homme en fait partie",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Anthropocène",
+      "verso": "Époque où l'activité humaine devient une force géologique",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Écologie profonde (Arne Næss)",
+      "verso": "Le vivant a une valeur en soi, même sans utilité pour nous",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Essence et accident",
+      "verso": "Ce qui fait qu'une chose est ce qu'elle est ; ce qui pourrait être autrement",
+      "section": 6,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Dans « la nature du triangle », le mot nature signifie…",
+      "choix": [
+        "l'inné",
+        "le climat",
+        "la forêt",
+        "l'essence"
+      ],
+      "bonne": 3,
+      "indice": "Ce qui fait qu'un triangle est un triangle.",
+      "explication": "C'est le deuxième sens du mot.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Dans « une balade dans la nature », le mot signifie…",
+      "choix": [
+        "l'inné",
+        "la culture",
+        "l'essence",
+        "l'environnement"
+      ],
+      "bonne": 3,
+      "indice": "Ce qui n'est pas produit par l'homme.",
+      "explication": "C'est le premier sens.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Un réflexe présent à la naissance est…",
+      "choix": [
+        "acquis",
+        "artificiel",
+        "culturel",
+        "inné"
+      ],
+      "bonne": 3,
+      "indice": "On ne l'a pas appris.",
+      "explication": "L'inné s'oppose à l'acquis.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Une règle de politesse est…",
+      "choix": [
+        "génétique",
+        "innée",
+        "acquise",
+        "universelle dans sa forme"
+      ],
+      "bonne": 2,
+      "indice": "On l'apprend enfant.",
+      "explication": "Elle varie selon les sociétés.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "« Comme maîtres et possesseurs de la nature » est une formule de…",
+      "choix": [
+        "Jonas",
+        "Rousseau",
+        "Spinoza",
+        "Descartes"
+      ],
+      "bonne": 3,
+      "indice": "Elle vient du Discours de la méthode.",
+      "explication": "C'est le programme de la science moderne.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Qui défend le « principe responsabilité » ?",
+      "choix": [
+        "Lamartine",
+        "Lévi-Strauss",
+        "Hans Jonas",
+        "Descartes"
+      ],
+      "bonne": 2,
+      "indice": "Il pense aux générations futures.",
+      "explication": "Notre puissance nous donne de nouveaux devoirs.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "La « perfectibilité » est une idée de…",
+      "choix": [
+        "Spinoza",
+        "Rousseau",
+        "Platon",
+        "Carson"
+      ],
+      "bonne": 1,
+      "indice": "L'homme apprend et se transforme.",
+      "explication": "Elle arrache l'homme à l'animalité.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Le langage et les institutions appartiennent à…",
+      "choix": [
+        "l'inné",
+        "l'environnement",
+        "la culture",
+        "la nature"
+      ],
+      "bonne": 2,
+      "indice": "L'homme les a créés.",
+      "explication": "La culture est tout ce que l'homme ajoute à la nature.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Qui a écrit Printemps silencieux, contre les pesticides ?",
+      "choix": [
+        "Victor Hugo",
+        "Hans Jonas",
+        "Rachel Carson",
+        "Arne Næss"
+      ],
+      "bonne": 2,
+      "indice": "Le livre date de 1962.",
+      "explication": "Il marque l'éveil de l'inquiétude écologique.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Dans Le Lac, de Lamartine, la nature est…",
+      "choix": [
+        "le miroir de l'âme",
+        "un stock d'énergie",
+        "un ennemi",
+        "un laboratoire"
+      ],
+      "bonne": 0,
+      "indice": "Le poète y retrouve ses souvenirs.",
+      "explication": "Les romantiques y projettent leurs sentiments.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "L'anthropocène désigne l'époque marquée par…",
+      "choix": [
+        "les volcans seuls",
+        "la Lune",
+        "l'activité humaine",
+        "les dinosaures"
+      ],
+      "bonne": 2,
+      "indice": "« Anthropos » signifie homme.",
+      "explication": "L'homme modifie le climat et le vivant.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "« C'est naturel, donc c'est bien » est…",
+      "choix": [
+        "un sophisme",
+        "une loi physique",
+        "une preuve",
+        "une définition"
+      ],
+      "bonne": 0,
+      "indice": "Le « donc » est faux.",
+      "explication": "On passe du fait à la valeur sans justification.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Un barrage s'oppose à une forêt vierge comme…",
+      "choix": [
+        "le beau au laid",
+        "l'inné à l'acquis",
+        "l'artificiel au naturel",
+        "l'essence à l'accident"
+      ],
+      "bonne": 2,
+      "indice": "Qui l'a construit ?",
+      "explication": "Le barrage est produit par l'homme.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi Rousseau imagine-t-il un « homme de la nature » ?",
+      "choix": [
+        "Pour prouver qu'il a existé",
+        "Pour distinguer ce qui vient de la société",
+        "Pour décrire les animaux",
+        "Pour revenir aux cavernes"
+      ],
+      "bonne": 1,
+      "indice": "C'est une hypothèse.",
+      "explication": "Elle sert à comparer l'homme naturel et l'homme social.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Pourquoi l'interdit de l'inceste intéresse-t-il Lévi-Strauss ?",
+      "choix": [
+        "Il est identique partout",
+        "Il est universel comme la nature et réglé comme la culture",
+        "Il n'existe nulle part",
+        "Il vient d'une loi récente"
+      ],
+      "bonne": 1,
+      "indice": "Il a deux caractères à la fois.",
+      "explication": "Il fait la jonction entre nature et culture.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Dans « comme maîtres et possesseurs », pourquoi le « comme » est-il important ?",
+      "choix": [
+        "Il introduit une liste",
+        "Il marque une cause",
+        "Il est une erreur",
+        "Il nuance l'idée de domination"
+      ],
+      "bonne": 3,
+      "indice": "On n'est pas vraiment propriétaire.",
+      "explication": "Descartes vise l'utilité, dont la santé.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Quand Spinoza refuse « un empire dans un empire », il veut dire que l'homme…",
+      "choix": [
+        "vit hors de la nature",
+        "règne sur la nature",
+        "fait partie de la nature",
+        "a créé la nature"
+      ],
+      "bonne": 2,
+      "indice": "Il n'est pas à part.",
+      "explication": "L'homme suit les mêmes lois que le reste.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "L'écologie superficielle protège la nature…",
+      "choix": [
+        "pour elle-même",
+        "par hasard",
+        "contre la science",
+        "pour l'homme"
+      ],
+      "bonne": 3,
+      "indice": "À qui cela profite-t-il ?",
+      "explication": "Ressources et cadre de vie sont ses motifs.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "L'écologie profonde se distingue parce qu'elle…",
+      "choix": [
+        "protège seulement les parcs",
+        "veut plus de machines",
+        "reconnaît une valeur au vivant en soi",
+        "nie le climat"
+      ],
+      "bonne": 2,
+      "indice": "Même sans utilité pour nous.",
+      "explication": "C'est la position d'Arne Næss.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "« Les garçons n'aiment pas danser, c'est leur nature. » Quelle erreur est commise ?",
+      "choix": [
+        "Oublier un mot",
+        "Prendre une habitude culturelle pour un fait naturel",
+        "Citer un auteur",
+        "Confondre essence et climat"
+      ],
+      "bonne": 1,
+      "indice": "Cela varie-t-il selon les pays ?",
+      "explication": "Ce goût est appris, donc modifiable.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Pour Jonas, pourquoi notre époque est-elle nouvelle ?",
+      "choix": [
+        "Nous sommes moins nombreux",
+        "La nature a disparu",
+        "Notre puissance peut menacer l'avenir de la vie",
+        "Nous ne savons plus rien"
+      ],
+      "bonne": 2,
+      "indice": "Compare une hache et une centrale.",
+      "explication": "La portée de nos actes s'étend aux générations futures.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Quel argument soutient la maîtrise de la nature ?",
+      "choix": [
+        "La médecine protège des maladies",
+        "Les espèces disparaissent",
+        "Les ressources s'épuisent",
+        "Le climat se dérègle"
+      ],
+      "bonne": 0,
+      "indice": "Cherche un bénéfice.",
+      "explication": "La technique affranchit l'homme de certaines fragilités.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "« L'homme est par nature un être de culture » signifie que…",
+      "choix": [
+        "l'animal parle aussi",
+        "la culture est inutile",
+        "la culture est innée dans ses détails",
+        "sans culture, il ne devient pas humain"
+      ],
+      "bonne": 3,
+      "indice": "Pense au langage appris.",
+      "explication": "L'éducation réalise ce qu'il peut devenir.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Chez Rousseau, que provoque parfois la société ?",
+      "choix": [
+        "La fin du langage",
+        "La santé parfaite",
+        "Des inégalités et des besoins artificiels",
+        "Un retour à l'état animal"
+      ],
+      "bonne": 2,
+      "indice": "L'homme se compare aux autres.",
+      "explication": "La vie sociale peut corrompre l'homme.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Le sens « inné » de nature s'oppose à…",
+      "choix": [
+        "l'acquis",
+        "l'accident",
+        "l'artificiel",
+        "la ville"
+      ],
+      "bonne": 0,
+      "indice": "On l'a dès la naissance.",
+      "explication": "L'acquis vient de l'apprentissage.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "« Manger cru est naturel, donc meilleur. » Quelle réponse donner ?",
+      "choix": [
+        "Un poison est naturel aussi : il faut d'autres raisons",
+        "C'est vrai, la nature a toujours raison",
+        "Cru n'est pas un mot français",
+        "La cuisine est innée"
+      ],
+      "bonne": 0,
+      "indice": "Cherche un contre-exemple.",
+      "explication": "Le naturel n'est pas une preuve de valeur.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "La faim est naturelle. Et manger avec des baguettes ?",
+      "choix": [
+        "C'est un instinct",
+        "C'est entièrement naturel",
+        "C'est un accident génétique",
+        "C'est une manière culturelle de satisfaire un besoin naturel"
+      ],
+      "bonne": 3,
+      "indice": "Sépare le besoin et la manière.",
+      "explication": "Nature et culture se mêlent dans nos conduites.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Un barrage noie une vallée mais évite une centrale à charbon. Que montre ce cas ?",
+      "choix": [
+        "Toute technique est mauvaise",
+        "Le charbon est naturel, donc bon",
+        "On arbitre entre deux biens",
+        "La nature n'a aucune valeur"
+      ],
+      "bonne": 2,
+      "indice": "Aucune option n'est parfaite.",
+      "explication": "La responsabilité consiste à peser les conséquences.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Quel auteur dirait : « Comprends ta place dans le tout au lieu de vouloir commander » ?",
+      "choix": [
+        "Spinoza",
+        "Carson",
+        "Lamartine",
+        "Descartes"
+      ],
+      "bonne": 0,
+      "indice": "Dieu ou la Nature.",
+      "explication": "L'homme s'accorde à la nature dont il fait partie.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Comment peut-on avoir des devoirs envers des personnes qui n'existent pas encore ?",
+      "choix": [
+        "Elles sont déjà citoyennes",
+        "Elles nous l'ont demandé",
+        "La loi l'interdit",
+        "Nos actes décideront de leurs conditions de vie"
+      ],
+      "bonne": 3,
+      "indice": "Pense aux déchets durables.",
+      "explication": "C'est la nouveauté du principe responsabilité.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "« Protéger la nature, c'est renoncer à toute technique. » Quelle objection ?",
+      "choix": [
+        "La nature se protège seule",
+        "Des techniques servent à protéger et à réparer",
+        "La technique n'existe pas",
+        "Toute technique est naturelle"
+      ],
+      "bonne": 1,
+      "indice": "Éolienne, médecine, mesure du climat.",
+      "explication": "Le problème est l'usage et la limite.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Un enfant privé de tout contact humain ne parle pas. Quelle thèse ce cas soutient-il ?",
+      "choix": [
+        "Le langage est entièrement inné",
+        "L'humanité se réalise par la culture",
+        "La culture dénature l'homme",
+        "L'homme est un animal comme les autres"
+      ],
+      "bonne": 1,
+      "indice": "Que lui a-t-il manqué ?",
+      "explication": "Sans éducation, ses capacités restent en sommeil.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Un sujet demande : « Faut-il suivre la nature ? » Quelle est la première étape ?",
+      "choix": [
+        "Citer Descartes",
+        "Parler de ses vacances",
+        "Préciser les sens de « nature » et de « suivre »",
+        "Donner la conclusion"
+      ],
+      "bonne": 2,
+      "indice": "Le mot est piégé.",
+      "explication": "Le devoir change selon que l'on parle d'environnement, d'essence ou d'instinct.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Dans un film, les humains quittent une Terre détruite pour une autre planète. Quel rapport à la nature est critiqué ?",
+      "choix": [
+        "Un rapport de respect",
+        "L'absence de rapport",
+        "Un rapport de prédation",
+        "Un rapport de contemplation"
+      ],
+      "bonne": 2,
+      "indice": "On épuise, puis on recommence.",
+      "explication": "La fiction pousse à l'extrême notre exploitation.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "« Tout est culturel chez l'homme. » Pourquoi nuancer ?",
+      "choix": [
+        "Les animaux votent",
+        "La culture n'existe pas",
+        "La culture s'appuie sur un corps et des besoins naturels",
+        "L'homme n'a pas de corps"
+      ],
+      "bonne": 2,
+      "indice": "La culture a une base naturelle.",
+      "explication": "L'un ne va pas sans l'autre.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « L'homme doit-il dominer la nature ? » Que révèle le verbe « doit » ?",
+      "choix": [
+        "Il invite à distinguer ce que l'on peut et ce qui est juste",
+        "Il prouve que la réponse est oui",
+        "Il parle d'argent",
+        "Il indique que le sujet porte sur une date précise de l'histoire"
+      ],
+      "bonne": 0,
+      "indice": "Devoir n'est pas pouvoir.",
+      "explication": "La capacité technique ne fonde pas un droit.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « La culture dénature-t-elle l'homme ? » Quel présupposé faut-il interroger ?",
+      "choix": [
+        "Qu'il existe une nature humaine antérieure à la culture",
+        "Que l'homme existe",
+        "Que le mot culture désigne uniquement les livres, le théâtre et le cinéma",
+        "Que la question est longue"
+      ],
+      "bonne": 0,
+      "indice": "« Dénaturer » suppose un état premier.",
+      "explication": "Si l'homme est par nature un être de culture, la question change de sens.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « Agis de telle sorte que les effets de ton action soient compatibles avec la permanence d'une vie authentiquement humaine sur terre. » Quelle nouveauté apporte Jonas ?",
+      "choix": [
+        "La morale est abandonnée",
+        "La morale devient une science exacte",
+        "La morale ne concerne plus que les animaux et les plantes sauvages",
+        "La morale prend en compte l'avenir lointain"
+      ],
+      "bonne": 3,
+      "indice": "Repère « permanence ».",
+      "explication": "Les devoirs s'étendent à ceux qui naîtront.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle transition relie le mieux Descartes à Jonas ?",
+      "choix": [
+        "Jonas est plus récent",
+        "Descartes avait tort",
+        "Mais une maîtrise sans limite ne menace-t-elle pas ceux qu'elle devait servir ?",
+        "Après Descartes, qui est français, nous étudions Jonas, philosophe allemand"
+      ],
+      "bonne": 2,
+      "indice": "Elle retourne la première thèse.",
+      "explication": "La maîtrise visait le bien-être : elle peut le détruire.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Publicité : « Crème 100 % naturelle, donc sans danger. » Quelle analyse philosophique convient ?",
+      "choix": [
+        "Un glissement du fait à la valeur",
+        "Une application du principe responsabilité",
+        "Une thèse de Lévi-Strauss",
+        "Une démonstration scientifique fondée sur l'observation de la nature"
+      ],
+      "bonne": 0,
+      "indice": "Le « donc » est à examiner.",
+      "explication": "Le naturel peut être dangereux : c'est un sophisme naturaliste.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Parc fermé au public pour protéger une espèce sans intérêt économique. » Quelle position justifie cette décision ?",
+      "choix": [
+        "Le romantisme",
+        "L'écologie superficielle, qui protège les ressources utiles à l'homme",
+        "Le programme de Descartes",
+        "L'écologie profonde"
+      ],
+      "bonne": 3,
+      "indice": "L'espèce ne sert à rien pour nous.",
+      "explication": "Elle a une valeur en elle-même.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Une copie dit : « L'homme est un animal, donc il doit vivre comme un animal. » Quelle est l'erreur ?",
+      "choix": [
+        "L'homme n'a absolument aucun point commun avec les autres animaux",
+        "Les animaux n'existent pas",
+        "Un fait biologique ne dit pas ce que l'on doit faire",
+        "Le mot « donc » est familier"
+      ],
+      "bonne": 2,
+      "indice": "Passage de « est » à « doit ».",
+      "explication": "On ne tire pas une valeur d'un fait seul.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Lequel de ces auteurs voit l'homme comme une partie de la nature ?",
+      "choix": [
+        "Carson",
+        "Hugo",
+        "Descartes",
+        "Spinoza"
+      ],
+      "bonne": 3,
+      "indice": "Dieu, c'est-à-dire la Nature.",
+      "explication": "L'homme n'est pas un souverain extérieur.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Quel repère est central dans ce thème ?",
+      "choix": [
+        "Légal / légitime",
+        "Beau / agréable",
+        "Nature / culture",
+        "Croire / savoir"
+      ],
+      "bonne": 2,
+      "indice": "Ce qui est donné, ce qui est ajouté.",
+      "explication": "Il structure presque tous les sujets.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "« La nature humaine » mélange souvent deux sens du mot. Lesquels ?",
+      "choix": [
+        "L'environnement et le climat",
+        "La ville et la campagne",
+        "L'essence et l'inné",
+        "Le beau et le vrai"
+      ],
+      "bonne": 2,
+      "indice": "Ce que nous sommes, ce que nous avons à la naissance.",
+      "explication": "On suppose que notre essence est donnée à la naissance.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "Selon Descartes, maîtriser la nature sert d'abord à…",
+      "choix": [
+        "supprimer les animaux",
+        "conserver la santé",
+        "embellir les villes",
+        "prouver notre orgueil"
+      ],
+      "bonne": 1,
+      "indice": "Il cite ce bien avant tous.",
+      "explication": "La science doit être utile à la vie.",
+      "section": 8,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le mot « nature » a plusieurs sens.",
+      "vrai": true,
+      "explication": "Environnement, essence, inné.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Parler français est inné.",
+      "vrai": false,
+      "explication": "Une langue s'apprend.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Hans Jonas s'inquiète de notre puissance technique.",
+      "vrai": true,
+      "explication": "Elle menace la biosphère et l'avenir.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Rousseau affirme avoir rencontré l'homme de la nature.",
+      "vrai": false,
+      "explication": "C'est une hypothèse pour réfléchir.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "La culture varie d'une société à l'autre.",
+      "vrai": true,
+      "explication": "La nature, elle, est universelle.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Descartes veut détruire la nature.",
+      "vrai": false,
+      "explication": "Il cherche une maîtrise utile, pour la santé notamment.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Les romantiques voient dans le paysage un reflet de l'âme.",
+      "vrai": true,
+      "explication": "Hugo et Lamartine en sont des exemples.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Ce qui est naturel est forcément bon.",
+      "vrai": false,
+      "explication": "C'est le sophisme naturaliste.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "L'interdit de l'inceste prend des formes différentes selon les sociétés.",
+      "vrai": true,
+      "explication": "Il est universel, mais ses règles varient.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "L'écologie profonde protège la nature pour l'économie.",
+      "vrai": false,
+      "explication": "Elle lui reconnaît une valeur en soi.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Pour Spinoza, l'homme obéit aux lois de la nature.",
+      "vrai": true,
+      "explication": "Il en est une partie.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "L'essence d'une chose peut changer sans que la chose change.",
+      "vrai": false,
+      "explication": "L'essence est ce qui fait qu'elle est ce qu'elle est.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "On peut soutenir que la culture accomplit l'homme.",
+      "vrai": true,
+      "explication": "Langage et éducation réalisent ses capacités.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "La maîtrise de la nature peut se retourner contre nous.",
+      "vrai": true,
+      "explication": "Pollution et dérèglement climatique en témoignent.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Un geste peut être à la fois naturel et culturel.",
+      "vrai": true,
+      "explication": "Pleurer est naturel, mais l'on apprend quand et comment le montrer.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Montrer qu'un comportement est culturel prouve qu'il est mauvais.",
+      "vrai": false,
+      "explication": "Ce serait l'erreur inverse : culturel ne veut dire ni bon ni mauvais.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "La responsabilité de Jonas concerne aussi des personnes à naître.",
+      "vrai": true,
+      "explication": "C'est sa grande nouveauté.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Entre énergie et préservation, une seule réponse est évidente.",
+      "vrai": false,
+      "explication": "Le cas du barrage oblige à arbitrer.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Aimer un paysage suppose un regard formé par la culture.",
+      "vrai": true,
+      "explication": "Les romantiques nous ont appris à le voir.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Descartes et Jonas ne s'opposent pas sur tout.",
+      "vrai": true,
+      "explication": "Tous deux se soucient de la vie humaine, mais l'un fixe une limite à la puissance.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Ne plus dominer la nature veut dire revenir à la vie sauvage.",
+      "vrai": false,
+      "explication": "On peut maîtriser sa propre puissance.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Si l'homme a changé, c'est la preuve qu'il a été dénaturé.",
+      "vrai": false,
+      "explication": "Changer peut appartenir à sa nature : c'est la perfectibilité.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Le même sujet peut demander d'utiliser deux sens du mot nature.",
+      "vrai": true,
+      "explication": "Passer de l'un à l'autre, en le disant, fait progresser.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "L'homme se distingue de l'animal par la richesse de sa culture.",
+      "vrai": true,
+      "explication": "Langage, institutions, techniques transmises.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Les rôles attribués aux sexes varient selon les époques.",
+      "vrai": true,
+      "explication": "Cette variation montre leur part culturelle.",
+      "section": 6,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Combien de grands sens du mot « nature » le cours distingue-t-il ?",
+      "reponse": 3,
+      "indice": "Environnement, essence et…",
+      "explication": "L'environnement, l'essence, l'inné.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Quel mot est le contraire d'« inné » ?",
+      "accepte": [
+        "acquis",
+        "l'acquis"
+      ],
+      "indice": "Il vient de l'apprentissage.",
+      "explication": "L'acquis vient de la culture.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Comment Rousseau nomme-t-il la capacité de l'homme à se transformer ?",
+      "accepte": [
+        "perfectibilité",
+        "la perfectibilité"
+      ],
+      "indice": "Le mot évoque le perfectionnement.",
+      "explication": "Elle distingue l'homme de l'animal.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Quel philosophe veut nous rendre « comme maîtres et possesseurs de la nature » ?",
+      "accepte": [
+        "Descartes",
+        "René Descartes"
+      ],
+      "indice": "L'auteur du Discours de la méthode.",
+      "explication": "La maîtrise doit servir la vie humaine.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Comment nomme-t-on l'époque où l'homme devient une force géologique ?",
+      "accepte": [
+        "anthropocène",
+        "l'anthropocène",
+        "anthropocene"
+      ],
+      "indice": "Le mot contient « anthropos ».",
+      "explication": "Climat et extinctions en portent la marque.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quel mot désigne un raisonnement faux qui a l'air vrai, comme « naturel, donc bon » ?",
+      "accepte": [
+        "sophisme",
+        "un sophisme",
+        "sophisme naturaliste"
+      ],
+      "indice": "Il rappelle les sophistes.",
+      "explication": "On passe du fait à la valeur.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« L'homme n'est pas dans la nature comme un empire dans un empire. » Quel philosophe ?",
+      "accepte": [
+        "Spinoza",
+        "Baruch Spinoza"
+      ],
+      "indice": "Il écrit Deus sive Natura.",
+      "explication": "L'homme suit les lois communes de la nature.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "« La règle est à la fois universelle et variable : elle fait passer de la nature à la culture. » Quel anthropologue ?",
+      "accepte": [
+        "Lévi-Strauss",
+        "Levi-Strauss",
+        "Claude Lévi-Strauss"
+      ],
+      "indice": "Son nom est composé.",
+      "explication": "Il étudie l'interdit de l'inceste.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quelle auteure a écrit Printemps silencieux ?",
+      "accepte": [
+        "Carson",
+        "Rachel Carson"
+      ],
+      "indice": "Son prénom est Rachel.",
+      "explication": "Elle alerte sur les pesticides en 1962.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Chez Rousseau, qu'est-ce qui a créé des besoins artificiels et des inégalités ?",
+      "accepte": [
+        "société",
+        "la société",
+        "la vie en société"
+      ],
+      "indice": "C'est le contraire de la solitude.",
+      "explication": "La vie sociale transforme l'homme.",
+      "section": 10,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Quel sens du mot « nature » ?",
+      "consigne": "Classe chaque expression.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Environnement"
+        },
+        {
+          "id": "c2",
+          "libelle": "Essence"
+        },
+        {
+          "id": "c3",
+          "libelle": "Inné"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Protéger la nature",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Une sortie nature",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La nature d'un triangle",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "La nature du problème",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Elle est d'un naturel calme",
+          "categorie": "c3"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Inné ou acquis ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Inné"
+        },
+        {
+          "id": "c2",
+          "libelle": "Acquis"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Couleur des yeux",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Respirer",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Cuisiner",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Saluer de la main",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Écrire",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque auteur sa thèse",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Descartes"
+        },
+        {
+          "id": "c2",
+          "libelle": "Rousseau"
+        },
+        {
+          "id": "c3",
+          "libelle": "Jonas"
+        },
+        {
+          "id": "c4",
+          "libelle": "Spinoza"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Maîtriser la nature",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Répondre de l'avenir",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "L'homme fait partie de la nature",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "La perfectibilité fait l'homme",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Fait ou valeur ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Fait"
+        },
+        {
+          "id": "c2",
+          "libelle": "Valeur"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Polluer est injuste",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "La température augmente",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Les loups chassent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Il faut protéger les loups",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Bénéfice ou danger de la maîtrise ?",
+      "consigne": "Classe chaque effet.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bénéfice"
+        },
+        {
+          "id": "c2",
+          "libelle": "Danger"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Dérèglement du climat",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Vaccins",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Épuisement des sols",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Disparition d'espèces",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Récoltes plus sûres",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Écologie superficielle ou profonde ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Superficielle"
+        },
+        {
+          "id": "c2",
+          "libelle": "Profonde"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cette espèce a le droit d'exister",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Garder des forêts pour nos loisirs",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Le vivant vaut par lui-même",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Protéger l'eau que nous buvons",
+          "categorie": "c1"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Nature ou culture ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Nature"
+        },
+        {
+          "id": "c2",
+          "libelle": "Culture"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Battement du cœur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Besoin de dormir",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Heure du coucher",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Musique",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Fête d'anniversaire",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Sophisme naturaliste ou raisonnement acceptable ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Sophisme"
+        },
+        {
+          "id": "c2",
+          "libelle": "Acceptable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« L'homme a toujours chassé, donc c'est bien »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« C'est naturel d'être violent, donc c'est permis »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Cette usine pollue l'eau que nous voulons boire, filtrons-la »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Cette plante est toxique, évitons de la manger »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Accomplit ou corrompt ?",
+      "consigne": "Sujet : la culture et l'homme. Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "La culture accomplit"
+        },
+        {
+          "id": "c2",
+          "libelle": "La culture corrompt"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'éducation développe les talents",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Besoins artificiels",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Jalousie sociale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Le langage permet de penser",
+          "categorie": "c1"
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Construire trois parties",
+      "consigne": "Sujet : « L'homme doit-il dominer la nature ? » Place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Maîtriser"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Les dangers"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Dépassement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Maîtriser notre propre puissance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Des espèces disparaissent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La médecine sauve des vies",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les ressources s'épuisent",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "L'homme est démuni sans technique",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Quelle vision de la nature ?",
+      "consigne": "Associe chaque référence.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Refuge de l'âme"
+        },
+        {
+          "id": "c2",
+          "libelle": "Alerte écologique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Un tout dont on fait partie"
+        },
+        {
+          "id": "c4",
+          "libelle": "Une force à maîtriser"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le Lac de Lamartine",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Printemps silencieux",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Discours de la méthode",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Deus sive Natura",
+          "categorie": "c3"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c12",
+      "titre": "Bonne ou mauvaise introduction ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bonne"
+        },
+        {
+          "id": "c2",
+          "libelle": "Mauvaise"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Distinguer les sens de « nature »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Depuis la nuit des temps… »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Réciter Descartes sans question",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Annoncer la conclusion",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Partir du cas d'un barrage",
+          "categorie": "c1"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La dispute du dîner",
+      "contexte": "« Les femmes cuisinent mieux, c'est leur nature », dit l'oncle. Sa nièce répond : « Alors pourquoi la plupart des grands chefs sont-ils des hommes ? »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel sens de « nature » l'oncle emploie-t-il ?",
+          "choix": [
+            "L'inné",
+            "L'environnement",
+            "Le paysage"
+          ],
+          "bonne": 0,
+          "explication": "Il parle d'un don de naissance.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Que montre la réponse de la nièce ?",
+          "choix": [
+            "Ces rôles sont sociaux et variables",
+            "La cuisine est innée",
+            "Les chefs ont raison"
+          ],
+          "bonne": 0,
+          "explication": "Elle oppose un contre-exemple.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quelle conclusion en tirer ?",
+          "choix": [
+            "La nature a changé",
+            "Ces rôles sont appris, donc modifiables",
+            "Il faut interdire la cuisine"
+          ],
+          "bonne": 1,
+          "explication": "C'est du culturel pris pour du naturel.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le vaccin",
+      "contexte": "Un chercheur met au point un vaccin qui sauve des milliers d'enfants.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel programme réalise-t-il ?",
+          "choix": [
+            "Celui de Descartes",
+            "Celui des romantiques",
+            "Celui d'Arne Næss"
+          ],
+          "bonne": 0,
+          "explication": "La science au service de la santé.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Agit-il contre la nature ?",
+          "choix": [
+            "Il la détruit",
+            "Il la connaît pour protéger la vie",
+            "Il la copie sans la comprendre"
+          ],
+          "bonne": 1,
+          "explication": "On agit en comprenant ses lois.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "L'argument « la maladie est naturelle » interdit-il le vaccin ?",
+          "choix": [
+            "Oui, selon Jonas",
+            "Oui, toujours",
+            "Non, naturel ne veut pas dire bon"
+          ],
+          "bonne": 2,
+          "explication": "Ce serait un sophisme naturaliste.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Deux regards sur un lac",
+      "contexte": "Une poète y voit son chagrin. Un ingénieur y voit 40 mégawatts.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel regard est romantique ?",
+          "choix": [
+            "Celui de l'ingénieur",
+            "Celui de la poète",
+            "Aucun"
+          ],
+          "bonne": 1,
+          "explication": "Le paysage reflète son âme.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Comment l'ingénieur voit-il le lac ?",
+          "choix": [
+            "Comme une ressource",
+            "Comme un ami",
+            "Comme une œuvre"
+          ],
+          "bonne": 0,
+          "explication": "Il mesure son énergie.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Que montre la comparaison ?",
+          "choix": [
+            "Le lac n'existe pas",
+            "Un seul regard est vrai",
+            "La nature prend sens selon notre rapport à elle"
+          ],
+          "bonne": 2,
+          "explication": "Notre regard est culturel.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Les déchets pour dix mille ans",
+      "contexte": "Une centrale produit une énergie sans fumée, mais des déchets dangereux pendant des milliers d'années.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel principe interroge ce choix ?",
+          "choix": [
+            "Le voile d'ignorance seul",
+            "Le plaisir désintéressé",
+            "Le principe responsabilité"
+          ],
+          "bonne": 2,
+          "explication": "Les effets touchent l'avenir lointain.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel argument soutient la centrale ?",
+          "choix": [
+            "Elle limite les gaz qui réchauffent le climat",
+            "Les déchets sont naturels",
+            "Personne ne la voit"
+          ],
+          "bonne": 0,
+          "explication": "Elle évite un autre danger.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Qui ne peut pas donner son avis ?",
+          "choix": [
+            "Les générations futures",
+            "Les ingénieurs",
+            "Les voisins"
+          ],
+          "bonne": 0,
+          "explication": "C'est pourquoi nous devons penser à elles.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le village sans école",
+      "contexte": "Un voyageur écrit : « Ces gens vivent à l'état de nature. » Or ils ont une langue, des chants, des règles de mariage.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle erreur commet le voyageur ?",
+          "choix": [
+            "Il connaît trop bien Rousseau",
+            "Il ne voit pas leur culture",
+            "Il voit trop d'écoles"
+          ],
+          "bonne": 1,
+          "explication": "Il la confond avec la sienne.",
+          "section": 10
+        },
+        {
+          "id": "s2",
+          "question": "Quel élément évoque Lévi-Strauss ?",
+          "choix": [
+            "Les règles de mariage",
+            "Le voyage",
+            "Les chants"
+          ],
+          "bonne": 0,
+          "explication": "La règle marque la culture.",
+          "section": 10
+        },
+        {
+          "id": "s3",
+          "question": "Quelle idée en retenir ?",
+          "choix": [
+            "La langue est innée",
+            "Il n'y a pas de société humaine sans culture",
+            "Seule l'école fait la culture"
+          ],
+          "bonne": 1,
+          "explication": "Toute société ajoute à la nature.",
+          "section": 10
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « Faut-il respecter la nature ? »",
+      "contexte": "Au brouillon : Descartes, Jonas, Næss, « virus », « forêt », « respect ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel problème pose l'exemple du virus ?",
+          "choix": [
+            "Les virus n'existent pas",
+            "Le respect est inutile",
+            "Tout ce qui est naturel ne mérite pas d'être préservé"
+          ],
+          "bonne": 2,
+          "explication": "Il empêche un « oui » trop simple.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel auteur fonde un respect pour l'homme à venir ?",
+          "choix": [
+            "Jonas",
+            "Descartes",
+            "Platon"
+          ],
+          "bonne": 0,
+          "explication": "C'est la responsabilité.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Lequel fonde un respect du vivant en lui-même ?",
+          "choix": [
+            "Descartes",
+            "Næss",
+            "Rousseau"
+          ],
+          "bonne": 1,
+          "explication": "L'écologie profonde.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quelle synthèse éviter de trahir ?",
+          "choix": [
+            "Respecter, c'est ne rien toucher",
+            "Respecter, c'est tout exploiter",
+            "Respecter, c'est limiter notre puissance sans renoncer à soigner"
+          ],
+          "bonne": 2,
+          "explication": "On tient compte des deux exigences.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Rousseau",
+      "contexte": "« Il y a une qualité très spécifique qui les distingue, c'est la faculté de se perfectionner ; faculté qui, à l'aide des circonstances, développe successivement toutes les autres. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "De quoi parle Rousseau ?",
+          "choix": [
+            "De l'environnement",
+            "De l'instinct",
+            "De la perfectibilité"
+          ],
+          "bonne": 2,
+          "explication": "La faculté de se perfectionner.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Qui distingue-t-elle ?",
+          "choix": [
+            "L'homme et l'animal",
+            "Le riche et le pauvre",
+            "Le sage et l'ignorant"
+          ],
+          "bonne": 0,
+          "explication": "« Les distingue ».",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que signifie « à l'aide des circonstances » ?",
+          "choix": [
+            "Elle dépend de l'histoire et du milieu",
+            "Elle vient de la chance seule",
+            "Elle est toujours active de la même façon"
+          ],
+          "bonne": 0,
+          "explication": "L'homme se développe selon ce qu'il vit.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle conséquence ambiguë en tirer ?",
+          "choix": [
+            "L'homme peut progresser, mais aussi se corrompre",
+            "L'homme ne change jamais",
+            "L'animal devient humain"
+          ],
+          "bonne": 0,
+          "explication": "Se transformer n'est pas toujours s'améliorer.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : un débat télévisé",
+      "contexte": "Document : A : « Le mariage est naturel, il existe depuis toujours. » B : « Ses formes ont beaucoup changé. » C : « Même si c'était naturel, cela ne dirait pas s'il est juste. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle confusion fait A ?",
+          "choix": [
+            "Entre beau et agréable",
+            "Entre ancienneté et nature",
+            "Entre force et droit"
+          ],
+          "bonne": 1,
+          "explication": "L'ancien peut être culturel.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel argument emploie B ?",
+          "choix": [
+            "La variation montre la culture",
+            "La nature ne change pas, donc A a raison",
+            "Les dates sont fausses"
+          ],
+          "bonne": 0,
+          "explication": "Ce qui varie est social.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Que refuse C ?",
+          "choix": [
+            "De parler du mariage",
+            "De passer du fait à la valeur",
+            "De définir les mots"
+          ],
+          "bonne": 1,
+          "explication": "C'est la critique du sophisme naturaliste.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quelle phrase résume l'acquis du débat ?",
+          "choix": [
+            "Seul A a raison",
+            "Rien ne peut être justifié",
+            "Ni l'ancien ni le naturel ne suffisent à justifier"
+          ],
+          "bonne": 2,
+          "explication": "Il faut des raisons morales ou politiques.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    }
+  ]
+}

@@ -1,0 +1,1989 @@
+{
+  "id": "philo-justice",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Légal et légitime",
+      "verso": "Légal : conforme à la loi. Légitime : conforme à la justice",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Égalité et équité",
+      "verso": "Même chose pour tous ; adaptation au cas particulier",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Justice distributive",
+      "verso": "Répartir les biens selon le mérite (Aristote)",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Justice corrective ou commutative",
+      "verso": "Rétablir l'égalité rompue entre deux personnes",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Désobéissance civile",
+      "verso": "Enfreindre publiquement et sans violence une loi jugée injuste, en acceptant la sanction",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "État de nature (Hobbes)",
+      "verso": "« Guerre de tous contre tous », avant les lois",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Volonté générale (Rousseau)",
+      "verso": "Le peuple obéit à la loi qu'il s'est donnée",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Voile d'ignorance (Rawls)",
+      "verso": "Choisir les règles sans savoir quelle sera sa place",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Banalité du mal (Arendt)",
+      "verso": "Faire le mal en obéissant sans penser",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Droit et fait",
+      "verso": "Ce qui doit être ; ce qui est",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Thrasymaque",
+      "verso": "« La justice n'est que l'intérêt du plus fort »",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Les trois sens de la justice",
+      "verso": "Une vertu, une institution, un idéal",
+      "section": 6,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Ce qui est conforme à la loi est…",
+      "choix": [
+        "légal",
+        "moral par nature",
+        "légitime",
+        "équitable"
+      ],
+      "bonne": 0,
+      "indice": "Le mot ressemble à « loi ».",
+      "explication": "Légal ne veut pas toujours dire juste.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Ce qui est conforme à la justice est…",
+      "choix": [
+        "arithmétique",
+        "légal",
+        "légitime",
+        "illégal"
+      ],
+      "bonne": 2,
+      "indice": "On le juge fondé, mérité.",
+      "explication": "Le légitime renvoie à un idéal de justice.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Rosa Parks a refusé de…",
+      "choix": [
+        "témoigner",
+        "voter",
+        "céder sa place dans un bus",
+        "payer un impôt"
+      ],
+      "bonne": 2,
+      "indice": "C'était à Montgomery en 1955.",
+      "explication": "Elle a contesté la ségrégation.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Adapter une règle à un cas particulier, c'est faire preuve…",
+      "choix": [
+        "de force",
+        "d'arbitraire",
+        "d'anarchie",
+        "d'équité"
+      ],
+      "bonne": 3,
+      "indice": "Aristote en parle.",
+      "explication": "L'équité corrige la loi trop générale.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "« Le plus fort n'est jamais assez fort… » est une phrase de…",
+      "choix": [
+        "Platon",
+        "Hobbes",
+        "Camus",
+        "Rousseau"
+      ],
+      "bonne": 3,
+      "indice": "Il a écrit Du contrat social.",
+      "explication": "La force ne fonde pas le droit.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "La « guerre de tous contre tous » est une idée de…",
+      "choix": [
+        "Rawls",
+        "Hobbes",
+        "Rousseau",
+        "Arendt"
+      ],
+      "bonne": 1,
+      "indice": "Il justifie un pouvoir fort.",
+      "explication": "C'est sa description de l'état de nature.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Le « voile d'ignorance » est une idée de…",
+      "choix": [
+        "Platon",
+        "Rawls",
+        "Hobbes",
+        "Hugo"
+      ],
+      "bonne": 1,
+      "indice": "C'est un philosophe du XXᵉ siècle.",
+      "explication": "On choisit les règles sans connaître sa place.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Jean Valjean est condamné au bagne pour avoir volé…",
+      "choix": [
+        "un cheval",
+        "un livre",
+        "une montre",
+        "un pain"
+      ],
+      "bonne": 3,
+      "indice": "Il avait faim.",
+      "explication": "Hugo dénonce une justice légale trop dure.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Antigone désobéit au roi Créon pour…",
+      "choix": [
+        "fuir la ville",
+        "voler un trésor",
+        "prendre le pouvoir",
+        "enterrer son frère"
+      ],
+      "bonne": 3,
+      "indice": "Elle suit les lois non écrites.",
+      "explication": "Elle oppose la loi morale à celle de la cité.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Qui parle de « banalité du mal » ?",
+      "choix": [
+        "Hannah Arendt",
+        "Aristote",
+        "Victor Hugo",
+        "Rousseau"
+      ],
+      "bonne": 0,
+      "indice": "Elle a suivi un procès en 1961.",
+      "explication": "L'idée naît du procès d'Eichmann.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Les tribunaux sont la justice comme…",
+      "choix": [
+        "vertu",
+        "idéal",
+        "institution",
+        "sentiment"
+      ],
+      "bonne": 2,
+      "indice": "C'est une organisation.",
+      "explication": "L'institution tranche les litiges.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Rendre à chacun ce qui lui est dû, c'est la justice comme…",
+      "choix": [
+        "fait",
+        "vertu",
+        "force",
+        "institution"
+      ],
+      "bonne": 1,
+      "indice": "C'est une qualité morale.",
+      "explication": "La vertu est une disposition de la personne.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "La désobéissance civile est…",
+      "choix": [
+        "secrète et violente",
+        "publique et non violente",
+        "toujours légale",
+        "réservée aux juges"
+      ],
+      "bonne": 1,
+      "indice": "Gandhi la pratiquait.",
+      "explication": "On assume son acte et la sanction.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Donner la même part de gâteau à chacun relève de l'égalité…",
+      "choix": [
+        "proportionnelle",
+        "distributive",
+        "arithmétique",
+        "équitable"
+      ],
+      "bonne": 2,
+      "indice": "On divise à parts égales.",
+      "explication": "La même chose pour tous.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Payer selon le travail fourni relève de l'égalité…",
+      "choix": [
+        "proportionnelle",
+        "arithmétique",
+        "naturelle",
+        "nulle"
+      ],
+      "bonne": 0,
+      "indice": "À chacun selon…",
+      "explication": "Aristote parle d'une égalité selon le mérite.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Rembourser une vitre cassée relève de la justice…",
+      "choix": [
+        "mondiale",
+        "corrective",
+        "distributive",
+        "poétique"
+      ],
+      "bonne": 1,
+      "indice": "On répare un tort.",
+      "explication": "Elle rétablit l'égalité rompue.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Attribuer des médailles selon les performances relève de la justice…",
+      "choix": [
+        "pénale",
+        "divine",
+        "corrective",
+        "distributive"
+      ],
+      "bonne": 3,
+      "indice": "On répartit des honneurs.",
+      "explication": "Chacun reçoit selon son mérite.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Chez Hobbes, pourquoi les hommes obéissent-ils à un souverain ?",
+      "choix": [
+        "Par goût de la loi",
+        "Par ignorance de leur force",
+        "Par amour du roi",
+        "Par peur de la mort"
+      ],
+      "bonne": 3,
+      "indice": "Ils fuient l'état de nature.",
+      "explication": "Ils échangent leur droit contre la sécurité.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Chez Rousseau, obéir à la loi qu'on s'est prescrite, c'est…",
+      "choix": [
+        "être esclave",
+        "être faible",
+        "être injuste",
+        "être libre"
+      ],
+      "bonne": 3,
+      "indice": "On est l'auteur de la loi.",
+      "explication": "Le pacte légitime fonde la liberté.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Derrière le voile d'ignorance, pourquoi protégerait-on les plus pauvres ?",
+      "choix": [
+        "Parce qu'ils votent",
+        "Par hasard",
+        "Parce qu'on pourrait être l'un d'eux",
+        "Parce que la loi l'ordonne"
+      ],
+      "bonne": 2,
+      "indice": "Je ne connais pas ma place.",
+      "explication": "Chacun se prémunit contre la pire situation.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Que juge-t-on surtout chez Meursault, dans L'Étranger ?",
+      "choix": [
+        "Son accent",
+        "Son attitude à l'enterrement de sa mère",
+        "Sa richesse",
+        "Son métier"
+      ],
+      "bonne": 1,
+      "indice": "Il n'a pas pleuré.",
+      "explication": "La justice juge sa non-conformité sociale.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Quel reproche Kafka fait-il à la justice dans Le Procès ?",
+      "choix": [
+        "Elle manque de juges",
+        "Elle est trop rapide",
+        "Elle accuse sans dire de quoi",
+        "Elle est trop douce"
+      ],
+      "bonne": 2,
+      "indice": "L'accusé ne sait rien.",
+      "explication": "C'est une machine absurde et anonyme.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Punir pour éviter que d'autres recommencent, c'est…",
+      "choix": [
+        "rétribuer",
+        "dissuader",
+        "distribuer",
+        "réinsérer"
+      ],
+      "bonne": 1,
+      "indice": "La peine fait réfléchir les autres.",
+      "explication": "La dissuasion vise l'avenir.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Céder son portefeuille à un voleur armé, c'est agir par…",
+      "choix": [
+        "équité",
+        "obligation morale",
+        "devoir",
+        "contrainte"
+      ],
+      "bonne": 3,
+      "indice": "On n'a pas le choix.",
+      "explication": "La force contraint, elle n'oblige pas.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Un même impôt de 2 000 € pour tous est…",
+      "choix": [
+        "équitable mais inégal",
+        "égal mais peu équitable",
+        "proportionnel",
+        "illégal par nature"
+      ],
+      "bonne": 1,
+      "indice": "Compare un riche et un pauvre.",
+      "explication": "Traiter pareil des situations différentes peut être injuste.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Un groupe casse des vitrines la nuit, masqué, contre une loi. Est-ce de la désobéissance civile ?",
+      "choix": [
+        "Non, car on ne critique jamais une loi",
+        "Non : il manque la publicité et la non-violence",
+        "Oui, car c'est la nuit",
+        "Oui, car la loi est critiquée"
+      ],
+      "bonne": 1,
+      "indice": "Vérifie chaque critère.",
+      "explication": "La désobéissance civile est publique, pacifique et assumée.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Une école donne 30 minutes de plus à un élève dyslexique. Que dire ?",
+      "choix": [
+        "L'équité sert ici l'égalité réelle",
+        "C'est de la justice corrective",
+        "C'est illégitime",
+        "C'est un privilège injuste"
+      ],
+      "bonne": 0,
+      "indice": "Ont-ils les mêmes conditions sans cette mesure ?",
+      "explication": "On adapte la règle pour rendre l'épreuve juste.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Que répondre à « si chacun juge la loi, c'est l'anarchie » ?",
+      "choix": [
+        "La loi n'a aucune importance",
+        "Contester publiquement en acceptant la peine respecte l'idée de loi",
+        "L'anarchie est souhaitable",
+        "Il faut obéir même à l'horreur"
+      ],
+      "bonne": 1,
+      "indice": "Pense à Rosa Parks.",
+      "explication": "On conteste une loi, pas toute loi.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Eichmann dit : « J'ai obéi. » Quelle réponse arendtienne donner ?",
+      "choix": [
+        "Obéir ne dispense pas de penser",
+        "Il est fou",
+        "Les ordres sont toujours justes",
+        "Il a donc raison"
+      ],
+      "bonne": 0,
+      "indice": "Qui est responsable de l'acte ?",
+      "explication": "Le mal peut venir d'un refus de penser.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Quelle différence sépare Hobbes et Rousseau ?",
+      "choix": [
+        "Le pacte garantit la sécurité chez l'un, la liberté chez l'autre",
+        "Aucune",
+        "L'un aime les lois, l'autre non",
+        "L'un croit au contrat, l'autre non"
+      ],
+      "bonne": 0,
+      "indice": "Pourquoi signe-t-on le pacte ?",
+      "explication": "Hobbes part de la peur, Rousseau de la volonté générale.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un dirigeant dit : « J'ai la force, donc j'ai raison. » Quel sophiste rappelle-t-il ?",
+      "choix": [
+        "Antigone",
+        "Rawls",
+        "L'évêque des Misérables",
+        "Thrasymaque"
+      ],
+      "bonne": 3,
+      "indice": "On le trouve dans La République.",
+      "explication": "La justice y est réduite à l'intérêt du plus fort.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Pour Rawls, un salaire élevé pour les médecins peut être juste si…",
+      "choix": [
+        "il profite aussi aux plus défavorisés",
+        "tout le monde gagne pareil",
+        "il reste secret",
+        "les médecins le demandent"
+      ],
+      "bonne": 0,
+      "indice": "Pense à la condition des inégalités.",
+      "explication": "De meilleurs soins pour tous peuvent le justifier.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Javert applique la loi sans exception. Que lui manque-t-il ?",
+      "choix": [
+        "L'équité",
+        "La force",
+        "La légalité",
+        "Le courage"
+      ],
+      "bonne": 0,
+      "indice": "Il ne voit pas la personne.",
+      "explication": "Il ne corrige jamais la règle selon le cas.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Pourquoi « droit du plus fort » est-il une expression contradictoire ?",
+      "choix": [
+        "Les forts n'ont pas de droits",
+        "La force cesse dès qu'elle faiblit, le droit demeure",
+        "La force est illégale",
+        "Le droit est toujours violent"
+      ],
+      "bonne": 1,
+      "indice": "Que reste-t-il quand la force disparaît ?",
+      "explication": "La force est un fait, le droit un devoir-être.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Si la justice se réduisait à la loi, que deviendrait impossible ?",
+      "choix": [
+        "Voter une loi",
+        "Punir un voleur",
+        "Critiquer une loi injuste",
+        "Écrire un code"
+      ],
+      "bonne": 2,
+      "indice": "Au nom de quoi la jugerait-on ?",
+      "explication": "Il faut une idée de justice au-dessus des lois.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « Est-il toujours juste d'obéir à la loi ? » Quel mot faut-il surtout analyser ?",
+      "choix": [
+        "« toujours », car il vise les exceptions",
+        "« loi », car il suffit d'en donner la définition du dictionnaire",
+        "« est-il », car c'est un verbe",
+        "« à », car il relie"
+      ],
+      "bonne": 0,
+      "indice": "Le problème tient aux cas limites.",
+      "explication": "Le sujet admet la règle et interroge l'exception.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « La justice se réduit-elle au respect des lois ? » Quelle problématique convient ?",
+      "choix": [
+        "Si la loi dit le juste, au nom de quoi peut-on la juger injuste ?",
+        "Quelles sont les principales lois votées en France depuis la Révolution ?",
+        "Comment devient-on juge ?",
+        "Faut-il aimer la loi ?"
+      ],
+      "bonne": 0,
+      "indice": "Elle doit révéler une tension.",
+      "explication": "Elle oppose la loi en vigueur et l'idée de justice.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « Sitôt que c'est la force qui fait le droit, l'effet change avec la cause. » Que veut montrer Rousseau ?",
+      "choix": [
+        "La force est la source la plus solide et la plus durable du droit",
+        "Un tel droit disparaît avec la force",
+        "Les causes n'ont pas d'effet",
+        "Le droit crée la force"
+      ],
+      "bonne": 1,
+      "indice": "Si la force change de camp…",
+      "explication": "Un droit qui change de maître à chaque victoire n'en est pas un.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Une copie affirme : « L'esclavage était juste, puisqu'il était légal. » Quelle correction faire ?",
+      "choix": [
+        "La légalité n'existe pas",
+        "Il était légitime, puisque la loi de l'époque l'autorisait clairement",
+        "Il était illégal et juste",
+        "Il était légal, mais illégitime"
+      ],
+      "bonne": 3,
+      "indice": "Sépare les deux notions.",
+      "explication": "La copie confond la loi et la justice.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Quelle transition relie le mieux Hobbes à Rousseau ?",
+      "choix": [
+        "Après avoir parlé de Hobbes dans cette partie, parlons de Rousseau",
+        "Rousseau a raison",
+        "Hobbes est anglais, Rousseau genevois",
+        "Mais une paix obtenue par la soumission est-elle encore une justice ?"
+      ],
+      "bonne": 3,
+      "indice": "Elle montre la limite de la première thèse.",
+      "explication": "La sécurité seule ne suffit pas à fonder un pouvoir juste.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Dossier : trois juges doivent punir un même vol. A : « qu'il paie sa dette ». B : « que cela serve d'exemple ». C : « qu'il apprenne un métier ». Quelles finalités dans l'ordre ?",
+      "choix": [
+        "Dissuasion, réinsertion, rétribution",
+        "Réinsertion, rétribution et dissuasion des autres voleurs",
+        "Rétribution, dissuasion, réinsertion",
+        "Distribution, correction, équité"
+      ],
+      "bonne": 2,
+      "indice": "Passé, avenir des autres, avenir du coupable.",
+      "explication": "Chaque juge donne un sens différent à la peine.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Sujet sur la loi et la conscience : quel exemple est le mieux exploité ?",
+      "choix": [
+        "Antigone : elle a un frère",
+        "Antigone : elle oppose une loi non écrite à un ordre légal, et en accepte la peine",
+        "Antigone : elle est grecque",
+        "Antigone : c'est une pièce très ancienne de Sophocle que beaucoup d'élèves étudient"
+      ],
+      "bonne": 1,
+      "indice": "L'exemple doit prouver quelque chose.",
+      "explication": "Il montre la tension entre légal et légitime.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "L'impôt calculé selon les revenus est un exemple…",
+      "choix": [
+        "de force",
+        "d'état de nature",
+        "de vengeance",
+        "d'équité"
+      ],
+      "bonne": 3,
+      "indice": "Il tient compte des moyens de chacun.",
+      "explication": "La règle est adaptée à la situation.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "« Ce qui est » s'oppose à « ce qui doit être » comme…",
+      "choix": [
+        "l'égal à l'équitable",
+        "le fait au droit",
+        "le juge à l'avocat",
+        "le droit au devoir"
+      ],
+      "bonne": 1,
+      "indice": "Un vol réussi, par exemple.",
+      "explication": "Le fait constate, le droit prescrit.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Un commerçant suit la loi à la lettre mais trompe ses clients par des phrases ambiguës. Que dire ?",
+      "choix": [
+        "Il respecte la légalité, pas la vertu de justice",
+        "Il est illégal par nature",
+        "Il pratique l'équité",
+        "Il est juste puisqu'il est légal"
+      ],
+      "bonne": 0,
+      "indice": "Distingue la loi et la personne.",
+      "explication": "La justice comme vertu exige plus que l'absence d'infraction.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q46",
+      "question": "Pour Hobbes, sans pouvoir commun, la vie des hommes serait…",
+      "choix": [
+        "dominée par la peur",
+        "pleine d'entraide",
+        "parfaitement juste",
+        "sans aucun conflit"
+      ],
+      "bonne": 0,
+      "indice": "C'est l'état de nature.",
+      "explication": "Chacun se méfie de tous les autres.",
+      "section": 5,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Une loi peut être légale et injuste.",
+      "vrai": true,
+      "explication": "La ségrégation en est un exemple.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "L'équité consiste à donner exactement la même chose à tous.",
+      "vrai": false,
+      "explication": "Elle adapte la règle au cas.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "Gandhi a pratiqué la désobéissance civile.",
+      "vrai": true,
+      "explication": "Comme Thoreau, Rosa Parks et Martin Luther King.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Pour Hobbes, l'état de nature est paisible.",
+      "vrai": false,
+      "explication": "C'est la guerre de tous contre tous.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Le mot « justice » désigne aussi les tribunaux.",
+      "vrai": true,
+      "explication": "C'est la justice comme institution.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Thrasymaque défend les plus faibles.",
+      "vrai": false,
+      "explication": "Il soutient que la justice sert le plus fort.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Le Procès de Kafka montre une justice absurde.",
+      "vrai": true,
+      "explication": "L'accusé ignore le motif de son accusation.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "La justice distributive tient compte du mérite.",
+      "vrai": true,
+      "explication": "C'est l'égalité proportionnelle d'Aristote.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Celui qui pratique la désobéissance civile cherche à échapper à la sanction.",
+      "vrai": false,
+      "explication": "Il l'accepte pour montrer son respect de l'idée de loi.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "La force peut contraindre sans obliger.",
+      "vrai": true,
+      "explication": "Céder n'est pas reconnaître un devoir.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Pour Rawls, toute inégalité est interdite.",
+      "vrai": false,
+      "explication": "Certaines sont admises si elles profitent aux plus défavorisés.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Une peine peut viser la réinsertion.",
+      "vrai": true,
+      "explication": "Elle prépare le retour dans la société.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Un vol réussi devient juste.",
+      "vrai": false,
+      "explication": "Il réussit en fait, il reste injuste en droit.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Sans loi commune, le plus faible est menacé.",
+      "vrai": true,
+      "explication": "La loi le protège contre l'arbitraire.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Traiter également des situations inégales peut créer une injustice.",
+      "vrai": true,
+      "explication": "C'est pourquoi l'équité complète l'égalité.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Ce que la majorité approuve est forcément légitime.",
+      "vrai": false,
+      "explication": "Une majorité peut voter une loi injuste.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "On peut commettre le mal sans haine.",
+      "vrai": true,
+      "explication": "C'est le sens de la banalité du mal.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Critiquer une loi, c'est toujours rejeter la justice.",
+      "vrai": false,
+      "explication": "On la critique souvent au nom de la justice.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "L'évêque des Misérables incarne une justice qui pardonne.",
+      "vrai": true,
+      "explication": "Sa miséricorde s'oppose à la rigueur de Javert.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "La désobéissance civile peut renforcer l'État de droit.",
+      "vrai": true,
+      "explication": "Elle appelle une loi meilleure, dans les formes et sans violence.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Le contrat social est un document signé par les citoyens.",
+      "vrai": false,
+      "explication": "C'est une idée qui sert à penser la légitimité du pouvoir.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une décision de justice peut être injuste.",
+      "vrai": true,
+      "explication": "L'institution peut se tromper ou appliquer une mauvaise loi.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Rousseau et Hobbes défendent le même souverain.",
+      "vrai": false,
+      "explication": "Un maître absolu chez Hobbes, le peuple lui-même chez Rousseau.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Un pouvoir durable a besoin d'être reconnu comme légitime.",
+      "vrai": true,
+      "explication": "La seule puissance ne suffit pas.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "v25",
+      "texte": "Chez Camus, le tribunal juge aussi une conformité sociale.",
+      "vrai": true,
+      "explication": "Meursault est condamné pour n'avoir pas pleuré.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v26",
+      "texte": "Rousseau affirme que la force fait le droit.",
+      "vrai": false,
+      "explication": "Il montre exactement le contraire.",
+      "section": 8,
+      "niveau": 1
+    },
+    {
+      "id": "v27",
+      "texte": "Accepter la sanction distingue la désobéissance civile d'un simple délit.",
+      "vrai": true,
+      "explication": "On assume son acte publiquement.",
+      "section": 1,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "En quelle année Rosa Parks refuse-t-elle de céder sa place ?",
+      "reponse": 1955,
+      "indice": "C'est au milieu des années cinquante.",
+      "explication": "À Montgomery, aux États-Unis.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Quel philosophe imagine un « voile d'ignorance » ?",
+      "accepte": [
+        "Rawls",
+        "John Rawls"
+      ],
+      "indice": "Il est américain, du XXᵉ siècle.",
+      "explication": "On choisit des règles sans connaître sa place.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel mot désigne la correction de la loi pour un cas particulier ?",
+      "accepte": [
+        "équité",
+        "l'équité"
+      ],
+      "indice": "Ce n'est pas l'égalité.",
+      "explication": "Aristote la nomme epieikeia.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Impôt de 10 % : combien paie une personne qui gagne 24 000 € par an, en euros ?",
+      "reponse": 2400,
+      "unite": "€",
+      "indice": "Applique le taux au revenu.",
+      "explication": "L'impôt proportionnel s'adapte au revenu.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Une prime de 900 € est partagée selon le travail : Ana 20 h, Bilal 10 h. Combien reçoit Ana, en euros ?",
+      "reponse": 600,
+      "unite": "€",
+      "indice": "Elle a fait 20 heures sur 30.",
+      "explication": "900 × 20 ÷ 30 = 600 € : égalité proportionnelle.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Chez Rousseau, quelle volonté le peuple suit-il en obéissant à la loi ? (« volonté … »)",
+      "accepte": [
+        "générale",
+        "volonté générale",
+        "la volonté générale"
+      ],
+      "indice": "Elle n'est pas particulière.",
+      "explication": "Chacun n'obéit ainsi qu'à lui-même.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Un texte décrit un fonctionnaire ordinaire qui signe des ordres terribles sans réfléchir. Quelle philosophe l'éclaire ?",
+      "accepte": [
+        "Arendt",
+        "Hannah Arendt"
+      ],
+      "indice": "Elle a suivi le procès de 1961.",
+      "explication": "C'est la banalité du mal.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "« Céder à la force est un acte de nécessité, non de volonté. » Quel philosophe ?",
+      "accepte": [
+        "Rousseau",
+        "Jean-Jacques Rousseau"
+      ],
+      "indice": "Du contrat social, livre I.",
+      "explication": "La force ne crée pas de devoir.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quelle justice répartit les biens et les honneurs selon le mérite ? (« justice … »)",
+      "accepte": [
+        "distributive",
+        "justice distributive"
+      ],
+      "indice": "On distribue.",
+      "explication": "Aristote l'oppose à la justice corrective.",
+      "section": 3,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Légal ou légitime ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Légal mais contestable"
+        },
+        {
+          "id": "c2",
+          "libelle": "Illégal mais défendable"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Refuser de céder sa place dans le bus",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Ségrégation aux États-Unis en 1955",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Condamnation au bagne pour un pain",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Enterrer son frère malgré l'interdit",
+          "categorie": "c2"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "À chaque auteur son idée",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Hobbes"
+        },
+        {
+          "id": "c2",
+          "libelle": "Rousseau"
+        },
+        {
+          "id": "c3",
+          "libelle": "Rawls"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Guerre de tous contre tous",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Voile d'ignorance",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "La force ne fait pas droit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Volonté générale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Souverain absolu",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Vertu, institution ou idéal ?",
+      "consigne": "Classe chaque emploi du mot « justice ».",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Vertu"
+        },
+        {
+          "id": "c2",
+          "libelle": "Institution"
+        },
+        {
+          "id": "c3",
+          "libelle": "Idéal"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Il travaille au ministère de la Justice",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Cette femme est juste avec ses enfants",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "L'affaire passe en justice",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un monde plus juste",
+          "categorie": "c3"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Égalité ou équité ?",
+      "consigne": "Classe chaque mesure.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Égalité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Équité"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Temps supplémentaire pour un candidat handicapé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Bourse selon les revenus",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Une voix par électeur",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La même amende pour tous",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Distributive ou corrective ?",
+      "consigne": "Classe chaque décision.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Distributive"
+        },
+        {
+          "id": "c2",
+          "libelle": "Corrective"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Rendre un vélo volé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Dommages et intérêts",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Salaire selon la responsabilité",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Peine pour une agression",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Prix au meilleur élève",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Est-ce un critère de la désobéissance civile ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Oui"
+        },
+        {
+          "id": "c2",
+          "libelle": "Non"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Chercher un profit personnel",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Agir publiquement",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Rester non violent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Se cacher",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Accepter la sanction",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Le sens de la peine",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Rétribuer"
+        },
+        {
+          "id": "c2",
+          "libelle": "Dissuader"
+        },
+        {
+          "id": "c3",
+          "libelle": "Réinsérer"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« La peur de la prison retient »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "« Cela fera réfléchir les autres »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« Il suit une formation en détention »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "« Il doit payer sa dette »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "« On prépare sa sortie »",
+          "categorie": "c3"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Qui pourrait dire cela ?",
+      "consigne": "Associe chaque phrase à la thèse.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Thrasymaque"
+        },
+        {
+          "id": "c2",
+          "libelle": "Hobbes"
+        },
+        {
+          "id": "c3",
+          "libelle": "Rousseau"
+        },
+        {
+          "id": "c4",
+          "libelle": "Rawls"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Obéir à sa propre loi, c'est être libre »",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "« Mieux vaut un maître que la peur de mourir »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« La loi sert ceux qui la font »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "« Imagine que tu puisses naître pauvre »",
+          "categorie": "c4"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Pour ou contre l'obéissance ?",
+      "consigne": "Sujet : « Est-il toujours juste d'obéir à la loi ? » Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pour"
+        },
+        {
+          "id": "c2",
+          "libelle": "Contre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La ségrégation fut légale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Sans loi, chacun se fait juge",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La loi protège le faible",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Obéir peut rendre complice",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Bâtir trois parties",
+      "consigne": "Sujet : « La justice se réduit-elle au respect des lois ? » Place chaque idée.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Le juste est le légal"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Le juste dépasse le légal"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Dépassement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Elle écarte l'arbitraire",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "La loi est la même pour tous",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Obéir peut rendre complice",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un idéal de justice permet de réformer les lois",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Des lois ont été iniques",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Quel problème de justice ?",
+      "consigne": "Associe chaque œuvre au problème qu'elle pose.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Loi trop dure"
+        },
+        {
+          "id": "c2",
+          "libelle": "Loi morale contre loi de la cité"
+        },
+        {
+          "id": "c3",
+          "libelle": "Accusation sans motif"
+        },
+        {
+          "id": "c4",
+          "libelle": "Jugement sur les apparences"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le Procès",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Les Misérables",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "L'Étranger",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "Antigone",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "Les deux frères",
+      "contexte": "Un père donne 20 € à chacun de ses fils. Karim, 17 ans, paie son bus ; Sami, 6 ans, n'a aucun frais. Karim proteste.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel principe le père a-t-il suivi ?",
+          "choix": [
+            "La justice corrective",
+            "L'équité",
+            "L'égalité arithmétique"
+          ],
+          "bonne": 2,
+          "explication": "La même somme pour chacun.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Que réclame Karim ?",
+          "choix": [
+            "Une prise en compte de sa situation",
+            "Une punition pour Sami",
+            "La suppression de l'argent"
+          ],
+          "bonne": 0,
+          "explication": "Il demande de l'équité.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quel auteur distingue ces deux égalités ?",
+          "choix": [
+            "Aristote",
+            "Kafka",
+            "Thoreau"
+          ],
+          "bonne": 0,
+          "explication": "Arithmétique et proportionnelle.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le refus de l'infirmière",
+      "contexte": "Une infirmière refuse d'appliquer une consigne qu'elle juge dangereuse. Elle l'écrit à sa direction, signe et accepte une sanction.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Agit-elle en secret ?",
+          "choix": [
+            "Non, elle signe",
+            "On ne sait pas",
+            "Oui, totalement"
+          ],
+          "bonne": 0,
+          "explication": "Son acte est public.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi son geste n'est-il pas un caprice ?",
+          "choix": [
+            "Elle veut partir plus tôt",
+            "Elle invoque la protection des patients",
+            "Elle n'aime pas écrire"
+          ],
+          "bonne": 1,
+          "explication": "Elle agit au nom d'une valeur commune.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle opposition de notions éclaire ce cas ?",
+          "choix": [
+            "Beau / agréable",
+            "Légal / légitime",
+            "Inné / acquis"
+          ],
+          "bonne": 1,
+          "explication": "La consigne est officielle, mais contestée au nom du juste.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le roi du bac à sable",
+      "contexte": "Léo, le plus grand, prend tous les jouets : « C'est à moi, je suis le plus fort. » Le lendemain arrive un plus grand que lui.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Léo avait-il un droit ?",
+          "choix": [
+            "Oui, car il était là avant",
+            "Non, seulement une force",
+            "Oui, le droit du plus fort"
+          ],
+          "bonne": 1,
+          "explication": "La force est un fait.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Que prouve l'arrivée d'un plus grand ?",
+          "choix": [
+            "Les jouets sont rares",
+            "Le droit est éternel",
+            "La force change de camp"
+          ],
+          "bonne": 2,
+          "explication": "Ce pouvoir ne dure pas.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Que propose Rousseau à la place ?",
+          "choix": [
+            "La fin des jouets",
+            "Un plus grand bâton",
+            "Une règle acceptée par tous"
+          ],
+          "bonne": 2,
+          "explication": "Le pacte fonde un pouvoir légitime.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "La cantine derrière le voile",
+      "contexte": "Des élèves doivent fixer les tarifs de la cantine sans savoir si leur famille est riche ou pauvre.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle expérience de pensée utilisent-ils ?",
+          "choix": [
+            "L'état de nature",
+            "Le voile d'ignorance",
+            "La caverne"
+          ],
+          "bonne": 1,
+          "explication": "Chacun ignore sa place.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quel tarif choisiront-ils sans doute ?",
+          "choix": [
+            "Un tarif selon les revenus",
+            "Un tarif au hasard",
+            "Le tarif le plus élevé pour tous"
+          ],
+          "bonne": 0,
+          "explication": "Ils se protègent du pire cas.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "Pourquoi ce choix est-il juste selon Rawls ?",
+          "choix": [
+            "Il rapporte le plus",
+            "Il est fait sans intérêt particulier",
+            "Il est le plus rapide"
+          ],
+          "bonne": 1,
+          "explication": "L'ignorance rend impartial.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le guichet",
+      "contexte": "Un employé refuse un dossier urgent pour une case oubliée : « Ce n'est pas moi, c'est le règlement. » La famille perd son logement.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle excuse utilise-t-il ?",
+          "choix": [
+            "L'obéissance",
+            "La force",
+            "L'ignorance du règlement"
+          ],
+          "bonne": 0,
+          "explication": "Il se cache derrière la règle.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Qu'aurait demandé l'équité ?",
+          "choix": [
+            "Punir la famille",
+            "Corriger la règle selon le cas",
+            "Supprimer tous les règlements"
+          ],
+          "bonne": 1,
+          "explication": "L'application mécanique est injuste.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quel lien faire avec Arendt, avec prudence ?",
+          "choix": [
+            "Obéir ne dispense pas de penser à ce que l'on fait",
+            "Il est aussi coupable qu'Eichmann",
+            "Il n'y a aucun lien"
+          ],
+          "bonne": 0,
+          "explication": "La question de la pensée est la même, non la gravité.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « Est-il toujours juste d'obéir à la loi ? »",
+      "contexte": "Au brouillon : Hobbes, Rosa Parks, Arendt, « tribunal », « ordre », « conscience ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle réponse spontanée examiner d'abord ?",
+          "choix": [
+            "Oui, car la loi garantit l'ordre",
+            "Non, la loi est toujours mauvaise",
+            "Peut-être"
+          ],
+          "bonne": 0,
+          "explication": "C'est l'opinion commune à discuter.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel auteur soutient cette première partie ?",
+          "choix": [
+            "Arendt",
+            "Rosa Parks",
+            "Hobbes"
+          ],
+          "bonne": 2,
+          "explication": "Sans loi, la guerre de tous contre tous.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel exemple fait basculer le devoir ?",
+          "choix": [
+            "Le code de la route",
+            "L'heure de la cantine",
+            "La ségrégation légale"
+          ],
+          "bonne": 2,
+          "explication": "Une loi peut être injuste.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quel dépassement proposer ?",
+          "choix": [
+            "L'obéissance sans réfléchir",
+            "La désobéissance civile, publique et assumée",
+            "La désobéissance à toutes les lois"
+          ],
+          "bonne": 1,
+          "explication": "On conteste une loi sans renoncer à la loi.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Rousseau",
+      "contexte": "« Le plus fort n'est jamais assez fort pour être toujours le maître, s'il ne transforme sa force en droit et l'obéissance en devoir. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "La force seule ne fonde pas un pouvoir durable",
+            "Le devoir est inutile",
+            "La force suffit"
+          ],
+          "bonne": 0,
+          "explication": "« Jamais assez fort… »",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Que signifie « transformer l'obéissance en devoir » ?",
+          "choix": [
+            "Obtenir que l'on obéisse parce que c'est reconnu juste",
+            "Payer les sujets",
+            "Forcer davantage"
+          ],
+          "bonne": 0,
+          "explication": "L'obéissance devient une obligation.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle distinction utiliser ?",
+          "choix": [
+            "Nature / culture",
+            "Beau / sublime",
+            "Contrainte / obligation"
+          ],
+          "bonne": 2,
+          "explication": "La force contraint, le droit oblige.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle objection discuter ?",
+          "choix": [
+            "Le texte est trop court",
+            "Des régimes de force ont duré longtemps",
+            "Rousseau est mort"
+          ],
+          "bonne": 1,
+          "explication": "Ils ont aussi cherché à paraître légitimes.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : « Punir, est-ce se venger ? »",
+      "contexte": "Document : un tribunal condamne l'auteur d'un cambriolage à rembourser, à suivre une formation et à une peine avec sursis.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle différence principale avec la vengeance ?",
+          "choix": [
+            "La peine est plus lourde",
+            "La victime choisit la peine",
+            "Un tiers impartial décide"
+          ],
+          "bonne": 2,
+          "explication": "La justice sort du face-à-face.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quelle mesure relève de la justice corrective ?",
+          "choix": [
+            "Le remboursement",
+            "Le sursis",
+            "La formation"
+          ],
+          "bonne": 0,
+          "explication": "Elle répare le tort.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Quelle mesure vise la réinsertion ?",
+          "choix": [
+            "Le remboursement",
+            "L'arrestation",
+            "La formation"
+          ],
+          "bonne": 2,
+          "explication": "Elle prépare l'avenir.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite reconnaître ?",
+          "choix": [
+            "La justice ne punit jamais",
+            "La vengeance est toujours juste",
+            "La peine garde une part de rétribution"
+          ],
+          "bonne": 2,
+          "explication": "Le condamné « paie » aussi pour son acte.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    }
+  ]
+}

@@ -1,0 +1,2002 @@
+{
+  "id": "philo-religion",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Religion",
+      "verso": "Croyances et pratiques qui relient l'homme au sacré",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Religare",
+      "verso": "Relier : les hommes au divin et entre eux",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Sacré et profane",
+      "verso": "Mis à part et respecté ; ordinaire",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Croire et savoir",
+      "verso": "Tenir pour vrai sans preuve suffisante ; avec preuve",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Foi et religion",
+      "verso": "Adhésion personnelle ; institution avec dogmes et rites",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Laïcité",
+      "verso": "Neutralité de l'État, qui garantit la liberté de croire ou non",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Pascal",
+      "verso": "« Le cœur a ses raisons que la raison ne connaît point »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Marx",
+      "verso": "La religion est « l'opium du peuple »",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Freud",
+      "verso": "Une illusion née d'un désir de protection",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Durkheim",
+      "verso": "La religion soude le groupe : c'est un fait social",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Désenchantement du monde (Weber)",
+      "verso": "La science explique par des causes ce que l'on attribuait au sacré",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Dogmatisme",
+      "verso": "Pensée qui refuse d'être interrogée",
+      "section": 9,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "« Je crois » et « je sais » se distinguent par…",
+      "choix": [
+        "la langue",
+        "la preuve",
+        "la longueur",
+        "la politesse"
+      ],
+      "bonne": 1,
+      "indice": "L'un peut démontrer, l'autre non.",
+      "explication": "Savoir suppose une preuve.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Le latin religare signifie…",
+      "choix": [
+        "punir",
+        "relier",
+        "compter",
+        "fuir"
+      ],
+      "bonne": 1,
+      "indice": "Le mot « relier » s'en rapproche.",
+      "explication": "La religion relie l'homme au sacré et aux autres.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Ce qui est mis à part et entouré de respect est…",
+      "choix": [
+        "athée",
+        "laïque",
+        "sacré",
+        "profane"
+      ],
+      "bonne": 2,
+      "indice": "Le contraire de l'ordinaire.",
+      "explication": "Le sacré s'oppose au profane.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Ce qui est ordinaire, non religieux, est…",
+      "choix": [
+        "divin",
+        "dogmatique",
+        "sacré",
+        "profane"
+      ],
+      "bonne": 3,
+      "indice": "Un supermarché, par exemple.",
+      "explication": "Le profane relève de la vie usuelle.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "« Le cœur a ses raisons que la raison ne connaît point » est de…",
+      "choix": [
+        "Freud",
+        "Pascal",
+        "Voltaire",
+        "Marx"
+      ],
+      "bonne": 1,
+      "indice": "Elle vient des Pensées.",
+      "explication": "Pascal parle d'un ordre du cœur.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "« L'opium du peuple » est une expression de…",
+      "choix": [
+        "Weber",
+        "Marx",
+        "Pascal",
+        "Durkheim"
+      ],
+      "bonne": 1,
+      "indice": "Il critique la société de son temps.",
+      "explication": "La religion console et endort la révolte.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Pour Freud, la religion est surtout…",
+      "choix": [
+        "une science",
+        "une illusion",
+        "un métier",
+        "une loi physique"
+      ],
+      "bonne": 1,
+      "indice": "Elle répond à un désir.",
+      "explication": "Elle vient du désir d'être protégé.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Quel sociologue voit dans la religion un lien social ?",
+      "choix": [
+        "Galilée",
+        "Nietzsche",
+        "Descartes",
+        "Durkheim"
+      ],
+      "bonne": 3,
+      "indice": "Il fonde la sociologie française.",
+      "explication": "Elle assure la cohésion du groupe.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Pourquoi Galilée est-il condamné en 1633 ?",
+      "choix": [
+        "Il nie l'existence de la Lune",
+        "Il refuse de payer",
+        "Il écrit des romans",
+        "Il soutient que la Terre tourne"
+      ],
+      "bonne": 3,
+      "indice": "Il s'agit d'astronomie.",
+      "explication": "L'Inquisition juge sa thèse contraire à la foi.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Voltaire combat surtout…",
+      "choix": [
+        "la littérature",
+        "la science",
+        "le fanatisme",
+        "la tolérance"
+      ],
+      "bonne": 2,
+      "indice": "Il écrit le Traité sur la tolérance.",
+      "explication": "Il réagit à l'affaire Calas.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "La laïcité garantit…",
+      "choix": [
+        "la fin des fêtes",
+        "l'interdiction de croire",
+        "une religion d'État",
+        "la liberté de croire ou de ne pas croire"
+      ],
+      "bonne": 3,
+      "indice": "L'État reste neutre.",
+      "explication": "Ce n'est pas l'athéisme.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Le pari de Pascal porte sur…",
+      "choix": [
+        "la vie des animaux",
+        "l'existence de Dieu",
+        "le résultat d'un jeu",
+        "la forme de la Terre"
+      ],
+      "bonne": 1,
+      "indice": "L'enjeu est infini.",
+      "explication": "Il s'adresse au sceptique.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Une peur irrationnelle du chiffre 13 relève de…",
+      "choix": [
+        "la science",
+        "la foi réfléchie",
+        "la laïcité",
+        "la superstition"
+      ],
+      "bonne": 3,
+      "indice": "On craint sans raison.",
+      "explication": "La superstition est une crainte irrationnelle.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Pourquoi dire que la foi n'est pas « un savoir raté » ?",
+      "choix": [
+        "Elle est un autre rapport à la vérité",
+        "Elle est inutile",
+        "Elle est une science",
+        "Elle est toujours prouvée"
+      ],
+      "bonne": 0,
+      "indice": "Elle ne cherche pas à démontrer.",
+      "explication": "Croire et savoir ne jouent pas sur le même terrain.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Pourquoi Marx parle-t-il d'« opium » ?",
+      "choix": [
+        "La religion est une plante",
+        "La religion soulage sans guérir la cause",
+        "La religion rend plus fort",
+        "La religion est chère"
+      ],
+      "bonne": 1,
+      "indice": "Un calmant apaise la douleur.",
+      "explication": "Elle console les opprimés au lieu de changer leur condition.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Chez Freud, « illusion » signifie…",
+      "choix": [
+        "une preuve cachée",
+        "une croyance portée par un désir",
+        "un simple mensonge",
+        "une erreur de calcul"
+      ],
+      "bonne": 1,
+      "indice": "Ce n'est pas une tromperie volontaire.",
+      "explication": "On croit parce qu'on souhaite que ce soit vrai.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Durkheim dit-il si Dieu existe ?",
+      "choix": [
+        "Oui, par le pari",
+        "Non, il étudie la fonction sociale",
+        "Non, il affirme le contraire",
+        "Oui, il le prouve"
+      ],
+      "bonne": 1,
+      "indice": "C'est un sociologue.",
+      "explication": "Il ne se prononce pas sur la vérité des croyances.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Les « arrière-mondes » critiqués par Nietzsche désignent…",
+      "choix": [
+        "un au-delà qui dévalorise la vie",
+        "les coulisses du théâtre",
+        "les planètes",
+        "les pays lointains"
+      ],
+      "bonne": 0,
+      "indice": "C'est un monde derrière le monde.",
+      "explication": "On mépriserait la vie terrestre au nom d'un autre monde.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "La science dit comment est le monde ; la religion prétend dire…",
+      "choix": [
+        "un prix",
+        "une masse",
+        "une vitesse",
+        "un sens"
+      ],
+      "bonne": 3,
+      "indice": "Elle répond à « pourquoi » au sens du but.",
+      "explication": "Les deux domaines ne se confondent pas.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "On peut avoir la foi sans appartenir à une religion parce que…",
+      "choix": [
+        "la foi est personnelle, la religion est une institution",
+        "les deux mots sont synonymes",
+        "la religion est une science",
+        "la foi est obligatoire"
+      ],
+      "bonne": 0,
+      "indice": "Distingue la personne et le groupe.",
+      "explication": "L'une peut exister sans l'autre.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Le « désenchantement du monde » signifie que…",
+      "choix": [
+        "le monde est triste",
+        "la musique a disparu",
+        "on explique par des causes ce qu'on croyait magique",
+        "les religions sont interdites"
+      ],
+      "bonne": 2,
+      "indice": "La foudre n'est plus une colère divine.",
+      "explication": "C'est une idée de Max Weber.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Quelle objection Ivan Karamazov oppose-t-il à Dieu ?",
+      "choix": [
+        "La rotation de la Terre",
+        "Le prix des églises",
+        "La souffrance des enfants innocents",
+        "La beauté du monde"
+      ],
+      "bonne": 2,
+      "indice": "Dostoïevski en fait un scandale.",
+      "explication": "C'est le problème du mal.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Selon le cours, le véritable adversaire de la raison est…",
+      "choix": [
+        "la littérature",
+        "la prière",
+        "le fanatisme",
+        "la foi"
+      ],
+      "bonne": 2,
+      "indice": "Il refuse tout examen.",
+      "explication": "Une foi qui accepte le doute peut dialoguer.",
+      "section": 10,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Quel exemple illustre un conflit entre foi et raison ?",
+      "choix": [
+        "La laïcité",
+        "Une fête de village",
+        "Le pari de Pascal",
+        "Le procès de Galilée"
+      ],
+      "bonne": 3,
+      "indice": "Une autorité religieuse juge un fait.",
+      "explication": "L'Inquisition condamne une thèse astronomique.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Le pari de Pascal s'adresse surtout…",
+      "choix": [
+        "au savant convaincu",
+        "au prêtre",
+        "à celui qui doute",
+        "à l'enfant"
+      ],
+      "bonne": 2,
+      "indice": "Il ne croit pas encore.",
+      "explication": "Il invite le sceptique à peser les enjeux.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Dans l'affaire Galilée, quelle confusion est commise ?",
+      "choix": [
+        "On confond deux planètes",
+        "On oublie la date",
+        "On juge une œuvre d'art",
+        "On juge un fait avec une autorité religieuse"
+      ],
+      "bonne": 3,
+      "indice": "Quel domaine devait trancher ?",
+      "explication": "La rotation de la Terre relève du savoir.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Que peut-on objecter au pari de Pascal ?",
+      "choix": [
+        "On ne décide pas de croire par calcul",
+        "Le pari est trop cher",
+        "La Terre est ronde",
+        "L'infini est petit"
+      ],
+      "bonne": 0,
+      "indice": "Peut-on se forcer à croire ?",
+      "explication": "La foi engage plus qu'un intérêt.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Des supporters chantent, portent les mêmes couleurs et vénèrent une coupe. Qui dirait que c'est « presque religieux » ?",
+      "choix": [
+        "Durkheim",
+        "Freud",
+        "Descartes",
+        "Galilée"
+      ],
+      "bonne": 0,
+      "indice": "Des rites et un groupe soudé.",
+      "explication": "Le sacré crée du lien dans le groupe.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Un croyant accepte de discuter ses convictions. Renonce-t-il à la raison ?",
+      "choix": [
+        "Oui, car il croit",
+        "Non, il les soumet à l'examen",
+        "Oui, car il parle",
+        "Non, car il ne croit plus"
+      ],
+      "bonne": 1,
+      "indice": "Quelle est la différence avec le fanatique ?",
+      "explication": "La croyance réfléchie reste ouverte au dialogue.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Une ouvrière dit : « Ma foi me donne la force de me battre pour mes droits. » Quelle thèse ce cas nuance-t-il ?",
+      "choix": [
+        "Celle de Marx",
+        "Celle de Weber",
+        "Celle de Durkheim",
+        "Celle de Pascal"
+      ],
+      "bonne": 0,
+      "indice": "La religion endort-elle toujours ?",
+      "explication": "Ici elle nourrit l'action au lieu de l'éteindre.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un État interdit toute religion. Est-il laïque ?",
+      "choix": [
+        "Non, car il est trop grand",
+        "Non, il n'est pas neutre",
+        "Oui, c'est la définition",
+        "Oui, s'il est athée"
+      ],
+      "bonne": 1,
+      "indice": "Relis la définition de la laïcité.",
+      "explication": "La neutralité protège aussi les croyants.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "« Je sais que tu réussiras. » Ce « je sais » est-il un savoir ?",
+      "choix": [
+        "Oui, c'est une démonstration",
+        "Non, c'est une confiance",
+        "Oui, c'est une loi physique",
+        "Non, c'est un mensonge"
+      ],
+      "bonne": 1,
+      "indice": "A-t-on une preuve ?",
+      "explication": "Le langage courant mélange croire et savoir.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Si la religion console, est-elle fausse pour autant ?",
+      "choix": [
+        "Non, une origine ne décide pas de la vérité",
+        "Non, car tout ce qui console est vrai",
+        "Oui, selon Durkheim",
+        "Oui, toujours"
+      ],
+      "bonne": 0,
+      "indice": "Distingue la fonction et la vérité.",
+      "explication": "Expliquer pourquoi l'on croit ne prouve pas l'erreur.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Pourquoi Pascal n'est-il pas un ennemi de la raison ?",
+      "choix": [
+        "Il distingue deux ordres sans supprimer l'un",
+        "Il refuse de penser",
+        "Il n'a jamais fait de science",
+        "Il démontre Dieu par un calcul"
+      ],
+      "bonne": 0,
+      "indice": "Il était aussi savant.",
+      "explication": "Le cœur et la raison ont chacun leur domaine.",
+      "section": 8,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "« La religion, c'est de l'obscurantisme. » Que reprocher à cette phrase dans une copie ?",
+      "choix": [
+        "Elle est trop longue",
+        "Elle juge sans distinguer les plans",
+        "Elle manque de ponctuation",
+        "Elle cite un auteur"
+      ],
+      "bonne": 1,
+      "indice": "Le sujet demande de nuancer.",
+      "explication": "Une affirmation globale remplace l'analyse.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Sujet : « La foi est-elle contraire à la raison ? » Quelle problématique est la plus précise ?",
+      "choix": [
+        "Quelles sont les principales religions du monde et leurs différences historiques ?",
+        "Si la foi se passe de preuves, s'oppose-t-elle à la raison ou parle-t-elle d'autre chose ?",
+        "Faut-il aller à l'église ?",
+        "La raison est-elle utile ?"
+      ],
+      "bonne": 1,
+      "indice": "Elle fait apparaître deux possibilités.",
+      "explication": "Elle distingue l'opposition et la différence d'objet.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Sujet : « Croire, est-ce renoncer à la raison ? » Quel mot demande la plus grande attention ?",
+      "choix": [
+        "« la », qui est l'article défini féminin singulier devant le nom raison",
+        "« à », une préposition",
+        "« renoncer », qui suppose un abandon volontaire",
+        "« est-ce », qui est une formule"
+      ],
+      "bonne": 2,
+      "indice": "Est-ce un abandon ou un autre usage ?",
+      "explication": "Tout dépend de ce que l'on abandonne vraiment.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Texte : « La foi dit bien ce que les sens ne disent pas, mais non le contraire de ce qu'ils voient. » Quelle est la thèse de Pascal ?",
+      "choix": [
+        "La foi contredit la science",
+        "Les sens nous trompent toujours, et seule la foi dit la vérité sur les faits",
+        "La foi dépasse les sens sans les contredire",
+        "Les sens prouvent la foi"
+      ],
+      "bonne": 2,
+      "indice": "Observe « mais non le contraire ».",
+      "explication": "Foi et perception ont des objets différents.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Quelle transition relie le mieux Marx à Durkheim ?",
+      "choix": [
+        "Karl Marx est mort en 1883 alors que Durkheim publie après cette date",
+        "Durkheim est français",
+        "Parlons d'autre chose",
+        "Mais réduire la religion à une consolation, n'est-ce pas oublier le lien qu'elle crée ?"
+      ],
+      "bonne": 3,
+      "indice": "Elle montre ce que la première thèse oublie.",
+      "explication": "On passe de la critique à la fonction sociale.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Dans cette école publique, chaque élève croit ou ne croit pas ; l'enseignante n'exprime pas ses convictions. » Quelle notion est illustrée ?",
+      "choix": [
+        "La superstition",
+        "L'athéisme, puisque l'enseignante ne parle pas de religion",
+        "La laïcité",
+        "Le fanatisme"
+      ],
+      "bonne": 2,
+      "indice": "Neutralité d'un côté, liberté de l'autre.",
+      "explication": "La neutralité de l'agent public garantit la liberté de chacun.",
+      "section": 9,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Pour un devoir sur la tolérance, quel usage de Voltaire est le meilleur ?",
+      "choix": [
+        "L'affaire Calas montre qu'un préjugé peut condamner un innocent",
+        "Voltaire n'est pas Pascal",
+        "Voltaire est un écrivain célèbre du XVIIIᵉ siècle qui a beaucoup voyagé",
+        "Voltaire aimait la raison"
+      ],
+      "bonne": 0,
+      "indice": "L'exemple doit servir d'argument.",
+      "explication": "Le cas montre les effets du fanatisme.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Une copie conclut : « Freud prouve que Dieu n'existe pas. » Quelle correction faire ?",
+      "choix": [
+        "Il n'a jamais parlé de religion",
+        "Il prouve au contraire l'existence de Dieu par l'étude des rêves",
+        "Il propose une explication psychologique de la croyance",
+        "Il défend le pari de Pascal"
+      ],
+      "bonne": 2,
+      "indice": "Expliquer l'origine n'est pas réfuter.",
+      "explication": "La question de l'existence reste ouverte.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Une pensée qui refuse toute question est…",
+      "choix": [
+        "laïque",
+        "scientifique",
+        "tolérante",
+        "dogmatique"
+      ],
+      "bonne": 3,
+      "indice": "Elle se croit intouchable.",
+      "explication": "Le dogmatisme est l'adversaire commun de la foi réfléchie et de la raison.",
+      "section": 9,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Quel repère organise presque tous les sujets sur la religion ?",
+      "choix": [
+        "Croire / savoir",
+        "Inné / acquis",
+        "Légal / légitime",
+        "Beau / agréable"
+      ],
+      "bonne": 0,
+      "indice": "La question de la preuve.",
+      "explication": "Il évite de juger la foi avec les critères de la science.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Dostoïevski ne réfute pas Ivan ; il lui oppose Aliocha. Que suggère ce choix ?",
+      "choix": [
+        "Ivan a tort sur les faits",
+        "La foi répond par une attitude plus que par une preuve",
+        "La souffrance n'existe pas",
+        "Le roman est inachevé"
+      ],
+      "bonne": 1,
+      "indice": "Aliocha agit avec humilité.",
+      "explication": "On passe de la démonstration au témoignage.",
+      "section": 4,
+      "niveau": 3
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "La religion comprend des croyances et des pratiques.",
+      "vrai": true,
+      "explication": "Rites, prières et fêtes en font partie.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Savoir, c'est tenir pour vrai sans preuve.",
+      "vrai": false,
+      "explication": "C'est croire ; savoir exige une preuve.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "La laïcité est une religion.",
+      "vrai": false,
+      "explication": "C'est la neutralité de l'État.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "Pascal était à la fois savant et croyant.",
+      "vrai": true,
+      "explication": "Il distingue le cœur et la raison.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "L'Inquisition a condamné Galilée.",
+      "vrai": true,
+      "explication": "C'était en 1633.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Durkheim étudie le mouvement des planètes.",
+      "vrai": false,
+      "explication": "Il étudie la société.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Un rite est une pratique religieuse codifiée.",
+      "vrai": true,
+      "explication": "Il rassemble la communauté.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Le pari de Pascal démontre scientifiquement l'existence de Dieu.",
+      "vrai": false,
+      "explication": "Il montre l'intérêt de parier, sans preuve.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "Nietzsche reproche à la religion de dévaloriser la vie.",
+      "vrai": true,
+      "explication": "Il critique les « arrière-mondes ».",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Selon Marx, changer les conditions de vie rendrait la consolation moins nécessaire.",
+      "vrai": true,
+      "explication": "La religion répond à une souffrance réelle.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Athéisme et laïcité sont synonymes.",
+      "vrai": false,
+      "explication": "L'un est une conviction, l'autre un principe de l'État.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "La rotation de la Terre est une question de fait.",
+      "vrai": true,
+      "explication": "Elle se tranche par l'observation et le calcul.",
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Le désenchantement du monde signifie la fin de toute question religieuse.",
+      "vrai": false,
+      "explication": "Elle se déplace, mais ne disparaît pas.",
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "La laïcité protège aussi celui qui croit.",
+      "vrai": true,
+      "explication": "Elle garantit la liberté de conscience.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "On peut croire sans refuser la science.",
+      "vrai": true,
+      "explication": "Les deux ne portent pas sur les mêmes questions.",
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Expliquer l'utilité sociale d'une croyance prouve qu'elle est vraie.",
+      "vrai": false,
+      "explication": "L'utilité et la vérité sont deux questions.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Chaque jour, nous croyons beaucoup de choses sans les vérifier.",
+      "vrai": true,
+      "explication": "Nous faisons confiance à des témoins ou à des experts.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Si la raison ne peut pas prouver Dieu, elle prouve qu'il n'existe pas.",
+      "vrai": false,
+      "explication": "Ne pas pouvoir prouver n'est pas réfuter.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Le dogmatisme peut exister hors de la religion.",
+      "vrai": true,
+      "explication": "Toute idée qui refuse l'examen peut devenir un dogme.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "Une bonne copie doit dire si son auteur est croyant.",
+      "vrai": false,
+      "explication": "Elle argumente ; l'opinion personnelle n'est pas une preuve.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Le conflit entre science et foi naît souvent d'une confusion des domaines.",
+      "vrai": true,
+      "explication": "L'affaire Galilée le montre.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Marx, Freud et Durkheim étudient les fonctions de la religion.",
+      "vrai": true,
+      "explication": "Consolation, protection, lien social.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Le doute est toujours l'ennemi de la foi.",
+      "vrai": false,
+      "explication": "Une foi réfléchie peut l'accueillir.",
+      "section": 10,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "La foi est seulement une opinion sans importance pour celui qui croit.",
+      "vrai": false,
+      "explication": "Elle engage la personne entière.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Un objet banal peut devenir sacré pour un groupe.",
+      "vrai": true,
+      "explication": "Un drapeau ou une pierre sont alors mis à part.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v26",
+      "texte": "La religion peut consoler et mobiliser à la fois.",
+      "vrai": true,
+      "explication": "Les deux effets existent selon les situations.",
+      "section": 1,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Quel philosophe a écrit « Le cœur a ses raisons que la raison ne connaît point » ?",
+      "accepte": [
+        "Pascal",
+        "Blaise Pascal"
+      ],
+      "indice": "L'auteur des Pensées.",
+      "explication": "Il distingue l'ordre du cœur.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "En quelle année Galilée est-il condamné ?",
+      "reponse": 1633,
+      "indice": "C'est au XVIIᵉ siècle.",
+      "explication": "L'Inquisition le force à renier sa thèse.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Quel mot est le contraire de « sacré » ?",
+      "accepte": [
+        "profane",
+        "le profane"
+      ],
+      "indice": "C'est l'ordinaire.",
+      "explication": "Le profane relève de la vie usuelle.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Qui écrit que la religion est « l'opium du peuple » ?",
+      "accepte": [
+        "Marx",
+        "Karl Marx"
+      ],
+      "indice": "Il critique le capitalisme.",
+      "explication": "La religion console sans changer la cause.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "Quel penseur parle du « désenchantement du monde » ?",
+      "accepte": [
+        "Weber",
+        "Max Weber"
+      ],
+      "indice": "Son prénom est Max.",
+      "explication": "La science remplace l'explication magique.",
+      "section": 9,
+      "niveau": 3
+    },
+    {
+      "id": "s6",
+      "question": "Quelle affaire pousse Voltaire à écrire le Traité sur la tolérance ? (« l'affaire … »)",
+      "accepte": [
+        "Calas",
+        "l'affaire Calas"
+      ],
+      "indice": "Un père accusé à tort.",
+      "explication": "Le fanatisme a condamné un innocent.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "« En célébrant ses dieux, la société se célèbre elle-même sans le savoir. » Quel auteur ce texte résume-t-il ?",
+      "accepte": [
+        "Durkheim",
+        "Émile Durkheim",
+        "Emile Durkheim"
+      ],
+      "indice": "C'est un sociologue.",
+      "explication": "Le sacré exprime la force du groupe.",
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "s8",
+      "question": "« Nous croyons parce que nous souhaitons un père qui protège. » Quel auteur ce texte résume-t-il ?",
+      "accepte": [
+        "Freud",
+        "Sigmund Freud"
+      ],
+      "indice": "Le fondateur de la psychanalyse.",
+      "explication": "C'est l'illusion née d'un désir.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "s9",
+      "question": "Quel verbe latin signifiant « relier » est à l'origine possible du mot religion ?",
+      "accepte": [
+        "religare"
+      ],
+      "indice": "Il commence comme « religion ».",
+      "explication": "L'autre origine proposée est relegere, recueillir.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s10",
+      "question": "Chez Pascal, l'homme est un roseau, mais un roseau… (un mot)",
+      "accepte": [
+        "pensant"
+      ],
+      "indice": "Sa grandeur est dans la pensée.",
+      "explication": "Faible, mais capable de penser.",
+      "section": 3,
+      "niveau": 3
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Croire ou savoir ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Croire"
+        },
+        {
+          "id": "c2",
+          "libelle": "Savoir"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« J'ai confiance en elle »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« 2 + 2 = 4 »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« L'eau bout à 100 °C au niveau de la mer »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Il fera beau demain, j'en suis sûr »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Sacré ou profane ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Sacré"
+        },
+        {
+          "id": "c2",
+          "libelle": "Profane"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une relique",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Un parking",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Un supermarché",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Un temple",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Un ticket de bus",
+          "categorie": "c2"
+        }
+      ],
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "À chaque auteur sa thèse",
+      "consigne": "Associe.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Pascal"
+        },
+        {
+          "id": "c2",
+          "libelle": "Marx"
+        },
+        {
+          "id": "c3",
+          "libelle": "Freud"
+        },
+        {
+          "id": "c4",
+          "libelle": "Durkheim"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le cœur a ses raisons",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "La croyance vient d'un désir",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "La religion unit le groupe",
+          "categorie": "c4"
+        },
+        {
+          "id": "e4",
+          "texte": "La religion endort la révolte",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Foi, religion ou superstition ?",
+      "consigne": "Classe chaque exemple.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Foi"
+        },
+        {
+          "id": "c2",
+          "libelle": "Religion"
+        },
+        {
+          "id": "c3",
+          "libelle": "Superstition"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un dogme enseigné",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Éviter de passer sous une échelle",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Une fête célébrée ensemble",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Toucher du bois",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Une confiance intime en Dieu",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Question de fait ou question de sens ?",
+      "consigne": "Classe chaque question.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Fait"
+        },
+        {
+          "id": "c2",
+          "libelle": "Sens"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Quel âge a la Terre ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Pourquoi vivre ?",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La Terre tourne-t-elle ?",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "La souffrance a-t-elle un but ?",
+          "categorie": "c2"
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Respecte ou viole la laïcité ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Respecte"
+        },
+        {
+          "id": "c2",
+          "libelle": "Viole"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "L'État ne finance pas une croyance plutôt qu'une autre",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Chacun peut prier chez soi",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Une loi impose une croyance",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Une administration refuse un usager pour sa religion",
+          "categorie": "c2"
+        }
+      ],
+      "section": 9,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Opposition ou complément ?",
+      "consigne": "Sujet : foi et raison. Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Opposition"
+        },
+        {
+          "id": "c2",
+          "libelle": "Complément"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Des savants furent croyants",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "La foi se passe de preuve",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La théologie raisonne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Galilée fut condamné",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Foi réfléchie ou fanatisme ?",
+      "consigne": "Classe chaque phrase.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Foi réfléchie"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fanatisme"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Je crois, mais je t'écoute »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Mes doutes m'aident à comprendre »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "« Ma croyance donne tous les droits »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Qui doute doit se taire »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 10,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Quel type de critique ?",
+      "consigne": "Classe chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Sociale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Psychologique"
+        },
+        {
+          "id": "c3",
+          "libelle": "Sociologique"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "La religion fait accepter la misère",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Le rite renforce le groupe",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "La fête donne une identité commune",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "On craint la mort",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "On cherche un père protecteur",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Construire trois parties",
+      "consigne": "Sujet : « La foi est-elle contraire à la raison ? » Place chaque argument.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "I. Elles s'opposent"
+        },
+        {
+          "id": "c2",
+          "libelle": "II. Elles diffèrent"
+        },
+        {
+          "id": "c3",
+          "libelle": "III. Elles dialoguent"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Une foi peut accepter l'examen",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Le cœur est un autre ordre",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "La raison exige des preuves",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "L'une cherche des faits, l'autre un sens",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "L'histoire montre des conflits",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "c11",
+      "titre": "Religare ou relegere ?",
+      "consigne": "Classe chaque élément selon l'origine du mot religion.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Relier (religare)"
+        },
+        {
+          "id": "c2",
+          "libelle": "Recueillir (relegere)"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Communauté de fidèles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Observer un rite avec soin",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Respect scrupuleux des règles",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Lien entre l'homme et le divin",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c12",
+      "titre": "Argument ou préjugé ?",
+      "consigne": "Classe chaque phrase de copie.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Argument"
+        },
+        {
+          "id": "c2",
+          "libelle": "Préjugé"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Sans religion, on n'a pas de morale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Le rite soude un groupe",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "La foi porte sur un sens, non sur un fait mesurable",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Les croyants ne réfléchissent pas",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La météo et l'amitié",
+      "contexte": "Sami : « Je sais qu'il pleuvra, j'ai vu le radar. » Lila : « Je crois en mon amie, elle viendra. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Sur quoi s'appuie Sami ?",
+          "choix": [
+            "Une confiance",
+            "Une observation",
+            "Un rite"
+          ],
+          "bonne": 1,
+          "explication": "Le radar est un élément de preuve.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Sur quoi s'appuie Lila ?",
+          "choix": [
+            "Une démonstration",
+            "La confiance",
+            "Une expérience de laboratoire"
+          ],
+          "bonne": 1,
+          "explication": "Elle croit son amie.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Lila est-elle déraisonnable ?",
+          "choix": [
+            "Oui, elle n'a pas de radar",
+            "Oui, croire est toujours idiot",
+            "Non, sa confiance peut avoir de bonnes raisons"
+          ],
+          "bonne": 2,
+          "explication": "Croire n'est pas déraisonner.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le tribunal et le télescope",
+      "contexte": "Galilée montre ses observations. Ses juges répondent par l'autorité d'un texte religieux.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel type de question est posée ?",
+          "choix": [
+            "Une question de fait",
+            "Une question de goût",
+            "Une question de sens"
+          ],
+          "bonne": 0,
+          "explication": "La Terre tourne ou non.",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Qui peut la trancher ?",
+          "choix": [
+            "L'observation et le calcul",
+            "Un vote",
+            "L'autorité religieuse"
+          ],
+          "bonne": 0,
+          "explication": "C'est le domaine du savoir.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quelle leçon retenir ?",
+          "choix": [
+            "Détruire toute religion",
+            "Ne pas confondre les domaines",
+            "Interdire les télescopes"
+          ],
+          "bonne": 1,
+          "explication": "Chaque domaine a ses critères.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "La fête du village",
+      "contexte": "Chaque année, tout le village défile derrière une statue. Beaucoup ne croient plus, mais personne ne manque la fête.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel auteur éclaire ce fait ?",
+          "choix": [
+            "Durkheim",
+            "Galilée",
+            "Descartes"
+          ],
+          "bonne": 0,
+          "explication": "Il étudie le lien social.",
+          "section": 7
+        },
+        {
+          "id": "s2",
+          "question": "Quelle fonction remplit la fête ?",
+          "choix": [
+            "Prouver un miracle",
+            "Souder le groupe",
+            "Mesurer le temps"
+          ],
+          "bonne": 1,
+          "explication": "On se rassemble.",
+          "section": 7
+        },
+        {
+          "id": "s3",
+          "question": "La fonction dépend-elle de la vérité de la croyance ?",
+          "choix": [
+            "Non",
+            "On ne se réunit que pour prouver",
+            "Oui, entièrement"
+          ],
+          "bonne": 0,
+          "explication": "Le rite unit même sans foi.",
+          "section": 7
+        }
+      ],
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Deux lectures d'une prière",
+      "contexte": "Dans une usine fermée, des ouvriers prient ensemble. A : « Cela les empêche d'agir. » B : « Cela leur donne du courage et les unit. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle thèse suit A ?",
+          "choix": [
+            "Celle de Durkheim",
+            "Celle de Pascal",
+            "Celle de Marx"
+          ],
+          "bonne": 2,
+          "explication": "La consolation détourne de l'action.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quelle thèse suit B ?",
+          "choix": [
+            "Celle de Durkheim",
+            "Celle de Nietzsche",
+            "Celle de Freud"
+          ],
+          "bonne": 0,
+          "explication": "La religion crée du lien.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Comment les départager ?",
+          "choix": [
+            "En comptant les prières",
+            "En demandant si Dieu existe",
+            "En regardant ce que font ensuite les ouvriers"
+          ],
+          "bonne": 2,
+          "explication": "Les effets réels décident entre les deux lectures.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le pari au café",
+      "contexte": "« Si Dieu existe, je gagne tout ; sinon, je ne perds presque rien : je crois donc. » Une amie : « Tu calcules, tu ne crois pas. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel auteur est repris ?",
+          "choix": [
+            "Pascal",
+            "Weber",
+            "Marx"
+          ],
+          "bonne": 0,
+          "explication": "C'est le pari.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quelle objection fait l'amie ?",
+          "choix": [
+            "La foi n'est pas un calcul d'intérêt",
+            "Dieu est un mot",
+            "Le calcul est faux"
+          ],
+          "bonne": 0,
+          "explication": "Elle interroge la sincérité.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réponse pascalienne imaginer ?",
+          "choix": [
+            "Le pari prouve Dieu",
+            "Le pari n'est qu'un premier pas pour celui qui doute",
+            "Le calcul suffit"
+          ],
+          "bonne": 1,
+          "explication": "Il ouvre un chemin au sceptique.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : « Peut-on être croyant et raisonnable ? »",
+      "contexte": "Au brouillon : Pascal, fanatisme, Galilée, Voltaire, « preuve », « sens ».",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle tension révèle le sujet ?",
+          "choix": [
+            "Aimer ou haïr",
+            "Croire sans preuve, et pourtant penser",
+            "Prier ou travailler"
+          ],
+          "bonne": 1,
+          "explication": "La raison demande des preuves.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quel exemple illustre le conflit ?",
+          "choix": [
+            "La laïcité",
+            "Galilée",
+            "Le pari"
+          ],
+          "bonne": 1,
+          "explication": "Une autorité religieuse contre un fait.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel auteur montre la compatibilité ?",
+          "choix": [
+            "Pascal",
+            "Nietzsche",
+            "Marx"
+          ],
+          "bonne": 0,
+          "explication": "Savant et croyant.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Quel critère sépare croyance raisonnable et fanatisme ?",
+          "choix": [
+            "Le nombre de fidèles",
+            "L'ancienneté du texte",
+            "Accepter l'examen et le désaccord"
+          ],
+          "bonne": 2,
+          "explication": "Le refus d'être interrogé fait le fanatisme.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Explication type : Freud",
+      "contexte": "« Les idées religieuses ne sont pas le résidu de l'expérience ; elles sont des illusions, la réalisation des désirs les plus anciens et les plus forts de l'humanité. » (texte adapté)",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle est la thèse ?",
+          "choix": [
+            "Les idées religieuses viennent de désirs",
+            "Elles sont démontrées",
+            "Elles viennent de l'expérience"
+          ],
+          "bonne": 0,
+          "explication": "« La réalisation des désirs ».",
+          "section": 8
+        },
+        {
+          "id": "s2",
+          "question": "Que signifie ici « illusion » ?",
+          "choix": [
+            "Une croyance motivée par un désir",
+            "Un tour de magie",
+            "Un mensonge volontaire"
+          ],
+          "bonne": 0,
+          "explication": "Elle n'est pas forcément fausse, mais désirée.",
+          "section": 8
+        },
+        {
+          "id": "s3",
+          "question": "Quel désir Freud a-t-il en vue ?",
+          "choix": [
+            "Être célèbre",
+            "Être protégé",
+            "Être riche"
+          ],
+          "bonne": 1,
+          "explication": "Comme un enfant par son père.",
+          "section": 8
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite discuter ?",
+          "choix": [
+            "L'origine d'une idée ne dit pas si elle est vraie",
+            "Freud écrit en allemand",
+            "Le texte est trop ancien"
+          ],
+          "bonne": 0,
+          "explication": "On ne réfute pas par l'explication.",
+          "section": 8
+        }
+      ],
+      "section": 8,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : la cantine et la neutralité",
+      "contexte": "Document : une commune débat de menus variés à l'école. A : « L'État doit ignorer toute religion. » B : « Un choix pour tous ne favorise personne. » C : « Une seule religion est celle du pays. »",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle position est contraire à la neutralité ?",
+          "choix": [
+            "C",
+            "B",
+            "A"
+          ],
+          "bonne": 0,
+          "explication": "Elle privilégie une religion.",
+          "section": 9
+        },
+        {
+          "id": "s2",
+          "question": "Quel principe invoquent A et B ?",
+          "choix": [
+            "La laïcité",
+            "La catharsis",
+            "Le pari"
+          ],
+          "bonne": 0,
+          "explication": "Ils l'interprètent différemment.",
+          "section": 9
+        },
+        {
+          "id": "s3",
+          "question": "Sur quoi porte leur désaccord ?",
+          "choix": [
+            "Ce que la neutralité exige concrètement",
+            "Le prix du pain",
+            "L'existence de Dieu"
+          ],
+          "bonne": 0,
+          "explication": "Même principe, deux applications.",
+          "section": 9
+        },
+        {
+          "id": "s4",
+          "question": "Quel garde-fou rappeler ?",
+          "choix": [
+            "L'obligation de croire",
+            "L'interdiction d'en parler chez soi",
+            "La liberté de croire ou de ne pas croire"
+          ],
+          "bonne": 2,
+          "explication": "C'est le but de la laïcité.",
+          "section": 9
+        }
+      ],
+      "section": 9,
+      "niveau": 4
+    }
+  ]
+}
