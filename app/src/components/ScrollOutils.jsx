@@ -82,7 +82,7 @@ export function NoteScroll({ carte, retour, onFermer }) {
         <div className="flex items-center gap-2"><h2 className="min-w-0 flex-1 font-display text-xl font-semibold">Ma note</h2><button type="button" onClick={onFermer} aria-label={T('Fermer')} className="scroll-rond">✕</button></div>
         <p className="line-clamp-2 text-sm">{carte.titre}</p>
         <textarea autoFocus rows={4} maxLength={600} value={texte} onChange={(e) => setTexte(e.target.value)} aria-label={T('Ma note')} placeholder={T('À revoir avant le contrôle…')} className="scroll-note" />
-        <p className="text-sm">Personne d’autre ne peut la lire.</p>
+        <p className="text-sm">Tes amis et tes profs ne la voient pas.</p>
         <div className="flex flex-wrap gap-2"><button type="submit" className="btn-primary" disabled={texte.trim() === deja}>Enregistrer la note</button>{deja && <button type="button" className="btn-ghost" onClick={() => { noterCarte(carte, ''); onFermer() }}>Effacer</button>}</div>
       </form></div>
     </div>
