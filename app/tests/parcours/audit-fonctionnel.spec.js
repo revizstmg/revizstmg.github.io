@@ -76,11 +76,8 @@ test('vacances : confirmation même si le programme précédent appartient à un
   const previous = { id: 'ancien', trackKey: 'autre-filiere', initialAnswers: { q: 1 } }
   const errors = await preparer(page, etatEleve({ parcours: { vacances: previous } }), {abonnement:'ultimate'})
   await page.goto('./#/vacances'); await attendreAccueil(page)
-  await page.getByRole('combobox', { name: 'Matière', exact: true }).selectOption('droit')
-  for (let i = 1; i <= 3; i++) {
-    if (i > 1) await page.getByRole('button', { name: 'Ajouter un chapitre' }).click()
-    await page.getByRole('combobox', { name: `Chapitre ${i}`, exact: true }).selectOption({ index: 1 })
-  }
+  await page.getByRole('button', { name: 'Droit', exact: true }).click()
+  await page.getByRole('button', { name: 'Continuer', exact: true }).click({ timeout: 60000 })
   const begin = page.getByRole('button', { name: 'Commencer mon bilan', exact: true })
   page.once('dialog', d => d.dismiss()); await begin.click()
   expect((await etat(page)).parcours.vacances).toEqual(previous)
