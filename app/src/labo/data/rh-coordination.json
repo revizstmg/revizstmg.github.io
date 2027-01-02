@@ -1,0 +1,2005 @@
+{
+  "id": "rh-coordination",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Salaire net",
+      "verso": "Brut − cotisations salariales",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Coût employeur",
+      "verso": "Brut + cotisations patronales",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "À quoi servent les cotisations sociales ?",
+      "verso": "Financer la protection sociale : retraite, maladie, chômage",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Ajustement mutuel",
+      "verso": "Les personnes se coordonnent en se parlant directement",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Supervision directe",
+      "verso": "Un chef donne les ordres et contrôle",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Standardisation des procédés",
+      "verso": "Des procédures écrites à suivre",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Standardisation des résultats",
+      "verso": "Des objectifs fixés, la méthode reste libre",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Standardisation des qualifications",
+      "verso": "On recrute des experts déjà formés",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Climat social",
+      "verso": "Ambiance générale des relations dans l'entreprise",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "QVCT",
+      "verso": "Qualité de vie et des conditions de travail",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Risques psychosociaux",
+      "verso": "Stress, burn-out, harcèlement",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Coûts cachés",
+      "verso": "Remplacements, formation, perte de compétences, baisse de qualité",
+      "section": 6,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Le salaire net est…",
+      "choix": [
+        "plus grand que le brut",
+        "plus petit que le brut",
+        "égal au coût employeur",
+        "égal aux cotisations"
+      ],
+      "bonne": 1,
+      "indice": "On retire quelque chose.",
+      "explication": "On enlève au brut les cotisations salariales.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Qui paie les cotisations patronales ?",
+      "choix": [
+        "La banque",
+        "Le client",
+        "Le salarié sur son net",
+        "L'employeur"
+      ],
+      "bonne": 3,
+      "indice": "Le mot « patronales » aide.",
+      "explication": "Elles s'ajoutent au salaire brut.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "Deux cuisiniers s'organisent en se parlant. Quel mécanisme ?",
+      "choix": [
+        "La standardisation des procédés",
+        "La supervision directe",
+        "L'ajustement mutuel",
+        "La standardisation des résultats"
+      ],
+      "bonne": 2,
+      "indice": "Pas de chef ni de règle écrite.",
+      "explication": "Ils se coordonnent par la communication directe.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "« Faites ceci, puis cela », dit la cheffe de chantier, qui contrôle. Quel mécanisme ?",
+      "choix": [
+        "L'ajustement mutuel",
+        "La standardisation des qualifications",
+        "La supervision directe",
+        "La standardisation des résultats"
+      ],
+      "bonne": 2,
+      "indice": "Une personne donne les ordres.",
+      "explication": "La supervision directe repose sur un responsable.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Une chaîne de restauration rapide impose la même recette partout. Quel mécanisme ?",
+      "choix": [
+        "La standardisation des procédés",
+        "La standardisation des qualifications",
+        "L'ajustement mutuel",
+        "La supervision du client"
+      ],
+      "bonne": 0,
+      "indice": "La méthode est écrite.",
+      "explication": "Le mode opératoire coordonne le travail.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "À l'hôpital, chirurgien et anesthésiste savent déjà quoi faire. Quel mécanisme ?",
+      "choix": [
+        "L'arbitrage",
+        "La standardisation des qualifications",
+        "La supervision directe",
+        "La standardisation des procédés écrits par un manager"
+      ],
+      "bonne": 1,
+      "indice": "Pense à leurs longues études.",
+      "explication": "Leur formation suffit à les coordonner.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "Lequel est un indicateur du climat social ?",
+      "choix": [
+        "Le taux de TVA",
+        "Le taux d'absentéisme",
+        "La part de marché",
+        "Le prix de vente"
+      ],
+      "bonne": 1,
+      "indice": "Il concerne les salariés.",
+      "explication": "L'absentéisme peut signaler un malaise.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "Le télétravail pose la question du droit…",
+      "choix": [
+        "d'auteur",
+        "de grève du client",
+        "à la déconnexion",
+        "de retour du produit"
+      ],
+      "bonne": 2,
+      "indice": "Pouvoir ne pas répondre le soir.",
+      "explication": "Il protège la vie personnelle.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Le burn-out est un risque…",
+      "choix": [
+        "financier",
+        "technologique",
+        "psychosocial",
+        "juridique uniquement"
+      ],
+      "bonne": 2,
+      "indice": "C'est un épuisement.",
+      "explication": "Il fait partie des risques psychosociaux.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Un siège bien réglé relève de…",
+      "choix": [
+        "l'intéressement",
+        "l'ergonomie",
+        "la culture",
+        "la cotisation"
+      ],
+      "bonne": 1,
+      "indice": "Adapter le poste à la personne.",
+      "explication": "L'ergonomie est une condition de travail physique.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Le taux de turnover mesure…",
+      "choix": [
+        "la rotation du personnel",
+        "la vitesse des machines",
+        "la hausse des prix",
+        "le retard des trains"
+      ],
+      "bonne": 0,
+      "indice": "Arrivées et départs.",
+      "explication": "Un taux élevé signale des départs fréquents.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Le coût total d'un salarié pour l'entreprise est…",
+      "choix": [
+        "inférieur au net",
+        "égal aux cotisations salariales",
+        "supérieur au salaire brut",
+        "égal au net"
+      ],
+      "bonne": 2,
+      "indice": "On ajoute au brut.",
+      "explication": "Il faut ajouter les cotisations patronales.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Combien d'indicateurs faut-il pour juger le climat social ?",
+      "choix": [
+        "Un seul",
+        "Aucun, on le devine",
+        "Exactement deux",
+        "Plusieurs"
+      ],
+      "bonne": 3,
+      "indice": "C'est un faisceau.",
+      "explication": "Leur évolution conjointe permet de conclure.",
+      "section": 7,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Brut 2 000 €, cotisations salariales de 22 %. Le net est de…",
+      "choix": [
+        "1 780 €",
+        "2 440 €",
+        "1 560 €",
+        "440 €"
+      ],
+      "bonne": 2,
+      "indice": "Retire 22 % de 2 000.",
+      "explication": "2 000 − 440 = 1 560 €.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Pourquoi le coût employeur n'est-il pas le salaire net ?",
+      "choix": [
+        "Le net est calculé en fin d'année",
+        "Deux types de cotisations s'ajoutent entre les deux",
+        "Le net comprend la TVA",
+        "L'employeur paie le loyer du salarié"
+      ],
+      "bonne": 1,
+      "indice": "Cherche ce qui sépare net, brut et coût.",
+      "explication": "Cotisations salariales puis patronales.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "« Vendez 100 contrats par mois, organisez-vous librement. » Quel mécanisme ?",
+      "choix": [
+        "L'ajustement mutuel",
+        "La standardisation des résultats",
+        "La standardisation des procédés",
+        "La supervision directe"
+      ],
+      "bonne": 1,
+      "indice": "Le but est fixé, pas la manière.",
+      "explication": "Les objectifs coordonnent le travail.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Une start-up passe de 5 à 90 salariés. Quel mécanisme devient insuffisant à lui seul ?",
+      "choix": [
+        "La standardisation des résultats",
+        "L'ajustement mutuel",
+        "La standardisation des procédés",
+        "La standardisation des qualifications"
+      ],
+      "bonne": 1,
+      "indice": "Peut-on parler avec 89 personnes ?",
+      "explication": "Il convient aux petites équipes.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Quelle structure regroupe les salariés par métier (production, vente, finance) ?",
+      "choix": [
+        "Fonctionnelle",
+        "Informelle",
+        "Divisionnelle",
+        "Matricielle"
+      ],
+      "bonne": 0,
+      "indice": "Une fonction par service.",
+      "explication": "La structure fonctionnelle s'organise par spécialité.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Une structure organisée par produit ou par pays est…",
+      "choix": [
+        "familiale",
+        "fonctionnelle",
+        "divisionnelle",
+        "matricielle"
+      ],
+      "bonne": 2,
+      "indice": "Chaque division a son marché.",
+      "explication": "La structure divisionnelle découpe par produit, marché ou zone.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un ingénieur dépend d'un chef de service et d'un chef de projet. La structure est…",
+      "choix": [
+        "fonctionnelle",
+        "sans hiérarchie",
+        "divisionnelle",
+        "matricielle"
+      ],
+      "bonne": 3,
+      "indice": "Il a deux responsables.",
+      "explication": "La matrice croise métiers et projets.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Quel aménagement agit sur la charge mentale ?",
+      "choix": [
+        "Une chaise neuve",
+        "Un logo plus lisible",
+        "Des objectifs clairs et un nombre limité de dossiers",
+        "Un parking plus grand"
+      ],
+      "bonne": 2,
+      "indice": "C'est une charge dans la tête.",
+      "explication": "La clarté et le volume de travail réduisent la pression.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "La loi parle aujourd'hui de QVCT. Le « C » ajouté signifie…",
+      "choix": [
+        "cotisations",
+        "conditions",
+        "contrôle",
+        "cohésion"
+      ],
+      "bonne": 1,
+      "indice": "Qualité de vie et des… de travail.",
+      "explication": "On insiste sur les conditions de travail elles-mêmes.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Beaucoup d'absences le lundi dans un seul service. Que faire d'abord ?",
+      "choix": [
+        "Attendre l'année suivante",
+        "Baisser tous les salaires",
+        "Supprimer le lundi",
+        "Chercher les causes dans ce service"
+      ],
+      "bonne": 3,
+      "indice": "Le problème est localisé.",
+      "explication": "Un écart entre services oriente l'enquête.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Lequel est un coût caché d'un départ ?",
+      "choix": [
+        "Le salaire du mois",
+        "Les erreurs du remplaçant qui débute",
+        "La facture d'électricité",
+        "L'impôt sur les bénéfices"
+      ],
+      "bonne": 1,
+      "indice": "Il n'apparaît pas clairement dans les comptes.",
+      "explication": "La perte d'efficacité pendant l'apprentissage est un coût caché.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Quel effet produit en général de bonnes conditions de travail ?",
+      "choix": [
+        "Plus de départs",
+        "Moins d'engagement",
+        "Moins d'absentéisme",
+        "Plus d'accidents"
+      ],
+      "bonne": 2,
+      "indice": "Bien-être et performance sont liés.",
+      "explication": "Les salariés sont plus présents et plus engagés.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Une équipe de recherche travaille sur un problème inédit. Quel mécanisme est le plus adapté ?",
+      "choix": [
+        "La supervision directe permanente",
+        "Le chronométrage",
+        "La standardisation des procédés",
+        "L'ajustement mutuel"
+      ],
+      "bonne": 3,
+      "indice": "Aucune procédure n'existe encore.",
+      "explication": "La tâche est complexe et nouvelle : il faut échanger.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Pourquoi une compagnie aérienne standardise-t-elle les contrôles avant le décollage ?",
+      "choix": [
+        "Pour rendre chaque vol unique",
+        "Pour augmenter le turnover",
+        "Pour garantir la sécurité quel que soit l'équipage",
+        "Pour supprimer les pilotes"
+      ],
+      "bonne": 2,
+      "indice": "Les équipages changent sans cesse.",
+      "explication": "La procédure coordonne des personnes qui ne se connaissent pas.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Quel risque court une organisation où tout est écrit dans des procédures ?",
+      "choix": [
+        "Une démotivation et une difficulté à s'adapter",
+        "Une absence totale de règles",
+        "Un manque de documents",
+        "Une coordination impossible"
+      ],
+      "bonne": 0,
+      "indice": "Et si la situation n'est pas prévue ?",
+      "explication": "L'excès de standardisation limite l'initiative.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Accidents : 12 → 5. Absentéisme : 4 % → 7 %. Que conclure ?",
+      "choix": [
+        "Le climat est excellent",
+        "Les accidents causent les absences",
+        "La sécurité progresse, mais un malaise est possible",
+        "Le climat est identique"
+      ],
+      "bonne": 2,
+      "indice": "Les deux chiffres vont en sens opposé.",
+      "explication": "Il faut croiser plusieurs indicateurs avant de juger.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "La direction supprime les pauses pour gagner du temps. Quel effet probable à moyen terme ?",
+      "choix": [
+        "Moins de stress",
+        "Une hausse du net",
+        "Plus d'erreurs et d'absences",
+        "Une fidélité renforcée"
+      ],
+      "bonne": 2,
+      "indice": "Pense aux coûts cachés.",
+      "explication": "La fatigue dégrade la qualité et la santé.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Une entreprise veut augmenter le net d'un salarié de 100 €. Que doit-elle prévoir ?",
+      "choix": [
+        "Exactement 100 €",
+        "Moins de 100 €",
+        "Un coût bien supérieur à 100 €",
+        "Aucun coût"
+      ],
+      "bonne": 2,
+      "indice": "Remonte du net au brut, puis au coût.",
+      "explication": "Les deux types de cotisations s'ajoutent.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Une salariée en télétravail répond à des messages à 22 h. Quelle mesure est la plus adaptée ?",
+      "choix": [
+        "Un téléphone plus récent",
+        "Des plages de déconnexion respectées par tous",
+        "Une prime pour les messages tardifs",
+        "Un contrôle par caméra"
+      ],
+      "bonne": 1,
+      "indice": "Il faut protéger la vie personnelle.",
+      "explication": "La règle doit être collective, managers compris.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Le turnover est de 2 % et l'enquête montre 60 % de mécontents. Comment l'expliquer ?",
+      "choix": [
+        "L'enquête est toujours fausse",
+        "Le turnover mesure la satisfaction",
+        "Ils restent faute d'emplois ailleurs",
+        "Ils sont en fait très heureux"
+      ],
+      "bonne": 2,
+      "indice": "Rester ne veut pas dire être content.",
+      "explication": "Le turnover dépend aussi du marché du travail.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Passer d'une structure fonctionnelle à une structure par pays permet surtout…",
+      "choix": [
+        "de réduire à un seul produit",
+        "de mieux s'adapter à chaque marché local",
+        "d'éviter toute coordination",
+        "de supprimer toute hiérarchie"
+      ],
+      "bonne": 1,
+      "indice": "Chaque pays a ses besoins.",
+      "explication": "La division locale décide plus près du client, mais certaines fonctions sont doublées.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Une entreprise installe un baby-foot, mais les salariés se plaignent du bruit et du rythme. Que penser de l'action ?",
+      "choix": [
+        "Elle supprime le bruit",
+        "Elle ne traite pas les vraies conditions de travail",
+        "Elle relève de la cotisation",
+        "Elle règle le problème du rythme"
+      ],
+      "bonne": 1,
+      "indice": "La QVCT n'est pas un gadget.",
+      "explication": "Il faut agir sur le travail lui-même.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Document : « Absentéisme : 9 %. Secteur : 5 %. Heures supplémentaires : +40 % en un an. Départs : 14. » Quelle décision éviter en priorité ?",
+      "choix": [
+        "Réduire encore les effectifs",
+        "Mener une enquête sur les causes des absences et des départs",
+        "Recruter en renfort",
+        "Revoir la répartition du travail"
+      ],
+      "bonne": 0,
+      "indice": "Que provoque une charge encore plus forte ?",
+      "explication": "Moins de salariés aggraverait la surcharge et les absences.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Net : 1 500 €. Brut : 1 923 €. Coût employeur : 2 731 €. » Quelle affirmation est exacte ?",
+      "choix": [
+        "Le coût employeur est égal au double du brut",
+        "Les cotisations patronales s'élèvent à 808 €",
+        "Les cotisations salariales s'élèvent à 808 €",
+        "Le salarié reçoit 1 923 € sur son compte bancaire"
+      ],
+      "bonne": 1,
+      "indice": "Coût employeur moins brut.",
+      "explication": "2 731 − 1 923 = 808 €.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « Cabinet de 12 avocats : pas de procédure, pas de chef au quotidien, chacun gère ses dossiers. » Quel mécanisme domine ?",
+      "choix": [
+        "La supervision directe",
+        "La standardisation des qualifications",
+        "La standardisation des procédés de travail écrits",
+        "La standardisation des produits"
+      ],
+      "bonne": 1,
+      "indice": "Qu'ont-ils tous en commun ?",
+      "explication": "Leur formation leur permet de travailler sans ordre ni mode opératoire.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « Plan QVCT : 45 000 €. Un an après : absentéisme de 8 à 6 %, soit 2 400 h regagnées à 24 € l'heure. » Quelle conclusion tirer ?",
+      "choix": [
+        "L'absentéisme a augmenté",
+        "Le plan est déjà rentable, hors effets sur le climat",
+        "Le plan ne se mesure pas",
+        "Le plan a coûté plus qu'il n'a rapporté cette année-là"
+      ],
+      "bonne": 1,
+      "indice": "Multiplie 2 400 par 24.",
+      "explication": "57 600 € de gain contre 45 000 € de coût.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Questionnaire sur le climat : 18 réponses sur 240 salariés, 80 % de satisfaits. » Quelle critique formuler ?",
+      "choix": [
+        "Le questionnaire est trop long",
+        "Trop peu de réponses pour représenter les salariés",
+        "Le chiffre de 80 % prouve que le climat est excellent",
+        "La satisfaction ne se mesure jamais"
+      ],
+      "bonne": 1,
+      "indice": "18 sur 240.",
+      "explication": "Le silence de 92 % des salariés est lui-même un signal.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Document : « Scénario 1 : prime de 1 000 € bruts. Scénario 2 : recrutement à 2 000 € bruts par mois. Cotisations patronales : 42 %. » Quel est le coût mensuel du scénario 2 ?",
+      "choix": [
+        "2 840 €",
+        "2 000 €",
+        "2 420 €",
+        "1 160 €"
+      ],
+      "bonne": 0,
+      "indice": "Ajoute les cotisations au brut.",
+      "explication": "2 000 × 1,42 = 2 840 €.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Au bac : « Faut-il standardiser pour bien coordonner ? » Quelle thèse est la plus nuancée ?",
+      "choix": [
+        "Seuls les chefs coordonnent",
+        "Oui, car une procédure écrite convient toujours à toutes les situations",
+        "Cela dépend de la taille, de la tâche et du besoin d'adaptation",
+        "Non, toute règle est nuisible"
+      ],
+      "bonne": 2,
+      "indice": "Pense au contexte.",
+      "explication": "Mintzberg propose plusieurs mécanismes selon la situation.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Qu'est-ce qui s'ajoute au brut pour obtenir le coût employeur ?",
+      "choix": [
+        "La TVA",
+        "Les cotisations salariales",
+        "L'impôt du salarié",
+        "Les cotisations patronales"
+      ],
+      "bonne": 3,
+      "indice": "Elles sont payées par l'employeur.",
+      "explication": "Coût = brut + cotisations patronales.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Quel trio donne la vue la plus complète du climat social ?",
+      "choix": [
+        "Prix, produit, place",
+        "Logo, slogan, site",
+        "Absentéisme, turnover, enquête interne",
+        "Chiffre d'affaires, stock, TVA"
+      ],
+      "bonne": 2,
+      "indice": "Il doit parler des salariés.",
+      "explication": "Plusieurs indicateurs sociaux se complètent.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Arriver à concilier travail et vie personnelle relève…",
+      "choix": [
+        "de la cotisation patronale",
+        "de la structure matricielle",
+        "de la qualité de vie au travail",
+        "du salaire brut"
+      ],
+      "bonne": 2,
+      "indice": "C'est une question d'équilibre.",
+      "explication": "La QVCT comprend l'équilibre entre vie professionnelle et vie personnelle.",
+      "section": 4,
+      "niveau": 1
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le salaire brut est supérieur au salaire net.",
+      "vrai": true,
+      "explication": "On retire les cotisations salariales.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Les cotisations patronales sont retirées du salaire net.",
+      "vrai": false,
+      "explication": "Elles s'ajoutent au brut, à la charge de l'employeur.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "La supervision directe repose sur un responsable.",
+      "vrai": true,
+      "explication": "Il donne les ordres et contrôle.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "L'ajustement mutuel exige un manuel de procédures.",
+      "vrai": false,
+      "explication": "Il repose sur la communication directe.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Le bruit fait partie des conditions de travail.",
+      "vrai": true,
+      "explication": "C'est un élément de l'environnement physique.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Le climat social ne peut pas se mesurer.",
+      "vrai": false,
+      "explication": "Turnover, absentéisme, conflits, accidents, enquêtes.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Un absentéisme élevé peut signaler un malaise.",
+      "vrai": true,
+      "explication": "Il révèle souvent de la démotivation ou de mauvaises conditions.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Plusieurs mécanismes de coordination peuvent coexister.",
+      "vrai": true,
+      "explication": "Un hôpital combine qualifications, procédures et échanges.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "La QVCT est un luxe sans effet sur la performance.",
+      "vrai": false,
+      "explication": "Elle réduit l'absentéisme et renforce l'engagement.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Les cotisations financent en partie l'assurance maladie.",
+      "vrai": true,
+      "explication": "Elles alimentent la protection sociale.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Dans une structure matricielle, chaque salarié n'a qu'un seul chef.",
+      "vrai": false,
+      "explication": "Il dépend d'un responsable métier et d'un responsable projet.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Un départ peut coûter plus que le salaire d'un mois.",
+      "vrai": true,
+      "explication": "Recrutement, formation, erreurs, perte de savoir-faire.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Un seul indicateur suffit pour juger le climat social.",
+      "vrai": false,
+      "explication": "Il faut croiser les données et suivre leur évolution.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Le télétravail peut améliorer la concentration et isoler.",
+      "vrai": true,
+      "explication": "Il a des avantages et des limites.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Une procédure trop rigide peut ralentir la réponse au client.",
+      "vrai": true,
+      "explication": "Le salarié n'ose pas s'écarter de la règle.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Baisser les salaires est le moyen le plus sûr de réduire les coûts.",
+      "vrai": false,
+      "explication": "Les départs et la démotivation créent des coûts cachés.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Un turnover élevé peut être normal dans un secteur saisonnier.",
+      "vrai": true,
+      "explication": "Il faut comparer au secteur, pas à un idéal.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Agir sur l'organisation du travail prévient mieux le stress qu'un cours de yoga seul.",
+      "vrai": true,
+      "explication": "On traite la cause plutôt que le symptôme.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Deux salariés au même net coûtent toujours exactement la même chose.",
+      "vrai": false,
+      "explication": "Cotisations, allègements et avantages peuvent différer.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "La standardisation des résultats supprime tout contrôle.",
+      "vrai": false,
+      "explication": "On contrôle le résultat, pas la méthode.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une baisse du nombre de conflits peut cacher un problème.",
+      "vrai": true,
+      "explication": "Les salariés peuvent se taire ou partir au lieu de s'exprimer.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Une dépense de prévention peut réduire le coût total du travail.",
+      "vrai": true,
+      "explication": "Elle évite absences, accidents et remplacements.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Comparer l'absentéisme de deux entreprises n'a jamais d'intérêt.",
+      "vrai": false,
+      "explication": "La comparaison est utile à secteur et taille proches.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Le coût employeur est inférieur au salaire net.",
+      "vrai": false,
+      "explication": "Il est au contraire bien supérieur.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "v25",
+      "texte": "La standardisation des résultats laisse libre le choix de la méthode.",
+      "vrai": true,
+      "explication": "Seul l'objectif est fixé.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v26",
+      "texte": "Le harcèlement fait partie des risques psychosociaux.",
+      "vrai": true,
+      "explication": "Comme le stress et l'épuisement professionnel, il menace la santé.",
+      "section": 4,
+      "niveau": 2
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "Brut : 2 100 €. Cotisations salariales : 462 €. Calcule le net, en euros.",
+      "reponse": 1638,
+      "unite": "€",
+      "indice": "Retire les cotisations.",
+      "explication": "2 100 − 462 = 1 638 €.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Brut : 1 800 €. Cotisations patronales : 756 €. Calcule le coût employeur, en euros.",
+      "reponse": 2556,
+      "unite": "€",
+      "indice": "Ajoute les cotisations patronales.",
+      "explication": "1 800 + 756 = 2 556 €.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "Brut : 2 500 €. Cotisations salariales : 22 %. Calcule le net, en euros.",
+      "reponse": 1950,
+      "unite": "€",
+      "indice": "Il reste 78 % du brut.",
+      "explication": "2 500 × 0,78 = 1 950 €.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Brut : 3 000 €. Cotisations patronales : 42 %. Calcule le coût employeur, en euros.",
+      "reponse": 4260,
+      "unite": "€",
+      "indice": "Multiplie par 1,42.",
+      "explication": "3 000 × 1,42 = 4 260 €.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "1 200 jours d'absence pour 24 000 jours prévus. Calcule le taux d'absentéisme, en %.",
+      "reponse": 5,
+      "unite": "%",
+      "indice": "Absences ÷ jours prévus.",
+      "explication": "1 200 ÷ 24 000 × 100 = 5 %.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "Net de 1 872 €, cotisations salariales de 22 % du brut. Calcule le brut, en euros.",
+      "reponse": 2400,
+      "unite": "€",
+      "indice": "Divise le net par 0,78.",
+      "explication": "1 872 ÷ 0,78 = 2 400 €.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "Effectif 250, turnover de 16 %. Objectif : 10 %. Combien de départs faut-il éviter ?",
+      "reponse": 15,
+      "indice": "Compare les deux nombres de départs.",
+      "explication": "40 − 25 = 15 départs.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "8 départs par an à 7 000 € chacun, et 600 jours d'absence à 150 €. Calcule le coût total, en euros.",
+      "reponse": 146000,
+      "unite": "€",
+      "indice": "Additionne les deux coûts.",
+      "explication": "56 000 + 90 000 = 146 000 €.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : brut 2 200 €, cotisations salariales 22 %, patronales 40 %. Calcule l'écart entre coût employeur et net, en euros.",
+      "reponse": 1364,
+      "unite": "€",
+      "indice": "Calcule les deux, puis soustrais.",
+      "explication": "3 080 − 1 716 = 1 364 €.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : 300 salariés, 220 jours prévus chacun, absentéisme ramené de 7 % à 5 %. Combien de jours d'absence évités ?",
+      "reponse": 1320,
+      "indice": "2 points sur tous les jours prévus.",
+      "explication": "300 × 220 = 66 000 jours ; × 2 % = 1 320.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "18 accidents l'an dernier, 12 cette année. Calcule la baisse, en % (arrondis à l'unité).",
+      "reponse": 33,
+      "unite": "%",
+      "tolerance": 0.5,
+      "indice": "Écart ÷ valeur de départ.",
+      "explication": "6 ÷ 18 × 100 ≈ 33 %.",
+      "section": 4,
+      "niveau": 2
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Les mécanismes de Mintzberg",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Ajustement mutuel"
+        },
+        {
+          "id": "c2",
+          "libelle": "Supervision directe"
+        },
+        {
+          "id": "c3",
+          "libelle": "Standardisation des procédés"
+        },
+        {
+          "id": "c4",
+          "libelle": "Standardisation des résultats"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Un objectif de ventes mensuel",
+          "categorie": "c4"
+        },
+        {
+          "id": "e2",
+          "texte": "Deux infirmiers se concertent",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Un chef d'équipe distribue les tâches",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Une recette à suivre au gramme",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Un mode opératoire affiché",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Un duo de musiciens s'accorde",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Du coût au net",
+      "consigne": "Un salarié. Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "À la charge du salarié"
+        },
+        {
+          "id": "c2",
+          "libelle": "À la charge de l'employeur"
+        },
+        {
+          "id": "c3",
+          "libelle": "Perçu par le salarié"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cotisation patronale",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Cotisation salariale retenue sur la paie",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Salaire brut versé",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Salaire net",
+          "categorie": "c3"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Conditions physiques ou psychosociales ?",
+      "consigne": "Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Physique"
+        },
+        {
+          "id": "c2",
+          "libelle": "Psychosocial"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Port de charges",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Éclairage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Bruit",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Harcèlement",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Pression permanente",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Isolement",
+          "categorie": "c2"
+        }
+      ],
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Que signale chaque indicateur ?",
+      "consigne": "Associe l'indicateur au problème qu'il révèle en premier.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Sécurité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Tensions collectives"
+        },
+        {
+          "id": "c3",
+          "libelle": "Fidélité du personnel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Durée moyenne de présence",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Grèves",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Accidents du travail",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Pétitions",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Turnover",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Arrêts pour blessure",
+          "categorie": "c1"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Quelle structure ?",
+      "consigne": "Classe chaque organisation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Fonctionnelle"
+        },
+        {
+          "id": "c2",
+          "libelle": "Divisionnelle"
+        },
+        {
+          "id": "c3",
+          "libelle": "Matricielle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Équipes projet croisées avec les métiers",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Une division par produit",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Deux responsables par salarié",
+          "categorie": "c3"
+        },
+        {
+          "id": "e4",
+          "texte": "Une branche par pays",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Une direction par métier",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Un service achats, un service ventes",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "Bon ou mauvais signe ?",
+      "consigne": "Classe chaque évolution du climat social.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Bon signe"
+        },
+        {
+          "id": "c2",
+          "libelle": "Mauvais signe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Absentéisme en baisse",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Conflits répétés",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Hausse du turnover",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Accidents plus nombreux",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Hausse des candidatures internes",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "Coût visible ou coût caché ?",
+      "consigne": "Classe chaque coût lié au personnel.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Visible"
+        },
+        {
+          "id": "c2",
+          "libelle": "Caché"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cotisations patronales",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Image d'employeur dégradée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Temps passé à former un remplaçant",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Baisse de qualité",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Salaires",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Quel mécanisme conseiller ?",
+      "consigne": "Associe chaque organisation au mécanisme le plus adapté.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Procédés"
+        },
+        {
+          "id": "c2",
+          "libelle": "Qualifications"
+        },
+        {
+          "id": "c3",
+          "libelle": "Ajustement mutuel"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Cellule de crise",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Chaîne de montage",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Centre de tri postal",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Cabinet d'architectes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Association de six bénévoles",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Cabinet médical",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Cause traitée ou simple pansement ?",
+      "consigne": "Salariés débordés. Classe chaque mesure.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Traite la cause"
+        },
+        {
+          "id": "c2",
+          "libelle": "Simple pansement"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Supprimer des tâches inutiles",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Distribuer des balles antistress",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Offrir un panier de fruits",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Recruter un renfort",
+          "categorie": "c1"
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Télétravail : atout ou limite",
+      "consigne": "Classe chaque effet pour le salarié.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Atout"
+        },
+        {
+          "id": "c2",
+          "libelle": "Limite"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Isolement",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Frontière floue avec la vie privée",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Plus de concentration",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Moins de transport",
+          "categorie": "c1"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Donnée solide ou fragile ?",
+      "consigne": "Dossier sur le climat social. Classe chaque élément.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Solide"
+        },
+        {
+          "id": "c2",
+          "libelle": "Fragile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Absentéisme suivi sur 5 ans",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Chiffre sans date",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Témoignage d'un seul salarié",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Enquête anonyme, 82 % de réponses",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Impression du directeur",
+          "categorie": "c2"
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "La première fiche de paie",
+      "contexte": "Lou est embauchée à 1 900 € bruts. Cotisations salariales : 22 %. Cotisations patronales : 40 %.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le montant des cotisations salariales ?",
+          "choix": [
+            "190 €",
+            "418 €",
+            "760 €"
+          ],
+          "bonne": 1,
+          "explication": "1 900 × 22 % = 418 €.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le net ?",
+          "choix": [
+            "1 482 €",
+            "2 660 €",
+            "1 900 €"
+          ],
+          "bonne": 0,
+          "explication": "1 900 − 418 = 1 482 €.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Combien Lou coûte-t-elle à l'entreprise ?",
+          "choix": [
+            "2 318 €",
+            "2 660 €",
+            "1 482 €"
+          ],
+          "bonne": 1,
+          "explication": "1 900 × 1,40 = 2 660 €.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "Le salon de coiffure grandit",
+      "contexte": "À trois, on s'organisait en parlant. Le salon compte maintenant 4 adresses et 35 salariés. Les prix et l'accueil varient d'une adresse à l'autre.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel mécanisme suffisait au début ?",
+          "choix": [
+            "La structure matricielle",
+            "La standardisation des résultats",
+            "L'ajustement mutuel"
+          ],
+          "bonne": 2,
+          "explication": "Trois personnes se parlent facilement.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Quel problème apparaît ?",
+          "choix": [
+            "Un manque de clients",
+            "Une qualité inégale",
+            "Un excès de procédures"
+          ],
+          "bonne": 1,
+          "explication": "Chaque adresse fait à sa manière.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quelle réponse est adaptée ?",
+          "choix": [
+            "La suppression des prix",
+            "Un guide d'accueil commun",
+            "Une réunion quotidienne à 35"
+          ],
+          "bonne": 1,
+          "explication": "La standardisation des procédés harmonise.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "L'entrepôt Nord",
+      "contexte": "Entrepôt Nord : absentéisme 11 %, 14 accidents. Entrepôt Sud, même activité : 4 % et 3 accidents.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel entrepôt a le climat le plus dégradé ?",
+          "choix": [
+            "Sud",
+            "Les deux à égalité",
+            "Nord"
+          ],
+          "bonne": 2,
+          "explication": "Ses deux indicateurs sont plus mauvais.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi la comparaison est-elle valable ?",
+          "choix": [
+            "L'activité est la même",
+            "Les salaires sont secrets",
+            "Les noms se ressemblent"
+          ],
+          "bonne": 0,
+          "explication": "On compare des situations proches.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Que faire d'abord ?",
+          "choix": [
+            "Fermer le Sud",
+            "Sanctionner les absents",
+            "Observer les conditions de travail au Nord"
+          ],
+          "bonne": 2,
+          "explication": "Il faut trouver la cause de l'écart.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "La blanchisserie",
+      "contexte": "Pour économiser 40 000 €, la direction supprime deux postes sur vingt. Un an après : 5 départs à 6 000 €, 300 jours d'absence de plus à 110 €.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le coût des départs ?",
+          "choix": [
+            "30 000 €",
+            "40 000 €",
+            "6 000 €"
+          ],
+          "bonne": 0,
+          "explication": "5 × 6 000 = 30 000 €.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quel est le coût des absences supplémentaires ?",
+          "choix": [
+            "33 000 €",
+            "11 000 €",
+            "300 000 €"
+          ],
+          "bonne": 0,
+          "explication": "300 × 110 = 33 000 €.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "L'opération est-elle gagnante ?",
+          "choix": [
+            "Non, elle coûte 23 000 € de plus que l'économie",
+            "Oui, elle est neutre",
+            "Oui, elle rapporte 40 000 €"
+          ],
+          "bonne": 0,
+          "explication": "63 000 − 40 000 = 23 000 €.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Le centre d'assistance à distance",
+      "contexte": "70 % de télétravail. Les salariés apprécient, mais 44 % travaillent le soir et 38 % se disent isolés.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel risque signalent les 44 % ?",
+          "choix": [
+            "Un excès de réunions",
+            "Le manque de déconnexion",
+            "Une baisse du salaire"
+          ],
+          "bonne": 1,
+          "explication": "Le travail déborde sur la soirée.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quelle mesure répond à l'isolement ?",
+          "choix": [
+            "Un écran plus grand",
+            "Une prime individuelle",
+            "Un jour commun sur site chaque semaine"
+          ],
+          "bonne": 2,
+          "explication": "Elle recrée du lien.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Faut-il supprimer le télétravail ?",
+          "choix": [
+            "Oui, aussitôt",
+            "Non, l'encadrer",
+            "Oui, pour 38 % des salariés"
+          ],
+          "bonne": 1,
+          "explication": "Il est apprécié : on corrige ses limites.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : l'aide à domicile Lilas",
+      "contexte": "Document : 90 salariées et salariés, absentéisme 13 % (secteur 9 %), turnover 28 %. Plannings envoyés la veille, trajets non prévus. Projet : baisser de 10 % le temps par visite.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Que montrent les indicateurs ?",
+          "choix": [
+            "Un climat supérieur au secteur",
+            "Une absence de problème",
+            "Un climat social dégradé"
+          ],
+          "bonne": 2,
+          "explication": "Absences et départs sont élevés.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "Quelle condition de travail est en cause ?",
+          "choix": [
+            "La couleur des locaux",
+            "La formation initiale",
+            "L'organisation du temps"
+          ],
+          "bonne": 2,
+          "explication": "Plannings tardifs et trajets oubliés.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quel effet aurait le projet ?",
+          "choix": [
+            "Réduire le stress",
+            "Augmenter la qualité",
+            "Aggraver la charge et les départs"
+          ],
+          "bonne": 2,
+          "explication": "Moins de temps pour le même travail.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Quelle alternative proposer ?",
+          "choix": [
+            "Des plannings fixés deux semaines avant, trajets compris",
+            "Une prime de ponctualité seule",
+            "Un contrôle par GPS seul"
+          ],
+          "bonne": 0,
+          "explication": "Elle traite la cause et peut réduire les coûts cachés.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : coordonner Livrenvol",
+      "contexte": "Document : 15 livreurs en 2023, 160 en 2026. En 2023 : messagerie de groupe. Aujourd'hui : 300 messages par jour, 9 % de colis perdus. Les livreurs connaissent bien leur zone.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel mécanisme était utilisé en 2023 ?",
+          "choix": [
+            "La standardisation des qualifications",
+            "La supervision directe",
+            "L'ajustement mutuel"
+          ],
+          "bonne": 2,
+          "explication": "Ils s'organisaient par messages directs.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "Pourquoi ne fonctionne-t-il plus ?",
+          "choix": [
+            "Les livreurs sont trop qualifiés",
+            "Les colis sont trop petits",
+            "L'effectif est trop grand"
+          ],
+          "bonne": 2,
+          "explication": "160 personnes ne peuvent se coordonner par messages.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Quel mécanisme réduirait les colis perdus ?",
+          "choix": [
+            "Une procédure commune de scan",
+            "Un chef par livreur",
+            "Plus de messages"
+          ],
+          "bonne": 0,
+          "explication": "La standardisation des procédés assure le suivi.",
+          "section": 3
+        },
+        {
+          "id": "s4",
+          "question": "Comment garder l'initiative des livreurs ?",
+          "choix": [
+            "Fixer des objectifs et laisser chacun choisir sa tournée",
+            "Supprimer les zones",
+            "Imposer chaque rue"
+          ],
+          "bonne": 0,
+          "explication": "La standardisation des résultats laisse la méthode libre.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : embaucher ou augmenter ?",
+      "contexte": "Document : budget mensuel : 3 000 €. Option A : embaucher à 2 000 € bruts. Option B : augmenter 10 salariés de 200 € bruts. Cotisations patronales : 42 %. Enquête : « surcharge de travail » citée par 8 salariés sur 10.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Combien coûte A ?",
+          "choix": [
+            "2 840 €",
+            "2 000 €",
+            "3 420 €"
+          ],
+          "bonne": 0,
+          "explication": "2 000 × 1,42 = 2 840 €.",
+          "section": 0
+        },
+        {
+          "id": "s2",
+          "question": "Combien coûte B ?",
+          "choix": [
+            "2 840 €",
+            "1 160 €",
+            "2 000 €"
+          ],
+          "bonne": 0,
+          "explication": "10 × 200 × 1,42 = 2 840 €.",
+          "section": 0
+        },
+        {
+          "id": "s3",
+          "question": "Quelle option répond au problème cité ?",
+          "choix": [
+            "B, car elle coûte moins",
+            "Aucune ne tient dans le budget",
+            "A, car elle allège la charge"
+          ],
+          "bonne": 2,
+          "explication": "Les deux coûtent autant ; seule A réduit la surcharge.",
+          "section": 0
+        },
+        {
+          "id": "s4",
+          "question": "Quelle limite faut-il signaler pour A ?",
+          "choix": [
+            "Une baisse du net des autres",
+            "Son coût supérieur au budget",
+            "Le temps de former la personne recrutée"
+          ],
+          "bonne": 2,
+          "explication": "L'effet n'est pas immédiat.",
+          "section": 0
+        }
+      ],
+      "section": 0,
+      "niveau": 4
+    }
+  ]
+}

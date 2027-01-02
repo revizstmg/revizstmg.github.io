@@ -1,0 +1,2014 @@
+{
+  "id": "rh-communiquer",
+  "flashcards": [
+    {
+      "id": "f1",
+      "recto": "Les éléments du schéma de communication",
+      "verso": "Émetteur, message, canal, récepteur, feed-back",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "f2",
+      "recto": "Bruit",
+      "verso": "Tout ce qui perturbe le message : jargon, mauvais canal, malentendu",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f3",
+      "recto": "Feed-back",
+      "verso": "Retour du récepteur vers l'émetteur",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f4",
+      "recto": "Coder et décoder",
+      "verso": "Mettre le message en mots ou en images ; l'interpréter",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "f5",
+      "recto": "Communication interne",
+      "verso": "Elle s'adresse aux salariés",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f6",
+      "recto": "Communication externe",
+      "verso": "Elle vise les clients, les partenaires, le public",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f7",
+      "recto": "Communication institutionnelle",
+      "verso": "Elle valorise l'image de l'organisation",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f8",
+      "recto": "Communication commerciale",
+      "verso": "Elle cherche à vendre",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f9",
+      "recto": "Communication informelle",
+      "verso": "Spontanée, hors des voies officielles (« radio couloir »)",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "f10",
+      "recto": "Communication globale",
+      "verso": "Cohérence de tous les messages de l'organisation",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "f11",
+      "recto": "Les réflexes de la communication de crise",
+      "verso": "Réagir vite, être transparent, assumer et agir, parler d'une seule voix",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "f12",
+      "recto": "Bad buzz",
+      "verso": "Vague de critiques qui se propage vite en ligne",
+      "section": 5,
+      "niveau": 1
+    }
+  ],
+  "qcm": [
+    {
+      "id": "q1",
+      "question": "Qui envoie le message ?",
+      "choix": [
+        "L'émetteur",
+        "Le récepteur",
+        "Le bruit",
+        "Le canal"
+      ],
+      "bonne": 0,
+      "indice": "C'est le point de départ.",
+      "explication": "L'émetteur code et envoie le message.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q2",
+      "question": "Dans « Inès envoie un SMS à Malo », le SMS est…",
+      "choix": [
+        "l'émetteur",
+        "le feed-back",
+        "le canal",
+        "le récepteur"
+      ],
+      "bonne": 2,
+      "indice": "C'est le moyen utilisé.",
+      "explication": "Le canal transporte le message.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q3",
+      "question": "La réponse de Malo est…",
+      "choix": [
+        "le canal",
+        "le feed-back",
+        "le bruit",
+        "le code"
+      ],
+      "bonne": 1,
+      "indice": "L'information revient.",
+      "explication": "Le retour permet de vérifier la compréhension.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q4",
+      "question": "Un marteau-piqueur pendant une annonce est, au sens du schéma,…",
+      "choix": [
+        "un canal",
+        "un feed-back",
+        "un émetteur",
+        "un bruit"
+      ],
+      "bonne": 3,
+      "indice": "Il gêne la réception.",
+      "explication": "Le bruit est tout ce qui perturbe le message.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q5",
+      "question": "Une note affichée en salle de pause est une communication…",
+      "choix": [
+        "externe",
+        "de crise par nature",
+        "commerciale",
+        "interne"
+      ],
+      "bonne": 3,
+      "indice": "À qui s'adresse-t-elle ?",
+      "explication": "Elle vise les salariés.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q6",
+      "question": "Une publicité dans un magazine est une communication…",
+      "choix": [
+        "informelle",
+        "descendante entre salariés",
+        "externe",
+        "interne"
+      ],
+      "bonne": 2,
+      "indice": "Elle sort de l'entreprise.",
+      "explication": "Elle s'adresse au public.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "q7",
+      "question": "« Notre société plante 10 000 arbres » est un message…",
+      "choix": [
+        "interne uniquement",
+        "informel",
+        "commercial",
+        "institutionnel"
+      ],
+      "bonne": 3,
+      "indice": "Aucun produit n'est proposé.",
+      "explication": "Il valorise l'image de l'organisation.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q8",
+      "question": "« -30 % sur les manteaux » est un message…",
+      "choix": [
+        "informel",
+        "commercial",
+        "institutionnel",
+        "de crise"
+      ],
+      "bonne": 1,
+      "indice": "On veut vendre.",
+      "explication": "La communication commerciale porte sur un produit.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q9",
+      "question": "Une rumeur à la machine à café relève de la communication…",
+      "choix": [
+        "informelle",
+        "formelle",
+        "institutionnelle",
+        "écrite"
+      ],
+      "bonne": 0,
+      "indice": "Elle circule sans passer par la voie officielle.",
+      "explication": "C'est la « radio couloir ».",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "q10",
+      "question": "Face à une crise, quel est le pire choix ?",
+      "choix": [
+        "S'excuser",
+        "Informer régulièrement",
+        "Mentir",
+        "Répondre vite"
+      ],
+      "bonne": 2,
+      "indice": "Et si cela se découvre ?",
+      "explication": "Le mensonge découvert aggrave tout.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q11",
+      "question": "Pendant une crise, la personne qui s'exprime au nom de l'entreprise est…",
+      "choix": [
+        "le récepteur",
+        "le fournisseur",
+        "le porte-parole",
+        "le stagiaire"
+      ],
+      "bonne": 2,
+      "indice": "Une seule voix.",
+      "explication": "Un porte-parole identifié évite les messages contradictoires.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q12",
+      "question": "Le récepteur…",
+      "choix": [
+        "paie l'émetteur",
+        "décode le message",
+        "fabrique le canal",
+        "supprime le message"
+      ],
+      "bonne": 1,
+      "indice": "Il interprète ce qu'il reçoit.",
+      "explication": "Il comprend avec sa propre expérience.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "q13",
+      "question": "Pour une information simple et non urgente, quel canal suffit ?",
+      "choix": [
+        "Une réunion de trois heures",
+        "Une conférence de presse",
+        "Un courriel",
+        "Un huissier"
+      ],
+      "bonne": 2,
+      "indice": "Pas besoin de dialogue.",
+      "explication": "L'écrit convient à une information simple.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "q14",
+      "question": "Quel canal convient le mieux pour annoncer la fermeture d'un atelier ?",
+      "choix": [
+        "Une publication sur un réseau social",
+        "Une affiche à l'entrée",
+        "Un SMS",
+        "Une réunion avec questions"
+      ],
+      "bonne": 3,
+      "indice": "Le sujet est sensible.",
+      "explication": "La réunion permet d'expliquer et d'écouter.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q15",
+      "question": "Une note parle de « KPI » et de « reporting » à des ouvriers qui n'ont jamais vu ces mots. Le bruit vient…",
+      "choix": [
+        "du feed-back",
+        "de l'absence d'émetteur",
+        "du récepteur absent",
+        "du code utilisé"
+      ],
+      "bonne": 3,
+      "indice": "Regarde le vocabulaire.",
+      "explication": "L'émetteur et le récepteur ne partagent pas le même code.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "q16",
+      "question": "Comment vérifier qu'une consigne de sécurité est comprise ?",
+      "choix": [
+        "Ne rien demander",
+        "L'écrire en plus petit",
+        "La répéter plus fort",
+        "Demander de la reformuler"
+      ],
+      "bonne": 3,
+      "indice": "On cherche un vrai retour.",
+      "explication": "La reformulation montre ce que le récepteur a compris.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q17",
+      "question": "Un slogan « le client avant tout » alors que le service client ne répond jamais. Que manque-t-il ?",
+      "choix": [
+        "Une communication informelle",
+        "Un canal numérique",
+        "Un émetteur",
+        "La cohérence de la communication globale"
+      ],
+      "bonne": 3,
+      "indice": "Compare les mots et les actes.",
+      "explication": "La contradiction détruit la crédibilité.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q18",
+      "question": "Un organigramme diffusé par la direction est une communication…",
+      "choix": [
+        "institutionnelle et publicitaire",
+        "informelle",
+        "externe et commerciale",
+        "interne et formelle"
+      ],
+      "bonne": 3,
+      "indice": "Officiel, pour les salariés.",
+      "explication": "Il est officiel et destiné au personnel.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q19",
+      "question": "Quel est l'intérêt de la communication informelle ?",
+      "choix": [
+        "Elle est archivée",
+        "Elle est toujours exacte",
+        "Elle crée du lien et circule vite",
+        "Elle remplace les contrats"
+      ],
+      "bonne": 2,
+      "indice": "Pense à la pause café.",
+      "explication": "Elle favorise les échanges, mais peut déformer les faits.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "q20",
+      "question": "Un client trouve un insecte dans un plat préparé et publie la photo. Quelle première réponse choisir ?",
+      "choix": [
+        "Attendre une semaine",
+        "Demander la suppression de la photo",
+        "Reconnaître, rassurer, annoncer une vérification",
+        "Accuser le client"
+      ],
+      "bonne": 2,
+      "indice": "Vite, honnête, utile.",
+      "explication": "La réponse rapide et transparente limite la colère.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q21",
+      "question": "Pourquoi désigner un seul porte-parole ?",
+      "choix": [
+        "Pour allonger les délais",
+        "Pour cacher la crise",
+        "Pour faire des économies de papier",
+        "Pour éviter les messages contradictoires"
+      ],
+      "bonne": 3,
+      "indice": "Une seule voix.",
+      "explication": "Des versions différentes feraient douter de tout.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "q22",
+      "question": "Qu'ont changé les réseaux sociaux pour l'image d'une entreprise ?",
+      "choix": [
+        "Elle n'est plus seule à en parler",
+        "Elle n'a plus d'image",
+        "Elle communique une fois par an",
+        "Elle la contrôle totalement"
+      ],
+      "bonne": 0,
+      "indice": "Les clients notent et partagent.",
+      "explication": "L'entreprise a perdu le monopole de sa parole.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "q23",
+      "question": "Annoncer une réorganisation sans expliquer pourquoi favorise surtout…",
+      "choix": [
+        "les rumeurs",
+        "la productivité",
+        "la cohésion",
+        "la confiance"
+      ],
+      "bonne": 0,
+      "indice": "Les salariés comblent le vide.",
+      "explication": "L'absence d'explication nourrit la radio couloir.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "q24",
+      "question": "Après une réunion d'annonce, que prévoir ?",
+      "choix": [
+        "Le silence",
+        "Une nouvelle annonce contraire",
+        "La fin de l'intranet",
+        "Un suivi et un temps de questions"
+      ],
+      "bonne": 3,
+      "indice": "La communication ne s'arrête pas là.",
+      "explication": "Le feed-back permet d'ajuster et de rassurer.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "q25",
+      "question": "Une blague mal comprise dans un courriel illustre un problème de…",
+      "choix": [
+        "canal physique",
+        "cotisation",
+        "budget",
+        "décodage"
+      ],
+      "bonne": 3,
+      "indice": "Le ton ne s'entend pas à l'écrit.",
+      "explication": "Le récepteur interprète sans les indices de la voix.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "q26",
+      "question": "Une responsable envoie 60 courriels par jour ; les urgences sont ignorées. Quelle analyse est la bonne ?",
+      "choix": [
+        "Il n'y a pas d'émetteur",
+        "Le canal est saturé : l'information importante se perd",
+        "Les salariés ne savent pas lire",
+        "Le message est trop court"
+      ],
+      "bonne": 1,
+      "indice": "Trop d'information…",
+      "explication": "La surcharge est un bruit ; il faut réserver un canal aux urgences.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q27",
+      "question": "Une marque supprime les commentaires négatifs. Pourquoi est-ce risqué ?",
+      "choix": [
+        "Les captures d'écran relancent la polémique",
+        "Le référencement devient payant",
+        "Le nombre de clients double",
+        "Les commentaires sont alors oubliés"
+      ],
+      "bonne": 0,
+      "indice": "Rien ne disparaît vraiment.",
+      "explication": "La suppression donne l'image d'une entreprise qui cache.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q28",
+      "question": "Les salariés apprennent le rachat de leur entreprise par la presse. Quelle erreur a été commise ?",
+      "choix": [
+        "Le communiqué était trop commercial",
+        "La communication externe a précédé la communication interne",
+        "Le canal interne était trop riche",
+        "La communication était trop globale"
+      ],
+      "bonne": 1,
+      "indice": "Dans quel ordre informer ?",
+      "explication": "Les premiers concernés doivent être informés d'abord.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q29",
+      "question": "Une entreprise veut recruter et soigne sa réputation d'employeur en montrant ses équipes au travail. Cette communication est surtout…",
+      "choix": [
+        "interne et commerciale",
+        "externe et institutionnelle",
+        "externe et commerciale",
+        "informelle et interne"
+      ],
+      "bonne": 1,
+      "indice": "Le public est extérieur, sans produit à vendre.",
+      "explication": "Elle travaille l'image, ici celle d'un employeur.",
+      "section": 3,
+      "niveau": 3
+    },
+    {
+      "id": "q30",
+      "question": "Pourquoi la direction laisse-t-elle les chefs d'équipe compléter l'annonce en petit groupe ?",
+      "choix": [
+        "Le coût augmente",
+        "Le message devient secret",
+        "Les questions se posent plus facilement",
+        "La loi l'impose toujours"
+      ],
+      "bonne": 2,
+      "indice": "On parle mieux à huit qu'à deux cents.",
+      "explication": "La proximité améliore le feed-back.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "q31",
+      "question": "Un même geste n'a pas le même sens selon les pays. Ce fait montre l'importance…",
+      "choix": [
+        "de la hiérarchie",
+        "du prix du canal",
+        "du code et du contexte",
+        "de la taille du message"
+      ],
+      "bonne": 2,
+      "indice": "Le sens dépend de celui qui reçoit.",
+      "explication": "Émetteur et récepteur doivent partager un code.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "q32",
+      "question": "Une entreprise n'a pas encore toutes les informations sur un accident. Que dire ?",
+      "choix": [
+        "Une hypothèse présentée comme sûre",
+        "Que tout va bien",
+        "Ce qui est établi, et quand viendra la suite",
+        "Rien avant un mois"
+      ],
+      "bonne": 2,
+      "indice": "Honnête sans spéculer.",
+      "explication": "On dit ce que l'on sait et on donne un prochain rendez-vous.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "q33",
+      "question": "Une vidéo humoristique est jugée insultante par le public. Où se situe le décalage ?",
+      "choix": [
+        "Entre deux canaux internes",
+        "Entre le canal et le prix",
+        "Entre l'intention de l'émetteur et l'interprétation du récepteur",
+        "Entre le feed-back et l'émetteur"
+      ],
+      "bonne": 2,
+      "indice": "Ce que l'on veut dire, ce qui est compris.",
+      "explication": "Le décodage du public diffère du codage de la marque.",
+      "section": 0,
+      "niveau": 3
+    },
+    {
+      "id": "q34",
+      "question": "Quel exemple illustre une communication globale réussie ?",
+      "choix": [
+        "Une affiche très colorée",
+        "Un même engagement dans la publicité, l'accueil et le recrutement",
+        "Trois slogans contraires",
+        "Un silence général"
+      ],
+      "bonne": 1,
+      "indice": "Tous les messages vont dans le même sens.",
+      "explication": "La cohérence construit la crédibilité.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "q35",
+      "question": "Un salarié sourd assiste à une réunion sans sous-titres. Quelle solution agit sur le bruit ?",
+      "choix": [
+        "Ajouter une transcription en direct",
+        "Parler plus vite",
+        "Annuler le message",
+        "Envoyer un résumé aux autres"
+      ],
+      "bonne": 0,
+      "indice": "Le canal n'est pas adapté au récepteur.",
+      "explication": "On adapte le canal à la personne.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "q36",
+      "question": "Document : « J+0 : panne générale, 5 000 messages. J+4 : premier communiqué : “incident mineur”. J+5 : la presse révèle une fuite de données. » Quelles fautes sont commises ?",
+      "choix": [
+        "Excès d'excuses et de détails techniques",
+        "Lenteur et manque de transparence",
+        "Trop de porte-parole",
+        "Canal trop coûteux"
+      ],
+      "bonne": 1,
+      "indice": "Regarde la date et les mots.",
+      "explication": "Quatre jours de silence, puis une minimisation démentie.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "q37",
+      "question": "Document : « Courriel envoyé vendredi à 18 h : “Le site fermera en juin. Bon week-end.” » Quelle critique est la plus complète ?",
+      "choix": [
+        "Le message contient trop d'explications et de chiffres",
+        "Canal, moment et absence d'explications sont inadaptés",
+        "Le mot juin est imprécis",
+        "Il fallait une affiche publicitaire"
+      ],
+      "bonne": 1,
+      "indice": "Trois défauts au moins.",
+      "explication": "Un sujet sensible demande un échange, au bon moment, avec des raisons.",
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "q38",
+      "question": "Document : « 120 salariés ont reçu la note ; 104 l'ont ouverte ; 31 ont appliqué la consigne. » Où se situe le problème ?",
+      "choix": [
+        "Dans l'absence de destinataires",
+        "Dans le coût du papier",
+        "Dans la compréhension ou l'adhésion",
+        "Dans la diffusion de la note auprès des salariés"
+      ],
+      "bonne": 2,
+      "indice": "104 ouvertures, 31 applications.",
+      "explication": "Le message arrive, mais il n'est pas compris ou accepté.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "q39",
+      "question": "Document : « Publicité : “Chez nous, l'humain d'abord.” Avis des salariés : 1,8/5. » Quel concept mobiliser ?",
+      "choix": [
+        "La part variable du salaire",
+        "La communication informelle, qui est toujours fausse",
+        "La communication globale, qui exige la cohérence",
+        "L'arbitrage d'un tiers"
+      ],
+      "bonne": 2,
+      "indice": "Les deux messages se contredisent.",
+      "explication": "Le discours externe est démenti par la voix interne.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "q40",
+      "question": "Document : « Article du journal interne : portrait d'une salariée ; repris ensuite sur le site public. » Comment le qualifier ?",
+      "choix": [
+        "Externe seulement",
+        "Informel, puis commercial",
+        "Commercial dans les deux cas, car il montre une salariée",
+        "Interne d'abord, puis externe et institutionnel"
+      ],
+      "bonne": 3,
+      "indice": "Suis le changement de public.",
+      "explication": "Le destinataire change, l'objet reste l'image.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "q41",
+      "question": "Au bac : « Suffit-il de transmettre pour communiquer ? » Quelle réponse s'appuie le mieux sur le schéma ?",
+      "choix": [
+        "Non : sans compréhension ni retour, le message reste incomplet",
+        "Non, car il faut toujours un écrit",
+        "Oui, si le message est long",
+        "Oui : l'émetteur est le seul responsable du sens, quel que soit le récepteur"
+      ],
+      "bonne": 0,
+      "indice": "Pense au feed-back.",
+      "explication": "Communiquer suppose un décodage et un retour.",
+      "section": 4,
+      "niveau": 4
+    },
+    {
+      "id": "q42",
+      "question": "Document : « Réunion : 15 min d'exposé, 0 question. Sondage anonyme le soir : 68 % inquiets. » Que faut-il en déduire ?",
+      "choix": [
+        "L'absence de questions n'était pas un accord",
+        "La réunion a duré trop longtemps",
+        "Les salariés sont pleinement rassurés par l'exposé",
+        "Le sondage est inutile"
+      ],
+      "bonne": 0,
+      "indice": "Silence et sondage se contredisent.",
+      "explication": "Le feed-back n'a pas pu s'exprimer en réunion.",
+      "section": 7,
+      "niveau": 4
+    },
+    {
+      "id": "q43",
+      "question": "Une vague de critiques en ligne s'appelle…",
+      "choix": [
+        "un bad buzz",
+        "un canal",
+        "un intranet",
+        "un feed-back interne"
+      ],
+      "bonne": 0,
+      "indice": "« Buzz » signifie bourdonnement.",
+      "explication": "Le bad buzz menace l'e-réputation.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "q44",
+      "question": "Un partenaire reçoit la newsletter de l'entreprise. Il s'agit de communication…",
+      "choix": [
+        "informelle",
+        "hiérarchique",
+        "externe",
+        "interne"
+      ],
+      "bonne": 2,
+      "indice": "Le partenaire n'est pas salarié.",
+      "explication": "Elle vise un public extérieur.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "q45",
+      "question": "Après la crise, quelle action restaure le mieux la confiance ?",
+      "choix": [
+        "Publier les améliorations réalisées",
+        "Bloquer les clients mécontents",
+        "Changer seulement de logo",
+        "Ne plus jamais en parler"
+      ],
+      "bonne": 0,
+      "indice": "Le public attend des preuves.",
+      "explication": "Les actes rendent les excuses crédibles.",
+      "section": 5,
+      "niveau": 2
+    }
+  ],
+  "vraiFaux": [
+    {
+      "id": "v1",
+      "texte": "Le canal est le moyen qui transporte le message.",
+      "vrai": true,
+      "explication": "Voix, papier, courriel, affiche, vidéo.",
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "v2",
+      "texte": "Le bruit est toujours un son.",
+      "vrai": false,
+      "explication": "Un mot flou ou un mauvais canal sont aussi des bruits.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v3",
+      "texte": "L'intranet sert à la communication interne.",
+      "vrai": true,
+      "explication": "Il est réservé au personnel.",
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "v4",
+      "texte": "La communication institutionnelle vise à vendre un produit.",
+      "vrai": false,
+      "explication": "Elle valorise l'image de l'organisation.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v5",
+      "texte": "Une communication formelle suit une voie officielle.",
+      "vrai": true,
+      "explication": "Note de service, compte rendu, affichage.",
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "v6",
+      "texte": "Garder le silence calme toujours une crise.",
+      "vrai": false,
+      "explication": "Le silence est souvent compris comme un aveu ou du mépris.",
+      "section": 5,
+      "niveau": 1
+    },
+    {
+      "id": "v7",
+      "texte": "Sans feed-back, l'émetteur ne sait pas s'il est compris.",
+      "vrai": true,
+      "explication": "Le retour permet de corriger.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "v8",
+      "texte": "Un même message peut être décodé différemment par deux personnes.",
+      "vrai": true,
+      "explication": "Chacun interprète avec son vécu et sa culture.",
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "v9",
+      "texte": "La communication informelle est interdite dans l'entreprise.",
+      "vrai": false,
+      "explication": "Elle est spontanée et crée du lien ; il faut seulement éviter les rumeurs.",
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "v10",
+      "texte": "Interne et commerciale sont deux mots pour la même chose.",
+      "vrai": false,
+      "explication": "L'un décrit le destinataire, l'autre l'objet.",
+      "section": 1,
+      "niveau": 2
+    },
+    {
+      "id": "v11",
+      "texte": "Annoncer des mesures correctives aide à sortir d'une crise.",
+      "vrai": true,
+      "explication": "Les actes prouvent la sincérité.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "v12",
+      "texte": "Une réunion est un canal plus riche qu'un courriel.",
+      "vrai": true,
+      "explication": "On y perçoit le ton, les gestes, et l'on répond aussitôt.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "v13",
+      "texte": "Ajouter du jargon rend une note plus claire.",
+      "vrai": false,
+      "explication": "Le vocabulaire doit être connu du récepteur.",
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "v14",
+      "texte": "Un emoji peut changer le sens d'un message.",
+      "vrai": true,
+      "explication": "Il fait partie du code.",
+      "section": 0,
+      "niveau": 2
+    },
+    {
+      "id": "v15",
+      "texte": "Une crise bien gérée peut renforcer la confiance.",
+      "vrai": true,
+      "explication": "Le public retient l'honnêteté et la réparation.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "v16",
+      "texte": "Plus on envoie de messages, mieux on communique.",
+      "vrai": false,
+      "explication": "La surcharge noie l'essentiel.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "v17",
+      "texte": "Un salarié qui parle de son travail en ligne participe à l'image de l'entreprise.",
+      "vrai": true,
+      "explication": "Le public lui accorde souvent plus de crédit.",
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "v18",
+      "texte": "Il vaut mieux attendre d'être interrogé pour parler d'une fermeture d'usine.",
+      "vrai": false,
+      "explication": "Les rumeurs prennent alors la place de l'information.",
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "v19",
+      "texte": "Dire « nous ne savons pas encore » peut être une bonne communication.",
+      "vrai": true,
+      "explication": "C'est honnête, à condition de donner une date pour la suite.",
+      "section": 7,
+      "niveau": 3
+    },
+    {
+      "id": "v20",
+      "texte": "En cas d'échec, la faute vient toujours du récepteur.",
+      "vrai": false,
+      "explication": "Code, canal et contexte sont aussi en cause.",
+      "section": 0,
+      "niveau": 4
+    },
+    {
+      "id": "v21",
+      "texte": "Une même campagne peut viser à la fois l'image et les ventes.",
+      "vrai": true,
+      "explication": "Les deux objets peuvent se combiner.",
+      "section": 3,
+      "niveau": 4
+    },
+    {
+      "id": "v22",
+      "texte": "Des excuses suffisent à clore une crise.",
+      "vrai": false,
+      "explication": "Sans mesure concrète, elles paraissent vides.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "v23",
+      "texte": "Des salariés bien informés peuvent devenir les premiers ambassadeurs.",
+      "vrai": true,
+      "explication": "La communication interne nourrit l'externe.",
+      "section": 1,
+      "niveau": 4
+    },
+    {
+      "id": "v24",
+      "texte": "Une annonce faite par écrit ne peut jamais être mal comprise.",
+      "vrai": false,
+      "explication": "L'écrit aussi est interprété par le lecteur.",
+      "section": 7,
+      "niveau": 2
+    },
+    {
+      "id": "v25",
+      "texte": "Une réunion permet de répondre tout de suite aux questions.",
+      "vrai": true,
+      "explication": "C'est un canal riche, qui laisse place au dialogue.",
+      "section": 6,
+      "niveau": 1
+    },
+    {
+      "id": "v26",
+      "texte": "Si personne ne pose de question, c'est que tout le monde a compris.",
+      "vrai": false,
+      "explication": "Le silence peut cacher de l'incompréhension ou de la crainte.",
+      "section": 2,
+      "niveau": 3
+    }
+  ],
+  "saisie": [
+    {
+      "id": "s1",
+      "question": "200 notes envoyées, 150 lues. Calcule le taux de lecture, en %.",
+      "reponse": 75,
+      "unite": "%",
+      "indice": "Notes lues ÷ notes envoyées.",
+      "explication": "150 ÷ 200 × 100 = 75 %.",
+      "section": 2,
+      "niveau": 1
+    },
+    {
+      "id": "s2",
+      "question": "Une salariée reçoit 48 courriels en 8 heures. Combien par heure ?",
+      "reponse": 6,
+      "indice": "Divise par la durée.",
+      "explication": "48 ÷ 8 = 6 courriels par heure.",
+      "section": 4,
+      "niveau": 1
+    },
+    {
+      "id": "s3",
+      "question": "600 commentaires, dont 420 négatifs. Calcule la part de négatifs, en %.",
+      "reponse": 70,
+      "unite": "%",
+      "indice": "Négatifs ÷ total.",
+      "explication": "420 ÷ 600 × 100 = 70 %.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s4",
+      "question": "Une vidéo passe de 20 000 à 320 000 vues. Par combien ce nombre a-t-il été multiplié ?",
+      "reponse": 16,
+      "indice": "Divise l'arrivée par le départ.",
+      "explication": "320 000 ÷ 20 000 = 16.",
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "s5",
+      "question": "25 % des 360 salariés posent une question. Combien de salariés ?",
+      "reponse": 90,
+      "indice": "Applique le pourcentage.",
+      "explication": "360 × 25 % = 90.",
+      "section": 6,
+      "niveau": 2
+    },
+    {
+      "id": "s6",
+      "question": "La note en ligne passe de 4,5 à 3,6 sur 5. Calcule la baisse, en %.",
+      "reponse": 20,
+      "unite": "%",
+      "indice": "Écart ÷ note de départ.",
+      "explication": "0,9 ÷ 4,5 × 100 = 20 %.",
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "s7",
+      "question": "500 salariés : 80 % reçoivent la consigne, 60 % d'entre eux la comprennent. Combien l'ont comprise ?",
+      "reponse": 240,
+      "indice": "Deux pourcentages successifs.",
+      "explication": "500 × 0,8 = 400 ; 400 × 0,6 = 240.",
+      "section": 2,
+      "niveau": 3
+    },
+    {
+      "id": "s8",
+      "question": "Trier les courriels prend 30 min par jour à 40 salariés. Combien d'heures par semaine de 5 jours ?",
+      "reponse": 100,
+      "unite": "heures",
+      "indice": "Calcule d'abord par jour.",
+      "explication": "40 × 0,5 = 20 h par jour ; × 5 = 100 h.",
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "s9",
+      "question": "Document : 90 000 clients ; après la crise, 4 % partent ; chaque client rapporte 50 € de marge par an. Calcule la marge annuelle perdue, en euros.",
+      "reponse": 180000,
+      "unite": "€",
+      "indice": "Compte les clients perdus.",
+      "explication": "90 000 × 4 % = 3 600 ; 3 600 × 50 = 180 000 €.",
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "s10",
+      "question": "Document : 400 salariés ; 90 % reçoivent la note, 70 % la lisent, la moitié des lecteurs l'appliquent. Combien l'appliquent ?",
+      "reponse": 126,
+      "indice": "Enchaîne les trois étapes.",
+      "explication": "360 reçoivent ; 252 lisent ; 126 appliquent.",
+      "section": 2,
+      "niveau": 4
+    },
+    {
+      "id": "s11",
+      "question": "50 messages reçus, 35 traités. Combien restent à traiter ?",
+      "reponse": 15,
+      "indice": "Fais la différence.",
+      "explication": "50 − 35 = 15 messages.",
+      "section": 5,
+      "niveau": 1
+    }
+  ],
+  "classer": [
+    {
+      "id": "c1",
+      "titre": "Retrouver les éléments du schéma",
+      "consigne": "« Le chef annonce par haut-parleur la fin de la pause ; les salariés se lèvent. »",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Émetteur"
+        },
+        {
+          "id": "c2",
+          "libelle": "Message"
+        },
+        {
+          "id": "c3",
+          "libelle": "Canal"
+        },
+        {
+          "id": "c4",
+          "libelle": "Récepteur"
+        },
+        {
+          "id": "c5",
+          "libelle": "Feed-back"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le chef",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "La fin de la pause",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Ils se lèvent",
+          "categorie": "c5"
+        },
+        {
+          "id": "e4",
+          "texte": "Le haut-parleur",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Les salariés",
+          "categorie": "c4"
+        }
+      ],
+      "section": 0,
+      "niveau": 1
+    },
+    {
+      "id": "c2",
+      "titre": "Interne ou externe ?",
+      "consigne": "Classe chaque support.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Interne"
+        },
+        {
+          "id": "c2",
+          "libelle": "Externe"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Journal du personnel",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Affiche de rue",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Réunion de service",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Intranet",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Site web",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Salon professionnel",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 1
+    },
+    {
+      "id": "c3",
+      "titre": "Commerciale ou institutionnelle ?",
+      "consigne": "Classe chaque message.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Commerciale"
+        },
+        {
+          "id": "c2",
+          "libelle": "Institutionnelle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "« Essai gratuit d'un mois »",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "« Notre rapport sur l'égalité »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "« 100 ans au service de la région »",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "« Nouvelle recette en rayon »",
+          "categorie": "c1"
+        }
+      ],
+      "section": 3,
+      "niveau": 1
+    },
+    {
+      "id": "c4",
+      "titre": "Formelle ou informelle ?",
+      "consigne": "Classe chaque échange.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Formelle"
+        },
+        {
+          "id": "c2",
+          "libelle": "Informelle"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Compte rendu",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Note de service",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Message entre collègues",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Entretien annuel",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Discussion à la cantine",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Rumeur",
+          "categorie": "c2"
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "c5",
+      "titre": "Choisir le bon canal",
+      "consigne": "Associe chaque annonce au canal le plus adapté.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Réunion"
+        },
+        {
+          "id": "c2",
+          "libelle": "Courriel"
+        },
+        {
+          "id": "c3",
+          "libelle": "Affichage"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Changement d'horaires de toute l'équipe",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Réorganisation",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Date d'une formation",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Lien vers un document",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Consigne d'évacuation",
+          "categorie": "c3"
+        },
+        {
+          "id": "e6",
+          "texte": "Port du casque",
+          "categorie": "c3"
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "c6",
+      "titre": "À faire, à éviter en crise",
+      "consigne": "Classe chaque réaction.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "À faire"
+        },
+        {
+          "id": "c2",
+          "libelle": "À éviter"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Reconnaître les faits",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Effacer les messages",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Accuser les clients",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Présenter des excuses",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Donner un point régulier",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Dire « sans commentaire »",
+          "categorie": "c2"
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "c7",
+      "titre": "D'où vient le bruit ?",
+      "consigne": "Classe chaque situation.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Code"
+        },
+        {
+          "id": "c2",
+          "libelle": "Canal"
+        },
+        {
+          "id": "c3",
+          "libelle": "Contexte"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Micro en panne",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Lecture sous le stress",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Langue étrangère",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Annonce pendant un rush",
+          "categorie": "c3"
+        },
+        {
+          "id": "e5",
+          "texte": "Sigles inconnus",
+          "categorie": "c1"
+        },
+        {
+          "id": "e6",
+          "texte": "Courriel classé en spam",
+          "categorie": "c2"
+        }
+      ],
+      "section": 2,
+      "niveau": 2
+    },
+    {
+      "id": "c8",
+      "titre": "Cohérent avec « une banque proche de vous » ?",
+      "consigne": "Classe chaque fait.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Cohérent"
+        },
+        {
+          "id": "c2",
+          "libelle": "Incohérent"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Agence ouverte le samedi",
+          "categorie": "c1"
+        },
+        {
+          "id": "e2",
+          "texte": "Serveur vocal à neuf choix",
+          "categorie": "c2"
+        },
+        {
+          "id": "e3",
+          "texte": "Conseiller joignable directement",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Fermeture de 40 agences sans annonce",
+          "categorie": "c2"
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "c9",
+      "titre": "Les étapes d'une annonce sensible",
+      "consigne": "Classe chaque action.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Préparer"
+        },
+        {
+          "id": "c2",
+          "libelle": "Annoncer"
+        },
+        {
+          "id": "c3",
+          "libelle": "Suivre"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Publier les réponses",
+          "categorie": "c3"
+        },
+        {
+          "id": "e2",
+          "texte": "Recueillir les retours",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Définir l'objectif",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Dire les conséquences concrètes",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Expliquer les raisons",
+          "categorie": "c2"
+        },
+        {
+          "id": "e6",
+          "texte": "Prévoir les questions",
+          "categorie": "c1"
+        }
+      ],
+      "section": 6,
+      "niveau": 3
+    },
+    {
+      "id": "c10",
+      "titre": "Rapide, transparent, cohérent",
+      "consigne": "À quel principe de crise répond chaque action ?",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Rapidité"
+        },
+        {
+          "id": "c2",
+          "libelle": "Transparence"
+        },
+        {
+          "id": "c3",
+          "libelle": "Cohérence"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Causes connues détaillées",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "Même version sur tous les canaux",
+          "categorie": "c3"
+        },
+        {
+          "id": "e3",
+          "texte": "Chiffres publiés",
+          "categorie": "c2"
+        },
+        {
+          "id": "e4",
+          "texte": "Message publié en une heure",
+          "categorie": "c1"
+        },
+        {
+          "id": "e5",
+          "texte": "Un seul porte-parole",
+          "categorie": "c3"
+        }
+      ],
+      "section": 5,
+      "niveau": 3
+    },
+    {
+      "id": "c11",
+      "titre": "Utile ou non pour la copie",
+      "consigne": "Sujet : « Évaluer l'annonce de la fermeture. » Trie les éléments du dossier.",
+      "categories": [
+        {
+          "id": "c1",
+          "libelle": "Utile"
+        },
+        {
+          "id": "c2",
+          "libelle": "Inutile"
+        }
+      ],
+      "elements": [
+        {
+          "id": "e1",
+          "texte": "Le directeur portait une cravate",
+          "categorie": "c2"
+        },
+        {
+          "id": "e2",
+          "texte": "70 % des salariés disent ne pas comprendre",
+          "categorie": "c1"
+        },
+        {
+          "id": "e3",
+          "texte": "Annonce faite par SMS",
+          "categorie": "c1"
+        },
+        {
+          "id": "e4",
+          "texte": "Le SMS comptait 138 caractères",
+          "categorie": "c2"
+        },
+        {
+          "id": "e5",
+          "texte": "Aucune réunion prévue",
+          "categorie": "c1"
+        }
+      ],
+      "section": 7,
+      "niveau": 4
+    }
+  ],
+  "cas": [
+    {
+      "id": "k1",
+      "titre": "L'inventaire",
+      "contexte": "Un chef écrit : « Inventaire lundi, soyez là tôt. » Une salariée arrive à 7 h, une autre à 9 h. L'inventaire commence à 6 h.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le bruit ?",
+          "choix": [
+            "Un canal trop riche",
+            "Un mot imprécis",
+            "Une panne"
+          ],
+          "bonne": 1,
+          "explication": "« Tôt » n'a pas le même sens pour tous.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quel message aurait été efficace ?",
+          "choix": [
+            "« Inventaire lundi à 6 h, réserve »",
+            "« Inventaire bientôt »",
+            "« Venez vraiment tôt »"
+          ],
+          "bonne": 0,
+          "explication": "Il donne l'heure et le lieu.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Comment obtenir un feed-back ?",
+          "choix": [
+            "Envoyer deux fois le même texte",
+            "Demander une confirmation de l'heure",
+            "Attendre lundi"
+          ],
+          "bonne": 1,
+          "explication": "La réponse montre ce qui a été compris.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 2
+    },
+    {
+      "id": "k2",
+      "titre": "La semaine de la société Arpège",
+      "contexte": "Arpège publie une vidéo sur ses 40 ans, affiche une promotion en vitrine et envoie le planning au personnel.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "La vidéo des 40 ans est…",
+          "choix": [
+            "commerciale",
+            "informelle",
+            "institutionnelle"
+          ],
+          "bonne": 2,
+          "explication": "Elle parle de l'entreprise.",
+          "section": 3
+        },
+        {
+          "id": "s2",
+          "question": "La promotion est…",
+          "choix": [
+            "commerciale",
+            "interne",
+            "institutionnelle"
+          ],
+          "bonne": 0,
+          "explication": "Elle vise à vendre.",
+          "section": 3
+        },
+        {
+          "id": "s3",
+          "question": "Le planning est…",
+          "choix": [
+            "externe",
+            "interne",
+            "commercial"
+          ],
+          "bonne": 1,
+          "explication": "Il s'adresse aux salariés.",
+          "section": 3
+        }
+      ],
+      "section": 3,
+      "niveau": 2
+    },
+    {
+      "id": "k3",
+      "titre": "Le retard du traiteur",
+      "contexte": "Un traiteur livre un mariage avec deux heures de retard. Le message des mariés est partagé 300 fois.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle réaction immédiate choisir ?",
+          "choix": [
+            "Critiquer la circulation",
+            "Ne rien dire",
+            "Reconnaître le retard et s'excuser publiquement"
+          ],
+          "bonne": 2,
+          "explication": "Elle montre du respect.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Que proposer ensuite ?",
+          "choix": [
+            "La suppression du message",
+            "Un geste et une explication",
+            "Une publicité"
+          ],
+          "bonne": 1,
+          "explication": "La réparation compte.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Qu'est-ce qui est en jeu ?",
+          "choix": [
+            "Le salaire net",
+            "La cohésion",
+            "L'e-réputation"
+          ],
+          "bonne": 2,
+          "explication": "Les futurs clients lisent les échanges.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 2
+    },
+    {
+      "id": "k4",
+      "titre": "Le rachat du magasin",
+      "contexte": "À 9 h, un communiqué annonce la vente du magasin à la presse. À 11 h, une cliente l'apprend à la caissière.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle communication a manqué ?",
+          "choix": [
+            "L'externe",
+            "La commerciale",
+            "L'interne"
+          ],
+          "bonne": 2,
+          "explication": "Les salariés n'ont pas été prévenus.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quelle conséquence est probable ?",
+          "choix": [
+            "Une perte de confiance",
+            "Une hausse des ventes",
+            "Une baisse des prix"
+          ],
+          "bonne": 0,
+          "explication": "Ils se sentent méprisés.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quel ordre fallait-il suivre ?",
+          "choix": [
+            "Salariés, puis presse",
+            "Clients, puis presse",
+            "Presse, puis clients"
+          ],
+          "bonne": 0,
+          "explication": "Les premiers concernés d'abord.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 3
+    },
+    {
+      "id": "k5",
+      "titre": "Une équipe, quatre pays",
+      "contexte": "Une équipe répartie sur quatre pays échange en anglais par messagerie. « OK » signifie « j'ai lu » pour les uns, « je suis d'accord » pour les autres.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Où se situe le problème ?",
+          "choix": [
+            "Dans le code",
+            "Dans l'absence d'émetteur",
+            "Dans le canal"
+          ],
+          "bonne": 0,
+          "explication": "Le même mot a deux sens.",
+          "section": 4
+        },
+        {
+          "id": "s2",
+          "question": "Quelle règle adopter ?",
+          "choix": [
+            "Interdire tout message",
+            "Distinguer « lu » et « validé »",
+            "Écrire en majuscules"
+          ],
+          "bonne": 1,
+          "explication": "Le code devient commun.",
+          "section": 4
+        },
+        {
+          "id": "s3",
+          "question": "Quel complément aiderait ?",
+          "choix": [
+            "Un appel court chaque semaine",
+            "Plus de messages",
+            "Un seul courriel par an"
+          ],
+          "bonne": 0,
+          "explication": "La voix permet de lever les doutes.",
+          "section": 4
+        }
+      ],
+      "section": 4,
+      "niveau": 3
+    },
+    {
+      "id": "k6",
+      "titre": "Sujet type : les jouets Pimpim",
+      "contexte": "Document : 3 enfants blessés légèrement par un jouet. J+1 : la marque écrit « utilisation incorrecte ». J+2 : 12 000 messages de colère. J+3 : rappel des 8 000 jouets, remboursement, interview du directeur.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle erreur commet la marque à J+1 ?",
+          "choix": [
+            "Rembourser",
+            "Rejeter la faute sur les clients",
+            "Répondre trop vite"
+          ],
+          "bonne": 1,
+          "explication": "Elle n'assume pas.",
+          "section": 5
+        },
+        {
+          "id": "s2",
+          "question": "Quelles actions de J+3 sont bonnes ?",
+          "choix": [
+            "Le silence",
+            "Rappel, remboursement, prise de parole",
+            "L'accusation"
+          ],
+          "bonne": 1,
+          "explication": "Elle assume et agit.",
+          "section": 5
+        },
+        {
+          "id": "s3",
+          "question": "Quel principe a manqué au début ?",
+          "choix": [
+            "La communication informelle",
+            "La transparence",
+            "La publicité"
+          ],
+          "bonne": 1,
+          "explication": "Le défaut du jouet n'a pas été reconnu.",
+          "section": 5
+        },
+        {
+          "id": "s4",
+          "question": "Que doit dire la marque aux salariés ?",
+          "choix": [
+            "Rien",
+            "De répondre chacun à sa façon",
+            "Les faits et la réponse officielle à donner"
+          ],
+          "bonne": 2,
+          "explication": "Une seule voix, en interne comme en externe.",
+          "section": 5
+        }
+      ],
+      "section": 5,
+      "niveau": 4
+    },
+    {
+      "id": "k7",
+      "titre": "Sujet type : le télétravail chez Meridia",
+      "contexte": "Document : Meridia passe de 3 à 1 jour de télétravail. Annonce par courriel de quatre lignes. Trois jours après : 45 messages à la direction, pétition de 130 salariés sur 210, rumeur de licenciements.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quelle part des salariés a signé ?",
+          "choix": [
+            "21 %",
+            "45 %",
+            "Environ 62 %"
+          ],
+          "bonne": 2,
+          "explication": "130 ÷ 210 × 100 ≈ 62 %.",
+          "section": 6
+        },
+        {
+          "id": "s2",
+          "question": "D'où vient la rumeur de licenciements ?",
+          "choix": [
+            "De la pétition",
+            "Du nombre de jours",
+            "Du manque d'explications"
+          ],
+          "bonne": 2,
+          "explication": "Le vide est comblé par des suppositions.",
+          "section": 6
+        },
+        {
+          "id": "s3",
+          "question": "Quel canal aurait été plus adapté ?",
+          "choix": [
+            "Une publicité",
+            "Une affiche",
+            "Une réunion par service"
+          ],
+          "bonne": 2,
+          "explication": "Un changement sensible demande un échange.",
+          "section": 6
+        },
+        {
+          "id": "s4",
+          "question": "Que faire maintenant ?",
+          "choix": [
+            "Ignorer la pétition",
+            "Ouvrir une discussion et expliquer les raisons",
+            "Renvoyer le même courriel"
+          ],
+          "bonne": 1,
+          "explication": "Il faut rétablir le feed-back.",
+          "section": 6
+        }
+      ],
+      "section": 6,
+      "niveau": 4
+    },
+    {
+      "id": "k8",
+      "titre": "Sujet type : la mutuelle Azur",
+      "contexte": "Document : publicité : « Une réponse en 24 h ». Réalité : 6 jours en moyenne. Salariés : « On a honte quand le téléphone sonne. » Note en ligne : 2,3/5.",
+      "etapes": [
+        {
+          "id": "s1",
+          "question": "Quel est le décalage ?",
+          "choix": [
+            "Entre deux publicités",
+            "Entre le canal et le prix",
+            "Entre le message externe et la réalité vécue"
+          ],
+          "bonne": 2,
+          "explication": "24 h promises, 6 jours constatés.",
+          "section": 1
+        },
+        {
+          "id": "s2",
+          "question": "Quel effet sur les salariés ?",
+          "choix": [
+            "Une démobilisation",
+            "Aucun",
+            "Une fierté accrue"
+          ],
+          "bonne": 0,
+          "explication": "Ils subissent une promesse intenable.",
+          "section": 1
+        },
+        {
+          "id": "s3",
+          "question": "Quelle notion est mise en défaut ?",
+          "choix": [
+            "La communication globale",
+            "La médiation",
+            "La part variable"
+          ],
+          "bonne": 0,
+          "explication": "Les messages se contredisent.",
+          "section": 1
+        },
+        {
+          "id": "s4",
+          "question": "Quelle recommandation est la plus crédible ?",
+          "choix": [
+            "Promettre 12 h",
+            "Annoncer le vrai délai et un plan pour le réduire",
+            "Cacher les avis"
+          ],
+          "bonne": 1,
+          "explication": "La transparence rétablit la cohérence.",
+          "section": 1
+        }
+      ],
+      "section": 1,
+      "niveau": 4
+    }
+  ]
+}
