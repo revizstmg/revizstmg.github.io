@@ -10,6 +10,7 @@ import { useT } from '../i18n.js'
 import { SOURCES } from '../sources.js'
 import { destination } from '../destination.js'
 import Vitrine from '../vitrine/Vitrine.jsx'
+import { T } from '../localisation/phrase.js'
 import { majMetadonnees, signUp, signIn, signOut, fetchProfile, upsertProfile, getSession, requestPasswordReset, verifyRecovery, updatePassword, signInWithOAuth, roleDemande, hasOAuthRedirect, consumeOAuthRedirect, fetchAuthProviders } from '../auth.js'
 import { normalizeCode } from '../leaderboard.js'
 import { createTeacherClass, fetchTeacherClasses, classCodeProblem, ensureMember, lireCodeClasse } from '../classroom.js'
@@ -191,7 +192,7 @@ export default function Welcome() {
 
   // Retour d'un fournisseur (Google/Apple) : on établit la session puis on
   // termine la connexion (profil existant) ou on fait compléter le profil.
-  const loginFromSessionRef = useRef(() => {})
+  const loginFromSessionRef = useRef(() => {}), completerFicheRef = useRef(() => {})
   const oauthDone = useRef(false)
   useEffect(() => {
     if (oauthDone.current || !hasOAuthRedirect()) return
@@ -200,7 +201,7 @@ export default function Welcome() {
       // Après un essai ou sur l'appareil d'un parent, l'accueil est fermé : on le rouvre pour finir l'inscription ou dire l'erreur.
       setDemande(true); setEssai(false); setLeaving(false); setPhase('form')
       setBusy(true); setErr(''); setInfo('')
-      const res = await consumeOAuthRedirect()
+      const res = await consumeOAuthRedirect((mail) => window.confirm(T('Ce lien ouvre le compte {v0}. C’est bien ton compte ?', mail)))
       // replaceState nettoie les jetons, mais ne met pas à jour HashRouter.
       // Remplacer aussi sa route évite la 404 après connexion/inscription.
       navigate('/accueil', { replace: true })
@@ -212,9 +213,7 @@ export default function Welcome() {
       try { prof = await fetchProfile().catch(() => fetchProfile()) } catch { setBusy(false); setErr('Tu es bien connecté, mais ton compte n’a pas pu être lu. Recharge la page pour réessayer.'); return }
       const demande = roleDemande()
       if (prof && prof.level) { await loginFromSessionRef.current(); setBusy(false); return }
-      // Nouveau compte OAuth : e-mail pré-rempli, on complète le profil (étape 2).
-      setEmail(getSession()?.user?.email || ''); setRole(demande)
-      setAuthMode('create'); setOauthNew(true); setSignupStep(2); setInfo(t('oauthFinish')); setBusy(false)
+      completerFicheRef.current(demande); setBusy(false)
     })()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -382,8 +381,15 @@ export default function Welcome() {
   }
 
   // Connexion à partir d'une session déjà ouverte (login ou récupération).
+  // Compte ouvert mais sans fiche (retour Google, inscription jamais terminée) : on reprend à l'étape 2, e-mail déjà rempli.
+  const completerFiche = (demande = 'eleve') => {
+    setEmail(getSession()?.user?.email || ''); setRole(demande); setRecoverStep(null)
+    setAuthMode('create'); setOauthNew(true); setSignupStep(2); setInfo(t('oauthFinish'))
+  }
+  completerFicheRef.current = completerFiche
   const loginFromSession = async () => {
     const prof = await fetchProfile()
+    if (!prof) { completerFiche(); return }
     const session = getSession()
     const uid = session?.user?.id
     restoreAccount(prof, session)

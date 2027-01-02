@@ -65,3 +65,8 @@ select pg_temp.essai('élève : 11e signalement', 'authenticated', 'bbbbbbbb-000
 select pg_temp.essai('sans compte : 30 signalements', 'anon', '', $$do $b$ begin for i in 1..30 loop insert into public.revizstmg_signalements (page, message) values ('t', 'message'); end loop; end $b$ $$);
 select pg_temp.essai('sans compte : 31e signalement', 'anon', '', $$insert into public.revizstmg_signalements (page, message) values ('t', 'message')$$);
 select pg_temp.essai('admin : signaler malgré la rafale sans compte', 'authenticated', 'dddddddd-0000-4000-8000-000000000004', $$insert into public.revizstmg_signalements (page, message) values ('t', 'message')$$);
+
+-- Fiche d'un compte : seuls les champs affichés sortent, jamais les notes ni les personnes bloquées.
+update public.profiles set progress = '{"xp": 12, "chapters": {}, "notes": {"a": "x"}, "notesCartes": [{"ref": "r", "texte": "secret"}], "amisBloques": [{"id": "z"}], "champ_futur": 1}'::jsonb where id = 'bbbbbbbb-0000-4000-8000-000000000002';
+select set_config('request.jwt.claim.sub', 'dddddddd-0000-4000-8000-000000000004', false);
+select case when (public.revizstmg_admin_compte('bbbbbbbb-0000-4000-8000-000000000002')->'progression') = '{"xp": 12, "chapters": {}}'::jsonb then 'fiche limitée : refus des champs privés' else 'ERROR : la fiche montre un champ privé' end;

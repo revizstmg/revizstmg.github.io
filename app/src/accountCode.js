@@ -3,12 +3,13 @@
 import { deviceId } from './leaderboard.js'
 const memory = new Map()
 const key = (kind, owner) => `stmg_${kind}_code:${owner}`
-export function accountCode(kind, create, owner = deviceId()) {
+// `longueur` : un code enregistré plus court (ancien format, que la base ne lit plus) est remplacé.
+export function accountCode(kind, create, longueur = 0, owner = deviceId()) {
   const k = key(kind, owner)
   let value
   try { value = localStorage.getItem(k) } catch { return '' }
   value ||= memory.get(k)
-  if (!value) { value = create(); saveAccountCode(kind, owner, value) }
+  if (!value || value.length < longueur) { value = create(); saveAccountCode(kind, owner, value) }
   return value
 }
 export function saveAccountCode(kind, owner, value) {

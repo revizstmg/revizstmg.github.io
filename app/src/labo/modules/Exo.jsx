@@ -107,6 +107,7 @@ function Saisie({ item, xp, onFini, onSuite, libelleSuite }) {
     if (!valeur.trim()) { setMessage(T('Écris ta réponse avant de vérifier.')); return }
     const n = chiffre ? nombreSaisi(item, valeur, (v) => lireNombre(v, { entier: Number.isInteger(item.reponse) })) : null
     if (chiffre && n === null) { setMessage(T('Écris seulement un nombre, par exemple 1 250 ou 12,5.')); return }
+    if (n === 'unite') { setMessage(T('Vérifie l’unité : la réponse attendue est en {v0}.', item.unite)); return }
     const s = corrigerSaisie(item, valeur, n, { langue: /^(p1-)?lng-/.test(labo?.id || '') })
     setMessage(''); setStatut(s); xp(s !== 'faux', indice ? 0.5 : 1); onFini(s !== 'faux')
   }

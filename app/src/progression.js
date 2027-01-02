@@ -342,7 +342,10 @@ export function mergeProgress(a, b, maintenant = Date.now()) {
       if (presents.has(h) || maintenant - le < OUBLI) dates[h] = le
     }
     if (Object.keys(dates).length) meta.items[k] = dates
-    out[k] = def.carte ? Object.fromEntries(garde) : [...garde.values()]
+    // Cartes de Scroll : la plus récente d'abord, car la liste est coupée par la fin (300 cartes, 200 notes).
+    const liste = [...garde]
+    if (k === 'likes' || k === 'gardes' || k === 'notesCartes') liste.sort((x, y) => nombre(dates[cleCourte(y[0])]) - nombre(dates[cleCourte(x[0])]))
+    out[k] = def.carte ? Object.fromEntries(garde) : liste.map((x) => x[1])
   }
   out.reussites = out.reussites.sort((a,b)=>(b.at || 0)-(a.at || 0)).slice(0,2000)
   out.erreurs = out.erreurs.sort((x, y) => (y.le || '').localeCompare(x.le || '')).slice(0, CARNET_MAX)

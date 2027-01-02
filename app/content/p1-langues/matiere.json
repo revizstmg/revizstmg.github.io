@@ -455,10 +455,10 @@
             {
               "q": "La « médiation » consiste à…",
               "choices": [
-                "reformuler / traduire / expliquer un document",
-                "apprendre par cœur",
-                "passer un test de grammaire",
-                "faire une dictée"
+                "reformuler un document pour quelqu’un",
+                "apprendre un texte par cœur et le réciter",
+                "corriger les fautes d’un camarade",
+                "lire un document à voix haute"
               ],
               "answer": 0,
               "explain": "Médiation = expliquer/traduire un document à quelqu’un."
@@ -702,34 +702,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel groupe signifie « les élèves » ?",
+              "q": "Quel est le pluriel de « l’amico » ?",
               "choices": [
-                "gli studenti",
-                "lo studenti",
-                "i studente"
+                "gli amici",
+                "i amici",
+                "le amici"
               ],
               "answer": 0,
-              "explain": "Lo studente devient gli studenti."
+              "explain": "Devant une voyelle, « l’ » devient « gli » au pluriel : gli amici."
             },
             {
-              "q": "Complète : due case…",
+              "q": "Quel article indéfini va avec « studente » ?",
               "choices": [
-                "nuove",
-                "nuovo",
-                "nuova"
+                "uno",
+                "un",
+                "una"
               ],
               "answer": 0,
-              "explain": "Case est féminin pluriel : nuove."
+              "explain": "« Uno » s’emploie devant s + consonne : uno studente."
             },
             {
-              "q": "Quelle forme signifie « est » ?",
+              "q": "Comment se prononce « chi » ?",
               "choices": [
-                "è",
-                "e",
-                "il"
+                "ki",
+                "chi comme « chiche »",
+                "tchi"
               ],
               "answer": 0,
-              "explain": "È porte un accent ; e signifie et."
+              "explain": "« ch » garde le son dur : chi se prononce « ki ». C’est « ci » qui se dit « tchi »."
             }
           ],
           "sectionOnly": true
@@ -741,34 +741,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Complète : noi… italiano.",
+              "q": "Complète : tu… italiana.",
               "choices": [
-                "parliamo",
-                "parlate",
-                "parlano"
+                "sei",
+                "è",
+                "siete"
               ],
               "answer": 0,
-              "explain": "Noi correspond à parliamo."
+              "explain": "Essere : io sono, tu sei, lei è."
             },
             {
-              "q": "Comment dire « je ne comprends pas » ?",
+              "q": "Que signifie « dove studi? » ?",
               "choices": [
-                "Non capisco.",
-                "Capisco non.",
-                "Non capiamo."
+                "Où étudies-tu ?",
+                "Pourquoi étudies-tu ?",
+                "Qu’étudies-tu ?"
               ],
               "answer": 0,
-              "explain": "Non se place avant capisco."
+              "explain": "« Dove » = où ; « perché » = pourquoi."
             },
             {
-              "q": "Complète : io… diciassette anni.",
+              "q": "Complète : loro… a scuola.",
               "choices": [
-                "ho",
-                "sono",
-                "ha"
+                "vanno",
+                "andate",
+                "va"
               ],
               "answer": 0,
-              "explain": "L’âge s’exprime avec avere : ho."
+              "explain": "Andare est irrégulier : vado, vai, va, andiamo, andate, vanno."
             }
           ],
           "sectionOnly": true
@@ -780,34 +780,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Maria… ieri. Choisis la forme correcte.",
+              "q": "Complète : Marco e Luca sono…",
               "choices": [
-                "è arrivata",
-                "ha arrivato",
-                "è arrivato"
+                "partiti",
+                "partito",
+                "partite"
               ],
               "answer": 0,
-              "explain": "Arrivare se conjugue ici avec essere et le participe s’accorde avec Maria."
+              "explain": "Avec essere, le participe s’accorde : deux garçons, donc « partiti »."
             },
             {
-              "q": "Pour une habitude : Da piccola… molto.",
+              "q": "« Mentre studiavo, è arrivato Luca » : que décrit « studiavo » ?",
               "choices": [
-                "leggevo",
-                "letto",
-                "leggere"
+                "L’action déjà en cours",
+                "L’événement qui survient",
+                "Une action à venir"
               ],
               "answer": 0,
-              "explain": "Leggevo est l’imperfetto utilisé pour l’habitude."
+              "explain": "L’imperfetto pose l’arrière-plan ; « è arrivato » est l’événement qui survient."
             },
             {
-              "q": "Quel participe appartient à scrivere ?",
+              "q": "Quel est le participe passé de « fare » ?",
               "choices": [
-                "scritto",
-                "detto",
-                "preso"
+                "fatto",
+                "visto",
+                "detto"
               ],
               "answer": 0,
-              "explain": "Scrivere → scritto ; dire → detto ; prendere → preso."
+              "explain": "Fare → fatto. « Detto » vient de dire, « visto » de vedere."
             }
           ],
           "sectionOnly": true
@@ -819,34 +819,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel énoncé formule un souhait poli ?",
+              "q": "Quel est le futur de « essere » à la première personne ?",
               "choices": [
-                "Vorrei lavorare in Italia.",
-                "Lavorerò in Italia.",
-                "Lavoro in Italia."
+                "sarò",
+                "sarei",
+                "ero"
               ],
               "answer": 0,
-              "explain": "Vorrei exprime ici le souhait."
+              "explain": "Sarò = je serai ; sarei = je serais ; ero = j’étais."
             },
             {
-              "q": "Quel est le futur de fare à la première personne ?",
+              "q": "Que signifie « potrei » ?",
               "choices": [
-                "farò",
-                "farei",
-                "faccio"
+                "Je pourrais",
+                "Je pourrai",
+                "Je pouvais"
               ],
               "answer": 0,
-              "explain": "Farò est le futur ; farei le conditionnel ; faccio le présent."
+              "explain": "La terminaison -ei marque le conditionnel : je pourrais."
             },
             {
-              "q": "Complète : se ho tempo,…",
+              "q": "Complète : domani noi… con Marta.",
               "choices": [
-                "verrò",
-                "venuto",
-                "venire"
+                "parleremo",
+                "parlavamo",
+                "abbiamo parlato"
               ],
               "answer": 0,
-              "explain": "Le futur verrò convient à cette hypothèse réalisable."
+              "explain": "« Domani » = demain : futur, parleremo."
             }
           ],
           "sectionOnly": true
@@ -1048,34 +1048,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel signe marque le redoublement d’une consonne ?",
+              "q": "Dans quel sens lit-on l’arabe ?",
               "choices": [
-                "Shadda",
-                "Fatḥa",
-                "Sukūn"
+                "De droite à gauche",
+                "De gauche à droite",
+                "De haut en bas"
               ],
               "answer": 0,
-              "explain": "La shadda marque une consonne redoublée."
+              "explain": "L’arabe s’écrit et se lit de droite à gauche."
             },
             {
-              "q": "Que signifie اسمي ليلى ?",
+              "q": "Que signifie مرحبا ?",
               "choices": [
-                "Je m’appelle Layla.",
-                "Merci, Layla.",
-                "D’où viens-tu, Layla ?"
+                "Bonjour",
+                "Merci",
+                "Au revoir"
               ],
               "answer": 0,
-              "explain": "Ismī signifie mon nom est."
+              "explain": "مرحبا (marḥaban) = bonjour. Merci se dit شكرا."
             },
             {
-              "q": "Dans أنا طالبة au présent, le verbe être est…",
+              "q": "Que demande-t-on avec من أين أنت؟ ?",
               "choices": [
-                "non exprimé",
-                "obligatoirement écrit",
-                "au passé"
+                "D’où viens-tu ?",
+                "Où vas-tu ?",
+                "Qui es-tu ?"
               ],
               "answer": 0,
-              "explain": "La phrase nominale ne comporte pas de verbe être exprimé au présent."
+              "explain": "من أين = d’où ; أنت = toi."
             }
           ],
           "sectionOnly": true
@@ -1087,34 +1087,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quelle expression signifie « le livre est nouveau » ?",
+              "q": "Comment dire « le livre » ?",
               "choices": [
-                "الكتاب جديد",
-                "الكتاب الجديد",
-                "كتاب الطالب"
+                "الكتاب",
+                "كتاب",
+                "كتابي"
               ],
               "answer": 0,
-              "explain": "L’adjectif indéfini جديد est ici attribut du nom défini."
+              "explain": "L’article ال s’attache au nom : الكتاب. كتاب = un livre."
             },
             {
-              "q": "Comment dire « mon livre » ?",
+              "q": "Comment dire « une école nouvelle » ?",
               "choices": [
-                "كتابي",
-                "كتابه",
-                "كتابها"
+                "مدرسة جديدة",
+                "مدرسة جديد",
+                "جديدة مدرسة"
               ],
               "answer": 0,
-              "explain": "Le suffixe ـي correspond à mon."
+              "explain": "L’adjectif suit le nom et s’accorde : مدرسة est féminin, donc جديدة."
             },
             {
-              "q": "Dans كتاب الطالب, le premier nom porte-t-il ال ?",
+              "q": "Que signifie كتابها ?",
               "choices": [
-                "Non.",
-                "Oui, toujours.",
-                "Seulement devant une lettre solaire."
+                "Son livre (à elle)",
+                "Son livre (à lui)",
+                "Mon livre"
               ],
               "answer": 0,
-              "explain": "Le premier terme de cette annexion ne prend pas l’article."
+              "explain": "Le suffixe ـها = à elle ; ـه = à lui ; ـي = à moi."
             }
           ],
           "sectionOnly": true
@@ -1126,34 +1126,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quelle forme vocalisée signifie « j’ai écrit » ?",
+              "q": "Quel pronom signifie « nous » ?",
               "choices": [
-                "كَتَبْتُ",
-                "كَتَبَ",
-                "كَتَبَتْ"
+                "نحن",
+                "هم",
+                "أنا"
               ],
               "answer": 0,
-              "explain": "La terminaison ـتُ indique ici la première personne."
+              "explain": "نحن = nous ; هم = ils ; أنا = je."
             },
             {
-              "q": "Que signifie نَكْتُبُ ?",
+              "q": "Que signifie يَكْتُبُ ?",
               "choices": [
-                "Nous écrivons.",
-                "Il écrit.",
-                "Elle a écrit."
+                "Il écrit",
+                "Il a écrit",
+                "J’écris"
               ],
               "answer": 0,
-              "explain": "Le préfixe نـ indique ici nous."
+              "explain": "Le préfixe يـ marque « il » à l’inaccompli. كَتَبَ = il a écrit."
             },
             {
-              "q": "Quelle forme annonce l’avenir ?",
+              "q": "Quel mot, placé devant l’inaccompli, annonce le futur ?",
               "choices": [
-                "سأكتب",
-                "كَتَبَ",
-                "كَتَبْنَا"
+                "سوف",
+                "لم",
+                "هل"
               ],
               "answer": 0,
-              "explain": "سـ devant l’inaccompli annonce ici le futur."
+              "explain": "سوف أكتب = j’écrirai. لم nie le passé, هل pose une question."
             }
           ],
           "sectionOnly": true
@@ -1165,34 +1165,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quelle phrase nie une action future ?",
+              "q": "Que signifie لا أعمل اليوم ?",
               "choices": [
-                "لن أكتبَ",
-                "لم أكتبْ",
-                "أين المدرسة؟"
+                "Je ne travaille pas aujourd’hui",
+                "Je n’ai pas travaillé hier",
+                "Je travaillerai aujourd’hui"
               ],
               "answer": 0,
-              "explain": "لن porte ici sur l’avenir."
+              "explain": "لا devant l’inaccompli nie le présent ; اليوم = aujourd’hui."
             },
             {
-              "q": "Quel mot demande un lieu ?",
+              "q": "Quel mot signifie « quand ? » ?",
               "choices": [
-                "أين",
                 "متى",
-                "لماذا"
+                "أين",
+                "كيف"
               ],
               "answer": 0,
-              "explain": "أين signifie où ; متى quand ; لماذا pourquoi."
+              "explain": "متى = quand ; أين = où ; كيف = comment."
             },
             {
-              "q": "Quelle préposition introduit la destination dans أذهب… المدرسة ?",
+              "q": "Que signifie عندي كتاب ?",
               "choices": [
-                "إلى",
-                "مع",
-                "من"
+                "J’ai un livre",
+                "Je suis un livre",
+                "C’est mon école"
               ],
               "answer": 0,
-              "explain": "إلى marque la destination."
+              "explain": "عندي = « auprès de moi », c’est-à-dire j’ai."
             }
           ],
           "sectionOnly": true
@@ -1331,24 +1331,24 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel mot désigne un stage ?",
+              "q": "Que signifie « la stazione » ?",
               "choices": [
-                "tirocinio",
-                "biglietto",
-                "stazione"
+                "La gare.",
+                "Le stage.",
+                "La station de ski."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« La stazione » = la gare. Un stage se dit « tirocinio »."
             },
             {
-              "q": "Quelle formule termine un courriel professionnel ?",
+              "q": "Que cherche Sara à Turin : « cerco un tirocinio a Torino » ?",
               "choices": [
-                "Cordiali saluti",
-                "Mi chiamo",
-                "Il treno"
+                "Un stage.",
+                "Un billet.",
+                "Un logement."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Cerco » = je cherche ; « un tirocinio » = un stage."
             }
           ],
           "sectionOnly": true
@@ -1360,24 +1360,24 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel mot correspond au chiffre d’affaires ?",
+              "q": "Qui est « il fornitore » d’une entreprise ?",
               "choices": [
-                "fatturato",
-                "utile",
-                "costo"
+                "Son fournisseur.",
+                "Son client.",
+                "Son salarié."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Il fornitore » = le fournisseur. Le client se dit « il cliente », le salarié « il dipendente »."
             },
             {
-              "q": "Que peut-on conclure de ce cas ?",
+              "q": "Que signifie « una fattura » ?",
               "choices": [
-                "Le chiffre d’affaires et les coûts augmentent.",
-                "Le bénéfice augmente nécessairement.",
-                "L’entreprise ne vend rien."
+                "Une facture.",
+                "Une usine.",
+                "Un bénéfice."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Una fattura » = une facture. Une usine se dit « una fabbrica », un bénéfice « un utile »."
             }
           ],
           "sectionOnly": true
@@ -1389,24 +1389,24 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Que signifie i dati personali ?",
+              "q": "Que signifie « verificare una fonte » ?",
               "choices": [
-                "Les données personnelles.",
-                "Les déchets.",
-                "Les sources."
+                "Vérifier une source.",
+                "Partager une nouvelle.",
+                "Protéger une photo."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« Verificare » = vérifier ; « una fonte » = une source d’information."
             },
             {
-              "q": "Quelle expression signifie réduire les déchets ?",
+              "q": "Que signifie « i rifiuti » ?",
               "choices": [
-                "ridurre i rifiuti",
-                "verificare una fonte",
-                "condividere una notizia"
+                "Les déchets.",
+                "Les refus.",
+                "Les réseaux."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« I rifiuti » = les déchets, comme dans « ridurre i rifiuti »."
             }
           ],
           "sectionOnly": true
@@ -1549,24 +1549,24 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Où Salma étudie-t-elle dans le texte ?",
+              "q": "Comment Salma va-t-elle à la gare ?",
               "choices": [
-                "À l’université.",
-                "À la gare.",
-                "Dans le train."
+                "En bus.",
+                "En train.",
+                "À pied."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "« بالحافلة » = en bus. Le train se dit القطار."
             },
             {
-              "q": "Que signifie التذكرة ?",
+              "q": "Que signifie شكرا ?",
               "choices": [
-                "Le billet.",
-                "La famille.",
-                "Le travail."
+                "Merci.",
+                "Bonjour.",
+                "S’il vous plaît."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "شكرا = merci. « S’il vous plaît » se dit من فضلك."
             }
           ],
           "sectionOnly": true
@@ -1578,24 +1578,24 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel mot signifie le bénéfice ?",
+              "q": "Qui est الموظف ?",
               "choices": [
-                "الربح",
-                "التكلفة",
-                "السعر"
+                "Le salarié.",
+                "Le client.",
+                "Le fournisseur."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "الموظف = le salarié. Le client se dit العميل et le fournisseur المورد."
             },
             {
-              "q": "Que dit le cas sur les coûts ?",
+              "q": "Que produit l’entreprise du cas : « تنتج الشركة ملابس » ?",
               "choices": [
-                "Ils ont augmenté aussi.",
-                "Ils ont disparu.",
-                "Ils sont toujours inconnus dans le texte."
+                "Des vêtements.",
+                "Des appareils.",
+                "Des livres."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "تنتج = produit ; ملابس = des vêtements."
             }
           ],
           "sectionOnly": true
@@ -1607,24 +1607,24 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Que signifie البيانات الشخصية ?",
+              "q": "Que signifie المصدر quand on parle d’une information ?",
               "choices": [
-                "Les données personnelles.",
-                "Les déchets.",
-                "L’eau."
+                "La source.",
+                "La date.",
+                "Le lecteur."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "المصدر = la source, à vérifier avant de partager une information."
             },
             {
-              "q": "Quel objectif exprime تقليل استهلاك الماء ?",
+              "q": "Que signifie الماء ?",
               "choices": [
-                "Réduire la consommation d’eau.",
-                "Augmenter le nombre de publications.",
-                "Vendre des déchets."
+                "L’eau.",
+                "L’air.",
+                "L’énergie."
               ],
               "answer": 0,
-              "explain": "La réponse est explicitée dans le vocabulaire ou le cas de cette section."
+              "explain": "الماء = l’eau, comme dans تقليل استهلاك الماء (réduire la consommation d’eau)."
             }
           ],
           "sectionOnly": true
@@ -1720,34 +1720,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Où Giulia a-t-elle effectué son stage ?",
+              "q": "Qu’étudie Giulia ?",
               "choices": [
-                "Dans une librairie.",
-                "Dans une banque.",
-                "Dans une gare."
+                "L’économie.",
+                "La littérature.",
+                "L’informatique."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Studio economia a Bologna » : j’étudie l’économie à Bologne."
             },
             {
-              "q": "Quelle limite pose-t-elle à la publication des photos ?",
+              "q": "Que lui demande un jour la responsable ?",
               "choices": [
-                "Obtenir le consentement des clients.",
-                "Publier toutes les photos.",
-                "Abandonner toute présence numérique."
+                "De créer une page pour le magasin.",
+                "De photographier les clients.",
+                "De préparer les commandes."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Mi ha chiesto di creare una pagina per il negozio. » Les commandes (gli ordini) étaient sa tâche de chaque matin."
             },
             {
-              "q": "Que décrivent aiutavo et preparavo ?",
+              "q": "Que souhaite-t-elle pour la suite : « Vorrei continuare a lavorare nel settore culturale » ?",
               "choices": [
-                "Des tâches habituelles pendant le stage.",
-                "Un projet futur.",
-                "Une interdiction."
+                "Travailler dans la culture.",
+                "Changer d’études.",
+                "Ouvrir sa librairie."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Vorrei » = je voudrais ; « nel settore culturale » = dans le secteur culturel."
             }
           ],
           "sectionOnly": true
@@ -1759,34 +1759,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel est l’objectif annoncé du laboratoire ?",
+              "q": "Qui porte le projet ?",
               "choices": [
-                "Réparer pour réduire les déchets et transmettre des compétences.",
-                "Vendre seulement des objets neufs.",
-                "Supprimer les réunions."
+                "Une association de quartier.",
+                "La mairie de la ville.",
+                "Une entreprise de recyclage."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Un’associazione di quartiere vuole aprire un laboratorio di riparazione. »"
             },
             {
-              "q": "Quelle inquiétude certains habitants expriment-ils ?",
+              "q": "Quand l’atelier serait-il ouvert ?",
               "choices": [
-                "Le bruit.",
-                "Le prix du train.",
-                "Le manque de livres."
+                "L’après-midi seulement.",
+                "Le matin seulement.",
+                "Le week-end seulement."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Un’apertura limitata al pomeriggio » : « pomeriggio » = après-midi."
             },
             {
-              "q": "Le projet est-il déjà approuvé ?",
+              "q": "À quel rythme l’association veut-elle réunir les habitants ?",
               "choices": [
-                "Non, pas encore.",
-                "Oui, définitivement.",
-                "Le texte ne mentionne aucun projet."
+                "Une fois par mois.",
+                "Une fois par semaine.",
+                "Une fois par an."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« Una riunione mensile con i residenti » : « mensile » = mensuel."
             }
           ],
           "sectionOnly": true
@@ -1882,34 +1882,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Pourquoi مكتبة désigne-t-il ici une librairie ?",
+              "q": "Qu’étudie Maryam ?",
               "choices": [
-                "Le texte précise qu’elle vend des livres.",
-                "Le mot signifie toujours université.",
-                "La ville impose ce sens."
+                "L’économie.",
+                "La médecine.",
+                "L’histoire."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« أدرس الاقتصاد » : j’étudie l’économie (الاقتصاد)."
             },
             {
-              "q": "Que refuse Maryam ?",
+              "q": "Dans quelle ville a-t-elle travaillé ?",
               "choices": [
-                "Publier des photos sans l’accord des clients.",
-                "Donner des informations sur les livres.",
-                "Travailler dans la culture."
+                "À Tunis.",
+                "Au Caire.",
+                "À Beyrouth."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« في تونس » = à Tunis (ou en Tunisie)."
             },
             {
-              "q": "À quelle période se déroule l’expérience racontée ?",
+              "q": "Que faisait-elle pour les clients : « كنت أساعد الزبائن » ?",
               "choices": [
-                "L’été dernier.",
-                "L’année prochaine.",
-                "Le texte parle uniquement du présent."
+                "Elle les aidait.",
+                "Elle les photographiait.",
+                "Elle leur téléphonait."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "كنت أساعد = j’aidais (habitude passée) ; الزبائن = les clients."
             }
           ],
           "sectionOnly": true
@@ -1921,34 +1921,34 @@
           "icon": "❓",
           "questions": [
             {
-              "q": "Quel est le projet de l’association ?",
+              "q": "Que permet la réparation, selon les bénévoles ?",
               "choices": [
-                "Un atelier de réparation des appareils.",
-                "Une nouvelle gare.",
-                "Une librairie en ligne."
+                "De réduire les déchets.",
+                "De vendre plus cher.",
+                "De limiter le bruit."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« الإصلاح يقلل النفايات » : la réparation réduit (يقلل) les déchets (النفايات)."
             },
             {
-              "q": "Quelle inquiétude est mentionnée ?",
+              "q": "Quand l’association propose-t-elle d’ouvrir l’atelier ?",
               "choices": [
-                "Le bruit.",
-                "La fermeture de l’école.",
-                "Le prix du train."
+                "L’après-midi.",
+                "Le matin.",
+                "Le soir."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "« بعد الظهر فقط » = l’après-midi seulement."
             },
             {
-              "q": "La municipalité a-t-elle déjà donné son accord ?",
+              "q": "Que veut dire في رأيي, utile à l’oral ?",
               "choices": [
-                "Non, pas encore.",
-                "Oui, le texte le dit.",
-                "Aucune municipalité n’est mentionnée."
+                "À mon avis.",
+                "En conclusion.",
+                "Par exemple."
               ],
               "answer": 0,
-              "explain": "Cette information se trouve dans le texte et son commentaire méthodologique."
+              "explain": "في رأيي = à mon avis : pour donner son opinion."
             }
           ],
           "sectionOnly": true
@@ -2332,8 +2332,8 @@
               "q": "Que faut-il comparer à une promesse commerciale ?",
               "choices": [
                 "Un critère vérifiable et les risques associés.",
-                "La seule nouveauté du produit.",
-                "Le prestige de son nom."
+                "La nouveauté du produit et son prix de vente.",
+                "Le prestige de la marque et son slogan."
               ],
               "answer": 0,
               "explain": "Un objet innovant n’est pas nécessairement bénéfique dans tous ses usages. Un cas d’entreprise italienne peut être analysé à travers le besoin satisfait, les ressources utilisées et les risques. La responsabilité consiste aussi à informer les usagers et à anticiper les effets sur les travailleurs ou les données."
@@ -2379,9 +2379,9 @@
             {
               "q": "Dans cette fiche, que signifie « Risorgimento » ?",
               "choices": [
-                "Processus d’unification italienne.",
-                "Unité.",
-                "Région."
+                "Le processus d’unification italienne.",
+                "La renaissance des arts au XVe siècle.",
+                "La reconstruction après la guerre."
               ],
               "answer": 0,
               "explain": "Le vocabulaire de cette fiche définit Risorgimento : Processus d’unification italienne."
@@ -2743,8 +2743,8 @@
               "q": "Dans cette fiche, que signifie « السلطة » ?",
               "choices": [
                 "Le pouvoir / l’autorité.",
-                "L’art.",
-                "L’artiste."
+                "La culture / le patrimoine.",
+                "L’artiste / le créateur."
               ],
               "answer": 0,
               "explain": "Le vocabulaire de cette fiche définit السلطة : Le pouvoir / l’autorité."
@@ -2782,8 +2782,8 @@
               "q": "Que faut-il analyser dans un service innovant ?",
               "choices": [
                 "Les bénéficiaires, les ressources et les risques.",
-                "Sa seule nouveauté.",
-                "Uniquement son slogan."
+                "La nouveauté, le design et la publicité.",
+                "Le nom, le logo et le slogan du service."
               ],
               "answer": 0,
               "explain": "Les innovations dans l’eau, l’énergie ou le numérique peuvent répondre à des besoins dans les pays arabes, tout en soulevant des questions de coût et d’accès. Une présentation technologique doit distinguer l’invention, ses usages et ses conséquences. La seule nouveauté d’un produit ne prouve pas sa responsabilité sociale."

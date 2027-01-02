@@ -135,9 +135,9 @@
               "q": "Le contrôle qui compare le compte « banque » de l’entreprise au relevé bancaire s’appelle…",
               "choices": [
                 "Le rapprochement bancaire",
-                "Le lettrage",
-                "L’inventaire",
-                "L’amortissement"
+                "Le lettrage des comptes",
+                "L’inventaire physique",
+                "La balance générale"
               ],
               "answer": 0,
               "explain": "Le rapprochement bancaire compare le compte banque au relevé ; le lettrage relie une facture à son règlement."

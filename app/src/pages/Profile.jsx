@@ -19,6 +19,7 @@ import { ProgressCurve, ThemeTimeBars } from '../components/StatsCharts.jsx'
 import { isStandalone } from '../pwa.js'
 import { ensurePermission, notify, notifSupported } from '../notify.js'
 import { parentCode, PARENT_READY, renouvelerCodeParent } from '../parent.js'
+import { mesEspacesPartages } from '../mesDonnees.js'
 import { daysUntil, todayKey } from '../data/srs.js'
 import { estEnEssai, creerMonCompte } from '../components/CompteRequis.jsx'
 import { useNiveauAcces } from '../components/Reserve.jsx'
@@ -41,6 +42,9 @@ async function telechargerMesDonnees(state) {
   // Données gardées côté serveur (abonnement, compteurs d'utilisation de l'IA) : ajoutées si le compte en a.
   if (state.account?.id) {
     try { const etat = await lireEtatPaiement(); donnees.abonnement = etat.abonnement || null; donnees.utilisation_ia = etat.usage || [] } catch { donnees.abonnement_indisponible = true /* paiements fermés ou hors ligne : le fichier le dit */ }
+    const { espaces, indisponibles } = await mesEspacesPartages(state.account.id)
+    donnees.espaces_partages = espaces
+    if (indisponibles.length) donnees.espaces_indisponibles = indisponibles
   }
   // Le reste de ce que l'application garde sur l'appareil (Labo, copies, notes, réglages), sauf les jetons de connexion.
   donnees.appareil = {}
@@ -232,7 +236,7 @@ export default function Profile({settingsOnly=false,settingsSection=null}) {
       <section hidden={role==='prof'}>
         <div className="mb-3 flex items-end justify-between px-1">
           <h2 className="font-display text-xl font-medium">{t('myBadges')}</h2>
-          <Link to="/badges" className="text-xs font-semibold text-[#84671b] hover:underline dark:text-[#d9bd77]">{t('seeAll')}<PastillePremium to="/badges" /></Link>
+          <Link to="/badges" className="inline-flex min-h-[44px] items-center text-xs font-semibold text-[#84671b] hover:underline dark:text-[#d9bd77]">{t('seeAll')}<PastillePremium to="/badges" /></Link>
         </div>
         {earnedBadges.length === 0 ? (
           <div className="card p-5 text-center text-sm text-slate-500 dark:text-slate-400">{t('noBadgeYet')}</div>

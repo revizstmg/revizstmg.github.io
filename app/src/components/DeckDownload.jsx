@@ -20,7 +20,7 @@ export function DeckDownload({ deck, color = 'var(--c-accent)', label }) {
           ✓ {t('deckSaved')} →
         </Link>
       ) : (
-        <button onClick={() => saveDeck(deck)} className="btn-primary shrink-0 !min-h-0 !py-1.5 text-sm text-white" style={{ backgroundColor: col }}>
+        <button onClick={() => saveDeck(deck)} className="btn-primary shrink-0 !py-1.5 text-sm text-white" style={{ backgroundColor: col }}>
           {t('downloadDeck')}
         </button>
       )}

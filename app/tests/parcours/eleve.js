@@ -26,6 +26,8 @@ export async function preparer(page, etat = etatEleve(), { bienvenue = false, ab
   // Les tests de Bienvenue optent explicitement pour une session neuve.
   if (!bienvenue && etat?.onboarded) await page.addInitScript(id => sessionStorage.setItem(`revizstmg-welcome:${id}`, "1"), etat.account?.id || "trial")
   await page.addInitScript(() => { try { localStorage.setItem('stmg_maths_mode', 'entreprise') } catch { /* rien */ } }) // les parcours de maths visent le jeu, sauf ceux qui choisissent un autre mode
+  // Retour de Google ou d'un e-mail : demandé sur cet appareil, comme le fait le vrai bouton.
+  await page.addInitScript(() => { try { if (/access_token=/.test(location.hash)) localStorage.setItem('stmg_oauth_demande', String(Date.now() + 60000)) } catch { /* rien */ } })
   const erreurs = []
   page.on('pageerror', (e) => erreurs.push(`exception : ${e.message}`))
   page.on('console', (m) => {

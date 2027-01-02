@@ -122,8 +122,8 @@ test('mur : les messages au-delà des 100 derniers se chargent à la demande', a
   const msg = (i) => ({ id: `m${i}`, class_code: 'stmg-abc23', kind: 'question', text: `Message numéro ${i}.`, name: 'Léa T', reactions: {}, created_at: new Date(Date.now() - i * 60000).toISOString() })
   await page.route('https://*.supabase.co/**', (route) => {
     const url = route.request().url(), json = (x) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(x) })
+    if (url.includes('revizstmg_mur_avant')) return json([msg(100), msg(101)])
     if (url.includes('revizstmg_mur')) return json([...Array(100)].map((_, i) => msg(i)))
-    if (url.includes('/class_wall') && url.includes('created_at=lt.')) return json([msg(100), msg(101)].map(({ name, ...m }) => m))
     if (url.includes('revizstmg_classe')) return json([{ code: 'stmg-abc23', label: 'T1', owner_name: 'P' }])
     if (url.includes('/class_member')) return json([{ class_code: 'stmg-abc23', device_id: MOI, name: 'Léa', role: 'eleve' }])
     return json([])

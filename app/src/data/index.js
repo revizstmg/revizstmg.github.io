@@ -920,15 +920,16 @@ function sansNotionsLiees(liste) {
 
 // Vrai / Faux sur les dates : une affirmation sur deux associe l'événement à
 // une AUTRE date de la section (jamais une date qui tomberait la même année).
-function vraiFauxFromDates(datePairs, id, title) {
+function vraiFauxFromDates(datePairs, id, title, personne = null) {
+  const qui = personne ? `${personne}, ` : ''
   const uniq = []
   for (const p of datePairs) if (p.d && p.e && !uniq.some((u) => u.e === p.e || datesCompatibles(u.d, p.d))) uniq.push(p)
   if (uniq.length < 4) return null
   const pool = shuffle(uniq).slice(0, 8)
   const qs = pool.map((p, k) => {
-    if (k % 2 === 0) return { statement: `${p.d} : ${p.e}.`, answer: true, explain: `Exact. ${p.d} : ${p.e}.` }
+    if (k % 2 === 0) return { statement: `${qui}${p.d} : ${p.e}.`, answer: true, explain: `Exact. ${p.d} : ${p.e}.` }
     const autre = pool.find((o) => !datesCompatibles(o.d, p.d))
-    return autre ? { statement: `${autre.d} : ${p.e}.`, answer: false, explain: `Faux. ${p.e} : ${p.d}.` } : null
+    return autre ? { statement: `${qui}${autre.d} : ${p.e}.`, answer: false, explain: `Faux. ${p.e} : ${p.d}.` } : null
   }).filter(Boolean)
   return qs.length >= 4 ? { id, type: 'vraifaux', title, icon: '📅', questions: shuffle(qs) } : null
 }
@@ -1022,17 +1023,19 @@ function sectionExercises(sec, theme, idx, complete = false) {
   const richDefs = sectionDefPool(defPairs)
   const out = []
   const uniqEvents = [...new Set(datePairs.map((p) => p.e))]
+  // « Frise — Gandhi (1869-1948) » : sans le nom, « Que se passe-t-il en 1869 ? » (« Naissance ») n'a pas de sens.
+  const personne = /^\P{L}*Frise\s+[—–-]\s+(.+?)\s*\(\d{4}/u.exec(sec.h || '')?.[1] || null
 
   // 1) QCM des dates + « écris la date » + remise en ordre chronologique.
   if (datePairs.length >= 3 && uniqEvents.length >= 3) {
     const dateDe = new Map(datePairs.map((p) => [p.e, p.d]))
-    const qDate = qcmFromPairs(datePairs.map((p) => ({ q: `Que se passe-t-il ${enDate(p.d)} ?`, a: p.e, e: `${p.d} : ${p.e}`, d: p.d })), `${base}::qdate`, 'QCM — les dates du chapitre', (p, a) => datesCompatibles(p.d, dateDe.get(a)))
+    const qDate = qcmFromPairs(datePairs.map((p) => ({ q: personne ? `${personne} : que se passe-t-il ${enDate(p.d)} ?` : `Que se passe-t-il ${enDate(p.d)} ?`, a: p.e, e: `${p.d} : ${p.e}`, d: p.d })), `${base}::qdate`, 'QCM — les dates du chapitre', (p, a) => datesCompatibles(p.d, dateDe.get(a)))
     if (qDate && qDate.questions.length >= 3) out.push(qDate)
-    const sDate = saisieFromItems(datePairs.filter((p) => String(p.d).length <= 24).map((p) => ({ prompt: `À quelle date : ${p.e} ?`, answer: p.d, explain: `${p.e} → ${p.d}` })), `${base}::sdate`, 'Écris la date — ce chapitre', '📅')
+    const sDate = saisieFromItems(datePairs.filter((p) => String(p.d).length <= 24).map((p) => ({ prompt: `À quelle date${personne ? ` (${personne})` : ''} : ${p.e} ?`, answer: p.d, explain: `${p.e} → ${p.d}` })), `${base}::sdate`, 'Écris la date — ce chapitre', '📅')
     if (sDate) out.push(sDate)
     const ord = ordreFromDates(datePairs, `${base}::ordre`, 'Remets dans l’ordre — chronologie')
     if (ord) out.push(ord)
-    const vfDate = vraiFauxFromDates(datePairs, `${base}::vfdate`, 'Vrai ou faux — les dates')
+    const vfDate = vraiFauxFromDates(datePairs, `${base}::vfdate`, 'Vrai ou faux — les dates', personne)
     if (vfDate) out.push(vfDate)
   }
 
@@ -1211,7 +1214,7 @@ export function chapitreDuJeu(themeId, gameId) {
 // calculé d'avance (content/commun/nombre-chapitres.json, « npm run
 // chapitres ») : la maîtrise s'affiche sur l'accueil sans charger la matière
 // ni refabriquer les exercices.
-export const EXERCICES_POUR_MAITRISER = 3
+export const EXERCICES_POUR_MAITRISER = 2 // pas plus que l'offre gratuite n'en ouvre (LIMITE_EXOS_GRATUIT)
 const EXERCICES_PAR_CHAPITRE = commun('nombre-chapitres').themes
 export function exercicesParChapitre(themeId) {
   return EXERCICES_PAR_CHAPITRE[themeId] || []

@@ -27,6 +27,14 @@
     [
       "Fidélisation",
       "Ensemble des actions pour conserver durablement un client."
+    ],
+    [
+      "Servuction",
+      "Fabrication d’un service avec la participation du client."
+    ],
+    [
+      "Valeur perçue",
+      "Comparaison entre les bénéfices et les sacrifices perçus par le client."
     ]
   ],
   "mkg-t2": [
@@ -57,6 +65,14 @@
     [
       "Demande",
       "Quantité de biens que les consommateurs souhaitent et peuvent acheter."
+    ],
+    [
+      "Coproduction",
+      "Participation du client à la conception ou à la réalisation de l’offre."
+    ],
+    [
+      "Mercatique individualisée",
+      "Offre adaptée à chaque client."
     ]
   ],
   "mkg-t3": [
@@ -87,6 +103,14 @@
     [
       "Marque",
       "Signe distinctif identifiant les produits d’une entreprise."
+    ],
+    [
+      "Yield management",
+      "Variation du prix selon la demande et la capacité restante."
+    ],
+    [
+      "Freemium",
+      "Base gratuite, options payantes."
     ]
   ],
   "mkg-t4": [
@@ -113,6 +137,48 @@
     [
       "Responsabilité sociétale",
       "Prise en compte par l’entreprise de ses impacts sur la société."
+    ],
+    [
+      "Bouche-à-oreille",
+      "Information transmise entre consommateurs."
+    ],
+    [
+      "POEM",
+      "Classement des médias : payés (paid), possédés (owned), gagnés (earned)."
+    ],
+    [
+      "GRC (CRM)",
+      "Gestion centralisée des informations et des échanges avec les clients."
+    ]
+  ],
+  "mkg-t5": [
+    [
+      "Circuit de distribution",
+      "Chemin du produit, du producteur au consommateur, avec ou sans intermédiaires."
+    ],
+    [
+      "Franchise",
+      "Contrat qui permet à un indépendant d’exploiter une marque et un savoir-faire contre rémunération."
+    ],
+    [
+      "Désintermédiation",
+      "Suppression d’intermédiaires entre producteur et client."
+    ],
+    [
+      "Parcours client",
+      "Étapes et points de contact entre le client et la marque."
+    ],
+    [
+      "ROPO",
+      "Recherche en ligne, puis achat en magasin."
+    ],
+    [
+      "Showrooming",
+      "Repérage en magasin, puis achat en ligne."
+    ],
+    [
+      "Omnicanal",
+      "Canaux fondus en une seule expérience d’achat."
     ]
   ]
 }

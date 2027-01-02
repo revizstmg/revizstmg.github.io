@@ -146,27 +146,27 @@
     "questions": [
       {
         "doc": 1,
-        "q": "La règle de droit est générale, impersonnelle, obligatoire et…",
+        "q": "« La règle de droit ne vise personne nommément » : quel caractère est décrit ?",
         "choices": [
-          "coercitive",
-          "facultative",
-          "secrète",
-          "religieuse"
+          "Son caractère impersonnel",
+          "Son caractère obligatoire",
+          "Son caractère coercitif",
+          "Son caractère général"
         ],
         "answer": 0,
-        "explain": "Coercitive : assortie de la contrainte / sanction de l’État. C’est le 4ᵉ caractère."
+        "explain": "Impersonnelle = elle ne désigne personne en particulier. Générale = elle s’applique à tous."
       },
       {
         "doc": 2,
-        "q": "Ce qui distingue une règle de droit d’une règle morale, c’est…",
+        "q": "Selon le document 2, de quoi relève la règle morale ?",
         "choices": [
-          "son caractère coercitif (la sanction de l’État)",
-          "sa longueur et le nombre d’articles qu’elle contient",
-          "son ancienneté dans la tradition de la société",
-          "la langue officielle dans laquelle elle est rédigée"
+          "De la conscience individuelle",
+          "De la croyance",
+          "De la contrainte de l’État",
+          "Du vote du Parlement"
         ],
         "answer": 0,
-        "explain": "La morale relève de la conscience : elle n’est pas assortie de la contrainte étatique."
+        "explain": "La morale relève de la conscience, la règle religieuse de la croyance ; seul le droit est assorti de la contrainte de l’État."
       },
       {
         "doc": 3,
@@ -182,15 +182,15 @@
       },
       {
         "doc": 3,
-        "q": "La QPC permet à un justiciable de…",
+        "q": "Dans la hiérarchie des normes, où se place la loi votée par le Parlement ?",
         "choices": [
-          "contester une loi qu’il juge contraire à la Constitution",
-          "écrire une nouvelle loi à la place du Parlement",
-          "juger un crime devant la cour d’assises",
-          "signer un contrat avec l’administration publique"
+          "Au-dessus des règlements, sous les traités",
+          "Au-dessus des traités, sous la Constitution",
+          "Au même rang que les décrets et arrêtés",
+          "Au-dessus de la Constitution"
         ],
         "answer": 0,
-        "explain": "Question Prioritaire de Constitutionnalité (depuis 2010)."
+        "explain": "Ordre : Constitution, traités et droit de l’Union européenne, lois, règlements."
       },
       {
         "doc": [
@@ -264,27 +264,27 @@
     "questions": [
       {
         "doc": 1,
-        "q": "La personnalité juridique est l’aptitude à…",
+        "q": "Comment le droit identifie-t-il une personne physique ?",
         "choices": [
-          "être titulaire de droits et d’obligations",
-          "voter une loi au Parlement chaque année",
-          "juger un litige entre deux justiciables",
-          "produire des biens et services marchands"
+          "Par un nom et un domicile",
+          "Par un nom et un siège social",
+          "Par son patrimoine et ses dettes",
+          "Par son métier et ses revenus"
         ],
         "answer": 0,
-        "explain": "Elle fait de l’être un sujet de droit."
+        "explain": "Une personne physique a un nom et un domicile ; une personne morale a un siège."
       },
       {
         "doc": 1,
-        "q": "Une association déclarée est une personne…",
+        "q": "Le patrimoine d’une personne morale est…",
         "choices": [
-          "morale",
-          "physique",
-          "sans patrimoine",
-          "incapable"
+          "distinct de celui de ses membres",
+          "partagé entre tous ses membres",
+          "identique à celui de son dirigeant",
+          "détenu par l’État"
         ],
         "answer": 0,
-        "explain": "Elle a un patrimoine propre, distinct de celui de ses membres."
+        "explain": "Une société ou une association déclarée a son propre patrimoine."
       },
       {
         "doc": 2,
@@ -379,27 +379,27 @@
     "questions": [
       {
         "doc": 1,
-        "q": "Le droit de percevoir les revenus d’un bien (ex. un loyer) est…",
+        "q": "Vendre ou détruire son bien, c’est exercer…",
         "choices": [
-          "le fructus",
-          "l’usus",
           "l’abusus",
+          "l’usus",
+          "le fructus",
           "l’usufruit"
         ],
         "answer": 0,
-        "explain": "Usus = utiliser ; fructus = revenus ; abusus = disposer."
+        "explain": "Abusus = disposer du bien ; usus = l’utiliser ; fructus = en percevoir les revenus."
       },
       {
-        "doc": 1,
-        "q": "Les caractères du droit de propriété sont…",
+        "doc": 3,
+        "q": "Que protège un brevet ?",
         "choices": [
-          "absolu, exclusif, perpétuel",
-          "général, impersonnel, obligatoire",
-          "certain, direct, personnel",
-          "oral, écrit, tacite"
+          "Une invention",
+          "Une marque",
+          "Un roman",
+          "Une photo"
         ],
         "answer": 0,
-        "explain": "Trois caractères, avec toutefois des limites."
+        "explain": "Le brevet protège une invention, la marque un signe distinctif, le droit d’auteur une œuvre."
       },
       {
         "doc": 3,
@@ -415,15 +415,15 @@
       },
       {
         "doc": 4,
-        "q": "En France, l’organisme qui veille à la protection des données personnelles est…",
+        "q": "Que peut reprocher Sarah à son ami ?",
         "choices": [
-          "la CNIL",
-          "la Cour de cassation",
-          "l’INSEE",
-          "l’Autorité de la concurrence"
+          "D’avoir publié son image sans son accord",
+          "D’avoir contrefait une marque déposée",
+          "D’avoir causé un trouble du voisinage",
+          "D’avoir pris une photo dans une soirée"
         ],
         "answer": 0,
-        "explain": "La CNIL applique le RGPD."
+        "explain": "Le droit à l’image suppose l’accord de la personne avant toute publication."
       },
       {
         "doc": [

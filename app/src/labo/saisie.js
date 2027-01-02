@@ -68,7 +68,7 @@ export function lireNombre(brut, { entier = false } = {}) {
   } else if (points === 1 && entier && /^\d{1,3}\.\d{3}$/.test(s)) {
     s = s.replace('.', '')
   }
-  if (!/^\d+(\.\d+)?$/.test(s)) return null
+  if (!/^(\d+(\.\d+)?|\.\d+)$/.test(s)) return null // « ,25 » vaut 0,25
   const n = Number(s)
   return Number.isFinite(n) ? signe * n : null
 }

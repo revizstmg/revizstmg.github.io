@@ -190,7 +190,6 @@ function CoachAIPage() {
                     <div key={d.date} className={`card p-3.5 ${d.isToday ? 'ring-2 ring-offset-2 ring-offset-transparent' : ''}`} style={d.isToday ? { '--tw-ring-color': 'var(--c-accent)' } : undefined}>
                       <div className="mb-2 flex items-center gap-2">
                         <span className="text-sm font-semibold">{d.isToday ? t('aiToday') : d.dayOffset === 1 ? t('aiTomorrow') : fmtDay(d.date, state.lang || 'fr')}</span>
-                        {d.isToday && <span className="chip" style={{ backgroundColor: 'var(--c-accent)22', color: 'var(--c-accent-texte)' }}>{t('aiToday')}</span>}
                         <span className="ml-auto text-xs text-slate-400">{d.items.length} thème{d.items.length > 1 ? 's' : ''}</span>
                       </div>
                       <div className="flex flex-wrap gap-2">

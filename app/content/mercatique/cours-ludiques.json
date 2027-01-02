@@ -1366,107 +1366,6 @@
       "explain": "Les ventes plafonnent : on ne conquiert plus, on retient et on se distingue."
      }
     ]
-   },
-   {
-    "h": "🚚 La politique de distribution : circuits direct, court, long",
-    "blocks": [
-     {
-      "t": "accroche",
-      "emoji": "💶",
-      "h": "Chiffre fictif",
-      "c": "Un paquet de café sort de la torréfaction à 12 € ; le grossiste le revend 16 €, l’épicier 20 € HT. Où sont passés les 8 € ? Dans les marges des deux intermédiaires du circuit."
-     },
-     {
-      "t": "p",
-      "c": "La **distribution** amène le produit au client via des **circuits** : **direct** (sans intermédiaire), **court** (un intermédiaire, en général un détaillant) ou **long** (plusieurs, typiquement un grossiste puis un détaillant)."
-     },
-     {
-      "t": "p",
-      "c": "Plus il y a d’intermédiaires, plus il y a de marges successives, donc plus le prix final tend à monter. En contrepartie, le produit peut être diffusé plus largement."
-     },
-     {
-      "t": "example",
-      "h": "Altitude",
-      "c": "Site propre = circuit direct. Épicerie fine = circuit court. Grossiste puis détaillant = circuit long."
-     },
-     {
-      "t": "p",
-      "c": "L’entreprise choisit aussi l’**intensité** de sa distribution. La **distribution intensive** consiste à être présent **partout** : boissons, snacks, achetés sans réfléchir."
-     },
-     {
-      "t": "p",
-      "c": "La **distribution sélective** limite la vente à des **points de vente choisis**, capables de conseiller (cosmétiques, électroménager). La **distribution exclusive** confie le produit à **très peu de distributeurs**, souvent un par zone : luxe, automobile haut de gamme."
-     },
-     {
-      "t": "tip",
-      "h": "Mnémo",
-      "c": "Intensive = Immense (partout). Sélective = Sur mesure (points choisis). Exclusive = Exceptionnelle (très peu). Le choix reste **cohérent** avec le positionnement : le luxe ne se vend pas partout."
-     },
-     {
-      "t": "table",
-      "h": "Notions et définitions",
-      "head": [
-       "Notion",
-       "Définition"
-      ],
-      "rows": [
-       [
-        "Circuit direct / court / long",
-        "Aucun / un / plusieurs intermédiaires entre producteur et consommateur"
-       ],
-       [
-        "Distribution intensive",
-        "Un maximum de points de vente (boissons, snacks)"
-       ],
-       [
-        "Distribution sélective",
-        "Points de vente choisis (cosmétiques, électroménager)"
-       ],
-       [
-        "Distribution exclusive",
-        "Très peu de distributeurs (luxe, automobile haut de gamme)"
-       ]
-      ]
-     },
-     {
-      "t": "defi",
-      "kind": "qcm",
-      "q": "Un producteur vend ses fraises à un supermarché, qui les revend aux clients. Quel circuit ?\nA) court\nB) direct\nC) long",
-      "a": "A : un seul intermédiaire, le supermarché (détaillant).",
-      "explain": "Direct = zéro intermédiaire ; long = plusieurs (grossiste puis détaillant)."
-     }
-    ]
-   },
-   {
-    "h": "📣 La politique de communication : média et hors-média",
-    "blocks": [
-     {
-      "t": "accroche",
-      "emoji": "🎬",
-      "h": "Dialogue",
-      "c": "— TV ou influenceur ?\n— Les deux, mais pas les mêmes outils.\n— Lequel est média ?"
-     },
-     {
-      "t": "p",
-      "c": "La **communication** fait connaître et aimer le produit. **Média** : achat d’espace publicitaire (TV, radio, presse, affichage, internet payant). **Hors-média** : promotion des ventes, relations publiques, marketing direct, contenus sur les **réseaux sociaux**, **influence**."
-     },
-     {
-      "t": "p",
-      "c": "**Commerciale**, elle vise à vendre un produit. **Institutionnelle**, elle valorise l’image de l’entreprise."
-     },
-     {
-      "t": "tip",
-      "h": "Mnémo",
-      "c": "Média : espace acheté. Hors-média : actions sans achat d’espace. Pub payante sur un réseau social = média ; contenu d’un influenceur partenaire = hors-média."
-     },
-     {
-      "t": "defi",
-      "kind": "erreur",
-      "q": "Repère l’erreur : « Une publicité payante à la TV est du hors-média, car elle vise le grand public. »",
-      "a": "Erreur : la TV est un média, car on achète un espace publicitaire.",
-      "explain": "Le critère n’est pas la taille du public mais l’achat d’espace publicitaire."
-     }
-    ]
    }
   ]
  },
@@ -1888,6 +1787,348 @@
       "q": "Pour redorer l’image d’une marque accusée de fast fashion, une campagne verte avec un bon slogan suffit.",
       "a": "Faux",
       "explain": "Sans actes ni preuves (label, matières recyclées certifiées, rapport chiffré), c’est du greenwashing, qui détruit la confiance une fois découvert."
+     }
+    ]
+   }
+  ]
+ },
+ "mkg-t5": {
+  "intro": "Ton offre est prête : comment arrive-t-elle jusqu’au client ? Seul ou avec des intermédiaires, en magasin, en ligne ou les deux à la fois : suis le produit, du producteur au panier.",
+  "sections": [
+   {
+    "h": "🚚 La politique de distribution : circuits direct, court, long",
+    "blocks": [
+     {
+      "t": "accroche",
+      "emoji": "💶",
+      "h": "Chiffre fictif",
+      "c": "Un paquet de café sort de la torréfaction à 12 € ; le grossiste le revend 16 €, l’épicier 20 € HT. Où sont passés les 8 € ? Dans les marges des deux intermédiaires du circuit."
+     },
+     {
+      "t": "p",
+      "c": "La **distribution** amène le produit au client via des **circuits** : **direct** (sans intermédiaire), **court** (un intermédiaire, en général un détaillant) ou **long** (plusieurs, typiquement un grossiste puis un détaillant)."
+     },
+     {
+      "t": "p",
+      "c": "Plus il y a d’intermédiaires, plus il y a de marges successives, donc plus le prix final tend à monter. En contrepartie, le produit peut être diffusé plus largement."
+     },
+     {
+      "t": "example",
+      "h": "Altitude",
+      "c": "Site propre = circuit direct. Épicerie fine = circuit court. Grossiste puis détaillant = circuit long."
+     },
+     {
+      "t": "p",
+      "c": "L’entreprise choisit aussi l’**intensité** de sa distribution. La **distribution intensive** consiste à être présent **partout** : boissons, snacks, achetés sans réfléchir."
+     },
+     {
+      "t": "p",
+      "c": "La **distribution sélective** limite la vente à des **points de vente choisis**, capables de conseiller (cosmétiques, électroménager). La **distribution exclusive** confie le produit à **très peu de distributeurs**, souvent un par zone : luxe, automobile haut de gamme."
+     },
+     {
+      "t": "tip",
+      "h": "Mnémo",
+      "c": "Intensive = Immense (partout). Sélective = Sur mesure (points choisis). Exclusive = Exceptionnelle (très peu). Le choix reste **cohérent** avec le positionnement : le luxe ne se vend pas partout."
+     },
+     {
+      "t": "table",
+      "h": "Notions et définitions",
+      "head": [
+       "Notion",
+       "Définition"
+      ],
+      "rows": [
+       [
+        "Circuit direct / court / long",
+        "Aucun / un / plusieurs intermédiaires entre producteur et consommateur"
+       ],
+       [
+        "Distribution intensive",
+        "Un maximum de points de vente (boissons, snacks)"
+       ],
+       [
+        "Distribution sélective",
+        "Points de vente choisis (cosmétiques, électroménager)"
+       ],
+       [
+        "Distribution exclusive",
+        "Très peu de distributeurs (luxe, automobile haut de gamme)"
+       ]
+      ]
+     },
+     {
+      "t": "defi",
+      "kind": "qcm",
+      "q": "Un producteur vend ses fraises à un supermarché, qui les revend aux clients. Quel circuit ?\nA) court\nB) direct\nC) long",
+      "a": "A : un seul intermédiaire, le supermarché (détaillant).",
+      "explain": "Direct = zéro intermédiaire ; long = plusieurs (grossiste puis détaillant)."
+     }
+    ]
+   },
+   {
+    "h": "🏬 Peut-on se passer d’intermédiaires ? Désintermédiation et franchise",
+    "blocks": [
+     {
+      "t": "accroche",
+      "emoji": "🧀",
+      "h": "Le dilemme de Nora",
+      "c": "Nora fabrique du fromage. À la ferme, elle garde toute la marge mais voit 30 clients par jour. En supermarché, elle en touche des milliers, avec une marge réduite."
+     },
+     {
+      "t": "p",
+      "c": "Un **intermédiaire** achète, stocke, transporte, conseille et rapproche le produit du client. Il rend un service, et prend une **marge** en échange."
+     },
+     {
+      "t": "p",
+      "c": "Internet permet la **désintermédiation** : le producteur vend en direct, sur son propre site. Mais de nouveaux intermédiaires apparaissent, comme les **places de marché** (marketplaces) et les comparateurs : c’est la **réintermédiation**."
+     },
+     {
+      "t": "p",
+      "c": "Pour couvrir un territoire, une enseigne organise un **réseau**. En **succursalisme**, elle possède ses magasins et en salarie les équipes. En **franchise**, le **franchiseur** apporte sa marque, son savoir-faire et son assistance ; le **franchisé**, commerçant **indépendant**, verse un droit d’entrée et des **redevances**. En **commerce associé** (coopérative), des indépendants se regroupent pour acheter et communiquer ensemble."
+     },
+     {
+      "t": "example",
+      "h": "Ouvrir une boulangerie",
+      "c": "En franchise, Sami profite d’une marque connue et d’une formation. En échange, il paie des redevances et applique les règles du réseau : recettes, décor, prix conseillés."
+     },
+     {
+      "t": "tip",
+      "h": "À retenir",
+      "c": "Supprimer l’intermédiaire ne supprime pas ses fonctions : il faut alors stocker, livrer et conseiller soi-même."
+     },
+     {
+      "t": "table",
+      "h": "Notions et définitions",
+      "head": [
+       "Notion",
+       "Définition"
+      ],
+      "rows": [
+       [
+        "Désintermédiation",
+        "Suppression d’intermédiaires entre producteur et client"
+       ],
+       [
+        "Réintermédiation",
+        "Arrivée de nouveaux intermédiaires, souvent numériques"
+       ],
+       [
+        "Franchise",
+        "Contrat qui permet à un indépendant d’exploiter une marque et un savoir-faire contre rémunération"
+       ],
+       [
+        "Succursalisme",
+        "Magasins détenus par l’enseigne"
+       ],
+       [
+        "Commerce associé",
+        "Indépendants regroupés sous une enseigne commune"
+       ],
+       [
+        "Place de marché",
+        "Site qui met en relation vendeurs et acheteurs"
+       ]
+      ]
+     },
+     {
+      "t": "defi",
+      "kind": "erreur",
+      "q": "Repère l’erreur : « Le franchisé est un salarié du franchiseur. »",
+      "a": "Erreur : le franchisé est un commerçant indépendant, lié par un contrat de franchise.",
+      "explain": "C’est le directeur d’une succursale qui est salarié de l’enseigne."
+     }
+    ]
+   },
+   {
+    "h": "🧭 Le parcours client : ROPO, showrooming et omnicanal",
+    "blocks": [
+     {
+      "t": "accroche",
+      "emoji": "📲",
+      "h": "Samedi après-midi",
+      "c": "Inès repère un manteau en ligne, l’essaie en boutique, compare le prix sur son téléphone, puis commande depuis le bus. Un seul achat, quatre étapes."
+     },
+     {
+      "t": "p",
+      "c": "Le **parcours client** est l’ensemble des **étapes et points de contact** entre le client et la marque, de l’idée d’achat jusqu’à l’après-vente."
+     },
+     {
+      "t": "p",
+      "c": "Deux comportements à connaître. **ROPO** (*research online, purchase offline*) : je cherche **en ligne**, j’achète **en magasin**. **Showrooming** : je regarde **en magasin**, j’achète **en ligne**, parfois chez un concurrent."
+     },
+     {
+      "t": "p",
+      "c": "L’entreprise s’adapte. **Multicanal** : plusieurs canaux, **séparés**. **Cross-canal** : des canaux **reliés** (commande en ligne, retrait en magasin). **Omnicanal** : des canaux **fondus** en une seule expérience, avec le même panier et le même compte partout."
+     },
+     {
+      "t": "p",
+      "c": "Les attentes changent aussi le choix du circuit : envie de local (**circuits courts**, avec un intermédiaire au plus), achats groupés ou entre particuliers (**distribution collaborative**), besoin de rapidité (drive, livraison)."
+     },
+     {
+      "t": "example",
+      "h": "Une librairie",
+      "c": "Multicanal : un site et un magasin sans lien. Cross-canal : réserver en ligne, retirer en boutique. Omnicanal : le libraire voit ta liste d’envies et le stock de tout le réseau."
+     },
+     {
+      "t": "tip",
+      "h": "Mnémo",
+      "c": "ROPO = je regarde en ligne, j’achète en magasin. Showrooming = l’inverse."
+     },
+     {
+      "t": "table",
+      "h": "Notions et définitions",
+      "head": [
+       "Notion",
+       "Définition"
+      ],
+      "rows": [
+       [
+        "Parcours client",
+        "Étapes et points de contact, de l’idée d’achat à l’après-vente"
+       ],
+       [
+        "ROPO",
+        "Recherche en ligne, achat en magasin"
+       ],
+       [
+        "Showrooming",
+        "Repérage en magasin, achat en ligne"
+       ],
+       [
+        "Multicanal",
+        "Plusieurs canaux séparés"
+       ],
+       [
+        "Cross-canal",
+        "Canaux reliés entre eux"
+       ],
+       [
+        "Omnicanal",
+        "Canaux fondus en une seule expérience"
+       ]
+      ]
+     },
+     {
+      "t": "defi",
+      "kind": "qcm",
+      "q": "Léo compare des casques en ligne, puis achète le sien en boutique. C’est du…\nA) showrooming\nB) ROPO\nC) drive",
+      "a": "B : recherche en ligne, achat hors ligne.",
+      "explain": "Le showrooming est l’inverse : repérage en magasin, achat en ligne."
+     }
+    ]
+   },
+   {
+    "h": "💻 Le numérique et la distribution : e-commerce et magasin connecté",
+    "blocks": [
+     {
+      "t": "accroche",
+      "emoji": "🛒",
+      "h": "Vrai ou faux ?",
+      "c": "« Internet va faire disparaître les magasins. » Pourtant, des marques nées en ligne ouvrent des boutiques. Pourquoi ? Pour toucher, essayer, être conseillé."
+     },
+     {
+      "t": "p",
+      "c": "Le **e-commerce** est la vente en ligne ; le **m-commerce**, la vente sur mobile. Les acteurs sont variés : **pure players** (uniquement en ligne), enseignes avec magasins (*click and mortar*) et **places de marché**."
+     },
+     {
+      "t": "p",
+      "c": "Le **point de vente se digitalise** : bornes, étiquettes électroniques, paiement mobile, vendeurs équipés de tablettes, réalité augmentée pour essayer une paire de lunettes."
+     },
+     {
+      "t": "p",
+      "c": "De nouveaux formats apparaissent : **drive**, **retrait en magasin**, **consigne automatique**, **boutique éphémère** (pop-up store)."
+     },
+     {
+      "t": "list",
+      "c": [
+       "**Intérêts** : zone de clientèle élargie, ouverture jour et nuit, données pour mieux conseiller.",
+       "**Limites** : coût de la livraison et des retours, impact écologique, concurrence forte, données à protéger."
+      ]
+     },
+     {
+      "t": "tip",
+      "h": "À retenir",
+      "c": "Le numérique ne remplace pas le magasin : il change son rôle (conseil, essai, retrait, expérience)."
+     },
+     {
+      "t": "table",
+      "h": "Notions et définitions",
+      "head": [
+       "Notion",
+       "Définition"
+      ],
+      "rows": [
+       [
+        "E-commerce",
+        "Vente de biens ou de services en ligne"
+       ],
+       [
+        "M-commerce",
+        "Vente en ligne sur mobile"
+       ],
+       [
+        "Pure player",
+        "Entreprise qui vend uniquement en ligne"
+       ],
+       [
+        "Drive",
+        "Commande en ligne, retrait en voiture ou à pied"
+       ],
+       [
+        "Boutique éphémère",
+        "Point de vente ouvert pour une courte durée"
+       ]
+      ]
+     },
+     {
+      "t": "defi",
+      "kind": "question",
+      "q": "Une marque vendue uniquement en ligne ouvre une boutique pendant trois semaines. Comment s’appelle ce format, et pourquoi le choisir ?",
+      "a": "Une boutique éphémère : elle fait connaître la marque et laisse essayer les produits, sans le coût d’un magasin permanent.",
+      "explain": "Le point de vente devient un lieu d’expérience autant que de vente."
+     }
+    ]
+   },
+   {
+    "h": "🍯 Étude de cas guidée — distribuer le miel de la ferme des Tilleuls",
+    "blocks": [
+     {
+      "t": "accroche",
+      "emoji": "🐝",
+      "h": "À toi de jouer",
+      "c": "Avant de lire la solution, choisis un circuit pour ce miel et note un avantage et une limite."
+     },
+     {
+      "t": "p",
+      "c": "**Énoncé.** La ferme des Tilleuls (fictive) produit 2 000 pots de miel par an. Elle hésite entre la vente à la ferme (9 € le pot), une épicerie fine qui lui achète le pot 6 €, et une place de marché qui prend 15 % de commission sur un prix de 9 €."
+     },
+     {
+      "t": "list",
+      "c": [
+       "**Vente à la ferme** (circuit direct) : 9 € par pot.",
+       "**Épicerie fine** (circuit court) : 6 € par pot, le prix payé par le détaillant.",
+       "**Place de marché** : 9 − 9 × 0,15 = 7,65 € par pot."
+      ]
+     },
+     {
+      "t": "p",
+      "c": "**Analyse.** La vente directe rapporte le plus par pot, mais demande du temps et touche peu de monde. L’épicerie apporte du conseil et une image soignée. La place de marché élargit la clientèle, mais il faut emballer, expédier, et payer la commission."
+     },
+     {
+      "t": "p",
+      "c": "**Recommandation.** Combiner : vente à la ferme et épiceries choisies, avec une réservation en ligne et un retrait à la ferme (cross-canal). Cela reste **cohérent** avec un produit artisanal, de qualité et local."
+     },
+     {
+      "t": "tip",
+      "h": "Méthode",
+      "c": "Compare les circuits sur trois critères : recette par unité, clientèle touchée, cohérence avec le positionnement."
+     },
+     {
+      "t": "defi",
+      "kind": "calcul",
+      "q": "La ferme vend 400 pots sur la place de marché à 9 €, avec 15 % de commission. Combien reçoit-elle ?",
+      "a": "400 × 9 = 3 600 € ; commission : 3 600 × 0,15 = 540 € ; elle reçoit 3 060 €.",
+      "explain": "On retire la commission du chiffre d’affaires : 3 600 − 540 = 3 060 €."
      }
     ]
    }

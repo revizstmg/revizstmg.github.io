@@ -24,7 +24,7 @@ describe('relecture économique : cours, corrigés et ressources assemblés',()=
   expect(piege).toContain('flux de production');expect(piege).not.toContain('richesse totale (niveau du pib)')
  })
  it('revenu disponible : aucune identité exacte proposée comme mauvaise réponse',()=>{
-  const q=docs['p1-eco-t3'].questions.find(q=>q.q==='La formule du revenu disponible est…')
+  const q=premiere.chapters.find(c=>c.id==='p1-eco-t3').games.find(g=>g.id==='p1-eco-t3-qcm').questions.find(q=>q.q==='La formule du revenu disponible est…')
   expect(q.choices[q.answer]).toBe('revenus primaires − prélèvements obligatoires + revenus de transfert')
   const rejected=q.choices.filter((_,i)=>i!==q.answer)
   expect(rejected).not.toContain('consommation + épargne')

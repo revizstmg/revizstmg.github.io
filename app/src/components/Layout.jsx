@@ -447,8 +447,8 @@ function Breadcrumb() {
   const TITRES_SANS_FIL = { '/parcours-avenir': 'Parcours Avenir', '/cours': 'Cours', '/seance': 'Séance du jour', '/mes-notes': 'Mes notes de classe', '/vacances': 'Vacances', '/parcours': 'Parcours personnalisé', '/changer': 'Changer de niveau', '/labo': 'Labo', '/scroll': 'Scroll', '/maths-mode': 'Maths', '/maths-reviser': 'Réviser les maths', '/jeu-maths': 'Le jeu de maths', '/sport-bac': 'Sport au bac', '/admin': 'Administration', '/labo/outils/couts': 'Outil : les coûts' }
   const dernier = crumbs.length > 1 ? crumbs[crumbs.length - 1].label : (TITRES_SANS_FIL[pathname.replace(/\/+$/, '')] || titreDeThemeOuvert(pathname, TITRES_SANS_FIL))
   useEffect(() => {
-    document.title = cleanCopy(dernier ? `${dernier} - RévizSTMG` : 'Révision bac STMG | RévizSTMG')
-  }, [dernier])
+    document.title = cleanCopy(dernier ? `${publicText(dernier)} - RévizSTMG` : publicText('Révision bac STMG | RévizSTMG'))
+  }, [dernier, publicText])
   // Lecteurs d'écran : le nom de la nouvelle page est annoncé (le changement se fait sans recharger le site).
   const [annonce, setAnnonce] = useState('')
   const premiere = useRef(true)
@@ -516,6 +516,8 @@ function SearchOverlay({ onClose }) {
             autoFocus
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing && results[0]) { e.preventDefault(); go(results[0]) } }}
+            enterKeyHint="search"
             placeholder={t('search') + '…'}
             className="w-full bg-transparent py-3 text-base outline-none placeholder:text-slate-400"
             aria-label={t('search')} title={t('search')}

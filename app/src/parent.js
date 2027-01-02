@@ -18,8 +18,8 @@ const clampInt = (v, min, max) => Math.max(min, Math.min(max, Math.round(v || 0)
 
 // Code à donner à ses parents : « P » suivi de 9 caractères lisibles tirés au
 // hasard (32 possibilités chacun, soit plus de 35 000 milliards de codes) :
-// impossible à deviner en essayant. Les anciens codes de 6 caractères restent
-// lisibles jusqu'à leur renouvellement.
+// impossible à deviner en essayant. Un ancien code de 6 caractères, que la base
+// ne lit plus, est remplacé.
 const ALPHABET_CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 export const LONGUEUR_CODE_PARENT = 10
 function nouveauCodeParent() {
@@ -27,10 +27,13 @@ function nouveauCodeParent() {
   return 'P' + Array.from(octets, (o) => ALPHABET_CODE[o % ALPHABET_CODE.length]).join('')
 }
 export function parentCode() {
-  return accountCode('parent', nouveauCodeParent)
+  return accountCode('parent', nouveauCodeParent, LONGUEUR_CODE_PARENT)
 }
+// « Code : PABCDEFGH2 » collé depuis un message : on garde le code, pas le texte autour.
 export function normParentCode(s) {
-  return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12)
+  const texte = String(s || '').toUpperCase()
+  const code = texte.match(/(?:^|[^A-Z0-9])(P[A-HJ-NP-Z2-9]{9})(?![A-Z0-9])/)?.[1]
+  return code || texte.replace(/[^A-Z0-9]/g, '').slice(0, 12)
 }
 
 // Le retrait attend les publications en cours avant de supprimer l'instantané.

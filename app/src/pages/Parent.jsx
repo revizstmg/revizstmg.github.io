@@ -44,7 +44,8 @@ export function aJour(row) {
 function parentSynthesis(child, tr) {
   const subs = Array.isArray(child.subjects) ? child.subjects : []
   const strengths = subs.filter((s) => (s.score || 0) >= 75).sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 3)
-  const toWork = subs.filter((s) => (s.score || 0) < 55).sort((a, b) => (a.score || 0) - (b.score || 0)).slice(0, 3)
+  // Une matière jamais ouverte n'est pas un point faible.
+  const toWork = subs.filter((s) => (s.score || 0) < 55 && ((s.score || 0) > 0 || (s.time || 0) > 0)).sort((a, b) => (a.score || 0) - (b.score || 0)).slice(0, 3)
   const name = child.name || tr('Votre enfant')
   const days = child.last_active ? Math.floor((Date.now() - new Date(child.last_active).getTime()) / 86400000) : null
   const streak = child.streak || 0
@@ -92,7 +93,7 @@ export default function Parent() {
       setChild(aJour(row) || null)
       if (row) setEnfants(rememberChild(c, row.name))
       if (!row) setError(t('parentNotFound'))
-    } catch { if (id === generation.current) setError(t('parentOffline')) }
+    } catch (e) { if (id === generation.current) setError(/patiente|trop d/i.test(e?.message || '') ? t('codeTooMany') : t('parentOffline')) }
     finally { if (id === generation.current) setLoading(false) }
   }, [t])
   useEffect(() => {
@@ -111,7 +112,7 @@ export default function Parent() {
       if (id !== generation.current) return
       if (row) { setLinkedChild(c); setLinked(c); setEnfants(rememberChild(c, row.name)); setChild(aJour(row)); setCode(''); setAjout(false) }
       else setError(t('parentNotFound'))
-    } catch { if (id === generation.current) setError(t('parentOffline')) }
+    } catch (e) { if (id === generation.current) setError(/patiente|trop d/i.test(e?.message || '') ? t('codeTooMany') : t('parentOffline')) }
     finally { if (id === generation.current) setLoading(false) }
   }
   const montrer = (c) => { generation.current++; setLinkedChild(c); setLinked(c); setChild(null); setLoading(false); setError(''); setAjout(false) }

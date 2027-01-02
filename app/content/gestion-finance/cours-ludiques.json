@@ -1237,8 +1237,8 @@
      {
       "t": "defi",
       "kind": "intrus",
-      "q": "Une seule proposition n’est pas une étape de la chaîne comptable. Laquelle ?\nA) Le journal\nB) Un slogan publicitaire\nC) Le grand livre\nD) La balance",
-      "a": "B) Un slogan publicitaire : ce n’est pas une étape de la chaîne comptable.",
+      "q": "Une seule proposition n’est pas une étape de la chaîne comptable. Laquelle ?\nA) Le journal\nB) Le rapprochement bancaire\nC) Le grand livre\nD) La balance",
+      "a": "B) Le rapprochement bancaire : c’est un contrôle, pas une étape de la chaîne.",
       "explain": "Chaîne : pièce → journal → grand livre → balance → documents de synthèse."
      }
     ]
@@ -1795,7 +1795,7 @@
      {
       "t": "list",
       "c": [
-       "**Avantages** : information saisie qu’une fois, donc on **gagne du temps** ; information **cohérente et à jour** ; si l’on ne ressaisit plus, on supprime les **erreurs** de recopie.",
+       "**Avantages** : l’information n’est saisie qu’une fois, donc on **gagne du temps** ; information **cohérente et à jour** ; si l’on ne ressaisit plus, on supprime les **erreurs** de recopie.",
        "**Limites** : **coût d’achat et d’installation** élevé ; il est rigide et impose une **conduite du changement** (les salariés adaptent leurs habitudes) ; **dépendance** envers un seul fournisseur et vulnérabilité en cas de **panne**."
       ]
      },
@@ -2593,7 +2593,7 @@
      },
      {
       "t": "p",
-      "c": "L’**emprunt bancaire** est un financement **externe par dette** : il permet l’**effet de levier**, avec un **coût** (intérêts) et plus de **risque**. Le **crédit-bail**, ou leasing, l’entreprise **loue le bien** avec option d’achat : **pas d’apport**, **souple**, mais **plus cher au total**."
+      "c": "L’**emprunt bancaire** est un financement **externe par dette** : il permet l’**effet de levier**, avec un **coût** (intérêts) et plus de **risque**. Avec le **crédit-bail** (ou leasing), l’entreprise **loue le bien** avec une option d’achat : **pas d’apport**, **souple**, mais **plus cher au total**."
      },
      {
       "t": "p",
@@ -2658,11 +2658,11 @@
      },
      {
       "t": "p",
-      "c": "La **liquidité générale** = **actif circulant aux dettes à court terme** : **supérieur à 1** souhaitable. L’**autonomie financière** = **capitaux propres au total du bilan** : au-delà de **30 %**, rassurant."
+      "c": "La **liquidité générale** = **actif circulant ÷ dettes à court terme** : **supérieur à 1** souhaitable. L’**autonomie financière** = **capitaux propres ÷ total du bilan** : au-delà de **30 %**, rassurant."
      },
      {
       "t": "p",
-      "c": "La **capacité de remboursement** = **dettes financières à la CAF** : nombre d’années de CAF pour rembourser, à garder **sous 4 ans**. La **solvabilité générale** = **total de l’actif au total des dettes** : supérieur à 1, l’actif comptable dépasse les dettes, mais ce repère n’est ni obligation légale universelle ni garantie de paiement."
+      "c": "La **capacité de remboursement** = **dettes financières ÷ CAF** : nombre d’années de CAF pour rembourser, à garder **sous 4 ans**. La **solvabilité générale** = **total de l’actif ÷ total des dettes** : supérieur à 1, l’actif comptable dépasse les dettes, mais ce repère n’est ni obligation légale universelle ni garantie de paiement."
      },
      {
       "t": "p",

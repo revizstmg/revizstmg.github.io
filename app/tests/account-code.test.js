@@ -30,7 +30,7 @@ for(const [name,code,publish] of [['parent',parentCode,()=>publishChildStats({na
   expect(code()).toBe(b)
  })
  it(`${name} : retrouve le code serveur du compte courant`,async()=>{
-  send.mockResolvedValue({json:async()=>[{code:'SERVEUR'}]})
-  await publish();expect(code()).toBe('SERVEUR')
+  send.mockResolvedValue({json:async()=>[{code:'PSERVEUR22'}]})
+  await publish();expect(code()).toBe('PSERVEUR22')
  })
 }

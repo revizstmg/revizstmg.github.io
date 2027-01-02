@@ -160,24 +160,24 @@
       },
       {
         "doc": 2,
-        "q": "Les trois conditions de la responsabilité civile sont…",
+        "q": "Selon le document 2, que se passe-t-il s’il manque le lien de causalité ?",
         "choices": [
-          "fait générateur, dommage, lien de causalité",
-          "faute, amende et peine prononcée par un juge",
-          "offre, acceptation et prix convenu entre les parties",
-          "salaire, contrat et lien de subordination juridique"
+          "La responsabilité civile n’est pas engagée",
+          "La réparation est seulement réduite de moitié",
+          "La victime doit porter plainte au pénal",
+          "Le dommage est présumé certain et direct"
         ],
         "answer": 0,
-        "explain": "Il faut un fait générateur, un dommage et un lien de causalité."
+        "explain": "Les trois éléments doivent être réunis : sans lien de causalité, pas de responsabilité civile."
       },
       {
         "doc": 2,
         "q": "Pour être réparable, le dommage doit notamment être…",
         "choices": [
           "certain, direct et personnel",
-          "ancien et oublié",
-          "ressenti par tous",
-          "sans gravité"
+          "grave, durable et public",
+          "prévu, chiffré et déclaré",
+          "volontaire, matériel et récent"
         ],
         "answer": 0,
         "explain": "Caractères du dommage réparable : certain, direct, personnel."
@@ -263,15 +263,15 @@
     "questions": [
       {
         "doc": 1,
-        "q": "Le critère déterminant du contrat de travail est…",
+        "q": "Selon le document 1, quels pouvoirs composent le lien de subordination ?",
         "choices": [
-          "le lien de subordination",
-          "le lieu de travail",
-          "la durée du contrat",
-          "le montant du salaire"
+          "Donner des ordres, contrôler, sanctionner",
+          "Recruter, former, rémunérer",
+          "Fixer les prix, vendre, livrer",
+          "Négocier, signer, résilier"
         ],
         "answer": 0,
-        "explain": "C’est la subordination juridique (ordres, contrôle, sanction)."
+        "explain": "Ces trois pouvoirs de l’employeur caractérisent la subordination."
       },
       {
         "doc": 2,
@@ -368,7 +368,7 @@
       {
         "id": 2,
         "title": "Document 2 — La société (art. 1832)",
-        "text": "Article 1832 du Code civil : la société naît d’un **contrat** par lequel des associés « affectent à une entreprise commune des biens ou leur industrie en vue de partager le bénéfice ». Trois éléments : des **apports**, l’**affectio societatis** (volonté de collaborer) et le partage des **bénéfices**. La société est une **personne morale** dont la responsabilité des associés est en principe **limitée aux apports**."
+        "text": "Article 1832 du Code civil : la société naît d’un **contrat** par lequel des associés « affectent à une entreprise commune des biens ou leur industrie en vue de partager le bénéfice ». Trois éléments : des **apports**, l’**affectio societatis** (volonté de collaborer) et le partage des **bénéfices**. La société est une **personne morale**. Dans une SARL ou une SAS, les associés ont une responsabilité **limitée à leurs apports**."
       },
       {
         "id": 3,
@@ -423,9 +423,9 @@
         "q": "La concurrence déloyale se sanctionne par…",
         "choices": [
           "une action en responsabilité civile",
-          "une peine de prison automatique",
-          "la dissolution de l’État",
-          "un brevet"
+          "une action en contrefaçon de brevet",
+          "une amende de l’inspection du travail",
+          "un recours devant le tribunal administratif"
         ],
         "answer": 0,
         "explain": "Il faut prouver fait générateur + préjudice + lien de causalité."

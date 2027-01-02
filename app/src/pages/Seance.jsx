@@ -41,6 +41,7 @@ function SeancePage() {
     return (
       <>
       <h1 className="sr-only">Séance du jour</h1>
+      <h2 className="sr-only">{tr(etape.titre)}</h2>
       <GameHost
         key={etape.id}
         game={jeu}

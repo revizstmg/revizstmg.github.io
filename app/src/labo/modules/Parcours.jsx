@@ -56,23 +56,26 @@ function Depart() {
   const av = avancement(exos, fait)
   const conseil = niveauConseille(av)
   const niveau = av.niveaux.some((x) => x.n === fait.niveau) ? fait.niveau : conseil
+  const bientot = NIVEAUX_EXO.filter((x) => x.n > Math.max(...av.niveaux.map((y) => y.n)) && !/^(p1-)?lng-/.test(labo.id))
   const infos = NIVEAUX_EXO.find((x) => x.n === niveau)
   const duNiveau = av.niveaux.find((x) => x.n === niveau).total
   const taille = progression.taille
-  const enCours = lireSeance(reprise.lire('seance'), exos)
+  const gardee = lireSeance(reprise.lire('seance'), exos)
+  const enCours = gardee && gardee.i < gardee.cles.length ? gardee : null // une séance finie ne se reprend pas
   const ouvrir = () => navigate(adresseLabo(labo, 'seance'))
   const commencer = () => { changerNiveau(niveau); reprise.ecrire('seance', neuve(exos, niveau, taille, fait)); ouvrir() }
   return (
     <div className="card labo-depart" data-depart>
       <fieldset>
         <legend className="sr-only">Niveau des exercices</legend>
-        <div className="labo-segments" style={{ '--n': av.niveaux.length }}>
+        <div className="labo-segments" style={{ '--n': av.niveaux.length + bientot.length }}>
           {av.niveaux.map(({ n, total, reussis }) => (
             <label key={n} className="labo-segment" data-niveau={n}>
               <input type="radio" name="labo-niveau" value={n} checked={n === niveau} onChange={() => changerNiveau(n)} />
               <span><b>{nomNiveau(n)}</b><small>{reussis}/{total}<span className="sr-only"> réussis</span></small></span>
             </label>
           ))}
+          {bientot.map(({ n }) => <span key={n} className="labo-segment labo-segment-bientot" data-niveau-bientot={n}><span><b>{nomNiveau(n)}</b><small>{T('bientôt')}</small></span></span>)}
         </div>
       </fieldset>
       <p className="text-sm" data-niveau-info aria-live="polite">{T(infos.quoi)}{niveau === conseil ? <strong> Conseillé pour toi.</strong> : ''}</p>

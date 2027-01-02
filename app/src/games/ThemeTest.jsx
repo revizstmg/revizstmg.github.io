@@ -12,6 +12,8 @@ import { Stars, Confetti, Rich } from '../components/ui.jsx'
 import { useT } from '../i18n.js'
 import { getSession } from '../auth.js'
 import Qcm from './Qcm.jsx'
+import { useRetourFerme } from '../retour.js'
+import { T } from '../localisation/phrase.js'
 
 // Un rechargement ne fait plus perdre le test en cours : même tirage, partie déjà faite conservée (cet onglet seulement).
 const cleReprise = (id) => `stmg_test_theme_v1:${getSession()?.user?.id || 'essai'}:${id}`
@@ -49,7 +51,7 @@ export default function ThemeTest({ theme, color, onExit }) {
 
   const [step, setStep] = useState(reprise?.step || 'intro') // intro | qcm | written | result
   const [qcmScore, setQcmScore] = useState(reprise?.qcmScore || { correct: 0, total: 0 })
-  const [writtenOk, setWrittenOk] = useState(0)
+  const [redige, setRedige] = useState(reprise?.redige || null) // avancée de la partie rédigée : { i, ok, answer, revealed }
   const [result, setResult] = useState(null)
 
   const hasQcm = test.qcm.length > 0
@@ -58,7 +60,10 @@ export default function ThemeTest({ theme, color, onExit }) {
   const qcmGame = useMemo(() => ({ type: 'qcm', title: 'Test — QCM', questions: test.qcm }), [test])
 
   // Le QCM se mélange à chaque montage : il repart du début s'il est interrompu, la partie rédigée garde son avancée.
-  useEffect(() => { ecrireReprise(theme.id, step === 'written' ? { test, step, qcmScore } : null) }, [step, test, qcmScore, theme.id])
+  useEffect(() => { ecrireReprise(theme.id, step === 'written' ? { test, step, qcmScore, redige } : null) }, [step, test, qcmScore, redige, theme.id])
+  // Partie rédigée : l'avancée est gardée, on ferme sans question. QCM : il repartirait du début, on demande.
+  const quitter = () => step !== 'qcm' || window.confirm(T('Quitter le test ? Tes réponses au QCM seront perdues.'))
+  useRetourFerme(onExit, { confirmer: quitter, actif: step === 'qcm' || step === 'written' })
 
   const finish = (qc, wOk) => {
     const total = qc.total + written.length
@@ -100,7 +105,7 @@ export default function ThemeTest({ theme, color, onExit }) {
     return (
       <div className="animate-pop-in">
         <div className="mb-3 flex items-center justify-between">
-          <button onClick={onExit} className="lien-retour">← {t('quit')}</button>
+          <button onClick={() => { if (quitter()) onExit() }} className="lien-retour">← {t('quit')}</button>
           <span className="chip bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300">{t('part1Qcm')}</span>
         </div>
         <Qcm
@@ -124,8 +129,10 @@ export default function ThemeTest({ theme, color, onExit }) {
       <WrittenPart
         items={written}
         color={color}
+        depart={redige}
+        onProgress={setRedige}
         onExit={onExit}
-        onDone={(ok) => { setWrittenOk(ok); finish(qcmScore, ok) }}
+        onDone={(ok) => finish(qcmScore, ok)}
       />
     )
   }
@@ -145,19 +152,20 @@ export default function ThemeTest({ theme, color, onExit }) {
       </p>
       <p className="mx-auto mt-2 max-w-md text-xs text-slate-400">{t('selfEvalNote2')}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
-        <button onClick={() => { setTirage((n) => n + 1); setStep('intro'); setResult(null); setQcmScore({ correct: 0, total: 0 }); setWrittenOk(0) }} className="btn-primary" style={{ backgroundColor: color }}>{t('retakeTest')}</button>
+        <button onClick={() => { setTirage((n) => n + 1); setStep('intro'); setResult(null); setQcmScore({ correct: 0, total: 0 }); setRedige(null) }} className="btn-primary" style={{ backgroundColor: color }}>{t('retakeTest')}</button>
         <button onClick={onExit} className="btn-ghost">{t('done')}</button>
       </div>
     </div>
   )
 }
 
-function WrittenPart({ items, color, onExit, onDone }) {
+function WrittenPart({ items, color, depart, onProgress, onExit, onDone }) {
   const t = useT()
-  const [i, setI] = useState(0)
-  const [revealed, setRevealed] = useState(false)
-  const [ok, setOk] = useState(0)
-  const [answer, setAnswer] = useState('')
+  const [i, setI] = useState(Math.min(depart?.i || 0, items.length - 1))
+  const [revealed, setRevealed] = useState(!!depart?.revealed)
+  const [ok, setOk] = useState(depart?.ok || 0)
+  const [answer, setAnswer] = useState(depart?.answer || '')
+  useEffect(() => { onProgress({ i, ok, answer, revealed }) }, [i, ok, answer, revealed]) // eslint-disable-line react-hooks/exhaustive-deps
   const it = items[i]
   const isCas = it.kind === 'cas'
   const style = it.style

@@ -4,6 +4,8 @@ import { useStore } from '../store.jsx'
 import { useT } from '../i18n.js'
 import { Confetti, ProgressBar } from '../components/ui.jsx'
 import { THEME_INDEX } from '../data/study.js'
+import { useRetourFerme } from '../retour.js'
+import { T } from '../localisation/phrase.js'
 
 function fmt(s) { const m = Math.floor(s / 60); return `${m}:${String(s % 60).padStart(2, '0')}` }
 
@@ -20,15 +22,19 @@ function mentionFor(note) {
 // Bac blanc chronométré : les questions défilent SANS correction, puis note /20
 // et corrigé détaillé à la fin. Le résultat met à jour la répétition espacée
 // (chaque thème couvert) et attribue des XP.
-export default function Exam({ questions, durationSec = 1200, color = '#7c3aed', onExit }) {
+// `reprise` ({ i, answers, endAt }) et `onProgress` gardent l'épreuve après un rechargement.
+export default function Exam({ questions, durationSec = 1200, color = '#7c3aed', onExit, reprise = null, onProgress = null }) {
   const t = useT()
   const { recordResult, addXp, noterReponses } = useStore()
-  const [i, setI] = useState(0)
-  const [answers, setAnswers] = useState({})
+  const [i, setI] = useState(reprise?.i || 0)
+  const [answers, setAnswers] = useState(reprise?.answers || {})
   const [submitted, setSubmitted] = useState(false)
   const [errorsOnly, setErrorsOnly] = useState(false)
-  const endAt = useRef(Date.now() + durationSec * 1000)
-  const [left, setLeft] = useState(durationSec)
+  const endAt = useRef(reprise?.endAt || Date.now() + durationSec * 1000)
+  const [left, setLeft] = useState(() => Math.max(0, Math.round((endAt.current - Date.now()) / 1000)))
+  const quitter = () => submitted || window.confirm(T('Quitter le bac blanc ? Tes réponses seront perdues.'))
+  useRetourFerme(onExit, { confirmer: quitter, actif: !submitted })
+  useEffect(() => { onProgress?.(submitted ? null : { i, answers, endAt: endAt.current }) }, [i, answers, submitted]) // eslint-disable-line react-hooks/exhaustive-deps
   const savedRef = useRef(false)
 
   const total = questions.length
@@ -93,7 +99,7 @@ export default function Exam({ questions, durationSec = 1200, color = '#7c3aed',
         <div className="text-center">
           <div className="text-5xl">{note >= 16 ? '🏆' : note >= 10 ? '👍' : '💪'}</div>
           <h3 className="mt-2 font-display text-xl font-semibold">{t('examResult')}</h3>
-          <div className="my-2 font-display text-5xl font-extrabold" style={{ color }}>{note}<span className="text-2xl text-slate-400">/20</span></div>
+          <div className="my-2 font-display text-5xl font-extrabold" style={{ color }}>{note.toLocaleString('fr-FR')}<span className="text-2xl text-slate-400">/20</span></div>
           <p className="font-semibold" style={{ color: mention.c }}>{mention.t}</p>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{correct} / {total} bonnes réponses · {answeredN} répondues · +{correct * 5} XP</p>
         </div>
@@ -160,7 +166,7 @@ export default function Exam({ questions, durationSec = 1200, color = '#7c3aed',
   return (
     <div className="animate-pop-in">
       <div className="mb-3 flex items-center justify-between">
-        <button onClick={onExit} className="lien-retour">← {t('quit')}</button>
+        <button onClick={() => { if (quitter()) onExit() }} className="lien-retour">← {t('quit')}</button>
         <span className={`chip gap-1.5 font-bold ${low ? 'animate-pulse text-rose-600 ring-1 ring-rose-300' : 'text-slate-600 ring-1 ring-slate-200 dark:text-slate-300 dark:ring-slate-700'}`}>⏱ {fmt(left)}</span>
       </div>
 

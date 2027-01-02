@@ -273,27 +273,27 @@
       },
       {
         "doc": 1,
-        "q": "Les deux facteurs de production sont…",
+        "q": "Comment la production non marchande est-elle financée ?",
         "choices": [
-          "le travail et le capital",
-          "l’offre et la demande",
-          "l’impôt et l’épargne",
-          "le prix et le salaire"
+          "Par les prélèvements obligatoires, surtout",
+          "Par la vente à un prix élevé",
+          "Par les bénéfices des entreprises cotées",
+          "Par l’exportation de services"
         ],
         "answer": 0,
-        "explain": "Travail + capital."
+        "explain": "Elle est gratuite ou presque : les impôts et cotisations la financent, avec des dons."
       },
       {
         "doc": 2,
-        "q": "La valeur ajoutée se calcule…",
+        "q": "Dans le document 4, laquelle de ces dépenses est une consommation intermédiaire ?",
         "choices": [
-          "production − consommations intermédiaires",
-          "production + salaires versés dans l’année",
-          "chiffre d’affaires + impôts payés à l’État",
-          "production × prix de vente moyen"
+          "La farine",
+          "Le salaire du vendeur",
+          "L’impôt sur les bénéfices",
+          "Le remboursement d’un emprunt"
         ],
         "answer": 0,
-        "explain": "VA = production − consommations intermédiaires."
+        "explain": "La farine est achetée à d’autres et détruite dans la production."
       },
       {
         "doc": 3,
@@ -377,39 +377,39 @@
     "questions": [
       {
         "doc": 1,
-        "q": "Les salaires sont des revenus…",
+        "q": "Un artisan à son compte perçoit un revenu…",
         "choices": [
+          "mixte",
           "du travail",
           "du capital",
-          "mixtes",
           "de transfert"
         ],
         "answer": 0,
-        "explain": "Travail = salaires ; capital = intérêts, loyers, dividendes."
+        "explain": "Le revenu d’un indépendant rémunère à la fois son travail et son capital."
       },
       {
         "doc": 2,
-        "q": "La redistribution consiste à…",
+        "q": "Parmi ces sommes, laquelle est un revenu de transfert ?",
         "choices": [
-          "prélever des prélèvements obligatoires et verser des revenus de transfert",
-          "produire des biens et des services marchands pour les vendre sur les marchés",
-          "fixer les prix de vente de tous les biens et services de l’économie",
-          "créer de la monnaie par l’intermédiaire des banques commerciales et de la banque centrale"
+          "Une allocation",
+          "Un salaire",
+          "Un dividende",
+          "Un loyer"
         ],
         "answer": 0,
-        "explain": "Elle corrige la répartition primaire."
+        "explain": "Les allocations, retraites et aides sont versées par la redistribution ; les autres sont des revenus primaires."
       },
       {
-        "doc": 2,
-        "q": "La formule du revenu disponible est…",
+        "doc": 3,
+        "q": "Le patrimoine net d’un ménage, c’est…",
         "choices": [
-          "revenus primaires − prélèvements obligatoires + revenus de transfert",
-          "revenus primaires + prélèvements obligatoires versés à l’État",
-          "salaires − TVA payée sur les achats de l’année",
-          "consommation − épargne"
+          "ses actifs moins ses dettes",
+          "ses revenus moins ses impôts",
+          "son épargne plus ses dettes",
+          "ses revenus moins ses dépenses"
         ],
         "answer": 0,
-        "explain": "On retranche les prélèvements et on ajoute les transferts. Le revenu disponible se partage ensuite entre consommation et épargne : leur somme est aussi égale au revenu disponible."
+        "explain": "Patrimoine brut = tous les actifs ; patrimoine net = on retire les dettes."
       },
       {
         "doc": 3,
@@ -515,28 +515,28 @@
         "explain": "L’autofinancement mobilise des ressources internes dégagées par l’activité et non distribuées ; un apport d’un actionnaire est externe."
       },
       {
-        "doc": 3,
-        "q": "Emprunter auprès d’une banque est un financement…",
+        "doc": 2,
+        "q": "Un nouvel actionnaire apporte 50 000 € à l’entreprise. Ce financement est…",
         "choices": [
-          "indirect",
-          "direct",
+          "externe",
           "interne",
-          "gratuit"
+          "indirect",
+          "un autofinancement"
         ],
         "answer": 0,
-        "explain": "La banque sert d’intermédiaire : financement indirect."
+        "explain": "L’argent vient de l’extérieur, même s’il augmente les capitaux propres."
       },
       {
         "doc": 3,
-        "q": "Une action est…",
+        "q": "Une entreprise émet des obligations. Elle obtient…",
         "choices": [
-          "une part de propriété de l’entreprise",
-          "un titre de dette émis par l’entreprise",
-          "un crédit bancaire accordé à l’entreprise",
-          "un impôt payé par les actionnaires"
+          "un prêt des investisseurs, sans banque",
+          "un prêt accordé par sa banque",
+          "de nouveaux propriétaires",
+          "une subvention publique"
         ],
         "answer": 0,
-        "explain": "Action = propriété ; obligation = dette."
+        "explain": "Une obligation est un titre de dette : c’est du financement direct, sur les marchés financiers."
       },
       {
         "doc": [

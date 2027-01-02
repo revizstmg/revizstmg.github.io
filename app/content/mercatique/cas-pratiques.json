@@ -149,5 +149,31 @@
         }
       ]
     }
+  ],
+  "mkg-t5": [
+    {
+      "title": "Vendre en direct ou par un détaillant",
+      "context": "Une savonnerie vend un savon 8 € HT sur son site, ou 5 € HT à une boutique. Chaque savon coûte 3 € à fabriquer. L’envoi d’un savon vendu en ligne coûte 2 €, à la charge de la savonnerie.",
+      "questions": [
+        {
+          "q": "Calcule ce qu’il reste par savon vendu en ligne (en €).",
+          "a": "3",
+          "num": true,
+          "e": "8 − 3 − 2 = 3 €."
+        },
+        {
+          "q": "Calcule ce qu’il reste par savon vendu à la boutique (en €).",
+          "a": "2",
+          "num": true,
+          "e": "5 − 3 = 2 €."
+        },
+        {
+          "q": "La boutique achète 600 savons. Combien reste-t-il au total (en €) ?",
+          "a": "1200",
+          "num": true,
+          "e": "600 × 2 = 1 200 €."
+        }
+      ]
+    }
   ]
 }

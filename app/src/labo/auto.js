@@ -128,12 +128,22 @@ const TIRAGES = 8
 const netTitre = (t) => cle(t).replace(/[^\p{L}\d]+/gu, ' ').trim()
 const graineDe = (t) => { let h = 2166136261; for (const c of String(t)) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0; return h }
 // Niveau d'après le calcul demandé : une opération (facile), deux ou trois (moyen), davantage (difficile).
-const niveauCalcul = (m) => { const n = (String(m.reponse).replace(/^\s*-/, '').match(/[-+*/^]/g) || []).length; return n <= 1 ? 1 : n <= 3 ? 2 : 3 }
+// « ÷ 100 » (un pourcentage) ne compte pas, et un raisonnement (logarithme, équation, seuil, dérivée…) vaut un cran de plus.
+const RAISONNER = /log\(|log |résous|plus petit entier|à partir de quel|première semaine|au bout de combien|en combien d|tangente|dérivée|C′|f′|taux (?:annuel |mensuel )?moyen|indépendant|sachant/i
+export const niveauCalcul = (m) => {
+  if (m.niveau) return m.niveau
+  const n = (String(m.reponse).replace(/^\s*-/, '').replace(/\/100\b|\*100\b/g, '').match(/[-+*/^]/g) || []).length
+  return Math.min(3, (n <= 1 ? 1 : n <= 3 ? 2 : 3) + (RAISONNER.test(m.question) ? 1 : 0))
+}
 export async function calculsDuChapitre(themeId, titre, section) {
   const [{ CHAPITRES }, { instancier }] = await Promise.all([import('../data/jeuChapitres.js'), import('../data/jeuModeles.js')])
   const chapitre = (CHAPITRES[themeId] || []).find((c) => netTitre(c.titre) === netTitre(titre))
+  // Un modèle déjà proposé par un chapitre précédent du même thème n'y revient pas.
+  const deja = new Set()
+  for (const c of CHAPITRES[themeId] || []) { if (c === chapitre) break; for (const n of c.notions || []) for (const m of n.modeles || []) deja.add(m.question) }
   const vues = new Set(), out = []
   ;(chapitre?.notions || []).forEach((n) => (n.modeles || []).forEach((m, k) => {
+    if (deja.has(m.question)) return
     const rnd = creerRng(graineDe(`${themeId}:${n.id}:${k}`))
     for (let i = 0; i < TIRAGES; i++) {
       const q = instancier(m, 'lea', rnd)

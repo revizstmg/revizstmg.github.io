@@ -10,7 +10,7 @@ test('renouveler le code parent : nouveau code de 10 caractères, ancien effacé
   const erreurs = await preparer(page, etatEleve({ parentShare: true }))
   await page.addInitScript((s) => {
     localStorage.setItem('stmg_session', JSON.stringify(s))
-    localStorage.setItem(`stmg_parent_code:${s.user.id}`, 'PABC23')
+    localStorage.setItem(`stmg_parent_code:${s.user.id}`, 'PABCDEF234')
     delete window.Notification
   }, SESSION)
   const journal = []
@@ -27,7 +27,7 @@ test('renouveler le code parent : nouveau code de 10 caractères, ancien effacé
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto('./#/moi?section=reglages')
   await attendreAccueil(page)
-  await expect(page.getByText('PABC23', { exact: true })).toBeVisible()
+  await expect(page.getByText('PABCDEF234', { exact: true })).toBeVisible()
   page.once('dialog', (d) => d.accept())
   await page.getByRole('button', { name: 'Renouveler le code' }).click()
   await expect(page.getByText('Nouveau code créé. Donne-le à tes parents.')).toBeVisible()

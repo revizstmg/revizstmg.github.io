@@ -148,8 +148,14 @@ export function examSubjects(track) {
   return subjectsForTrack(track).filter((s) => !s.comingSoon && (s.chapters || []).length)
 }
 
-// Objectifs du jour : les thèmes prioritaires (stables dans la journée).
-export function dailyPlan(state, track, today = todayKey(), n = 4) {
+// Objectifs du jour : les thèmes prioritaires. `figes` : la liste déjà choisie aujourd'hui,
+// gardée telle quelle pour qu'un objectif réussi soit coché au lieu d'être remplacé.
+export function dailyPlan(state, track, today = todayKey(), n = 4, figes = null) {
+  if (figes?.length) {
+    const themes = new Map(programmeThemes(track).map((t) => [t.themeId, t]))
+    const liste = figes.map((id) => themes.get(id)).filter(Boolean)
+    if (liste.length === figes.length) return liste.map((t) => ({ ...t, done: state.srs?.[t.themeId]?.last === today }))
+  }
   const eligible = new Set(programmeThemes(track).map((t) => t.themeId))
   const queue = reviewQueue(state, track, today).filter((t) => eligible.has(t.themeId))
   const srs = state.srs || {}
@@ -169,4 +175,15 @@ export function dailyPlan(state, track, today = todayKey(), n = 4) {
   }
   const chosen = balanced.slice(0, n)
   return chosen.map((t) => ({ ...t, done: srs[t.themeId]?.last === today }))
+}
+
+// La liste du jour, gardée sur l'appareil par compte et par filière.
+export function objectifsDuJour(state, track, today = todayKey()) {
+  const cle = `stmg_objectifs_v1:${state.account?.id || 'essai'}`
+  const piste = `${track?.level}:${track?.specialty || ''}`
+  let figes = null
+  try { const v = JSON.parse(localStorage.getItem(cle)); if (v?.jour === today && v.piste === piste && Array.isArray(v.ids)) figes = v.ids } catch { /* stockage indisponible */ }
+  const plan = dailyPlan(state, track, today, 4, figes)
+  try { if (!figes && plan.length) localStorage.setItem(cle, JSON.stringify({ jour: today, piste, ids: plan.map((t) => t.themeId) })) } catch { /* stockage indisponible */ }
+  return plan
 }

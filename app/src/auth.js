@@ -161,6 +161,7 @@ export async function authFetch(url, opts = {}) {
 // partagé). L'adresse doit figurer dans les « Redirect URLs » de Supabase.
 export async function signUp({ email, password, data: meta }) {
   // `data` : métadonnées du compte (ex. { source } : comment l'élève a connu RévizSTMG), gardées par Supabase Auth.
+  noterRetour(JOURNEE)
   const data = await gotrue(`signup?redirect_to=${encodeURIComponent(oauthRedirectTarget())}`, meta ? { email, password, data: meta } : { email, password })
   if (data.access_token) { saveSession(data); return { needsConfirm: false } }
   return { needsConfirm: true }
@@ -208,7 +209,10 @@ function oauthRedirectTarget() {
   return window.location.origin + window.location.pathname
 }
 const CLE_RETOUR = 'stmg_oauth_demande'
-const retourAttendu = () => { try { return Date.now() - Number(localStorage.getItem(CLE_RETOUR) || 0) < 15 * 60000 } catch { return true } }
+const QUART_D_HEURE = 15 * 60000, JOURNEE = 24 * 3600000
+// Retour attendu jusqu'à cette heure : un quart d'heure chez Google ou Apple, une journée pour un lien reçu par e-mail.
+const noterRetour = (duree) => { try { localStorage.setItem(CLE_RETOUR, String(Date.now() + duree)) } catch { /* stockage indisponible */ } }
+const retourAttendu = () => { try { return Date.now() < Number(localStorage.getItem(CLE_RETOUR) || 0) } catch { return true } }
 const oublierRetour = () => { try { localStorage.removeItem(CLE_RETOUR) } catch { /* stockage indisponible */ } }
 // Le rôle choisi (élève ou professeur) avant de partir chez le fournisseur est retrouvé au retour.
 const CLE_ROLE = 'stmg_oauth_role'
@@ -217,7 +221,7 @@ export function roleDemande() {
 }
 export function signInWithOAuth(provider, role) {
   try { if (role === 'prof') sessionStorage.setItem(CLE_ROLE, role); else sessionStorage.removeItem(CLE_ROLE) } catch { /* stockage indisponible */ }
-  try { localStorage.setItem(CLE_RETOUR, String(Date.now())) } catch { /* stockage indisponible */ }
+  noterRetour(QUART_D_HEURE)
   const params = new URLSearchParams({ provider, redirect_to: oauthRedirectTarget() })
   // Google : forcer le SÉLECTEUR de compte (« Choisissez un compte ») pour que
   // l'utilisateur choisisse directement parmi ses comptes déjà connectés, sans
@@ -253,7 +257,8 @@ async function getUser(token) {
 }
 // Consomme le retour OAuth : enregistre la session, nettoie l'URL. Renvoie
 // { ok, user } en cas de succès, { error } en cas d'échec, null si rien à faire.
-export async function consumeOAuthRedirect() {
+// `confirmer(email)` : question posée quand personne n'a demandé ce lien sur cet appareil.
+export async function consumeOAuthRedirect(confirmer = () => true) {
   const h = (window.location.hash || '').replace(/^#\/?/, '')
   const params = new URLSearchParams(h)
   const cleanHash = () => { try { history.replaceState(null, '', window.location.pathname + window.location.search) } catch { /* ignore */ } }
@@ -270,6 +275,8 @@ export async function consumeOAuthRedirect() {
     // Un lien piégé ne doit pas remplacer en silence le compte ouvert par un autre : seul un retour demandé ici le peut.
     const ouvert = getSession()?.user?.id
     if (ouvert && ouvert !== user.id && !retourAttendu()) throw new Error('Tu es déjà connecté à un autre compte. Déconnecte-toi d’abord.')
+    // Personne n'a demandé ce lien sur cet appareil : on dit quel compte il ouvre avant d'y verser quoi que ce soit.
+    if (ouvert !== user.id && !retourAttendu() && !confirmer(user.email || '')) throw new Error('Connexion annulée : ce lien n’ouvrait pas ton compte.')
     oublierRetour()
     saveSession({ access_token, refresh_token: params.get('refresh_token'), expires_in: params.get('expires_in'), user })
     return { ok: true, user, recuperation }
@@ -279,6 +286,7 @@ export async function consumeOAuthRedirect() {
 // Mot de passe oublié : envoie un e-mail de récupération (lien + code OTP selon
 // le modèle d'e-mail configuré dans Supabase).
 export async function requestPasswordReset(email) {
+  noterRetour(JOURNEE)
   await gotrue(`recover?redirect_to=${encodeURIComponent(oauthRedirectTarget())}`, { email })
   return true
 }

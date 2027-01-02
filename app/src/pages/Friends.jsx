@@ -44,7 +44,7 @@ function FriendsPage() {
 
   const myName = nomPublic(state.profile) || 'Élève'
   // « reseau » : la phrase « tu peux réessayer » n'a de sens que pour une panne.
-  const echec = (e) => (e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? { kind: 'err', text: t('msgTooFast') } : e?.status === 403 ? { kind: 'err', text: t('friendsNoMore') } : e?.message === 'demande_annulee' ? { kind: 'err', text: t('friendReqCancelled') } : { kind: 'err', reseau: true, text: t('friendsOffline') })
+  const echec = (e) => (e?.status === 400 && /patiente|trop d/i.test(e.message || '') ? { kind: 'err', text: t(/codes/i.test(e.message) ? 'codeTooMany' : 'msgTooFast') } : e?.status === 403 ? { kind: 'err', text: t('friendsNoMore') } : e?.message === 'demande_annulee' ? { kind: 'err', text: t('friendReqCancelled') } : { kind: 'err', reseau: true, text: t('friendsOffline') })
   const code = friendCode()
   const subjects = useMemo(() => subjectsForTrack(state.track).filter((s) => !s.comingSoon && (s.chapters || []).length), [state.track])
   const allThemes = useMemo(() => {
@@ -367,7 +367,7 @@ function FriendsPage() {
           <section className="card p-5">
             <h2 className="mb-2 font-display text-lg font-semibold">{t('addFriend')}</h2>
             <div className="flex gap-2">
-              <input value={input} onChange={(e) => setInput(normFriendCode(e.target.value))} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder={t('friendCodePlaceholder')} maxLength={6}
+              <input value={input} onChange={(e) => setInput(normFriendCode(e.target.value))} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder={t('friendCodePlaceholder')}
                 className="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2.5 font-display text-lg font-semibold uppercase tracking-widest outline-none focus:border-[color:var(--c-accent)] dark:border-slate-700 dark:bg-slate-800" aria-label={t('addFriend')} />
               <button onClick={add} disabled={busy || normFriendCode(input).length < 4} className="btn-primary shrink-0 disabled:opacity-40" style={{ backgroundColor: 'var(--c-accent-fort)' }}>{t('send')}</button>
             </div>

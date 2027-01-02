@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from '../store.jsx'
 import { useT } from '../i18n.js'
-import { signIn, signUp, fetchProfile, upsertProfile, getSession } from '../auth.js'
+import { signIn, fetchProfile, getSession } from '../auth.js'
+import { creerMonCompte } from './CompteRequis.jsx'
 import NavigationTabs from './NavigationTabs.jsx'
-import { normalizeCode } from '../leaderboard.js'
 import { isStandalone } from '../pwa.js'
 import { InstallLock } from './InstallApp.jsx'
 import { useFenetreClavier } from './clavier.js'
@@ -57,37 +57,26 @@ const AVATARS = ['🦉', '🎓', '⭐', '🚀', '🐱', '🦊', '🐧', '🌸', 
 const BANNER_PRESETS = ['#c8a24e', '#2b6cb0', '#0f766e', '#7c3aed', '#db2777', '#ea580c', '#dc2626', '#0891b2']
 
 export default function Customizer({ onClose }) {
-  const { state, setCustomTheme, resetCustomTheme, setTheme, setPhoto, setAccount, restoreAccount, logout: logoutAccount } = useStore()
+  const { state, setCustomTheme, resetCustomTheme, setTheme, setPhoto, restoreAccount, logout: logoutAccount } = useStore()
   const t = useT()
   const ct = state.customTheme || {}
   const photo = state.profile?.photo || ''
 
   // --- Compte (connexion / création) pour les utilisateurs déjà installés ---
   const session = getSession()
-  const [aMode, setAMode] = useState('login') // 'login' | 'create'
-  const [aRole, setARole] = useState('eleve')
   const [aEmail, setAEmail] = useState('')
   const [aPass, setAPass] = useState('')
   const [aBusy, setABusy] = useState(false)
   const [aErr, setAErr] = useState('')
-  const [aInfo, setAInfo] = useState('')
 
   const doAuth = async () => {
-    setAErr(''); setAInfo('')
+    setAErr('')
     if (!/\S+@\S+\.\S+/.test(aEmail.trim()) || aPass.length < 6) { setAErr(t('emailField') + ' / ' + t('passwordField')); return }
     setABusy(true)
     try {
-      if (aMode === 'login') {
-        await signIn({ email: aEmail.trim(), password: aPass })
-        const prof = await fetchProfile()
-        restoreAccount(prof, getSession())
-      } else {
-        const { needsConfirm } = await signUp({ email: aEmail.trim(), password: aPass })
-        if (needsConfirm) { setAInfo(t('confirmEmailMsg')); setAMode('login'); setABusy(false); return }
-        const name = `${state.profile?.firstName || ''} ${state.profile?.lastName || ''}`.trim()
-        await upsertProfile({ role: aRole, name, level: state.track?.level || null, specialty: state.track?.specialty || null, class_code: normalizeCode(state.classCode) || null, photo: state.profile?.photo || null })
-        setAccount({ id: getSession()?.user?.id, email: aEmail.trim(), role: aRole })
-      }
+      await signIn({ email: aEmail.trim(), password: aPass })
+      const prof = await fetchProfile()
+      restoreAccount(prof, getSession())
       setAEmail(''); setAPass('')
     } catch (e) { setAErr(e?.message || 'Erreur') } finally { setABusy(false) }
   }
@@ -197,23 +186,14 @@ export default function Customizer({ onClose }) {
               </div>
             ) : (
               <div className="rounded-xl px-3 py-3" style={{ boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--c-accent) 22%, transparent)' }}>
-                <div className="mb-2 flex gap-2">
-                  <Chip active={aMode === 'login'} onClick={() => setAMode('login')}>{t('loginTab')}</Chip>
-                  <Chip active={aMode === 'create'} onClick={() => setAMode('create')}>{t('createAccount')}</Chip>
-                </div>
-                {aMode === 'create' && (
-                  <div className="mb-2 flex gap-2">
-                    <Chip active={aRole === 'eleve'} onClick={() => setARole('eleve')}>🎓 {t('roleStudent')}</Chip>
-                    <Chip active={aRole === 'prof'} onClick={() => setARole('prof')}>🧑‍🏫 {t('roleTeacher')}</Chip>
-                  </div>
-                )}
                 <input type="email" value={aEmail} onChange={(e) => setAEmail(e.target.value)} placeholder={t('emailField')} className="mb-2 w-full rounded-lg border border-[color-mix(in_srgb,var(--c-accent)_30%,transparent)] bg-transparent px-3 py-2 text-sm outline-none" maxLength={80} />
                 <input type="password" value={aPass} onChange={(e) => setAPass(e.target.value)} placeholder={t('passwordField')} className="w-full rounded-lg border border-[color-mix(in_srgb,var(--c-accent)_30%,transparent)] bg-transparent px-3 py-2 text-sm outline-none" maxLength={72} />
                 {aErr && <p className="mt-2 text-xs font-semibold text-rose-600">{aErr}</p>}
-                {aInfo && <p className="mt-2 text-xs font-semibold text-emerald-700">{aInfo}</p>}
                 <button onClick={doAuth} disabled={aBusy} className="btn-primary mt-3 w-full !min-h-0 !py-2 text-sm">
-                  {aBusy ? t('pleaseWait') : aMode === 'login' ? t('loginTab') : t('createMyAccount')}
+                  {aBusy ? t('pleaseWait') : t('loginTab')}
                 </button>
+                {/* Une seule inscription sur le site : celle de l'accueil (règles de mot de passe, accord, essai repris). */}
+                <button type="button" onClick={() => { onClose?.(); creerMonCompte() }} className="btn-ghost mt-2 w-full text-sm">{t('createMyAccount')}</button>
               </div>
             )}
           </div>

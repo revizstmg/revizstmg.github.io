@@ -923,7 +923,7 @@ export function StoreProvider({ children }) {
 
   // Défi du jour : à la fin du défi, une seule récompense par jour. La série
   // augmente si le défi de la veille a été relevé, sinon elle repart à 1.
-  const completeDailyChallenge = useCallback((pct = 0, jour = todayKey()) => setState((p) => {
+  const completeDailyChallenge = useCallback((pct = 0, jour = todayKey(), { correct = 0, total = 0 } = {}) => setState((p) => {
     // Commencé avant minuit : le défi compte pour le jour où il a commencé.
     const day = daysBetween(jour, todayKey()) === 1 ? jour : todayKey()
     const dc = p.dailyChallenge || { last: null, streak: 0, best: 0 }
@@ -932,7 +932,7 @@ export function StoreProvider({ children }) {
     const streak = gap === 1 ? (dc.streak || 0) + 1 : 1
     const best = Math.max(dc.best || 0, streak)
     const bonus = 30 + Math.round((Math.max(0, Math.min(100, pct)) / 100) * 30) + Math.min(30, streak * 3)
-    return evaluateBadges({ ...p, xp: p.xp + bonus, coins: (p.coins || 0) + bonus, shopWalletUpdatedAt: walletRevision(p), dailyChallenge: { last: day, streak, best, lastBonus: bonus }, _uniques: [{ nom: `d~${day.slice(2).replaceAll('-', '')}`, xp: [bonus, 0], coins: [bonus, 0] }] })
+    return evaluateBadges({ ...p, totalAnswers: (p.totalAnswers || 0) + total, correctAnswers: (p.correctAnswers || 0) + correct, xp: p.xp + bonus, coins: (p.coins || 0) + bonus, shopWalletUpdatedAt: walletRevision(p), dailyChallenge: { last: day, streak, best, lastBonus: bonus }, _uniques: [{ nom: `d~${day.slice(2).replaceAll('-', '')}`, xp: [bonus, 0], coins: [bonus, 0] }] })
   }), [evaluateBadges])
 
   // Inscription : applique en une fois le profil, la filière, les chapitres
@@ -952,9 +952,8 @@ export function StoreProvider({ children }) {
 
   // Remise à zéro de la progression : le compte, le profil, la classe et les réglages restent.
   const resetAll = useCallback(() => { viderLabo(latestState.current.account?.id || 'invite'); setRaw((p) => {
-    if (!p.account?.id) return emptyState()
     const vide = emptyState()
-    const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'reminder', 'parentShare', 'bacDate',
+    const garde = ['account', 'profile', 'track', 'onboarded', 'classCode', 'teacherClasses', 'studyLanguages', 'lang', 'theme', 'customTheme', 'a11y', 'tabs', 'reminder', 'parentShare', 'bacDate',
       // Ce que l'élève a écrit, et les personnes bloquées, ne sont pas de la « progression ».
       'amisBloques', 'likes', 'gardes', 'notesCartes', 'notes', 'notesClasse', 'fiches', 'savedDecks', 'grandOral', 'etudeGestion']
     for (const k of garde) if (p[k] !== undefined) vide[k] = p[k]
@@ -1160,29 +1159,29 @@ export function useStudyTimer(themeId = null) { useActivityTimer(themeId || STUD
 
 // ---- Calculs de progression dérivés de l'état ----------------------------
 // Maîtrise d'un thème (« chapterId » : identifiant historique du thème) :
-// - chaque chapitre du cours compte ses 3 meilleurs exercices (un chapitre est
-//   maîtrisé quand 3 de ses exercices sont réussis à 100 %, ou tous s'il en a
-//   moins) ; un chapitre sans exercice ne compte pas ;
+// - chaque chapitre du cours compte ses 2 meilleurs exercices (un chapitre est
+//   maîtrisé quand 2 de ses exercices sont réussis à 100 %, autant que l'offre
+//   gratuite en ouvre, ou le seul s'il n'en a qu'un) ; un chapitre sans exercice ne compte pas ;
 // - la maîtrise du thème est la moyenne de ses chapitres, ou le résultat du
 //   test du thème s'il est meilleur (le test couvre tout le thème).
 // Les modes transverses (bac blanc, défi, coach) ne comptent pas ici.
+// Maîtrise de chaque chapitre du cours d'un thème (null : chapitre sans exercice).
+export function scoresDesChapitres(state, chapterId) {
+  const nb = exercicesParChapitre(chapterId)
+  const parChapitre = nb.map(() => [])
+  for (const [id, pct] of Object.entries(state.chapters[chapterId]?.games || {})) {
+    const i = chapitreDuJeu(chapterId, id)
+    if (i != null && i < nb.length) parChapitre[i].push(Number(pct) || 0)
+  }
+  return nb.map((k, i) => (k ? parChapitre[i].sort((a, b) => b - a).slice(0, k).reduce((a, b) => a + b, 0) / k : null))
+}
+
 export function chapterScore(state, chapterId) {
   if (!ALL_CHAPTERS[chapterId]) return 0
   const rec = state.chapters[chapterId]
   if (!rec) return 0
-  const nb = exercicesParChapitre(chapterId)
-  const parChapitre = nb.map(() => [])
-  for (const [id, pct] of Object.entries(rec.games || {})) {
-    const i = chapitreDuJeu(chapterId, id)
-    if (i != null && i < nb.length) parChapitre[i].push(Number(pct) || 0)
-  }
-  let somme = 0, comptes = 0
-  nb.forEach((k, i) => {
-    if (!k) return
-    somme += parChapitre[i].sort((a, b) => b - a).slice(0, k).reduce((a, b) => a + b, 0) / k
-    comptes++
-  })
-  const moyenne = comptes ? somme / comptes : 0
+  const scores = scoresDesChapitres(state, chapterId).filter((x) => x != null)
+  const moyenne = scores.length ? scores.reduce((a, b) => a + b, 0) / scores.length : 0
   return Math.min(100, Math.round(Math.max(moyenne, rec.quiz || 0)))
 }
 

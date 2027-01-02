@@ -23,7 +23,7 @@ La clé reste **côté serveur** (secret Supabase) : jamais dans l'application.
 ```bash
 # à la racine du dépôt
 supabase link --project-ref wyydagcjkbivtbuhbzon
-supabase functions deploy fiche-vision --no-verify-jwt
+supabase functions deploy fiche-vision
 supabase secrets set GEMINI_API_KEY=AIza...        # ta clé Google (gratuite)
 
 # (facultatif) choisir le modèle Gemini — défaut : gemini-2.0-flash
@@ -31,7 +31,7 @@ supabase secrets set GEMINI_MODEL=gemini-2.0-flash
 ```
 
 C'est tout : le bouton **« ✨ Analyser avec l'IA »** de la page *Fiche par photo*
-fonctionne alors, **gratuitement**, pour tous les élèves.
+fonctionne alors pour les comptes abonnés.
 
 ## Bon à savoir sur le gratuit (Gemini)
 
@@ -55,10 +55,8 @@ Retire simplement `GEMINI_API_KEY` (ou ne le mets pas) pour forcer Claude.
 
 ## Sécurité / coûts
 
-- La fonction est publique (`--no-verify-jwt`) pour que chaque élève puisse
-  l'appeler avec la clé anonyme de l'appli. Pour maîtriser l'usage, tu pourras
-  plus tard : exiger la connexion (JWT), ajouter une limite de débit, ou
-  réserver l'IA à l'offre payante (paywall).
+- La fonction exige un **compte connecté** et un **abonnement** qui comprend l'IA ; chaque utilisation est comptée
+  (`revizstmg_ia_usage`) et plafonnée par mois selon l'offre. Le contrôle est fait par la fonction elle-même.
 - Aucune donnée n'est stockée : la photo est envoyée à l'IA, la fiche est
   renvoyée, rien n'est conservé côté fonction.
 - Changer un secret (`supabase secrets set ...`) est pris en compte
@@ -69,7 +67,7 @@ Retire simplement `GEMINI_API_KEY` (ou ne le mets pas) pour forcer Claude.
 ```bash
 curl -s -X POST \
   "https://wyydagcjkbivtbuhbzon.supabase.co/functions/v1/fiche-vision" \
-  -H "apikey: <clé anon>" -H "Content-Type: application/json" \
+  -H "apikey: <clé anon>" -H "Authorization: Bearer <jeton d'un compte abonné>" -H "Content-Type: application/json" \
   -d '{"images":["data:image/jpeg;base64,/9j/..."]}'
 ```
 

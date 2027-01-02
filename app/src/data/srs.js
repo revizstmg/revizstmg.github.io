@@ -18,8 +18,15 @@ export function daysUntil(dateStr, today = todayKey()) {
 }
 
 // Prochaine échéance d'un thème selon le score obtenu (0-100).
-export function srsUpdate(prev, pct, today = todayKey()) {
-  const p = prev || { interval: 0, ease: 2.3, reps: 0 }
+// Une seule révision compte par jour : d'autres exercices le même soir refont le calcul
+// depuis l'état de la veille (`veille`), avec la moyenne des séances du jour. Cinq bons
+// exercices d'affilée ne repoussent donc plus le thème de deux mois.
+const NEUF = { interval: 0, ease: 2.3, reps: 0 }
+export function srsUpdate(prev, brut, today = todayKey()) {
+  const memeJour = !!prev && prev.last === today
+  const p = (memeJour ? prev.veille || NEUF : prev) || NEUF
+  const fois = memeJour ? (prev.fois || 1) + 1 : 1
+  const pct = memeJour ? ((prev.score || 0) * (fois - 1) + brut) / fois : brut
   let ease = p.ease || 2.3
   let reps
   if (pct >= 85) { ease = Math.min(2.9, ease + 0.1); reps = (p.reps || 0) + 1 }
@@ -32,7 +39,7 @@ export function srsUpdate(prev, pct, today = todayKey()) {
   else if (reps === 2) interval = 4
   else interval = Math.min(60, Math.round((p.interval || 4) * ease))
 
-  return { interval, ease: Math.round(ease * 100) / 100, reps, last: today, due: addDays(today, interval), score: Math.round(pct) }
+  return { interval, ease: Math.round(ease * 100) / 100, reps, last: today, due: addDays(today, interval), score: Math.round(pct), fois, veille: { interval: p.interval || 0, ease: p.ease || 2.3, reps: p.reps || 0 } }
 }
 
 export function defaultBacDate(today = new Date()) {
